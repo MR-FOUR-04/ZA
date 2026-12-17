@@ -28,6 +28,12 @@ android {
         buildConfigField("String", "BUILD_TIME", "\"${getBuildTime(useLastCommitTime = false)}\"")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
 
+        // Verse Launch-2 backend (empty = offline mode; social UI stays hidden).
+        val verseBackendUrl = (findProperty("verseBackendUrl") as String?) ?: ""
+        val verseGoogleWebClientId = (findProperty("verseGoogleWebClientId") as String?) ?: ""
+        buildConfigField("String", "VERSE_BACKEND_URL", "\"$verseBackendUrl\"")
+        buildConfigField("String", "VERSE_GOOGLE_WEB_CLIENT_ID", "\"$verseGoogleWebClientId\"")
+
         // Put these fields in acra.properties
         // val acraProperties = Properties()
         // rootProject.file("acra.properties")
@@ -236,6 +242,11 @@ dependencies {
     implementation(aniyomilibs.mediasession)
 
     implementation(androidx.bundles.lifecycle)
+
+    // Verse Google sign-in (Credential Manager)
+    implementation(libs.credentials.core)
+    implementation(libs.credentials.play.services)
+    implementation(libs.googleid)
 
     // Job scheduling
     implementation(androidx.workmanager)

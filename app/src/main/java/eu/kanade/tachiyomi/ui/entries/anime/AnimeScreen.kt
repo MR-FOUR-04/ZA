@@ -219,6 +219,9 @@ class AnimeScreen(
                     ),
                 )
             },
+            onVerseRate = screenModel::rateWork,
+            onVerseAddToList = screenModel::addToVerseList,
+            onVerseCreateListAndAdd = screenModel::createVerseListAndAdd,
             onSeasonClicked = {
                 navigator.push(AnimeScreen(it.id))
             },

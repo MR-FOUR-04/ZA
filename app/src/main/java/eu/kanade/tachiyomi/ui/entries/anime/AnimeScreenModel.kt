@@ -35,6 +35,9 @@ import eu.kanade.tachiyomi.animesource.UnmeteredSource
 import eu.kanade.tachiyomi.animesource.model.FetchType
 import eu.kanade.tachiyomi.animesource.model.SAnime
 import eu.kanade.tachiyomi.animesource.model.Video
+import eu.kanade.tachiyomi.data.backend.VerseAuthManager
+import eu.kanade.tachiyomi.data.backend.VerseSocialRepository
+import eu.kanade.tachiyomi.data.backend.VerseWorkRatingState
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadCache
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadManager
 import eu.kanade.tachiyomi.data.download.anime.model.AnimeDownload
@@ -77,6 +80,8 @@ import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.lang.launchNonCancellable
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.backend.model.CreateListRequest
+import tachiyomi.domain.backend.model.VerseListResponse
 import tachiyomi.domain.category.anime.interactor.GetAnimeCategories
 import tachiyomi.domain.category.anime.interactor.SetAnimeCategories
 import tachiyomi.domain.category.model.Category
@@ -149,6 +154,8 @@ class AnimeScreenModel(
     private val getEpisodesByAnimeId: GetEpisodesByAnimeId = Injekt.get(),
     private val filterEpisodesForDownload: FilterEpisodesForDownload = Injekt.get(),
     private val workMetadataService: eu.kanade.tachiyomi.data.metadata.WorkMetadataService = Injekt.get(),
+    private val verseSocialRepository: VerseSocialRepository = Injekt.get(),
+    private val verseAuthManager: VerseAuthManager = Injekt.get(),
     private val updateAnimeFromRemote: UpdateAnimeFromRemote = Injekt.get(),
     private val torrentServerUtils: TorrentServerUtils = Injekt.get(),
     internal val setAnimeViewerFlags: SetAnimeViewerFlags = Injekt.get(),
@@ -581,7 +588,9 @@ class AnimeScreenModel(
                 title = anime.title,
                 isAnime = true,
                 anilistId = anime.anilistId,
-            ) ?: return@launchIO
+            )
+            loadVerseSocial(anime.title, metadata?.anilistId ?: anime.anilistId)
+            if (metadata == null) return@launchIO
             // A cache hit can resolve before the initial Success state lands.
             state.first { it is State.Success }
             updateSuccessState { it.copy(metadata = metadata) }
@@ -594,6 +603,74 @@ class AnimeScreenModel(
                     ),
                 )
             }
+        }
+    }
+
+    /** Loads Verse ratings/lists for the details section; silent offline. */
+    private suspend fun loadVerseSocial(title: String, anilistId: Long?) {
+        val rating = verseSocialRepository.ratingState(title, isAnime = true, anilistId)
+        val lists = verseSocialRepository.myLists()
+        state.first { it is State.Success }
+        updateSuccessState {
+            it.copy(
+                verseRating = rating,
+                verseLists = lists,
+                verseSignedIn = verseAuthManager.isSignedIn,
+            )
+        }
+    }
+
+    fun rateWork(score: Int?, reaction: String?) {
+        val state = successState ?: return
+        screenModelScope.launchIO {
+            if (score == null && reaction == null) {
+                loadVerseSocial(state.anime.title, state.anime.anilistId)
+                return@launchIO
+            }
+            val updated = verseSocialRepository.rate(
+                title = state.anime.title,
+                isAnime = true,
+                anilistId = state.anime.anilistId,
+                score = score,
+                reaction = reaction,
+            ) ?: return@launchIO
+            updateSuccessState { it.copy(verseRating = updated) }
+        }
+    }
+
+    fun addToVerseList(listId: String) {
+        val state = successState ?: return
+        screenModelScope.launchIO {
+            val added = verseSocialRepository.addToList(
+                listId = listId,
+                title = state.anime.title,
+                isAnime = true,
+                anilistId = state.anime.anilistId,
+            )
+            if (added) {
+                context.toast(context.stringResource(MR.strings.verse_added_to_list))
+            }
+        }
+    }
+
+    fun createVerseListAndAdd(title: String) {
+        val state = successState ?: return
+        screenModelScope.launchIO {
+            val listId = verseSocialRepository.createList(
+                title = title,
+                visibility = CreateListRequest.VISIBILITY_PUBLIC,
+            ) ?: return@launchIO
+            val added = verseSocialRepository.addToList(
+                listId = listId,
+                title = state.anime.title,
+                isAnime = true,
+                anilistId = state.anime.anilistId,
+            )
+            if (added) {
+                context.toast(context.stringResource(MR.strings.verse_added_to_list))
+            }
+            val lists = verseSocialRepository.myLists()
+            updateSuccessState { it.copy(verseLists = lists) }
         }
     }
 
@@ -1649,6 +1726,9 @@ class AnimeScreenModel(
             val dialog: Dialog? = null,
             val hasPromptedToAddBefore: Boolean = false,
             val metadata: tachiyomi.domain.work.model.WorkMetadata? = null,
+            val verseRating: VerseWorkRatingState? = null,
+            val verseLists: List<VerseListResponse> = emptyList(),
+            val verseSignedIn: Boolean = false,
             val trackItems: List<AnimeTrackItem> = emptyList(),
             val nextAiringEpisode: Pair<Int, Long> = Pair(
                 anime.nextEpisodeToAir,

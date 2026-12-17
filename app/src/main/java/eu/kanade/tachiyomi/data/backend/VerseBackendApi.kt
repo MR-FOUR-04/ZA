@@ -1,0 +1,401 @@
+package eu.kanade.tachiyomi.data.backend
+
+import eu.kanade.tachiyomi.network.NetworkHelper
+import eu.kanade.tachiyomi.network.await
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import tachiyomi.domain.backend.model.AddListItemRequest
+import tachiyomi.domain.backend.model.AnilistStatsResponse
+import tachiyomi.domain.backend.model.AvatarResponse
+import tachiyomi.domain.backend.model.CreateListRequest
+import tachiyomi.domain.backend.model.CreateListResponse
+import tachiyomi.domain.backend.model.GoogleAuthRequest
+import tachiyomi.domain.backend.model.GoogleAuthResponse
+import tachiyomi.domain.backend.model.LogoutRequest
+import tachiyomi.domain.backend.model.MeResponse
+import tachiyomi.domain.backend.model.OkResponse
+import tachiyomi.domain.backend.model.PublicProfileResponse
+import tachiyomi.domain.backend.model.RatingRequest
+import tachiyomi.domain.backend.model.RatingResponse
+import tachiyomi.domain.backend.model.RefreshRequest
+import tachiyomi.domain.backend.model.RegisterDeviceRequest
+import tachiyomi.domain.backend.model.SyncPullResponse
+import tachiyomi.domain.backend.model.SyncPushRequest
+import tachiyomi.domain.backend.model.SyncPushResponse
+import tachiyomi.domain.backend.model.UpdateProfileRequest
+import tachiyomi.domain.backend.model.UsersResponse
+import tachiyomi.domain.backend.model.VerseAuthLogic
+import tachiyomi.domain.backend.model.VerseErrorResponse
+import tachiyomi.domain.backend.model.VerseListResponse
+import tachiyomi.domain.backend.model.VerseRemoteConfig
+import tachiyomi.domain.backend.model.VerseSession
+import tachiyomi.domain.backend.model.WorkAggregate
+import java.io.IOException
+import java.net.URLEncoder
+
+class VerseBackendException(
+    val statusCode: Int,
+    val errorCode: String,
+) : IOException("Verse backend error $statusCode: $errorCode")
+
+/**
+ * HTTP client for the Verse backend. Authenticated calls attach the access
+ * token, refresh proactively near expiry, and retry exactly once after a
+ * 401-driven refresh (backend contract). All failures surface as
+ * [VerseBackendException] or [IOException]; callers decide how to degrade.
+ */
+class VerseBackendApi(
+    private val config: VerseBackendConfig,
+    private val tokenStore: VerseTokenStore,
+    networkHelper: NetworkHelper,
+    private val json: Json,
+) {
+
+    private val client = networkHelper.client
+    private val refreshMutex = Mutex()
+
+    // region Auth
+
+    suspend fun signInWithGoogle(idToken: String, consentEmail: Boolean): GoogleAuthResponse {
+        val response = execute(
+            method = "POST",
+            path = "/auth/google",
+            bodyJson = json.encodeToString(
+                GoogleAuthRequest.serializer(),
+                GoogleAuthRequest(idToken = idToken, consentEmail = consentEmail),
+            ),
+            authenticated = false,
+        )
+        return json.decodeFromString<GoogleAuthResponse>(response)
+    }
+
+    /**
+     * Revokes this device's refresh token server-side. The token sent is
+     * always the currently stored one (after any refresh rotation), so the
+     * live session is the one revoked. Best-effort: local sign-out proceeds
+     * even when the network call fails.
+     */
+    suspend fun logoutCurrent() {
+        runCatching {
+            var session = validSession() ?: return
+            if (logoutCall(session)) return
+            if (refreshSession(force = true, failedAccessToken = session.accessToken)) {
+                session = tokenStore.load() ?: return
+                logoutCall(session)
+            }
+        }
+    }
+
+    private suspend fun logoutCall(session: StoredVerseSession): Boolean {
+        val response = rawCall(
+            method = "POST",
+            path = "/auth/logout",
+            bodyBytes = json.encodeToString(
+                LogoutRequest.serializer(),
+                LogoutRequest(refreshToken = session.refreshToken),
+            ).toByteArray(Charsets.UTF_8),
+            contentType = JSON_MEDIA_TYPE,
+            accessToken = session.accessToken,
+        )
+        val success = response.isSuccessful
+        response.close()
+        return success
+    }
+
+    suspend fun deleteAccount() {
+        execute(method = "DELETE", path = "/account", bodyJson = null, authenticated = true)
+    }
+
+    // endregion
+
+    // region Profile
+
+    suspend fun getMe(): MeResponse {
+        return decode(execute("GET", "/me", null, authenticated = true))
+    }
+
+    suspend fun updateMe(request: UpdateProfileRequest): MeResponse {
+        return decode(
+            execute(
+                "PUT",
+                "/me",
+                json.encodeToString(UpdateProfileRequest.serializer(), request),
+                authenticated = true,
+            ),
+        )
+    }
+
+    suspend fun uploadAvatar(bytes: ByteArray, contentType: String): AvatarResponse {
+        val response = executeRaw(
+            method = "PUT",
+            path = "/me/avatar",
+            bodyBytes = bytes,
+            contentType = contentType,
+            authenticated = true,
+        )
+        return json.decodeFromString<AvatarResponse>(response)
+    }
+
+    suspend fun getPublicProfile(username: String): PublicProfileResponse {
+        return decode(
+            execute("GET", "/users/${encode(username)}", null, authenticated = false),
+        )
+    }
+
+    suspend fun follow(userId: String) {
+        execute("POST", "/follows/${encode(userId)}", null, authenticated = true)
+    }
+
+    suspend fun unfollow(userId: String) {
+        execute("DELETE", "/follows/${encode(userId)}", null, authenticated = true)
+    }
+
+    suspend fun getFollowers(userId: String): UsersResponse {
+        return decode(execute("GET", "/users/${encode(userId)}/followers", null, authenticated = false))
+    }
+
+    suspend fun getFollowing(userId: String): UsersResponse {
+        return decode(execute("GET", "/users/${encode(userId)}/following", null, authenticated = false))
+    }
+
+    // endregion
+
+    // region Sync
+
+    suspend fun pushLibrary(request: SyncPushRequest): SyncPushResponse {
+        return decode(
+            execute(
+                "PUT",
+                "/sync/library",
+                json.encodeToString(SyncPushRequest.serializer(), request),
+                authenticated = true,
+            ),
+        )
+    }
+
+    suspend fun pullLibrary(since: Long): SyncPullResponse {
+        return decode(execute("GET", "/sync/library?since=$since", null, authenticated = true))
+    }
+
+    // endregion
+
+    // region Social
+
+    suspend fun createList(request: CreateListRequest): CreateListResponse {
+        return decode(
+            execute(
+                "POST",
+                "/lists",
+                json.encodeToString(CreateListRequest.serializer(), request),
+                authenticated = true,
+            ),
+        )
+    }
+
+    suspend fun getList(listId: String): VerseListResponse {
+        return decode(execute("GET", "/lists/${encode(listId)}", null, authenticated = true))
+    }
+
+    suspend fun addListItem(listId: String, request: AddListItemRequest): OkResponse {
+        return decode(
+            execute(
+                "POST",
+                "/lists/${encode(listId)}/items",
+                json.encodeToString(AddListItemRequest.serializer(), request),
+                authenticated = true,
+            ),
+        )
+    }
+
+    suspend fun putRating(request: RatingRequest): RatingResponse {
+        return decode(
+            execute(
+                "PUT",
+                "/ratings",
+                json.encodeToString(RatingRequest.serializer(), request),
+                authenticated = true,
+            ),
+        )
+    }
+
+    suspend fun getAggregate(workKey: String): WorkAggregate {
+        return decode(
+            execute("GET", "/works/${encode(workKey)}/aggregate", null, authenticated = false),
+        )
+    }
+
+    suspend fun getAnilistStats(anilistId: Long): AnilistStatsResponse {
+        return decode(execute("GET", "/stats/anilist/$anilistId", null, authenticated = false))
+    }
+
+    /** Public remote config for update control; no auth required. */
+    suspend fun getRemoteConfig(): VerseRemoteConfig {
+        return decode(execute("GET", "/config", null, authenticated = false))
+    }
+
+    suspend fun registerDevice(fcmToken: String): OkResponse {
+        return decode(
+            execute(
+                "POST",
+                "/devices",
+                json.encodeToString(
+                    RegisterDeviceRequest.serializer(),
+                    RegisterDeviceRequest(fcmToken = fcmToken),
+                ),
+                authenticated = true,
+            ),
+        )
+    }
+
+    // endregion
+
+    private suspend inline fun <reified T> decode(body: String): T {
+        return json.decodeFromString(body)
+    }
+
+    private suspend fun execute(
+        method: String,
+        path: String,
+        bodyJson: String?,
+        authenticated: Boolean,
+    ): String {
+        return executeRaw(
+            method = method,
+            path = path,
+            bodyBytes = bodyJson?.toByteArray(Charsets.UTF_8),
+            contentType = JSON_MEDIA_TYPE,
+            authenticated = authenticated,
+        )
+    }
+
+    private suspend fun executeRaw(
+        method: String,
+        path: String,
+        bodyBytes: ByteArray?,
+        contentType: String,
+        authenticated: Boolean,
+    ): String {
+        check(config.isConfigured) { "Verse backend is not configured" }
+        var retried = false
+        while (true) {
+            val session = if (authenticated) validSession() else null
+            val response = rawCall(method, path, bodyBytes, contentType, session?.accessToken)
+            if (response.isSuccessful) {
+                return response.body?.string().orEmpty()
+            }
+            val status = response.code
+            val errorBody = response.body?.string().orEmpty()
+            response.close()
+            if (authenticated && VerseAuthLogic.shouldRetryAfterRefresh(status, retried)) {
+                retried = true
+                if (refreshSession(force = true, failedAccessToken = session?.accessToken)) continue
+            }
+            throw VerseBackendException(status, parseErrorCode(errorBody))
+        }
+    }
+
+    /** Returns a session with a non-expired access token, refreshing if needed. */
+    private suspend fun validSession(): StoredVerseSession? {
+        val session = tokenStore.load() ?: return null
+        if (!VerseAuthLogic.shouldRefresh(session.accessExpiresAtMs, System.currentTimeMillis())) {
+            return session
+        }
+        return if (refreshSession()) tokenStore.load() else session
+    }
+
+    /**
+     * Rotates the refresh token once; concurrent callers share the result.
+     * With [force] (after a 401) the token is rotated even when it has not
+     * reached its expiry window; if another caller already rotated past
+     * [failedAccessToken], the fresh session is reused as-is.
+     */
+    private suspend fun refreshSession(
+        force: Boolean = false,
+        failedAccessToken: String? = null,
+    ): Boolean {
+        return refreshMutex.withLock {
+            val session = tokenStore.load() ?: return@withLock false
+            if (failedAccessToken != null && session.accessToken != failedAccessToken) {
+                return@withLock true
+            }
+            if (!force &&
+                !VerseAuthLogic.shouldRefresh(session.accessExpiresAtMs, System.currentTimeMillis())
+            ) {
+                return@withLock true
+            }
+            try {
+                val body = rawCall(
+                    method = "POST",
+                    path = "/auth/refresh",
+                    bodyBytes = json.encodeToString(
+                        RefreshRequest.serializer(),
+                        RefreshRequest(refreshToken = session.refreshToken),
+                    ).toByteArray(Charsets.UTF_8),
+                    contentType = JSON_MEDIA_TYPE,
+                    accessToken = null,
+                )
+                if (!body.isSuccessful) {
+                    body.close()
+                    tokenStore.clear()
+                    return@withLock false
+                }
+                val refreshed = json.decodeFromString<VerseSession>(body.body?.string().orEmpty())
+                tokenStore.save(
+                    session.copy(
+                        accessToken = refreshed.accessToken,
+                        refreshToken = refreshed.refreshToken,
+                        accessExpiresAtMs = System.currentTimeMillis() + refreshed.expiresIn * 1000,
+                    ),
+                )
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+    }
+
+    private suspend fun rawCall(
+        method: String,
+        path: String,
+        bodyBytes: ByteArray?,
+        contentType: String,
+        accessToken: String?,
+    ): okhttp3.Response {
+        val builder = Request.Builder()
+            .url(config.baseUrl + path)
+            .header("Accept", JSON_MEDIA_TYPE)
+        if (accessToken != null) {
+            builder.header("Authorization", "Bearer $accessToken")
+        }
+        val body = bodyBytes?.toRequestBody(contentType.toMediaType())
+        when (method) {
+            "GET" -> builder.get()
+            "DELETE" -> if (body != null) builder.delete(body) else builder.delete()
+            "POST" -> builder.post(body ?: EMPTY_BODY)
+            "PUT" -> builder.put(body ?: EMPTY_BODY)
+            else -> builder.method(method, body)
+        }
+        return client.newCall(builder.build()).await()
+    }
+
+    private fun parseErrorCode(body: String): String {
+        return try {
+            json.decodeFromString<VerseErrorResponse>(body).error
+        } catch (_: Exception) {
+            "unknown_error"
+        }
+    }
+
+    private fun encode(segment: String): String {
+        return URLEncoder.encode(segment, Charsets.UTF_8.name()).replace("+", "%20")
+    }
+
+    private companion object {
+        const val JSON_MEDIA_TYPE = "application/json"
+        val EMPTY_BODY = ByteArray(0).toRequestBody(JSON_MEDIA_TYPE.toMediaType())
+    }
+}

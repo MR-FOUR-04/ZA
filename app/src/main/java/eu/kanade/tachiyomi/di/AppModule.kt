@@ -17,6 +17,17 @@ import dataanime.Episodes
 import eu.kanade.domain.track.anime.store.DelayedAnimeTrackingStore
 import eu.kanade.domain.track.manga.store.DelayedMangaTrackingStore
 import eu.kanade.tachiyomi.BuildConfig
+import eu.kanade.tachiyomi.data.backend.NoOpVersePushTokenProvider
+import eu.kanade.tachiyomi.data.backend.VerseAuthManager
+import eu.kanade.tachiyomi.data.backend.VerseBackendApi
+import eu.kanade.tachiyomi.data.backend.VerseBackendConfig
+import eu.kanade.tachiyomi.data.backend.VerseLocalSocialStore
+import eu.kanade.tachiyomi.data.backend.VersePushRegistrar
+import eu.kanade.tachiyomi.data.backend.VersePushTokenProvider
+import eu.kanade.tachiyomi.data.backend.VerseSocialRepository
+import eu.kanade.tachiyomi.data.backend.VerseSyncManager
+import eu.kanade.tachiyomi.data.backend.VerseTokenStore
+import eu.kanade.tachiyomi.data.backend.VerseUpdateChecker
 import eu.kanade.tachiyomi.data.cache.AnimeBackgroundCache
 import eu.kanade.tachiyomi.data.cache.AnimeCoverCache
 import eu.kanade.tachiyomi.data.cache.ChapterCache
@@ -205,6 +216,45 @@ class AppModule(val app: Application) : InjektModule {
 
         addSingletonFactory { NetworkHelper(app, get()) }
         addSingletonFactory { WorkMetadataService(app, get(), get()) }
+
+        // Verse Launch-2 backend (offline until verseBackendUrl is set).
+        addSingletonFactory { VerseBackendConfig() }
+        addSingletonFactory { VerseTokenStore(app, get()) }
+        addSingletonFactory { VerseLocalSocialStore(app, get()) }
+        addSingletonFactory { VerseBackendApi(get(), get(), get(), get()) }
+        addSingletonFactory {
+            VerseAuthManager(
+                config = get(),
+                api = get(),
+                tokenStore = get(),
+                onSignedIn = {
+                    get<VerseSyncManager>().onSignedIn()
+                    get<VersePushRegistrar>().registerIfPossible()
+                },
+                onSignedOut = {
+                    get<VerseSyncManager>().onSignedOut()
+                    get<VerseLocalSocialStore>().clearAccountData()
+                },
+            )
+        }
+        addSingletonFactory {
+            VerseSyncManager(
+                config = get(),
+                api = get(),
+                authManager = get(),
+                localStore = get(),
+                mangaRepository = get(),
+                animeRepository = get(),
+                chapterRepository = get(),
+                episodeRepository = get(),
+                mangaHistoryRepository = get(),
+                animeHistoryRepository = get(),
+            )
+        }
+        addSingletonFactory { VerseSocialRepository(get(), get(), get(), get()) }
+        addSingletonFactory { VerseUpdateChecker(app, get(), get(), get()) }
+        addSingletonFactory<VersePushTokenProvider> { NoOpVersePushTokenProvider() }
+        addSingletonFactory { VersePushRegistrar(get(), get(), get(), get()) }
         addSingletonFactory { JavaScriptEngine(app) }
 
         addSingletonFactory<MangaSourceManager> { AndroidMangaSourceManager(app, get(), get()) }

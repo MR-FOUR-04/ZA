@@ -62,6 +62,7 @@ import eu.kanade.presentation.entries.manga.components.MangaActionRow
 import eu.kanade.presentation.entries.manga.components.MangaChapterListItem
 import eu.kanade.presentation.entries.manga.components.MangaInfoBox
 import eu.kanade.presentation.util.formatChapterNumber
+import eu.kanade.presentation.work.VerseSocialSection
 import eu.kanade.presentation.work.WorkMetadataSections
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import eu.kanade.tachiyomi.source.ConfigurableSource
@@ -137,6 +138,9 @@ fun MangaScreen(
 
     // For related works (phase 7)
     onRelatedClick: (RelatedWork) -> Unit = {},
+    onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
+    onVerseAddToList: (listId: String) -> Unit = {},
+    onVerseCreateListAndAdd: (title: String) -> Unit = {},
 ) {
     val context = LocalContext.current
     val onCopyTagToClipboard: (tag: String) -> Unit = {
@@ -185,6 +189,9 @@ fun MangaScreen(
             onAllChapterSelected = onAllChapterSelected,
             onInvertSelection = onInvertSelection,
             onRelatedClick = onRelatedClick,
+            onVerseRate = onVerseRate,
+            onVerseAddToList = onVerseAddToList,
+            onVerseCreateListAndAdd = onVerseCreateListAndAdd,
             onSettingsClicked = onSettingsClicked,
         )
     } else {
@@ -222,6 +229,9 @@ fun MangaScreen(
             onAllChapterSelected = onAllChapterSelected,
             onInvertSelection = onInvertSelection,
             onRelatedClick = onRelatedClick,
+            onVerseRate = onVerseRate,
+            onVerseAddToList = onVerseAddToList,
+            onVerseCreateListAndAdd = onVerseCreateListAndAdd,
             onSettingsClicked = onSettingsClicked,
         )
     }
@@ -276,6 +286,9 @@ private fun MangaScreenSmallImpl(
     onAllChapterSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
     onRelatedClick: (RelatedWork) -> Unit = {},
+    onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
+    onVerseAddToList: (listId: String) -> Unit = {},
+    onVerseCreateListAndAdd: (title: String) -> Unit = {},
 ) {
     val chapterListState = rememberLazyListState()
 
@@ -455,6 +468,20 @@ private fun MangaScreenSmallImpl(
                     }
 
                     item(
+                        key = "verse_social_section",
+                        contentType = "verse_social_section",
+                    ) {
+                        VerseSocialSection(
+                            ratingState = state.verseRating,
+                            isSignedIn = state.verseSignedIn,
+                            lists = state.verseLists,
+                            onRate = onVerseRate,
+                            onAddToList = onVerseAddToList,
+                            onCreateListAndAdd = onVerseCreateListAndAdd,
+                        )
+                    }
+
+                    item(
                         key = EntryScreenItem.ITEM_HEADER,
                         contentType = EntryScreenItem.ITEM_HEADER,
                     ) {
@@ -536,6 +563,9 @@ fun MangaScreenLargeImpl(
     onAllChapterSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
     onRelatedClick: (RelatedWork) -> Unit = {},
+    onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
+    onVerseAddToList: (listId: String) -> Unit = {},
+    onVerseCreateListAndAdd: (title: String) -> Unit = {},
 ) {
     val layoutDirection = LocalLayoutDirection.current
     val density = LocalDensity.current
@@ -687,6 +717,14 @@ fun MangaScreenLargeImpl(
                         WorkMetadataSections(
                             metadata = state.metadata,
                             onRelatedClick = onRelatedClick,
+                        )
+                        VerseSocialSection(
+                            ratingState = state.verseRating,
+                            isSignedIn = state.verseSignedIn,
+                            lists = state.verseLists,
+                            onRate = onVerseRate,
+                            onAddToList = onVerseAddToList,
+                            onCreateListAndAdd = onVerseCreateListAndAdd,
                         )
                     }
                 },

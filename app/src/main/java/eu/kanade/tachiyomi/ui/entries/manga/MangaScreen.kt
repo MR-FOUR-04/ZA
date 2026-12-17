@@ -182,6 +182,9 @@ class MangaScreen(
                     ),
                 )
             },
+            onVerseRate = screenModel::rateWork,
+            onVerseAddToList = screenModel::addToVerseList,
+            onVerseCreateListAndAdd = screenModel::createVerseListAndAdd,
         )
 
         var showScanlatorsDialog by remember { mutableStateOf(false) }

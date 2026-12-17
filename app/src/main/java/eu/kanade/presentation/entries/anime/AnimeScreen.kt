@@ -76,6 +76,7 @@ import eu.kanade.presentation.entries.components.EntryToolbar
 import eu.kanade.presentation.entries.components.ItemHeader
 import eu.kanade.presentation.entries.components.MissingItemCountListItem
 import eu.kanade.presentation.util.formatEpisodeNumber
+import eu.kanade.presentation.work.VerseSocialSection
 import eu.kanade.presentation.work.WorkMetadataSections
 import eu.kanade.tachiyomi.animesource.ConfigurableAnimeSource
 import eu.kanade.tachiyomi.animesource.model.FetchType
@@ -160,6 +161,9 @@ fun AnimeScreen(
     onAllEpisodeSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
     onFranchiseClick: (RelatedWork) -> Unit = {},
+    onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
+    onVerseAddToList: (listId: String) -> Unit = {},
+    onVerseCreateListAndAdd: (title: String) -> Unit = {},
 
     // Season clicked
     onSeasonClicked: (SeasonAnime) -> Unit,
@@ -221,6 +225,9 @@ fun AnimeScreen(
             onAllEpisodeSelected = onAllEpisodeSelected,
             onInvertSelection = onInvertSelection,
             onFranchiseClick = onFranchiseClick,
+            onVerseRate = onVerseRate,
+            onVerseAddToList = onVerseAddToList,
+            onVerseCreateListAndAdd = onVerseCreateListAndAdd,
             onSettingsClicked = onSettingsClicked,
             onSeasonClicked = onSeasonClicked,
             onClickContinueWatching = onContinueWatchingClicked,
@@ -267,6 +274,9 @@ fun AnimeScreen(
             onAllEpisodeSelected = onAllEpisodeSelected,
             onInvertSelection = onInvertSelection,
             onFranchiseClick = onFranchiseClick,
+            onVerseRate = onVerseRate,
+            onVerseAddToList = onVerseAddToList,
+            onVerseCreateListAndAdd = onVerseCreateListAndAdd,
             onSettingsClicked = onSettingsClicked,
             onSeasonClicked = onSeasonClicked,
             onClickContinueWatching = onContinueWatchingClicked,
@@ -331,6 +341,9 @@ private fun AnimeScreenSmallImpl(
     onAllEpisodeSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
     onFranchiseClick: (RelatedWork) -> Unit = {},
+    onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
+    onVerseAddToList: (listId: String) -> Unit = {},
+    onVerseCreateListAndAdd: (title: String) -> Unit = {},
 
     // Season clicked
     onSeasonClicked: (SeasonAnime) -> Unit,
@@ -554,6 +567,21 @@ private fun AnimeScreenSmallImpl(
                     }
 
                     item(
+                        key = "verse_social_section",
+                        contentType = "verse_social_section",
+                        span = { GridItemSpan(maxLineSpan) },
+                    ) {
+                        VerseSocialSection(
+                            ratingState = state.verseRating,
+                            isSignedIn = state.verseSignedIn,
+                            lists = state.verseLists,
+                            onRate = onVerseRate,
+                            onAddToList = onVerseAddToList,
+                            onCreateListAndAdd = onVerseCreateListAndAdd,
+                        )
+                    }
+
+                    item(
                         key = EntryScreenItem.ITEM_HEADER,
                         contentType = EntryScreenItem.ITEM_HEADER,
                         span = { GridItemSpan(maxLineSpan) },
@@ -697,6 +725,9 @@ fun AnimeScreenLargeImpl(
     onAllEpisodeSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
     onFranchiseClick: (RelatedWork) -> Unit = {},
+    onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
+    onVerseAddToList: (listId: String) -> Unit = {},
+    onVerseCreateListAndAdd: (title: String) -> Unit = {},
 
     // Season clicked
     onSeasonClicked: (SeasonAnime) -> Unit,
@@ -877,6 +908,14 @@ fun AnimeScreenLargeImpl(
                             WorkMetadataSections(
                                 metadata = state.metadata,
                                 onRelatedClick = onFranchiseClick,
+                            )
+                            VerseSocialSection(
+                                ratingState = state.verseRating,
+                                isSignedIn = state.verseSignedIn,
+                                lists = state.verseLists,
+                                onRate = onVerseRate,
+                                onAddToList = onVerseAddToList,
+                                onCreateListAndAdd = onVerseCreateListAndAdd,
                             )
                         }
                     },
