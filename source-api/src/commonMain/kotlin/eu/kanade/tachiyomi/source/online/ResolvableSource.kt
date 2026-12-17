@@ -1,9 +1,9 @@
 package eu.kanade.tachiyomi.source.online
 
 import eu.kanade.tachiyomi.source.MangaSource
-import eu.kanade.tachiyomi.source.ResolvableSource as SourceResolvableSource
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
+import eu.kanade.tachiyomi.source.ResolvableSource as SourceResolvableSource
 
 /**
  * A source that may handle opening an SManga or SChapter for a given URI.
