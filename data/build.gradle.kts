@@ -36,6 +36,14 @@ kotlin {
     }
 }
 
+tasks.withType<Test> {
+    testLogging {
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showStackTraces = true
+        showStandardStreams = true
+    }
+}
+
 dependencies {
     implementation(projects.sourceApi)
     implementation(projects.domain)
