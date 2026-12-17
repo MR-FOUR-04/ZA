@@ -58,7 +58,7 @@ jobs:
 
       - name: Use release-signed APK
         if: ${{ env.SIGNING_KEY != '' }}
-        run: cp app/build/outputs/apk/release/app-universal-release-unsigned-signed.apk asgardverse.apk
+        run: cp app/build/outputs/apk/release/app-arm64-v8a-release-unsigned-signed.apk asgardverse.apk
 
       - name: Restore debug keystore
         if: ${{ env.SIGNING_KEY == '' }}
@@ -81,7 +81,7 @@ jobs:
           fi
           BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
           "$BUILD_TOOLS/zipalign" -f -p 4 \
-            app/build/outputs/apk/release/app-universal-release-unsigned.apk /tmp/asgardverse-aligned.apk
+            app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk /tmp/asgardverse-aligned.apk
           "$BUILD_TOOLS/apksigner" sign \
             --ks ~/.android/debug.keystore \
             --ks-key-alias androiddebugkey \
@@ -116,7 +116,8 @@ jobs:
             - Version code: ${{ env.VERSE_VERSION_CODE }}
             - SHA-256: `${{ env.APK_SHA256 }}`
 
-            Download `asgardverse.apk` below and install it on Android.
+            Download `asgardverse.apk` below and install it on Android
+            (arm64 build for modern phones).
             NSFW sources are hidden by default; they only appear if you enable
             them yourself in Settings > Browse, or install an extension manually.
           files: asgardverse.apk
