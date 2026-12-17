@@ -18,7 +18,7 @@ class PageTest {
 
     @Test
     fun `app-numbered page keeps its index`() {
-        val page = Page(3, "/p/4", "https://example.com/4.jpg", null)
+        val page = Page(3, "/p/4", "https://example.com/4.jpg", musicKey = null)
 
         assertEquals(3, page.index)
     }

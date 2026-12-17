@@ -9,6 +9,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.jupiter.api.Test
 import tachiyomi.data.Database
+import tachiyomi.data.DateColumnAdapter
 import tachiyomi.data.MangaUpdateStrategyColumnAdapter
 import tachiyomi.data.MemoColumnAdapter
 import tachiyomi.data.StringListColumnAdapter
@@ -80,6 +81,9 @@ class MemoMigrationTest {
         Database.Schema.create(driver)
         val database = Database(
             driver = driver,
+            historyAdapter = data.History.Adapter(
+                last_readAdapter = DateColumnAdapter,
+            ),
             mangasAdapter = data.Mangas.Adapter(
                 genreAdapter = StringListColumnAdapter,
                 update_strategyAdapter = MangaUpdateStrategyColumnAdapter,
@@ -113,6 +117,7 @@ class MemoMigrationTest {
             calculateInterval = 0L,
             version = 0L,
             memo = memo,
+            anilistId = null,
         )
 
         val manga = database.mangasQueries.getMangaById(1L, MangaMapper::mapManga).executeAsOne()
@@ -142,6 +147,7 @@ class MemoMigrationTest {
             calculateInterval = 0L,
             version = 0L,
             memo = JsonObject.EMPTY,
+            anilistId = null,
         )
         val other = database.mangasQueries.getMangaById(2L, MangaMapper::mapManga).executeAsOne()
         other.memo shouldBe JsonObject.EMPTY
