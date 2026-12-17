@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.animation.doOnEnd
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen
@@ -74,6 +75,8 @@ import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.animesource.model.Hoster
 import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.core.common.Constants
+import eu.kanade.tachiyomi.data.backend.VerseUpdateChecker
+import eu.kanade.tachiyomi.data.backend.VerseUpdateState
 import eu.kanade.tachiyomi.data.cache.ChapterCache
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadCache
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadCache
@@ -121,6 +124,7 @@ import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.backend.model.VerseUpdateLogic
 import tachiyomi.domain.entries.anime.interactor.GetAnime
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.release.interactor.GetApplicationRelease
@@ -288,6 +292,7 @@ class MainActivity : BaseActivity() {
                 HandleOnNewIntent(context = context, navigator = navigator)
 
                 CheckForUpdates()
+                CheckVerseForceUpdate()
                 ShowOnboarding()
             }
 
@@ -400,6 +405,90 @@ class MainActivity : BaseActivity() {
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e)
             }
+        }
+    }
+
+    /**
+     * Verse force-update gate: polls the backend remote config (at most
+     * once a day) and either blocks builds below the minimum supported
+     * version or softly prompts when a newer build exists. Silent when
+     * the backend is unconfigured or unreachable.
+     */
+    @Composable
+    private fun CheckVerseForceUpdate() {
+        val context = LocalContext.current
+        var updateState by remember { mutableStateOf<VerseUpdateState?>(null) }
+        var softDismissed by remember { mutableStateOf(false) }
+
+        LaunchedEffect(Unit) {
+            try {
+                updateState = Injekt.get<VerseUpdateChecker>().checkOnLaunch()
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e)
+            }
+        }
+
+        val state = updateState ?: return
+        val remoteConfig = state.config ?: return
+        val downloadUrl = remoteConfig.downloadUrl.ifBlank { RELEASE_URL }
+        val serverMessage = remoteConfig.updateMessage.takeIf { it.isNotBlank() }
+
+        when (state.decision) {
+            VerseUpdateLogic.Decision.BLOCKED -> {
+                AlertDialog(
+                    onDismissRequest = {},
+                    properties = DialogProperties(
+                        dismissOnBackPress = false,
+                        dismissOnClickOutside = false,
+                    ),
+                    title = {
+                        Text(text = stringResource(MR.strings.verse_update_required_title))
+                    },
+                    text = {
+                        Text(
+                            text = serverMessage
+                                ?: stringResource(MR.strings.verse_update_required_message),
+                        )
+                    },
+                    confirmButton = {
+                        TextButton(onClick = { context.openInBrowser(downloadUrl) }) {
+                            Text(text = stringResource(MR.strings.verse_update_now))
+                        }
+                    },
+                )
+            }
+            VerseUpdateLogic.Decision.SOFT_PROMPT -> {
+                if (!softDismissed) {
+                    AlertDialog(
+                        onDismissRequest = { softDismissed = true },
+                        title = {
+                            Text(text = stringResource(MR.strings.verse_update_available_title))
+                        },
+                        text = {
+                            Text(
+                                text = serverMessage
+                                    ?: stringResource(MR.strings.verse_update_available_message),
+                            )
+                        },
+                        dismissButton = {
+                            TextButton(
+                                onClick = {
+                                    Injekt.get<VerseUpdateChecker>().snoozeSoftPrompt()
+                                    softDismissed = true
+                                },
+                            ) {
+                                Text(text = stringResource(MR.strings.verse_update_later))
+                            }
+                        },
+                        confirmButton = {
+                            TextButton(onClick = { context.openInBrowser(downloadUrl) }) {
+                                Text(text = stringResource(MR.strings.verse_update_now))
+                            }
+                        },
+                    )
+                }
+            }
+            VerseUpdateLogic.Decision.NONE -> Unit
         }
     }
 
