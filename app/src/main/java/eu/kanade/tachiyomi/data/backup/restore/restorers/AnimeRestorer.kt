@@ -153,6 +153,7 @@ class AnimeRestorer(
                 backgroundUrl = anime.backgroundUrl,
                 backgroundLastModified = anime.backgroundLastModified,
                 memo = anime.memo.let(MemoColumnAdapter::encode),
+                anilistId = anime.anilistId,
             )
         }
         return anime
@@ -304,6 +305,7 @@ class AnimeRestorer(
                 backgroundUrl = anime.backgroundUrl,
                 backgroundLastModified = anime.backgroundLastModified,
                 memo = anime.memo,
+                anilistId = anime.anilistId,
             )
             animesQueries.selectLastInsertedRowId()
         }

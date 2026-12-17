@@ -129,6 +129,8 @@ class MangaRestorer(
                 updateStrategy = manga.updateStrategy.let(MangaUpdateStrategyColumnAdapter::encode),
                 version = manga.version,
                 isSyncing = 1,
+                memo = manga.memo,
+                anilistId = manga.anilistId,
             )
         }
         return manga
@@ -205,6 +207,7 @@ class MangaRestorer(
                     chapter.dateFetch,
                     chapter.dateUpload,
                     chapter.version,
+                    chapter.memo,
                 )
             }
         }
@@ -228,6 +231,7 @@ class MangaRestorer(
                     chapterId = chapter.id,
                     version = chapter.version,
                     isSyncing = 0,
+                    memo = chapter.memo,
                 )
             }
         }
@@ -261,6 +265,8 @@ class MangaRestorer(
                 dateAdded = manga.dateAdded,
                 updateStrategy = manga.updateStrategy,
                 version = manga.version,
+                memo = manga.memo,
+                anilistId = manga.anilistId,
             )
             mangasQueries.selectLastInsertedRowId()
         }

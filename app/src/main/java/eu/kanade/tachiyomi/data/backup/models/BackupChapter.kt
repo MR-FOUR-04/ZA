@@ -1,6 +1,8 @@
 package eu.kanade.tachiyomi.data.backup.models
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.protobuf.ProtoNumber
 import tachiyomi.domain.items.chapter.model.Chapter
 
@@ -22,6 +24,8 @@ data class BackupChapter(
     @ProtoNumber(10) var sourceOrder: Long = 0,
     @ProtoNumber(11) var lastModifiedAt: Long = 0,
     @ProtoNumber(12) var version: Long = 0,
+    // Verse: chapter memo (lib 1.6), stored as a JSON string
+    @ProtoNumber(13) var memo: String? = null,
 ) {
     fun toChapterImpl(): Chapter {
         return Chapter.create().copy(
@@ -37,6 +41,9 @@ data class BackupChapter(
             sourceOrder = this@BackupChapter.sourceOrder,
             lastModifiedAt = this@BackupChapter.lastModifiedAt,
             version = this@BackupChapter.version,
+            memo = this@BackupChapter.memo
+                ?.let { runCatching { Json.parseToJsonElement(it) as? JsonObject }.getOrNull() }
+                ?: JsonObject(emptyMap()),
         )
     }
 }
@@ -57,6 +64,7 @@ val backupChapterMapper = {
         lastModifiedAt: Long,
         version: Long,
         _: Long,
+        memo: JsonObject,
     ->
     BackupChapter(
         url = url,
@@ -71,5 +79,6 @@ val backupChapterMapper = {
         sourceOrder = source_order,
         lastModifiedAt = lastModifiedAt,
         version = version,
+        memo = memo.takeIf { it.isNotEmpty() }?.toString(),
     )
 }

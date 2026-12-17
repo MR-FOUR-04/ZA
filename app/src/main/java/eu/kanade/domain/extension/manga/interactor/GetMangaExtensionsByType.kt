@@ -40,8 +40,9 @@ class GetMangaExtensionsByType(
             val available = _available
                 .filter { extension ->
                     _installed.none {
+                        val installedStore = it.store
                         it.pkgName == extension.pkgName &&
-                            (it.store == null || it.store.signingKey == extension.store.signingKey)
+                            (installedStore == null || installedStore.signingKey == extension.store.signingKey)
                     } &&
                         _untrusted.none { it.pkgName == extension.pkgName } &&
                         extension.contentWarning in enabledWarnings
