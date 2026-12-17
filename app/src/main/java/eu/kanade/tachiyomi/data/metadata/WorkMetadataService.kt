@@ -312,7 +312,8 @@ private data class AniListMedia(
         title?.english,
         title?.romaji,
         title?.native,
-    ) + synonyms.orEmpty()
+    ) +
+        synonyms.orEmpty()
 
     fun preferredTitle(): String = title?.english ?: title?.romaji ?: title?.native ?: ""
 

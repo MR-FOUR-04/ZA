@@ -98,7 +98,8 @@ class BackupRestorer(
             restoreAmount += 1
         }
         if (options.extensionStores) {
-            restoreAmount += backup.backupAnimeExtensionStores.size + backup.backupMangaExtensionRepo.size +
+            restoreAmount += backup.backupAnimeExtensionStores.size +
+                backup.backupMangaExtensionRepo.size +
                 backup.backupMangaExtensionStores.size
         }
         if (options.customButtons) {
