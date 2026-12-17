@@ -1,80 +1,73 @@
+// Adapted from https://github.com/mihonapp/mihon
+// Copyright Mihon contributors, Apache License 2.0
+
 package eu.kanade.tachiyomi.source
 
 import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.source.model.MangasPage
+import eu.kanade.tachiyomi.util.awaitSingle
 import rx.Observable
-import tachiyomi.core.common.util.lang.awaitSingle
 
+/**
+ * RxJava-era catalogue API, kept as a compatibility shim: the suspend
+ * catalogue methods delegate to the Rx `fetch*` methods, while
+ * `getMangaUpdate` and `getPageList` are inherited from [MangaSource]
+ * (which routes through the suspend `getMangaDetails`/`getChapterList`
+ * defaults, themselves backed by the Rx methods). Rx-only sources
+ * therefore satisfy the full [Source] API unchanged.
+ */
+@Deprecated("Use Source interface directly", ReplaceWith("Source"))
 interface CatalogueSource : MangaSource {
 
     /**
      * An ISO 639-1 compliant language code (two letters in lower case).
      */
+    @Deprecated("Use the language API instead", ReplaceWith("language"))
     override val lang: String
 
-    /**
-     * Whether the source has support for latest updates.
-     */
-    val supportsLatest: Boolean
+    @Suppress("DEPRECATION")
+    override suspend fun getPopularManga(page: Int): MangasPage = fetchPopularManga(page).awaitSingle()
+
+    @Suppress("DEPRECATION")
+    override suspend fun getLatestUpdates(page: Int): MangasPage = fetchLatestUpdates(page).awaitSingle()
+
+    @Suppress("DEPRECATION")
+    override suspend fun getSearchManga(
+        page: Int,
+        query: String,
+        filters: FilterList,
+    ): MangasPage = fetchSearchManga(page, query, filters).awaitSingle()
 
     /**
-     * Get a page with a list of manga.
+     * Returns an observable containing a page with a list of manga.
      *
-     * @since extensions-lib 1.5
      * @param page the page number to retrieve.
      */
-    @Suppress("DEPRECATION")
-    suspend fun getPopularManga(page: Int): MangasPage {
-        return fetchPopularManga(page).awaitSingle()
-    }
+    @Deprecated("Use the suspend API instead", ReplaceWith("getPopularManga"))
+    fun fetchPopularManga(page: Int): Observable<MangasPage> =
+        throw IllegalStateException("Not used")
 
     /**
-     * Get a page with a list of manga.
+     * Returns an observable containing a page with a list of manga.
      *
-     * @since extensions-lib 1.5
      * @param page the page number to retrieve.
      * @param query the search query.
      * @param filters the list of filters to apply.
      */
-    @Suppress("DEPRECATION")
-    suspend fun getSearchManga(page: Int, query: String, filters: FilterList): MangasPage {
-        return fetchSearchManga(page, query, filters).awaitSingle()
-    }
+    @Deprecated("Use the suspend API instead", ReplaceWith("getSearchManga"))
+    fun fetchSearchManga(
+        page: Int,
+        query: String,
+        filters: FilterList,
+    ): Observable<MangasPage> =
+        throw IllegalStateException("Not used")
 
     /**
-     * Get a page with a list of latest manga updates.
+     * Returns an observable containing a page with a list of latest manga updates.
      *
-     * @since extensions-lib 1.5
      * @param page the page number to retrieve.
      */
-    @Suppress("DEPRECATION")
-    suspend fun getLatestUpdates(page: Int): MangasPage {
-        return fetchLatestUpdates(page).awaitSingle()
-    }
-
-    /**
-     * Returns the list of filters for the source.
-     */
-    fun getFilterList(): FilterList
-
-    @Deprecated(
-        "Use the non-RxJava API instead",
-        ReplaceWith("getPopularManga"),
-    )
-    fun fetchPopularManga(page: Int): Observable<MangasPage> =
-        throw IllegalStateException("Not used")
-
-    @Deprecated(
-        "Use the non-RxJava API instead",
-        ReplaceWith("getSearchManga"),
-    )
-    fun fetchSearchManga(page: Int, query: String, filters: FilterList): Observable<MangasPage> =
-        throw IllegalStateException("Not used")
-
-    @Deprecated(
-        "Use the non-RxJava API instead",
-        ReplaceWith("getLatestUpdates"),
-    )
+    @Deprecated("Use the suspend API instead", ReplaceWith("getLatestUpdates"))
     fun fetchLatestUpdates(page: Int): Observable<MangasPage> =
         throw IllegalStateException("Not used")
 }
