@@ -51,4 +51,8 @@ fetch "presentation-widget/src/main/res/drawable-nodpi/updates_grid_widget_previ
 
 fetch "app/src/main/baseline-prof.txt" "608cfcf26e79d43b6616e7fd027864877a977448e1bc72961216fea90fb1836b"
 
+# The text-only publishing route drops the executable bit on gradlew;
+# restore it so ./gradlew can run in CI.
+chmod +x gradlew
+
 echo "All 31 fetched assets verified."
