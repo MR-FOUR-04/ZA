@@ -57,7 +57,8 @@ class ExtensionStoreMigrationTest {
             0,
         )
 
-        Database.Schema.migrate(driver, 32, 33)
+        // SQLDelight: N.sqm migrates version N to N+1, so 33.sqm runs on migrate(33, 34).
+        Database.Schema.migrate(driver, 33, 34)
 
         val database = testDatabase(driver)
         val stores = database.extension_storeQueries.getAll().executeAsList()

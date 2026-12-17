@@ -50,7 +50,8 @@ class MemoMigrationTest {
         driver.execute(null, "INSERT INTO mangas VALUES (1, 7, '/m/1', 'Work', 0)", 0)
         driver.execute(null, "INSERT INTO chapters VALUES (1, 1, '/c/1', 'Chapter 1', 0)", 0)
 
-        Database.Schema.migrate(driver, 33, 34)
+        // SQLDelight: N.sqm migrates version N to N+1, so 34.sqm runs on migrate(34, 35).
+        Database.Schema.migrate(driver, 34, 35)
 
         val mangaMemo = driver.executeQuery(
             null,
