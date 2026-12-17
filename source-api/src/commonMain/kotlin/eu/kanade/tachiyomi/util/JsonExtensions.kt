@@ -16,7 +16,7 @@ import uy.kohesive.injekt.api.get
  *
  * @since extensions-lib 16
  */
-val defaultJson: Json = Injekt.get<Json>()
+val defaultJson: Json by lazy { Injekt.get<Json>() }
 
 @PublishedApi
 internal val emptyJsonObject = JsonObject(emptyMap())
