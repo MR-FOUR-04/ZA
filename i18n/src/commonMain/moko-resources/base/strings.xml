@@ -381,6 +381,51 @@
     <string name="extensionStoresScreen.deleteStore.title">Remove extension store</string>
     <string name="extensionStoresScreen.deleteStore.body">Do you wish to remove the extension store \"%1$s\" (%2$s)?</string>
 
+    <!-- Community stores -->
+    <string name="communityStores.title">Community stores</string>
+    <string name="communityStores.settingsSubtitle">Optional third-party repositories you enable yourself</string>
+    <string name="communityStores.intro">Verse ships with only safe, legal stores enabled. The community stores below are third-party repositories: nothing is added until you tap Enable, and Verse does not host or endorse their content.</string>
+    <string name="communityStores.sectionAnime">Anime</string>
+    <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
+    <string name="communityStores.enableAll">Enable all</string>
+    <string name="communityStores.enable">Enable</string>
+    <string name="communityStores.enabled">Enabled</string>
+    <string name="communityStores.languages">Languages: %1$s</string>
+    <string name="communityStores.arabicVerified">Arabic sources included</string>
+    <string name="communityStores.origin">Origin: %1$s</string>
+    <string name="communityStores.fingerprint">Signing key: %1$s</string>
+    <string name="communityStores.tierSafe">Safe</string>
+    <string name="communityStores.tierMixed">Mixed</string>
+    <string name="communityStores.tierMixed18">Mixed +18</string>
+    <string name="communityStores.thirdPartyWarning">Third-party repository, added by your choice. Verse does not host or endorse its content.</string>
+    <string name="communityStores.selfHostedNote">Self-hosted: this connects to a server and library that you run yourself. There is no public catalog.</string>
+    <string name="communityStores.upgradeNote">This store needs the upcoming store-format upgrade before its extensions can run. You can add it now; its content arrives with the upgrade.</string>
+    <string name="communityStores.openMangaRepos">Open manga extension repos</string>
+    <string name="communityStores.enableAllDialogTitle">Enable all community stores?</string>
+    <string name="communityStores.enableAllDialogBodyAnime">This adds every anime community store below as a third-party repository, by your own choice.</string>
+    <string name="communityStores.enableAllDialogBodyManga">This adds every manga community store below as a third-party repository, by your own choice.</string>
+    <string name="communityStores.enableAllDialogBodyNsfw">Adult (+18) sources stay hidden unless you turn on the NSFW sources preference in Browse settings.</string>
+    <string name="communityStores.enableAllDialogBodyResponsibility">Verse is not responsible for third-party content, availability, or safety. You can remove any store at any time.</string>
+    <string name="communityStores.enableAllConfirm">Enable all</string>
+    <string name="communityStores.summaryTitle">Community stores</string>
+    <string name="communityStores.summarySuccess">%1$s — enabled</string>
+    <string name="communityStores.summaryFailed">%1$s — could not be added</string>
+    <string name="communityStores.errorNetwork">Could not be added: %1$s</string>
+    <string name="communityStores.errorInvalidUrl">Could not be added: the repository could not be verified.</string>
+    <string name="communityStores.errorDuplicateFingerprint">Could not be added: another repository already uses this signing key.</string>
+    <string name="communityStores.errorNeedsUpgrade">Not added yet: this store needs the upcoming store-format upgrade first.</string>
+    <string name="communityStores.descGeneric">Third-party extension repository.</string>
+    <string name="communityStores.descYuzonoAnime">The largest anime catalog, with the strongest Arabic source coverage plus English and global sources.</string>
+    <string name="communityStores.descSecozzi">Watch from your own Jellyfin, Stremio, or Torbox library. Enabled by default because it only serves media you host yourself.</string>
+    <string name="communityStores.descSalmanbappi">Broad English, Hindi, and Bangla anime catalog with fast rebuilds.</string>
+    <string name="communityStores.descProjectNox">Portuguese-strong global anime catalog that also carries Arabic sources, synced with upstream fixes.</string>
+    <string name="communityStores.descAmrkmn">Resilience mirror of the Yuzono anime store, re-synced every few hours. Use it if the main store is unreachable.</string>
+    <string name="communityStores.descKeiyoushi">The largest manga, manhwa, and manhua catalog, including Arabic sources and per-extension content ratings.</string>
+    <string name="communityStores.descBilalmesk">Eight focused Arabic manga sources, maintained for Arabic readers.</string>
+    <string name="communityStores.descKavita">Read the manga library on your own Kavita server. You need a Kavita server and its OPDS address; Verse provides no catalog here.</string>
+    <string name="communityStores.descMhrepo">Modern-format alternative manga store with signed extension builds.</string>
+    <string name="communityStores.descNyora">One on-device extension bundling hundreds of manga sources that run locally on your phone.</string>
+
     <!-- Reader section -->
     <string name="pref_fullscreen">Fullscreen</string>
     <string name="pref_show_navigation_mode">Show tap zones overlay</string>

@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import logcat.LogPriority
 import mihon.data.extension.anime.service.AnimeExtensionStoreService
+import mihon.domain.communitystore.CommunityStoreCatalog
 import mihon.domain.extension.anime.model.AnimeExtensionStore
 import mihon.domain.extension.anime.repository.AnimeExtensionStoreRepository
 import tachiyomi.core.common.util.system.logcat
@@ -28,11 +29,14 @@ class AnimeExtensionStoreRepositoryImpl(
             try {
                 val existingStores = handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }
                 if (existingStores.isEmpty()) {
-                    // Verified reachable on 2026-12-17. Kohi-den was dropped:
-                    // kohiden.xyz no longer serves its index.
+                    // Verse ships clean: only the legal self-hosted store is enabled
+                    // by default. Community catalogs (Yuzono, SalmanBappi, ...) are
+                    // never pre-seeded; the user adds them explicitly from the
+                    // community-store directory. Secozzi verified live 2026-12-17:
+                    // repo.json carries index_v2 -> index.pb, which
+                    // AnimeExtensionStoreService.fetch follows from the legacy URL.
                     val defaultAnimeRepos = listOf(
-                        "https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json",
-                        "https://raw.githubusercontent.com/salmanbappi/extensions-repo/main/index.min.json",
+                        CommunityStoreCatalog.secozzi.storeUrl,
                     )
                     defaultAnimeRepos.forEach { repoUrl ->
                         insert(repoUrl).onFailure {
