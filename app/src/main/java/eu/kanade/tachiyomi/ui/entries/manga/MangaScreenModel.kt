@@ -85,8 +85,8 @@ import tachiyomi.domain.items.chapter.service.calculateChapterGap
 import tachiyomi.domain.items.chapter.service.getChapterSort
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.manga.service.MangaSourceManager
-import tachiyomi.domain.work.model.WorkMetadata
 import tachiyomi.domain.track.manga.interactor.GetMangaTracks
+import tachiyomi.domain.work.model.WorkMetadata
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.source.local.entries.manga.isLocal
@@ -299,6 +299,7 @@ class MangaScreenModel(
     /**
      * Fetch manga information from source.
      */
+
     /**
      * Single lib 1.6 update call for details and/or chapters. Legacy sources keep
      * independent failure domains via the shim; a source whose single request
