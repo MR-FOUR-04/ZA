@@ -26,6 +26,7 @@ import eu.kanade.tachiyomi.util.PkceUtil
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.serialization.json.Json
+import mihon.domain.extension.manga.model.MangaContentTier
 import okhttp3.FormBody
 import okhttp3.Headers
 import okhttp3.OkHttpClient
@@ -86,7 +87,7 @@ class MyAnimeListApi(
                 // MAL API throws a 400 when the query is over 64 characters...
                 .appendQueryParameter("q", query.take(64))
                 // Clean by default; follows the user's NSFW opt-in preference.
-                .appendQueryParameter("nsfw", sourcePreferences.showNsfwSource().get().toString())
+                .appendQueryParameter("nsfw", (sourcePreferences.mangaContentTier() == MangaContentTier.ALL).toString())
                 .build()
             with(json) {
                 authClient.newCall(GET(url.toString()))
@@ -106,7 +107,7 @@ class MyAnimeListApi(
                 // MAL API throws a 400 when the query is over 64 characters...
                 .appendQueryParameter("q", query.take(64))
                 // Clean by default; follows the user's NSFW opt-in preference.
-                .appendQueryParameter("nsfw", sourcePreferences.showNsfwSource().get().toString())
+                .appendQueryParameter("nsfw", (sourcePreferences.mangaContentTier() == MangaContentTier.ALL).toString())
                 .build()
             with(json) {
                 authClient.newCall(GET(url.toString()))

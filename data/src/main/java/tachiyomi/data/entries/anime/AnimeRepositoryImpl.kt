@@ -132,6 +132,7 @@ class AnimeRepositoryImpl(
                 seasonNumber = anime.seasonNumber,
                 seasonSourceOrder = anime.seasonSourceOrder,
                 memo = anime.memo,
+                anilistId = anime.anilistId,
             )
             animesQueries.selectLastInsertedRowId()
         }
@@ -219,6 +220,7 @@ class AnimeRepositoryImpl(
                     seasonNumber = value.seasonNumber,
                     seasonSourceOrder = value.seasonSourceOrder,
                     memo = value.memo?.let(MemoColumnAdapter::encode),
+                    anilistId = value.anilistId,
                 )
             }
         }

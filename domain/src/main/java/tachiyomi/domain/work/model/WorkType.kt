@@ -1,0 +1,39 @@
+package tachiyomi.domain.work.model
+
+/**
+ * Kind of a work shown across Verse's unified surfaces (phase 7). The app
+ * does not split into separate manhwa/anime/manga worlds; works carry their
+ * type as a badge instead.
+ */
+enum class WorkType {
+    ANIME,
+    MANGA,
+    MANHWA,
+    MANHUA,
+    NOVEL,
+    OTHER,
+    ;
+
+    companion object {
+        /**
+         * Maps AniList media fields to a work type. AniList `type` is ANIME
+         * or MANGA; manga is refined by format/country: KR → manhwa,
+         * CN/TW → manhua, NOVEL format → novel, everything else manga.
+         */
+        fun fromAniList(type: String?, format: String?, countryOfOrigin: String?): WorkType {
+            return when (type?.uppercase()) {
+                "ANIME" -> ANIME
+                "MANGA" -> when {
+                    format?.uppercase() == "NOVEL" -> NOVEL
+                    countryOfOrigin?.uppercase() == "KR" -> MANHWA
+                    countryOfOrigin?.uppercase() in setOf("CN", "TW") -> MANHUA
+                    else -> MANGA
+                }
+                else -> OTHER
+            }
+        }
+
+        /** Fallback when no metadata match exists: the source kind decides. */
+        fun fromSourceKind(isAnime: Boolean): WorkType = if (isAnime) ANIME else MANGA
+    }
+}

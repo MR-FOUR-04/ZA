@@ -5,8 +5,27 @@ import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 import tachiyomi.data.Database
+import tachiyomi.data.DateColumnAdapter
+import tachiyomi.data.MangaUpdateStrategyColumnAdapter
+import tachiyomi.data.MemoColumnAdapter
+import tachiyomi.data.StringListColumnAdapter
 
 class ExtensionStoreMigrationTest {
+
+    private fun testDatabase(driver: JdbcSqliteDriver): Database = Database(
+        driver = driver,
+        historyAdapter = data.History.Adapter(
+            last_readAdapter = DateColumnAdapter,
+        ),
+        mangasAdapter = data.Mangas.Adapter(
+            genreAdapter = StringListColumnAdapter,
+            update_strategyAdapter = MangaUpdateStrategyColumnAdapter,
+            memoAdapter = MemoColumnAdapter,
+        ),
+        chaptersAdapter = data.Chapters.Adapter(
+            memoAdapter = MemoColumnAdapter,
+        ),
+    )
 
     @Test
     fun `migration 33 converts legacy repos to legacy stores`() {
@@ -40,7 +59,7 @@ class ExtensionStoreMigrationTest {
 
         Database.Schema.migrate(driver, 32, 33)
 
-        val database = Database(driver)
+        val database = testDatabase(driver)
         val stores = database.extension_storeQueries.getAll().executeAsList()
         stores shouldHaveSize 2
 
@@ -71,7 +90,7 @@ class ExtensionStoreMigrationTest {
     fun `fresh schema creates an empty store table that accepts upserts`() {
         val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
         Database.Schema.create(driver)
-        val database = Database(driver)
+        val database = testDatabase(driver)
 
         database.extension_storeQueries.getAll().executeAsList() shouldHaveSize 0
         database.extension_storeQueries.upsert(

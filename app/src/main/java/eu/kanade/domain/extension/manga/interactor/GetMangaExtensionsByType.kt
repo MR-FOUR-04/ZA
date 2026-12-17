@@ -15,11 +15,11 @@ class GetMangaExtensionsByType(
     fun subscribe(): Flow<MangaExtensions> {
         return combine(
             preferences.enabledLanguages().changes(),
-            preferences.showNsfwSource().changes(),
+            preferences.mangaContentTierChanges(),
             extensionManager.installedExtensionsFlow,
             extensionManager.untrustedExtensionsFlow,
             extensionManager.availableExtensionsFlow,
-        ) { enabledLanguages, _showNsfwSources, _installed, _untrusted, _available ->
+        ) { enabledLanguages, contentTier, _installed, _untrusted, _available ->
             // Installed extensions always stay visible so users can manage or
             // uninstall what they chose to install. Only discovery is filtered.
             val (updates, installed) = _installed
@@ -33,10 +33,10 @@ class GetMangaExtensionsByType(
                 .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
 
             // Discovery shows SAFE only by default; MIXED/NSFW follow the
-            // NSFW opt-in. An available entry is hidden when the same
+            // user's content tier. An available entry is hidden when the same
             // package is installed from the same signing store (a copy from
             // another store stays installable, matching Mihon).
-            val enabledWarnings = preferences.enabledMangaContentWarnings()
+            val enabledWarnings = contentTier.enabledWarnings()
             val available = _available
                 .filter { extension ->
                     _installed.none {

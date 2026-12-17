@@ -16,6 +16,7 @@ import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresScreen
 import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
 import eu.kanade.tachiyomi.util.system.AuthenticatorUtil.authenticate
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import mihon.domain.extension.anime.interactor.GetAnimeExtensionStoreCountAsFlow
 import mihon.domain.extension.manga.interactor.GetMangaExtensionStoreCountAsFlow
 import tachiyomi.core.common.i18n.stringResource
@@ -90,9 +91,28 @@ object SettingsBrowseScreen : SearchableSettings {
             Preference.PreferenceGroup(
                 title = stringResource(MR.strings.pref_category_nsfw_content),
                 preferenceItems = persistentListOf(
+                    Preference.PreferenceItem.ListPreference(
+                        preference = sourcePreferences.mangaContentTierPreference(),
+                        entries = persistentMapOf(
+                            0 to stringResource(MR.strings.pref_manga_content_tier_safe_only),
+                            1 to stringResource(MR.strings.pref_manga_content_tier_safe_mixed),
+                            2 to stringResource(MR.strings.pref_manga_content_tier_all),
+                        ),
+                        title = stringResource(MR.strings.pref_manga_content_tier),
+                        onValueChanged = { newTier ->
+                            // Raising the tier keeps the old toggle's biometric gate.
+                            if (newTier > sourcePreferences.mangaContentTier().ordinal) {
+                                (context as FragmentActivity).authenticate(
+                                    title = context.stringResource(MR.strings.pref_category_nsfw_content),
+                                )
+                            } else {
+                                true
+                            }
+                        },
+                    ),
                     Preference.PreferenceItem.SwitchPreference(
                         preference = sourcePreferences.showNsfwSource(),
-                        title = stringResource(MR.strings.pref_show_nsfw_source),
+                        title = stringResource(MR.strings.pref_show_nsfw_anime_source),
                         onValueChanged = {
                             (context as FragmentActivity).authenticate(
                                 title = context.stringResource(MR.strings.pref_category_nsfw_content),

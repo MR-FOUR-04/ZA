@@ -1,0 +1,2 @@
+-- Verse phase 7: store the matched AniList media id for work identity.
+ALTER TABLE mangas ADD COLUMN anilist_id INTEGER;

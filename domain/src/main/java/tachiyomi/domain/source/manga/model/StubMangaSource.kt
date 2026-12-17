@@ -4,6 +4,7 @@ import eu.kanade.tachiyomi.source.MangaSource
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
+import eu.kanade.tachiyomi.source.model.SMangaUpdate
 
 @Suppress("OverridingDeprecatedMember")
 class StubMangaSource(
@@ -22,6 +23,13 @@ class StubMangaSource(
 
     override suspend fun getPageList(chapter: SChapter): List<Page> =
         throw SourceNotInstalledException()
+
+    override suspend fun getMangaUpdate(
+        manga: SManga,
+        chapters: List<SChapter>,
+        fetchDetails: Boolean,
+        fetchChapters: Boolean,
+    ): SMangaUpdate = throw SourceNotInstalledException()
 
     override fun toString(): String =
         if (!isInvalid) "$name (${lang.uppercase()})" else id.toString()

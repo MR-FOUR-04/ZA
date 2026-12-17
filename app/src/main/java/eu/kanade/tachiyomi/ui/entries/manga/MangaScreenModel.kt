@@ -23,6 +23,7 @@ import eu.kanade.domain.entries.manga.model.toSManga
 import eu.kanade.domain.items.chapter.interactor.GetAvailableScanlators
 import eu.kanade.domain.items.chapter.interactor.SetReadStatus
 import eu.kanade.domain.items.chapter.interactor.SyncChaptersWithSource
+import eu.kanade.domain.items.chapter.model.toSChapter
 import eu.kanade.domain.track.manga.interactor.AddMangaTracks
 import eu.kanade.domain.track.manga.interactor.RefreshMangaTracks
 import eu.kanade.domain.track.manga.interactor.TrackChapter
@@ -34,6 +35,7 @@ import eu.kanade.presentation.util.formattedMessage
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadCache
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadManager
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
+import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
 import eu.kanade.tachiyomi.data.track.EnhancedMangaTracker
 import eu.kanade.tachiyomi.data.track.TrackerManager
 import eu.kanade.tachiyomi.network.HttpException
@@ -44,10 +46,9 @@ import eu.kanade.tachiyomi.util.removeCovers
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -73,6 +74,7 @@ import tachiyomi.domain.entries.manga.interactor.GetDuplicateLibraryManga
 import tachiyomi.domain.entries.manga.interactor.GetMangaWithChapters
 import tachiyomi.domain.entries.manga.interactor.SetMangaChapterFlags
 import tachiyomi.domain.entries.manga.model.Manga
+import tachiyomi.domain.entries.manga.model.MangaUpdate
 import tachiyomi.domain.entries.manga.repository.MangaRepository
 import tachiyomi.domain.items.chapter.interactor.SetMangaDefaultChapterFlags
 import tachiyomi.domain.items.chapter.interactor.UpdateChapter
@@ -83,6 +85,7 @@ import tachiyomi.domain.items.chapter.service.calculateChapterGap
 import tachiyomi.domain.items.chapter.service.getChapterSort
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.model.WorkMetadata
 import tachiyomi.domain.track.manga.interactor.GetMangaTracks
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
@@ -120,6 +123,7 @@ class MangaScreenModel(
     private val setMangaCategories: SetMangaCategories = Injekt.get(),
     private val mangaRepository: MangaRepository = Injekt.get(),
     private val filterChaptersForDownload: FilterChaptersForDownload = Injekt.get(),
+    private val workMetadataService: WorkMetadataService = Injekt.get(),
     val snackbarHostState: SnackbarHostState = SnackbarHostState(),
 ) : StateScreenModel<MangaScreenModel.State>(State.Loading) {
 
@@ -211,6 +215,7 @@ class MangaScreenModel(
         }
 
         observeDownloads()
+        loadWorkMetadata()
 
         screenModelScope.launchIO {
             val manga = getMangaAndChapters.awaitManga(mangaId)
@@ -242,12 +247,11 @@ class MangaScreenModel(
             observeTrackers()
 
             // Fetch info-chapters when needed
-            if (screenModelScope.isActive) {
-                val fetchFromSourceTasks = listOf(
-                    async { if (needRefreshInfo) fetchMangaFromSource() },
-                    async { if (needRefreshChapter) fetchChaptersFromSource() },
+            if (screenModelScope.isActive && (needRefreshInfo || needRefreshChapter)) {
+                fetchFromSource(
+                    fetchDetails = needRefreshInfo,
+                    fetchChapters = needRefreshChapter,
                 )
-                fetchFromSourceTasks.awaitAll()
             }
 
             // Initial loading finished
@@ -255,14 +259,37 @@ class MangaScreenModel(
         }
     }
 
+    /**
+     * Resolves franchise metadata (characters + related works) in the
+     * background. Failures leave the sections hidden; a confident AniList
+     * match is stored on the entry for future opens.
+     */
+    private fun loadWorkMetadata() {
+        screenModelScope.launchIO {
+            val manga = getMangaAndChapters.awaitManga(mangaId)
+            val metadata = workMetadataService.getMetadata(
+                title = manga.title,
+                isAnime = false,
+                anilistId = manga.anilistId,
+            ) ?: return@launchIO
+            // A cache hit can resolve before the initial Success state lands.
+            state.first { it is State.Success }
+            updateSuccessState { it.copy(metadata = metadata) }
+            val matchedId = metadata.anilistId
+            if (matchedId != null && matchedId != manga.anilistId) {
+                updateManga.await(MangaUpdate(id = manga.id, anilistId = matchedId))
+            }
+        }
+    }
+
     fun fetchAllFromSource(manualFetch: Boolean = true) {
         screenModelScope.launch {
             updateSuccessState { it.copy(isRefreshingData = true) }
-            val fetchFromSourceTasks = listOf(
-                async { fetchMangaFromSource(manualFetch) },
-                async { fetchChaptersFromSource(manualFetch) },
+            fetchFromSource(
+                fetchDetails = true,
+                fetchChapters = true,
+                manualFetch = manualFetch,
             )
-            fetchFromSourceTasks.awaitAll()
             updateSuccessState { it.copy(isRefreshingData = false) }
         }
     }
@@ -272,22 +299,89 @@ class MangaScreenModel(
     /**
      * Fetch manga information from source.
      */
-    private suspend fun fetchMangaFromSource(manualFetch: Boolean = false) {
+    /**
+     * Single lib 1.6 update call for details and/or chapters. Legacy sources keep
+     * independent failure domains via the shim; a source whose single request
+     * fails reports once, through the chapters error path when chapters were
+     * requested (it also refreshes state), otherwise the details path.
+     */
+    private suspend fun fetchFromSource(
+        fetchDetails: Boolean,
+        fetchChapters: Boolean,
+        manualFetch: Boolean = false,
+    ) {
         val state = successState ?: return
-        try {
+        val update = try {
             withIOContext {
-                val networkManga = state.source.getMangaDetails(state.manga.toSManga())
-                updateManga.awaitUpdateFromSource(state.manga, networkManga, manualFetch)
+                state.source.getMangaUpdate(
+                    state.manga.toSManga(),
+                    getMangaAndChapters.awaitChapters(mangaId).map { it.toSChapter() },
+                    fetchDetails = fetchDetails,
+                    fetchChapters = fetchChapters,
+                )
             }
         } catch (e: Throwable) {
-            // Ignore early hints "errors" that aren't handled by OkHttp
-            if (e is HttpException && e.code == 103) return
+            if (fetchChapters) {
+                onFetchChaptersError(e)
+            } else {
+                onFetchMangaError(e)
+            }
+            return
+        }
 
-            logcat(LogPriority.ERROR, e)
-            screenModelScope.launch {
-                snackbarHostState.showSnackbar(message = with(context) { e.formattedMessage })
+        if (fetchDetails) {
+            try {
+                withIOContext {
+                    updateManga.awaitUpdateFromSource(state.manga, update.manga(), manualFetch)
+                }
+            } catch (e: Throwable) {
+                onFetchMangaError(e)
             }
         }
+
+        if (fetchChapters) {
+            try {
+                withIOContext {
+                    val newChapters = syncChaptersWithSource.await(
+                        update.chapters(),
+                        state.manga,
+                        state.source,
+                        manualFetch,
+                    )
+
+                    if (manualFetch) {
+                        downloadNewChapters(newChapters)
+                    }
+                }
+            } catch (e: Throwable) {
+                onFetchChaptersError(e)
+            }
+        }
+    }
+
+    private fun onFetchMangaError(e: Throwable) {
+        // Ignore early hints "errors" that aren't handled by OkHttp
+        if (e is HttpException && e.code == 103) return
+
+        logcat(LogPriority.ERROR, e)
+        screenModelScope.launch {
+            snackbarHostState.showSnackbar(message = with(context) { e.formattedMessage })
+        }
+    }
+
+    private suspend fun onFetchChaptersError(e: Throwable) {
+        val message = if (e is NoChaptersException) {
+            context.stringResource(MR.strings.no_chapters_error)
+        } else {
+            logcat(LogPriority.ERROR, e)
+            with(context) { e.formattedMessage }
+        }
+
+        screenModelScope.launch {
+            snackbarHostState.showSnackbar(message = message)
+        }
+        val newManga = mangaRepository.getMangaById(mangaId)
+        updateSuccessState { it.copy(manga = newManga, isRefreshingData = false) }
     }
 
     fun toggleFavorite() {
@@ -560,42 +654,6 @@ class MangaScreenModel(
                 downloadProgress = activeDownload?.progress ?: 0,
                 selected = chapter.id in selectedChapterIds,
             )
-        }
-    }
-
-    /**
-     * Requests an updated list of chapters from the source.
-     */
-    private suspend fun fetchChaptersFromSource(manualFetch: Boolean = false) {
-        val state = successState ?: return
-        try {
-            withIOContext {
-                val chapters = state.source.getChapterList(state.manga.toSManga())
-
-                val newChapters = syncChaptersWithSource.await(
-                    chapters,
-                    state.manga,
-                    state.source,
-                    manualFetch,
-                )
-
-                if (manualFetch) {
-                    downloadNewChapters(newChapters)
-                }
-            }
-        } catch (e: Throwable) {
-            val message = if (e is NoChaptersException) {
-                context.stringResource(MR.strings.no_chapters_error)
-            } else {
-                logcat(LogPriority.ERROR, e)
-                with(context) { e.formattedMessage }
-            }
-
-            screenModelScope.launch {
-                snackbarHostState.showSnackbar(message = message)
-            }
-            val newManga = mangaRepository.getMangaById(mangaId)
-            updateSuccessState { it.copy(manga = newManga, isRefreshingData = false) }
         }
     }
 
@@ -1153,6 +1211,7 @@ class MangaScreenModel(
             val isRefreshingData: Boolean = false,
             val dialog: Dialog? = null,
             val hasPromptedToAddBefore: Boolean = false,
+            val metadata: WorkMetadata? = null,
         ) : State {
             val processedChapters by lazy {
                 chapters.applyFilters(manga).toList()

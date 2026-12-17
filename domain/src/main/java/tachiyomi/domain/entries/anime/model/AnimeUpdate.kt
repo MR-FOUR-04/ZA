@@ -34,6 +34,7 @@ data class AnimeUpdate(
     val seasonNumber: Double? = null,
     val seasonSourceOrder: Long? = null,
     val memo: JsonObject? = null,
+    val anilistId: Long? = null,
 )
 
 fun Anime.toAnimeUpdate(): AnimeUpdate {
@@ -67,5 +68,6 @@ fun Anime.toAnimeUpdate(): AnimeUpdate {
         seasonNumber = seasonNumber,
         seasonSourceOrder = seasonSourceOrder,
         memo = memo,
+        anilistId = anilistId,
     )
 }

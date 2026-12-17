@@ -2,6 +2,7 @@ package eu.kanade.tachiyomi.ui.browse.anime.source
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FilterList
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -17,6 +18,7 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabContent
 import eu.kanade.tachiyomi.ui.browse.anime.source.browse.BrowseAnimeSourceScreen
 import eu.kanade.tachiyomi.ui.browse.anime.source.globalsearch.GlobalAnimeSearchScreen
+import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -33,6 +35,11 @@ fun Screen.animeSourcesTab(): TabContent {
     return TabContent(
         titleRes = AYMR.strings.label_anime_sources,
         actions = persistentListOf(
+            AppBar.Action(
+                title = stringResource(MR.strings.unified_search_title),
+                icon = Icons.Outlined.Public,
+                onClick = { navigator.push(UnifiedSearchScreen()) },
+            ),
             AppBar.Action(
                 title = stringResource(MR.strings.action_global_search),
                 icon = Icons.Outlined.TravelExplore,

@@ -62,6 +62,7 @@ import eu.kanade.presentation.entries.manga.components.MangaActionRow
 import eu.kanade.presentation.entries.manga.components.MangaChapterListItem
 import eu.kanade.presentation.entries.manga.components.MangaInfoBox
 import eu.kanade.presentation.util.formatChapterNumber
+import eu.kanade.presentation.work.WorkMetadataSections
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import eu.kanade.tachiyomi.source.ConfigurableSource
 import eu.kanade.tachiyomi.source.manga.getNameForMangaInfo
@@ -74,6 +75,7 @@ import tachiyomi.domain.items.chapter.model.Chapter
 import tachiyomi.domain.items.chapter.service.missingChaptersCount
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.manga.model.StubMangaSource
+import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.TwoPanelBox
 import tachiyomi.presentation.core.components.VerticalFastScroller
@@ -132,6 +134,9 @@ fun MangaScreen(
     onChapterSelected: (ChapterList.Item, Boolean, Boolean, Boolean) -> Unit,
     onAllChapterSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
+
+    // For related works (phase 7)
+    onRelatedClick: (RelatedWork) -> Unit = {},
 ) {
     val context = LocalContext.current
     val onCopyTagToClipboard: (tag: String) -> Unit = {
@@ -179,6 +184,7 @@ fun MangaScreen(
             onChapterSelected = onChapterSelected,
             onAllChapterSelected = onAllChapterSelected,
             onInvertSelection = onInvertSelection,
+            onRelatedClick = onRelatedClick,
             onSettingsClicked = onSettingsClicked,
         )
     } else {
@@ -215,6 +221,7 @@ fun MangaScreen(
             onChapterSelected = onChapterSelected,
             onAllChapterSelected = onAllChapterSelected,
             onInvertSelection = onInvertSelection,
+            onRelatedClick = onRelatedClick,
             onSettingsClicked = onSettingsClicked,
         )
     }
@@ -268,6 +275,7 @@ private fun MangaScreenSmallImpl(
     onChapterSelected: (ChapterList.Item, Boolean, Boolean, Boolean) -> Unit,
     onAllChapterSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
+    onRelatedClick: (RelatedWork) -> Unit = {},
 ) {
     val chapterListState = rememberLazyListState()
 
@@ -437,6 +445,16 @@ private fun MangaScreenSmallImpl(
                     }
 
                     item(
+                        key = "work_metadata_sections",
+                        contentType = "work_metadata_sections",
+                    ) {
+                        WorkMetadataSections(
+                            metadata = state.metadata,
+                            onRelatedClick = onRelatedClick,
+                        )
+                    }
+
+                    item(
                         key = EntryScreenItem.ITEM_HEADER,
                         contentType = EntryScreenItem.ITEM_HEADER,
                     ) {
@@ -517,6 +535,7 @@ fun MangaScreenLargeImpl(
     onChapterSelected: (ChapterList.Item, Boolean, Boolean, Boolean) -> Unit,
     onAllChapterSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
+    onRelatedClick: (RelatedWork) -> Unit = {},
 ) {
     val layoutDirection = LocalLayoutDirection.current
     val density = LocalDensity.current
@@ -664,6 +683,10 @@ fun MangaScreenLargeImpl(
                             tagsProvider = { state.manga.genre },
                             onTagSearch = onTagSearch,
                             onCopyTagToClipboard = onCopyTagToClipboard,
+                        )
+                        WorkMetadataSections(
+                            metadata = state.metadata,
+                            onRelatedClick = onRelatedClick,
                         )
                     }
                 },

@@ -76,6 +76,7 @@ import eu.kanade.presentation.entries.components.EntryToolbar
 import eu.kanade.presentation.entries.components.ItemHeader
 import eu.kanade.presentation.entries.components.MissingItemCountListItem
 import eu.kanade.presentation.util.formatEpisodeNumber
+import eu.kanade.presentation.work.WorkMetadataSections
 import eu.kanade.tachiyomi.animesource.ConfigurableAnimeSource
 import eu.kanade.tachiyomi.animesource.model.FetchType
 import eu.kanade.tachiyomi.animesource.model.SAnime
@@ -93,6 +94,7 @@ import tachiyomi.domain.items.episode.service.missingEntriesCount
 import tachiyomi.domain.library.model.LibraryDisplayMode
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.anime.model.StubAnimeSource
+import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.presentation.core.components.FastScrollLazyVerticalGrid
@@ -157,6 +159,7 @@ fun AnimeScreen(
     onEpisodeSelected: (EpisodeList.Item, Boolean, Boolean, Boolean) -> Unit,
     onAllEpisodeSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
+    onFranchiseClick: (RelatedWork) -> Unit = {},
 
     // Season clicked
     onSeasonClicked: (SeasonAnime) -> Unit,
@@ -217,6 +220,7 @@ fun AnimeScreen(
             onEpisodeSelected = onEpisodeSelected,
             onAllEpisodeSelected = onAllEpisodeSelected,
             onInvertSelection = onInvertSelection,
+            onFranchiseClick = onFranchiseClick,
             onSettingsClicked = onSettingsClicked,
             onSeasonClicked = onSeasonClicked,
             onClickContinueWatching = onContinueWatchingClicked,
@@ -262,6 +266,7 @@ fun AnimeScreen(
             onEpisodeSelected = onEpisodeSelected,
             onAllEpisodeSelected = onAllEpisodeSelected,
             onInvertSelection = onInvertSelection,
+            onFranchiseClick = onFranchiseClick,
             onSettingsClicked = onSettingsClicked,
             onSeasonClicked = onSeasonClicked,
             onClickContinueWatching = onContinueWatchingClicked,
@@ -325,6 +330,7 @@ private fun AnimeScreenSmallImpl(
     onEpisodeSelected: (EpisodeList.Item, Boolean, Boolean, Boolean) -> Unit,
     onAllEpisodeSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
+    onFranchiseClick: (RelatedWork) -> Unit = {},
 
     // Season clicked
     onSeasonClicked: (SeasonAnime) -> Unit,
@@ -537,6 +543,17 @@ private fun AnimeScreenSmallImpl(
                     }
 
                     item(
+                        key = "work_metadata_sections",
+                        contentType = "work_metadata_sections",
+                        span = { GridItemSpan(maxLineSpan) },
+                    ) {
+                        WorkMetadataSections(
+                            metadata = state.metadata,
+                            onRelatedClick = onFranchiseClick,
+                        )
+                    }
+
+                    item(
                         key = EntryScreenItem.ITEM_HEADER,
                         contentType = EntryScreenItem.ITEM_HEADER,
                         span = { GridItemSpan(maxLineSpan) },
@@ -679,6 +696,7 @@ fun AnimeScreenLargeImpl(
     onEpisodeSelected: (EpisodeList.Item, Boolean, Boolean, Boolean) -> Unit,
     onAllEpisodeSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
+    onFranchiseClick: (RelatedWork) -> Unit = {},
 
     // Season clicked
     onSeasonClicked: (SeasonAnime) -> Unit,
@@ -855,6 +873,10 @@ fun AnimeScreenLargeImpl(
                                 onRelatedClick = onRelatedAnimeClicked,
                                 onRelatedLongClick = onRelatedAnimeLongClicked,
                                 relatedDisplayMode = relatedAnimeDisplayMode,
+                            )
+                            WorkMetadataSections(
+                                metadata = state.metadata,
+                                onRelatedClick = onFranchiseClick,
                             )
                         }
                     },

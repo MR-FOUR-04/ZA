@@ -63,10 +63,10 @@ internal class DownloadPageLoader(
             chapter.chapter.toDomainChapter()!!,
         )
         return pages.map { page ->
-            ReaderPage(page.index, page.url, page.imageUrl) {
+            ReaderPage(page.index, page.url, page.imageUrl, page.musicKey) {
                 context.contentResolver.openInputStream(page.uri ?: Uri.EMPTY)!!
             }.apply {
-                status = Page.State.READY
+                status = Page.State.Ready
             }
         }
     }

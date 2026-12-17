@@ -11,6 +11,7 @@ import eu.kanade.tachiyomi.data.cache.ChapterCache
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import eu.kanade.tachiyomi.data.library.manga.MangaLibraryUpdateNotifier
 import eu.kanade.tachiyomi.data.notification.NotificationHandler
+import eu.kanade.tachiyomi.network.HttpException
 import eu.kanade.tachiyomi.source.UnmeteredSource
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.online.HttpSource
@@ -360,12 +361,13 @@ class MangaDownloader(
                 }
                 // Don't trust index from source
                 val reIndexedPages = pages.mapIndexed { index, page ->
+                    @Suppress("DEPRECATION")
                     Page(
                         index,
                         page.url,
                         page.imageUrl,
-                        page.uri,
-                    )
+                        page.musicKey,
+                    ).also { it.uri = page.uri }
                 }
                 download.pages = reIndexedPages
                 reIndexedPages
@@ -391,11 +393,11 @@ class MangaDownloader(
                     flow {
                         // Fetch image URL if necessary
                         if (page.imageUrl.isNullOrEmpty()) {
-                            page.status = Page.State.LOAD_PAGE
+                            page.status = Page.State.LoadPage
                             try {
                                 page.imageUrl = download.source.getImageUrl(page)
                             } catch (e: Throwable) {
-                                page.status = Page.State.ERROR
+                                page.status = Page.State.Error(e)
                             }
                         }
 
@@ -460,11 +462,8 @@ class MangaDownloader(
         }
 
         val digitCount = (download.pages?.size ?: 0).toString().length.coerceAtLeast(3)
-        val filename = "%0${digitCount}d".format(Locale.ENGLISH, page.number)
-        val tmpFile = tmpDir.findFile("$filename.tmp")
-
-        // Delete temp file if it exists
-        tmpFile?.delete()
+        val filename = "%0${digitCount}d".format(Locale.ENGLISH, page.index + 1)
+        // A leftover .tmp file is a partial download; downloadImage resumes it.
 
         // Try to find the image file
         val imageFile = tmpDir.listFiles()?.firstOrNull {
@@ -490,12 +489,12 @@ class MangaDownloader(
             splitTallImageIfNeeded(page, tmpDir)
             page.uri = file.uri
             page.progress = 100
-            page.status = Page.State.READY
+            page.status = Page.State.Ready
         } catch (e: Throwable) {
             if (e is CancellationException) throw e
             // Mark this page as error and allow to download the remaining
             page.progress = 0
-            page.status = Page.State.ERROR
+            page.status = Page.State.Error(e)
             notifier.onError(e.message, download.chapter.name, download.manga.title, download.manga.id)
         }
     }
@@ -515,23 +514,50 @@ class MangaDownloader(
         filename: String,
         dataSaver: DataSaver,
     ): UniFile {
-        page.status = Page.State.DOWNLOAD_IMAGE
+        page.status = Page.State.DownloadImage
         page.progress = 0
         return flow {
-            val response = source.getImage(page, dataSaver)
-            val file = tmpDir.createFile("$filename.tmp")!!
+            val file = tmpDir.findFile("$filename.tmp") ?: tmpDir.createFile("$filename.tmp")!!
+            // Resume only reasonably sized partials; anything larger restarts cleanly.
+            var existingSize = file.length()
+            if (existingSize > MAX_RESUME_SIZE) {
+                file.delete()
+                existingSize = 0L
+            }
+            val existingBytes = if (existingSize > 0) {
+                file.openInputStream()?.use { it.readBytes() } ?: ByteArray(0)
+            } else {
+                ByteArray(0)
+            }
+            if (existingBytes.size.toLong() != existingSize) {
+                existingSize = 0L
+            }
+            val response = try {
+                source.getImage(page, dataSaver, existingSize)
+            } catch (e: HttpException) {
+                if (e.code == 416) {
+                    // Partial file is beyond the resource size; restart from scratch.
+                    file.delete()
+                }
+                throw e
+            }
             try {
                 throttler.apply {
                     bytesPerSecond(downloadPreferences.downloadSpeedLimit().get().toLong() * 1024)
                 }
                 val throttledSource = throttler.source(response.body.source()).buffer()
-                throttledSource.saveTo(file.openOutputStream())
+                file.openOutputStream().use { output ->
+                    if (response.code == 206 && existingSize > 0) {
+                        output.write(existingBytes)
+                    }
+                    throttledSource.saveTo(output)
+                }
                 throttledSource.close()
                 val extension = getImageExtension(response, file)
                 file.renameTo("$filename.$extension")
             } catch (e: Exception) {
                 response.close()
-                file.delete()
+                // Keep the partial file so the retry can resume it.
                 throw e
             }
             emit(file)
@@ -585,9 +611,9 @@ class MangaDownloader(
         if (!downloadPreferences.splitTallImages().get()) return
 
         try {
-            val filenamePrefix = "%03d".format(Locale.ENGLISH, page.number)
+            val filenamePrefix = "%03d".format(Locale.ENGLISH, page.index + 1)
             val imageFile = tmpDir.listFiles()?.firstOrNull { it.name.orEmpty().startsWith(filenamePrefix) }
-                ?: error(context.stringResource(MR.strings.download_notifier_split_page_not_found, page.number))
+                ?: error(context.stringResource(MR.strings.download_notifier_split_page_not_found, page.index + 1))
 
             // If the original page was previously split, then skip
             if (imageFile.name.orEmpty().startsWith("${filenamePrefix}__")) return
@@ -763,6 +789,8 @@ class MangaDownloader(
     }
 
     companion object {
+        private const val MAX_RESUME_SIZE = 64L * 1024 * 1024
+
         const val TMP_DIR_SUFFIX = "_tmp"
         const val WARNING_NOTIF_TIMEOUT_MS = 30_000L
         const val CHAPTERS_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 15

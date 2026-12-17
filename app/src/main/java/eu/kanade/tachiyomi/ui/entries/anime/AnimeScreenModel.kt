@@ -59,6 +59,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -147,6 +148,7 @@ class AnimeScreenModel(
     private val animeRepository: AnimeRepository = Injekt.get(),
     private val getEpisodesByAnimeId: GetEpisodesByAnimeId = Injekt.get(),
     private val filterEpisodesForDownload: FilterEpisodesForDownload = Injekt.get(),
+    private val workMetadataService: eu.kanade.tachiyomi.data.metadata.WorkMetadataService = Injekt.get(),
     private val updateAnimeFromRemote: UpdateAnimeFromRemote = Injekt.get(),
     private val torrentServerUtils: TorrentServerUtils = Injekt.get(),
     internal val setAnimeViewerFlags: SetAnimeViewerFlags = Injekt.get(),
@@ -221,6 +223,7 @@ class AnimeScreenModel(
         }
 
         observeDownloads()
+        loadWorkMetadata()
 
         screenModelScope.launchIO {
             val anime = getAnimeAndEpisodesAndSeasons.awaitAnime(animeId)
@@ -565,6 +568,34 @@ class AnimeScreenModel(
     // Anime info - end
 
     // Episodes list - start
+
+    /**
+     * Resolves franchise metadata (characters + related works) in the
+     * background. Failures leave the sections hidden; a confident AniList
+     * match is stored on the entry for future opens.
+     */
+    private fun loadWorkMetadata() {
+        screenModelScope.launchIO {
+            val anime = getAnimeAndEpisodesAndSeasons.awaitAnime(animeId)
+            val metadata = workMetadataService.getMetadata(
+                title = anime.title,
+                isAnime = true,
+                anilistId = anime.anilistId,
+            ) ?: return@launchIO
+            // A cache hit can resolve before the initial Success state lands.
+            state.first { it is State.Success }
+            updateSuccessState { it.copy(metadata = metadata) }
+            val matchedId = metadata.anilistId
+            if (matchedId != null && matchedId != anime.anilistId) {
+                updateAnime.await(
+                    tachiyomi.domain.entries.anime.model.AnimeUpdate(
+                        id = anime.id,
+                        anilistId = matchedId,
+                    ),
+                )
+            }
+        }
+    }
 
     private fun observeDownloads() {
         screenModelScope.launchIO {
@@ -1617,6 +1648,7 @@ class AnimeScreenModel(
             val isRefreshingData: Boolean = false,
             val dialog: Dialog? = null,
             val hasPromptedToAddBefore: Boolean = false,
+            val metadata: tachiyomi.domain.work.model.WorkMetadata? = null,
             val trackItems: List<AnimeTrackItem> = emptyList(),
             val nextAiringEpisode: Pair<Int, Long> = Pair(
                 anime.nextEpisodeToAir,

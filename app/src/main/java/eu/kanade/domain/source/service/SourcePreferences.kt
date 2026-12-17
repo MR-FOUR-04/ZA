@@ -1,12 +1,21 @@
 package eu.kanade.domain.source.service
 
 import eu.kanade.domain.source.interactor.SetMigrateSorting
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import mihon.domain.extension.manga.model.MangaContentTier
 import mihon.domain.extension.manga.model.MangaContentWarning
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.PreferenceStore
 import tachiyomi.core.common.preference.getEnum
 import tachiyomi.domain.library.model.LibraryDisplayMode
+import tachiyomi.domain.work.model.UnifiedSearchLanguage
 
 class SourcePreferences(
     private val preferenceStore: PreferenceStore,
@@ -27,20 +36,67 @@ class SourcePreferences(
     )
 
     // Verse is clean by default: NSFW sources stay hidden until the user opts in.
+    // Drives anime discovery; manga discovery follows mangaContentTier() below.
     fun showNsfwSource() = preferenceStore.getBoolean("show_nsfw_source", false)
+
+    // Stored as an ordinal; -1 means unset, resolved from the legacy Boolean.
+    private fun mangaContentTierOrdinal() = preferenceStore.getInt("manga_content_tier", -1)
+
+    /** Effective manga discovery tier, migrating the legacy Boolean on first use. */
+    fun mangaContentTier(): MangaContentTier {
+        return MangaContentTier.resolve(mangaContentTierOrdinal().get(), showNsfwSource().get())
+    }
+
+    fun setMangaContentTier(tier: MangaContentTier) {
+        mangaContentTierOrdinal().set(tier.ordinal)
+    }
+
+    /**
+     * Tier as an Int preference for settings UI: reads resolve the legacy
+     * migration, writes store the ordinal.
+     */
+    fun mangaContentTierPreference(): Preference<Int> {
+        val ordinal = mangaContentTierOrdinal()
+        return object : Preference<Int> by ordinal {
+            override fun get(): Int = mangaContentTier().ordinal
+
+            override fun defaultValue(): Int = MangaContentTier.SAFE_ONLY.ordinal
+
+            override fun changes(): Flow<Int> = mangaContentTierChanges().map { it.ordinal }
+
+            override fun stateIn(scope: CoroutineScope): StateFlow<Int> {
+                return changes().stateIn(scope, SharingStarted.Eagerly, get())
+            }
+        }
+    }
+
+    /** Emits the effective tier whenever the tier or its legacy source changes. */
+    fun mangaContentTierChanges(): Flow<MangaContentTier> {
+        return combine(
+            mangaContentTierOrdinal().changes(),
+            showNsfwSource().changes(),
+        ) { storedOrdinal, legacyShowNsfw ->
+            MangaContentTier.resolve(storedOrdinal, legacyShowNsfw)
+        }
+    }
 
     /**
      * Manga content-warning tiers visible in discovery: SAFE only by
-     * default; opting in to NSFW sources enables MIXED and NSFW as well.
+     * default; the user can raise the tier to include MIXED and NSFW.
      * Installed extensions are never filtered by tier.
      */
     fun enabledMangaContentWarnings(): Set<MangaContentWarning> {
-        return if (showNsfwSource().get()) {
-            MangaContentWarning.entries.toSet()
-        } else {
-            setOf(MangaContentWarning.SAFE)
-        }
+        return mangaContentTier().enabledWarnings()
     }
+
+    /**
+     * Unified search language tab (phase 7). Defaults to ALL on first open;
+     * selecting a tab saves it as the user's default until they change it.
+     */
+    fun unifiedSearchLanguage() = preferenceStore.getEnum(
+        "unified_search_language",
+        UnifiedSearchLanguage.ALL,
+    )
 
     fun migrationSortingMode() = preferenceStore.getEnum(
         "pref_migration_sorting",

@@ -11,6 +11,9 @@ import eu.kanade.tachiyomi.source.model.MangasPage
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
+import kotlinx.coroutines.InternalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import okhttp3.Headers
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -37,6 +40,19 @@ abstract class HttpSource : CatalogueSource {
      * Base url of the website without the trailing slash, like: http://mysite.com
      */
     abstract val baseUrl: String
+
+    /**
+     * Returns the base (home) URL of the website as a string.
+     *
+     * This is typically the root address that serves as the main entry point
+     * to the site's content, such as "https://mihon.tech".
+     *
+     * This method is used in the browse screen to determine the URL
+     * opened when tapping "Open in WebView".
+     *
+     * @return The website's home page URL. Defaults to [baseUrl].
+     */
+    open fun getHomeUrl(): String = baseUrl
 
     /**
      * Version id used to generate the source id. If the site completely changes and urls are
@@ -367,9 +383,13 @@ abstract class HttpSource : CatalogueSource {
      * @since extensions-lib 1.5
      * @param page the page whose source image has to be downloaded.
      */
-    open suspend fun getImage(page: Page): Response {
-        return client.newCachelessCallWithProgress(imageRequest(page), page)
-            .awaitSuccess()
+    @OptIn(InternalCoroutinesApi::class)
+    suspend fun getImage(page: Page, existingSize: Long = 0L): Response {
+        val call = client.newCachelessCallWithProgress(imageRequest(page), page, existingSize)
+        // The body is read after this returns, where cancelling the caller no longer reaches the call. Cancelling it
+        // fails a read stalled on the connection, which otherwise only ends at the read timeout.
+        currentCoroutineContext()[Job]?.invokeOnCompletion(onCancelling = true) { if (it != null) call.cancel() }
+        return call.awaitSuccess()
     }
 
     /**
@@ -380,6 +400,18 @@ abstract class HttpSource : CatalogueSource {
      */
     protected open fun imageRequest(page: Page): Request {
         return GET(page.imageUrl!!, headers)
+    }
+
+    /**
+     * Returns the request for getting the music of [Page.musicKey], called right before it's played or
+     * downloaded. Defaults to a GET of [Page.musicKey] as a url, with [headers]. Override when the key isn't
+     * a url, or when the music needs another request first, like a short-lived signed url.
+     *
+     * @since tachiyomix 1.7
+     * @param page the page whose music has to be fetched.
+     */
+    protected open suspend fun musicRequest(page: Page): Request {
+        return GET(page.musicKey!!, headers)
     }
 
     /**

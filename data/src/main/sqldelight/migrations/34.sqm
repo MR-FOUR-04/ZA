@@ -1,0 +1,7 @@
+import kotlinx.serialization.json.JsonObject;
+
+-- Verse phase 3: persist source memo (lib 1.6) for mangas and chapters.
+-- Minimal memo columns only; Mihon's remote/local column split is not adopted.
+ALTER TABLE mangas ADD COLUMN memo BLOB AS JsonObject NOT NULL DEFAULT '{}';
+
+ALTER TABLE chapters ADD COLUMN memo BLOB AS JsonObject NOT NULL DEFAULT '{}';
