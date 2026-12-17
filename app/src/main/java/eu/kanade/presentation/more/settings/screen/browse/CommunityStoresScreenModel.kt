@@ -80,9 +80,10 @@ class CommunityStoresScreenModel(
             updateSuccessState { current ->
                 current.copy(
                     enablingIds = current.enablingIds - plan.map { it.id }.toSet(),
-                    failures = current.failures + results.mapNotNull { (entry, result) ->
-                        (result as? EnableResult.Failed)?.let { entry.id to it.failure }
-                    },
+                    failures = current.failures +
+                        results.mapNotNull { (entry, result) ->
+                            (result as? EnableResult.Failed)?.let { entry.id to it.failure }
+                        },
                     dialog = CommunityStoresDialog.Summary(
                         results.map { (entry, result) ->
                             CommunityStoreEnableOutcome(entry.id, result is EnableResult.Success)
