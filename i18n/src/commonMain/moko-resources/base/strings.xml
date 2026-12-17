@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Aniyomi</string>
+    <string name="app_name" translatable="false">Verse</string>
 
     <!-- Generic strings -->
     <string name="on">On</string>
@@ -399,8 +399,8 @@
     <string name="communityStores.tierMixed18">Mixed +18</string>
     <string name="communityStores.thirdPartyWarning">Third-party repository, added by your choice. Verse does not host or endorse its content.</string>
     <string name="communityStores.selfHostedNote">Self-hosted: this connects to a server and library that you run yourself. There is no public catalog.</string>
-    <string name="communityStores.upgradeNote">This store needs the upcoming store-format upgrade before its extensions can run. You can add it now; its content arrives with the upgrade.</string>
-    <string name="communityStores.openMangaRepos">Open manga extension repos</string>
+    <string name="communityStores.upgradeNote">This store uses the modern store format. Its extensions install and run directly.</string>
+    <string name="communityStores.openMangaRepos">Open manga extension stores</string>
     <string name="communityStores.enableAllDialogTitle">Enable all community stores?</string>
     <string name="communityStores.enableAllDialogBodyAnime">This adds every anime community store below as a third-party repository, by your own choice.</string>
     <string name="communityStores.enableAllDialogBodyManga">This adds every manga community store below as a third-party repository, by your own choice.</string>
@@ -413,7 +413,7 @@
     <string name="communityStores.errorNetwork">Could not be added: %1$s</string>
     <string name="communityStores.errorInvalidUrl">Could not be added: the repository could not be verified.</string>
     <string name="communityStores.errorDuplicateFingerprint">Could not be added: another repository already uses this signing key.</string>
-    <string name="communityStores.errorNeedsUpgrade">Not added yet: this store needs the upcoming store-format upgrade first.</string>
+    <string name="communityStores.errorNeedsUpgrade">Could not be added: this store could not be verified.</string>
     <string name="communityStores.descGeneric">Third-party extension repository.</string>
     <string name="communityStores.descYuzonoAnime">The largest anime catalog, with the strongest Arabic source coverage plus English and global sources.</string>
     <string name="communityStores.descSecozzi">Watch from your own Jellyfin, Stremio, or Torbox library. Enabled by default because it only serves media you host yourself.</string>

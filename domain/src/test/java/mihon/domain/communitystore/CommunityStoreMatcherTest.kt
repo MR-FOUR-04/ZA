@@ -3,7 +3,7 @@ package mihon.domain.communitystore
 import io.kotest.matchers.shouldBe
 import mihon.domain.communitystore.model.CommunityStore
 import mihon.domain.extension.anime.model.AnimeExtensionStore
-import mihon.domain.extensionrepo.model.ExtensionRepo
+import mihon.domain.extension.manga.model.MangaExtensionStore
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
@@ -129,13 +129,16 @@ class CommunityStoreMatcherTest {
         )
     }
 
-    private fun mangaRepo(baseUrl: String, fingerprint: String): ExtensionRepo {
-        return ExtensionRepo(
-            baseUrl = baseUrl,
+    private fun mangaRepo(baseUrl: String, fingerprint: String): MangaExtensionStore {
+        return MangaExtensionStore(
+            indexUrl = "$baseUrl/repo.json",
             name = "Test",
-            shortName = null,
-            website = "https://example.com",
-            signingKeyFingerprint = fingerprint,
+            badgeLabel = "Test",
+            signingKey = fingerprint,
+            contact = MangaExtensionStore.Contact(website = "https://example.com", discord = null),
+            isLegacy = true,
+            extensionListUrl = null,
+            iconUrl = null,
         )
     }
 }

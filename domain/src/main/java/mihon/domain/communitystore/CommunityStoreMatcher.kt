@@ -2,7 +2,7 @@ package mihon.domain.communitystore
 
 import mihon.domain.communitystore.model.CommunityStore
 import mihon.domain.extension.anime.model.AnimeExtensionStore
-import mihon.domain.extensionrepo.model.ExtensionRepo
+import mihon.domain.extension.manga.model.MangaExtensionStore
 
 /**
  * Derives community-store enabled state from the stores/repos already in the
@@ -16,7 +16,7 @@ object CommunityStoreMatcher {
     fun isEnabled(
         entry: CommunityStore,
         animeStores: List<AnimeExtensionStore>,
-        mangaRepos: List<ExtensionRepo>,
+        mangaStores: List<MangaExtensionStore>,
     ): Boolean {
         return when (entry.side) {
             CommunityStore.Side.ANIME -> animeStores.any { store ->
@@ -24,9 +24,10 @@ object CommunityStoreMatcher {
                     canonicalBase(store.indexUrl) == canonicalBase(entry.storeUrl) ||
                     store.extensionListUrl?.let { canonicalBase(it) == canonicalBase(entry.storeUrl) } == true
             }
-            CommunityStore.Side.MANGA -> mangaRepos.any { repo ->
-                fingerprintMatches(entry.signingKeyFingerprint, repo.signingKeyFingerprint) ||
-                    canonicalBase(repo.baseUrl) == canonicalBase(entry.storeUrl)
+            CommunityStore.Side.MANGA -> mangaStores.any { store ->
+                fingerprintMatches(entry.signingKeyFingerprint, store.signingKey) ||
+                    canonicalBase(store.indexUrl) == canonicalBase(entry.storeUrl) ||
+                    store.extensionListUrl?.let { canonicalBase(it) == canonicalBase(entry.storeUrl) } == true
             }
         }
     }
@@ -34,9 +35,9 @@ object CommunityStoreMatcher {
     fun enabledIds(
         entries: List<CommunityStore>,
         animeStores: List<AnimeExtensionStore>,
-        mangaRepos: List<ExtensionRepo>,
+        mangaStores: List<MangaExtensionStore>,
     ): Set<String> {
-        return entries.filter { isEnabled(it, animeStores, mangaRepos) }.map { it.id }.toSet()
+        return entries.filter { isEnabled(it, animeStores, mangaStores) }.map { it.id }.toSet()
     }
 
     /**

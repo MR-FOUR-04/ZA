@@ -834,8 +834,8 @@
     <string name="communityStores.tierMixed18">مختلط +18</string>
     <string name="communityStores.thirdPartyWarning">مستودع خارجي، يُضاف باختيارك. Verse لا يستضيف محتواه ولا يزكّيه.</string>
     <string name="communityStores.selfHostedNote">استضافة ذاتية: يتصل بخادم ومكتبة تديرهما بنفسك. لا يوجد كتالوج عام.</string>
-    <string name="communityStores.upgradeNote">يحتاج هذا المتجر ترقية صيغة المتاجر القادمة قبل أن تعمل إضافاته. يمكنك إضافته الآن، وسيصل محتواه مع الترقية.</string>
-    <string name="communityStores.openMangaRepos">فتح مستودعات إضافات المانغا</string>
+    <string name="communityStores.upgradeNote">يستخدم هذا المتجر صيغة المتاجر الحديثة. إضافاته تُثبَّت وتعمل مباشرة.</string>
+    <string name="communityStores.openMangaRepos">فتح متاجر إضافات المانغا</string>
     <string name="communityStores.enableAllDialogTitle">تفعيل كل المتاجر المجتمعية؟</string>
     <string name="communityStores.enableAllDialogBodyAnime">سيضيف هذا كل متاجر الأنمي المجتمعية التالية كمستودعات خارجية، باختيارك الشخصي.</string>
     <string name="communityStores.enableAllDialogBodyManga">سيضيف هذا كل متاجر المانغا المجتمعية التالية كمستودعات خارجية، باختيارك الشخصي.</string>
@@ -848,7 +848,7 @@
     <string name="communityStores.errorNetwork">تعذّرت الإضافة: %1$s</string>
     <string name="communityStores.errorInvalidUrl">تعذّرت الإضافة: لم يتم التحقق من المستودع.</string>
     <string name="communityStores.errorDuplicateFingerprint">تعذّرت الإضافة: مستودع آخر يستخدم مفتاح التوقيع نفسه.</string>
-    <string name="communityStores.errorNeedsUpgrade">لم يُضف بعد: يحتاج هذا المتجر ترقية صيغة المتاجر القادمة أولاً.</string>
+    <string name="communityStores.errorNeedsUpgrade">تعذّرت الإضافة: لم يتم التحقق من هذا المتجر.</string>
     <string name="communityStores.descGeneric">مستودع إضافات خارجي.</string>
     <string name="communityStores.descYuzonoAnime">أكبر كتالوج أنمي، مع أقوى تغطية للمصادر العربية إضافة إلى مصادر إنجليزية وعالمية.</string>
     <string name="communityStores.descSecozzi">شاهد من مكتبة Jellyfin أو Stremio أو Torbox الخاصة بك. مفعّل افتراضياً لأنه يقدّم فقط وسائط تستضيفها بنفسك.</string>

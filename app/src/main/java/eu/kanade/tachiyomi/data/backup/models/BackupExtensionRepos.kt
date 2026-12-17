@@ -2,8 +2,11 @@ package eu.kanade.tachiyomi.data.backup.models
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.protobuf.ProtoNumber
-import mihon.domain.extensionrepo.model.ExtensionRepo
 
+/**
+ * Legacy manga extension repo entry kept so backups written before the
+ * manga store upgrade still restore (converted to legacy stores).
+ */
 @Serializable
 class BackupExtensionRepos(
     @ProtoNumber(1) var baseUrl: String,
@@ -12,13 +15,3 @@ class BackupExtensionRepos(
     @ProtoNumber(4) var website: String,
     @ProtoNumber(5) var signingKeyFingerprint: String,
 )
-
-val backupExtensionReposMapper = { repo: ExtensionRepo ->
-    BackupExtensionRepos(
-        baseUrl = repo.baseUrl,
-        name = repo.name,
-        shortName = repo.shortName,
-        website = repo.website,
-        signingKeyFingerprint = repo.signingKeyFingerprint,
-    )
-}

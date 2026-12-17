@@ -52,7 +52,7 @@ class CommunityStoresScreen : Screen() {
                     PaddingValues(horizontal = MaterialTheme.padding.medium),
                 onEnable = screenModel::enable,
                 onEnableAll = screenModel::showEnableAllDialog,
-                onOpenMangaRepos = { navigator.push(MangaExtensionReposScreen()) },
+                onOpenMangaRepos = { navigator.push(MangaExtensionStoresScreen()) },
             )
         }
 

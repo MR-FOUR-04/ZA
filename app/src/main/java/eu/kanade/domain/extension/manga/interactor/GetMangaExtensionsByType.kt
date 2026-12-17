@@ -19,7 +19,7 @@ class GetMangaExtensionsByType(
             extensionManager.installedExtensionsFlow,
             extensionManager.untrustedExtensionsFlow,
             extensionManager.availableExtensionsFlow,
-        ) { enabledLanguages, showNsfwSources, _installed, _untrusted, _available ->
+        ) { enabledLanguages, _showNsfwSources, _installed, _untrusted, _available ->
             // Installed extensions always stay visible so users can manage or
             // uninstall what they chose to install. Only discovery is filtered.
             val (updates, installed) = _installed
@@ -32,11 +32,19 @@ class GetMangaExtensionsByType(
             val untrusted = _untrusted
                 .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
 
+            // Discovery shows SAFE only by default; MIXED/NSFW follow the
+            // NSFW opt-in. An available entry is hidden when the same
+            // package is installed from the same signing store (a copy from
+            // another store stays installable, matching Mihon).
+            val enabledWarnings = preferences.enabledMangaContentWarnings()
             val available = _available
                 .filter { extension ->
-                    _installed.none { it.pkgName == extension.pkgName } &&
+                    _installed.none {
+                        it.pkgName == extension.pkgName &&
+                            (it.store == null || it.store.signingKey == extension.store.signingKey)
+                    } &&
                         _untrusted.none { it.pkgName == extension.pkgName } &&
-                        (showNsfwSources || !extension.isNsfw)
+                        extension.contentWarning in enabledWarnings
                 }
                 .flatMap { ext ->
                     if (ext.sources.isEmpty()) {

@@ -91,29 +91,29 @@ object CommunityStoreCatalog {
             id = "keiyoushi",
             side = Side.MANGA,
             name = "Keiyoushi",
-            storeUrl = "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json",
-            // No repo.json exists on the repo branch (404 verified 2026-12-17) and
-            // the legacy index only carries "Outdated App" placeholders, so the
-            // fingerprint is unverified and adding fails honestly until the
-            // Mihon 0.20+ store upgrade lands.
+            storeUrl = "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.pb",
+            // Modern protobuf store index (the legacy index.min.json only
+            // carries "Outdated App" placeholders and repo.json is 404,
+            // verified 2026-12-17). The store fetch reads the signing key
+            // from index.pb itself, so no fingerprint is pinned here.
             signingKeyFingerprint = null,
             languages = listOf("en", "ar", "zh", "ko", "ja", "es", "pt-BR", "fr", "id", "vi", "tr"),
             hasVerifiedArabic = true,
             contentTier = ContentTier.MIXED_18PLUS,
-            requiresStoreUpgrade = true,
+            requiresStoreUpgrade = false,
         ),
         CommunityStore(
             id = "bilalmesk",
             side = Side.MANGA,
             name = "Bilalmesk Arabic Extensions",
             storeUrl = "https://raw.githubusercontent.com/Bilalmesk/mihon-extensions/repo/index.min.json",
-            // Verified live 2026-12-17 from repo.json. APKs are lib 1.6, so they
-            // run only after the store upgrade even though the repo itself adds.
+            // Verified live 2026-12-17 from repo.json. Lib 1.6 APKs run
+            // through the manga store stack.
             signingKeyFingerprint = "20710cd90e482b7b176d59be0e25ad18dc151635a1b88009e39904e1a5fd2f61",
             languages = listOf("ar"),
             hasVerifiedArabic = true,
             contentTier = ContentTier.MIXED,
-            requiresStoreUpgrade = true,
+            requiresStoreUpgrade = false,
         ),
         CommunityStore(
             id = "kavita",
@@ -139,7 +139,7 @@ object CommunityStoreCatalog {
             languages = listOf("en"),
             hasVerifiedArabic = false,
             contentTier = ContentTier.MIXED,
-            requiresStoreUpgrade = true,
+            requiresStoreUpgrade = false,
         ),
         CommunityStore(
             id = "nyora",

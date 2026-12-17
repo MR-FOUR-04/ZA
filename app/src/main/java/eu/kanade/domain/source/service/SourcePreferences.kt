@@ -1,6 +1,7 @@
 package eu.kanade.domain.source.service
 
 import eu.kanade.domain.source.interactor.SetMigrateSorting
+import mihon.domain.extension.manga.model.MangaContentWarning
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.PreferenceStore
@@ -27,6 +28,19 @@ class SourcePreferences(
 
     // Verse is clean by default: NSFW sources stay hidden until the user opts in.
     fun showNsfwSource() = preferenceStore.getBoolean("show_nsfw_source", false)
+
+    /**
+     * Manga content-warning tiers visible in discovery: SAFE only by
+     * default; opting in to NSFW sources enables MIXED and NSFW as well.
+     * Installed extensions are never filtered by tier.
+     */
+    fun enabledMangaContentWarnings(): Set<MangaContentWarning> {
+        return if (showNsfwSource().get()) {
+            MangaContentWarning.entries.toSet()
+        } else {
+            setOf(MangaContentWarning.SAFE)
+        }
+    }
 
     fun migrationSortingMode() = preferenceStore.getEnum(
         "pref_migration_sorting",

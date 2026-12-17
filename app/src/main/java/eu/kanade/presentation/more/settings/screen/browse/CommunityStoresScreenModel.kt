@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
+import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import mihon.domain.communitystore.CommunityStoreCatalog
@@ -11,30 +12,31 @@ import mihon.domain.communitystore.CommunityStoreMatcher
 import mihon.domain.communitystore.model.CommunityStore
 import mihon.domain.extension.anime.interactor.AddAnimeExtensionStore
 import mihon.domain.extension.anime.interactor.GetAnimeExtensionStores
-import mihon.domain.extensionrepo.manga.interactor.CreateMangaExtensionRepo
-import mihon.domain.extensionrepo.manga.interactor.GetMangaExtensionRepo
+import mihon.domain.extension.manga.interactor.AddMangaExtensionStore
+import mihon.domain.extension.manga.interactor.GetMangaExtensionStores
 import tachiyomi.core.common.util.lang.launchIO
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
 class CommunityStoresScreenModel(
     private val getAnimeExtensionStores: GetAnimeExtensionStores = Injekt.get(),
-    private val getMangaExtensionRepo: GetMangaExtensionRepo = Injekt.get(),
+    private val getMangaExtensionStores: GetMangaExtensionStores = Injekt.get(),
     private val addAnimeExtensionStore: AddAnimeExtensionStore = Injekt.get(),
-    private val createMangaExtensionRepo: CreateMangaExtensionRepo = Injekt.get(),
+    private val addMangaExtensionStore: AddMangaExtensionStore = Injekt.get(),
     private val animeExtensionManager: AnimeExtensionManager = Injekt.get(),
+    private val mangaExtensionManager: MangaExtensionManager = Injekt.get(),
 ) : StateScreenModel<CommunityStoresState>(CommunityStoresState.Loading) {
 
     init {
         screenModelScope.launchIO {
             combine(
                 getAnimeExtensionStores.subscribe(),
-                getMangaExtensionRepo.subscribeAll(),
-            ) { animeStores, mangaRepos ->
+                getMangaExtensionStores.subscribe(),
+            ) { animeStores, mangaStores ->
                 CommunityStoreMatcher.enabledIds(
                     CommunityStoreCatalog.entries,
                     animeStores,
-                    mangaRepos,
+                    mangaStores,
                 )
             }.collect { enabledIds ->
                 mutableState.update { state ->
@@ -115,23 +117,17 @@ class CommunityStoresScreenModel(
                 )
             }
             CommunityStore.Side.MANGA -> {
-                when (val result = createMangaExtensionRepo.await(entry.storeUrl)) {
-                    CreateMangaExtensionRepo.Result.Success,
-                    CreateMangaExtensionRepo.Result.RepoAlreadyExists,
-                    -> EnableResult.Success
-                    is CreateMangaExtensionRepo.Result.DuplicateFingerprint ->
-                        EnableResult.Failed(EnableFailure.DuplicateFingerprint)
-                    CreateMangaExtensionRepo.Result.InvalidUrl ->
+                addMangaExtensionStore(entry.storeUrl).fold(
+                    onSuccess = {
+                        mangaExtensionManager.findAvailableExtensions()
+                        EnableResult.Success
+                    },
+                    onFailure = { throwable ->
                         EnableResult.Failed(
-                            if (entry.requiresStoreUpgrade) {
-                                EnableFailure.NeedsStoreUpgrade
-                            } else {
-                                EnableFailure.InvalidUrl
-                            },
+                            EnableFailure.Network(throwable.message ?: "unknown error"),
                         )
-                    CreateMangaExtensionRepo.Result.Error ->
-                        EnableResult.Failed(EnableFailure.Network("unknown error"))
-                }
+                    },
+                )
             }
         }
     }

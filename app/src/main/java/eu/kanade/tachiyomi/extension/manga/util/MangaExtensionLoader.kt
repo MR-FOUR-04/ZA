@@ -11,8 +11,8 @@ import dalvik.system.PathClassLoader
 import eu.kanade.domain.extension.manga.interactor.TrustMangaExtension
 import eu.kanade.tachiyomi.extension.manga.model.MangaExtension
 import eu.kanade.tachiyomi.extension.manga.model.MangaLoadResult
-import eu.kanade.tachiyomi.source.CatalogueSource
 import eu.kanade.tachiyomi.source.MangaSource
+import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.SourceFactory
 import eu.kanade.tachiyomi.util.lang.Hash
 import eu.kanade.tachiyomi.util.storage.copyAndSetReadOnlyTo
@@ -21,7 +21,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import logcat.LogPriority
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.source.model.legacyLangOf
 import uy.kohesive.injekt.injectLazy
 import java.io.File
 
@@ -48,8 +50,16 @@ internal object MangaExtensionLoader {
     private const val METADATA_SOURCE_CLASS = "tachiyomi.extension.class"
     private const val METADATA_SOURCE_FACTORY = "tachiyomi.extension.factory"
     private const val METADATA_NSFW = "tachiyomi.extension.nsfw"
-    const val LIB_VERSION_MIN = 1.4
-    const val LIB_VERSION_MAX = 1.5
+    private const val METADATA_NAME = "tachiyomix.name"
+    private const val METADATA_EXTENSION_LIB = "tachiyomix.extensionLib"
+    private const val METADATA_CONTENT_WARNING = "tachiyomix.contentWarning"
+
+    /**
+     * Lib versions accepted during the 1.6 transition: legacy 1.4/1.5
+     * extensions (lib parsed from `versionName`) keep loading alongside
+     * lib 1.6 extensions (`tachiyomix.extensionLib` metadata).
+     */
+    val SUPPORTED_LIB_VERSIONS = listOf(1.4, 1.5, 1.6)
 
     @Suppress("DEPRECATION")
     private val PACKAGE_FLAGS = PackageManager.GET_CONFIGURATIONS or
@@ -244,9 +254,10 @@ internal object MangaExtensionLoader {
         val appInfo = pkgInfo.applicationInfo!!
         val pkgName = pkgInfo.packageName
 
-        val extName = pkgManager.getApplicationLabel(appInfo).toString().substringAfter(
-            "Tachiyomi: ",
-        )
+        val extName = appInfo.metaData?.getString(METADATA_NAME)
+            ?: pkgManager.getApplicationLabel(appInfo).toString().substringAfter(
+                "Tachiyomi: ",
+            )
         val versionName = pkgInfo.versionName
         val versionCode = PackageInfoCompat.getLongVersionCode(pkgInfo)
 
@@ -255,12 +266,17 @@ internal object MangaExtensionLoader {
             return MangaLoadResult.Error
         }
 
-        // Validate lib version
-        val libVersion = versionName.substringBeforeLast('.').toDoubleOrNull()
-        if (libVersion == null || libVersion < LIB_VERSION_MIN || libVersion > LIB_VERSION_MAX) {
+        // Validate lib version: tachiyomix metadata (lib 1.6+) first, then
+        // the legacy versionName-derived value for 1.4/1.5 extensions.
+        val libVersion = appInfo.metaData?.getFloat(METADATA_EXTENSION_LIB)
+            ?.takeUnless { it == 0.0f }
+            ?.toString()
+            ?.toDouble()
+            ?: versionName.substringBeforeLast('.').toDoubleOrNull()
+        if (libVersion == null || libVersion !in SUPPORTED_LIB_VERSIONS) {
             logcat(LogPriority.WARN) {
-                "Lib version is $libVersion, while only versions " +
-                    "$LIB_VERSION_MIN to $LIB_VERSION_MAX are allowed"
+                "Lib version is $libVersion, while only version(s) " +
+                    "${SUPPORTED_LIB_VERSIONS.joinToString()} are supported"
             }
             return MangaLoadResult.Error
         }
@@ -277,6 +293,7 @@ internal object MangaExtensionLoader {
                 versionCode,
                 libVersion,
                 signatures.last(),
+                contentWarning = contentWarning(appInfo),
             )
             logcat(LogPriority.WARN) { "Extension $pkgName isn't trusted" }
             return MangaLoadResult.Untrusted(extension)
@@ -284,7 +301,8 @@ internal object MangaExtensionLoader {
 
         // No NSFW block here: an installed extension is the user's own choice.
         // Discovery lists stay clean by default via the showNsfwSource preference.
-        val isNsfw = appInfo.metaData.getInt(METADATA_NSFW) == 1
+        val contentWarning = contentWarning(appInfo)
+        val store = trustExtension.storeFor(signatures)
 
         val classLoader = try {
             ChildFirstPathClassLoader(appInfo.sourceDir, null, context.classLoader)
@@ -307,6 +325,7 @@ internal object MangaExtensionLoader {
                 try {
                     when (val obj = Class.forName(it, false, classLoader).getDeclaredConstructor().newInstance()) {
                         is MangaSource -> listOf(obj)
+                        is Source -> listOf(SourceToMangaSourceAdapter(obj))
                         is SourceFactory -> obj.createSources()
                         else -> throw Exception("Unknown source class type: ${obj.javaClass}")
                     }
@@ -323,6 +342,7 @@ internal object MangaExtensionLoader {
                             is MangaSource -> {
                                 listOf(obj)
                             }
+                            is Source -> listOf(SourceToMangaSourceAdapter(obj))
                             is SourceFactory -> obj.createSources()
                             else -> throw Exception("Unknown source class type: ${obj.javaClass}")
                         }
@@ -336,8 +356,8 @@ internal object MangaExtensionLoader {
                 }
             }
 
-        val langs = sources.filterIsInstance<CatalogueSource>()
-            .map { it.lang }
+        val langs = sources
+            .map { legacyLangOf(it.language) }
             .toSet()
         val lang = when (langs.size) {
             0 -> ""
@@ -352,13 +372,29 @@ internal object MangaExtensionLoader {
             versionCode = versionCode,
             libVersion = libVersion,
             lang = lang,
-            isNsfw = isNsfw,
+            contentWarning = contentWarning,
             sources = sources,
             pkgFactory = appInfo.metaData.getString(METADATA_SOURCE_FACTORY),
             icon = appInfo.loadIcon(pkgManager),
             isShared = extensionInfo.isShared,
+            store = store,
         )
         return MangaLoadResult.Success(extension)
+    }
+
+    /**
+     * Content warning from APK metadata: `tachiyomix.contentWarning`
+     * (1 MIXED / 2 NSFW) when present, else the legacy
+     * `tachiyomi.extension.nsfw` flag (1 NSFW). The two mappings differ;
+     * see [MangaContentWarning].
+     */
+    private fun contentWarning(appInfo: ApplicationInfo): MangaContentWarning {
+        val metaData = appInfo.metaData ?: return MangaContentWarning.SAFE
+        return if (metaData.containsKey(METADATA_CONTENT_WARNING)) {
+            MangaContentWarning.fromApkMetadata(metaData.getInt(METADATA_CONTENT_WARNING))
+        } else {
+            MangaContentWarning.fromLegacyNsfw(metaData.getInt(METADATA_NSFW))
+        }
     }
 
     /**

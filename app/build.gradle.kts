@@ -17,7 +17,7 @@ android {
     namespace = "eu.kanade.tachiyomi"
 
     defaultConfig {
-        applicationId = "xyz.jmir.tachiyomi.mi"
+        applicationId = "com.asgardverse"
 
         // CI passes -PverseVersionCode so every published build can update the last one.
         versionCode = (findProperty("verseVersionCode") as String?)?.toIntOrNull() ?: 132
