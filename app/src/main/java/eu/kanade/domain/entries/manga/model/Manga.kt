@@ -52,7 +52,7 @@ fun Manga.copyFrom(other: SManga): Manga {
     val artist = other.artist ?: artist
     val description = other.description ?: description
     val genres = if (other.genre != null) {
-        other.getGenres()
+        other.genres.takeIf { it.isNotEmpty() }
     } else {
         genre
     }
@@ -76,7 +76,7 @@ fun SManga.toDomainManga(sourceId: Long): Manga {
         artist = artist,
         author = author,
         description = description,
-        genre = getGenres(),
+        genre = genres.takeIf { it.isNotEmpty() },
         status = status.toLong(),
         thumbnailUrl = thumbnail_url,
         updateStrategy = update_strategy,

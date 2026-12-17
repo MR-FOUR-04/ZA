@@ -110,20 +110,20 @@ class SMangaGenreTest {
 
     @Suppress("DEPRECATION")
     @Test
-    fun `genre is backed by genres and getGenres keeps legacy semantics`() {
+    fun `genre is backed by genres with legacy join semantics`() {
         val manga = SManga.create()
 
         manga.genre shouldBe null
-        manga.getGenres() shouldBe null
+        manga.genres shouldBe emptyList()
 
         manga.genre = "Action, Comedy, Action"
         manga.genres shouldBe listOf("Action", "Comedy")
-        manga.getGenres() shouldBe listOf("Action", "Comedy")
+        manga.genres shouldBe listOf("Action", "Comedy")
         manga.genre shouldBe "Action, Comedy"
 
         manga.genres = listOf("Drama")
         manga.genre shouldBe "Drama"
-        manga.getGenres() shouldBe listOf("Drama")
+        manga.genres shouldBe listOf("Drama")
     }
 
     @Test
