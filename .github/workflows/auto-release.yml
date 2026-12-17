@@ -41,8 +41,14 @@ jobs:
       - name: Set version code
         run: echo "VERSE_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
 
+      - name: Check code format
+        run: ./gradlew spotlessCheck
+
       - name: Build release APK
         run: ./gradlew assembleRelease -PverseVersionCode="$VERSE_VERSION_CODE"
+
+      - name: Run unit tests
+        run: ./gradlew testReleaseUnitTest
 
       - name: Sign APK with release key
         if: ${{ env.SIGNING_KEY != '' }}
