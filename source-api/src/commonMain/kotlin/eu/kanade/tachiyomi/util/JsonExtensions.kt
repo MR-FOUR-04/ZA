@@ -18,7 +18,8 @@ import uy.kohesive.injekt.api.get
  */
 val defaultJson: Json = Injekt.get<Json>()
 
-private val emptyJsonObject = JsonObject(emptyMap())
+@PublishedApi
+internal val emptyJsonObject = JsonObject(emptyMap())
 
 /**
  * An empty [JsonObject], used as the default [eu.kanade.tachiyomi.source.model.SManga.memo].

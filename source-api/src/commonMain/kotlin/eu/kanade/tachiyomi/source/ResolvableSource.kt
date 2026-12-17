@@ -1,6 +1,3 @@
-// Adapted from https://github.com/mihonapp/mihon
-// Copyright Mihon contributors, Apache License 2.0
-
 package eu.kanade.tachiyomi.source
 
 import eu.kanade.tachiyomi.source.model.SChapter
