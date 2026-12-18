@@ -1,6 +1,8 @@
 package eu.kanade.tachiyomi.ui.library.unified
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.graphics.res.animatedVectorResource
+import androidx.compose.animation.graphics.vector.AnimatedImageVector
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -61,6 +63,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.currentOrThrow
@@ -106,8 +109,9 @@ data object UnifiedLibraryTab : Tab {
         get() {
             val isSelected =
                 cafe.adriel.voyager.navigator.tab.LocalTabNavigator.current.current.key == key
-            val image = androidx.compose.animation.graphics.vector.AnimatedImageVector
-                .animatedVectorResource(eu.kanade.tachiyomi.R.drawable.anim_library_enter)
+            val image = AnimatedImageVector.animatedVectorResource(
+                eu.kanade.tachiyomi.R.drawable.anim_library_enter,
+            )
             return TabOptions(
                 index = 2u,
                 title = stringResource(MR.strings.label_library),
@@ -138,7 +142,7 @@ data object UnifiedLibraryTab : Tab {
         val scope = rememberCoroutineScope()
         val haptic = LocalHapticFeedback.current
 
-        val screenModel = cafe.adriel.voyager.core.model.rememberScreenModel {
+        val screenModel = rememberScreenModel {
             UnifiedLibraryScreenModel()
         }
         val state by screenModel.state.collectAsState()
@@ -182,7 +186,7 @@ data object UnifiedLibraryTab : Tab {
                 if (entry.isAnime) {
                     val episode = screenModel.getNextUnseenEpisode(entry.anime!!.anime)
                     if (episode != null) {
-                        val playerPreferences: eu.kanade.domain.player.PlayerPreferences by
+                        val playerPreferences: eu.kanade.tachiyomi.ui.player.settings.PlayerPreferences by
                             uy.kohesive.injekt.injectLazy()
                         MainActivity.startPlayerActivity(
                             context,

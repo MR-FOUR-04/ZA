@@ -176,7 +176,7 @@ data object HomeTab : Tab {
                 if (entry.isAnime) {
                     val episode = screenModel.getNextUnseenEpisode(entry.anime!!.anime)
                     if (episode != null) {
-                        val playerPreferences: eu.kanade.domain.player.PlayerPreferences by
+                        val playerPreferences: eu.kanade.tachiyomi.ui.player.settings.PlayerPreferences by
                             uy.kohesive.injekt.injectLazy()
                         MainActivity.startPlayerActivity(
                             context,

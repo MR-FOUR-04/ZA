@@ -45,6 +45,7 @@ import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.components.AppBar
+import eu.kanade.presentation.components.TabbedScreen
 import eu.kanade.presentation.more.settings.screen.SettingsBrowseScreen
 import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
 import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresDialog
@@ -56,10 +57,13 @@ import eu.kanade.presentation.more.settings.screen.browse.components.community.C
 import eu.kanade.presentation.more.settings.screen.browse.components.community.CommunityStoresSummaryDialog
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.ui.browse.anime.extension.details.AnimeSourcePreferencesScreen
+import eu.kanade.tachiyomi.ui.browse.anime.migration.sources.migrateAnimeSourceTab
 import eu.kanade.tachiyomi.ui.browse.anime.source.browse.BrowseAnimeSourceScreen
 import eu.kanade.tachiyomi.ui.browse.manga.extension.details.MangaSourcePreferencesScreen
+import eu.kanade.tachiyomi.ui.browse.manga.migration.sources.migrateMangaSourceTab
 import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
 import eu.kanade.tachiyomi.ui.library.unified.TypeBadge
+import kotlinx.collections.immutable.persistentListOf
 import mihon.domain.communitystore.model.CommunityStore
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
@@ -556,13 +560,11 @@ class MigrateScreen : Screen() {
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
-        eu.kanade.presentation.components.TabbedScreen(
+        TabbedScreen(
             titleRes = MR.strings.migrate,
-            tabs = kotlinx.collections.immutable.persistentListOf(
-                eu.kanade.tachiyomi.ui.browse.manga.migration.sources.migrateMangaSourceTab()
-                    .copy(navigateUp = navigator::pop),
-                eu.kanade.tachiyomi.ui.browse.anime.migration.sources.migrateAnimeSourceTab()
-                    .copy(navigateUp = navigator::pop),
+            tabs = persistentListOf(
+                migrateMangaSourceTab().copy(navigateUp = navigator::pop),
+                migrateAnimeSourceTab().copy(navigateUp = navigator::pop),
             ),
         )
     }
