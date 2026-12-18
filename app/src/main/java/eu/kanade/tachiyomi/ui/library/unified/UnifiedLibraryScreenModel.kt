@@ -73,20 +73,28 @@ class UnifiedLibraryScreenModel(
     init {
         screenModelScope.launchIO {
             combine(
-                state.map { it.searchQuery }.distinctUntilChanged().debounce(SEARCH_DEBOUNCE_MILLIS),
-                state.map { it.typeFilter }.distinctUntilChanged(),
-                getLibraryManga.subscribe(),
-                getLibraryAnime.subscribe(),
                 combine(
-                    getMangaCategories.subscribe(),
-                    getAnimeCategories.subscribe(),
-                ) { mangaCategories, animeCategories -> mangaCategories to animeCategories },
+                    state.map { it.searchQuery }.distinctUntilChanged().debounce(SEARCH_DEBOUNCE_MILLIS),
+                    state.map { it.typeFilter }.distinctUntilChanged(),
+                    getLibraryManga.subscribe(),
+                    getLibraryAnime.subscribe(),
+                    combine(
+                        getMangaCategories.subscribe(),
+                        getAnimeCategories.subscribe(),
+                    ) { mangaCategories, animeCategories -> mangaCategories to animeCategories },
+                ) { searchQuery, typeFilter, libraryManga, libraryAnime, categories ->
+                    LibraryInputs(searchQuery, typeFilter, libraryManga, libraryAnime, categories)
+                },
                 combine(
                     libraryPreferences.mangaSortingMode().changes(),
                     libraryPreferences.randomMangaSortSeed().changes(),
                 ) { sort, seed -> sort to seed },
-            ) { searchQuery, typeFilter, libraryManga, libraryAnime, categories, sortAndSeed ->
-                val (mangaCategories, animeCategories) = categories
+            ) { inputs, sortAndSeed ->
+                val searchQuery = inputs.searchQuery
+                val typeFilter = inputs.typeFilter
+                val libraryManga = inputs.libraryManga
+                val libraryAnime = inputs.libraryAnime
+                val (mangaCategories, animeCategories) = inputs.categories
                 val (sort, seed) = sortAndSeed
                 val unifiedCategories = UnifiedLibraryLogic.mergeCategories(
                     mangaCategories = mangaCategories,
@@ -283,6 +291,17 @@ class UnifiedLibraryScreenModel(
     }
 
     @Immutable
+    private data class LibraryInputs(
+        val searchQuery: String?,
+        val typeFilter: UnifiedLibraryLogic.TypeFilter,
+        val libraryManga: List<tachiyomi.domain.library.manga.LibraryManga>,
+        val libraryAnime: List<tachiyomi.domain.library.anime.LibraryAnime>,
+        val categories: Pair<
+            List<tachiyomi.domain.category.model.Category>,
+            List<tachiyomi.domain.category.model.Category>,
+            >,
+    )
+
     data class State(
         val isLoading: Boolean = true,
         val pages: List<Page> = emptyList(),

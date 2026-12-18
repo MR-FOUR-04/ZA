@@ -295,8 +295,9 @@ data object UnifiedLibraryTab : Tab {
         if (showSettingsDialog) {
             UnifiedLibrarySettingsDialog(
                 currentSort = remember {
-                    uy.kohesive.injekt.Injekt.get<tachiyomi.domain.library.service.LibraryPreferences>()
-                        .mangaSortingMode().get()
+                    val libraryPreferences: tachiyomi.domain.library.service.LibraryPreferences =
+                        uy.kohesive.injekt.Injekt.get()
+                    libraryPreferences.mangaSortingMode().get()
                 },
                 currentDisplayMode = state.displayMode,
                 onSortChange = screenModel::setSort,
