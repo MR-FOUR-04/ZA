@@ -88,15 +88,15 @@ class BrowseScreenModel(
                     )
                 } +
                     animeSources.map { source ->
-                    BrowseSource(
-                        id = source.id,
-                        name = source.name,
-                        lang = source.lang,
-                        isAnime = true,
-                        type = WorkType.ANIME,
-                        supportsLatest = source.supportsLatest,
-                    )
-                }
+                        BrowseSource(
+                            id = source.id,
+                            name = source.name,
+                            lang = source.lang,
+                            isAnime = true,
+                            type = WorkType.ANIME,
+                            supportsLatest = source.supportsLatest,
+                        )
+                    }
                 sources
             }.collect { sources ->
                 val selected = state.value.selectedSource?.takeIf { current ->

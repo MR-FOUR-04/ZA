@@ -71,16 +71,16 @@ class SourcesScreenModel(
                     )
                 } +
                     animeSources.map { source ->
-                    SourceItem(
-                        id = source.id,
-                        name = source.name,
-                        lang = source.lang,
-                        isAnime = true,
-                        type = WorkType.ANIME,
-                        isPinned = tachiyomi.domain.source.anime.model.Pin.Pinned in source.pin,
-                        animeSource = source,
-                    )
-                }
+                        SourceItem(
+                            id = source.id,
+                            name = source.name,
+                            lang = source.lang,
+                            isAnime = true,
+                            type = WorkType.ANIME,
+                            isPinned = tachiyomi.domain.source.anime.model.Pin.Pinned in source.pin,
+                            animeSource = source,
+                        )
+                    }
                 State(
                     isLoading = false,
                     sources = sources,
