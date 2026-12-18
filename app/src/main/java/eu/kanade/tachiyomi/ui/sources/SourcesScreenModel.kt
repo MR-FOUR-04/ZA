@@ -69,7 +69,8 @@ class SourcesScreenModel(
                         isPinned = tachiyomi.domain.source.manga.model.Pin.Pinned in source.pin,
                         mangaSource = source,
                     )
-                } + animeSources.map { source ->
+                } +
+                    animeSources.map { source ->
                     SourceItem(
                         id = source.id,
                         name = source.name,

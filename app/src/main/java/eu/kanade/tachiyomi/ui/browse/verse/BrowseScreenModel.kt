@@ -86,7 +86,8 @@ class BrowseScreenModel(
                         type = UnifiedLibraryLogic.classifyMangaType(source.lang),
                         supportsLatest = source.supportsLatest,
                     )
-                } + animeSources.map { source ->
+                } +
+                    animeSources.map { source ->
                     BrowseSource(
                         id = source.id,
                         name = source.name,

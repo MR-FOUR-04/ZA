@@ -79,7 +79,6 @@ class HomeScreenModel(
             .getNextUnseen(anime, animeDownloadManager)
     }
 
-
     init {
         screenModelScope.launchIO {
             combine(
@@ -91,7 +90,8 @@ class HomeScreenModel(
                         it,
                         mangaSourceManager.getOrStub(it.manga.source).lang,
                     )
-                } + libraryAnime.map { UnifiedLibraryLogic.animeEntry(it) }
+                } +
+                    libraryAnime.map { UnifiedLibraryLogic.animeEntry(it) }
                 entries
             }.collect { entries ->
                 mutableState.update { state ->
