@@ -43,9 +43,9 @@ import eu.kanade.tachiyomi.ui.download.DownloadsTab
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import eu.kanade.tachiyomi.ui.history.HistoriesTab
-import eu.kanade.tachiyomi.ui.library.anime.AnimeLibraryTab
-import eu.kanade.tachiyomi.ui.library.manga.MangaLibraryTab
+import eu.kanade.tachiyomi.ui.library.unified.UnifiedLibraryTab
 import eu.kanade.tachiyomi.ui.more.MoreTab
+import eu.kanade.tachiyomi.ui.sources.SourcesScreen
 import eu.kanade.tachiyomi.ui.updates.UpdatesTab
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collectLatest
@@ -146,43 +146,31 @@ object HomeScreen : Screen() {
                 if (defaultTab != moreTab) {
                     tabNavigator.current = defaultTab
                 } else {
-                    tabNavigator.current = AnimeLibraryTab
+                    tabNavigator.current = HomeTab
                 }
             }
             BackHandler(
                 enabled = (tabNavigator.current == moreTab || tabNavigator.current != defaultTab) &&
-                    (tabNavigator.current != AnimeLibraryTab || defaultTab != moreTab),
+                    (tabNavigator.current != HomeTab || defaultTab != moreTab),
                 onBack = goToStartScreen,
             )
 
             LaunchedEffect(Unit) {
                 launch {
                     librarySearchEvent.receiveAsFlow().collectLatest {
-                        goToStartScreen()
-                        when (defaultTab) {
-                            AnimeLibraryTab -> AnimeLibraryTab.search(it)
-                            MangaLibraryTab -> MangaLibraryTab.search(it)
-                            else -> {}
-                        }
+                        tabNavigator.current = UnifiedLibraryTab
+                        UnifiedLibraryTab.search(it)
                     }
                 }
                 launch {
                     openTabEvent.receiveAsFlow().collectLatest {
                         tabNavigator.current = when (it) {
-                            is Tab.AnimeLib -> AnimeLibraryTab
-                            is Tab.Library -> MangaLibraryTab
+                            is Tab.Home -> HomeTab
+                            is Tab.AnimeLib -> UnifiedLibraryTab
+                            is Tab.Library -> UnifiedLibraryTab
                             is Tab.Updates -> UpdatesTab
                             is Tab.History -> HistoriesTab
-                            is Tab.Browse -> {
-                                if (it.toExtensions) {
-                                    if (!it.anime) {
-                                        BrowseTab.showExtension()
-                                    } else {
-                                        BrowseTab.showAnimeExtension()
-                                    }
-                                }
-                                BrowseTab
-                            }
+                            is Tab.Browse -> BrowseTab
                             is Tab.More -> MoreTab
                         }
 
@@ -191,6 +179,17 @@ object HomeScreen : Screen() {
                         }
                         if (it is Tab.Library && it.mangaIdToOpen != null) {
                             navigator.push(MangaScreen(it.mangaIdToOpen))
+                        }
+                        if (it is Tab.Browse && it.toExtensions) {
+                            navigator.push(
+                                SourcesScreen(
+                                    initialSection = if (it.anime) {
+                                        SourcesScreen.Section.AnimeExtensions
+                                    } else {
+                                        SourcesScreen.Section.MangaExtensions
+                                    },
+                                ),
+                            )
                         }
                         if (it is Tab.More && it.toDownloads) {
                             navigator.push(DownloadsTab)
@@ -262,7 +261,7 @@ object HomeScreen : Screen() {
         BadgedBox(
             badge = {
                 when {
-                    UpdatesTab::class.isInstance(tab) -> {
+                    MoreTab::class.isInstance(tab) -> {
                         val count by produceState(initialValue = 0) {
                             val pref = Injekt.get<LibraryPreferences>()
                             combine(
@@ -333,6 +332,7 @@ object HomeScreen : Screen() {
     }
 
     sealed interface Tab {
+        data object Home : Tab
         data class AnimeLib(val animeIdToOpen: Long? = null) : Tab
         data class Library(val mangaIdToOpen: Long? = null) : Tab
         data object Updates : Tab

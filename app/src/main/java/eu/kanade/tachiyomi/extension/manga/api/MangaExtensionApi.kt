@@ -6,6 +6,7 @@ import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.extension.manga.model.MangaExtension
 import eu.kanade.tachiyomi.extension.manga.model.MangaLoadResult
 import eu.kanade.tachiyomi.extension.manga.util.MangaExtensionLoader
+import mihon.domain.extension.StoreFetchReport
 import mihon.domain.extension.manga.repository.MangaExtensionStoreRepository
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.PreferenceStore
@@ -25,9 +26,16 @@ internal class MangaExtensionApi {
     }
 
     suspend fun findExtensions(): List<MangaExtension.Available> {
+        return findExtensionsWithReport().extensions
+    }
+
+    suspend fun findExtensionsWithReport(): StoreFetchReport<MangaExtension.Available> {
         return withIOContext {
-            storeRepository.fetchExtensions()
-                .filter { it.libVersion in MangaExtensionLoader.SUPPORTED_LIB_VERSIONS }
+            val report = storeRepository.fetchExtensionsWithReport()
+            report.copy(
+                extensions = report.extensions
+                    .filter { it.libVersion in MangaExtensionLoader.SUPPORTED_LIB_VERSIONS },
+            )
         }
     }
 

@@ -4,9 +4,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.automirrored.outlined.Label
+import androidx.compose.material.icons.automirrored.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.GetApp
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.QueryStats
 import androidx.compose.material.icons.outlined.Settings
@@ -41,6 +44,9 @@ fun MoreScreen(
     navStyle: NavStyle,
     onClickProfile: () -> Unit,
     onClickAlt: () -> Unit,
+    onClickSources: () -> Unit = {},
+    onClickHistory: () -> Unit = {},
+    onClickMigrate: () -> Unit = {},
     onClickDownloadQueue: () -> Unit,
     onClickCategories: () -> Unit,
     onClickStats: () -> Unit,
@@ -92,6 +98,31 @@ fun MoreScreen(
                     title = navStyle.moreTab.options.title,
                     icon = navStyle.moreIcon,
                     onPreferenceClick = onClickAlt,
+                )
+            }
+
+            item {
+                TextPreferenceWidget(
+                    title = stringResource(MR.strings.sources_title),
+                    subtitle = stringResource(MR.strings.sources_more_subtitle),
+                    icon = Icons.Outlined.Extension,
+                    onPreferenceClick = onClickSources,
+                )
+            }
+
+            item {
+                TextPreferenceWidget(
+                    title = stringResource(MR.strings.history),
+                    icon = Icons.Outlined.History,
+                    onPreferenceClick = onClickHistory,
+                )
+            }
+
+            item {
+                TextPreferenceWidget(
+                    title = stringResource(MR.strings.migrate),
+                    icon = Icons.AutoMirrored.Outlined.SwapHoriz,
+                    onPreferenceClick = onClickMigrate,
                 )
             }
 

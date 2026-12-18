@@ -158,7 +158,9 @@ object SettingsDataScreen : SearchableSettings {
         val storageDir by storageDirPref.collectAsState()
 
         if (!storageDirPref.isSet()) {
-            return stringResource(MR.strings.no_location_set)
+            // Verse defaults to its own app folder until the user picks one.
+            val defaultDir = context.getExternalFilesDir(null) ?: context.filesDir
+            return defaultDir.absolutePath
         }
 
         return remember(storageDir) {

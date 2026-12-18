@@ -7,4 +7,8 @@ data class AnimeExtensions(
     val installed: List<AnimeExtension.Installed>,
     val available: List<AnimeExtension.Available>,
     val untrusted: List<AnimeExtension.Untrusted>,
+    /** Catalog entries hidden by the NSFW filter (explained in the UI, never silent). */
+    val hiddenByContentFilter: Int = 0,
+    /** Catalog entries hidden because their language is not enabled. */
+    val hiddenByLanguage: Int = 0,
 )

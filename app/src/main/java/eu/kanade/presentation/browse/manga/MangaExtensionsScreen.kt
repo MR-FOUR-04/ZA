@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
@@ -22,6 +23,8 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,6 +50,8 @@ import eu.kanade.presentation.browse.BaseBrowseItem
 import eu.kanade.presentation.browse.manga.components.MangaExtensionIcon
 import eu.kanade.presentation.components.WarningBanner
 import eu.kanade.presentation.entries.components.DotSeparatorNoSpaceText
+import eu.kanade.presentation.more.settings.screen.SettingsBrowseScreen
+import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresScreen
 import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
 import eu.kanade.presentation.util.animateItemFastScroll
 import eu.kanade.presentation.util.rememberRequestPackageInstallsPermissionState
@@ -57,6 +62,7 @@ import eu.kanade.tachiyomi.ui.browse.manga.extension.MangaExtensionsScreenModel
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import eu.kanade.tachiyomi.util.system.launchRequestPackageInstallsPermission
 import kotlinx.collections.immutable.persistentListOf
+import mihon.domain.communitystore.model.CommunityStore
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
 import tachiyomi.presentation.core.components.material.PullRefresh
@@ -85,6 +91,7 @@ fun MangaExtensionScreen(
     onOpenExtension: (MangaExtension.Installed) -> Unit,
     onClickUpdateAll: () -> Unit,
     onRefresh: () -> Unit,
+    onAddStoreAndTrust: (MangaExtension.Untrusted) -> Unit = {},
 ) {
     val navigator = LocalNavigator.currentOrThrow
 
@@ -96,22 +103,45 @@ fun MangaExtensionScreen(
         when {
             state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
             state.isEmpty -> {
-                val msg = if (!searchQuery.isNullOrEmpty()) {
-                    MR.strings.no_results_found
-                } else {
-                    MR.strings.empty_screen
+                when {
+                    !searchQuery.isNullOrEmpty() -> {
+                        EmptyScreen(
+                            stringRes = MR.strings.no_results_found,
+                            modifier = Modifier.padding(contentPadding),
+                        )
+                    }
+                    state.storeFailures.isNotEmpty() -> {
+                        EmptyScreen(
+                            stringRes = MR.strings.store_fetch_failed_title,
+                            modifier = Modifier.padding(contentPadding),
+                            actions = persistentListOf(
+                                EmptyScreenAction(
+                                    stringRes = MR.strings.action_retry,
+                                    icon = Icons.Outlined.Refresh,
+                                    onClick = onRefresh,
+                                ),
+                            ),
+                        )
+                    }
+                    else -> {
+                        EmptyScreen(
+                            stringRes = MR.strings.ext_no_stores_message,
+                            modifier = Modifier.padding(contentPadding),
+                            actions = persistentListOf(
+                                EmptyScreenAction(
+                                    stringRes = MR.strings.communityStores_title,
+                                    icon = Icons.Outlined.Public,
+                                    onClick = { navigator.push(CommunityStoresScreen()) },
+                                ),
+                                EmptyScreenAction(
+                                    stringRes = MR.strings.label_extension_repos,
+                                    icon = Icons.Outlined.Settings,
+                                    onClick = { navigator.push(MangaExtensionStoresScreen()) },
+                                ),
+                            ),
+                        )
+                    }
                 }
-                EmptyScreen(
-                    stringRes = msg,
-                    modifier = Modifier.padding(contentPadding),
-                    actions = persistentListOf(
-                        EmptyScreenAction(
-                            stringRes = MR.strings.label_extension_repos,
-                            icon = Icons.Outlined.Settings,
-                            onClick = { navigator.push(MangaExtensionStoresScreen()) },
-                        ),
-                    ),
-                )
             }
             else -> {
                 ExtensionContent(
@@ -126,6 +156,8 @@ fun MangaExtensionScreen(
                     onTrustExtension = onTrustExtension,
                     onOpenExtension = onOpenExtension,
                     onClickUpdateAll = onClickUpdateAll,
+                    onAddStoreAndTrust = onAddStoreAndTrust,
+                    onRefreshExtensions = onRefresh,
                 )
             }
         }
@@ -145,14 +177,52 @@ private fun ExtensionContent(
     onTrustExtension: (MangaExtension.Untrusted) -> Unit,
     onOpenExtension: (MangaExtension.Installed) -> Unit,
     onClickUpdateAll: () -> Unit,
+    onAddStoreAndTrust: (MangaExtension.Untrusted) -> Unit,
+    onRefreshExtensions: () -> Unit,
 ) {
     val context = LocalContext.current
+    val navigator = LocalNavigator.currentOrThrow
     var trustState by remember { mutableStateOf<MangaExtension.Untrusted?>(null) }
     val installGranted = rememberRequestPackageInstallsPermissionState(initialValue = true)
 
     FastScrollLazyColumn(
         contentPadding = contentPadding + topSmallPaddingValues,
     ) {
+        state.storeFailures.forEach { failure ->
+            item(key = "store-failure-${failure.indexUrl}") {
+                StoreFailureBanner(
+                    storeName = failure.storeName,
+                    onRetry = onRefreshExtensions,
+                )
+            }
+        }
+
+        if (state.storeMatches.isNotEmpty()) {
+            item(key = "store-match-banner") {
+                StoreMatchBanner(
+                    matches = state.storeMatches,
+                    onAddStoreAndTrust = { pkgName ->
+                        state.items.values.flatten()
+                            .map { it.extension }
+                            .filterIsInstance<MangaExtension.Untrusted>()
+                            .firstOrNull { it.pkgName == pkgName }
+                            ?.let(onAddStoreAndTrust)
+                    },
+                )
+            }
+        }
+
+        if (state.availableCount > 0 || state.hiddenByContentFilter > 0 || state.hiddenByLanguage > 0) {
+            item(key = "extension-counts") {
+                ExtensionCountsLine(
+                    availableCount = state.availableCount,
+                    hiddenByContentFilter = state.hiddenByContentFilter,
+                    hiddenByLanguage = state.hiddenByLanguage,
+                    onOpenSettings = { navigator.push(SettingsBrowseScreen) },
+                )
+            }
+        }
+
         if (!installGranted && state.installer?.requiresSystemPermission == true) {
             item(key = "extension-permissions-warning") {
                 WarningBanner(
@@ -255,6 +325,11 @@ private fun ExtensionContent(
     }
     if (trustState != null) {
         ExtensionTrustDialog(
+            matchedStore = state.storeMatches[trustState!!.pkgName],
+            onClickAddStoreAndTrust = {
+                onAddStoreAndTrust(trustState!!)
+                trustState = null
+            },
             onClickConfirm = {
                 onTrustExtension(trustState!!)
                 trustState = null
@@ -452,10 +527,15 @@ private fun ExtensionItemActions(
                         }
                     }
                     is MangaExtension.Untrusted -> {
-                        IconButton(onClick = { onClickItemAction(extension) }) {
+                        Button(onClick = { onClickItemAction(extension) }) {
                             Icon(
                                 imageVector = Icons.Outlined.VerifiedUser,
-                                contentDescription = stringResource(MR.strings.ext_trust),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                text = stringResource(MR.strings.ext_trust),
+                                modifier = Modifier.padding(start = MaterialTheme.padding.extraSmall),
                             )
                         }
                     }
@@ -471,10 +551,15 @@ private fun ExtensionItemActions(
                             }
                         }
 
-                        IconButton(onClick = { onClickItemAction(extension) }) {
+                        Button(onClick = { onClickItemAction(extension) }) {
                             Icon(
                                 imageVector = Icons.Outlined.GetApp,
-                                contentDescription = stringResource(MR.strings.ext_install),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                text = stringResource(MR.strings.ext_install),
+                                modifier = Modifier.padding(start = MaterialTheme.padding.extraSmall),
                             )
                         }
                     }
@@ -523,24 +608,170 @@ fun ExtensionTrustDialog(
     onClickConfirm: () -> Unit,
     onClickDismiss: () -> Unit,
     onDismissRequest: () -> Unit,
+    matchedStore: CommunityStore? = null,
+    onClickAddStoreAndTrust: () -> Unit = {},
 ) {
     AlertDialog(
         title = {
             Text(text = stringResource(MR.strings.untrusted_extension))
         },
         text = {
-            Text(text = stringResource(MR.strings.untrusted_extension_message))
+            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small)) {
+                Text(text = stringResource(MR.strings.untrusted_extension_explanation))
+                if (matchedStore != null) {
+                    Text(
+                        text = stringResource(
+                            MR.strings.untrusted_store_match_message,
+                            matchedStore.name,
+                        ),
+                    )
+                }
+            }
         },
         confirmButton = {
-            TextButton(onClick = onClickConfirm) {
-                Text(text = stringResource(MR.strings.ext_trust))
+            if (matchedStore != null) {
+                Button(onClick = onClickAddStoreAndTrust) {
+                    Text(text = stringResource(MR.strings.ext_add_store_and_trust))
+                }
+            } else {
+                TextButton(onClick = onClickConfirm) {
+                    Text(text = stringResource(MR.strings.ext_trust))
+                }
             }
         },
         dismissButton = {
-            TextButton(onClick = onClickDismiss) {
-                Text(text = stringResource(MR.strings.ext_uninstall))
+            Row {
+                if (matchedStore != null) {
+                    TextButton(onClick = onClickConfirm) {
+                        Text(text = stringResource(MR.strings.ext_trust))
+                    }
+                }
+                TextButton(onClick = onClickDismiss) {
+                    Text(text = stringResource(MR.strings.ext_uninstall))
+                }
             }
         },
         onDismissRequest = onDismissRequest,
     )
+}
+
+@Composable
+internal fun StoreFailureBanner(
+    storeName: String,
+    onRetry: () -> Unit,
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = MaterialTheme.padding.medium, vertical = MaterialTheme.padding.small),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.errorContainer,
+        ),
+    ) {
+        Row(
+            modifier = Modifier.padding(MaterialTheme.padding.medium),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(MR.strings.store_fetch_failed_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                )
+                if (storeName.isNotEmpty()) {
+                    Text(
+                        text = storeName,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                    )
+                }
+            }
+            Button(onClick = onRetry) {
+                Text(text = stringResource(MR.strings.action_retry))
+            }
+        }
+    }
+}
+
+@Composable
+internal fun StoreMatchBanner(
+    matches: Map<String, CommunityStore>,
+    onAddStoreAndTrust: (String) -> Unit,
+) {
+    val stores = matches.values.distinctBy { it.id }
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = MaterialTheme.padding.medium, vertical = MaterialTheme.padding.small),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+        ),
+    ) {
+        Column(
+            modifier = Modifier.padding(MaterialTheme.padding.medium),
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+        ) {
+            Text(
+                text = stringResource(MR.strings.store_match_banner_title),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+            Text(
+                text = stringResource(MR.strings.store_match_banner_message),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+            stores.forEach { store ->
+                val pkgName = matches.entries.first { it.value.id == store.id }.key
+                Button(
+                    onClick = { onAddStoreAndTrust(pkgName) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = stringResource(
+                            MR.strings.ext_add_store_named_and_trust,
+                            store.name,
+                        ),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ExtensionCountsLine(
+    availableCount: Int,
+    hiddenByContentFilter: Int,
+    hiddenByLanguage: Int,
+    onOpenSettings: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = MaterialTheme.padding.medium, vertical = MaterialTheme.padding.small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = buildString {
+                append(stringResource(MR.strings.ext_counts_available, availableCount))
+                if (hiddenByContentFilter > 0) {
+                    append(" · ")
+                    append(stringResource(MR.strings.ext_counts_hidden_content, hiddenByContentFilter))
+                }
+                if (hiddenByLanguage > 0) {
+                    append(" · ")
+                    append(stringResource(MR.strings.ext_counts_hidden_language, hiddenByLanguage))
+                }
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f),
+        )
+        if (hiddenByContentFilter > 0 || hiddenByLanguage > 0) {
+            TextButton(onClick = onOpenSettings) {
+                Text(text = stringResource(MR.strings.action_settings))
+            }
+        }
+    }
 }

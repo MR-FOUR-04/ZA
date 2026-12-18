@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.Button
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,11 +48,16 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.browse.BaseBrowseItem
 import eu.kanade.presentation.browse.anime.components.AnimeExtensionIcon
+import eu.kanade.presentation.browse.manga.ExtensionCountsLine
 import eu.kanade.presentation.browse.manga.ExtensionHeader
 import eu.kanade.presentation.browse.manga.ExtensionTrustDialog
+import eu.kanade.presentation.browse.manga.StoreFailureBanner
+import eu.kanade.presentation.browse.manga.StoreMatchBanner
 import eu.kanade.presentation.components.WarningBanner
 import eu.kanade.presentation.entries.components.DotSeparatorNoSpaceText
+import eu.kanade.presentation.more.settings.screen.SettingsBrowseScreen
 import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
+import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresScreen
 import eu.kanade.presentation.util.animateItemFastScroll
 import eu.kanade.presentation.util.rememberRequestPackageInstallsPermissionState
 import eu.kanade.tachiyomi.extension.InstallStep
@@ -90,6 +96,7 @@ fun AnimeExtensionScreen(
     onOpenExtension: (AnimeExtension.Installed) -> Unit,
     onClickUpdateAll: () -> Unit,
     onRefresh: () -> Unit,
+    onAddStoreAndTrust: (AnimeExtension.Untrusted) -> Unit = {},
 ) {
     val navigator = LocalNavigator.currentOrThrow
 
@@ -101,22 +108,45 @@ fun AnimeExtensionScreen(
         when {
             state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
             state.isEmpty -> {
-                val msg = if (!searchQuery.isNullOrEmpty()) {
-                    MR.strings.no_results_found
-                } else {
-                    MR.strings.empty_screen
+                when {
+                    !searchQuery.isNullOrEmpty() -> {
+                        EmptyScreen(
+                            stringRes = MR.strings.no_results_found,
+                            modifier = Modifier.padding(contentPadding),
+                        )
+                    }
+                    state.storeFailures.isNotEmpty() -> {
+                        EmptyScreen(
+                            stringRes = MR.strings.store_fetch_failed_title,
+                            modifier = Modifier.padding(contentPadding),
+                            actions = persistentListOf(
+                                EmptyScreenAction(
+                                    stringRes = MR.strings.action_retry,
+                                    icon = Icons.Outlined.Refresh,
+                                    onClick = onRefresh,
+                                ),
+                            ),
+                        )
+                    }
+                    else -> {
+                        EmptyScreen(
+                            stringRes = MR.strings.ext_no_stores_message,
+                            modifier = Modifier.padding(contentPadding),
+                            actions = persistentListOf(
+                                EmptyScreenAction(
+                                    stringRes = MR.strings.communityStores_title,
+                                    icon = Icons.Outlined.Public,
+                                    onClick = { navigator.push(CommunityStoresScreen()) },
+                                ),
+                                EmptyScreenAction(
+                                    stringRes = MR.strings.extensionStores,
+                                    icon = Icons.Outlined.Settings,
+                                    onClick = { navigator.push(AnimeExtensionStoresScreen()) },
+                                ),
+                            ),
+                        )
+                    }
                 }
-                EmptyScreen(
-                    stringRes = msg,
-                    modifier = Modifier.padding(contentPadding),
-                    actions = persistentListOf(
-                        EmptyScreenAction(
-                            stringRes = MR.strings.extensionStores,
-                            icon = Icons.Outlined.Settings,
-                            onClick = { navigator.push(AnimeExtensionStoresScreen()) },
-                        ),
-                    ),
-                )
             }
             else -> {
                 AnimeExtensionContent(
@@ -131,6 +161,8 @@ fun AnimeExtensionScreen(
                     onTrustExtension = onTrustExtension,
                     onOpenExtension = onOpenExtension,
                     onClickUpdateAll = onClickUpdateAll,
+                    onAddStoreAndTrust = onAddStoreAndTrust,
+                    onRefreshExtensions = onRefresh,
                 )
             }
         }
@@ -150,14 +182,52 @@ private fun AnimeExtensionContent(
     onTrustExtension: (AnimeExtension.Untrusted) -> Unit,
     onOpenExtension: (AnimeExtension.Installed) -> Unit,
     onClickUpdateAll: () -> Unit,
+    onAddStoreAndTrust: (AnimeExtension.Untrusted) -> Unit,
+    onRefreshExtensions: () -> Unit,
 ) {
     val context = LocalContext.current
+    val navigator = LocalNavigator.currentOrThrow
     var trustState by remember { mutableStateOf<AnimeExtension.Untrusted?>(null) }
     val installGranted = rememberRequestPackageInstallsPermissionState(initialValue = true)
 
     FastScrollLazyColumn(
         contentPadding = contentPadding + topSmallPaddingValues,
     ) {
+        state.storeFailures.forEach { failure ->
+            item(key = "store-failure-${failure.indexUrl}") {
+                StoreFailureBanner(
+                    storeName = failure.storeName,
+                    onRetry = onRefreshExtensions,
+                )
+            }
+        }
+
+        if (state.storeMatches.isNotEmpty()) {
+            item(key = "store-match-banner") {
+                StoreMatchBanner(
+                    matches = state.storeMatches,
+                    onAddStoreAndTrust = { pkgName ->
+                        state.items.values.flatten()
+                            .map { it.extension }
+                            .filterIsInstance<AnimeExtension.Untrusted>()
+                            .firstOrNull { it.pkgName == pkgName }
+                            ?.let(onAddStoreAndTrust)
+                    },
+                )
+            }
+        }
+
+        if (state.availableCount > 0 || state.hiddenByContentFilter > 0 || state.hiddenByLanguage > 0) {
+            item(key = "extension-counts") {
+                ExtensionCountsLine(
+                    availableCount = state.availableCount,
+                    hiddenByContentFilter = state.hiddenByContentFilter,
+                    hiddenByLanguage = state.hiddenByLanguage,
+                    onOpenSettings = { navigator.push(SettingsBrowseScreen) },
+                )
+            }
+        }
+
         if (!installGranted && state.installer?.requiresSystemPermission == true) {
             item(key = "extension-permissions-warning") {
                 WarningBanner(
@@ -260,6 +330,11 @@ private fun AnimeExtensionContent(
     }
     if (trustState != null) {
         ExtensionTrustDialog(
+            matchedStore = state.storeMatches[trustState!!.pkgName],
+            onClickAddStoreAndTrust = {
+                onAddStoreAndTrust(trustState!!)
+                trustState = null
+            },
             onClickConfirm = {
                 onTrustExtension(trustState!!)
                 trustState = null
@@ -481,10 +556,15 @@ private fun AnimeExtensionItemActions(
                         }
                     }
                     is AnimeExtension.Untrusted -> {
-                        IconButton(onClick = { onClickItemAction(extension) }) {
+                        Button(onClick = { onClickItemAction(extension) }) {
                             Icon(
                                 imageVector = Icons.Outlined.VerifiedUser,
-                                contentDescription = stringResource(MR.strings.ext_trust),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                text = stringResource(MR.strings.ext_trust),
+                                modifier = Modifier.padding(start = MaterialTheme.padding.extraSmall),
                             )
                         }
                     }
@@ -500,10 +580,15 @@ private fun AnimeExtensionItemActions(
                             }
                         }
 
-                        IconButton(onClick = { onClickItemAction(extension) }) {
+                        Button(onClick = { onClickItemAction(extension) }) {
                             Icon(
                                 imageVector = Icons.Outlined.GetApp,
-                                contentDescription = stringResource(MR.strings.ext_install),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                text = stringResource(MR.strings.ext_install),
+                                modifier = Modifier.padding(start = MaterialTheme.padding.extraSmall),
                             )
                         }
                     }

@@ -18,6 +18,7 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.domain.work.model.RelationKind
 import tachiyomi.domain.work.model.TitleNormalizer
+import tachiyomi.domain.work.model.TrendingWork
 import tachiyomi.domain.work.model.WorkCharacter
 import tachiyomi.domain.work.model.WorkMetadata
 import tachiyomi.domain.work.model.WorkType
@@ -76,6 +77,92 @@ class WorkMetadataService(
         writeCache(cacheKey, metadata)
         metadata.anilistId?.let { writeCache("anilist-$it", metadata) }
         return metadata
+    }
+
+    /**
+     * Trending anime + manga from AniList for the Home screen. Metadata
+     * only: Verse hosts nothing, so opening a trending work searches the
+     * user's own sources. Cached for six hours; returns the stale cache
+     * (or empty) when AniList is unreachable so Home hides the row.
+     */
+    suspend fun getTrending(): List<TrendingWork> {
+        trendingCache?.let { (fetchedAt, works) ->
+            if (System.currentTimeMillis() - fetchedAt < TRENDING_TTL_MS) return works
+        }
+        val works = withIOContext {
+            runCatching { fetchTrending() }
+                .onFailure { logcat(LogPriority.WARN, it) { "AniList trending lookup failed" } }
+                .getOrNull()
+        }
+        if (!works.isNullOrEmpty()) {
+            trendingCache = System.currentTimeMillis() to works
+            return works
+        }
+        return trendingCache?.second ?: emptyList()
+    }
+
+    private var trendingCache: Pair<Long, List<TrendingWork>>? = null
+
+    private suspend fun fetchTrending(): List<TrendingWork> {
+        val response = aniListTrendingQuery() ?: return emptyList()
+        val anime = response.data?.animePage?.media.orEmpty()
+        val manga = response.data?.mangaPage?.media.orEmpty()
+        // Interleave by rank so the hero and Top 10 mix both kinds.
+        val interleaved = mutableListOf<AniListMedia>()
+        val maxSize = maxOf(anime.size, manga.size)
+        for (i in 0 until maxSize) {
+            manga.getOrNull(i)?.let { interleaved += it }
+            anime.getOrNull(i)?.let { interleaved += it }
+        }
+        return interleaved.mapNotNull { it.toTrendingWork() }
+    }
+
+    private suspend fun aniListTrendingQuery(): AniListTrendingResponse? {
+        if (System.currentTimeMillis() < cooldownUntilMs) return null
+        val payload = json.encodeToString(
+            GraphQlRequest(query = TRENDING_QUERY, variables = emptyMap<String, Any>().toJsonObject()),
+        )
+        val request = POST(ANILIST_URL, body = payload.toRequestBody(JSON_MEDIA_TYPE))
+        val response = try {
+            network.client.newCall(request).awaitSuccess()
+        } catch (e: Exception) {
+            val code = (e as? eu.kanade.tachiyomi.network.HttpException)?.code
+            if (code == 429) {
+                cooldownUntilMs = System.currentTimeMillis() + RATE_LIMIT_COOLDOWN_MS
+            }
+            throw e
+        }
+        return response.use { json.decodeFromString<AniListTrendingResponse>(it.body.string()) }
+    }
+
+    /**
+     * AniList recommendations for a library title ("Because you read X").
+     * Resolves the title first, then asks AniList for recommended works.
+     */
+    suspend fun getRecommendations(title: String, isAnime: Boolean): List<TrendingWork> {
+        val metadata = getMetadata(title, isAnime, null) ?: return emptyList()
+        val mediaId = metadata.anilistId ?: return emptyList()
+        return withIOContext {
+            runCatching { fetchRecommendations(mediaId) }
+                .onFailure { logcat(LogPriority.WARN, it) { "AniList recommendations lookup failed" } }
+                .getOrNull()
+                ?: emptyList()
+        }
+    }
+
+    private suspend fun fetchRecommendations(mediaId: Long): List<TrendingWork> {
+        if (System.currentTimeMillis() < cooldownUntilMs) return emptyList()
+        val payload = json.encodeToString(
+            GraphQlRequest(
+                query = RECOMMENDATIONS_QUERY,
+                variables = mapOf("id" to mediaId).toJsonObject(),
+            ),
+        )
+        val request = POST(ANILIST_URL, body = payload.toRequestBody(JSON_MEDIA_TYPE))
+        val response = network.client.newCall(request).awaitSuccess()
+        val parsed = response.use { json.decodeFromString<AniListRecommendationsResponse>(it.body.string()) }
+        return parsed.data?.media?.recommendations?.nodes.orEmpty()
+            .mapNotNull { it.mediaRecommendation?.toTrendingWork() }
     }
 
     // AniList
@@ -275,6 +362,44 @@ class WorkMetadataService(
               Media(search: ${'$'}search, type: ${'$'}type) { $MEDIA_FIELDS }
             }
         """
+
+        private const val TRENDING_TTL_MS = 6L * 60 * 60 * 1000
+
+        private const val TRENDING_FIELDS = """
+            id
+            type
+            format
+            countryOfOrigin
+            startDate { year }
+            title { romaji english native }
+            synonyms
+            coverImage { large }
+            averageScore
+            genres
+        """
+
+        private const val TRENDING_QUERY = """
+            query {
+              animePage: Page(page: 1, perPage: 25) {
+                media(sort: TRENDING_DESC, type: ANIME) { $TRENDING_FIELDS }
+              }
+              mangaPage: Page(page: 1, perPage: 25) {
+                media(sort: TRENDING_DESC, type: MANGA) { $TRENDING_FIELDS }
+              }
+            }
+        """
+
+        private const val RECOMMENDATIONS_QUERY = """
+            query (${'$'}id: Int) {
+              Media(id: ${'$'}id) {
+                recommendations(sort: RATING_DESC, perPage: 12) {
+                  nodes {
+                    mediaRecommendation { $TRENDING_FIELDS }
+                  }
+                }
+              }
+            }
+        """
     }
 }
 
@@ -307,6 +432,8 @@ private data class AniListMedia(
     val coverImage: AniListCover? = null,
     val characters: AniListCharacters? = null,
     val relations: AniListRelations? = null,
+    val averageScore: Int? = null,
+    val genres: List<String>? = null,
 ) {
     fun titleVariants(): List<String> = listOfNotNull(
         title?.english,
@@ -316,6 +443,22 @@ private data class AniListMedia(
         synonyms.orEmpty()
 
     fun preferredTitle(): String = title?.english ?: title?.romaji ?: title?.native ?: ""
+
+    fun toTrendingWork(): TrendingWork? {
+        val mediaId = id ?: return null
+        val workTitle = preferredTitle().takeIf { it.isNotEmpty() } ?: return null
+        return TrendingWork(
+            anilistId = mediaId,
+            title = workTitle,
+            titleVariants = titleVariants(),
+            type = WorkType.fromAniList(type, format, countryOfOrigin),
+            format = format,
+            year = startDate?.year,
+            coverUrl = coverImage?.large,
+            averageScore = averageScore,
+            genres = genres.orEmpty(),
+        )
+    }
 
     fun toMetadata(): WorkMetadata {
         val related = relations?.edges.orEmpty().mapNotNull { edge ->
@@ -537,4 +680,45 @@ private data class RelatedDto(
     val year: Int?,
     val coverUrl: String?,
     val relation: String,
+)
+
+@Serializable
+private data class AniListTrendingResponse(
+    val data: AniListTrendingData? = null,
+)
+
+@Serializable
+private data class AniListTrendingData(
+    val animePage: AniListPage? = null,
+    val mangaPage: AniListPage? = null,
+)
+
+@Serializable
+private data class AniListPage(
+    val media: List<AniListMedia>? = null,
+)
+
+@Serializable
+private data class AniListRecommendationsResponse(
+    val data: AniListRecommendationsData? = null,
+)
+
+@Serializable
+private data class AniListRecommendationsData(
+    @SerialName("Media") val media: AniListRecommendationsMedia? = null,
+)
+
+@Serializable
+private data class AniListRecommendationsMedia(
+    val recommendations: AniListRecommendations? = null,
+)
+
+@Serializable
+private data class AniListRecommendations(
+    val nodes: List<AniListRecommendationNode>? = null,
+)
+
+@Serializable
+private data class AniListRecommendationNode(
+    val mediaRecommendation: AniListMedia? = null,
 )

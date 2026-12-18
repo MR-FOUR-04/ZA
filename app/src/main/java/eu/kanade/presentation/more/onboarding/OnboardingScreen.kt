@@ -32,10 +32,12 @@ fun OnboardingScreen(
     val slideDistance = rememberSlideDistance()
 
     var currentStep by rememberSaveable { mutableIntStateOf(0) }
+    // Verse first run is two taps: optional permissions, then start.
+    // Storage defaults to the app folder automatically and the Verse
+    // theme is the default, so neither needs a setup step; both stay
+    // changeable in Settings.
     val steps = remember {
         listOf(
-            ThemeStep(),
-            StorageStep(),
             PermissionStep(),
             GuidesStep(onRestoreBackup = onRestoreBackup),
         )

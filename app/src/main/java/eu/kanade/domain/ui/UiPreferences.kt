@@ -5,8 +5,6 @@ import eu.kanade.domain.ui.model.NavStyle
 import eu.kanade.domain.ui.model.StartScreen
 import eu.kanade.domain.ui.model.TabletUiMode
 import eu.kanade.domain.ui.model.ThemeMode
-import eu.kanade.tachiyomi.util.system.DeviceUtil
-import eu.kanade.tachiyomi.util.system.isDynamicColorAvailable
 import tachiyomi.core.common.preference.PreferenceStore
 import tachiyomi.core.common.preference.getEnum
 import java.time.format.DateTimeFormatter
@@ -17,15 +15,14 @@ class UiPreferences(
     private val preferenceStore: PreferenceStore,
 ) {
 
-    fun themeMode() = preferenceStore.getEnum("pref_theme_mode_key", ThemeMode.SYSTEM)
+    // Dark navy is the Verse look out of the box; existing choices are kept.
+    fun themeMode() = preferenceStore.getEnum("pref_theme_mode_key", ThemeMode.DARK)
 
+    // Verse navy/gold is the identity default. Users who already picked a
+    // theme have the preference set, so their choice is kept.
     fun appTheme() = preferenceStore.getEnum(
         "pref_app_theme",
-        if (DeviceUtil.isDynamicColorAvailable) {
-            AppTheme.MONET
-        } else {
-            AppTheme.DEFAULT
-        },
+        AppTheme.VERSE,
     )
 
     fun themeDarkAmoled() = preferenceStore.getBoolean("pref_theme_dark_amoled_key", false)
@@ -36,9 +33,15 @@ class UiPreferences(
 
     fun tabletUiMode() = preferenceStore.getEnum("tablet_ui_mode", TabletUiMode.AUTOMATIC)
 
-    fun startScreen() = preferenceStore.getEnum("start_screen", StartScreen.ANIME)
+    fun startScreen() = preferenceStore.getEnum("start_screen", StartScreen.HOME)
 
-    fun navStyle() = preferenceStore.getEnum("bottom_rail_nav_style", NavStyle.MOVE_HISTORY_TO_MORE)
+    fun navStyle() = preferenceStore.getEnum("bottom_rail_nav_style", NavStyle.VERSE)
+
+    /** Home sections the user hid (SectionId names). */
+    fun homeHiddenSections() = preferenceStore.getStringSet("home_hidden_sections", emptySet())
+
+    /** Home sections the user pinned to the top (SectionId names). */
+    fun homePinnedSections() = preferenceStore.getStringSet("home_pinned_sections", emptySet())
 
     companion object {
         fun dateFormat(format: String): DateTimeFormatter = when (format) {

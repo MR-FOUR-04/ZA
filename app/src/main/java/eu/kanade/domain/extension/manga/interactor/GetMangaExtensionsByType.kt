@@ -37,14 +37,31 @@ class GetMangaExtensionsByType(
             // package is installed from the same signing store (a copy from
             // another store stays installable, matching Mihon).
             val enabledWarnings = contentTier.enabledWarnings()
+            fun notInstalledOrUntrusted(extension: MangaExtension.Available): Boolean {
+                return _installed.none {
+                    val installedStore = it.store
+                    it.pkgName == extension.pkgName &&
+                        (installedStore == null || installedStore.signingKey == extension.store.signingKey)
+                } &&
+                    _untrusted.none { it.pkgName == extension.pkgName }
+            }
+            // Count what each filter hides so the UI can explain "missing"
+            // sources instead of dropping them silently.
+            val hiddenByContentFilter = _available.count { extension ->
+                notInstalledOrUntrusted(extension) && extension.contentWarning !in enabledWarnings
+            }
+            val hiddenByLanguage = _available.count { extension ->
+                notInstalledOrUntrusted(extension) &&
+                    extension.contentWarning in enabledWarnings &&
+                    if (extension.sources.isEmpty()) {
+                        extension.lang !in enabledLanguages
+                    } else {
+                        extension.sources.none { it.lang in enabledLanguages }
+                    }
+            }
             val available = _available
                 .filter { extension ->
-                    _installed.none {
-                        val installedStore = it.store
-                        it.pkgName == extension.pkgName &&
-                            (installedStore == null || installedStore.signingKey == extension.store.signingKey)
-                    } &&
-                        _untrusted.none { it.pkgName == extension.pkgName } &&
+                    notInstalledOrUntrusted(extension) &&
                         extension.contentWarning in enabledWarnings
                 }
                 .flatMap { ext ->
@@ -63,7 +80,7 @@ class GetMangaExtensionsByType(
                 }
                 .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
 
-            MangaExtensions(updates, installed, available, untrusted)
+            MangaExtensions(updates, installed, available, untrusted, hiddenByContentFilter, hiddenByLanguage)
         }
     }
 }

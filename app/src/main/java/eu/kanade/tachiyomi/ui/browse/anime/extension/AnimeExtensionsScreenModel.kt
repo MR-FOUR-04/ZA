@@ -28,6 +28,10 @@ import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import mihon.domain.communitystore.StoreTrustMatcher
+import mihon.domain.communitystore.model.CommunityStore
+import mihon.domain.extension.StoreFetchFailure
+import mihon.domain.extension.anime.interactor.AddAnimeExtensionStore
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.i18n.MR
 import uy.kohesive.injekt.Injekt
@@ -39,6 +43,7 @@ class AnimeExtensionsScreenModel(
     basePreferences: BasePreferences = Injekt.get(),
     private val extensionManager: AnimeExtensionManager = Injekt.get(),
     private val getExtensions: GetAnimeExtensionsByType = Injekt.get(),
+    private val addExtensionStore: AddAnimeExtensionStore = Injekt.get(),
 ) : StateScreenModel<AnimeExtensionsScreenModel.State>(State()) {
 
     private val currentDownloads = MutableStateFlow<Map<String, InstallStep>>(hashMapOf())
@@ -94,7 +99,9 @@ class AnimeExtensionsScreenModel(
                 state.map { it.searchQuery }.distinctUntilChanged().debounce(SEARCH_DEBOUNCE_MILLIS),
                 currentDownloads,
                 getExtensions.subscribe(),
-            ) { query, downloads, (_updates, _installed, _available, _untrusted) ->
+                extensionManager.storeFetchFailures,
+            ) { query, downloads, extensions, storeFailures ->
+                val (_updates, _installed, _available, _untrusted) = extensions
                 val searchQuery = query ?: ""
 
                 val itemsGroups: ItemGroups = mutableMapOf()
@@ -130,13 +137,21 @@ class AnimeExtensionsScreenModel(
                     itemsGroups.putAll(languagesWithExtensions)
                 }
 
-                itemsGroups
+                Triple(itemsGroups, extensions, storeFailures)
             }
-                .collectLatest {
+                .collectLatest { (itemsGroups, extensions, storeFailures) ->
                     mutableState.update { state ->
                         state.copy(
                             isLoading = false,
-                            items = it,
+                            items = itemsGroups,
+                            availableCount = extensions.available.size,
+                            hiddenByContentFilter = extensions.hiddenByContentFilter,
+                            hiddenByLanguage = extensions.hiddenByLanguage,
+                            storeFailures = storeFailures,
+                            storeMatches = StoreTrustMatcher.matches(
+                                untrusted = extensions.untrusted.map { it.pkgName to it.signatureHash },
+                                side = CommunityStore.Side.ANIME,
+                            ).associate { it.pkgName to it.store },
                         )
                     }
                 }
@@ -220,6 +235,20 @@ class AnimeExtensionsScreenModel(
         }
     }
 
+    /**
+     * One-tap fix for an untrusted extension signed by a known community
+     * store: adds the store, trusts the extension, and refreshes the
+     * catalog so its sources appear right away.
+     */
+    fun addStoreAndTrust(extension: AnimeExtension.Untrusted) {
+        val store = state.value.storeMatches[extension.pkgName] ?: return
+        screenModelScope.launchIO {
+            addExtensionStore(store.storeUrl)
+            extensionManager.trust(extension)
+            extensionManager.findAvailableExtensions()
+        }
+    }
+
     @Immutable
     data class State(
         val isLoading: Boolean = true,
@@ -228,6 +257,11 @@ class AnimeExtensionsScreenModel(
         val updates: Int = 0,
         val installer: BasePreferences.ExtensionInstaller? = null,
         val searchQuery: String? = null,
+        val availableCount: Int = 0,
+        val hiddenByContentFilter: Int = 0,
+        val hiddenByLanguage: Int = 0,
+        val storeFailures: List<StoreFetchFailure> = emptyList(),
+        val storeMatches: Map<String, CommunityStore> = emptyMap(),
     ) {
         val isEmpty = items.isEmpty()
     }

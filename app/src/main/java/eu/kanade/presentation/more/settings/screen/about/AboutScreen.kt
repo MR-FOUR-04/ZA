@@ -87,6 +87,14 @@ object AboutScreen : Screen() {
 
                 item {
                     TextPreferenceWidget(
+                        title = stringResource(MR.strings.about_verse_title),
+                        subtitle = stringResource(MR.strings.about_verse_disclaimer),
+                        onPreferenceClick = {},
+                    )
+                }
+
+                item {
+                    TextPreferenceWidget(
                         title = stringResource(MR.strings.version),
                         subtitle = getVersionName(withBuildDate = true),
                         onPreferenceClick = {

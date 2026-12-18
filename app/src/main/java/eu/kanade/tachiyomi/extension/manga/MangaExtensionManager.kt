@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import logcat.LogPriority
+import mihon.domain.extension.StoreFetchFailure
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.source.manga.model.StubMangaSource
@@ -66,6 +67,10 @@ class MangaExtensionManager(
     val installedExtensionsFlow = installedExtensionsMapFlow.mapExtensions(scope)
 
     private val availableExtensionsMapFlow = MutableStateFlow(emptyMap<String, MangaExtension.Available>())
+
+    /** Stores whose catalog failed to load on the last fetch; shown with retry in the UI. */
+    private val _storeFetchFailures = MutableStateFlow<List<StoreFetchFailure>>(emptyList())
+    val storeFetchFailures: StateFlow<List<StoreFetchFailure>> = _storeFetchFailures.asStateFlow()
     val availableExtensionsFlow = availableExtensionsMapFlow.mapExtensions(scope)
 
     private val untrustedExtensionsMapFlow = MutableStateFlow(emptyMap<String, MangaExtension.Untrusted>())
@@ -140,13 +145,15 @@ class MangaExtensionManager(
      * Finds the available extensions in the [api] and updates [availableExtensionsMapFlow].
      */
     suspend fun findAvailableExtensions() {
-        val extensions: List<MangaExtension.Available> = try {
-            api.findExtensions()
+        val report = try {
+            api.findExtensionsWithReport()
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
             withUIContext { context.toast(MR.strings.extension_api_error) }
-            emptyList()
+            null
         }
+        val extensions: List<MangaExtension.Available> = report?.extensions ?: emptyList()
+        _storeFetchFailures.value = report?.failures ?: emptyList()
 
         enableAdditionalSubLanguages(extensions)
 
