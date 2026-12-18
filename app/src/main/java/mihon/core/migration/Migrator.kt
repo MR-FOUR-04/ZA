@@ -12,6 +12,14 @@ object Migrator {
     private var result: Deferred<Boolean>? = null
     val scope = CoroutineScope(Dispatchers.IO + Job())
 
+    /**
+     * Version code recorded before this launch's migration ran; 0 on a
+     * fresh install. Captured here because the stored preference is
+     * overwritten when migration completes.
+     */
+    var previousVersionCode: Int = 0
+        private set
+
     fun initialize(
         old: Int,
         new: Int,
@@ -19,6 +27,7 @@ object Migrator {
         dryrun: Boolean = false,
         onMigrationComplete: () -> Unit,
     ) {
+        previousVersionCode = old
         val migrationContext = MigrationContext(dryrun)
         val migrationJobFactory = MigrationJobFactory(migrationContext, scope)
         val migrationStrategyFactory = MigrationStrategyFactory(migrationJobFactory, onMigrationComplete)

@@ -46,7 +46,7 @@ fun Screen.mangaUpdatesTab(
     val navigateUp: (() -> Unit)? = if (fromMore) {
         {
             if (navigator.lastItem == HomeScreen) {
-                scope.launch { HomeScreen.openTab(HomeScreen.Tab.AnimeLib()) }
+                scope.launch { HomeScreen.openTab(HomeScreen.Tab.More(toDownloads = false)) }
             } else {
                 navigator.pop()
             }
@@ -59,25 +59,31 @@ fun Screen.mangaUpdatesTab(
         titleRes = AYMR.strings.label_updates,
         searchEnabled = false,
         content = { contentPadding, _ ->
-            MangaUpdateScreen(
-                state = state,
-                snackbarHostState = screenModel.snackbarHostState,
-                lastUpdated = screenModel.lastUpdated,
-                onClickCover = { item -> navigator.push(MangaScreen(item.update.mangaId)) },
-                onSelectAll = screenModel::toggleAllSelection,
-                onInvertSelection = screenModel::invertSelection,
-                onUpdateLibrary = screenModel::updateLibrary,
-                onDownloadChapter = screenModel::downloadChapters,
-                onMultiBookmarkClicked = screenModel::bookmarkUpdates,
-                onMultiMarkAsReadClicked = screenModel::markUpdatesRead,
-                onMultiDeleteClicked = screenModel::showConfirmDeleteChapters,
-                onUpdateSelected = screenModel::toggleSelection,
-                onOpenChapter = {
-                    val intent =
-                        ReaderActivity.newIntent(context, it.update.mangaId, it.update.chapterId)
-                    context.startActivity(intent)
-                },
-            )
+            androidx.compose.foundation.layout.Column {
+                eu.kanade.presentation.updates.UpdatesDayFilterChips(
+                    selected = state.dayFilter,
+                    onSelect = screenModel::setDayFilter,
+                )
+                MangaUpdateScreen(
+                    state = state,
+                    snackbarHostState = screenModel.snackbarHostState,
+                    lastUpdated = screenModel.lastUpdated,
+                    onClickCover = { item -> navigator.push(MangaScreen(item.update.mangaId)) },
+                    onSelectAll = screenModel::toggleAllSelection,
+                    onInvertSelection = screenModel::invertSelection,
+                    onUpdateLibrary = screenModel::updateLibrary,
+                    onDownloadChapter = screenModel::downloadChapters,
+                    onMultiBookmarkClicked = screenModel::bookmarkUpdates,
+                    onMultiMarkAsReadClicked = screenModel::markUpdatesRead,
+                    onMultiDeleteClicked = screenModel::showConfirmDeleteChapters,
+                    onUpdateSelected = screenModel::toggleSelection,
+                    onOpenChapter = {
+                        val intent =
+                            ReaderActivity.newIntent(context, it.update.mangaId, it.update.chapterId)
+                        context.startActivity(intent)
+                    },
+                )
+            }
 
             val onDismissDialog = { screenModel.setDialog(null) }
             when (val dialog = state.dialog) {

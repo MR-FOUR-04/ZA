@@ -54,7 +54,15 @@ class StorageManager(
     }
 
     private fun getBaseDir(uri: String): UniFile? {
-        return UniFile.fromUri(context, uri.toUri())
+        val parsed = uri.toUri()
+        // The app-specific default folder may not exist yet on first run;
+        // create plain file paths so downloads work without a folder pick.
+        if (parsed.scheme == "file") {
+            parsed.path?.let { path ->
+                runCatching { java.io.File(path).mkdirs() }
+            }
+        }
+        return UniFile.fromUri(context, parsed)
             .takeIf { it?.exists() == true }
     }
 

@@ -12,6 +12,8 @@ import kotlinx.coroutines.supervisorScope
 import logcat.LogPriority
 import mihon.data.extension.anime.service.AnimeExtensionStoreService
 import mihon.domain.communitystore.CommunityStoreCatalog
+import mihon.domain.extension.StoreFetchFailure
+import mihon.domain.extension.StoreFetchReport
 import mihon.domain.extension.anime.model.AnimeExtensionStore
 import mihon.domain.extension.anime.repository.AnimeExtensionStoreRepository
 import tachiyomi.core.common.util.system.logcat
@@ -103,25 +105,52 @@ class AnimeExtensionStoreRepositoryImpl(
     }
 
     override suspend fun fetchExtensions(): List<AnimeExtension.Available> {
+        return fetchExtensionsWithReport().extensions
+    }
+
+    override suspend fun fetchExtensionsWithReport(): StoreFetchReport<AnimeExtension.Available> {
         // Return the full catalog. NSFW visibility is preference-controlled in
-        // GetAnimeExtensionsByType, so manually installed extensions keep updates.
+        // GetAnimeExtensionsByType, so manually installed extensions keep
+        // updates. Per-store failures are reported so the UI can show them
+        // with a retry instead of a silently empty list.
         return try {
             supervisorScope {
-                handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }.map { store ->
-                    async {
-                        service.getExtensions(store).onFailure {
-                            this@AnimeExtensionStoreRepositoryImpl.logcat(LogPriority.ERROR, it) {
-                                "Failed to fetch extensions for store '${store.name} (${store.indexUrl})'"
+                val results = handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }
+                    .map { store ->
+                        async {
+                            store to service.getExtensions(store).onFailure {
+                                this@AnimeExtensionStoreRepositoryImpl.logcat(LogPriority.ERROR, it) {
+                                    "Failed to fetch extensions for store '${store.name} (${store.indexUrl})'"
+                                }
                             }
                         }
                     }
-                }
                     .awaitAll()
-                    .flatMap { it.getOrDefault(emptyList()) }
+                StoreFetchReport(
+                    extensions = results.flatMap { it.second.getOrDefault(emptyList()) },
+                    failures = results.mapNotNull { (store, result) ->
+                        result.exceptionOrNull()?.let { error ->
+                            StoreFetchFailure(
+                                storeName = store.name,
+                                indexUrl = store.indexUrl,
+                                message = error.message,
+                            )
+                        }
+                    },
+                )
             }
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
-            emptyList()
+            StoreFetchReport(
+                extensions = emptyList(),
+                failures = listOf(
+                    StoreFetchFailure(
+                        storeName = "",
+                        indexUrl = "",
+                        message = e.message,
+                    ),
+                ),
+            )
         }
     }
 

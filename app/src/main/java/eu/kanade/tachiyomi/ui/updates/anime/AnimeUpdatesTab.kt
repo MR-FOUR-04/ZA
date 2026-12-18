@@ -50,7 +50,7 @@ fun Screen.animeUpdatesTab(
     val navigateUp: (() -> Unit)? = if (fromMore) {
         {
             if (navigator.lastItem == HomeScreen) {
-                scope.launch { HomeScreen.openTab(HomeScreen.Tab.AnimeLib()) }
+                scope.launch { HomeScreen.openTab(HomeScreen.Tab.More(toDownloads = false)) }
             } else {
                 navigator.pop()
             }
@@ -70,27 +70,33 @@ fun Screen.animeUpdatesTab(
         titleRes = AYMR.strings.label_anime_updates,
         searchEnabled = false,
         content = { contentPadding, _ ->
-            AnimeUpdateScreen(
-                state = state,
-                snackbarHostState = screenModel.snackbarHostState,
-                lastUpdated = screenModel.lastUpdated,
-                onClickCover = { item -> navigator.push(AnimeScreen(item.update.animeId)) },
-                onSelectAll = screenModel::toggleAllSelection,
-                onInvertSelection = screenModel::invertSelection,
-                onUpdateLibrary = screenModel::updateLibrary,
-                onDownloadEpisode = screenModel::downloadEpisodes,
-                onMultiBookmarkClicked = screenModel::bookmarkUpdates,
-                onMultiFillermarkClicked = screenModel::fillermarkUpdates,
-                onMultiMarkAsSeenClicked = screenModel::markUpdatesSeen,
-                onMultiDeleteClicked = screenModel::showConfirmDeleteEpisodes,
-                onUpdateSelected = screenModel::toggleSelection,
-                onOpenEpisode = { updateItem: AnimeUpdatesItem, altPlayer: Boolean ->
-                    scope.launchIO {
-                        openEpisode(updateItem, altPlayer)
-                    }
-                    Unit
-                },
-            )
+            androidx.compose.foundation.layout.Column {
+                eu.kanade.presentation.updates.UpdatesDayFilterChips(
+                    selected = state.dayFilter,
+                    onSelect = screenModel::setDayFilter,
+                )
+                AnimeUpdateScreen(
+                    state = state,
+                    snackbarHostState = screenModel.snackbarHostState,
+                    lastUpdated = screenModel.lastUpdated,
+                    onClickCover = { item -> navigator.push(AnimeScreen(item.update.animeId)) },
+                    onSelectAll = screenModel::toggleAllSelection,
+                    onInvertSelection = screenModel::invertSelection,
+                    onUpdateLibrary = screenModel::updateLibrary,
+                    onDownloadEpisode = screenModel::downloadEpisodes,
+                    onMultiBookmarkClicked = screenModel::bookmarkUpdates,
+                    onMultiFillermarkClicked = screenModel::fillermarkUpdates,
+                    onMultiMarkAsSeenClicked = screenModel::markUpdatesSeen,
+                    onMultiDeleteClicked = screenModel::showConfirmDeleteEpisodes,
+                    onUpdateSelected = screenModel::toggleSelection,
+                    onOpenEpisode = { updateItem: AnimeUpdatesItem, altPlayer: Boolean ->
+                        scope.launchIO {
+                            openEpisode(updateItem, altPlayer)
+                        }
+                        Unit
+                    },
+                )
+            }
 
             val onDismissDialog = { screenModel.setDialog(null) }
             when (val dialog = state.dialog) {

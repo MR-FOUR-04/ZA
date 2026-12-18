@@ -393,17 +393,25 @@ class AnimeUpdatesScreenModel(
         libraryPreferences.newAnimeUpdatesCount().set(0)
     }
 
+    fun setDayFilter(filter: tachiyomi.domain.updates.UpdatesDayFilter) {
+        mutableState.update { it.copy(dayFilter = filter) }
+    }
+
     @Immutable
     data class State(
         val isLoading: Boolean = true,
         val items: PersistentList<AnimeUpdatesItem> = persistentListOf(),
         val dialog: Dialog? = null,
+        val dayFilter: tachiyomi.domain.updates.UpdatesDayFilter =
+            tachiyomi.domain.updates.UpdatesDayFilter.ALL,
     ) {
         val selected = items.filter { it.selected }
         val selectionMode = selected.isNotEmpty()
 
         fun getUiModel(): List<AnimeUpdatesUiModel> {
+            val today = java.time.LocalDate.now()
             return items
+                .filter { dayFilter.matches(it.update.dateFetch, today) }
                 .map { AnimeUpdatesUiModel.Item(it) }
                 .insertSeparators { before, after ->
                     val beforeDate = before?.item?.update?.dateFetch?.toLocalDate()

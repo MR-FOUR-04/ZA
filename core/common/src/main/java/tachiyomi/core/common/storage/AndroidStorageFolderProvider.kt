@@ -1,22 +1,25 @@
 package tachiyomi.core.common.storage
 
 import android.content.Context
-import android.os.Environment
 import androidx.core.net.toUri
-import tachiyomi.core.common.i18n.stringResource
-import tachiyomi.i18n.MR
 import java.io.File
 
+/**
+ * Default storage location: the app-specific external files directory
+ * (Android/data/<package>/files). It needs no permission or folder picker,
+ * so a fresh install can download and back up immediately. Users can still
+ * pick any other folder later in Settings > Data & storage.
+ */
 class AndroidStorageFolderProvider(
     private val context: Context,
 ) : FolderProvider {
 
     override fun directory(): File {
-        return File(
-            Environment.getExternalStorageDirectory().absolutePath +
-                File.separator +
-                context.stringResource(MR.strings.app_name),
-        )
+        val dir = context.getExternalFilesDir(null) ?: context.filesDir
+        if (!dir.exists()) {
+            dir.mkdirs()
+        }
+        return dir
     }
 
     override fun path(): String {

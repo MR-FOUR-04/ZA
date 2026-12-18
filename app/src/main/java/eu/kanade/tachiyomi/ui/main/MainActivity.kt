@@ -296,7 +296,16 @@ class MainActivity : BaseActivity() {
                 ShowOnboarding()
             }
 
-            var showChangelog by remember { mutableStateOf(didMigration && !BuildConfig.DEBUG) }
+            var showChangelog by remember {
+                mutableStateOf(
+                    ChangelogDecision.shouldShow(
+                        previousVersionCode = Migrator.previousVersionCode,
+                        currentVersionCode = BuildConfig.VERSION_CODE,
+                        didMigration = didMigration,
+                        isDebug = BuildConfig.DEBUG,
+                    ),
+                )
+            }
             if (showChangelog) {
                 AlertDialog(
                     onDismissRequest = { showChangelog = false },

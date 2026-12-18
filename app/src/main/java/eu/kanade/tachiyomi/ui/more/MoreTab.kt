@@ -49,7 +49,7 @@ data object MoreTab : Tab {
             val isSelected = LocalTabNavigator.current.current.key == key
             val image = AnimatedImageVector.animatedVectorResource(R.drawable.anim_more_enter)
             return TabOptions(
-                index = 4u,
+                index = 3u,
                 title = stringResource(MR.strings.label_more),
                 icon = rememberAnimatedVectorPainter(image, isSelected),
             )
@@ -75,6 +75,9 @@ data object MoreTab : Tab {
             navStyle = navStyle,
             onClickProfile = { navigator.push(VerseProfileScreen()) },
             onClickAlt = { navigator.push(navStyle.moreTab) },
+            onClickSources = { navigator.push(eu.kanade.tachiyomi.ui.sources.SourcesScreen()) },
+            onClickHistory = { navigator.push(eu.kanade.tachiyomi.ui.history.HistoriesTab) },
+            onClickMigrate = { navigator.push(eu.kanade.tachiyomi.ui.sources.MigrateScreen()) },
             onClickDownloadQueue = { navigator.push(DownloadsTab) },
             onClickCategories = { navigator.push(CategoriesTab) },
             onClickStats = { navigator.push(StatsTab) },

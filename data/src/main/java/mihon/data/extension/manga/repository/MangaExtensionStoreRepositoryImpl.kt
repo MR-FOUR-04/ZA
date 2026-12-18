@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.supervisorScope
 import logcat.LogPriority
 import mihon.data.extension.manga.service.MangaExtensionStoreService
+import mihon.domain.extension.StoreFetchFailure
+import mihon.domain.extension.StoreFetchReport
 import mihon.domain.extension.manga.model.MangaExtensionStore
 import mihon.domain.extension.manga.repository.MangaExtensionStoreRepository
 import tachiyomi.core.common.util.system.logcat
@@ -73,26 +75,53 @@ class MangaExtensionStoreRepositoryImpl(
     }
 
     override suspend fun fetchExtensions(): List<MangaExtension.Available> {
+        return fetchExtensionsWithReport().extensions
+    }
+
+    override suspend fun fetchExtensionsWithReport(): StoreFetchReport<MangaExtension.Available> {
         // Return the full catalog. Content-warning visibility is
         // preference-controlled in GetMangaExtensionsByType, so manually
-        // installed extensions keep receiving updates.
+        // installed extensions keep receiving updates. Per-store failures
+        // are reported so the UI can show them with a retry instead of a
+        // silently empty list.
         return try {
             supervisorScope {
-                handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }.map { store ->
-                    async {
-                        service.getExtensions(store).onFailure {
-                            this@MangaExtensionStoreRepositoryImpl.logcat(LogPriority.ERROR, it) {
-                                "Failed to fetch extensions for store '${store.name} (${store.indexUrl})'"
+                val results = handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }
+                    .map { store ->
+                        async {
+                            store to service.getExtensions(store).onFailure {
+                                this@MangaExtensionStoreRepositoryImpl.logcat(LogPriority.ERROR, it) {
+                                    "Failed to fetch extensions for store '${store.name} (${store.indexUrl})'"
+                                }
                             }
                         }
                     }
-                }
                     .awaitAll()
-                    .flatMap { it.getOrDefault(emptyList()) }
+                StoreFetchReport(
+                    extensions = results.flatMap { it.second.getOrDefault(emptyList()) },
+                    failures = results.mapNotNull { (store, result) ->
+                        result.exceptionOrNull()?.let { error ->
+                            StoreFetchFailure(
+                                storeName = store.name,
+                                indexUrl = store.indexUrl,
+                                message = error.message,
+                            )
+                        }
+                    },
+                )
             }
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
-            emptyList()
+            StoreFetchReport(
+                extensions = emptyList(),
+                failures = listOf(
+                    StoreFetchFailure(
+                        storeName = "",
+                        indexUrl = "",
+                        message = e.message,
+                    ),
+                ),
+            )
         }
     }
 

@@ -2,6 +2,7 @@ package mihon.domain.extension.anime.repository
 
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import kotlinx.coroutines.flow.Flow
+import mihon.domain.extension.StoreFetchReport
 import mihon.domain.extension.anime.model.AnimeExtensionStore
 
 interface AnimeExtensionStoreRepository {
@@ -12,6 +13,9 @@ interface AnimeExtensionStoreRepository {
     suspend fun refreshAll()
 
     suspend fun fetchExtensions(): List<AnimeExtension.Available>
+
+    /** Like [fetchExtensions], but per-store failures are reported, not swallowed. */
+    suspend fun fetchExtensionsWithReport(): StoreFetchReport<AnimeExtension.Available>
 
     suspend fun getAll(): List<AnimeExtensionStore>
 
