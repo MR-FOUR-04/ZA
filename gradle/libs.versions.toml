@@ -1,17 +1,17 @@
 [versions]
-aboutlib_version = "11.6.3"
+aboutlib_version = "13.2.1"
 leakcanary = "2.14"
-moko = "0.24.5"
+moko = "0.26.4"
 okhttp_version = "5.5.1"
 richtext = "0.20.0"
-shizuku_version = "13.1.0"
-sqldelight = "2.0.2"
+shizuku_version = "13.1.5"
+sqldelight = "2.4.1"
 sqlite = "2.4.0"
 voyager = "2.2.21-1.10.3"
-spotless = "7.0.2"
-credentials = "1.5.0"
-googleid = "1.1.1"
-ktlint-core = "1.7.0"
+spotless = "8.12.0"
+credentials = "1.6.0"
+googleid = "1.2.1"
+ktlint-core = "1.8.0"
 
 [libraries]
 desugar = "com.android.tools:desugar_jdk_libs:2.1.5"
@@ -50,7 +50,11 @@ preferencektx = "androidx.preference:preference-ktx:1.2.1"
 
 injekt = "com.github.mihonapp:injekt:91edab2317"
 
-coil-bom = { module = "io.coil-kt.coil3:coil-bom", version = "3.1.0" }
+# Coil 3.5.0 interim (3.6.3 needs AGP 9.1.0 via Compose 1.12; Wave 2).
+# Accepted behavior: Coil 3.4+ caches eligible non-2xx responses (e.g.
+# 404s) for network-fetched icons/avatars; custom cover fetchers manage
+# their own disk cache and are unaffected.
+coil-bom = { module = "io.coil-kt.coil3:coil-bom", version = "3.5.0" }
 coil-core = { module = "io.coil-kt.coil3:coil" }
 coil-gif = { module = "io.coil-kt.coil3:coil-gif" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose" }
@@ -97,7 +101,7 @@ leakcanary-plumber = { module = "com.squareup.leakcanary:plumber-android", versi
 sqldelight-android-driver = { module = "app.cash.sqldelight:android-driver", version.ref = "sqldelight" }
 sqldelight-coroutines = { module = "app.cash.sqldelight:coroutines-extensions-jvm", version.ref = "sqldelight" }
 sqldelight-android-paging = { module = "app.cash.sqldelight:androidx-paging3-extensions", version.ref = "sqldelight" }
-sqldelight-dialects-sql = { module = "app.cash.sqldelight:sqlite-3-38-dialect", version.ref = "sqldelight" }
+sqldelight-dialects-sql = { module = "app.cash.sqldelight:sqlite-3-44-dialect", version.ref = "sqldelight" }
 sqldelight-sqlite-driver = { module = "app.cash.sqldelight:sqlite-driver", version.ref = "sqldelight" }
 
 junit = "org.junit.jupiter:junit-jupiter:5.11.4"
@@ -113,7 +117,10 @@ spotless-gradle = { group = "com.diffplug.spotless", name = "spotless-plugin-gra
 ktlint-core = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint-core" }
 
 [plugins]
-aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutlib_version" }
+# AboutLibraries 13 split the plugin: the .android variant auto-registers the
+# Android generation tasks (v11 behavior); the main plugin only registers
+# manual tasks. Keep .android so library definitions generate during builds.
+aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin.android", version.ref = "aboutlib_version" }
 sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }
 moko = { id = "dev.icerock.mobile.multiplatform-resources", version.ref = "moko" }
 
