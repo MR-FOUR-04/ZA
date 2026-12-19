@@ -8,6 +8,14 @@ import tachiyomi.domain.backend.model.SyncLibraryEntry
 
 @Serializable
 data class VerseSyncSnapshot(
+    /**
+     * Legacy client-timestamp pull cursor. No longer read or written:
+     * the pull cursor is the server sequence, stored separately under
+     * its own preference key (see [VerseLocalSocialStore.loadSeqCursor]).
+     * The field stays so snapshots written by older builds still decode;
+     * their timestamp cursor is ignored, which costs one full seq pull
+     * after upgrade (the merge is idempotent).
+     */
     val cursor: Long = 0,
     val entries: List<SyncLibraryEntry> = emptyList(),
 )
@@ -47,8 +55,22 @@ class VerseLocalSocialStore(
             .apply()
     }
 
+    /**
+     * Server-sequence pull cursor, in its own preference key so the
+     * legacy timestamp cursor inside the snapshot JSON is never mistaken
+     * for it. Absent (fresh install or upgrade) reads as 0: the next
+     * sync performs one full pull, which the LWW merge absorbs.
+     */
+    fun loadSeqCursor(): Long {
+        return prefs.getLong(KEY_SEQ_CURSOR, 0L)
+    }
+
+    fun saveSeqCursor(seqCursor: Long) {
+        prefs.edit().putLong(KEY_SEQ_CURSOR, seqCursor).apply()
+    }
+
     fun clearSnapshot() {
-        prefs.edit().remove(KEY_SNAPSHOT).apply()
+        prefs.edit().remove(KEY_SNAPSHOT).remove(KEY_SEQ_CURSOR).apply()
     }
 
     fun knownListIds(): List<String> {
@@ -107,6 +129,7 @@ class VerseLocalSocialStore(
     fun clearAccountData() {
         val editor = prefs.edit()
         editor.remove(KEY_SNAPSHOT)
+        editor.remove(KEY_SEQ_CURSOR)
         editor.remove(KEY_LIST_IDS)
         prefs.all.keys
             .filter { it.startsWith(KEY_RATING_PREFIX) }
@@ -117,6 +140,7 @@ class VerseLocalSocialStore(
     private companion object {
         const val PREFS_NAME = "verse_social_local"
         const val KEY_SNAPSHOT = "sync_snapshot_v1"
+        const val KEY_SEQ_CURSOR = "sync_seq_cursor_v1"
         const val KEY_LIST_IDS = "known_list_ids"
         const val KEY_RATING_PREFIX = "my_rating_"
     }

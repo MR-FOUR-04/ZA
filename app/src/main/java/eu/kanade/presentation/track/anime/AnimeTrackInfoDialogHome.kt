@@ -52,6 +52,11 @@ import eu.kanade.tachiyomi.ui.entries.anime.track.AnimeTrackItem
 import eu.kanade.tachiyomi.util.lang.toLocalDate
 import eu.kanade.tachiyomi.util.system.copyToClipboard
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.add_tracking
+import tachiyomi.i18n.score
+import tachiyomi.i18n.track_finished_reading_date
+import tachiyomi.i18n.track_started_reading_date
+import tachiyomi.i18n.tracked_privately
 import tachiyomi.presentation.core.i18n.stringResource
 import java.time.format.DateTimeFormatter
 

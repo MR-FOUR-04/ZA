@@ -60,6 +60,37 @@ import tachiyomi.domain.backend.model.CreateListRequest
 import tachiyomi.domain.backend.model.VerseListResponse
 import tachiyomi.domain.backend.model.VerseReactions
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.loading
+import tachiyomi.i18n.verse_add_to_list
+import tachiyomi.i18n.verse_cancel
+import tachiyomi.i18n.verse_create_list
+import tachiyomi.i18n.verse_list_private
+import tachiyomi.i18n.verse_list_public
+import tachiyomi.i18n.verse_list_title_hint
+import tachiyomi.i18n.verse_no_lists_yet
+import tachiyomi.i18n.verse_rating_anilist
+import tachiyomi.i18n.verse_ratings
+import tachiyomi.i18n.verse_reaction_cry
+import tachiyomi.i18n.verse_reaction_dislike
+import tachiyomi.i18n.verse_reaction_fire
+import tachiyomi.i18n.verse_reaction_like
+import tachiyomi.i18n.verse_reaction_love
+import tachiyomi.i18n.verse_reaction_meh
+import tachiyomi.i18n.verse_work_average_rating
+import tachiyomi.i18n.verse_work_be_first
+import tachiyomi.i18n.verse_work_list_visibility
+import tachiyomi.i18n.verse_work_ratings_count
+import tachiyomi.i18n.verse_work_ratings_load_failed
+import tachiyomi.i18n.verse_work_ratings_summary
+import tachiyomi.i18n.verse_work_ratings_unavailable
+import tachiyomi.i18n.verse_work_reaction_count
+import tachiyomi.i18n.verse_work_sign_in
+import tachiyomi.i18n.verse_work_sign_in_prompt
+import tachiyomi.i18n.verse_work_tap_again_remove
+import tachiyomi.i18n.verse_work_verse_average
+import tachiyomi.i18n.verse_work_your_rating
+import tachiyomi.i18n.verse_work_your_reaction
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**
@@ -264,6 +295,7 @@ fun VerseSocialSection(
                             suffix = stringResource(MR.strings.verse_work_verse_average),
                         )
                     }
+
                     !aggregateStale && ratingState.hasVerseRatings -> {
                         // Ratings exist but no average was reported: show the
                         // count, never a fabricated 0.0.
@@ -272,6 +304,7 @@ fun VerseSocialSection(
                             suffix = stringResource(MR.strings.verse_work_verse_average),
                         )
                     }
+
                     anilistAverage != null -> {
                         RatingSummary(
                             text = stringResource(
@@ -280,6 +313,7 @@ fun VerseSocialSection(
                             ),
                         )
                     }
+
                     aggregateStale -> {
                         // Stale with no AniList fallback: say
                         // nothing about the average rather
@@ -287,6 +321,7 @@ fun VerseSocialSection(
                         // that exist. The refetch restores
                         // the summary.
                     }
+
                     else -> {
                         Text(
                             text = stringResource(MR.strings.verse_work_be_first),

@@ -60,13 +60,13 @@ class VerseBackendApi(
 
     // region Auth
 
-    suspend fun signInWithGoogle(idToken: String, consentEmail: Boolean): GoogleAuthResponse {
+    suspend fun signInWithGoogle(idToken: String, consentEmail: Boolean, nonce: String? = null): GoogleAuthResponse {
         val response = execute(
             method = "POST",
             path = "/auth/google",
             bodyJson = json.encodeToString(
                 GoogleAuthRequest.serializer(),
-                GoogleAuthRequest(idToken = idToken, consentEmail = consentEmail),
+                GoogleAuthRequest(idToken = idToken, consentEmail = consentEmail, nonce = nonce),
             ),
             authenticated = false,
         )
@@ -179,6 +179,16 @@ class VerseBackendApi(
 
     suspend fun pullLibrary(since: Long): SyncPullResponse {
         return decode(execute("GET", "/sync/library?since=$since", null, authenticated = true))
+    }
+
+    /**
+     * Pulls deltas after the server-assigned sequence [sinceSeq]. Unlike
+     * the legacy timestamp cursor, seq ordering delivers writes stamped
+     * behind this device's timestamp cursor (offline edits pushed late
+     * by another device).
+     */
+    suspend fun pullLibrarySeq(sinceSeq: Long): SyncPullResponse {
+        return decode(execute("GET", "/sync/library?sinceSeq=$sinceSeq", null, authenticated = true))
     }
 
     // endregion

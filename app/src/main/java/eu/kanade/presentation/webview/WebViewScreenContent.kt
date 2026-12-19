@@ -42,6 +42,13 @@ import eu.kanade.tachiyomi.util.system.setDefaultSettings
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_open_in_browser
+import tachiyomi.i18n.action_share
+import tachiyomi.i18n.action_webview_back
+import tachiyomi.i18n.action_webview_forward
+import tachiyomi.i18n.action_webview_refresh
+import tachiyomi.i18n.information_cloudflare_help
+import tachiyomi.i18n.pref_clear_cookies
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -193,12 +200,14 @@ fun WebViewScreenContent(
                             .fillMaxWidth()
                             .align(Alignment.BottomCenter),
                     )
+
                     is LoadingState.Loading -> LinearProgressIndicator(
                         progress = { (loadingState as? LoadingState.Loading)?.progress ?: 1f },
                         modifier = Modifier
                             .fillMaxWidth()
                             .align(Alignment.BottomCenter),
                     )
+
                     else -> {}
                 }
             }

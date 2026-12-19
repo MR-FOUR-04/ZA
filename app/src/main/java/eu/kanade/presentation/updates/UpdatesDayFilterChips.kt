@@ -10,6 +10,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tachiyomi.domain.updates.UpdatesDayFilter
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.relative_time_today
+import tachiyomi.i18n.updates_filter_all
+import tachiyomi.i18n.updates_filter_this_week
+import tachiyomi.i18n.updates_filter_yesterday
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 

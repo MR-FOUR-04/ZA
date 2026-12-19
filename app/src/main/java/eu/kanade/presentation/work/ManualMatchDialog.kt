@@ -51,6 +51,18 @@ import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.domain.work.model.WorkMatchCandidate
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.verse_manual_match_action
+import tachiyomi.i18n.verse_manual_match_confirm_failed
+import tachiyomi.i18n.verse_manual_match_confirming
+import tachiyomi.i18n.verse_manual_match_explain
+import tachiyomi.i18n.verse_manual_match_failed
+import tachiyomi.i18n.verse_manual_match_no_results
+import tachiyomi.i18n.verse_manual_match_none
+import tachiyomi.i18n.verse_manual_match_search_action
+import tachiyomi.i18n.verse_manual_match_search_hint
+import tachiyomi.i18n.verse_manual_match_searching
+import tachiyomi.i18n.verse_work_no_extra_info
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**
@@ -216,6 +228,7 @@ fun ManualMatchDialog(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+
                     visibleCandidates == null -> Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(VerseSpacing.md),
@@ -227,11 +240,13 @@ fun ManualMatchDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+
                     visibleCandidates.isEmpty() -> Text(
                         text = stringResource(MR.strings.verse_manual_match_no_results),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+
                     else -> Column(verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm)) {
                         LazyColumn(
                             modifier = Modifier.heightIn(max = 420.dp),

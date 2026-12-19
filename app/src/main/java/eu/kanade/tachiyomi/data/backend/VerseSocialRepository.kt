@@ -849,6 +849,7 @@ class VerseSocialRepository(
                     accountId = null,
                 )
             }
+
             RatingWriteOutcome.FAILED -> {
                 return if (isLatestRatingSequence(workKey, sequence)) {
                     VerseRateResult.Failed(
@@ -868,6 +869,7 @@ class VerseSocialRepository(
                     )
                 }
             }
+
             RatingWriteOutcome.LANDED -> Unit
         }
         // Refetch outside the mutex: another work's rating

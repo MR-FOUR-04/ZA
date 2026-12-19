@@ -13,6 +13,12 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.theme.VerseRadius
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.work_type_anime
+import tachiyomi.i18n.work_type_manga
+import tachiyomi.i18n.work_type_manhua
+import tachiyomi.i18n.work_type_manhwa
+import tachiyomi.i18n.work_type_novel
+import tachiyomi.i18n.work_type_other
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**

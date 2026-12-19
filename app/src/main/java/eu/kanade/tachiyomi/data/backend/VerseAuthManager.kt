@@ -1,6 +1,10 @@
 package eu.kanade.tachiyomi.data.backend
 
 import android.app.Activity
+import android.content.Context
+import android.content.MutableContextWrapper
+import android.util.Base64
+import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
@@ -9,11 +13,14 @@ import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withTimeoutOrNull
 import tachiyomi.domain.backend.model.UpdateProfileRequest
 import tachiyomi.domain.backend.model.VerseUser
+import java.security.SecureRandom
 
 /** Verse sign-in state. Signed-out is the normal, fully functional default. */
 sealed interface VerseAuthState {
@@ -40,6 +47,7 @@ sealed interface VerseSignInResult {
  * account deletion. Sign-in is only ever started from the Profile screen.
  */
 class VerseAuthManager(
+    private val context: Context,
     private val config: VerseBackendConfig,
     private val api: VerseBackendApi,
     private val tokenStore: VerseTokenStore,
@@ -69,10 +77,14 @@ class VerseAuthManager(
         if (!config.isSignInConfigured) {
             return VerseSignInResult.Failure("sign_in_not_configured")
         }
-        val idToken = try {
+        val (idToken, nonce) = try {
             requestGoogleIdToken(activity)
         } catch (_: GetCredentialCancellationException) {
             return VerseSignInResult.Cancelled
+        } catch (e: CancellationException) {
+            // Scope cancelled (screen gone): unwind, never surface as a
+            // spurious sign-in failure.
+            throw e
         } catch (_: NoCredentialException) {
             return VerseSignInResult.Failure("no_google_account")
         } catch (e: GetCredentialException) {
@@ -80,8 +92,26 @@ class VerseAuthManager(
         } catch (_: Exception) {
             return VerseSignInResult.Failure("google_sign_in_failed")
         }
+        return exchangeToken(activity, idToken, nonce, consentEmail, allowReplayRetry = true)
+    }
+
+    /**
+     * Exchanges an ID token for a Verse session. The backend records
+     * each token as single-use, so a token burned by an earlier attempt
+     * that failed after recording (transient server error, lost
+     * response) comes back as token_replayed; one retry with a freshly
+     * minted token (new nonce, new bytes) recovers instead of stranding
+     * sign-in until the cached token expires.
+     */
+    private suspend fun exchangeToken(
+        activity: Activity,
+        idToken: String,
+        nonce: String,
+        consentEmail: Boolean,
+        allowReplayRetry: Boolean,
+    ): VerseSignInResult {
         return try {
-            val response = api.signInWithGoogle(idToken, consentEmail)
+            val response = api.signInWithGoogle(idToken, consentEmail, nonce)
             tokenStore.save(
                 StoredVerseSession(
                     accessToken = response.accessToken,
@@ -93,29 +123,127 @@ class VerseAuthManager(
             _state.value = VerseAuthState.SignedIn(response.user, response.needsUsername)
             onSignedIn()
             VerseSignInResult.Success(response.needsUsername)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: VerseBackendException) {
+            if (allowReplayRetry && e.errorCode == "token_replayed") {
+                val (freshToken, freshNonce) = try {
+                    requestGoogleIdToken(activity)
+                } catch (_: GetCredentialCancellationException) {
+                    return VerseSignInResult.Cancelled
+                } catch (freshError: CancellationException) {
+                    throw freshError
+                } catch (_: Exception) {
+                    return VerseSignInResult.Failure(e.errorCode)
+                }
+                return exchangeToken(activity, freshToken, freshNonce, consentEmail, allowReplayRetry = false)
+            }
             VerseSignInResult.Failure(e.errorCode)
         } catch (_: Exception) {
             VerseSignInResult.Failure("network_error")
         }
     }
 
-    private suspend fun requestGoogleIdToken(activity: Activity): String {
+    /**
+     * Authorized-accounts-first, per current Credential Manager
+     * guidance: first ask only for accounts that have already
+     * signed in to Verse; when none exist
+     * ([NoCredentialException]), retry with the filter off so
+     * any Google account on the device can sign up. A user
+     * dismissal ([GetCredentialCancellationException]) is never
+     * retried — it propagates as a cancellation.
+     */
+    private suspend fun requestGoogleIdToken(activity: Activity): Pair<String, String> {
+        val credentialManager = CredentialManager.create(activity)
+        // MutableContextWrapper avoids holding the Activity
+        // across configuration changes during the system UI.
+        val mutableContext = MutableContextWrapper(activity)
+        try {
+            return requestGoogleIdToken(
+                credentialManager,
+                mutableContext,
+                filterByAuthorizedAccounts = true,
+            )
+        } catch (_: NoCredentialException) {
+            // No previously authorized account: fall through to
+            // the full account picker below.
+        }
+        return requestGoogleIdToken(
+            credentialManager,
+            mutableContext,
+            filterByAuthorizedAccounts = false,
+        )
+    }
+
+    private suspend fun requestGoogleIdToken(
+        credentialManager: CredentialManager,
+        activityContext: Context,
+        filterByAuthorizedAccounts: Boolean,
+    ): Pair<String, String> {
+        val nonce = generateSecureRandomNonce()
         val googleIdOption = GetGoogleIdOption.Builder()
             .setServerClientId(config.googleWebClientId)
-            .setFilterByAuthorizedAccounts(false)
+            .setFilterByAuthorizedAccounts(filterByAuthorizedAccounts)
             .setAutoSelectEnabled(false)
+            .setNonce(nonce)
             .build()
         val request = GetCredentialRequest.Builder()
             .addCredentialOption(googleIdOption)
             .build()
-        val result = CredentialManager.create(activity).getCredential(activity, request)
+        val result = credentialManager.getCredential(activityContext, request)
         val credential = result.credential
         check(
             credential is CustomCredential &&
                 credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL,
         ) { "Unexpected credential type" }
-        return GoogleIdTokenCredential.createFrom(credential.data).idToken
+        return GoogleIdTokenCredential.createFrom(credential.data).idToken to nonce
+    }
+
+    /**
+     * A fresh cryptographically strong nonce per sign-in
+     * request, bound into the ID token. The nonce travels with
+     * the sign-in request and the backend rejects the token
+     * unless its nonce claim matches exactly, proving the token
+     * was minted for this attempt. Replay resistance itself
+     * comes from the backend's single-use token store: each ID
+     * token is recorded on first use and a second presentation
+     * is rejected, so a captured token cannot be replayed.
+     */
+    private fun generateSecureRandomNonce(byteLength: Int = 32): String {
+        val randomBytes = ByteArray(byteLength)
+        SecureRandom().nextBytes(randomBytes)
+        return Base64.encodeToString(
+            randomBytes,
+            Base64.NO_WRAP or Base64.URL_SAFE or Base64.NO_PADDING,
+        )
+    }
+
+    /**
+     * Tells Credential Manager the Verse session ended, so
+     * providers clear any cached credential session (e.g.
+     * automatic sign-in) and the next sign-in offers the full
+     * account choice. Best-effort: a provider failure must
+     * never block or fail sign-out itself.
+     */
+    private suspend fun clearCredentialState() {
+        // Bounded: a hung provider call must not stall sign-out's
+        // cleanup callbacks (local tokens are already cleared by the
+        // time this runs). Cancellation of the caller's scope still
+        // propagates; provider failures are swallowed as best-effort.
+        try {
+            withTimeoutOrNull(CLEAR_CREDENTIAL_TIMEOUT_MS) {
+                CredentialManager.create(context.applicationContext)
+                    .clearCredentialState(
+                        ClearCredentialStateRequest(
+                            ClearCredentialStateRequest.TYPE_CLEAR_CREDENTIAL_STATE,
+                        ),
+                    )
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // Best-effort: sign-out proceeds regardless.
+        }
     }
 
     /** Refreshes the cached profile from /me; keeps the session on failure. */
@@ -152,6 +280,7 @@ class VerseAuthManager(
         }
         tokenStore.clear()
         _state.value = VerseAuthState.SignedOut
+        clearCredentialState()
         onSignedOut()
     }
 
@@ -160,6 +289,11 @@ class VerseAuthManager(
         api.deleteAccount()
         tokenStore.clear()
         _state.value = VerseAuthState.SignedOut
+        clearCredentialState()
         onSignedOut()
+    }
+
+    private companion object {
+        const val CLEAR_CREDENTIAL_TIMEOUT_MS = 5_000L
     }
 }

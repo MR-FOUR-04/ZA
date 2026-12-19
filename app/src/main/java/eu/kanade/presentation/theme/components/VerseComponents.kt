@@ -69,11 +69,14 @@ import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.theme.verseShimmer
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.home_see_all
+import tachiyomi.i18n.loading
 import tachiyomi.presentation.core.i18n.stringResource
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/**
+/*
  * Shared Verse components (UI rebuild). Every builder codes against
  * these signatures; keep them stable.
  *

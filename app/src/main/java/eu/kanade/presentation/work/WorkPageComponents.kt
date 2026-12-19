@@ -96,7 +96,64 @@ import tachiyomi.domain.work.model.RelationKind
 import tachiyomi.domain.work.model.WorkCharacter
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.action_webview_refresh
+import tachiyomi.i18n.add_to_library
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.upcoming
+import tachiyomi.i18n.cancelled
+import tachiyomi.i18n.completed
+import tachiyomi.i18n.dropped
+import tachiyomi.i18n.label_upcoming
+import tachiyomi.i18n.licensed
+import tachiyomi.i18n.on_hiatus
+import tachiyomi.i18n.ongoing
+import tachiyomi.i18n.publishing_finished
+import tachiyomi.i18n.verse_work_about
+import tachiyomi.i18n.verse_work_average_rating
+import tachiyomi.i18n.verse_work_details
+import tachiyomi.i18n.verse_work_format_doujinshi
+import tachiyomi.i18n.verse_work_format_light_novel
+import tachiyomi.i18n.verse_work_format_manga
+import tachiyomi.i18n.verse_work_format_manhua
+import tachiyomi.i18n.verse_work_format_manhwa
+import tachiyomi.i18n.verse_work_format_movie
+import tachiyomi.i18n.verse_work_format_music
+import tachiyomi.i18n.verse_work_format_novel
+import tachiyomi.i18n.verse_work_format_ona
+import tachiyomi.i18n.verse_work_format_one_shot
+import tachiyomi.i18n.verse_work_format_ova
+import tachiyomi.i18n.verse_work_format_special
+import tachiyomi.i18n.verse_work_format_tv
+import tachiyomi.i18n.verse_work_format_tv_short
+import tachiyomi.i18n.verse_work_load_error
+import tachiyomi.i18n.verse_work_more
+import tachiyomi.i18n.verse_work_no_description
+import tachiyomi.i18n.verse_work_rating_anilist
+import tachiyomi.i18n.verse_work_rating_mal
+import tachiyomi.i18n.verse_work_rating_verse
+import tachiyomi.i18n.verse_work_read_less
+import tachiyomi.i18n.verse_work_read_more
+import tachiyomi.i18n.verse_work_remove_from_library
+import tachiyomi.i18n.verse_work_role_background
+import tachiyomi.i18n.verse_work_role_main
+import tachiyomi.i18n.verse_work_role_supporting
+import tachiyomi.i18n.verse_work_view_cover
+import tachiyomi.i18n.verse_work_you_are_here
+import tachiyomi.i18n.work_also_available_as
+import tachiyomi.i18n.work_characters
+import tachiyomi.i18n.work_franchise_order
+import tachiyomi.i18n.work_related
+import tachiyomi.i18n.work_relation_adaptation
+import tachiyomi.i18n.work_relation_alternative
+import tachiyomi.i18n.work_relation_character
+import tachiyomi.i18n.work_relation_other
+import tachiyomi.i18n.work_relation_parent
+import tachiyomi.i18n.work_relation_prequel
+import tachiyomi.i18n.work_relation_sequel
+import tachiyomi.i18n.work_relation_side_story
+import tachiyomi.i18n.work_relation_spin_off
+import tachiyomi.i18n.work_relation_summary
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -876,10 +933,12 @@ fun WorkFranchiseStrip(
                     badge = (index + 1).toString(),
                     subtitle = when {
                         isSelf -> stringResource(MR.strings.verse_work_you_are_here)
+
                         related != null -> buildString {
                             append(workRelationLabel(related.relation))
                             item.year?.let { append(" · $it") }
                         }
+
                         else -> null
                     },
                     width = VerseCover.rowWidth,
@@ -1269,21 +1328,29 @@ fun WorkSectionSkeleton(modifier: Modifier = Modifier) {
 fun workStatusLabel(status: Long, isAnime: Boolean): String? {
     return when (status) {
         SManga.ONGOING.toLong() -> stringResource(MR.strings.ongoing)
+
         SManga.COMPLETED.toLong() -> stringResource(MR.strings.completed)
+
         SManga.LICENSED.toLong() -> stringResource(MR.strings.licensed)
+
         SManga.PUBLISHING_FINISHED.toLong() -> stringResource(MR.strings.publishing_finished)
+
         SManga.CANCELLED.toLong() -> stringResource(MR.strings.cancelled)
+
         SManga.ON_HIATUS.toLong() -> stringResource(MR.strings.on_hiatus)
+
         SManga.DROPPED.toLong() -> if (isAnime) {
             stringResource(AYMR.strings.upcoming)
         } else {
             stringResource(MR.strings.dropped)
         }
+
         SManga.UPCOMING.toLong() -> if (isAnime) {
             null
         } else {
             stringResource(MR.strings.label_upcoming)
         }
+
         else -> null
     }
 }
@@ -1295,11 +1362,16 @@ fun workProviderStatusLabel(rawStatus: String?): String? {
     return when (raw.uppercase().replace('-', '_').replace(' ', '_')) {
         "RELEASING", "CURRENTLY_PUBLISHING", "CURRENTLY_AIRING", "PUBLISHING" ->
             stringResource(MR.strings.ongoing)
+
         "FINISHED", "FINISHED_AIRING" -> stringResource(MR.strings.completed)
+
         "NOT_YET_RELEASED", "NOT_YET_AIRED", "NOT_YET_PUBLISHED" ->
             stringResource(MR.strings.label_upcoming)
+
         "CANCELLED", "DISCONTINUED" -> stringResource(MR.strings.cancelled)
+
         "HIATUS", "ON_HIATUS" -> stringResource(MR.strings.on_hiatus)
+
         else -> raw.replace('_', ' ').lowercase().replaceFirstChar { it.uppercase() }
     }
 }

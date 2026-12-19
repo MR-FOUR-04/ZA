@@ -47,7 +47,12 @@ import eu.kanade.tachiyomi.ui.updates.anime.AnimeUpdatesItem
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.updates.anime.model.AnimeUpdatesWithRelations
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_filter_bookmarked
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.action_filter_fillermarked
+import tachiyomi.i18n.aniyomi.episode_progress
+import tachiyomi.i18n.unread
+import tachiyomi.i18n.updates_last_update_info
 import tachiyomi.presentation.core.components.ListGroupHeader
 import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
 import tachiyomi.presentation.core.components.material.padding
@@ -118,6 +123,7 @@ internal fun LazyListScope.animeUpdatesUiItems(
                     text = relativeDateText(item.date),
                 )
             }
+
             is AnimeUpdatesUiModel.Item -> {
                 val updatesItem = item.item
                 AnimeUpdatesUiItem(
@@ -144,6 +150,7 @@ internal fun LazyListScope.animeUpdatesUiItems(
                                 true,
                                 false,
                             )
+
                             else -> onClickUpdate(updatesItem, false)
                         }
                     },
