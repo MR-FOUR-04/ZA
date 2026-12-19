@@ -1568,4 +1568,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s मा भेटियो — तलका नतिजाहरूबाट खोल्नुहोस्</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">समस्या प्रतिवेदनहरू पठाउनुहोस्</string>
+    <string name="pref_problem_reports_summary">समस्याहरू समाधान गर्न मद्दत गर्न स्वचालित रूपमा अज्ञात क्र्यास प्रतिवेदनहरू पठाउनुहोस्। प्राविधिक विवरणहरू मात्र पठाइन्छ (त्रुटिको प्रकार, एप र उपकरण संस्करण) — तपाईंको पुस्तकालय, खाता वा पढ्ने गतिविधि कहिल्यै होइन</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse को यो प्रतिलिपि वास्तविक नहुन सक्छ</string>
+    <string name="verse_tamper_message">Verse ले आफैंलाई जाँच गर्‍यो र यो प्रतिलिपि बनाइएपछि परिवर्तन गरिएको पायो। कसैले यसलाई नक्कल वा परिवर्तन गरेको हुन सक्छ। तपाईंको सुरक्षाका लागि, आधिकारिक डाउनलोड पृष्ठबाट Verse फेरि लिनुहोस्। यस प्रतिलिपिमा अपडेटहरू बन्द छन्।</string>
+    <string name="verse_tamper_get_official">आधिकारिक Verse लिनुहोस्</string>
+    <string name="verse_update_blocked_tamper">Verse को यो प्रतिलिपि वास्तविक नहुन सक्ने भएकाले अपडेटहरू बन्द छन्।</string>
+    <string name="verse_update_check_code">अपडेट सुरक्षा कोड: %1$s</string>
+    <string name="verse_update_copy_code">पूरा कोड प्रतिलिपि गर्नुहोस्</string>
+    <string name="verse_update_verify_failed_title">तपाईंको सुरक्षाका लागि अपडेट रोकियो</string>
+    <string name="verse_update_verify_failed_message">डाउनलोड गरिएको अपडेट Verse को सुरक्षा कोडसँग मिल्दैन, त्यसैले यो मेटियो र स्थापना गरिने छैन। कृपया आधिकारिक पृष्ठबाट अपडेट फेरि डाउनलोड गर्नुहोस्।</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">भण्डारण भरिएको छ</string>
+    <string name="verse_storage_full_body">यस उपकरणमा भण्डारण ठाउँ सकिएकाले Verse ले आफ्नो पुस्तकालय खोल्न सकेन। केही ठाउँ खाली गरेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="verse_storage_full_open_settings">भण्डारण सेटिङहरू खोल्नुहोस्</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">तपाईंको भण्डारण फोल्डर उपलब्ध छैन, त्यसैले यो ब्याकअप एप फोल्डरमा सुरक्षित गरियो।</string>
+    <string name="verse_storage_fallback_in_use">भण्डारण फोल्डर उपलब्ध छैन — अहिलेका लागि एप फोल्डर प्रयोग भइरहेको छ</string>
 </resources>

@@ -984,4 +984,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s တွင် တွေ့ရှိပါသည် — အောက်ပါရလဒ်များမှ ဖွင့်ပါ</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">ပြဿနာ အစီရင်ခံစာများ ပို့ရန်</string>
+    <string name="pref_problem_reports_summary">ပြဿနာများကို ပြင်ဆင်ရန် ကူညီရန် အမည်မသိ ပျက်ကျမှု အစီရင်ခံစာများကို အလိုအလျောက် ပို့ပါ။ နည်းပညာ အသေးစိတ်များသာ ပို့သည် (အမှား အမျိုးအစား၊ အက်ပ် နှင့် စက် ဗားရှင်း) — သင်၏ စာကြည့်တိုက်၊ အကောင့် သို့မဟုတ် ဖတ်ရှုမှု လုပ်ဆောင်ချက် ဘယ်တော့မှ မဟုတ်ပါ</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">ဤ Verse မိတ္တူသည် အစစ်အမှန် မဖြစ်နိုင်ပါ</string>
+    <string name="verse_tamper_message">Verse သည် မိမိကိုယ်ကို စစ်ဆေးပြီး ဤမိတ္တူကို ပြုလုပ်ပြီးနောက် ပြောင်းလဲခဲ့သည်ကို တွေ့ရှိခဲ့သည်။ တစ်စုံတစ်ဦးသည် ၎င်းကို ကူးယူခြင်း သို့မဟုတ် ပြုပြင်ခြင်းတို့ ပြုလုပ်နိုင်သည်။ သင်၏လုံခြုံရေးအတွက် တရားဝင် ဒေါင်းလုဒ်စာမျက်နှာမှ Verse ကို ထပ်မံရယူပါ။ ဤမိတ္တူတွင် အပ်ဒိတ်များကို ပိတ်ထားသည်။</string>
+    <string name="verse_tamper_get_official">တရားဝင် Verse ကို ရယူပါ</string>
+    <string name="verse_update_blocked_tamper">ဤ Verse မိတ္တူသည် အစစ်အမှန် မဖြစ်နိုင်သောကြောင့် အပ်ဒိတ်များကို ပိတ်ထားသည်။</string>
+    <string name="verse_update_check_code">အပ်ဒိတ် လုံခြုံရေးကုဒ်: %1$s</string>
+    <string name="verse_update_copy_code">ကုဒ်အပြည့်အစုံကို ကူးယူပါ</string>
+    <string name="verse_update_verify_failed_title">သင်၏လုံခြုံရေးအတွက် အပ်ဒိတ်ကို ရပ်တန့်ထားသည်</string>
+    <string name="verse_update_verify_failed_message">ဒေါင်းလုဒ်လုပ်ထားသော အပ်ဒိတ်သည် Verse မှ လုံခြုံရေးကုဒ်နှင့် မကိုက်ညီသောကြောင့် ၎င်းကို ဖျက်လိုက်ပြီး ထည့်သွင်းမည်မဟုတ်ပါ။ တရားဝင်စာမျက်နှာမှ အပ်ဒိတ်ကို ထပ်မံ ဒေါင်းလုဒ်လုပ်ပါ။</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">သိုလှောင်မှု ပြည့်နေသည်</string>
+    <string name="verse_storage_full_body">ဤစက်တွင် သိုလှောင်မှုနေရာ ကုန်သွားသောကြောင့် Verse သည် ၎င်း၏စာကြည့်တိုက်ကို ဖွင့်၍မရပါ။ နေရာအချို့ လွတ်အောင်လုပ်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="verse_storage_full_open_settings">သိုလှောင်မှု ဆက်တင်များ ဖွင့်ပါ</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">သင့်သိုလှောင်မှု ဖိုလ်ဒါကို မရနိုင်သောကြောင့် ဤအရန်ကူးကို အက်ပ်ဖိုလ်ဒါတွင် သိမ်းဆည်းထားပါသည်။</string>
+    <string name="verse_storage_fallback_in_use">သိုလှောင်မှု ဖိုလ်ဒါ မရနိုင်ပါ — လောလောဆယ် အက်ပ်ဖိုလ်ဒါကို သုံးနေပါသည်</string>
 </resources>
