@@ -14,6 +14,15 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableMap
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.hide_notification_content
+import tachiyomi.i18n.lock_after_mins
+import tachiyomi.i18n.lock_always
+import tachiyomi.i18n.lock_never
+import tachiyomi.i18n.lock_when_idle
+import tachiyomi.i18n.lock_with_biometrics
+import tachiyomi.i18n.pref_category_security
+import tachiyomi.i18n.secure_screen
+import tachiyomi.i18n.secure_screen_summary
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
@@ -52,7 +61,9 @@ object SettingsSecurityScreen : SearchableSettings {
                     .associateWith {
                         when (it) {
                             -1 -> stringResource(MR.strings.lock_never)
+
                             0 -> stringResource(MR.strings.lock_always)
+
                             else -> pluralStringResource(
                                 MR.plurals.lock_after_mins,
                                 count = it,

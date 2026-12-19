@@ -29,7 +29,45 @@ import tachiyomi.domain.library.anime.model.sort
 import tachiyomi.domain.library.model.LibraryDisplayMode
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_display
+import tachiyomi.i18n.action_display_comfortable_grid
+import tachiyomi.i18n.action_display_cover_only_grid
+import tachiyomi.i18n.action_display_grid
+import tachiyomi.i18n.action_display_language_badge
+import tachiyomi.i18n.action_display_list
+import tachiyomi.i18n.action_display_local_badge
+import tachiyomi.i18n.action_display_mode
+import tachiyomi.i18n.action_display_show_number_of_items
+import tachiyomi.i18n.action_display_show_tabs
+import tachiyomi.i18n.action_filter
+import tachiyomi.i18n.action_filter_bookmarked
+import tachiyomi.i18n.action_filter_interval_custom
+import tachiyomi.i18n.action_filter_tracked
+import tachiyomi.i18n.action_sort
+import tachiyomi.i18n.action_sort_alpha
+import tachiyomi.i18n.action_sort_date_added
+import tachiyomi.i18n.action_sort_random
+import tachiyomi.i18n.action_sort_tracker_score
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.action_display_download_badge_anime
+import tachiyomi.i18n.aniyomi.action_display_show_continue_reading_button
+import tachiyomi.i18n.aniyomi.action_display_unseen_badge
+import tachiyomi.i18n.aniyomi.action_filter_unseen
+import tachiyomi.i18n.aniyomi.action_sort_airing_time
+import tachiyomi.i18n.aniyomi.action_sort_episode_fetch_date
+import tachiyomi.i18n.aniyomi.action_sort_last_anime_update
+import tachiyomi.i18n.aniyomi.action_sort_last_seen
+import tachiyomi.i18n.aniyomi.action_sort_latest_episode
+import tachiyomi.i18n.aniyomi.action_sort_total_episodes
+import tachiyomi.i18n.aniyomi.action_sort_unseen_count
+import tachiyomi.i18n.aniyomi.pref_library_rows
+import tachiyomi.i18n.completed
+import tachiyomi.i18n.label_auto
+import tachiyomi.i18n.label_downloaded
+import tachiyomi.i18n.label_started
+import tachiyomi.i18n.overlay_header
+import tachiyomi.i18n.pref_library_columns
+import tachiyomi.i18n.tabs_header
 import tachiyomi.presentation.core.components.BaseSortItem
 import tachiyomi.presentation.core.components.CheckboxItem
 import tachiyomi.presentation.core.components.HeadingItem
@@ -63,10 +101,12 @@ fun AnimeLibrarySettingsDialog(
                 0 -> FilterPage(
                     screenModel = screenModel,
                 )
+
                 1 -> SortPage(
                     category = category,
                     screenModel = screenModel,
                 )
+
                 2 -> DisplayPage(
                     screenModel = screenModel,
                 )
@@ -132,6 +172,7 @@ private fun ColumnScope.FilterPage(
         0 -> {
             // No trackers
         }
+
         1 -> {
             val service = trackers[0]
             val filterTracker by screenModel.libraryPreferences.filterTrackedAnime(
@@ -143,6 +184,7 @@ private fun ColumnScope.FilterPage(
                 onClick = { screenModel.toggleTracker(service.id.toInt()) },
             )
         }
+
         else -> {
             HeadingItem(MR.strings.action_filter_tracked)
             trackers.map { service ->
@@ -212,6 +254,7 @@ private fun ColumnScope.SortPage(
                     } else {
                         AnimeLibrarySort.Direction.Descending
                     }
+
                     else -> if (sortDescending) {
                         AnimeLibrarySort.Direction.Descending
                     } else {

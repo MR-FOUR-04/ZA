@@ -17,6 +17,13 @@ import mihon.domain.extension.manga.interactor.GetMangaExtensionStoreCountAsFlow
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_anime_extension_repos
+import tachiyomi.i18n.aniyomi.label_manga_extension_repos
+import tachiyomi.i18n.aniyomi.pref_hide_in_anime_library_items
+import tachiyomi.i18n.aniyomi.pref_hide_in_manga_library_items
+import tachiyomi.i18n.browse
+import tachiyomi.i18n.label_sources
+import tachiyomi.i18n.num_repos
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt

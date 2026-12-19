@@ -278,13 +278,16 @@ class CommunityStoresScreenModel(
                 val allowed = storeExtensions[entry.id].orEmpty()
                 when {
                     entry.side !in fetchedSides -> loadingStores += entry.id
+
                     fetchedCount == 0 -> emptyFetchStores += entry.id
+
                     allowed.isEmpty() -> {
                         // The store loaded, but the content setting
                         // allows nothing from it: explain, don't loop.
                         tierEmptyStores += entry.id
                         installedStores += entry.id
                     }
+
                     else -> {
                         // Installed extensions the tier now hides are
                         // in [allowed] but not in the curated members.
@@ -302,6 +305,7 @@ class CommunityStoresScreenModel(
                             // change-setting action — never a
                             // vacuous "Installed" over an empty set.
                             members.isEmpty() -> tierEmptyStores += entry.id
+
                             members.all { it.installed } -> installedStores += entry.id
                         }
                     }
@@ -327,6 +331,7 @@ class CommunityStoresScreenModel(
                     failedExtensionPkgs = DownloadAllManager.failedPkgs.value,
                     failures = DownloadAllManager.failures.value,
                 )
+
                 is CommunityStoresState.Success -> state.copy(
                     enabledIds = enabledIdsSnapshot,
                     installedStoreIds = installedStores,
@@ -336,6 +341,7 @@ class CommunityStoresScreenModel(
                     storeExtensions = storeExtensions,
                     curatedCounts = curatedCounts,
                 )
+
                 CommunityStoresState.Error -> state
             }
         }
@@ -391,6 +397,7 @@ class CommunityStoresScreenModel(
                             installed = it.pkgName in mangaInstalledPkgs,
                         )
                     }
+
             CommunityStore.Side.ANIME ->
                 DownloadAllManager
                     .curatedAnimeMembers(animeAvailable, entry)
@@ -459,6 +466,7 @@ class CommunityStoresScreenModel(
                         )
                     }
             }
+
             CommunityStore.Side.ANIME -> {
                 val allowedWarnings = sourcePreferences.mangaContentTier().enabledWarnings()
                 animeAvailable

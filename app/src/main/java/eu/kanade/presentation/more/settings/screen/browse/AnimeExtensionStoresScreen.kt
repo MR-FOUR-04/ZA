@@ -53,6 +53,7 @@ class AnimeExtensionStoresScreen(
 
         when (val dialog = successState.dialog) {
             null -> {}
+
             is AnimeExtensionStoreDialog.Create -> {
                 AnimeExtensionStoreCreateDialog(
                     onDismissRequest = screenModel::dismissDialog,
@@ -62,6 +63,7 @@ class AnimeExtensionStoresScreen(
                     errorMessage = dialog.errorMessage,
                 )
             }
+
             is AnimeExtensionStoreDialog.Delete -> {
                 AnimeExtensionStoreDeleteDialog(
                     onDismissRequest = screenModel::dismissDialog,
@@ -70,6 +72,7 @@ class AnimeExtensionStoresScreen(
                     storeIndexUrl = dialog.store.indexUrl,
                 )
             }
+
             is AnimeExtensionStoreDialog.Confirm -> {
                 AnimeExtensionStoreConfirmDialog(
                     onDismissRequest = screenModel::dismissDialog,

@@ -62,7 +62,30 @@ import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_close
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.pref_auto_update_manga_on_mark_read
+import tachiyomi.i18n.aniyomi.pref_auto_update_manga_sync
+import tachiyomi.i18n.aniyomi.pref_show_next_episode_airing_time
+import tachiyomi.i18n.aniyomi.pref_track_on_add_library
+import tachiyomi.i18n.email
+import tachiyomi.i18n.enhanced_services
+import tachiyomi.i18n.enhanced_services_not_installed
+import tachiyomi.i18n.enhanced_tracking_info
+import tachiyomi.i18n.loading
+import tachiyomi.i18n.login
+import tachiyomi.i18n.login_success
+import tachiyomi.i18n.login_title
+import tachiyomi.i18n.logout
+import tachiyomi.i18n.logout_success
+import tachiyomi.i18n.logout_title
+import tachiyomi.i18n.password
+import tachiyomi.i18n.pref_category_tracking
+import tachiyomi.i18n.services
+import tachiyomi.i18n.tracking_guide
+import tachiyomi.i18n.tracking_info
+import tachiyomi.i18n.username
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
@@ -104,6 +127,7 @@ object SettingsTrackingScreen : SearchableSettings {
                         onDismissRequest = { dialog = null },
                     )
                 }
+
                 is LogoutDialog -> {
                     TrackingLogoutDialog(
                         tracker = tracker,

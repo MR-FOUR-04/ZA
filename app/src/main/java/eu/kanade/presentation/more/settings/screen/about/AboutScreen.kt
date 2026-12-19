@@ -79,6 +79,24 @@ import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.release.interactor.GetApplicationRelease
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.about_verse_title
+import tachiyomi.i18n.action_ok
+import tachiyomi.i18n.check_for_updates
+import tachiyomi.i18n.licenses
+import tachiyomi.i18n.pref_category_about
+import tachiyomi.i18n.unknown_error
+import tachiyomi.i18n.update_check_eol
+import tachiyomi.i18n.update_check_no_new_updates
+import tachiyomi.i18n.verse_copied
+import tachiyomi.i18n.verse_profile_about_anilist_credit
+import tachiyomi.i18n.verse_profile_copy_debug
+import tachiyomi.i18n.verse_profile_github
+import tachiyomi.i18n.verse_update_available_title
+import tachiyomi.i18n.verse_update_blocked_tamper
+import tachiyomi.i18n.verse_update_verify_failed_message
+import tachiyomi.i18n.verse_update_verify_failed_title
+import tachiyomi.i18n.website
+import tachiyomi.i18n.whats_new
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.icons.CustomIcons
@@ -213,10 +231,13 @@ object AboutScreen : Screen() {
                                             scope.launch {
                                                 when (AppUpdateDownloadJob.install(context, update)) {
                                                     AppUpdateDownloadJob.InstallResult.STARTED -> Unit
+
                                                     AppUpdateDownloadJob.InstallResult.FAILED ->
                                                         context.toast(MR.strings.unknown_error)
+
                                                     AppUpdateDownloadJob.InstallResult.BLOCKED_TAMPERED ->
                                                         context.toast(MR.strings.verse_update_blocked_tamper)
+
                                                     AppUpdateDownloadJob.InstallResult.VERIFICATION_FAILED -> {
                                                         downloadedUpdate = null
                                                         verifyFailed = true
@@ -397,12 +418,15 @@ object AboutScreen : Screen() {
                     is GetApplicationRelease.Result.NewUpdate -> {
                         onAvailableUpdate(result)
                     }
+
                     is GetApplicationRelease.Result.NoNewUpdate -> {
                         context.toast(MR.strings.update_check_no_new_updates)
                     }
+
                     is GetApplicationRelease.Result.OsTooOld -> {
                         context.toast(MR.strings.update_check_eol)
                     }
+
                     else -> {}
                 }
             } catch (e: Exception) {
@@ -425,6 +449,7 @@ object AboutScreen : Screen() {
                     }
                 }
             }
+
             isPreviewBuildType -> {
                 "Preview r${BuildConfig.COMMIT_COUNT}".let {
                     if (withBuildDate) {
@@ -434,6 +459,7 @@ object AboutScreen : Screen() {
                     }
                 }
             }
+
             else -> {
                 "Stable ${BuildConfig.VERSION_NAME}".let {
                     if (withBuildDate) {

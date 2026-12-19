@@ -23,6 +23,10 @@ import com.halilibo.richtext.ui.string.RichTextStringStyle
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_not_now
+import tachiyomi.i18n.update_check_confirm
+import tachiyomi.i18n.update_check_notification_update_available
+import tachiyomi.i18n.update_check_open
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.InfoScreen

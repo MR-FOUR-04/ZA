@@ -43,6 +43,11 @@ import kotlinx.collections.immutable.toImmutableList
 import org.xmlpull.v1.XmlPullParser
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.label_default
+import tachiyomi.i18n.pref_app_language
+import tachiyomi.i18n.verse_language_clear_search
+import tachiyomi.i18n.verse_language_no_results
+import tachiyomi.i18n.verse_language_search_hint
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 

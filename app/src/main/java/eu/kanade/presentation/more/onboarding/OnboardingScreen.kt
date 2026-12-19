@@ -31,6 +31,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import eu.kanade.tachiyomi.R
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.onboarding_action_finish
+import tachiyomi.i18n.verse_guide_subtitle
+import tachiyomi.i18n.verse_guide_title
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
