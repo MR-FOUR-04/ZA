@@ -43,6 +43,7 @@ import android.util.Rational
 import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.ui.Modifier
@@ -68,6 +69,7 @@ import eu.kanade.tachiyomi.animesource.model.HttpServer
 import eu.kanade.tachiyomi.animesource.model.SerializableHoster.Companion.serialize
 import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
+import eu.kanade.tachiyomi.crash.CrashReporter
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.data.torrent.service.TorrentServerService
@@ -85,6 +87,7 @@ import eu.kanade.tachiyomi.util.system.powerManager
 import eu.kanade.tachiyomi.util.system.toShareIntent
 import eu.kanade.tachiyomi.util.system.toast
 import `is`.xyz.mpv.MPVLib
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.launchIn
@@ -142,7 +145,22 @@ class PlayerActivity : BaseActivity() {
     }
 
     private var pipReceiver: BroadcastReceiver? = null
+
+    // Written on the main thread (setVideo, onDestroy) and read
+    // from IO launches (stopHttpServerIfOwned after torrent
+    // uploads); volatile so a stale launch never acts on a
+    // cached reference.
+    @Volatile
     private var httpServer: HttpServer? = null
+
+    // The process default handler displaced by the player's own handler
+    // (installed in onCreate), plus the player's handler instance itself
+    // for identity checks. onDestroy restores the displaced handler so
+    // crashes after the player exits reach the app-level handler (crash
+    // screen + report) instead of being swallowed by a lambda capturing
+    // this destroyed activity for the rest of the process lifetime.
+    private var previousUncaughtExceptionHandler: Thread.UncaughtExceptionHandler? = null
+    private var playerUncaughtExceptionHandler: Thread.UncaughtExceptionHandler? = null
 
     private val noisyReceiver = object : BroadcastReceiver() {
         var initialized = false
@@ -200,28 +218,83 @@ class PlayerActivity : BaseActivity() {
 
         viewModel.saveCurrentEpisodeWatchingProgress()
 
-        lifecycleScope.launchNonCancellable {
-            viewModel.updateIsLoadingEpisode(true)
-            viewModel.updateIsLoadingHosters(true)
+        // Bump and capture the generation here, on the main
+        // thread, before dispatching: launchNonCancellable runs
+        // on IO, so a capture inside the block could land after
+        // a main-thread episode change (resetState's bump) and
+        // tag this init's old episode with the new generation.
+        // The bump also invalidates any earlier load still in
+        // flight (a previous init or changeEpisode), so its
+        // hosters and errors drop instead of finishing or
+        // overwriting this episode. On the first load
+        // (onCreate -> onNewIntent) the bump only moves the
+        // counter past its initial value; this load captures
+        // the post-bump value and is current at loadHosters.
+        val initGeneration = viewModel.bumpHosterGeneration()
 
-            val initResult = viewModel.init(animeId, episodeId, hostList, hostIndex, vidIndex)
+        lifecycleScope.launchNonCancellable {
+            // This block runs on IO and can be dispatched
+            // late: gate the true-writes like the clears
+            // below, or a stale block landing after the
+            // current load cleared the flags would leave a
+            // stuck spinner (its clears are gated off). A
+            // superseding load sets its own true-writes under
+            // its own current generation.
+            if (viewModel.isCurrentHosterGeneration(initGeneration)) {
+                viewModel.updateIsLoadingEpisode(true)
+            }
+            if (viewModel.isCurrentHosterGeneration(initGeneration)) {
+                viewModel.updateIsLoadingHosters(true)
+            }
+
+            val initResult = viewModel.init(animeId, episodeId, hostList, hostIndex, vidIndex, initGeneration)
             if (!initResult.second.getOrDefault(false)) {
                 val exception = initResult.second.exceptionOrNull() ?: IllegalStateException(
                     "Unknown error",
                 )
                 withUIContext {
-                    setInitialEpisodeError(exception)
+                    // An episode change during init() makes
+                    // this failure stale: finishing here would
+                    // kill the new episode's player.
+                    if (viewModel.isCurrentHosterGeneration(initGeneration)) {
+                        setInitialEpisodeError(exception)
+                    }
                 }
+                // Init failed before a source was set: stop here instead
+                // of falling through to loadHosters on a null source,
+                // which clobbered the real error with an NPE toast.
+                // A stale init must not clear the new episode's
+                // loading flag either.
+                if (viewModel.isCurrentHosterGeneration(initGeneration)) {
+                    viewModel.updateIsLoadingHosters(false)
+                }
+                return@launchNonCancellable
             }
 
-            viewModel.updateIsLoadingHosters(false)
+            val source = viewModel.currentSource.value
+            if (source == null) {
+                withUIContext {
+                    if (viewModel.isCurrentHosterGeneration(initGeneration)) {
+                        setInitialEpisodeError(IllegalStateException("Unknown error"))
+                    }
+                }
+                if (viewModel.isCurrentHosterGeneration(initGeneration)) {
+                    viewModel.updateIsLoadingHosters(false)
+                }
+                return@launchNonCancellable
+            }
+
+            if (viewModel.isCurrentHosterGeneration(initGeneration)) {
+                viewModel.updateIsLoadingHosters(false)
+            }
 
             lifecycleScope.launch {
                 viewModel.loadHosters(
-                    source = viewModel.currentSource.value!!,
+                    source = source,
                     hosterList = initResult.first.hosterList ?: emptyList(),
                     hosterIndex = initResult.first.videoIndex.first,
                     videoIndex = initResult.first.videoIndex.second,
+                    generation = initGeneration,
                 )
             }
         }
@@ -234,20 +307,38 @@ class PlayerActivity : BaseActivity() {
         enableEdgeToEdge()
         registerSecureActivity(this)
         super.onCreate(savedInstanceState)
+        onBackPressedDispatcher.addCallback(this, pipBackCallback)
         setContentView(binding.root)
 
-        setupPlayerMPV()
+        if (!setupPlayerMPV()) return
         setupPlayerAudio()
         setupMediaSession()
         setupPlayerOrientation()
 
-        Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
+        // Player-local crash handling while the player is open: toast
+        // the error and finish instead of showing the app-level crash
+        // screen. The displaced handler (the app-level
+        // GlobalExceptionHandler installed by App) is saved here and
+        // restored in onDestroy; without the restore, every later
+        // uncaught exception in the process would be routed to this
+        // lambda — no crash screen, no crash report, execution
+        // continuing in whatever state the exception left behind.
+        val handler = Thread.UncaughtExceptionHandler { _, throwable ->
+            // Report as non-fatal: the process survives (toast + finish),
+            // but the crash must still reach the problem reporter instead
+            // of being swallowed while the player is open. Reporting is
+            // file-write based and safe on the crashing thread; the
+            // runCatching guarantees it can never break this handler.
+            runCatching { CrashReporter.reportError(applicationContext, "player", throwable) }
             runOnUiThread {
                 toast(throwable.message)
             }
             logcat(LogPriority.ERROR, throwable)
             finish()
         }
+        previousUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler()
+        playerUncaughtExceptionHandler = handler
+        Thread.setDefaultUncaughtExceptionHandler(handler)
 
         viewModel.eventFlow
             .onEach { event ->
@@ -295,6 +386,18 @@ class PlayerActivity : BaseActivity() {
     }
 
     override fun onDestroy() {
+        // Restore the default handler displaced in onCreate, before any
+        // teardown that could itself fail. Identity-guarded: restore
+        // only while our handler is still the installed default, so a
+        // newer install is never clobbered, a destroy after a failed
+        // onCreate (handler never installed) is a no-op, and repeated
+        // init/destroy cycles never stack handlers.
+        if (Thread.getDefaultUncaughtExceptionHandler() === playerUncaughtExceptionHandler) {
+            Thread.setDefaultUncaughtExceptionHandler(previousUncaughtExceptionHandler)
+        }
+        playerUncaughtExceptionHandler = null
+        previousUncaughtExceptionHandler = null
+
         player.isExiting = true
 
         httpServer?.stop()
@@ -362,17 +465,37 @@ class PlayerActivity : BaseActivity() {
         super.onUserLeaveHint()
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
-        if (isPipSupportedAndEnabled && player.paused == false && playerPreferences.pipOnExit().get()) {
-            if (viewModel.sheetShown.value == Sheets.None &&
-                viewModel.panelShown.value == Panels.None &&
-                viewModel.dialogShown.value == Dialogs.None
-            ) {
-                enterPictureInPictureMode()
+    // Predictive back (enableOnBackInvokedCallback=true, targetSdk 36)
+    // routes Back through the OnBackPressedDispatcher on API 33+, so the
+    // PiP-on-exit logic must live in a callback: an onBackPressed()
+    // override is never invoked on that path and Back would finish the
+    // activity instead of entering PiP.
+    private val pipBackCallback = object : OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() {
+            if (isPipSupportedAndEnabled && player.paused == false && playerPreferences.pipOnExit().get()) {
+                if (viewModel.sheetShown.value == Sheets.None &&
+                    viewModel.panelShown.value == Panels.None &&
+                    viewModel.dialogShown.value == Dialogs.None
+                ) {
+                    enterPictureInPictureMode()
+                }
+                // A sheet/panel/dialog is up: swallow Back here exactly
+                // as the old override did (their own BackHandlers are
+                // registered later and run before this callback).
+            } else {
+                isEnabled = false
+                try {
+                    onBackPressedDispatcher.onBackPressed()
+                } finally {
+                    // Dispatch is synchronous: if another
+                    // callback handled Back without finishing
+                    // the activity, re-arm this one or every
+                    // later Back would skip PiP and finish.
+                    if (!isFinishing) {
+                        isEnabled = true
+                    }
+                }
             }
-        } else {
-            super.onBackPressed()
         }
     }
 
@@ -421,15 +544,40 @@ class PlayerActivity : BaseActivity() {
         }
     }
 
-    private fun setupPlayerMPV() {
+    /**
+     * Sets up the MPV config directory and initializes the player.
+     *
+     * This runs before the player's uncaught-exception handler is
+     * installed, so a storage failure here (full disk, IO error) used to
+     * crash the whole process. Returns false after toasting and
+     * finishing when the config directory cannot be prepared; the
+     * caller must stop onCreate in that case.
+     */
+    private fun setupPlayerMPV(): Boolean {
         val logLevel = if (networkPreferences.verboseLogging().get()) "info" else "warn"
 
-        val mpvDir = UniFile.fromFile(applicationContext.filesDir)!!.createDirectory(MPV_DIR)!!
+        val mpvDir = UniFile.fromFile(applicationContext.filesDir)?.createDirectory(MPV_DIR)
+        val configDirPath = mpvDir?.filePath
+        if (mpvDir == null || configDirPath == null) {
+            logcat(LogPriority.ERROR) { "Failed to create MPV config directory" }
+            toast(MR.strings.unknown_error)
+            finish()
+            return false
+        }
 
-        val mpvConfFile = mpvDir.createFile("mpv.conf")!!
-        advancedPlayerPreferences.mpvConf().get().let { mpvConfFile.writeText(it) }
-        val mpvInputFile = mpvDir.createFile("input.conf")!!
-        advancedPlayerPreferences.mpvInput().get().let { mpvInputFile.writeText(it) }
+        try {
+            mpvDir.createFile("mpv.conf")?.let { mpvConfFile ->
+                advancedPlayerPreferences.mpvConf().get().let { mpvConfFile.writeText(it) }
+            }
+            mpvDir.createFile("input.conf")?.let { mpvInputFile ->
+                advancedPlayerPreferences.mpvInput().get().let { mpvInputFile.writeText(it) }
+            }
+        } catch (e: IOException) {
+            logcat(LogPriority.ERROR, e) { "Failed to write MPV config files" }
+            toast(MR.strings.unknown_error)
+            finish()
+            return false
+        }
 
         copyUserFiles(mpvDir)
         copyAssets(mpvDir)
@@ -439,51 +587,59 @@ class PlayerActivity : BaseActivity() {
         MPVLib.setOptionString("sub-use-margins", "yes")
 
         player.initialize(
-            configDir = mpvDir.filePath!!,
+            configDir = configDirPath,
             cacheDir = applicationContext.cacheDir.path,
             logLvl = logLevel,
         )
         MPVLib.addLogObserver(playerObserver)
         MPVLib.addObserver(playerObserver)
+        return true
     }
 
     private fun copyUserFiles(mpvDir: UniFile) {
-        // First, delete all present scripts
-        val scriptsDir = { mpvDir.createDirectory(MPV_SCRIPTS_DIR) }
-        val scriptOptsDir = { mpvDir.createDirectory(MPV_SCRIPTS_OPTS_DIR) }
-        val shadersDir = { mpvDir.createDirectory(MPV_SHADERS_DIR) }
+        // Storage failures here (full disk, revoked SAF grant) must not
+        // crash player startup: user scripts/shaders are optional, so
+        // log and continue without them.
+        try {
+            // First, delete all present scripts
+            val scriptsDir = { mpvDir.createDirectory(MPV_SCRIPTS_DIR) }
+            val scriptOptsDir = { mpvDir.createDirectory(MPV_SCRIPTS_OPTS_DIR) }
+            val shadersDir = { mpvDir.createDirectory(MPV_SHADERS_DIR) }
 
-        scriptsDir()?.delete()
-        scriptOptsDir()?.delete()
-        shadersDir()?.delete()
+            scriptsDir()?.delete()
+            scriptOptsDir()?.delete()
+            shadersDir()?.delete()
 
-        // Then, copy the user files from the Aniyomi directory
-        if (advancedPlayerPreferences.mpvUserFiles().get()) {
-            storageManager.getScriptsDirectory()?.listFiles()?.forEach { file ->
-                val outFile = scriptsDir()?.createFile(file.name)
-                outFile?.let {
-                    file.openInputStream().copyTo(it.openOutputStream())
+            // Then, copy the user files from the Aniyomi directory
+            if (advancedPlayerPreferences.mpvUserFiles().get()) {
+                storageManager.getScriptsDirectory()?.listFiles()?.forEach { file ->
+                    val outFile = scriptsDir()?.createFile(file.name)
+                    outFile?.let {
+                        file.openInputStream().copyTo(it.openOutputStream())
+                    }
+                }
+                storageManager.getScriptOptsDirectory()?.listFiles()?.forEach { file ->
+                    val outFile = scriptOptsDir()?.createFile(file.name)
+                    outFile?.let {
+                        file.openInputStream().copyTo(it.openOutputStream())
+                    }
+                }
+                storageManager.getShadersDirectory()?.listFiles()?.forEach { file ->
+                    val outFile = shadersDir()?.createFile(file.name)
+                    outFile?.let {
+                        file.openInputStream().copyTo(it.openOutputStream())
+                    }
                 }
             }
-            storageManager.getScriptOptsDirectory()?.listFiles()?.forEach { file ->
-                val outFile = scriptOptsDir()?.createFile(file.name)
-                outFile?.let {
-                    file.openInputStream().copyTo(it.openOutputStream())
-                }
-            }
-            storageManager.getShadersDirectory()?.listFiles()?.forEach { file ->
-                val outFile = shadersDir()?.createFile(file.name)
-                outFile?.let {
-                    file.openInputStream().copyTo(it.openOutputStream())
-                }
-            }
-        }
 
-        // Copy over the bridge file
-        val luaFile = scriptsDir()?.createFile("aniyomi.lua")
-        val luaBridge = assets.open("aniyomi.lua")
-        luaFile?.openOutputStream()?.bufferedWriter()?.use { scriptLua ->
-            luaBridge.bufferedReader().use { scriptLua.write(it.readText()) }
+            // Copy over the bridge file
+            val luaFile = scriptsDir()?.createFile("aniyomi.lua")
+            val luaBridge = assets.open("aniyomi.lua")
+            luaFile?.openOutputStream()?.bufferedWriter()?.use { scriptLua ->
+                luaBridge.bufferedReader().use { scriptLua.write(it.readText()) }
+            }
+        } catch (e: IOException) {
+            logcat(LogPriority.ERROR, e) { "Failed to copy MPV user files" }
         }
     }
 
@@ -495,7 +651,11 @@ class PlayerActivity : BaseActivity() {
             var out: OutputStream? = null
             try {
                 ins = assetManager.open(filename, AssetManager.ACCESS_STREAMING)
-                val outFile = mpvDir.createFile(filename)!!
+                val outFile = mpvDir.createFile(filename)
+                if (outFile == null) {
+                    logcat(LogPriority.ERROR) { "Failed to create asset file: $filename" }
+                    continue
+                }
                 // Note that .available() officially returns an *estimated* number of bytes available
                 // this is only true for generic streams, asset streams return the full file size
                 if (outFile.length() == ins.available().toLong()) {
@@ -518,17 +678,25 @@ class PlayerActivity : BaseActivity() {
         // TODO: I think this is a bad hack.
         //  We need to find a way to let MPV directly access our fonts directory.
         CoroutineScope(Dispatchers.IO).launchIO {
-            val fontsDirectory = mpvDir.createDirectory(MPV_FONTS_DIR)!!
+            try {
+                val fontsDirectory = mpvDir.createDirectory(MPV_FONTS_DIR) ?: return@launchIO
 
-            storageManager.getFontsDirectory()?.listFiles()?.forEach { font ->
-                val outFile = fontsDirectory.createFile(font.name)
-                outFile?.let {
-                    font.openInputStream().copyTo(it.openOutputStream())
+                storageManager.getFontsDirectory()?.listFiles()?.forEach { font ->
+                    val outFile = fontsDirectory.createFile(font.name)
+                    outFile?.let {
+                        font.openInputStream().copyTo(it.openOutputStream())
+                    }
                 }
-            }
 
-            MPVLib.setPropertyString("sub-fonts-dir", fontsDirectory.filePath!!)
-            MPVLib.setPropertyString("osd-fonts-dir", fontsDirectory.filePath!!)
+                fontsDirectory.filePath?.let { fontsPath ->
+                    MPVLib.setPropertyString("sub-fonts-dir", fontsPath)
+                    MPVLib.setPropertyString("osd-fonts-dir", fontsPath)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: IOException) {
+                logcat(LogPriority.ERROR, e) { "Failed to copy MPV fonts" }
+            }
         }
     }
 
@@ -540,6 +708,12 @@ class PlayerActivity : BaseActivity() {
                     ?.createDirectory(MPV_SCRIPTS_DIR)
             }
 
+            val scriptsDirPath = scriptsDir()?.filePath
+            if (scriptsDirPath == null) {
+                logcat(LogPriority.ERROR) { "Failed to create MPV scripts directory" }
+                return@launchIO
+            }
+
             val primaryButtonId = viewModel.primaryButton.value?.id ?: 0L
 
             val customButtonsContent = buildString {
@@ -547,7 +721,7 @@ class PlayerActivity : BaseActivity() {
                     """
                         local lua_modules = mp.find_config_file('scripts')
                         if lua_modules then
-                            package.path = package.path .. ';' .. lua_modules .. '/?.lua;' .. lua_modules .. '/?/init.lua;' .. '${scriptsDir()!!.filePath}' .. '/?.lua'
+                            package.path = package.path .. ';' .. lua_modules .. '/?.lua;' .. lua_modules .. '/?/init.lua;' .. '$scriptsDirPath' .. '/?.lua'
                         end
                         local aniyomi = require 'aniyomi'
                     """.trimIndent(),
@@ -570,13 +744,19 @@ class PlayerActivity : BaseActivity() {
                 }
             }
 
-            val file = scriptsDir()?.createFile("custombuttons.lua")
-            file?.openOutputStream()?.bufferedWriter()?.use {
-                it.write(customButtonsContent)
-            }
+            try {
+                val file = scriptsDir()?.createFile("custombuttons.lua")
+                file?.openOutputStream()?.bufferedWriter()?.use {
+                    it.write(customButtonsContent)
+                }
 
-            file?.let {
-                MPVLib.command(arrayOf("load-script", it.filePath))
+                file?.filePath?.let { filePath ->
+                    MPVLib.command(arrayOf("load-script", filePath))
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: IOException) {
+                logcat(LogPriority.ERROR, e) { "Failed to write custom buttons script" }
             }
         }
     }
@@ -788,9 +968,15 @@ class PlayerActivity : BaseActivity() {
         builder.setSourceRectHint(pipRect)
         player.videoH?.let {
             val height = it
-            val width = it * player.getVideoOutAspect()!!
-            val rational = Rational(height, width.toInt()).toFloat()
-            if (rational in 0.42..2.38) builder.setAspectRatio(Rational(width.toInt(), height))
+            // Only build the aspect ratio from positive dimensions: a
+            // missing/zero aspect during load transitions would otherwise
+            // NPE on the !! or throw building Rational(height, 0).
+            val aspect = player.getVideoOutAspect()
+            val width = aspect?.let { height * it }?.toInt() ?: 0
+            if (height > 0 && width > 0) {
+                val rational = Rational(height, width).toFloat()
+                if (rational in 0.42..2.38) builder.setAspectRatio(Rational(width, height))
+            }
         }
         return builder.build()
     }
@@ -1004,7 +1190,12 @@ class PlayerActivity : BaseActivity() {
         viewModel.panelShown.update { _ -> Panels.None }
         viewModel.pause()
         viewModel.isLoading.update { _ -> true }
-        viewModel.resetState()
+        // Capture this change's generation synchronously, right
+        // after resetState's bump and before dispatching: the
+        // launch below runs later, and a second change landing
+        // in between must not re-tag this load with its
+        // generation.
+        val episodeGeneration = viewModel.resetState()
 
         lifecycleScope.launch {
             viewModel.updateIsLoadingEpisode(true)
@@ -1012,9 +1203,15 @@ class PlayerActivity : BaseActivity() {
             viewModel.cancelHosterVideoLinksJob()
 
             val pipEpisodeToasts = playerPreferences.pipEpisodeToasts().get()
-            val switchMethod = viewModel.loadEpisode(episodeId)
+            val switchMethod = viewModel.loadEpisode(episodeId, episodeGeneration)
 
-            viewModel.updateIsLoadingHosters(false)
+            // loadEpisode suspended; a superseded load resuming
+            // here must not clear the newer load's loading flag
+            // (its QualitySheet spinner would hide early). A
+            // null result never suspended, so it still clears.
+            if (switchMethod == null || viewModel.isCurrentHosterGeneration(switchMethod.generation)) {
+                viewModel.updateIsLoadingHosters(false)
+            }
 
             when (switchMethod) {
                 null -> {
@@ -1027,18 +1224,28 @@ class PlayerActivity : BaseActivity() {
                 else -> {
                     if (switchMethod.hosterList != null) {
                         when {
-                            switchMethod.hosterList.isEmpty() -> setInitialEpisodeError(
-                                PlayerViewModel.ExceptionWithStringResource(
-                                    "Hoster list is empty",
-                                    AYMR.strings.no_hosters,
-                                ),
-                            )
+                            switchMethod.hosterList.isEmpty() -> {
+                                // loadEpisode suspended; an episode
+                                // change since then makes this empty
+                                // result stale, and finishing here
+                                // would kill the new episode's
+                                // player.
+                                if (viewModel.isCurrentHosterGeneration(switchMethod.generation)) {
+                                    setInitialEpisodeError(
+                                        PlayerViewModel.ExceptionWithStringResource(
+                                            "Hoster list is empty",
+                                            AYMR.strings.no_hosters,
+                                        ),
+                                    )
+                                }
+                            }
                             else -> {
                                 viewModel.loadHosters(
                                     source = switchMethod.source,
                                     hosterList = switchMethod.hosterList,
                                     hosterIndex = -1,
                                     videoIndex = -1,
+                                    generation = switchMethod.generation,
                                 )
                             }
                         }
@@ -1047,7 +1254,16 @@ class PlayerActivity : BaseActivity() {
                     }
 
                     if (isInPictureInPictureMode && pipEpisodeToasts) {
-                        launchUI { toast(switchMethod.episodeTitle) }
+                        launchUI {
+                            // launchUI posts asynchronously: an
+                            // episode change before it runs makes
+                            // this result's title stale, and
+                            // toasting it would announce the
+                            // wrong episode.
+                            if (viewModel.isCurrentHosterGeneration(switchMethod.generation)) {
+                                toast(switchMethod.episodeTitle)
+                            }
+                        }
                     }
                 }
             }
@@ -1061,7 +1277,35 @@ class PlayerActivity : BaseActivity() {
         )
     }
 
-    fun setVideo(video: Video?, position: Long? = null) {
+    /**
+     * True when [generation] tags a video from an episode the
+     * player has already moved past. -1 is the untagged legacy
+     * value and is never stale.
+     */
+    private fun isStaleVideoGeneration(generation: Int): Boolean =
+        generation != -1 && !viewModel.isCurrentHosterGeneration(generation)
+
+    /**
+     * Stop [server], the instance one setVideo launch created,
+     * and clear the [httpServer] field only when it still
+     * references that instance: a newer episode's launch may
+     * already have assigned its own server to the field, and
+     * stopping or clearing through the field would kill the new
+     * episode's server instead of the stale one.
+     */
+    private fun stopHttpServerIfOwned(server: HttpServer?) {
+        if (server == null) return
+        if (httpServer === server) {
+            httpServer = null
+        }
+        server.stop()
+    }
+
+    fun setVideo(video: Video?, position: Long? = null, generation: Int = -1) {
+        // A video handed over just before an episode change must
+        // not stop the new episode's HTTP server or start playing
+        // over it.
+        if (isStaleVideoGeneration(generation)) return
         if (player.isExiting) return
         if (video == null) return
         httpServer?.stop()
@@ -1098,31 +1342,91 @@ class PlayerActivity : BaseActivity() {
                 )
         ) {
             launchIO {
-                TorrentServerService.start()
-                torrentLinkHandler(video.videoUrl, video.videoTitle, videoOptions)
+                // Guarded: this is a GlobalScope launch, so a torrent
+                // server failure (server down, revoked content grant,
+                // FGS start denied) would otherwise escape uncaught and
+                // kill the playback session instead of surfacing an error.
+                try {
+                    // An episode change while this launch was
+                    // queued makes the torrent load stale; drop it
+                    // before starting the server for the old
+                    // episode.
+                    if (isStaleVideoGeneration(generation)) return@launchIO
+                    TorrentServerService.start()
+                    torrentLinkHandler(video.videoUrl, video.videoTitle, videoOptions, generation)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Failed to load torrent video" }
+                    // A stale torrent failure (episode changed
+                    // mid-load) must not toast over the new
+                    // episode or clear its loading state; the new
+                    // episode's own load owns both now.
+                    if (isStaleVideoGeneration(generation)) return@launchIO
+                    viewModel.isLoading.update { _ -> false }
+                    launchUI {
+                        toast(MR.strings.unknown_error)
+                    }
+                }
             }
         } else {
             launchIO {
+                // Re-check before reading currentSource: pairing
+                // this video with a newer episode's source (or
+                // starting its HTTP server) is exactly the stale
+                // write this gate exists to drop.
+                if (isStaleVideoGeneration(generation)) return@launchIO
                 val httpSource = viewModel.currentSource.value as? AnimeHttpSource
                 var videoUrl: String = video.videoUrl
+                // The server instance THIS launch creates, kept
+                // in a local so every exit path below stops
+                // exactly it: the httpServer field may already
+                // point at a newer episode's server, which must
+                // keep running (setVideo's entry stop already
+                // retired the previous field server before this
+                // launch was queued).
+                var createdServer: HttpServer? = null
                 if (video.usesHttpServer() && httpSource != null) {
                     val port = try {
-                        httpServer = httpSource.createHttpServer()
-                        httpServer?.start()
-                        httpServer?.listeningPort ?: 0
+                        val server = httpSource.createHttpServer()
+                        createdServer = server
+                        httpServer = server
+                        server?.start()
+                        server?.listeningPort ?: 0
                     } catch (e: Exception) {
                         logcat(LogPriority.ERROR, e) { "Failed to start http server" }
-                        launchUI {
-                            toast(AYMR.strings.http_server_start_failure)
+                        stopHttpServerIfOwned(createdServer)
+                        // A stale launch's failure must not toast
+                        // over the new episode.
+                        if (!isStaleVideoGeneration(generation)) {
+                            launchUI {
+                                toast(AYMR.strings.http_server_start_failure)
+                            }
                         }
                         return@launchIO
                     }
 
                     val newVideo = video.copyHttpServer(port)
                     videoUrl = newVideo.videoUrl
-                    viewModel.updateVideo(newVideo)
+                    // Server startup suspended; an episode change
+                    // during it makes this video stale. Stop the
+                    // server this launch started instead of
+                    // leaving it running (and field-assigned)
+                    // for the old episode.
+                    if (isStaleVideoGeneration(generation)) {
+                        stopHttpServerIfOwned(createdServer)
+                        return@launchIO
+                    }
+                    viewModel.updateVideo(newVideo, generation)
                 }
 
+                // Last gate before playback starts: a stale
+                // loadfile would play the old episode's video
+                // over the new episode.
+                if (isStaleVideoGeneration(generation)) {
+                    stopHttpServerIfOwned(createdServer)
+                    return@launchIO
+                }
                 MPVLib.command(
                     arrayOf(
                         "loadfile",
@@ -1150,15 +1454,24 @@ class PlayerActivity : BaseActivity() {
         finish()
     }
 
-    private suspend fun torrentLinkHandler(videoUrl: String, title: String, videoOptions: String) {
+    private suspend fun torrentLinkHandler(videoUrl: String, title: String, videoOptions: String, generation: Int) {
         var index = 0
 
         // check if link is from localSource
         if (videoUrl.startsWith("content://")) {
+            // openInputStream returns null (or throws) when the local
+            // torrent file was deleted or its grant revoked; the caller
+            // turns the throw into a playback error.
             val videoInputStream = applicationContext.contentResolver.openInputStream(videoUrl.toUri())
-            val torrent = torrentServerApi.uploadTorrent(videoInputStream!!, title, false)
+                ?: throw IOException("Unable to open torrent file")
+            val torrent = videoInputStream.use { stream ->
+                torrentServerApi.uploadTorrent(stream, title, false)
+            }
             val torrentUrl = torrentServerUtils.getTorrentPlayLink(torrent, 0)
 
+            // The upload suspended; an episode change during it
+            // makes this loadfile stale.
+            if (isStaleVideoGeneration(generation)) return
             MPVLib.command(
                 arrayOf(
                     "loadfile",
@@ -1185,6 +1498,9 @@ class PlayerActivity : BaseActivity() {
         val currentTorrent = torrentServerApi.addTorrent(videoUrl, title, "", "", false)
         val videoTorrentUrl = torrentServerUtils.getTorrentPlayLink(currentTorrent, index)
 
+        // addTorrent suspended; an episode change during it
+        // makes this loadfile stale.
+        if (isStaleVideoGeneration(generation)) return
         MPVLib.command(
             arrayOf(
                 "loadfile",

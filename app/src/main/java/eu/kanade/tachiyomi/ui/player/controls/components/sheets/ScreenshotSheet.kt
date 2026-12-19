@@ -37,9 +37,12 @@ fun ScreenshotSheet(
     onToggleShowSubtitles: (Boolean) -> Unit,
 
     cachePath: String,
-    onSetAsArt: (ArtType, (() -> InputStream)) -> Unit,
-    onShare: (() -> InputStream) -> Unit,
-    onSave: (() -> InputStream) -> Unit,
+    // Screenshot streams are nullable (MPV may produce no frame); the
+    // handlers own the null case and surface an error instead of the
+    // sheet force-unwrapping here.
+    onSetAsArt: (ArtType, (() -> InputStream?)) -> Unit,
+    onShare: (() -> InputStream?) -> Unit,
+    onSave: (() -> InputStream?) -> Unit,
     takeScreenshot: (String, Boolean) -> InputStream?,
 
     onDismissRequest: () -> Unit,
@@ -81,7 +84,7 @@ fun ScreenshotSheet(
                     title = stringResource(MR.strings.action_share),
                     icon = Icons.Outlined.Share,
                     onClick = {
-                        onShare { takeScreenshot(cachePath, showSubtitles)!! }
+                        onShare { takeScreenshot(cachePath, showSubtitles) }
                     },
                 )
                 ActionButton(
@@ -89,7 +92,7 @@ fun ScreenshotSheet(
                     title = stringResource(MR.strings.action_save),
                     icon = Icons.Outlined.Save,
                     onClick = {
-                        onSave { takeScreenshot(cachePath, showSubtitles)!! }
+                        onSave { takeScreenshot(cachePath, showSubtitles) }
                     },
                 )
             }
@@ -120,7 +123,7 @@ fun ScreenshotSheet(
                     takeScreenshot(
                         cachePath,
                         showSubtitles,
-                    )!!
+                    )
                 }
             },
             onDismissRequest = { setArtTypeAs = null },

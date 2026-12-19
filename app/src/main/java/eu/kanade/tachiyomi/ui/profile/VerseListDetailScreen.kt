@@ -10,13 +10,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -90,12 +93,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import logcat.LogPriority
 import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.backend.model.SyncLibraryEntry
 import tachiyomi.domain.backend.model.VerseListItem
 import tachiyomi.domain.backend.model.VerseWorkKey
@@ -264,11 +270,19 @@ class VerseListDetailScreenModel(
                 getLibraryAnime.subscribe(),
             ) { libraryManga, libraryAnime ->
                 libraryFingerprint(libraryManga, libraryAnime)
+            }.catch { e ->
+                logcat(LogPriority.ERROR, e) { "List detail library collector failed" }
             }.collect { fingerprint ->
-                val previous = lastLibraryFingerprint
-                lastLibraryFingerprint = fingerprint
-                if (previous != null && previous != fingerprint) {
-                    scheduleLibraryReload()
+                try {
+                    val previous = lastLibraryFingerprint
+                    lastLibraryFingerprint = fingerprint
+                    if (previous != null && previous != fingerprint) {
+                        scheduleLibraryReload()
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "List detail library emission handling failed" }
                 }
             }
         }
@@ -276,24 +290,62 @@ class VerseListDetailScreenModel(
         // extension warning flipping) reloads the filtered
         // items and candidates at once.
         screenModelScope.launchIO {
-            sourcePreferences.mangaContentTierChanges().drop(1).collect { load() }
+            sourcePreferences.mangaContentTierChanges().drop(1)
+                .catch { e -> logcat(LogPriority.ERROR, e) { "List detail tier collector failed" } }
+                .collect {
+                    try {
+                        load()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "List detail tier emission handling failed" }
+                    }
+                }
         }
         screenModelScope.launchIO {
-            mangaExtensionManager.installedExtensionsFlow.drop(1).collect { load() }
+            mangaExtensionManager.installedExtensionsFlow.drop(1)
+                .catch { e -> logcat(LogPriority.ERROR, e) { "List detail manga-extensions collector failed" } }
+                .collect {
+                    try {
+                        load()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "List detail manga-extensions emission handling failed" }
+                    }
+                }
         }
         screenModelScope.launchIO {
-            animeExtensionManager.installedExtensionsFlow.drop(1).collect { load() }
+            animeExtensionManager.installedExtensionsFlow.drop(1)
+                .catch { e -> logcat(LogPriority.ERROR, e) { "List detail anime-extensions collector failed" } }
+                .collect {
+                    try {
+                        load()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "List detail anime-extensions emission handling failed" }
+                    }
+                }
         }
         // Reconnect heals unresolved items and candidates on
         // its own: bounded retries can exhaust while offline,
         // and reconnecting alone triggers no reload.
         screenModelScope.launchIO {
             var wasOnline = application.activeNetworkState().isOnline
-            application.networkStateFlow().collect { networkState ->
-                val online = networkState.isOnline
-                if (online && !wasOnline) load()
-                wasOnline = online
-            }
+            application.networkStateFlow()
+                .catch { e -> logcat(LogPriority.ERROR, e) { "List detail network collector failed" } }
+                .collect { networkState ->
+                    try {
+                        val online = networkState.isOnline
+                        if (online && !wasOnline) load()
+                        wasOnline = online
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "List detail network emission handling failed" }
+                    }
+                }
         }
     }
 
@@ -373,8 +425,14 @@ class VerseListDetailScreenModel(
     private fun scheduleLibraryReload() {
         libraryReloadJob?.cancel()
         libraryReloadJob = screenModelScope.launchIO {
-            delay(LIBRARY_RELOAD_DEBOUNCE_MS)
-            load()
+            try {
+                delay(LIBRARY_RELOAD_DEBOUNCE_MS)
+                load()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "List detail library reload failed" }
+            }
         }
     }
 
@@ -479,7 +537,16 @@ class VerseListDetailScreenModel(
     fun retryCandidates() {
         _state.update { it.copy(candidatesLoading = true, candidatesError = false) }
         val itemsSnapshot = _state.value.items
-        screenModelScope.launchIO { loadCandidates(itemsSnapshot) }
+        screenModelScope.launchIO {
+            try {
+                loadCandidates(itemsSnapshot)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "List detail candidates retry failed" }
+                _state.update { it.copy(candidatesLoading = false, candidatesError = true) }
+            }
+        }
     }
 
     fun consumeAddError() {
@@ -516,21 +583,12 @@ class VerseListDetailScreenModel(
         val generation = loadGeneration.incrementAndGet()
         loadJob?.cancel()
         loadJob = screenModelScope.launchIO {
-            val listsResult = socialRepository.myListsResult()
-            // Publish only while current, mirroring the
-            // candidates guard: a tier change or reload
-            // that claimed a newer generation owns the
-            // state now, and this pass's tier snapshot is
-            // stale. Cancellation alone cannot promise
-            // this — a pass between suspension points
-            // still publishes.
-            if (loadGeneration.get() != generation) return@launchIO
-            if (listsResult.isFailure) {
-                // The generation check lives inside the
-                // update, so check and publish are atomic:
-                // a load that claimed a newer generation
-                // between a check and its publish can no
-                // longer be overwritten by this pass.
+            try {
+                loadInternal(generation, attempt)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "List detail load failed" }
                 _state.update { state ->
                     if (loadGeneration.get() == generation) {
                         state.copy(isLoading = false, hasError = true)
@@ -538,238 +596,264 @@ class VerseListDetailScreenModel(
                         state
                     }
                 }
-                return@launchIO
             }
-            val list = listsResult.getOrNull()?.firstOrNull { it.list.id == listId }
-            if (list == null) {
-                // The load worked; the list is gone. Offer Back, not
-                // an endless Retry.
-                _state.update { state ->
-                    if (loadGeneration.get() == generation) {
-                        state.copy(isLoading = false, notFound = true)
-                    } else {
-                        state
-                    }
-                }
-                return@launchIO
-            }
-            // Library entries resolve first: a list item that is
-            // in the library opens that entry itself. Matching is
-            // by AniList id, or by a title only one library entry
-            // carries — never a guess between lookalikes.
-            val libraryManga = try {
-                getLibraryManga.await().distinctBy { it.manga.id }
-            } catch (_: Exception) {
-                emptyList()
-            }
-            val libraryAnime = try {
-                getLibraryAnime.await().distinctBy { it.anime.id }
-            } catch (_: Exception) {
-                emptyList()
-            }
-            // One tier snapshot for the whole load: every item
-            // is judged by the same tier and warning set, and
-            // the tier collectors restart the load on change.
-            val snapshot = tierSnapshot()
-            // Covers come from AniList metadata (cached by the
-            // service), fetched in parallel; items without a match
-            // keep a plain placeholder tile.
-            val items = coroutineScope {
-                list.items.map { item ->
-                    async {
-                        val isAnime = item.type == SyncLibraryEntry.TYPE_ANIME
-                        val libraryMangaId = if (isAnime) {
-                            null
-                        } else {
-                            verseListLibraryMangaIdOf(item, libraryManga.map { it.manga })
-                        }
-                        val libraryAnimeId = if (isAnime) {
-                            verseListLibraryAnimeIdOf(item, libraryAnime.map { it.anime })
-                        } else {
-                            null
-                        }
-                        // A list item that is in the library loads
-                        // metadata as that entry, so manual-match
-                        // badges use the identity proof, not the
-                        // weaker title-only one.
-                        val libraryEntry = libraryManga
-                            .firstOrNull { it.manga.id == libraryMangaId }?.manga
-                        val libraryAnimeEntry = libraryAnime
-                            .firstOrNull { it.anime.id == libraryAnimeId }?.anime
-                        val entrySourceId = libraryEntry?.source
-                            ?: libraryAnimeEntry?.source
-                        val entryUrl = libraryEntry?.url ?: libraryAnimeEntry?.url
-                        // A library-matched item is judged as
-                        // its entry row — entry title, entry
-                        // AniList id, source, url and proof —
-                        // so its fingerprint is byte-identical
-                        // to Library's and a verdict either
-                        // surface records seeds the other. An
-                        // unmatched item keeps its own
-                        // backend identity.
-                        val identityTitle = libraryEntry?.title
-                            ?: libraryAnimeEntry?.title ?: item.title
-                        val identityAnilistId = when {
-                            libraryEntry != null -> libraryEntry.anilistId
-                            libraryAnimeEntry != null -> libraryAnimeEntry.anilistId
-                            else -> item.anilistId
-                        }
-                        val fingerprintBefore = identityFingerprint(
-                            title = identityTitle,
-                            isAnime = isAnime,
-                            anilistId = identityAnilistId,
-                            entrySourceId = entrySourceId,
-                            entryUrl = entryUrl,
-                        )
-                        val result = try {
-                            workMetadataService.getMetadataResult(
-                                title = identityTitle,
-                                isAnime = isAnime,
-                                anilistId = identityAnilistId,
-                                entrySourceId = entrySourceId,
-                                entryUrl = entryUrl,
-                            )
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (_: Exception) {
-                            WorkMetadataService.MetadataResult.Failure()
-                        }
-                        // Failure is not NoMatch: the item stays
-                        // unresolved and the bounded retries below
-                        // re-check it, so an offline list open
-                        // cannot leave a known-adult title visible
-                        // for the whole session. A persisted adult
-                        // verdict holds the title hidden until the
-                        // answer settles, and settled verdicts are
-                        // recorded for the next cold start.
-                        val fingerprintAfter = identityFingerprint(
-                            title = identityTitle,
-                            isAnime = isAnime,
-                            anilistId = identityAnilistId,
-                            entrySourceId = entrySourceId,
-                            entryUrl = entryUrl,
-                        )
-                        val (metadataAdult, unresolved, settledAdultProof) =
-                            settledAdultFlag(
-                                result = result,
-                                isAnime = isAnime,
-                                entrySourceId = entrySourceId,
-                                entryUrl = entryUrl,
-                                fingerprintBefore = fingerprintBefore,
-                                fingerprintAfter = fingerprintAfter,
-                                generationCurrent = {
-                                    loadGeneration.get() == generation
-                                },
-                            )
-                        // Only exact identity may dress a list item: a
-                        // guarded match keeps the honest placeholder
-                        // instead of a neighboring work's cover.
-                        val exactMetadata = (
-                            result as?
-                                WorkMetadataService.MetadataResult.Success
-                            )
-                            ?.metadata
-                            ?.takeIf { it.matchConfidence == 3 }
-                        val hidden = if (isAnime) {
-                            verseListAnimeHidden(
-                                snapshot,
-                                libraryAnimeEntry?.source,
-                                metadataAdult,
-                            )
-                        } else {
-                            verseListMangaHidden(
-                                snapshot,
-                                libraryEntry?.source,
-                                metadataAdult,
-                            )
-                        }
-                        val detailItem = if (hidden) {
-                            null
-                        } else {
-                            VerseListDetailItem(
-                                item = item,
-                                coverUrl = exactMetadata?.coverUrl,
-                                type = exactMetadata?.type
-                                    ?: if (isAnime) WorkType.ANIME else WorkType.MANGA,
-                                score = exactMetadata?.averageScore,
-                                libraryMangaId = libraryMangaId,
-                                libraryAnimeId = libraryAnimeId,
-                                isAdult = exactMetadata?.isAdult ?: true,
-                            )
-                        }
-                        // The hidden count names only
-                        // settled-adult titles (source
-                        // warning, or a verdict settled for
-                        // the current identity); a drifted
-                        // title stays unrendered but
-                        // uncounted until it settles.
-                        val sourceHidden = if (isAnime) {
-                            verseListAnimeHidden(
-                                snapshot,
-                                libraryAnimeEntry?.source,
-                                null,
-                            )
-                        } else {
-                            verseListMangaHidden(
-                                snapshot,
-                                libraryEntry?.source,
-                                null,
-                            )
-                        }
-                        val countedHidden = hidden &&
-                            (sourceHidden || settledAdultProof)
-                        // Hidden only by the drift fail-closed
-                        // rule (the source itself does not
-                        // hide it): the grid renders a
-                        // checking placeholder for it instead
-                        // of dropping it silently.
-                        val checkingPlaceholder = hidden &&
-                            fingerprintAfter != fingerprintBefore &&
-                            !sourceHidden
-                        ItemResolution(
-                            detailItem = detailItem,
-                            unresolved = unresolved,
-                            countedHidden = countedHidden,
-                            checkingPlaceholder = checkingPlaceholder,
-                        )
-                    }
-                }.awaitAll()
-            }
-            val visibleItems = items.mapNotNull { it.detailItem }
-            val unresolvedCount = items.count { it.unresolved }
-            val countedHiddenCount = items.count { it.countedHidden }
-            val checkingCount = items.count { it.checkingPlaceholder }
-            // Same generation guard for the items publish
-            // (and the retry/candidates it triggers): a
-            // superseded pass must not publish items
-            // judged by the previous tier. The check runs
-            // inside the update so check and publish are
-            // atomic; the update lambda's last invocation
-            // is the one that lands, so [published]
-            // reflects the landed state.
-            var published = false
+        }
+    }
+
+    private suspend fun loadInternal(generation: Int, attempt: Int) {
+        val listsResult = socialRepository.myListsResult()
+        // Publish only while current, mirroring the
+        // candidates guard: a tier change or reload
+        // that claimed a newer generation owns the
+        // state now, and this pass's tier snapshot is
+        // stale. Cancellation alone cannot promise
+        // this — a pass between suspension points
+        // still publishes.
+        if (loadGeneration.get() != generation) return
+        if (listsResult.isFailure) {
+            // The generation check lives inside the
+            // update, so check and publish are atomic:
+            // a load that claimed a newer generation
+            // between a check and its publish can no
+            // longer be overwritten by this pass.
             _state.update { state ->
                 if (loadGeneration.get() == generation) {
-                    published = true
-                    state.copy(
-                        isLoading = false,
-                        hasError = false,
-                        notFound = false,
-                        title = list.list.title,
-                        items = visibleItems,
-                        hiddenAdultCount = countedHiddenCount,
-                        checkingCount = checkingCount,
-                        extensionsReady = snapshot.extensionsReady,
-                    )
+                    state.copy(isLoading = false, hasError = true)
                 } else {
-                    published = false
                     state
                 }
             }
-            if (!published) return@launchIO
-            if (unresolvedCount > 0) scheduleUnresolvedRetry(attempt)
-            loadCandidates(visibleItems)
+            return
         }
+        val list = listsResult.getOrNull()?.firstOrNull { it.list.id == listId }
+        if (list == null) {
+            // The load worked; the list is gone. Offer Back, not
+            // an endless Retry.
+            _state.update { state ->
+                if (loadGeneration.get() == generation) {
+                    state.copy(isLoading = false, notFound = true)
+                } else {
+                    state
+                }
+            }
+            return
+        }
+        // Library entries resolve first: a list item that is
+        // in the library opens that entry itself. Matching is
+        // by AniList id, or by a title only one library entry
+        // carries — never a guess between lookalikes.
+        val libraryManga = try {
+            getLibraryManga.await().distinctBy { it.manga.id }
+        } catch (_: Exception) {
+            emptyList()
+        }
+        val libraryAnime = try {
+            getLibraryAnime.await().distinctBy { it.anime.id }
+        } catch (_: Exception) {
+            emptyList()
+        }
+        // One tier snapshot for the whole load: every item
+        // is judged by the same tier and warning set, and
+        // the tier collectors restart the load on change.
+        val snapshot = tierSnapshot()
+        // Covers come from AniList metadata (cached by the
+        // service), fetched in parallel; items without a match
+        // keep a plain placeholder tile.
+        val items = coroutineScope {
+            list.items.map { item ->
+                async {
+                    val isAnime = item.type == SyncLibraryEntry.TYPE_ANIME
+                    val libraryMangaId = if (isAnime) {
+                        null
+                    } else {
+                        verseListLibraryMangaIdOf(item, libraryManga.map { it.manga })
+                    }
+                    val libraryAnimeId = if (isAnime) {
+                        verseListLibraryAnimeIdOf(item, libraryAnime.map { it.anime })
+                    } else {
+                        null
+                    }
+                    // A list item that is in the library loads
+                    // metadata as that entry, so manual-match
+                    // badges use the identity proof, not the
+                    // weaker title-only one.
+                    val libraryEntry = libraryManga
+                        .firstOrNull { it.manga.id == libraryMangaId }?.manga
+                    val libraryAnimeEntry = libraryAnime
+                        .firstOrNull { it.anime.id == libraryAnimeId }?.anime
+                    val entrySourceId = libraryEntry?.source
+                        ?: libraryAnimeEntry?.source
+                    val entryUrl = libraryEntry?.url ?: libraryAnimeEntry?.url
+                    // A library-matched item is judged as
+                    // its entry row — entry title, entry
+                    // AniList id, source, url and proof —
+                    // so its fingerprint is byte-identical
+                    // to Library's and a verdict either
+                    // surface records seeds the other. An
+                    // unmatched item keeps its own
+                    // backend identity.
+                    val identityTitle = libraryEntry?.title
+                        ?: libraryAnimeEntry?.title ?: item.title
+                    val identityAnilistId = when {
+                        libraryEntry != null -> libraryEntry.anilistId
+                        libraryAnimeEntry != null -> libraryAnimeEntry.anilistId
+                        else -> item.anilistId
+                    }
+                    val fingerprintBefore = identityFingerprint(
+                        title = identityTitle,
+                        isAnime = isAnime,
+                        anilistId = identityAnilistId,
+                        entrySourceId = entrySourceId,
+                        entryUrl = entryUrl,
+                    )
+                    val result = try {
+                        workMetadataService.getMetadataResult(
+                            title = identityTitle,
+                            isAnime = isAnime,
+                            anilistId = identityAnilistId,
+                            entrySourceId = entrySourceId,
+                            entryUrl = entryUrl,
+                        )
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        WorkMetadataService.MetadataResult.Failure()
+                    }
+                    // Failure is not NoMatch: the item stays
+                    // unresolved and the bounded retries below
+                    // re-check it, so an offline list open
+                    // cannot leave a known-adult title visible
+                    // for the whole session. A persisted adult
+                    // verdict holds the title hidden until the
+                    // answer settles, and settled verdicts are
+                    // recorded for the next cold start.
+                    val fingerprintAfter = identityFingerprint(
+                        title = identityTitle,
+                        isAnime = isAnime,
+                        anilistId = identityAnilistId,
+                        entrySourceId = entrySourceId,
+                        entryUrl = entryUrl,
+                    )
+                    val (metadataAdult, unresolved, settledAdultProof) =
+                        settledAdultFlag(
+                            result = result,
+                            isAnime = isAnime,
+                            entrySourceId = entrySourceId,
+                            entryUrl = entryUrl,
+                            fingerprintBefore = fingerprintBefore,
+                            fingerprintAfter = fingerprintAfter,
+                            generationCurrent = {
+                                loadGeneration.get() == generation
+                            },
+                        )
+                    // Only exact identity may dress a list item: a
+                    // guarded match keeps the honest placeholder
+                    // instead of a neighboring work's cover.
+                    val exactMetadata = (
+                        result as?
+                            WorkMetadataService.MetadataResult.Success
+                        )
+                        ?.metadata
+                        ?.takeIf { it.matchConfidence == 3 }
+                    val hidden = if (isAnime) {
+                        verseListAnimeHidden(
+                            snapshot,
+                            libraryAnimeEntry?.source,
+                            metadataAdult,
+                        )
+                    } else {
+                        verseListMangaHidden(
+                            snapshot,
+                            libraryEntry?.source,
+                            metadataAdult,
+                        )
+                    }
+                    val detailItem = if (hidden) {
+                        null
+                    } else {
+                        VerseListDetailItem(
+                            item = item,
+                            coverUrl = exactMetadata?.coverUrl,
+                            type = exactMetadata?.type
+                                ?: if (isAnime) WorkType.ANIME else WorkType.MANGA,
+                            score = exactMetadata?.averageScore,
+                            libraryMangaId = libraryMangaId,
+                            libraryAnimeId = libraryAnimeId,
+                            isAdult = exactMetadata?.isAdult ?: true,
+                        )
+                    }
+                    // The hidden count names only
+                    // settled-adult titles (source
+                    // warning, or a verdict settled for
+                    // the current identity); a drifted
+                    // title stays unrendered but
+                    // uncounted until it settles.
+                    val sourceHidden = if (isAnime) {
+                        verseListAnimeHidden(
+                            snapshot,
+                            libraryAnimeEntry?.source,
+                            null,
+                        )
+                    } else {
+                        verseListMangaHidden(
+                            snapshot,
+                            libraryEntry?.source,
+                            null,
+                        )
+                    }
+                    val countedHidden = hidden &&
+                        (sourceHidden || settledAdultProof)
+                    // Hidden only by the drift fail-closed
+                    // rule (the source itself does not
+                    // hide it): the grid renders a
+                    // checking placeholder for it instead
+                    // of dropping it silently.
+                    val checkingPlaceholder = hidden &&
+                        fingerprintAfter != fingerprintBefore &&
+                        !sourceHidden
+                    ItemResolution(
+                        detailItem = detailItem,
+                        unresolved = unresolved,
+                        countedHidden = countedHidden,
+                        checkingPlaceholder = checkingPlaceholder,
+                    )
+                }
+            }.awaitAll()
+        }
+        val visibleItems = items.mapNotNull { it.detailItem }
+        val unresolvedCount = items.count { it.unresolved }
+        val countedHiddenCount = items.count { it.countedHidden }
+        val checkingCount = items.count { it.checkingPlaceholder }
+        // Same generation guard for the items publish
+        // (and the retry/candidates it triggers): a
+        // superseded pass must not publish items
+        // judged by the previous tier. The check runs
+        // inside the update so check and publish are
+        // atomic; the update lambda's last invocation
+        // is the one that lands, so [published]
+        // reflects the landed state.
+        var published = false
+        _state.update { state ->
+            if (loadGeneration.get() == generation) {
+                published = true
+                state.copy(
+                    isLoading = false,
+                    hasError = false,
+                    notFound = false,
+                    title = list.list.title,
+                    items = visibleItems,
+                    hiddenAdultCount = countedHiddenCount,
+                    checkingCount = checkingCount,
+                    extensionsReady = snapshot.extensionsReady,
+                )
+            } else {
+                published = false
+                state
+            }
+        }
+        if (!published) return
+        if (unresolvedCount > 0) scheduleUnresolvedRetry(attempt)
+        loadCandidates(visibleItems)
     }
 
     /**
@@ -783,19 +867,29 @@ class VerseListDetailScreenModel(
     private fun scheduleUnresolvedRetry(attempt: Int) {
         if (attempt > MAX_UNRESOLVED_RETRIES) return
         unresolvedRetryJob = screenModelScope.launchIO {
-            if (attempt < MAX_UNRESOLVED_RETRIES) {
-                delay(UNRESOLVED_RETRY_DELAY_MS * (attempt + 1))
-                load(attempt + 1)
-            } else if (attempt == MAX_UNRESOLVED_RETRIES) {
-                // One final retry after five quiet minutes:
-                // a double rate-limit can exhaust the chain
-                // on a list that never reloads again. A
-                // fresh load cancels this job and supersedes
-                // it; if the final retry still fails, the
-                // next trigger owns the heal.
-                delay(FINAL_UNRESOLVED_RETRY_DELAY_MS)
-                load(FINAL_UNRESOLVED_ATTEMPT)
+            try {
+                unresolvedRetry(attempt)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "List detail unresolved retry failed" }
             }
+        }
+    }
+
+    private suspend fun unresolvedRetry(attempt: Int) {
+        if (attempt < MAX_UNRESOLVED_RETRIES) {
+            delay(UNRESOLVED_RETRY_DELAY_MS * (attempt + 1))
+            load(attempt + 1)
+        } else if (attempt == MAX_UNRESOLVED_RETRIES) {
+            // One final retry after five quiet minutes:
+            // a double rate-limit can exhaust the chain
+            // on a list that never reloads again. A
+            // fresh load cancels this job and supersedes
+            // it; if the final retry still fails, the
+            // next trigger owns the heal.
+            delay(FINAL_UNRESOLVED_RETRY_DELAY_MS)
+            load(FINAL_UNRESOLVED_ATTEMPT)
         }
     }
 
@@ -1441,7 +1535,10 @@ class VerseListDetailScreen(
             bottomBar = {
                 // The empty state carries its own Add action; the
                 // bottom bar stays away so the screen keeps exactly
-                // one primary.
+                // one primary. The bar insets itself for the
+                // navigation bar (the Scaffold pins it to the
+                // physical bottom), or the sole Add action sits
+                // under the system nav bar on 3-button devices.
                 if (!state.isLoading &&
                     !state.hasError &&
                     !state.notFound &&
@@ -1450,6 +1547,7 @@ class VerseListDetailScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .windowInsetsPadding(WindowInsets.navigationBars)
                             .padding(
                                 horizontal = VerseSpacing.screen,
                                 vertical = VerseSpacing.md,

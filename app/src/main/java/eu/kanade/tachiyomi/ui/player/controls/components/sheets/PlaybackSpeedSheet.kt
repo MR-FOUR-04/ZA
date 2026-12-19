@@ -100,7 +100,13 @@ fun PlaybackSpeedSheet(
                     horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
                 ) {
                     items(
-                        playbackSpeedPresets.map { it.toFloat() }.sorted(),
+                        // Restored presets are written verbatim: skip
+                        // non-numeric entries and dedupe equal floats
+                        // ("1.5" vs "1.50") so composition can't throw
+                        // NumberFormatException or duplicate-key errors.
+                        playbackSpeedPresets.mapNotNull { it.toFloatOrNull() }
+                            .distinct()
+                            .sorted(),
                         key = { it },
                     ) {
                         InputChip(

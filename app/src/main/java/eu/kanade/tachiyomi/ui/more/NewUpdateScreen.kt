@@ -1,14 +1,25 @@
 package eu.kanade.tachiyomi.ui.more
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.PermissionChecker
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.more.NewUpdateScreen
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.data.updater.AppUpdateDownloadJob
 import eu.kanade.tachiyomi.util.system.openInBrowser
+import eu.kanade.tachiyomi.util.system.toast
+import tachiyomi.i18n.MR
 
 class NewUpdateScreen(
     private val versionName: String,
@@ -24,6 +35,33 @@ class NewUpdateScreen(
         val changelogInfoNoChecksum = remember {
             changelogInfo.replace("""---(\R|.)*Checksums(\R|.)*""".toRegex(), "")
         }
+        // Guards against a double tap launching the permission
+        // request (or the download) twice.
+        var acceptHandled by rememberSaveable { mutableStateOf(false) }
+
+        fun startDownload() {
+            val started = AppUpdateDownloadJob.start(
+                context = context,
+                url = downloadLink,
+                title = versionName,
+            )
+            if (!started) {
+                // Re-signed copy: say why nothing is downloading.
+                context.toast(MR.strings.verse_update_blocked_tamper)
+            }
+            navigator.pop()
+        }
+
+        // The download progress and install prompt are delivered as
+        // notifications, so ask for the notification permission at the
+        // moment the user accepts the download. The download starts
+        // either way: if the permission is denied, the downloaded
+        // update is still offered for install inside the app.
+        val notificationPermissionLauncher = rememberLauncherForActivityResult(
+            ActivityResultContracts.RequestPermission(),
+        ) {
+            startDownload()
+        }
 
         NewUpdateScreen(
             versionName = versionName,
@@ -31,12 +69,19 @@ class NewUpdateScreen(
             onOpenInBrowser = { context.openInBrowser(releaseLink) },
             onRejectUpdate = navigator::pop,
             onAcceptUpdate = {
-                AppUpdateDownloadJob.start(
-                    context = context,
-                    url = downloadLink,
-                    title = versionName,
-                )
-                navigator.pop()
+                if (acceptHandled) return@NewUpdateScreen
+                acceptHandled = true
+                val needsNotificationPermission =
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        PermissionChecker.checkSelfPermission(
+                            context,
+                            Manifest.permission.POST_NOTIFICATIONS,
+                        ) != PermissionChecker.PERMISSION_GRANTED
+                if (needsNotificationPermission) {
+                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    startDownload()
+                }
             },
         )
     }

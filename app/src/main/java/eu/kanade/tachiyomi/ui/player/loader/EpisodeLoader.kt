@@ -194,11 +194,9 @@ class EpisodeLoader {
             return try {
                 val videos = getVideos(source, hoster)
                 HosterState.Ready(hoster.hosterName, videos, List(videos.size) { Video.State.QUEUE })
-            } catch (e: Exception) {
-                if (e is CancellationException) {
-                    throw e
-                }
-
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
                 HosterState.Error(hoster.hosterName)
             }
         }

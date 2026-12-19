@@ -136,9 +136,12 @@ import tachiyomi.source.local.entries.anime.isLocal
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.io.File
+import java.io.IOException
 import java.io.InputStream
 import java.util.Date
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.seconds
 
@@ -378,8 +381,33 @@ class PlayerViewModel @JvmOverloads constructor(
         _isLoadingEpisode.update { _ -> value }
     }
 
-    private fun updateEpisodeList(episodeList: List<Episode>) {
-        _currentPlaylist.update { _ -> filterEpisodeList(episodeList) }
+    /**
+     * Write the filtered [episodeList] to the playlist flow.
+     * With [generation] >= 0 the write is a generation-gated CAS
+     * (see [updateIfCurrent]): a stale generation writes nothing
+     * and returns null, so the caller aborts before its next
+     * write. [selectedEpisodeId] >= 0 pins the filter's selected
+     * episode to the caller's local episode instead of the
+     * [episodeId] field, which a concurrent init may have
+     * overwritten. Returns the filtered playlist that was
+     * written, for the caller's local episode/index lookups.
+     */
+    private fun updateEpisodeList(
+        episodeList: List<Episode>,
+        generation: Int = -1,
+        selectedEpisodeId: Long = -1L,
+    ): List<Episode>? {
+        val filtered = filterEpisodeList(
+            episodeList,
+            if (selectedEpisodeId != -1L) selectedEpisodeId else episodeId,
+        )
+        val applied = if (generation >= 0) {
+            _currentPlaylist.updateIfCurrent(generation) { _ -> filtered }
+        } else {
+            _currentPlaylist.update { _ -> filtered }
+            true
+        }
+        return if (applied) filtered else null
     }
 
     fun getDecoder() {
@@ -478,10 +506,13 @@ class PlayerViewModel @JvmOverloads constructor(
 
     fun loadChapters() {
         val chapters = mutableListOf<IndexedSegment>()
-        val count = MPVLib.getPropertyInt("chapter-list/count")!!
+        // A queued chapter-list observer event can run after the file
+        // was unloaded, when MPV no longer reports these properties.
+        // Mirror loadTracks: bail out / skip instead of force-unwrapping.
+        val count = MPVLib.getPropertyInt("chapter-list/count") ?: return
         for (i in 0 until count) {
             val title = MPVLib.getPropertyString("chapter-list/$i/title")
-            val time = MPVLib.getPropertyInt("chapter-list/$i/time")!!
+            val time = MPVLib.getPropertyInt("chapter-list/$i/time") ?: continue
             chapters.add(
                 IndexedSegment(
                     name = title,
@@ -498,7 +529,9 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     fun selectChapter(index: Int) {
-        val time = chapters.value[index].start
+        // The chapter sheet can hold a stale index after the chapter
+        // list was replaced by a shorter one.
+        val time = chapters.value.getOrNull(index)?.start ?: return
         seekTo(time.toInt())
     }
 
@@ -586,6 +619,13 @@ class PlayerViewModel @JvmOverloads constructor(
                 lastThumbnailFetch = now
 
                 thumbnailFetchJob?.cancel()
+                // Capture the generation before the fetch suspends:
+                // resetState() cancels this job and clears the
+                // cache on episode change, but a non-cooperative
+                // getImageTile can still return after the change,
+                // and its tile (indexed by the old episode's tile
+                // info) must not seed the new episode's cache.
+                val generation = hosterGeneration.get()
                 thumbnailFetchJob = viewModelScope.launchIO {
                     val source = currentSource.value as? AnimeHttpSource ?: return@launchIO
 
@@ -594,8 +634,16 @@ class PlayerViewModel @JvmOverloads constructor(
                         val bitmap = source.getImageTile(tileUrl)
                         if (bitmap != null) {
                             withUIContext {
-                                thumbnailTileCache[info.imageIndex] = bitmap
-                                createThumbnail(bitmap, info)
+                                // Re-check on the UI thread, where
+                                // the cache is confined and
+                                // resetState() clears it: a check
+                                // on IO could race the clear and
+                                // reseed the new episode's cache
+                                // with the old episode's tile.
+                                if (isCurrentGeneration(generation)) {
+                                    thumbnailTileCache[info.imageIndex] = bitmap
+                                    createThumbnail(bitmap, info)
+                                }
                             }
                         }
                     } catch (e: Exception) {
@@ -608,6 +656,23 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     private fun createThumbnail(tileBitmap: Bitmap, tileInfo: TileInfo) {
+        // Tile rects are extension-supplied and can disagree with the
+        // served sheet; createBitmap throws on an out-of-bounds or
+        // non-positive rect. The cache-hit path in updateSeekPos has no
+        // try/catch, so validate here and skip the thumbnail instead.
+        // Compare against bitmap.size - tile.size instead of
+        // x + width: an extension-supplied width near Int.MAX_VALUE
+        // overflows the sum negative and passes the check. With
+        // width > 0 established first, bitmap.width - width cannot
+        // overflow, and an oversized tile makes the range empty.
+        val inBounds = tileInfo.width > 0 &&
+            tileInfo.height > 0 &&
+            tileInfo.x in 0..(tileBitmap.width - tileInfo.width) &&
+            tileInfo.y in 0..(tileBitmap.height - tileInfo.height)
+        if (!inBounds) {
+            logcat(LogPriority.WARN) { "Skipping seek thumbnail with out-of-bounds tile rect" }
+            return
+        }
         val thumbnail = Bitmap.createBitmap(tileBitmap, tileInfo.x, tileInfo.y, tileInfo.width, tileInfo.height)
         _thumbnailImage.update { _ -> thumbnail.asImageBitmap() }
     }
@@ -623,10 +688,11 @@ class PlayerViewModel @JvmOverloads constructor(
         _readAhead.update { value.toFloat() }
     }
 
-    private fun updatePausedState() {
-        if (pausedState.value == null) {
-            _pausedState.update { _ -> paused.value }
-        }
+    // Sole caller is loadVideo: capture the pre-load pause
+    // state only for that load's generation, so a superseded
+    // load cannot seed the new episode's restore state.
+    private fun updatePausedState(generation: Int) {
+        _pausedState.updateIfCurrent(generation) { current -> current ?: paused.value }
     }
 
     private fun setPausedState() {
@@ -649,9 +715,19 @@ class PlayerViewModel @JvmOverloads constructor(
         }
     }
 
-    fun pause() {
-        activity.player.paused = true
-        _paused.update { true }
+    fun pause(generation: Int = -1) {
+        if (generation >= 0) {
+            // Generation-gated form (loadVideo): the MPV write
+            // cannot CAS, so re-gate immediately before it; the
+            // flow write drops inside its CAS lambda if an
+            // episode change lands between the two.
+            if (!isCurrentGeneration(generation)) return
+            activity.player.paused = true
+            _paused.updateIfCurrent(generation) { _ -> true }
+        } else {
+            activity.player.paused = true
+            _paused.update { true }
+        }
         runCatching {
             activity.setPictureInPictureParams(activity.createPipParams())
         }
@@ -1018,17 +1094,38 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     /**
-     * Reset state when changing episodes
+     * Reset state when changing episodes. Returns the new hoster
+     * generation: the caller captures it synchronously (main
+     * thread, immediately after the bump) as its load's
+     * generation, so the load stays tagged with THIS change's
+     * generation even if a further change lands before the
+     * load's coroutine starts.
      */
-    fun resetState() {
+    fun resetState(): Int {
+        // Invalidate in-flight hoster loads first: cancellation is
+        // cooperative, and a load blocked in a non-cooperative
+        // getVideos call returns after this reset with the old
+        // episode's result. Jobs capture the generation at launch
+        // and drop their writes when it has moved on.
+        val generation = hosterGeneration.incrementAndGet()
+        // Cancel directly rather than relying on the caller: the
+        // generation gate drops stale writes, but cancelling also
+        // stops the wasted network work behind them.
+        getHosterVideoLinksJob?.cancel()
+        getHosterVideoLinksJob = null
+        lazyHosterJobs.forEach { it.cancel() }
+        lazyHosterJobs.clear()
         _pausedState.update { _ -> false }
         _hosterState.update { _ -> emptyList() }
         _hosterList.update { _ -> emptyList() }
         _hosterExpandedList.update { _ -> emptyList() }
         _selectedHosterVideoIndex.update { _ -> Pair(-1, -1) }
+        selectionClaimOwner.set(0)
+        thumbnailInfo.update { null }
         thumbnailTileCache.clear()
         thumbnailFetchJob?.cancel()
         lastThumbnailFetch = 0L
+        return generation
     }
 
     fun changeEpisode(previous: Boolean, autoPlay: Boolean = false) {
@@ -1143,10 +1240,10 @@ class PlayerViewModel @JvmOverloads constructor(
 
     private var episodeToDownload: AnimeDownload? = null
 
-    private fun filterEpisodeList(episodes: List<Episode>): List<Episode> {
+    private fun filterEpisodeList(episodes: List<Episode>, selectedEpisodeId: Long): List<Episode> {
         val anime = currentAnime.value ?: return episodes
-        val selectedEpisode = episodes.find { it.id == episodeId }
-            ?: error("Requested episode of id $episodeId not found in episode list")
+        val selectedEpisode = episodes.find { it.id == selectedEpisodeId }
+            ?: error("Requested episode of id $selectedEpisodeId not found in episode list")
 
         val episodesForPlayer = episodes.filterNot {
             anime.unseenFilterRaw == Anime.EPISODE_SHOW_SEEN &&
@@ -1177,7 +1274,7 @@ class PlayerViewModel @JvmOverloads constructor(
                 it.fillermark
         }.toMutableList()
 
-        if (episodesForPlayer.all { it.id != episodeId }) {
+        if (episodesForPlayer.all { it.id != selectedEpisodeId }) {
             episodesForPlayer += listOf(selectedEpisode)
         }
 
@@ -1249,72 +1346,153 @@ class PlayerViewModel @JvmOverloads constructor(
         val stringResource: StringResource,
     ) : Exception(message)
 
+    /**
+     * Initialize the player for [initialEpisodeId].
+     *
+     * [generation] is captured by the caller via
+     * [bumpHosterGeneration] on the main thread before dispatch.
+     * Two inits can run concurrently (a second onNewIntent
+     * while the first is still in its network phase; both run
+     * NonCancellable on IO), so every state write below is
+     * generation-gated atomically, not just group-checked:
+     * each StateFlow write goes through [updateIfCurrent],
+     * whose CAS lambda re-checks the generation at write time,
+     * and a failed CAS aborts the init immediately — per-write
+     * atomicity suffices because the newer init rewrites every
+     * field the older one wrote — except when the newer init
+     * fails, whose generation-gated error path finishes the
+     * player so no stale field survives into playback, or when
+     * it returns via needsInit=false, which rewrites nothing
+     * because the flows already hold its target anime and
+     * episode. Plain fields and MPV writes
+     * cannot CAS, so each is re-gated immediately before its
+     * single write; the residual check-then-write window is
+     * one instruction of this thread's execution. A bump
+     * landing inside it lets that one stale write land, but
+     * the newer init — dispatched only after the bump —
+     * writes the same field later in its own run and
+     * overwrites it, unless the stale thread is preempted
+     * inside the window across the newer init's whole
+     * remaining run; that pathological ordering is the
+     * accepted residual for plain/MPV writes.
+     * Group gates after suspensions/blocking calls remain as
+     * early aborts that skip wasted work. Episode, playlist
+     * and index values are computed from locals, never re-read
+     * from flows a concurrent init may have replaced. The
+     * abort returns a success-shaped stale result: the caller
+     * hands it to loadHosters, which entry-drops on the stale
+     * generation, and its error and loading-flag paths are
+     * generation-gated too, so an abort can neither
+     * toast/finish nor clear the new load's flag. No mutex:
+     * gating lets the newer init proceed without waiting out
+     * the older one's network phase.
+     */
     suspend fun init(
         animeId: Long,
         initialEpisodeId: Long,
         hostList: String,
         hostIndex: Int,
         vidIndex: Int,
+        generation: Int,
     ): Pair<InitResult, Result<Boolean>> {
         val defaultResult = InitResult(currentHosterList, qualityIndex, null)
         if (!needsInit(animeId, initialEpisodeId)) return Pair(defaultResult, Result.success(true))
+        val staleResult = Pair(defaultResult, Result.success(true))
+        if (!isCurrentGeneration(generation)) return staleResult
         return try {
             val anime = getAnime.await(animeId)
+            if (!isCurrentGeneration(generation)) return staleResult
             if (anime != null) {
-                _currentAnime.update { _ -> anime }
-                animeTitle.update { _ -> anime.title }
+                if (!_currentAnime.updateIfCurrent(generation) { _ -> anime }) return staleResult
+                if (!animeTitle.updateIfCurrent(generation) { _ -> anime.title }) return staleResult
                 sourceManager.isInitialized.first { it }
+                if (!isCurrentGeneration(generation)) return staleResult
                 episodeId = initialEpisodeId
 
-                checkTrackers(anime)
+                if (!checkTrackers(anime, generation)) return staleResult
 
-                updateEpisodeList(initEpisodeList(anime))
+                // initEpisodeList blocks on a database read;
+                // compute first, then CAS the playlist write.
+                val episodeList = initEpisodeList(anime)
+                if (!isCurrentGeneration(generation)) return staleResult
+                val playlist = updateEpisodeList(episodeList, generation, initialEpisodeId)
+                    ?: return staleResult
 
-                val episode = currentPlaylist.value.first { it.id == episodeId }
+                // Look up in the local playlist by the
+                // parameter, not the flows or the episodeId
+                // field: a concurrent init may have replaced
+                // all three with its own episode.
+                val episode = playlist.first { it.id == initialEpisodeId }
                 val source = sourceManager.getOrStub(anime.source)
+                val episodeIndex = playlist.indexOfFirst { it.id == initialEpisodeId }
 
-                _currentEpisode.update { _ -> episode }
-                _currentSource.update { _ -> source }
+                if (!isCurrentGeneration(generation)) return staleResult
+                if (!_currentEpisode.updateIfCurrent(generation) { _ -> episode }) return staleResult
+                if (!_currentSource.updateIfCurrent(generation) { _ -> source }) return staleResult
 
-                updateEpisode(episode)
+                if (!updateEpisode(episode, generation)) return staleResult
 
-                _hasPreviousEpisode.update { _ -> getCurrentEpisodeIndex() != 0 }
-                _hasNextEpisode.update { _ -> getCurrentEpisodeIndex() != currentPlaylist.value.size - 1 }
+                // From the local playlist/index, not a flow
+                // re-read: mid-group, the flows can already
+                // hold the newer init's episode.
+                if (!_hasPreviousEpisode.updateIfCurrent(generation) { _ -> episodeIndex != 0 }) {
+                    return staleResult
+                }
+                if (!_hasNextEpisode.updateIfCurrent(generation) { _ -> episodeIndex != playlist.size - 1 }) {
+                    return staleResult
+                }
 
-                // Write to mpv table
+                // Write to mpv table; MPV writes cannot CAS,
+                // so re-gate immediately before each one.
+                if (!isCurrentGeneration(generation)) return staleResult
                 MPVLib.setPropertyString("user-data/current-anime/anime-title", anime.title)
-                MPVLib.setPropertyInt("user-data/current-anime/intro-length", getAnimeSkipIntroLength())
-                MPVLib.setPropertyString(
-                    "user-data/current-anime/category",
-                    getAnimeCategories.await(anime.id).joinToString {
-                        it.name
-                    },
-                )
+                val introLength = getAnimeSkipIntroLength()
+                if (!isCurrentGeneration(generation)) return staleResult
+                MPVLib.setPropertyInt("user-data/current-anime/intro-length", introLength)
+                val categories = getAnimeCategories.await(anime.id).joinToString {
+                    it.name
+                }
+                if (!isCurrentGeneration(generation)) return staleResult
+                MPVLib.setPropertyString("user-data/current-anime/category", categories)
 
-                val currentEp = currentEpisode.value
-                    ?: throw ExceptionWithStringResource("No episode loaded", AYMR.strings.no_episode_loaded)
+                // Fetch hosters for the local [episode], not a
+                // fresh currentEpisode read: a concurrent init
+                // could have replaced it, pairing this init's
+                // generation with the newer episode.
+                val loadedHosters: List<Hoster>
+                val loadedQualityIndex: Pair<Int, Int>
                 if (hostList.isNotBlank()) {
-                    currentHosterList = hostList.toHosterList().ifEmpty {
-                        currentHosterList = null
+                    loadedHosters = hostList.toHosterList().ifEmpty {
+                        if (isCurrentGeneration(generation)) currentHosterList = null
                         throw ExceptionWithStringResource(
                             "Hoster selected from empty list",
                             AYMR.strings.select_hoster_from_empty_list,
                         )
                     }
-                    qualityIndex = Pair(hostIndex, vidIndex)
+                    loadedQualityIndex = Pair(hostIndex, vidIndex)
                 } else {
-                    EpisodeLoader.getHosters(currentEp.toDomainEpisode()!!, anime, source)
+                    loadedHosters = EpisodeLoader.getHosters(episode.toDomainEpisode()!!, anime, source)
                         .takeIf { it.isNotEmpty() }
-                        ?.also { currentHosterList = it }
                         ?: run {
-                            currentHosterList = null
+                            if (isCurrentGeneration(generation)) currentHosterList = null
                             throw ExceptionWithStringResource("Hoster list is empty", AYMR.strings.no_hosters)
                         }
+                    loadedQualityIndex = qualityIndex
                 }
 
+                // Plain fields: re-gate immediately before
+                // each write. currentHosterList goes last with
+                // the freshest gate — a stale late write of it
+                // would poison the needsInit=false fast path's
+                // defaultResult.
+                if (!isCurrentGeneration(generation)) return staleResult
+                qualityIndex = loadedQualityIndex
+                if (!isCurrentGeneration(generation)) return staleResult
+                currentHosterList = loadedHosters
+
                 val result = InitResult(
-                    hosterList = currentHosterList,
-                    videoIndex = qualityIndex,
+                    hosterList = loadedHosters,
+                    videoIndex = loadedQualityIndex,
                     position = episodePosition,
                 )
                 Pair(result, Result.success(true))
@@ -1327,10 +1505,29 @@ class PlayerViewModel @JvmOverloads constructor(
         }
     }
 
-    private fun updateEpisode(episode: Episode) {
+    /**
+     * Publish [episode]'s title/online flag/MPV number. With
+     * [generation] >= 0 every flow write is a generation-gated
+     * CAS and the MPV write is re-gated immediately before;
+     * the first failed gate stops the helper and returns
+     * false so the caller aborts before its next write.
+     */
+    private fun updateEpisode(episode: Episode, generation: Int = -1): Boolean {
+        if (generation >= 0) {
+            if (!mediaTitle.updateIfCurrent(generation) { _ -> episode.name }) return false
+            // Computed after the title CAS: if a bump lands
+            // before the online CAS, that CAS fails and the
+            // possibly newer-episode value is dropped.
+            val online = isEpisodeOnline() == true
+            if (!_isEpisodeOnline.updateIfCurrent(generation) { _ -> online }) return false
+            if (!isCurrentGeneration(generation)) return false
+            MPVLib.setPropertyDouble("user-data/current-anime/episode-number", episode.episode_number.toDouble())
+            return true
+        }
         mediaTitle.update { _ -> episode.name }
         _isEpisodeOnline.update { _ -> isEpisodeOnline() == true }
         MPVLib.setPropertyDouble("user-data/current-anime/episode-number", episode.episode_number.toDouble())
+        return true
     }
 
     private fun initEpisodeList(anime: Anime): List<Episode> {
@@ -1349,12 +1546,43 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     private var hasTrackers: Boolean = false
-    private val checkTrackers: (Anime) -> Unit = { anime ->
+    private val checkTrackers: (Anime, Int) -> Boolean = { anime, generation ->
         val tracks = runBlocking { getTracks.await(anime.id) }
-        hasTrackers = tracks.isNotEmpty()
+        // The blocking read above can outlive an episode
+        // change; a stale init must not overwrite the newer
+        // init's tracker flag. Returns false when stale so
+        // the caller aborts instead of doing further work.
+        if (isCurrentGeneration(generation)) {
+            hasTrackers = tracks.isNotEmpty()
+            true
+        } else {
+            false
+        }
     }
 
     private var getHosterVideoLinksJob: Job? = null
+
+    // Lazy-hoster loads started from onHosterClicked; tracked so an
+    // episode change can cancel them before their stale index lands.
+    private val lazyHosterJobs: MutableSet<Job> = ConcurrentHashMap.newKeySet()
+
+    // Bumped by resetState() on every episode change. Hoster loads
+    // capture it at launch and check it before writing state, so a
+    // load that outlives cancellation (non-cooperative source call)
+    // cannot write the previous episode's Ready into the new
+    // episode's list at a coincidentally valid index.
+    private val hosterGeneration = AtomicInteger(0)
+
+    // Selection ownership token: two loads can select the same
+    // index concurrently (auto-load and a user click), and index
+    // equality alone cannot tell whose selection a restore would
+    // undo. Each loadVideo takes the next claim before writing the
+    // selection and stamps it as owner inside the write's CAS
+    // lambda, so the load whose write lands owns the selection and
+    // only its failure may restore the previous index. Owner 0
+    // means no load owns the selection (initial state, resetState).
+    private val selectionClaimSeq = AtomicInteger(0)
+    private val selectionClaimOwner = AtomicInteger(0)
 
     fun cancelHosterVideoLinksJob() {
         getHosterVideoLinksJob?.cancel()
@@ -1362,18 +1590,46 @@ class PlayerViewModel @JvmOverloads constructor(
 
     /**
      * Set the video list for hosters.
+     *
+     * [generation] is captured by the caller at its episode load
+     * start (loadEpisode, or init) and is never re-captured here:
+     * an episode change in the handoff window between the
+     * caller's currency check and this call bumps the generation,
+     * and re-capturing would adopt the NEW episode's generation
+     * for the OLD episode's list, letting every downstream gate
+     * (including setVideo) pass for the wrong episode.
      */
-    fun loadHosters(source: AnimeSource, hosterList: List<Hoster>, hosterIndex: Int, videoIndex: Int) {
+    fun loadHosters(
+        source: AnimeSource,
+        hosterList: List<Hoster>,
+        hosterIndex: Int,
+        videoIndex: Int,
+        generation: Int,
+    ) {
+        // Entry segment is main-synchronous in both callers and
+        // resetState() is main-confined, so this early check
+        // cannot be raced by an episode change landing mid-entry;
+        // the gated writes below re-check inside their CAS
+        // lambdas anyway, keeping the entry writes safe even if a
+        // future caller reaches them off the main thread.
+        if (!isCurrentGeneration(generation)) return
         val hasFoundPreferredVideo = AtomicBoolean(false)
 
-        _hosterList.update { _ -> hosterList }
-        _hosterExpandedList.update { _ ->
+        val hosterListApplied = _hosterList.updateIfCurrent(generation) { _ -> hosterList }
+        if (!hosterListApplied) return
+        val expandedApplied = _hosterExpandedList.updateIfCurrent(generation) { _ ->
             List(hosterList.size) { true }
         }
+        if (!expandedApplied) return
 
         getHosterVideoLinksJob?.cancel()
         getHosterVideoLinksJob = viewModelScope.launchIO {
-            _hosterState.update { _ ->
+            // An episode change between this call and the launch
+            // running makes every write below stale. The gated
+            // write re-checks inside its CAS lambda, closing the
+            // window between this pre-check and the write landing.
+            if (!isCurrentGeneration(generation)) return@launchIO
+            val initialApplied = updateHosterStateIfCurrent(generation) {
                 hosterList.map { hoster ->
                     if (hoster.lazy) {
                         HosterState.Idle(hoster.hosterName)
@@ -1389,6 +1645,7 @@ class PlayerViewModel @JvmOverloads constructor(
                     }
                 }
             }
+            if (!initialApplied) return@launchIO
 
             try {
                 coroutineScope {
@@ -1396,13 +1653,23 @@ class PlayerViewModel @JvmOverloads constructor(
                         async {
                             val hosterState = EpisodeLoader.loadHosterVideos(source, hoster)
 
-                            _hosterState.updateAt(hosterIdx, hosterState)
+                            // Drop a result that returns after an
+                            // episode change: its index may be
+                            // valid in the new episode's list. The
+                            // gated write re-checks inside its CAS
+                            // lambda, so a change landing between
+                            // this pre-check and the write still
+                            // drops the stale result.
+                            if (!isCurrentGeneration(generation)) return@async
+                            if (!updateHosterStateAtIfCurrent(generation, hosterIdx) { hosterState }) {
+                                return@async
+                            }
 
                             if (hosterState is HosterState.Ready) {
                                 if (hosterIdx == hosterIndex) {
                                     hosterState.videoList.getOrNull(videoIndex)?.let {
                                         hasFoundPreferredVideo.set(true)
-                                        val success = loadVideo(source, it, hosterIndex, videoIndex)
+                                        val success = loadVideo(source, it, hosterIndex, videoIndex, generation)
                                         if (!success) {
                                             hasFoundPreferredVideo.set(false)
                                         }
@@ -1419,6 +1686,7 @@ class PlayerViewModel @JvmOverloads constructor(
                                                     hosterState.videoList[prefIndex],
                                                     hosterIdx,
                                                     prefIndex,
+                                                    generation,
                                                 )
                                             if (!success) {
                                                 hasFoundPreferredVideo.set(false)
@@ -1430,107 +1698,221 @@ class PlayerViewModel @JvmOverloads constructor(
                         }
                     }.awaitAll()
 
-                    if (hasFoundPreferredVideo.compareAndSet(false, true)) {
+                    if (isCurrentGeneration(generation) &&
+                        hasFoundPreferredVideo.compareAndSet(false, true)
+                    ) {
                         if (selectedHosterVideoIndex.value == Pair(-1, -1)) {
-                            val (hosterIdx, videoIdx) = HosterLoader.selectBestVideo(hosterState.value)
-                            if (hosterIdx == -1) {
+                            // One snapshot for selection and
+                            // extraction: re-reading hosterState
+                            // between them could index a list an
+                            // episode change replaced, and a bare
+                            // cast/index would throw instead of
+                            // dropping the stale selection.
+                            val states = hosterState.value
+                            val (hosterIdx, videoIdx) = HosterLoader.selectBestVideo(states)
+                            val video = (states.getOrNull(hosterIdx) as? HosterState.Ready)
+                                ?.videoList?.getOrNull(videoIdx)
+                            if (video == null && isCurrentGeneration(generation)) {
                                 throw ExceptionWithStringResource(
                                     "No available videos",
                                     AYMR.strings.no_available_videos,
                                 )
                             }
 
-                            val video = (hosterState.value[hosterIdx] as HosterState.Ready).videoList[videoIdx]
-
-                            loadVideo(source, video, hosterIdx, videoIdx)
+                            if (video != null) {
+                                loadVideo(source, video, hosterIdx, videoIdx, generation)
+                            }
                         }
                     }
                 }
             } catch (e: CancellationException) {
-                _hosterState.update { _ ->
+                // Only reset to Idle for the current episode: a
+                // job cancelled by an episode change must not
+                // overwrite the new episode's state with the old
+                // episode's hoster names. The gated write checks
+                // the generation inside its CAS lambda.
+                updateHosterStateIfCurrent(generation) {
                     hosterList.map { HosterState.Idle(it.hosterName) }
                 }
 
                 throw e
+            } catch (e: ExceptionWithStringResource) {
+                // A failure thrown by a stale generation (episode
+                // changed mid-load, possibly between the throw
+                // site's own re-check and here) must not tear down
+                // the player: the new episode's load is already
+                // running. Only the current generation's failure
+                // propagates.
+                if (isCurrentGeneration(generation)) throw e
             }
         }
     }
 
-    private suspend fun loadVideo(source: AnimeSource?, video: Video, hosterIndex: Int, videoIndex: Int): Boolean {
-        val selectedHosterState = (_hosterState.value[hosterIndex] as? HosterState.Ready) ?: return false
-        updateIsLoadingEpisode(true)
+    private suspend fun loadVideo(
+        source: AnimeSource?,
+        video: Video,
+        hosterIndex: Int,
+        videoIndex: Int,
+        generation: Int,
+    ): Boolean {
+        // Entry gate: an episode change between the caller's check
+        // and this (IO-thread) entry makes every write below stale.
+        if (!isCurrentGeneration(generation)) return false
 
-        val oldSelectedIndex = _selectedHosterVideoIndex.value
-        _selectedHosterVideoIndex.update { _ -> Pair(hosterIndex, videoIndex) }
+        val entryState = (_hosterState.value.getOrNull(hosterIndex) as? HosterState.Ready) ?: return false
+        if (videoIndex !in entryState.videoList.indices || videoIndex !in entryState.videoState.indices) {
+            return false
+        }
+        // CAS-gated like every StateFlow write below: a stale
+        // generation must not re-set the flag after the newer
+        // load cleared it (stuck spinner), and a failed CAS
+        // aborts this superseded load exactly like the entry
+        // gate above.
+        if (!_isLoadingEpisode.updateIfCurrent(generation) { _ -> true }) return false
 
-        _hosterState.updateAt(
-            hosterIndex,
-            selectedHosterState.getChangedAt(videoIndex, video, Video.State.LOAD_VIDEO),
-        )
+        // Take the selection ownership claim before writing: if a
+        // concurrent load selects the same index, only the claim
+        // stamped by the write that lands may later restore.
+        val myClaim = selectionClaimSeq.incrementAndGet()
+        var oldSelectedIndex = Pair(-1, -1)
 
-        // Pause until everything has loaded
-        updatePausedState()
-        pause()
+        // Every pre-suspension StateFlow write in this function
+        // (loading flag above; selection and LOAD_VIDEO mark
+        // here; pause-state writes below) is gated inside its
+        // CAS lambda: if the episode changed after the entry
+        // check, it drops instead of landing in the new
+        // episode's state. The replaced index is captured
+        // inside the lambda so a later
+        // restore undoes exactly the value this write replaced,
+        // and the claim is stamped there so ownership moves only
+        // with a write that actually lands.
+        if (!_selectedHosterVideoIndex.updateIfCurrent(generation) { current ->
+                oldSelectedIndex = current
+                selectionClaimOwner.set(myClaim)
+                Pair(hosterIndex, videoIndex)
+            }
+        ) {
+            return false
+        }
 
-        val resolvedVideo = if (selectedHosterState.videoState[videoIndex] != Video.State.READY) {
+        val markedLoading = updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
+            (current as? HosterState.Ready)?.getChangedAt(videoIndex, video, Video.State.LOAD_VIDEO)
+        }
+        if (!markedLoading) {
+            restoreSelectedIndexIfOurs(generation, myClaim, hosterIndex, videoIndex, oldSelectedIndex)
+            return false
+        }
+
+        // Pause until everything has loaded. The helpers'
+        // StateFlow writes are CAS-gated on [generation]; the
+        // MPV pause write cannot CAS, so pause(generation)
+        // re-gates immediately before it (the accepted
+        // one-instruction residual, as in init). Abort first
+        // if already stale so no network work runs superseded.
+        if (!isCurrentGeneration(generation)) return false
+        updatePausedState(generation)
+        pause(generation)
+
+        val resolvedVideo = if (entryState.videoState[videoIndex] != Video.State.READY) {
             HosterLoader.getResolvedVideo(source, video)
         } else {
             video
         }
 
+        // Authoritative post-suspension gate: an episode change
+        // during resolveVideo (network) invalidates every write
+        // below, including setVideo with the old episode's video.
+        if (!isCurrentGeneration(generation)) return false
+
         if (resolvedVideo == null || resolvedVideo.videoUrl.isEmpty()) {
             if (currentVideo.value == null) {
-                _hosterState.updateAt(
-                    hosterIndex,
-                    selectedHosterState.getChangedAt(videoIndex, video, Video.State.ERROR),
-                )
+                updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
+                    (current as? HosterState.Ready)?.getChangedAt(videoIndex, video, Video.State.ERROR)
+                }
 
-                val (newHosterIdx, newVideoIdx) = HosterLoader.selectBestVideo(hosterState.value)
-                if (newHosterIdx == -1) {
-                    if (_hosterState.value.any { it is HosterState.Loading }) {
-                        _selectedHosterVideoIndex.update { _ -> Pair(-1, -1) }
+                // Re-check before acting on the snapshot below: the
+                // ERROR write is gated, but selection, the throw,
+                // and the recursive load must not run stale.
+                if (!isCurrentGeneration(generation)) return false
+
+                val states = hosterState.value
+                val (newHosterIdx, newVideoIdx) = HosterLoader.selectBestVideo(states)
+                val newVideo = (states.getOrNull(newHosterIdx) as? HosterState.Ready)
+                    ?.videoList?.getOrNull(newVideoIdx)
+                if (newVideo == null) {
+                    if (states.any { it is HosterState.Loading }) {
+                        // Clear only our own selection: a newer
+                        // click's selection must survive so the
+                        // auto-select checks stay suppressed.
+                        restoreSelectedIndexIfOurs(generation, myClaim, hosterIndex, videoIndex, Pair(-1, -1))
                         return false
                     } else {
+                        // The snapshot above can go stale between
+                        // the re-check and here; a stale failure
+                        // returns quietly instead of finishing the
+                        // player over the new episode's load.
+                        if (!isCurrentGeneration(generation)) return false
                         throw ExceptionWithStringResource("No available videos", AYMR.strings.no_available_videos)
                     }
                 }
 
-                val newVideo = (hosterState.value[newHosterIdx] as HosterState.Ready).videoList[newVideoIdx]
-
-                return loadVideo(source, newVideo, newHosterIdx, newVideoIdx)
+                return loadVideo(source, newVideo, newHosterIdx, newVideoIdx, generation)
             } else {
-                _selectedHosterVideoIndex.update { _ -> oldSelectedIndex }
-                _hosterState.updateAt(
-                    hosterIndex,
-                    selectedHosterState.getChangedAt(videoIndex, video, Video.State.ERROR),
-                )
+                restoreSelectedIndexIfOurs(generation, myClaim, hosterIndex, videoIndex, oldSelectedIndex)
+                updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
+                    (current as? HosterState.Ready)?.getChangedAt(videoIndex, video, Video.State.ERROR)
+                }
                 return false
             }
         }
 
-        _hosterState.updateAt(
-            hosterIndex,
-            selectedHosterState.getChangedAt(videoIndex, resolvedVideo, Video.State.READY),
-        )
+        // Derive READY from the CURRENT hoster entry, not the entry
+        // snapshot, so concurrent marks on sibling videos survive
+        // and a stale generation drops the write inside the lambda.
+        val readyLanded = updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
+            (current as? HosterState.Ready)?.getChangedAt(videoIndex, resolvedVideo, Video.State.READY)
+        }
+        if (!readyLanded) {
+            restoreSelectedIndexIfOurs(generation, myClaim, hosterIndex, videoIndex, oldSelectedIndex)
+            return false
+        }
 
-        _currentVideo.update { _ -> resolvedVideo }
+        if (!_currentVideo.updateIfCurrent(generation) { resolvedVideo }) return false
+
+        // Final gate before the side effects: quality memory,
+        // thumbnails, and handing the video to the player.
+        if (!isCurrentGeneration(generation)) return false
 
         qualityIndex = Pair(hosterIndex, videoIndex)
 
         viewModelScope.launchIO {
-            loadThumbnails(resolvedVideo, source)
+            loadThumbnails(resolvedVideo, source, generation)
         }
 
-        activity.setVideo(resolvedVideo)
+        activity.setVideo(resolvedVideo, generation = generation)
         return true
     }
 
-    fun updateVideo(video: Video) {
-        _currentVideo.update { _ -> video }
+    fun updateVideo(video: Video, generation: Int = -1) {
+        // Generation-gated when the caller tags the video with
+        // its episode's generation (-1 is the untagged legacy
+        // value): the check runs inside the CAS lambda, so an
+        // episode change between the caller's stale check and
+        // this write cannot be overwritten by the old video.
+        if (generation == -1) {
+            _currentVideo.update { _ -> video }
+        } else {
+            _currentVideo.updateIfCurrent(generation) { _ -> video }
+        }
     }
 
     fun onVideoClicked(hosterIndex: Int, videoIndex: Int) {
-        val hosterState = _hosterState.value[hosterIndex] as? HosterState.Ready
+        // Capture the generation and source at click time: reading
+        // them inside the IO launch could pair the old episode's
+        // video with the new episode's source after a change.
+        val generation = hosterGeneration.get()
+        val source = currentSource.value
+        val hosterState = _hosterState.value.getOrNull(hosterIndex) as? HosterState.Ready
         val video = hosterState?.videoList
             ?.getOrNull(videoIndex)
             ?: return // Shouldn't happen, but just in case™
@@ -1544,56 +1926,96 @@ class PlayerViewModel @JvmOverloads constructor(
         }
 
         viewModelScope.launchIO {
-            val success = loadVideo(currentSource.value, video, hosterIndex, videoIndex)
+            val success = loadVideo(source, video, hosterIndex, videoIndex, generation)
+            // Post-suspension writes belong to the clicked episode
+            // only: a stale failure must not clear the new
+            // episode's loading state, nor dismiss its sheet.
+            if (!isCurrentGeneration(generation)) return@launchIO
             if (success) {
                 if (sheetShown.value == Sheets.QualityTracks) {
                     dismissSheet()
                 }
             } else {
-                updateIsLoadingEpisode(false)
+                // CAS-gated clear: the check above and this
+                // write are separate steps on IO, and an episode
+                // change landing between them must not let this
+                // stale clear hide the new load's spinner.
+                _isLoadingEpisode.updateIfCurrent(generation) { _ -> false }
             }
         }
     }
 
     fun onHosterClicked(index: Int) {
-        when (hosterState.value[index]) {
+        when (hosterState.value.getOrNull(index)) {
             is HosterState.Ready -> {
-                _hosterExpandedList.updateAt(index, !_hosterExpandedList.value[index])
+                val expanded = _hosterExpandedList.value.getOrNull(index) ?: return
+                _hosterExpandedList.updateAt(index, !expanded)
             }
             is HosterState.Idle -> {
-                val hosterName = hosterList.value[index].hosterName
-                _hosterState.updateAt(index, HosterState.Loading(hosterName))
+                // Capture the hoster and source now: reading them by
+                // index inside the coroutine races an episode change
+                // that empties the lists, and the job is tracked so
+                // resetState() can cancel it on episode change.
+                val hoster = hosterList.value.getOrNull(index) ?: return
+                val source = currentSource.value ?: return
+                val generation = hosterGeneration.get()
+                if (!updateHosterStateAtIfCurrent(generation, index) { HosterState.Loading(hoster.hosterName) }) {
+                    return
+                }
 
-                viewModelScope.launchIO {
+                val job = viewModelScope.launchIO {
                     val hosterState = EpisodeLoader.loadHosterVideos(
-                        source = currentSource.value!!,
-                        hoster = hosterList.value[index],
+                        source = source,
+                        hoster = hoster,
                         force = true,
                     )
-                    _hosterState.updateAt(index, hosterState)
+                    // Cancellation alone is not enough: a source
+                    // call that blocks non-cooperatively returns
+                    // after resetState() cancelled this job, and
+                    // its index can be valid in the new episode's
+                    // list. Drop the stale result.
+                    if (!isCurrentGeneration(generation)) return@launchIO
+                    updateHosterStateAtIfCurrent(generation, index) { hosterState }
                 }
+                lazyHosterJobs.add(job)
+                job.invokeOnCompletion { lazyHosterJobs.remove(job) }
             }
-            is HosterState.Loading, is HosterState.Error -> {}
+            is HosterState.Loading, is HosterState.Error, null -> {}
         }
     }
 
-    suspend fun loadThumbnails(video: Video, source: AnimeSource?) {
+    suspend fun loadThumbnails(video: Video, source: AnimeSource?, generation: Int) {
         if (source is AnimeHttpSource) {
             try {
                 val thumbInfo = source.getVideoThumbnails(video)
                 if (thumbInfo != null) {
-                    thumbnailInfo.update { _ ->
+                    // Thumbnails belong to the video's episode: an
+                    // episode change during the fetch drops them
+                    // instead of seeding the new episode's cache
+                    // (resetState cleared it for the new episode).
+                    if (!isCurrentGeneration(generation)) return
+                    thumbnailInfo.updateIfCurrent(generation) {
                         ThumbnailInfo(
                             tileInfo = thumbInfo.tileInfo.sortedBy { it.timeMs },
                             imageTileUrls = thumbInfo.imageTileUrls,
                         )
                     }
 
-                    // Preload first 2 tilemaps
+                    // Preload first 2 tilemaps. The cache is
+                    // main-confined (updateSeekPos reads it on the
+                    // main thread), so the put hops to the UI
+                    // context and re-checks the generation there:
+                    // a check on IO followed by a put could race
+                    // resetState's clear and reseed the new
+                    // episode's cache with the old episode's tiles.
                     thumbInfo.imageTileUrls.take(2).forEachIndexed { index, tileUrl ->
                         val bitmap = source.getImageTile(tileUrl)
                         if (bitmap != null) {
-                            thumbnailTileCache[index] = bitmap
+                            withUIContext {
+                                if (isCurrentGeneration(generation)) {
+                                    thumbnailTileCache[index] = bitmap
+                                }
+                            }
                         }
                     }
                 }
@@ -1604,10 +2026,126 @@ class PlayerViewModel @JvmOverloads constructor(
         }
     }
 
+    private fun isCurrentGeneration(generation: Int): Boolean = hosterGeneration.get() == generation
+
+    /**
+     * Generation check for [PlayerActivity.setVideo]: the activity
+     * re-checks before its async loadfile so a video handed over
+     * just before an episode change cannot start playing over the
+     * new episode.
+     */
+    internal fun isCurrentHosterGeneration(generation: Int): Boolean = isCurrentGeneration(generation)
+
+    /**
+     * Invalidate in-flight hoster loads and return the new
+     * generation, for a fresh episode load starting outside
+     * [resetState] (the init path): the caller captures the
+     * returned value as its load's generation, so any earlier
+     * load still in flight drops its writes and errors instead
+     * of finishing or overwriting the new episode. Unlike
+     * [resetState] this only bumps the counter; it does not
+     * cancel jobs or clear episode state, which init() is
+     * about to rewrite.
+     */
+    internal fun bumpHosterGeneration(): Int = hosterGeneration.incrementAndGet()
+
+    /**
+     * Generation-gated StateFlow write: the generation check runs
+     * inside the CAS lambda, so an episode change landing between a
+     * caller's pre-check and this write cannot be overwritten — a
+     * stale generation leaves the current value untouched. Returns
+     * true when the transform was applied.
+     */
+    private fun <T> MutableStateFlow<T>.updateIfCurrent(generation: Int, transform: (T) -> T): Boolean {
+        var applied = false
+        update { value ->
+            if (hosterGeneration.get() != generation) {
+                applied = false
+                value
+            } else {
+                applied = true
+                transform(value)
+            }
+        }
+        return applied
+    }
+
+    /**
+     * Generation-gated hoster-list write; see [updateIfCurrent].
+     */
+    private fun updateHosterStateIfCurrent(
+        generation: Int,
+        transform: (List<HosterState>) -> List<HosterState>,
+    ): Boolean = _hosterState.updateIfCurrent(generation, transform)
+
+    /**
+     * Generation-gated single-hoster write. [transform] receives the
+     * CURRENT entry at write time (never a captured snapshot) and
+     * returns its replacement, or null to leave it unchanged.
+     * Returns true only when a replacement actually landed; a stale
+     * generation, an out-of-range index, or a null transform result
+     * all return false.
+     */
+    private fun updateHosterStateAtIfCurrent(
+        generation: Int,
+        index: Int,
+        transform: (HosterState) -> HosterState?,
+    ): Boolean {
+        var landed = false
+        _hosterState.update { values ->
+            landed = false
+            if (hosterGeneration.get() != generation) {
+                values
+            } else {
+                val newValue = values.getOrNull(index)?.let(transform)
+                if (newValue == null) {
+                    values
+                } else {
+                    landed = true
+                    values.toMutableList().apply { this[index] = newValue }
+                }
+            }
+        }
+        return landed
+    }
+
+    /**
+     * Undo a selection this load made, but only if the selection
+     * is still this load's: it must still point at this load's
+     * video AND this load's claim must still own it. Index
+     * equality alone is not enough — a concurrent load (user
+     * click, fallback) can select the same index, and its
+     * selection must survive this load's failure. Both checks run
+     * inside the gated CAS lambda, so ownership cannot change
+     * between the check and the restore landing.
+     */
+    private fun restoreSelectedIndexIfOurs(
+        generation: Int,
+        claim: Int,
+        hosterIndex: Int,
+        videoIndex: Int,
+        previous: Pair<Int, Int>,
+    ) {
+        _selectedHosterVideoIndex.updateIfCurrent(generation) { current ->
+            if (current == Pair(hosterIndex, videoIndex) && selectionClaimOwner.get() == claim) {
+                previous
+            } else {
+                current
+            }
+        }
+    }
+
     private fun <T> MutableStateFlow<List<T>>.updateAt(index: Int, newValue: T) {
         this.update { values ->
-            values.toMutableList().apply {
-                this[index] = newValue
+            // A stale index from a previous episode's list must not
+            // throw IndexOutOfBoundsException after resetState()
+            // emptied or replaced the list.
+            if (index !in values.indices) {
+                values
+            } else {
+                values.toMutableList().apply {
+                    this[index] = newValue
+                }
             }
         }
     }
@@ -1616,37 +2154,71 @@ class PlayerViewModel @JvmOverloads constructor(
         val hosterList: List<Hoster>?,
         val episodeTitle: String,
         val source: AnimeSource,
+        // The generation the caller captured at the episode
+        // change's start (resetState's return value). It travels
+        // with the result so loadHosters gates on the SAME
+        // generation: re-capturing a fresh one at the handoff
+        // would adopt the new episode's generation for this
+        // (possibly stale) result.
+        val generation: Int,
     )
 
-    suspend fun loadEpisode(episodeId: Long?): EpisodeLoadResult? {
+    suspend fun loadEpisode(episodeId: Long?, generation: Int): EpisodeLoadResult? {
         val anime = currentAnime.value ?: return null
         val source = sourceManager.getOrStub(anime.source)
 
         val chosenEpisode = currentPlaylist.value.firstOrNull { ep -> ep.id == episodeId } ?: return null
 
-        _currentEpisode.update { _ -> chosenEpisode }
-        updateEpisode(chosenEpisode)
+        // [generation] was captured by the caller on the main
+        // thread immediately after resetState's bump, before
+        // this load was dispatched. Capturing it here instead
+        // would read whatever generation is current when this
+        // coroutine starts: a second episode change landing in
+        // between would tag this (older) episode's load with
+        // the newer generation, letting its writes pass every
+        // gate. The entry writes are gated on it for the same
+        // reason — this coroutine may start after that second
+        // change, and writing the older episode over the newer
+        // one would misattribute title and progress.
+        if (_currentEpisode.updateIfCurrent(generation) { _ -> chosenEpisode }) {
+            updateEpisode(chosenEpisode, generation)
+        }
 
         return withIOContext {
+            var loadedHosters: List<Hoster>? = null
             try {
-                val currentEpisode =
-                    currentEpisode.value
-                        ?: throw ExceptionWithStringResource("No episode loaded", AYMR.strings.no_episode_loaded)
-                currentHosterList = EpisodeLoader.getHosters(
-                    currentEpisode.toDomainEpisode()!!,
+                // Fetch for the episode captured at entry, not a
+                // fresh currentEpisode read: a second change could
+                // have replaced it, pairing this load's generation
+                // with the newer episode.
+                val hosters = EpisodeLoader.getHosters(
+                    chosenEpisode.toDomainEpisode()!!,
                     anime,
                     source,
                 )
 
-                this@PlayerViewModel.episodeId = currentEpisode.id!!
+                // Post-fetch plain writes run after an IO
+                // suspension: re-gate immediately before each
+                // single write, as in init(). episodeId goes
+                // first; currentHosterList last with the
+                // freshest gate, and loadedHosters is set only
+                // when that write lands.
+                if (isCurrentGeneration(generation)) {
+                    this@PlayerViewModel.episodeId = chosenEpisode.id!!
+                }
+                if (isCurrentGeneration(generation)) {
+                    currentHosterList = hosters
+                    loadedHosters = hosters
+                }
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e) { e.message ?: "Error getting links" }
             }
 
             EpisodeLoadResult(
-                hosterList = currentHosterList,
+                hosterList = loadedHosters,
                 episodeTitle = anime.title + " - " + chosenEpisode.name,
                 source = source,
+                generation = generation,
             )
         }
     }
@@ -1844,7 +2416,7 @@ class PlayerViewModel @JvmOverloads constructor(
      * Saves the screenshot on the pictures directory and notifies the UI of the result.
      * There's also a notification to allow sharing the image somewhere else or deleting it.
      */
-    fun saveImage(imageStream: () -> InputStream, timePos: Int?) {
+    fun saveImage(imageStream: () -> InputStream?, timePos: Int?) {
         val anime = currentAnime.value ?: return
 
         val context = Injekt.get<Application>()
@@ -1862,7 +2434,11 @@ class PlayerViewModel @JvmOverloads constructor(
             try {
                 val uri = imageSaver.save(
                     image = Image.Page(
-                        inputStream = imageStream,
+                        // A null stream (MPV produced no frame) becomes
+                        // the error notification below, not an NPE.
+                        inputStream = {
+                            imageStream() ?: throw IOException("Screenshot unavailable")
+                        },
                         name = filename,
                         location = Location.Pictures(relativePath),
                     ),
@@ -1883,7 +2459,7 @@ class PlayerViewModel @JvmOverloads constructor(
      * get a path to the file and it has to be decompressed somewhere first. Only the last shared
      * image will be kept so it won't be taking lots of internal disk space.
      */
-    fun shareImage(imageStream: () -> InputStream, timePos: Int?) {
+    fun shareImage(imageStream: () -> InputStream?, timePos: Int?) {
         val anime = currentAnime.value ?: return
 
         val context = Injekt.get<Application>()
@@ -1892,36 +2468,49 @@ class PlayerViewModel @JvmOverloads constructor(
         val seconds = timePos?.let { Utils.prettyTime(it) } ?: return
         val filename = generateFilename(anime, seconds) ?: return
 
-        try {
-            viewModelScope.launchIO {
+        viewModelScope.launchIO {
+            // The try must live inside the coroutine: wrapping only the
+            // launch call let a null screenshot stream escape as an
+            // uncaught NPE that finished the player.
+            try {
                 destDir.deleteRecursively()
                 val uri = imageSaver.save(
                     image = Image.Page(
-                        inputStream = imageStream,
+                        inputStream = {
+                            imageStream() ?: throw IOException("Screenshot unavailable")
+                        },
                         name = filename,
                         location = Location.Cache,
                     ),
                 )
                 eventChannel.send(Event.ShareImage(uri, seconds))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                logcat(LogPriority.ERROR, e)
+                withUIContext {
+                    activity.showToast(activity.stringResource(MR.strings.error_saving_picture))
+                }
             }
-        } catch (e: Throwable) {
-            logcat(LogPriority.ERROR, e)
         }
     }
 
     /**
      * Sets the screenshot as art and notifies the UI of the result.
      */
-    fun setAsArt(artType: ArtType, imageStream: () -> InputStream) {
+    fun setAsArt(artType: ArtType, imageStream: () -> InputStream?) {
         val anime = currentAnime.value ?: return
         val episode = currentEpisode.value ?: return
 
         viewModelScope.launchNonCancellable {
             val result = try {
+                // A null stream (MPV produced no frame) is the Error
+                // result below, not an NPE.
+                val stream = imageStream() ?: throw IOException("Screenshot unavailable")
                 when (artType) {
-                    ArtType.Cover -> anime.editCover(Injekt.get(), imageStream())
-                    ArtType.Background -> anime.editBackground(Injekt.get(), imageStream())
-                    ArtType.Thumbnail -> episode.editThumbnail(anime, Injekt.get(), imageStream())
+                    ArtType.Cover -> anime.editCover(Injekt.get(), stream)
+                    ArtType.Background -> anime.editBackground(Injekt.get(), stream)
+                    ArtType.Thumbnail -> episode.editThumbnail(anime, Injekt.get(), stream)
                 }
 
                 if (anime.isLocal() || anime.favorite) {

@@ -40,18 +40,43 @@ internal fun verseListTierSnapshot(
     mangaExtensionManager: MangaExtensionManager,
     animeExtensionManager: AnimeExtensionManager,
 ): VerseListTierSnapshot {
+    // A source whose id read throws drops out of the warnings
+    // map, and a missing warning after initialization reads as
+    // unknown provenance (visible). That would leak a broken
+    // installed extension's titles below ALL, so an id failure
+    // holds readiness down: absent resolves NSFW while the
+    // broken source is installed, and the unknown-provenance
+    // rule returns once no installed source fails.
+    var mangaIdFailure = false
+    val mangaWarnings = mangaExtensionManager.installedExtensionsFlow.value
+        .flatMap { extension ->
+            extension.sources.mapNotNull { source ->
+                val id = runCatching { source.id }.getOrNull()
+                if (id == null) {
+                    mangaIdFailure = true
+                }
+                id?.let { it to extension.contentWarning }
+            }
+        }
+        .toMap()
+    var animeIdFailure = false
+    val animeWarnings = animeExtensionManager.installedExtensionsFlow.value
+        .flatMap { extension ->
+            extension.sources.mapNotNull { source ->
+                val id = runCatching { source.id }.getOrNull()
+                if (id == null) {
+                    animeIdFailure = true
+                }
+                id?.let { it to extension.contentWarning }
+            }
+        }
+        .toMap()
     return VerseListTierSnapshot(
         tier = sourcePreferences.mangaContentTier(),
-        mangaWarnings = mangaExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension ->
-                extension.sources.map { it.id to extension.contentWarning }
-            }
-            .toMap(),
-        animeWarnings = animeExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
-            .toMap(),
-        mangaReady = mangaExtensionManager.isInitialized.value,
-        animeReady = animeExtensionManager.isInitialized.value,
+        mangaWarnings = mangaWarnings,
+        animeWarnings = animeWarnings,
+        mangaReady = mangaExtensionManager.isInitialized.value && !mangaIdFailure,
+        animeReady = animeExtensionManager.isInitialized.value && !animeIdFailure,
     )
 }
 

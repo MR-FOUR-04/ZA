@@ -88,9 +88,9 @@ fun PlayerSheets(
     showSubtitles: Boolean,
     onToggleShowSubtitles: (Boolean) -> Unit,
     cachePath: String,
-    onSetAsArt: (ArtType, (() -> InputStream)) -> Unit,
-    onShare: (() -> InputStream) -> Unit,
-    onSave: (() -> InputStream) -> Unit,
+    onSetAsArt: (ArtType, (() -> InputStream?)) -> Unit,
+    onShare: (() -> InputStream?) -> Unit,
+    onSave: (() -> InputStream?) -> Unit,
     takeScreenshot: (String, Boolean) -> InputStream?,
     onDismissScreenshot: () -> Unit,
 

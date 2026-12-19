@@ -46,6 +46,7 @@ import tachiyomi.domain.items.episode.interactor.GetEpisodesByAnimeId
 import tachiyomi.domain.items.episode.interactor.UpdateEpisode
 import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.domain.items.episode.model.EpisodeUpdate
+import tachiyomi.domain.items.episode.service.getEpisodeSort
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.track.anime.interactor.GetAnimeTracks
 import tachiyomi.domain.track.anime.interactor.InsertAnimeTrack
@@ -56,6 +57,7 @@ import uy.kohesive.injekt.api.get
 import uy.kohesive.injekt.injectLazy
 import java.io.File
 import java.util.Date
+import kotlin.coroutines.cancellation.CancellationException
 
 class ExternalIntents {
 
@@ -404,17 +406,23 @@ class ExternalIntents {
 
         // Update the episode's progress and history
         launchIO {
-            if (cause == "playback_completion" || (currentPosition == duration && duration == 0L)) {
-                saveEpisodeProgress(
-                    currentExtEpisode,
-                    anime,
-                    currentExtEpisode.totalSeconds,
-                    currentExtEpisode.totalSeconds,
-                )
-            } else {
-                saveEpisodeProgress(currentExtEpisode, anime, currentPosition, duration)
+            try {
+                if (cause == "playback_completion" || (currentPosition == duration && duration == 0L)) {
+                    saveEpisodeProgress(
+                        currentExtEpisode,
+                        anime,
+                        currentExtEpisode.totalSeconds,
+                        currentExtEpisode.totalSeconds,
+                    )
+                } else {
+                    saveEpisodeProgress(currentExtEpisode, anime, currentPosition, duration)
+                }
+                saveEpisodeHistory(currentExtEpisode)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                logcat(LogPriority.ERROR, e) { "Failed to save external player progress" }
             }
-            saveEpisodeHistory(currentExtEpisode)
         }
     }
 
@@ -477,10 +485,22 @@ class ExternalIntents {
                 ),
             )
             if (trackPreferences.autoUpdateTrack().get() && currEp.seen) {
-                updateTrackEpisodeSeen(currEp.episodeNumber.toDouble(), anime)
+                try {
+                    updateTrackEpisodeSeen(currEp.episodeNumber.toDouble(), anime)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    logcat(LogPriority.ERROR, e) { "Failed to update track episode seen" }
+                }
             }
             if (seen) {
-                deleteEpisodeIfNeeded(currentEpisode, anime)
+                try {
+                    deleteEpisodeIfNeeded(currEp, anime)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    logcat(LogPriority.ERROR, e) { "Failed to delete episode after seen" }
+                }
             }
         }
     }
@@ -494,15 +514,10 @@ class ExternalIntents {
      */
     private suspend fun deleteEpisodeIfNeeded(episode: Episode, anime: Anime) {
         // Determine which episode should be deleted and enqueue
-        val sortFunction: (Episode, Episode) -> Int = when (anime.sorting) {
-            Anime.EPISODE_SORTING_SOURCE -> { c1, c2 -> c2.sourceOrder.compareTo(c1.sourceOrder) }
-            Anime.EPISODE_SORTING_NUMBER -> { c1, c2 -> c1.episodeNumber.compareTo(c2.episodeNumber) }
-            Anime.EPISODE_SORTING_UPLOAD_DATE -> { c1, c2 -> c1.dateUpload.compareTo(c2.dateUpload) }
-            else -> throw NotImplementedError("Unknown sorting method")
-        }
-
+        // Ascending order (sortDescending = false) matches the previous per-branch
+        // comparators and covers EPISODE_SORTING_ALPHABET via the domain sorter.
         val episodes = getEpisodesByAnimeId.await(anime.id)
-            .sortedWith { e1, e2 -> sortFunction(e1, e2) }
+            .sortedWith(getEpisodeSort(anime, sortDescending = false))
 
         val currentEpisodePosition = episodes.indexOf(episode)
         val removeAfterSeenSlots = downloadPreferences.removeAfterReadSlots().get()
@@ -541,7 +556,7 @@ class ExternalIntents {
                         // We want these to execute even if the presenter is destroyed and leaks
                         // for a while. The view can still be garbage collected.
                         async {
-                            runCatching {
+                            try {
                                 if (context.isOnline()) {
                                     tracker.animeService.update(updatedTrack.toDbTrack(), true)
                                     insertTrack.await(updatedTrack)
@@ -549,6 +564,11 @@ class ExternalIntents {
                                     delayedTrackingStore.addAnime(track.animeId, lastEpisodeSeen = episodeNumber)
                                     DelayedAnimeTrackingUpdateJob.setupTask(context)
                                 }
+                                Result.success(Unit)
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Throwable) {
+                                Result.failure(e)
                             }
                         }
                     } else {

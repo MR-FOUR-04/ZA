@@ -36,6 +36,7 @@ import `is`.xyz.mpv.MPVLib
 import logcat.LogPriority
 import logcat.logcat
 import uy.kohesive.injekt.injectLazy
+import java.io.File
 import kotlin.reflect.KProperty
 
 class AniyomiMPVView(context: Context, attributes: AttributeSet) : BaseMPVView(context, attributes) {
@@ -139,7 +140,11 @@ class AniyomiMPVView(context: Context, attributes: AttributeSet) : BaseMPVView(c
         MPVLib.setOptionString("demuxer-max-bytes", "${cacheMegs * 1024 * 1024}")
         MPVLib.setOptionString("demuxer-max-back-bytes", "${cacheMegs * 1024 * 1024}")
         //
-        val screenshotDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+        // App-specific Pictures: the public Pictures path is not
+        // writable under scoped storage (API 29+), so MPV screenshots
+        // silently never appeared there.
+        val screenshotDir = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+            ?: File(context.filesDir, Environment.DIRECTORY_PICTURES)
         screenshotDir.mkdirs()
         MPVLib.setOptionString("screenshot-directory", screenshotDir.path)
 

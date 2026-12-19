@@ -10,6 +10,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -19,12 +20,16 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -37,18 +42,24 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.animation.doOnEnd
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -84,9 +95,13 @@ import eu.kanade.tachiyomi.data.download.manga.MangaDownloadCache
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.data.player.service.HttpServerService
 import eu.kanade.tachiyomi.data.updater.AppUpdateChecker
+import eu.kanade.tachiyomi.data.updater.AppUpdateDownloadJob
+import eu.kanade.tachiyomi.data.updater.DownloadedAppUpdate
 import eu.kanade.tachiyomi.data.updater.RELEASE_URL
 import eu.kanade.tachiyomi.extension.anime.api.AnimeExtensionApi
 import eu.kanade.tachiyomi.extension.manga.api.MangaExtensionApi
+import eu.kanade.tachiyomi.security.AppSignatureGuard
+import eu.kanade.tachiyomi.security.VerseUpdateIntegrity
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.browse.anime.source.browse.BrowseAnimeSourceScreen
 import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
@@ -104,6 +119,7 @@ import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
 import eu.kanade.tachiyomi.ui.more.VerseRestoreScreen
 import eu.kanade.tachiyomi.ui.player.ExternalIntents
 import eu.kanade.tachiyomi.ui.player.PlayerActivity
+import eu.kanade.tachiyomi.util.system.copyToClipboard
 import eu.kanade.tachiyomi.util.system.dpToPx
 import eu.kanade.tachiyomi.util.system.isNavigationBarNeedsScrim
 import eu.kanade.tachiyomi.util.system.openInBrowser
@@ -125,14 +141,17 @@ import logcat.LogPriority
 import mihon.core.migration.Migrator
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.data.Database
 import tachiyomi.domain.backend.model.VerseUpdateLogic
 import tachiyomi.domain.entries.anime.interactor.GetAnime
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.release.interactor.GetApplicationRelease
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.mi.data.AnimeDatabase
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.util.collectAsState
 import uy.kohesive.injekt.Injekt
@@ -175,6 +194,18 @@ class MainActivity : BaseActivity() {
         // Do not let the launcher create a new activity http://stackoverflow.com/questions/16283079
         if (!isTaskRoot) {
             finish()
+            return
+        }
+
+        // Force both databases open here, at a guarded boundary: a
+        // disk-full failure during a pending SQLDelight schema
+        // migration would otherwise throw during first composition
+        // and crash-loop every launch with no reachable recovery UI.
+        if (isDatabaseUnavailableDueToStorage()) {
+            ready = true
+            setComposeContent {
+                StorageFullScreen(onRetry = { recreate() })
+            }
             return
         }
 
@@ -304,8 +335,23 @@ class MainActivity : BaseActivity() {
 
                 HandleOnNewIntent(context = context, navigator = navigator)
 
+                // Mutual exclusion for the update prompts: a downloaded
+                // update's Install dialog supersedes the soft browser
+                // prompt, and the two never compose together.
+                var softPromptVisible by remember { mutableStateOf(false) }
+                var downloadedUpdateReady by remember { mutableStateOf(false) }
+
                 CheckForUpdates(firstRunDone = firstRunDone)
-                CheckVerseForceUpdate(firstRunDone = firstRunDone)
+                CheckVerseForceUpdate(
+                    firstRunDone = firstRunDone,
+                    downloadedUpdateReady = downloadedUpdateReady,
+                    onSoftPromptVisibleChange = { softPromptVisible = it },
+                )
+                CheckDownloadedUpdate(
+                    firstRunDone = firstRunDone,
+                    softPromptVisible = softPromptVisible,
+                    onDownloadedUpdateReadyChange = { downloadedUpdateReady = it },
+                )
                 ShowFirstRun()
                 VerseTourOverlay(
                     navigator = navigator,
@@ -352,6 +398,10 @@ class MainActivity : BaseActivity() {
                     },
                 )
             }
+
+            // Declared last so the tamper warning draws over any other
+            // launch dialog instead of hiding behind it.
+            CheckAppSignature()
         }
 
         val startTime = System.currentTimeMillis()
@@ -411,14 +461,26 @@ class MainActivity : BaseActivity() {
     private fun CheckForUpdates(firstRunDone: Boolean) {
         val context = LocalContext.current
         val navigator = LocalNavigator.currentOrThrow
+        // Saveable so a rotation after the user rejected (or accepted)
+        // the update does not push the update screen again.
+        var updatePromptShown by rememberSaveable { mutableStateOf(false) }
 
         // App updates wait until first-run is over.
         LaunchedEffect(firstRunDone) {
-            if (!firstRunDone) return@LaunchedEffect
+            if (!firstRunDone || updatePromptShown) return@LaunchedEffect
             if (updaterEnabled) {
                 try {
+                    // A downloaded update is offered for install by
+                    // CheckDownloadedUpdate; re-offering the download
+                    // here would loop download -> silence when the
+                    // install notification cannot be delivered.
+                    val downloaded = withIOContext {
+                        AppUpdateDownloadJob.downloadedUpdate(context)
+                    }
+                    if (downloaded != null) return@LaunchedEffect
                     val result = AppUpdateChecker().checkForUpdate(context)
                     if (result is GetApplicationRelease.Result.NewUpdate) {
+                        updatePromptShown = true
                         val updateScreen = NewUpdateScreen(
                             versionName = result.release.version,
                             changelogInfo = result.release.info,
@@ -445,16 +507,102 @@ class MainActivity : BaseActivity() {
     }
 
     /**
+     * Signing-certificate self-check surface: when this copy of Verse
+     * was re-signed by someone else, warn plainly and point at the
+     * official download page. The update path is refused separately
+     * (see [AppSignatureGuard]); the app itself stays usable. Silent
+     * on genuine builds and whenever the check cannot conclude.
+     */
+    @Composable
+    private fun CheckAppSignature() {
+        val context = LocalContext.current
+        var tampered by remember { mutableStateOf(false) }
+        // Saveable so rotating after a dismissal does not resurrect
+        // the warning; it returns on the next launch instead.
+        var dismissed by rememberSaveable { mutableStateOf(false) }
+
+        LaunchedEffect(Unit) {
+            tampered = withIOContext { AppSignatureGuard.isTampered(context) }
+        }
+
+        if (tampered && !dismissed) {
+            AlertDialog(
+                onDismissRequest = { dismissed = true },
+                title = {
+                    Text(text = stringResource(MR.strings.verse_tamper_title))
+                },
+                text = {
+                    Text(text = stringResource(MR.strings.verse_tamper_message))
+                },
+                dismissButton = {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = { dismissed = true },
+                    ) {
+                        Text(text = stringResource(MR.strings.action_ok))
+                    }
+                },
+                confirmButton = {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = { context.openInBrowser(OFFICIAL_DOWNLOAD_URL) },
+                    ) {
+                        Text(text = stringResource(MR.strings.verse_tamper_get_official))
+                    }
+                },
+            )
+        }
+    }
+
+    /**
+     * The update safety code (the SHA-256 the backend published for the
+     * update APK) inside an update dialog: shortened for display, with
+     * the full value one tap away on the clipboard. Renders nothing
+     * when the backend has published no usable code.
+     */
+    @Composable
+    private fun UpdateCheckCode(apkSha256: String) {
+        if (!VerseUpdateIntegrity.isVerifiable(apkSha256)) return
+        val context = LocalContext.current
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            text = stringResource(
+                MR.strings.verse_update_check_code,
+                VerseUpdateIntegrity.shortenedSha256(apkSha256),
+            ),
+        )
+        TextButton(
+            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+            onClick = {
+                context.copyToClipboard(
+                    "Verse update safety code",
+                    VerseUpdateIntegrity.normalizeSha256(apkSha256),
+                )
+                context.toast(MR.strings.verse_copied)
+            },
+        ) {
+            Text(text = stringResource(MR.strings.verse_update_copy_code))
+        }
+    }
+
+    /**
      * Verse force-update gate: polls the backend remote config (at most
      * once a day) and either blocks builds below the minimum supported
      * version or softly prompts when a newer build exists. Silent when
      * the backend is unconfigured or unreachable.
      */
     @Composable
-    private fun CheckVerseForceUpdate(firstRunDone: Boolean) {
+    private fun CheckVerseForceUpdate(
+        firstRunDone: Boolean,
+        downloadedUpdateReady: Boolean,
+        onSoftPromptVisibleChange: (Boolean) -> Unit,
+    ) {
         val context = LocalContext.current
+        val navigator = LocalNavigator.currentOrThrow
         var updateState by remember { mutableStateOf<VerseUpdateState?>(null) }
-        var softDismissed by remember { mutableStateOf(false) }
+        // Saveable so rotating after a dismissal cannot resurrect the
+        // prompt; every dismissal also writes the snooze below.
+        var softDismissed by rememberSaveable { mutableStateOf(false) }
 
         LaunchedEffect(Unit) {
             try {
@@ -464,8 +612,25 @@ class MainActivity : BaseActivity() {
             }
         }
 
-        val state = updateState ?: return
-        val remoteConfig = state.config ?: return
+        val state = updateState
+        val remoteConfig = state?.config
+
+        // The soft prompt waits until first-run is over, yields to
+        // the update screen, and yields to a downloaded update
+        // (Install supersedes the browser prompt), so two update
+        // prompts for the same event never stack. The blocking gate
+        // below is unaffected: it stays composed under the Install
+        // dialog and is revealed by "Not now". Visibility is
+        // reported on every path so the Install dialog's guard can
+        // never be left stale.
+        val softPromptVisible = state?.decision == VerseUpdateLogic.Decision.SOFT_PROMPT &&
+            !softDismissed &&
+            firstRunDone &&
+            navigator.lastItem !is NewUpdateScreen &&
+            !downloadedUpdateReady
+        SideEffect { onSoftPromptVisibleChange(softPromptVisible) }
+
+        if (state == null || remoteConfig == null) return
         val downloadUrl = remoteConfig.downloadUrl.ifBlank { RELEASE_URL }
         val serverMessage = remoteConfig.updateMessage.takeIf { it.isNotBlank() }
 
@@ -481,10 +646,13 @@ class MainActivity : BaseActivity() {
                         Text(text = stringResource(MR.strings.verse_update_required_title))
                     },
                     text = {
-                        Text(
-                            text = serverMessage
-                                ?: stringResource(MR.strings.verse_update_required_message),
-                        )
+                        Column {
+                            Text(
+                                text = serverMessage
+                                    ?: stringResource(MR.strings.verse_update_required_message),
+                            )
+                            UpdateCheckCode(remoteConfig.apkSha256)
+                        }
                     },
                     confirmButton = {
                         TextButton(
@@ -497,27 +665,32 @@ class MainActivity : BaseActivity() {
                 )
             }
             VerseUpdateLogic.Decision.SOFT_PROMPT -> {
-                // The soft prompt waits until first-run is over; the
-                // blocking gate above never does.
-                if (!softDismissed && firstRunDone) {
+                if (softPromptVisible) {
+                    // Any dismissal (Later, Back, tap outside) snoozes
+                    // the prompt, so it stays gone across rotation and
+                    // relaunch instead of only after a "Later" tap.
+                    val dismissSoftPrompt = {
+                        Injekt.get<VerseUpdateChecker>().snoozeSoftPrompt()
+                        softDismissed = true
+                    }
                     AlertDialog(
-                        onDismissRequest = { softDismissed = true },
+                        onDismissRequest = dismissSoftPrompt,
                         title = {
                             Text(text = stringResource(MR.strings.verse_update_available_title))
                         },
                         text = {
-                            Text(
-                                text = serverMessage
-                                    ?: stringResource(MR.strings.verse_update_available_message),
-                            )
+                            Column {
+                                Text(
+                                    text = serverMessage
+                                        ?: stringResource(MR.strings.verse_update_available_message),
+                                )
+                                UpdateCheckCode(remoteConfig.apkSha256)
+                            }
                         },
                         dismissButton = {
                             TextButton(
                                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                                onClick = {
-                                    Injekt.get<VerseUpdateChecker>().snoozeSoftPrompt()
-                                    softDismissed = true
-                                },
+                                onClick = dismissSoftPrompt,
                             ) {
                                 Text(text = stringResource(MR.strings.verse_update_later))
                             }
@@ -538,6 +711,220 @@ class MainActivity : BaseActivity() {
     }
 
     /**
+     * In-app install surface for a downloaded update, so installing
+     * never depends solely on the install notification being
+     * delivered (it is silently dropped without the notification
+     * permission on Android 13+). Appears on launch and as soon as a
+     * download finishes; dismissing it leaves the install entry in
+     * Settings > About.
+     */
+    @Composable
+    private fun CheckDownloadedUpdate(
+        firstRunDone: Boolean,
+        softPromptVisible: Boolean,
+        onDownloadedUpdateReadyChange: (Boolean) -> Unit,
+    ) {
+        val context = LocalContext.current
+        val navigator = LocalNavigator.currentOrThrow
+        val scope = rememberCoroutineScope()
+        var downloadedUpdate by remember { mutableStateOf<DownloadedAppUpdate?>(null) }
+        // Saveable so rotation does not resurrect a dismissed prompt.
+        // The dismissal is keyed to the downloaded version code (-1
+        // means nothing dismissed yet), so a newer download in the
+        // same session prompts again instead of staying silenced by
+        // an earlier "Not now".
+        var dismissedVersionCode by rememberSaveable { mutableStateOf(-1L) }
+        var verifyFailed by rememberSaveable { mutableStateOf(false) }
+        var expectedSha256 by remember { mutableStateOf("") }
+
+        LaunchedEffect(firstRunDone) {
+            if (!firstRunDone) return@LaunchedEffect
+            AppUpdateDownloadJob.observeDownloadedUpdate(context)
+                .collectLatest { downloadedUpdate = it }
+        }
+
+        LaunchedEffect(Unit) {
+            expectedSha256 = withIOContext {
+                runCatching { Injekt.get<VerseUpdateChecker>().expectedApkSha256() }
+                    .getOrDefault("")
+            }
+        }
+
+        // Readiness is reported before any early return: the soft
+        // prompt must yield as soon as a download is ready (and stay
+        // yielded while the verification-failed refusal below is
+        // shown), even though the Install dialog itself waits for
+        // the soft prompt to clear further down.
+        SideEffect {
+            onDownloadedUpdateReadyChange(downloadedUpdate != null || verifyFailed)
+        }
+
+        // Shown even after the failed file's deletion clears the
+        // install prompt below, so the refusal is never silent.
+        if (verifyFailed) {
+            AlertDialog(
+                onDismissRequest = { verifyFailed = false },
+                title = {
+                    Text(text = stringResource(MR.strings.verse_update_verify_failed_title))
+                },
+                text = {
+                    Text(text = stringResource(MR.strings.verse_update_verify_failed_message))
+                },
+                confirmButton = {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = { verifyFailed = false },
+                    ) {
+                        Text(text = stringResource(MR.strings.action_ok))
+                    }
+                },
+            )
+        }
+
+        val update = downloadedUpdate ?: return
+        // Never stack over the update screen itself, the soft
+        // prompt, or the verification-failed refusal; it appears
+        // once that screen is rejected, the download it started
+        // finishes, or the soft prompt yields to this ready
+        // download.
+        if (dismissedVersionCode == update.versionCode ||
+            navigator.lastItem is NewUpdateScreen ||
+            softPromptVisible ||
+            verifyFailed
+        ) {
+            return
+        }
+
+        AlertDialog(
+            onDismissRequest = { dismissedVersionCode = update.versionCode },
+            title = {
+                Text(text = stringResource(MR.strings.verse_update_available_title))
+            },
+            text = {
+                Column {
+                    Text(
+                        text = stringResource(
+                            MR.strings.update_check_notification_download_complete,
+                        ),
+                    )
+                    UpdateCheckCode(expectedSha256)
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    onClick = { dismissedVersionCode = update.versionCode },
+                ) {
+                    Text(text = stringResource(MR.strings.action_not_now))
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    onClick = {
+                        scope.launch {
+                            when (AppUpdateDownloadJob.install(context, update)) {
+                                AppUpdateDownloadJob.InstallResult.STARTED -> Unit
+                                AppUpdateDownloadJob.InstallResult.FAILED ->
+                                    context.toast(MR.strings.unknown_error)
+                                AppUpdateDownloadJob.InstallResult.BLOCKED_TAMPERED ->
+                                    context.toast(MR.strings.verse_update_blocked_tamper)
+                                AppUpdateDownloadJob.InstallResult.VERIFICATION_FAILED -> {
+                                    // install() deleted the bad file; clear it
+                                    // here because the download flow only
+                                    // re-emits on WorkManager state changes,
+                                    // so stale state would keep this dialog
+                                    // composed over the refusal below and
+                                    // hold the soft prompt suppressed.
+                                    downloadedUpdate = null
+                                    verifyFailed = true
+                                }
+                            }
+                        }
+                    },
+                ) {
+                    Text(text = stringResource(MR.strings.action_install))
+                }
+            },
+        )
+    }
+
+    /**
+     * Opens both SQLDelight databases (running any pending schema
+     * migration) and reports whether the open failed because storage
+     * is full or the database file cannot be opened. Other failures
+     * keep their previous behavior and propagate.
+     */
+    private fun isDatabaseUnavailableDueToStorage(): Boolean {
+        return try {
+            Injekt.get<Database>().transaction { }
+            Injekt.get<AnimeDatabase>().transaction { }
+            false
+        } catch (e: Exception) {
+            if (e.isStorageDatabaseFailure()) {
+                logcat(LogPriority.ERROR, e) { "Database unavailable due to storage" }
+                true
+            } else {
+                throw e
+            }
+        }
+    }
+
+    private fun Throwable.isStorageDatabaseFailure(): Boolean {
+        var cause: Throwable? = this
+        while (cause != null) {
+            val name = cause.javaClass.simpleName
+            val message = cause.message.orEmpty()
+            if (name.contains("SQLiteFull") ||
+                name.contains("SQLiteCantOpen") ||
+                message.contains("database or disk is full", ignoreCase = true) ||
+                message.contains("unable to open database", ignoreCase = true)
+            ) {
+                return true
+            }
+            cause = cause.cause
+        }
+        return false
+    }
+
+    @Composable
+    private fun StorageFullScreen(onRetry: () -> Unit) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = stringResource(MR.strings.verse_storage_full_title),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = stringResource(MR.strings.verse_storage_full_body),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(modifier = Modifier.height(24.dp))
+            TextButton(onClick = onRetry) {
+                Text(text = stringResource(MR.strings.action_retry))
+            }
+            TextButton(
+                onClick = {
+                    try {
+                        startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Failed to open storage settings" }
+                    }
+                },
+            ) {
+                Text(text = stringResource(MR.strings.verse_storage_full_open_settings))
+            }
+        }
+    }
+
+    /**
      * Verse first-run v2: language picker first, then the guided tour.
      * Shown once to every user of this version (new flags, independent
      * of the old onboarding flag).
@@ -546,6 +933,16 @@ class MainActivity : BaseActivity() {
     private fun ShowFirstRun() {
         val navigator = LocalNavigator.currentOrThrow
 
+        // Persist the tour step across activity recreation and
+        // process death so the tour resumes instead of restarting
+        // at step 0 on every rotation.
+        var savedTourStep by rememberSaveable { mutableIntStateOf(0) }
+        LaunchedEffect(VerseTourController.stepIndex) {
+            if (VerseTourController.active) {
+                savedTourStep = VerseTourController.stepIndex
+            }
+        }
+
         LaunchedEffect(Unit) {
             when {
                 !preferences.firstRunV2LanguageDone().get() -> {
@@ -553,7 +950,7 @@ class MainActivity : BaseActivity() {
                         navigator.push(LanguagePickerScreen())
                     }
                 }
-                !preferences.firstRunV2TourDone().get() -> VerseTourController.start()
+                !preferences.firstRunV2TourDone().get() -> VerseTourController.startAt(savedTourStep)
             }
         }
     }
@@ -603,122 +1000,146 @@ class MainActivity : BaseActivity() {
     }
 
     private fun handleIntentAction(intent: Intent, navigator: Navigator): Boolean {
-        val notificationId = intent.getIntExtra("notificationId", -1)
-        if (notificationId > -1) {
-            NotificationReceiver.dismissNotification(
-                applicationContext,
-                notificationId,
-                intent.getIntExtra("groupId", 0),
-            )
-        }
-
-        val tabToOpen = when (intent.action) {
-            Constants.SHORTCUT_ANIMELIB -> HomeScreen.Tab.AnimeLib()
-            Constants.SHORTCUT_LIBRARY -> HomeScreen.Tab.Library()
-            Constants.SHORTCUT_MANGA -> {
-                val idToOpen = intent.extras?.getLong(Constants.MANGA_EXTRA) ?: return false
-                navigator.popUntilRoot()
-                HomeScreen.Tab.Library(idToOpen)
+        // The finally guarantees ready even if a malformed
+        // parcelable extra (or anything else) throws mid-body:
+        // the exception still propagates (no catch), but the
+        // splash is never held to the 5s cap by a crash path.
+        try {
+            // Every exit sets ready: the splash keep-on-screen
+            // condition holds until ready or the 5s cap, so an
+            // exit that skips it (a plain launcher launch hits
+            // the else branch) holds the splash the full 5s on
+            // every cold launch.
+            val notificationId = intent.getIntExtra("notificationId", -1)
+            if (notificationId > -1) {
+                NotificationReceiver.dismissNotification(
+                    applicationContext,
+                    notificationId,
+                    intent.getIntExtra("groupId", 0),
+                )
             }
-            Constants.SHORTCUT_ANIME -> {
-                val idToOpen = intent.extras?.getLong(Constants.ANIME_EXTRA) ?: return false
-                navigator.popUntilRoot()
-                HomeScreen.Tab.AnimeLib(idToOpen)
-            }
-            Constants.SHORTCUT_UPDATES -> HomeScreen.Tab.Updates
-            Constants.SHORTCUT_HISTORY -> HomeScreen.Tab.History
-            Constants.SHORTCUT_SOURCES -> HomeScreen.Tab.Browse(false)
-            Constants.SHORTCUT_ANIMEEXTENSIONS -> HomeScreen.Tab.Browse(true, true)
-            Constants.SHORTCUT_EXTENSIONS -> HomeScreen.Tab.Browse(true)
-            Constants.SHORTCUT_DOWNLOADS -> {
-                navigator.popUntilRoot()
-                HomeScreen.Tab.More(toDownloads = true)
-            }
-            Constants.SHORTCUT_ANIME_DOWNLOADS -> {
-                navigator.popUntilRoot()
-                HomeScreen.Tab.More(toDownloads = true)
-            }
-            Intent.ACTION_SEARCH, Intent.ACTION_SEND, "com.google.android.gms.actions.SEARCH_ACTION" -> {
-                // If the intent match the "standard" Android search intent
-                // or the Google-specific search intent (triggered by saying or typing "search *query* on *Tachiyomi*" in Google Search/Google Assistant)
 
-                // Get the search query provided in extras, and if not null, perform a global search with it.
-                val query = intent.getStringExtra(SearchManager.QUERY)
-                    ?: intent.getStringExtra(Intent.EXTRA_TEXT)
-
-                if (!query.isNullOrEmpty()) {
-                    navigator.popUntilRoot()
-
-                    // A malformed extra from another app must
-                    // never crash the search: fall back to the
-                    // default screen type instead.
-                    val screenType = intent.getStringExtra(INTENT_SEARCH_TYPE).orEmpty()
-                        .ifBlank { "ANIME" }
-                        .let { raw ->
-                            runCatching { DeepLinkScreenType.valueOf(raw) }
-                                .getOrDefault(DeepLinkScreenType.ANIME)
-                        }
-
-                    // The deep-link screen resolves to the entry
-                    // itself, or to unified search when nothing
-                    // matches exactly.
-                    when (screenType) {
-                        DeepLinkScreenType.MANGA -> {
-                            navigator.push(DeepLinkMangaScreen(query))
-                        }
-                        DeepLinkScreenType.ANIME -> {
-                            navigator.push(DeepLinkAnimeScreen(query))
-                        }
+            val tabToOpen = when (intent.action) {
+                Constants.SHORTCUT_ANIMELIB -> HomeScreen.Tab.AnimeLib()
+                Constants.SHORTCUT_LIBRARY -> HomeScreen.Tab.Library()
+                Constants.SHORTCUT_MANGA -> {
+                    val idToOpen = intent.extras?.getLong(Constants.MANGA_EXTRA)
+                    if (idToOpen == null) {
+                        ready = true
+                        return false
                     }
-                }
-                null
-            }
-            INTENT_SEARCH -> { // Used by extensions (url intent handlers)
-                val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
-                if (!query.isNullOrEmpty()) {
                     navigator.popUntilRoot()
-                    navigator.push(UnifiedSearchScreen(initialQuery = query))
+                    HomeScreen.Tab.Library(idToOpen)
                 }
-                null
-            }
-            INTENT_ANIMESEARCH -> { // Same as above
-                val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
-                if (!query.isNullOrEmpty()) {
+                Constants.SHORTCUT_ANIME -> {
+                    val idToOpen = intent.extras?.getLong(Constants.ANIME_EXTRA)
+                    if (idToOpen == null) {
+                        ready = true
+                        return false
+                    }
                     navigator.popUntilRoot()
-                    navigator.push(UnifiedSearchScreen(initialQuery = query))
+                    HomeScreen.Tab.AnimeLib(idToOpen)
                 }
-                null
-            }
-            Intent.ACTION_VIEW -> {
-                // Handling opening of backup files
-                if (intent.data.toString().endsWith(".tachibk")) {
+                Constants.SHORTCUT_UPDATES -> HomeScreen.Tab.Updates
+                Constants.SHORTCUT_HISTORY -> HomeScreen.Tab.History
+                Constants.SHORTCUT_SOURCES -> HomeScreen.Tab.Browse(false)
+                Constants.SHORTCUT_ANIMEEXTENSIONS -> HomeScreen.Tab.Browse(true, true)
+                Constants.SHORTCUT_EXTENSIONS -> HomeScreen.Tab.Browse(true)
+                Constants.SHORTCUT_DOWNLOADS -> {
                     navigator.popUntilRoot()
-                    navigator.push(VerseRestoreScreen(intent.data.toString()))
+                    HomeScreen.Tab.More(toDownloads = true)
                 }
-                // Deep link to add anime extension repo
-                else if (intent.isAddAnimeExtensionStoreIntent()) {
-                    intent.data?.getQueryParameter("url")?.let { repoUrl ->
+                Constants.SHORTCUT_ANIME_DOWNLOADS -> {
+                    navigator.popUntilRoot()
+                    HomeScreen.Tab.More(toDownloads = true)
+                }
+                Intent.ACTION_SEARCH, Intent.ACTION_SEND, "com.google.android.gms.actions.SEARCH_ACTION" -> {
+                    // If the intent match the "standard" Android search intent
+                    // or the Google-specific search intent (triggered by saying or typing "search *query* on *Tachiyomi*" in Google Search/Google Assistant)
+
+                    // Get the search query provided in extras, and if not null, perform a global search with it.
+                    val query = intent.getStringExtra(SearchManager.QUERY)
+                        ?: intent.getStringExtra(Intent.EXTRA_TEXT)
+
+                    if (!query.isNullOrEmpty()) {
                         navigator.popUntilRoot()
-                        navigator.push(AnimeExtensionStoresScreen(repoUrl))
+
+                        // A malformed extra from another app must
+                        // never crash the search: fall back to the
+                        // default screen type instead.
+                        val screenType = intent.getStringExtra(INTENT_SEARCH_TYPE).orEmpty()
+                            .ifBlank { "ANIME" }
+                            .let { raw ->
+                                runCatching { DeepLinkScreenType.valueOf(raw) }
+                                    .getOrDefault(DeepLinkScreenType.ANIME)
+                            }
+
+                        // The deep-link screen resolves to the entry
+                        // itself, or to unified search when nothing
+                        // matches exactly.
+                        when (screenType) {
+                            DeepLinkScreenType.MANGA -> {
+                                navigator.push(DeepLinkMangaScreen(query))
+                            }
+                            DeepLinkScreenType.ANIME -> {
+                                navigator.push(DeepLinkAnimeScreen(query))
+                            }
+                        }
                     }
-                } // Deep link to add extension repo
-                else if (intent.scheme == "tachiyomi" && intent.data?.host == "add-repo") {
-                    intent.data?.getQueryParameter("url")?.let { repoUrl ->
-                        navigator.popUntilRoot()
-                        navigator.push(MangaExtensionStoresScreen(repoUrl))
-                    }
+                    null
                 }
-                null
+                INTENT_SEARCH -> { // Used by extensions (url intent handlers)
+                    val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
+                    if (!query.isNullOrEmpty()) {
+                        navigator.popUntilRoot()
+                        navigator.push(UnifiedSearchScreen(initialQuery = query))
+                    }
+                    null
+                }
+                INTENT_ANIMESEARCH -> { // Same as above
+                    val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
+                    if (!query.isNullOrEmpty()) {
+                        navigator.popUntilRoot()
+                        navigator.push(UnifiedSearchScreen(initialQuery = query))
+                    }
+                    null
+                }
+                Intent.ACTION_VIEW -> {
+                    // Handling opening of backup files
+                    if (intent.data.toString().endsWith(".tachibk")) {
+                        navigator.popUntilRoot()
+                        navigator.push(VerseRestoreScreen(intent.data.toString()))
+                    }
+                    // Deep link to add anime extension repo
+                    else if (intent.isAddAnimeExtensionStoreIntent()) {
+                        intent.data?.getQueryParameter("url")?.let { repoUrl ->
+                            navigator.popUntilRoot()
+                            navigator.push(AnimeExtensionStoresScreen(repoUrl))
+                        }
+                    } // Deep link to add extension repo
+                    else if (intent.scheme == "tachiyomi" && intent.data?.host == "add-repo") {
+                        intent.data?.getQueryParameter("url")?.let { repoUrl ->
+                            navigator.popUntilRoot()
+                            navigator.push(MangaExtensionStoresScreen(repoUrl))
+                        }
+                    }
+                    null
+                }
+                else -> {
+                    ready = true
+                    return false
+                }
             }
-            else -> return false
-        }
 
-        if (tabToOpen != null) {
-            lifecycleScope.launch { HomeScreen.openTab(tabToOpen) }
-        }
+            if (tabToOpen != null) {
+                lifecycleScope.launch { HomeScreen.openTab(tabToOpen) }
+            }
 
-        ready = true
-        return true
+            ready = true
+            return true
+        } finally {
+            ready = true
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -796,10 +1217,19 @@ class MainActivity : BaseActivity() {
             timeout: Duration = 5.seconds,
         ): Pair<Boolean, Int> {
             HttpServerService.resetIsRunning()
-            context.startService(
-                Intent(context, HttpServerService::class.java)
-                    .putExtra(HttpServerService.EXTRA_SOURCE_ID, sourceId),
-            )
+            try {
+                // startForegroundService: a plain startService throws
+                // IllegalStateException if the app was backgrounded
+                // during the async work leading here (API 26+).
+                ContextCompat.startForegroundService(
+                    context,
+                    Intent(context, HttpServerService::class.java)
+                        .putExtra(HttpServerService.EXTRA_SOURCE_ID, sourceId),
+                )
+            } catch (e: IllegalStateException) {
+                logcat(LogPriority.ERROR, e) { "Failed to start HTTP server service" }
+                return Pair(false, HttpServerService.port)
+            }
 
             val ready = withTimeoutOrNull(timeout) {
                 HttpServerService.isRunning.first { it }
@@ -809,6 +1239,9 @@ class MainActivity : BaseActivity() {
         }
     }
 }
+
+// Official Verse download page, offered by the tamper warning.
+private const val OFFICIAL_DOWNLOAD_URL = "https://asgardverse.com"
 
 // Splash screen
 private const val SPLASH_MIN_DURATION = 500 // ms
