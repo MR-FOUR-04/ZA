@@ -320,7 +320,9 @@ class MangaLibraryUpdateJob(private val context: Context, workerParams: WorkerPa
         if (newUpdates.isNotEmpty()) {
             notifier.showUpdateNotifications(newUpdates)
             if (hasDownloads.get()) {
-                downloadManager.startDownloads()
+                // Automatic start: queue the auto-downloads but never
+                // lift a pause the user set explicitly.
+                downloadManager.startDownloads(clearUserPause = false)
             }
         }
 

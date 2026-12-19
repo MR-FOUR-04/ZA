@@ -7,6 +7,7 @@ import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.util.size
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.asFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapLatest
@@ -68,15 +69,44 @@ class MangaDownloadManager(
     // For use by DownloadService only
     fun downloaderStart() = downloader.start()
     fun downloaderStop(reason: String? = null) = downloader.stop(reason)
+    fun downloaderStopForWorkerStop() = downloader.stopForWorkerStop()
+    suspend fun downloaderAwaitRestore() = downloader.awaitRestore()
+    val isUserPaused: Boolean
+        get() = downloader.isUserPaused
+    val hasPendingDownloads: Boolean
+        get() = queueState.value.any { it.status != MangaDownload.State.DOWNLOADED }
 
     val isDownloaderRunning
-        get() = MangaDownloadJob.isRunningFlow(context)
+        get() = combine(MangaDownloadJob.isActiveFlow(context), queueState) { workActive, queue ->
+            // A worker enqueued behind a network constraint is still
+            // "running" from the user's seat: downloads are pending and
+            // will resume on their own, so the pause affordance must
+            // stay available. A user pause cancels the work, so the
+            // latch check only guards the enqueue/cancel race.
+            workActive &&
+                !isUserPaused &&
+                queue.any { it.status != MangaDownload.State.DOWNLOADED }
+        }
 
     /**
      * Tells the downloader to begin downloads.
+     *
+     * @param clearUserPause whether this start lifts a user pause.
+     * Explicit user starts (queue-screen resume, notification resume,
+     * download actions) clear it; automatic starts (library-update
+     * auto-download) must not resurrect a pause the user set, so they
+     * pass false and only queue while paused.
      */
-    fun startDownloads() {
+    fun startDownloads(clearUserPause: Boolean = true) {
         if (downloader.isRunning) return
+
+        if (!clearUserPause && downloader.isUserPaused) return
+
+        // An explicit start lifts any user pause, including for a worker
+        // that is only enqueued behind a network constraint.
+        if (clearUserPause) {
+            downloader.clearUserPaused()
+        }
 
         if (MangaDownloadJob.isRunning(context)) {
             downloader.start()
@@ -89,6 +119,9 @@ class MangaDownloadManager(
      * Tells the downloader to pause downloads.
      */
     fun pauseDownloads() {
+        // Mark first so a network-resume enqueue racing this pause
+        // observes the pause and does not resurrect downloads.
+        downloader.markUserPaused()
         downloader.pause()
         downloader.stop()
     }
@@ -154,6 +187,9 @@ class MangaDownloadManager(
             addAll(0, downloads)
             reorderQueue(this)
         }
+        // Only called from an active reader session (the user is
+        // reading this chapter now), so this is a user-explicit start
+        // and clears any user pause like the queue-screen resume.
         if (!MangaDownloadJob.isRunning(context)) startDownloads()
     }
 
@@ -326,6 +362,11 @@ class MangaDownloadManager(
             // writing job must not drop a file after the sweep
             // re-reads the folder and reports success.
             downloader.stopAndJoin()
+            // Empty the queue and its persisted store as well: with
+            // entries left behind, a network-resume enqueued by the
+            // worker's cancellation path would re-download everything
+            // the sweep is about to delete once connectivity returns.
+            downloader.clearQueue()
             val root = storageManager.getDownloadsDirectory()
             root?.listFiles()?.forEach { it.delete() }
             cache.invalidateCache()

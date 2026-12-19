@@ -40,6 +40,9 @@ internal class AnimeDownloadNotifier(private val context: Context) {
     private val errorNotificationBuilder by lazy {
         context.notificationBuilder(Notifications.CHANNEL_DOWNLOADER_ERROR) {
             setAutoCancel(false)
+            // Network-block warnings re-post on every resume cycle;
+            // alert once per episode instead of every 30 seconds.
+            setOnlyAlertOnce(true)
         }
     }
 

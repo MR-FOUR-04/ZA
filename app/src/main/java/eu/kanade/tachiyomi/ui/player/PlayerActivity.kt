@@ -39,6 +39,7 @@ import android.media.session.PlaybackState
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.DisplayMetrics
 import android.util.Rational
 import android.view.KeyEvent
 import android.view.View
@@ -62,6 +63,7 @@ import aniyomi.core.common.torrent.TorrentPreferences
 import aniyomi.core.common.torrent.TorrentServerApi
 import aniyomi.core.common.torrent.TorrentServerUtils
 import com.hippo.unifile.UniFile
+import dev.icerock.moko.resources.StringResource
 import eu.kanade.presentation.theme.TachiyomiTheme
 import eu.kanade.tachiyomi.animesource.model.ChapterType
 import eu.kanade.tachiyomi.animesource.model.Hoster
@@ -116,8 +118,8 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.time.Duration.Companion.seconds
 
-class PlayerActivity : BaseActivity() {
-    private val viewModel by viewModels<PlayerViewModel>(factoryProducer = { PlayerViewModelProviderFactory(this) })
+class PlayerActivity : BaseActivity(), PlayerHost {
+    private val viewModel by viewModels<PlayerViewModel>(factoryProducer = { PlayerViewModelProviderFactory() })
     private val binding by lazy { PlayerLayoutBinding.inflate(layoutInflater) }
     private val playerObserver by lazy { PlayerObserver(this) }
     val player by lazy { binding.player }
@@ -138,6 +140,7 @@ class PlayerActivity : BaseActivity() {
     private var audioFocusRequest: AudioFocusRequestCompat? = null
     private var restoreAudioFocus: () -> Unit = {}
 
+    private var hostRegistered = false
     private var pipRect: Rect? = null
     val isPipSupportedAndEnabled by lazy {
         packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE) &&
@@ -311,6 +314,12 @@ class PlayerActivity : BaseActivity() {
         setContentView(binding.root)
 
         if (!setupPlayerMPV()) return
+        // Register after setupPlayerMPV: creating the ViewModel starts
+        // its custom-buttons fetch, and the host replay writes the
+        // buttons script into the scripts directory setupPlayerMPV
+        // has just recreated.
+        viewModel.registerHost(this)
+        hostRegistered = true
         setupPlayerAudio()
         setupMediaSession()
         setupPlayerOrientation()
@@ -386,6 +395,11 @@ class PlayerActivity : BaseActivity() {
     }
 
     override fun onDestroy() {
+        if (hostRegistered) {
+            viewModel.unregisterHost(this)
+            hostRegistered = false
+        }
+
         // Restore the default handler displaced in onCreate, before any
         // teardown that could itself fail. Identity-guarded: restore
         // only while our handler is still the installed default, so a
@@ -700,7 +714,7 @@ class PlayerActivity : BaseActivity() {
         }
     }
 
-    fun setupCustomButtons(buttons: List<CustomButton>) {
+    override fun setupCustomButtons(buttons: List<CustomButton>) {
         CoroutineScope(Dispatchers.IO).launchIO {
             val scriptsDir = {
                 UniFile.fromFile(applicationContext.filesDir)
@@ -836,9 +850,55 @@ class PlayerActivity : BaseActivity() {
         super.onConfigurationChanged(newConfig)
     }
 
-    fun showToast(message: String) {
-        runOnUiThread { toast(message) }
+    // PlayerHost: window/PiP operations the ViewModel delegates to
+    // the live activity instead of holding it.
+
+    override fun setVideo(video: Video, generation: Int) {
+        setVideo(video, null, generation)
     }
+
+    override fun changeEpisode(episodeId: Long, autoPlay: Boolean) {
+        switchEpisode(episodeId, autoPlay)
+    }
+
+    override fun refreshPipParams() {
+        runCatching {
+            setPictureInPictureParams(createPipParams())
+        }
+    }
+
+    override fun setStatusBarsVisible(visible: Boolean) {
+        if (visible) {
+            windowInsetsController.show(WindowInsetsCompat.Type.statusBars())
+        } else {
+            windowInsetsController.hide(WindowInsetsCompat.Type.statusBars())
+        }
+    }
+
+    override fun setWindowBrightness(brightness: Float) {
+        window.attributes = window.attributes.apply {
+            screenBrightness = brightness
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun displayAspectRatio(): Double {
+        val dm = DisplayMetrics()
+        windowManager.defaultDisplay.getRealMetrics(dm)
+        return dm.widthPixels / dm.heightPixels.toDouble()
+    }
+
+    override fun currentRequestedOrientation(): Int = requestedOrientation
+
+    override fun setRequestedOrientation(orientation: Int) {
+        requestedOrientation = orientation
+    }
+
+    // Resolves against this activity's context, which carries the
+    // per-app locales on every API level (AppCompat attachBaseContext
+    // pre-33, framework per-app locales from 33).
+    override fun localizedString(resource: StringResource, vararg args: Any): String =
+        stringResource(resource, *args)
 
     // A bunch of observers
 
@@ -1185,7 +1245,7 @@ class PlayerActivity : BaseActivity() {
      * @param episodeId id of the episode to switch the player to
      * @param autoPlay whether the episode is switching due to auto play
      */
-    internal fun changeEpisode(episodeId: Long?, autoPlay: Boolean = false) {
+    internal fun switchEpisode(episodeId: Long?, autoPlay: Boolean = false) {
         viewModel.sheetShown.update { _ -> Sheets.None }
         viewModel.panelShown.update { _ -> Panels.None }
         viewModel.pause()

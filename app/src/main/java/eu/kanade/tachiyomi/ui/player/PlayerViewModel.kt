@@ -25,16 +25,17 @@ package eu.kanade.tachiyomi.ui.player
 import android.app.Application
 import android.content.Context
 import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.media.AudioManager
 import android.net.Uri
 import android.provider.Settings
-import android.util.DisplayMetrics
 import android.view.inputmethod.InputMethodManager
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.core.view.WindowInsetsCompat
+import androidx.core.os.ConfigurationCompat
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -145,17 +146,43 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.seconds
 
-class PlayerViewModelProviderFactory(
-    private val activity: PlayerActivity,
-) : ViewModelProvider.Factory {
+class PlayerViewModelProviderFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        return PlayerViewModel(activity, extras.createSavedStateHandle()) as T
+        return PlayerViewModel(extras.createSavedStateHandle()) as T
     }
 }
 
+/**
+ * Operations that genuinely need the live [PlayerActivity]: its window
+ * (brightness, status bars, display metrics, requested orientation),
+ * PiP params, and the activity-owned playback entry points ([setVideo],
+ * [changeEpisode], [setupCustomButtons]). String resolution also goes
+ * through the host: Verse forces per-app locales via
+ * AppCompatDelegate.setApplicationLocales, which before API 33 apply
+ * only through the activity's attachBaseContext, so the application
+ * context alone would resolve the system locale on API 26-32.
+ *
+ * The activity registers itself in onCreate and unregisters in
+ * onDestroy, so the ViewModel never retains a destroyed activity
+ * across a configuration change. Everything else the ViewModel needs
+ * is served by the application context or by MPVLib directly.
+ */
+interface PlayerHost {
+    fun setVideo(video: Video, generation: Int)
+    fun changeEpisode(episodeId: Long, autoPlay: Boolean)
+    fun setupCustomButtons(buttons: List<CustomButton>)
+    fun refreshPipParams()
+    fun setStatusBarsVisible(visible: Boolean)
+    fun setWindowBrightness(brightness: Float)
+    fun displayAspectRatio(): Double
+    fun currentRequestedOrientation(): Int
+    fun setRequestedOrientation(orientation: Int)
+    fun localizedString(resource: StringResource, vararg args: Any): String
+}
+
 class PlayerViewModel @JvmOverloads constructor(
-    private val activity: PlayerActivity,
     private val savedState: SavedStateHandle,
+    private val application: Application = Injekt.get(),
     private val sourceManager: AnimeSourceManager = Injekt.get(),
     private val downloadManager: AnimeDownloadManager = Injekt.get(),
     private val imageSaver: ImageSaver = Injekt.get(),
@@ -179,6 +206,79 @@ class PlayerViewModel @JvmOverloads constructor(
     private val libraryPreferences: LibraryPreferences = Injekt.get(),
     uiPreferences: UiPreferences = Injekt.get(),
 ) : ViewModel() {
+
+    // The live activity, registered for exactly its lifetime (see
+    // PlayerHost). Volatile: loadVideo reads it from IO threads while
+    // register/unregister run on the main thread.
+    @Volatile
+    private var host: PlayerHost? = null
+
+    // Custom buttons fetched in init, replayed to each newly
+    // registered host: setupPlayerMPV recreates the scripts directory
+    // on every activity creation, so a recreated activity's MPV
+    // instance needs the buttons script written again.
+    @Volatile
+    private var fetchedCustomButtons: List<CustomButton>? = null
+
+    // Guards the (host, fetchedCustomButtons, buttonsDeliveredHost)
+    // triple so the init fetch (IO thread) and registerHost (main
+    // thread) cannot interleave into a double setupCustomButtons:
+    // whichever side claims delivery under the lock is the one that
+    // calls it, exactly once per host instance.
+    private val hostLock = Any()
+    private var buttonsDeliveredHost: PlayerHost? = null
+
+    fun registerHost(host: PlayerHost) {
+        val buttons = synchronized(hostLock) {
+            this.host = host
+            fetchedCustomButtons?.takeIf { buttonsDeliveredHost !== host }
+                ?.also { buttonsDeliveredHost = host }
+        }
+        buttons?.let { host.setupCustomButtons(it) }
+    }
+
+    fun unregisterHost(host: PlayerHost) {
+        synchronized(hostLock) {
+            if (this.host === host) {
+                this.host = null
+            }
+            if (buttonsDeliveredHost === host) {
+                buttonsDeliveredHost = null
+            }
+        }
+    }
+
+    /**
+     * Resolve a player string in the app locale. The host (live
+     * activity) is primary: its context carries the per-app locales
+     * on every API level. The fallback wraps the application context
+     * with AppCompatDelegate's application locales the same way
+     * AppCompat's attachBaseContext does pre-API 33, so even the
+     * no-host path (destroy/recreate gap) respects the app locale.
+     */
+    private fun localizedString(resource: StringResource, vararg args: Any): String =
+        host?.localizedString(resource, *args)
+            ?: fallbackLocalizedContext().stringResource(resource, *args)
+
+    @Volatile
+    private var fallbackContextCache: Pair<String, Context>? = null
+
+    private fun fallbackLocalizedContext(): Context {
+        val locales = AppCompatDelegate.getApplicationLocales()
+        if (locales.isEmpty) return application
+        val key = locales.toLanguageTags()
+        fallbackContextCache?.let { (cachedKey, cached) ->
+            if (cachedKey == key) return cached
+        }
+        val config = Configuration(application.resources.configuration)
+        ConfigurationCompat.setLocales(config, locales)
+        return application.createConfigurationContext(config).also {
+            fallbackContextCache = key to it
+        }
+    }
+
+    private val audioManager: AudioManager =
+        application.getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
     private val _currentPlaylist = MutableStateFlow<List<Episode>>(emptyList())
     val currentPlaylist = _currentPlaylist.asStateFlow()
@@ -288,11 +388,11 @@ class PlayerViewModel @JvmOverloads constructor(
     val isVolumeSliderShown = MutableStateFlow(false)
     val currentBrightness = MutableStateFlow(
         runCatching {
-            Settings.System.getFloat(activity.contentResolver, Settings.System.SCREEN_BRIGHTNESS)
+            Settings.System.getFloat(application.contentResolver, Settings.System.SCREEN_BRIGHTNESS)
                 .normalize(0f, 255f, 0f, 1f)
         }.getOrElse { 0f },
     )
-    val currentVolume = MutableStateFlow(activity.audioManager.getStreamVolume(AudioManager.STREAM_MUSIC))
+    val currentVolume = MutableStateFlow(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC))
     val currentMPVVolume = MutableStateFlow(MPVLib.getPropertyInt("volume"))
     var volumeBoostCap: Int = MPVLib.getPropertyInt("volume-max")
 
@@ -317,7 +417,7 @@ class PlayerViewModel @JvmOverloads constructor(
     private val _remainingTime = MutableStateFlow(0)
     val remainingTime = _remainingTime.asStateFlow()
 
-    val cachePath: String = activity.cacheDir.path
+    val cachePath: String = application.cacheDir.path
 
     private val _customButtons = MutableStateFlow<CustomButtonFetchState>(CustomButtonFetchState.Loading)
     val customButtons = _customButtons.asStateFlow()
@@ -340,7 +440,12 @@ class PlayerViewModel @JvmOverloads constructor(
                         setPrimaryCustomButtonTitle(it)
                     }
                 }
-                activity.setupCustomButtons(buttons)
+                val deliverTo = synchronized(hostLock) {
+                    fetchedCustomButtons = buttons
+                    host?.takeIf { buttonsDeliveredHost !== it }
+                        ?.also { buttonsDeliveredHost = it }
+                }
+                deliverTo?.setupCustomButtons(buttons)
                 _customButtons.update { _ -> CustomButtonFetchState.Success(buttons.toImmutableList()) }
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e)
@@ -362,7 +467,7 @@ class PlayerViewModel @JvmOverloads constructor(
                 delay(1000)
             }
             pause()
-            withUIContext { Injekt.get<Application>().toast(AYMR.strings.toast_sleep_timer_ended) }
+            withUIContext { application.toast(localizedString(AYMR.strings.toast_sleep_timer_ended)) }
         }
     }
 
@@ -411,7 +516,16 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     fun getDecoder() {
-        _currentDecoder.update { getDecoderFromValue(activity.player.hwdecActive) }
+        _currentDecoder.update { getDecoderFromValue(MPVLib.getPropertyString("hwdec-current") ?: "no") }
+    }
+
+    // Mirrors AniyomiMPVView.TrackDelegate: -1 selects "no" track.
+    private fun setMpvTrack(property: String, id: Int) {
+        if (id == -1) {
+            MPVLib.setPropertyString(property, "no")
+        } else {
+            MPVLib.setPropertyInt(property, id)
+        }
     }
 
     fun updateDecoder(decoder: Decoder) {
@@ -422,14 +536,14 @@ class PlayerViewModel @JvmOverloads constructor(
         if (it != -1) {
             MPVLib.getPropertyString("track-list/$it/lang") ?: ""
         } else {
-            activity.stringResource(MR.strings.off)
+            localizedString(MR.strings.off)
         }
     }
     val getTrackTitle: (Int) -> String = {
         if (it != -1) {
             MPVLib.getPropertyString("track-list/$it/title") ?: ""
         } else {
-            activity.stringResource(MR.strings.off)
+            localizedString(MR.strings.off)
         }
     }
     val getTrackMPVId: (Int) -> Int = {
@@ -450,7 +564,7 @@ class PlayerViewModel @JvmOverloads constructor(
             val possibleTrackTypes = listOf("audio", "sub")
             val subTracks = mutableListOf<VideoTrack>()
             val audioTracks = mutableListOf(
-                VideoTrack(-1, activity.stringResource(MR.strings.off), null),
+                VideoTrack(-1, localizedString(MR.strings.off), null),
             )
             try {
                 val tracksCount = MPVLib.getPropertyInt("track-list/count") ?: 0
@@ -483,13 +597,13 @@ class PlayerViewModel @JvmOverloads constructor(
     fun onFinishLoadingTracks() {
         val preferredSubtitle = trackSelect.getPreferredTrackIndex(subtitleTracks.value)
         (preferredSubtitle ?: subtitleTracks.value.firstOrNull())?.let {
-            activity.player.sid = it.id
-            activity.player.secondarySid = -1
+            setMpvTrack("sid", it.id)
+            setMpvTrack("secondary-sid", -1)
         }
 
         val preferredAudio = trackSelect.getPreferredTrackIndex(audioTracks.value, subtitle = false)
         (preferredAudio ?: audioTracks.value.getOrNull(1))?.let {
-            activity.player.aid = it.id
+            setMpvTrack("aid", it.id)
         }
 
         isLoadingTracks.update { _ -> true }
@@ -543,9 +657,9 @@ class PlayerViewModel @JvmOverloads constructor(
     fun addAudio(uri: Uri) {
         val url = uri.toString()
         val isContentUri = url.startsWith("content://")
-        val path = (if (isContentUri) uri.openContentFd(activity) else url)
+        val path = (if (isContentUri) uri.openContentFd(application) else url)
             ?: return
-        val name = if (isContentUri) uri.getFileName(activity) else null
+        val name = if (isContentUri) uri.getFileName(application) else null
         if (name == null) {
             MPVLib.command(arrayOf("audio-add", path, "cached"))
         } else {
@@ -554,7 +668,7 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     fun selectAudio(id: Int) {
-        activity.player.aid = id
+        setMpvTrack("aid", id)
     }
 
     fun updateAudio(id: Int) {
@@ -564,9 +678,9 @@ class PlayerViewModel @JvmOverloads constructor(
     fun addSubtitle(uri: Uri) {
         val url = uri.toString()
         val isContentUri = url.startsWith("content://")
-        val path = (if (isContentUri) uri.openContentFd(activity) else url)
+        val path = (if (isContentUri) uri.openContentFd(application) else url)
             ?: return
-        val name = if (isContentUri) uri.getFileName(activity) else null
+        val name = if (isContentUri) uri.getFileName(application) else null
         if (name == null) {
             MPVLib.command(arrayOf("sub-add", path, "cached"))
         } else {
@@ -589,8 +703,8 @@ class PlayerViewModel @JvmOverloads constructor(
                 }
             }
         }
-        activity.player.secondarySid = _selectedSubtitles.value.second
-        activity.player.sid = _selectedSubtitles.value.first
+        setMpvTrack("secondary-sid", _selectedSubtitles.value.second)
+        setMpvTrack("sid", _selectedSubtitles.value.first)
     }
 
     fun updateSubtitle(sid: Int, secondarySid: Int) {
@@ -722,19 +836,17 @@ class PlayerViewModel @JvmOverloads constructor(
             // flow write drops inside its CAS lambda if an
             // episode change lands between the two.
             if (!isCurrentGeneration(generation)) return
-            activity.player.paused = true
+            MPVLib.setPropertyBoolean("pause", true)
             _paused.updateIfCurrent(generation) { _ -> true }
         } else {
-            activity.player.paused = true
+            MPVLib.setPropertyBoolean("pause", true)
             _paused.update { true }
         }
-        runCatching {
-            activity.setPictureInPictureParams(activity.createPipParams())
-        }
+        host?.refreshPipParams()
     }
 
     fun unpause() {
-        activity.player.paused = false
+        MPVLib.setPropertyBoolean("pause", false)
         _paused.update { false }
     }
 
@@ -747,13 +859,13 @@ class PlayerViewModel @JvmOverloads constructor(
             return
         }
         if (showStatusBar) {
-            activity.windowInsetsController.show(WindowInsetsCompat.Type.statusBars())
+            host?.setStatusBarsVisible(true)
         }
         _controlsShown.update { true }
     }
 
     fun hideControls() {
-        activity.windowInsetsController.hide(WindowInsetsCompat.Type.statusBars())
+        host?.setStatusBarsVisible(false)
         _controlsShown.update { false }
     }
 
@@ -821,7 +933,7 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     fun seekTo(position: Int, precise: Boolean = true) {
-        if (position !in 0..(activity.player.duration ?: 0)) return
+        if (position !in 0..(MPVLib.getPropertyInt("duration") ?: 0)) return
         MPVLib.command(arrayOf("seek", position.toString(), if (precise) "absolute" else "absolute+keyframes"))
     }
 
@@ -829,16 +941,14 @@ class PlayerViewModel @JvmOverloads constructor(
         brightness: Float,
     ) {
         currentBrightness.update { _ -> brightness.coerceIn(-0.75f, 1f) }
-        activity.window.attributes = activity.window.attributes.apply {
-            screenBrightness = brightness.coerceIn(0f, 1f)
-        }
+        host?.setWindowBrightness(brightness.coerceIn(0f, 1f))
     }
 
     fun displayBrightnessSlider() {
         isBrightnessSliderShown.update { true }
     }
 
-    val maxVolume = activity.audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+    val maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
     fun changeVolumeBy(change: Int) {
         val mpvVolume = MPVLib.getPropertyInt("volume")
         if (volumeBoostCap > 0 && currentVolume.value == maxVolume) {
@@ -854,7 +964,7 @@ class PlayerViewModel @JvmOverloads constructor(
 
     fun changeVolumeTo(volume: Int) {
         val newVolume = volume.coerceIn(0..maxVolume)
-        activity.audioManager.setStreamVolume(
+        audioManager.setStreamVolume(
             AudioManager.STREAM_MUSIC,
             newVolume,
             0,
@@ -885,7 +995,6 @@ class PlayerViewModel @JvmOverloads constructor(
         playerPreferences.autoplayEnabled().set(value)
     }
 
-    @Suppress("DEPRECATION")
     fun changeVideoAspect(aspect: VideoAspect) {
         var ratio = -1.0
         var pan = 1.0
@@ -900,9 +1009,16 @@ class PlayerViewModel @JvmOverloads constructor(
             }
 
             VideoAspect.Stretch -> {
-                val dm = DisplayMetrics()
-                activity.windowManager.defaultDisplay.getRealMetrics(dm)
-                ratio = dm.widthPixels / dm.heightPixels.toDouble()
+                // Host path is exact (real display metrics). The
+                // fallback only runs in the destroy/recreate gap
+                // with no live activity; application display
+                // metrics cover the full display there, close
+                // enough for a stretch ratio until the recreated
+                // host reapplies the aspect on configuration
+                // change.
+                ratio = host?.displayAspectRatio() ?: application.resources.displayMetrics.let {
+                    it.widthPixels / it.heightPixels.toDouble()
+                }
                 pan = 0.0
             }
         }
@@ -913,20 +1029,23 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     fun cycleScreenRotations() {
-        activity.requestedOrientation = when (activity.requestedOrientation) {
-            ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE,
-            ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE,
-            ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE,
-            -> {
-                playerPreferences.defaultPlayerOrientationType().set(PlayerOrientation.SensorPortrait)
-                ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
-            }
+        val host = host ?: return
+        host.setRequestedOrientation(
+            when (host.currentRequestedOrientation()) {
+                ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE,
+                ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE,
+                ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE,
+                -> {
+                    playerPreferences.defaultPlayerOrientationType().set(PlayerOrientation.SensorPortrait)
+                    ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+                }
 
-            else -> {
-                playerPreferences.defaultPlayerOrientationType().set(PlayerOrientation.SensorLandscape)
-                ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-            }
-        }
+                else -> {
+                    playerPreferences.defaultPlayerOrientationType().set(PlayerOrientation.SensorLandscape)
+                    ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                }
+            },
+        )
     }
 
     fun handleLuaInvocation(property: String, value: String) {
@@ -1038,7 +1157,7 @@ class PlayerViewModel @JvmOverloads constructor(
 
     private operator fun <T> List<T>.component6(): T = get(5)
 
-    private val inputMethodManager = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+    private val inputMethodManager = application.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
     private fun forceShowSoftwareKeyboard() {
         inputMethodManager.toggleSoftInput(InputMethodManager.SHOW_FORCED, 0)
     }
@@ -1130,19 +1249,30 @@ class PlayerViewModel @JvmOverloads constructor(
 
     fun changeEpisode(previous: Boolean, autoPlay: Boolean = false) {
         if (previous && !hasPreviousEpisode.value) {
-            activity.showToast(activity.stringResource(AYMR.strings.no_prev_episode))
+            showToast(localizedString(AYMR.strings.no_prev_episode))
             return
         }
 
         if (!previous && !hasNextEpisode.value) {
-            activity.showToast(activity.stringResource(AYMR.strings.no_next_episode))
+            showToast(localizedString(AYMR.strings.no_next_episode))
             return
         }
 
-        activity.changeEpisode(
+        // No host means the activity is between destroy and recreate;
+        // the recreated activity re-initializes playback itself, and
+        // every caller of this function (controls, PiP receiver,
+        // media session, EOF observer) is activity-owned, so there
+        // is no switch to lose.
+        host?.changeEpisode(
             episodeId = getAdjacentEpisodeId(previous = previous),
             autoPlay = autoPlay,
-        )
+        ) ?: logcat(LogPriority.WARN) { "changeEpisode with no registered host" }
+    }
+
+    private fun showToast(message: String) {
+        viewModelScope.launch {
+            withUIContext { application.toast(message) }
+        }
     }
 
     fun handleLeftDoubleTap() {
@@ -1192,6 +1322,11 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     override fun onCleared() {
+        synchronized(hostLock) {
+            host = null
+            fetchedCustomButtons = null
+            buttonsDeliveredHost = null
+        }
         if (currentEpisode.value != null) {
             saveWatchingProgress(currentEpisode.value!!)
             episodeToDownload?.let {
@@ -1330,7 +1465,18 @@ class PlayerViewModel @JvmOverloads constructor(
      * Whether this viewModel is initialized with the correct episode.
      */
     private fun needsInit(animeId: Long, episodeId: Long): Boolean {
-        return currentAnime.value?.id != animeId || currentEpisode.value?.id != episodeId
+        // The fast path returns currentHosterList as-is, so it is
+        // only sound when that list exists and belongs to this
+        // episode. A second onNewIntent during the first init's
+        // getHosters window (anime/episode flows already written,
+        // list not yet) — or during loadEpisode's fetch, when the
+        // list still holds the previous episode's hosters — must
+        // run the full init instead of handing loadHosters a null
+        // or stale list.
+        return currentAnime.value?.id != animeId ||
+            currentEpisode.value?.id != episodeId ||
+            currentHosterList == null ||
+            currentHosterListEpisodeId != episodeId
     }
 
     data class InitResult(
@@ -1340,6 +1486,11 @@ class PlayerViewModel @JvmOverloads constructor(
     )
 
     private var currentHosterList: List<Hoster>? = null
+
+    // Episode [currentHosterList] belongs to; written after the list
+    // itself under the same re-gates, so a stale tag can only force
+    // a redundant full init, never a wrong fast path.
+    private var currentHosterListEpisodeId: Long = -1L
 
     class ExceptionWithStringResource(
         message: String,
@@ -1463,7 +1614,10 @@ class PlayerViewModel @JvmOverloads constructor(
                 val loadedQualityIndex: Pair<Int, Int>
                 if (hostList.isNotBlank()) {
                     loadedHosters = hostList.toHosterList().ifEmpty {
-                        if (isCurrentGeneration(generation)) currentHosterList = null
+                        if (isCurrentGeneration(generation)) {
+                            currentHosterList = null
+                            currentHosterListEpisodeId = -1L
+                        }
                         throw ExceptionWithStringResource(
                             "Hoster selected from empty list",
                             AYMR.strings.select_hoster_from_empty_list,
@@ -1474,7 +1628,10 @@ class PlayerViewModel @JvmOverloads constructor(
                     loadedHosters = EpisodeLoader.getHosters(episode.toDomainEpisode()!!, anime, source)
                         .takeIf { it.isNotEmpty() }
                         ?: run {
-                            if (isCurrentGeneration(generation)) currentHosterList = null
+                            if (isCurrentGeneration(generation)) {
+                                currentHosterList = null
+                                currentHosterListEpisodeId = -1L
+                            }
                             throw ExceptionWithStringResource("Hoster list is empty", AYMR.strings.no_hosters)
                         }
                     loadedQualityIndex = qualityIndex
@@ -1489,6 +1646,8 @@ class PlayerViewModel @JvmOverloads constructor(
                 qualityIndex = loadedQualityIndex
                 if (!isCurrentGeneration(generation)) return staleResult
                 currentHosterList = loadedHosters
+                if (!isCurrentGeneration(generation)) return staleResult
+                currentHosterListEpisodeId = initialEpisodeId
 
                 val result = InitResult(
                     hosterList = loadedHosters,
@@ -1577,10 +1736,10 @@ class PlayerViewModel @JvmOverloads constructor(
     // index concurrently (auto-load and a user click), and index
     // equality alone cannot tell whose selection a restore would
     // undo. Each loadVideo takes the next claim before writing the
-    // selection and stamps it as owner inside the write's CAS
-    // lambda, so the load whose write lands owns the selection and
-    // only its failure may restore the previous index. Owner 0
-    // means no load owns the selection (initial state, resetState).
+    // selection and stamps it as owner once its write has landed,
+    // so the load whose write lands owns the selection and only
+    // its failure may restore the previous index. Owner 0 means
+    // no load owns the selection (initial state, resetState).
     private val selectionClaimSeq = AtomicInteger(0)
     private val selectionClaimOwner = AtomicInteger(0)
 
@@ -1782,17 +1941,21 @@ class PlayerViewModel @JvmOverloads constructor(
         // CAS lambda: if the episode changed after the entry
         // check, it drops instead of landing in the new
         // episode's state. The replaced index is captured
-        // inside the lambda so a later
-        // restore undoes exactly the value this write replaced,
-        // and the claim is stamped there so ownership moves only
-        // with a write that actually lands.
+        // inside the lambda so a later restore undoes exactly
+        // the value this write replaced. The claim stamp stays
+        // outside the lambda: the CAS loop may run the lambda
+        // and then retry into a stale generation, and a stamp
+        // from that discarded attempt would claim ownership for
+        // a write that never landed.
         if (!_selectedHosterVideoIndex.updateIfCurrent(generation) { current ->
                 oldSelectedIndex = current
-                selectionClaimOwner.set(myClaim)
                 Pair(hosterIndex, videoIndex)
             }
         ) {
             return false
+        }
+        if (isCurrentGeneration(generation)) {
+            selectionClaimOwner.set(myClaim)
         }
 
         val markedLoading = updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
@@ -1889,7 +2052,11 @@ class PlayerViewModel @JvmOverloads constructor(
             loadThumbnails(resolvedVideo, source, generation)
         }
 
-        activity.setVideo(resolvedVideo, generation = generation)
+        // A null host here means the activity is mid-recreation; the
+        // recreated activity's init bumps the generation and loads
+        // the episode itself, superseding this load.
+        host?.setVideo(resolvedVideo, generation)
+            ?: logcat(LogPriority.WARN) { "loadVideo finished with no registered host" }
         return true
     }
 
@@ -2210,6 +2377,9 @@ class PlayerViewModel @JvmOverloads constructor(
                     currentHosterList = hosters
                     loadedHosters = hosters
                 }
+                if (isCurrentGeneration(generation)) {
+                    currentHosterListEpisodeId = chosenEpisode.id!!
+                }
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e) { e.message ?: "Error getting links" }
             }
@@ -2489,7 +2659,7 @@ class PlayerViewModel @JvmOverloads constructor(
             } catch (e: Throwable) {
                 logcat(LogPriority.ERROR, e)
                 withUIContext {
-                    activity.showToast(activity.stringResource(MR.strings.error_saving_picture))
+                    application.toast(localizedString(MR.strings.error_saving_picture))
                 }
             }
         }
@@ -2668,8 +2838,8 @@ class PlayerViewModel @JvmOverloads constructor(
                 if (netflixStyle) {
                     // show a toast with the seconds before the skip
                     if (waitingSkipIntro == defaultWaitingTime) {
-                        activity.showToast(
-                            "Skip Intro: ${activity.stringResource(
+                        showToast(
+                            "Skip Intro: ${localizedString(
                                 AYMR.strings.player_aniskip_dontskip_toast,
                                 chapter.name,
                                 waitingSkipIntro,
@@ -2681,7 +2851,7 @@ class PlayerViewModel @JvmOverloads constructor(
                 } else if (autoSkip) {
                     seekToWithText(
                         seekValue = nextChapterPos.toInt(),
-                        text = activity.stringResource(AYMR.strings.player_intro_skipped, chapter.name),
+                        text = localizedString(AYMR.strings.player_intro_skipped, chapter.name),
                     )
                 } else {
                     updateSkipIntroButton(chapter.chapterType)
@@ -2695,9 +2865,9 @@ class PlayerViewModel @JvmOverloads constructor(
 
         _skipIntroText.update { _ ->
             skipButtonString?.let {
-                activity.stringResource(
+                localizedString(
                     AYMR.strings.player_skip_action,
-                    activity.stringResource(skipButtonString),
+                    localizedString(skipButtonString),
                 )
             }
         }
@@ -2706,11 +2876,11 @@ class PlayerViewModel @JvmOverloads constructor(
     private fun showSkipIntroButton(chapter: IndexedSegment, nextChapterPos: Float, waitingTime: Int) {
         if (waitingTime > -1) {
             if (waitingTime > 0) {
-                _skipIntroText.update { _ -> activity.stringResource(AYMR.strings.player_aniskip_dontskip) }
+                _skipIntroText.update { _ -> localizedString(AYMR.strings.player_aniskip_dontskip) }
             } else {
                 seekToWithText(
                     seekValue = nextChapterPos.toInt(),
-                    text = activity.stringResource(AYMR.strings.player_aniskip_skip, chapter.name),
+                    text = localizedString(AYMR.strings.player_aniskip_skip, chapter.name),
                 )
             }
         } else {
@@ -2731,7 +2901,7 @@ class PlayerViewModel @JvmOverloads constructor(
 
             seekToWithText(
                 seekValue = nextChapterPos.toInt(),
-                text = activity.stringResource(AYMR.strings.player_aniskip_skip, chapter.name),
+                text = localizedString(AYMR.strings.player_aniskip_skip, chapter.name),
             )
         }
     }

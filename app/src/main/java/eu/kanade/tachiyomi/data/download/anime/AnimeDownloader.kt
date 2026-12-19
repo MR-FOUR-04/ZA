@@ -125,16 +125,40 @@ class AnimeDownloader(
     val isRunning: Boolean
         get() = downloaderJob?.isActive ?: false
 
-    init {
-        scope.launch {
-            try {
-                addAllToQueue(store.restore())
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                logcat(LogPriority.ERROR, e) { "Failed to restore download queue" }
-            }
+    private val restoreJob: Job = scope.launch {
+        try {
+            addAllToQueue(store.restore())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to restore download queue" }
         }
+    }
+
+    /**
+     * Waits until the persisted queue has been restored. The download job
+     * awaits this before starting, so a worker rescheduled after process
+     * death cannot observe a still-empty queue and give up.
+     */
+    suspend fun awaitRestore() {
+        restoreJob.join()
+    }
+
+    /**
+     * Whether the user explicitly paused downloads. While set, the download
+     * job must neither start downloads nor reschedule itself for network
+     * return; only an explicit user start clears it. Internal transient
+     * pauses (queue edits) do not set it.
+     */
+    val isUserPaused: Boolean
+        get() = store.userPaused
+
+    fun markUserPaused() {
+        store.userPaused = true
+    }
+
+    fun clearUserPaused() {
+        store.userPaused = false
     }
 
     /**
@@ -166,7 +190,14 @@ class AnimeDownloader(
             .forEach { it.status = AnimeDownload.State.ERROR }
 
         if (reason != null) {
+            // Network-loss stop: the unique work is deliberately left alone.
+            // The download job observes the stopped downloader and
+            // reschedules itself for when connectivity returns; cancelling
+            // the work here would strand the queue in ERROR state.
             notifier.onWarning(reason)
+            // The worker is about to end and its foreground service with
+            // it; do not leave the ongoing progress notification behind.
+            notifier.dismissProgress()
             return
         }
 
@@ -177,6 +208,22 @@ class AnimeDownloader(
         }
 
         AnimeDownloadJob.stop(context)
+    }
+
+    /**
+     * Stops the downloader because the hosting worker was stopped by the
+     * system. Unlike [stop], this does not cancel the unique work, so
+     * WorkManager can reschedule it and downloads resume afterwards.
+     * Queue entries left in ERROR state are re-queued by [start].
+     */
+    fun stopForWorkerStop() {
+        cancelDownloaderJob()
+        queueState.value
+            .filter { it.status == AnimeDownload.State.DOWNLOADING }
+            .forEach { it.status = AnimeDownload.State.ERROR }
+        // The worker and its foreground service are ending; progress is
+        // re-posted when downloads resume.
+        notifier.dismissProgress()
     }
 
     /**
@@ -346,6 +393,9 @@ class AnimeDownloader(
                         ),
                     )
                 }
+                // Explicitly queueing into an empty queue is a user start;
+                // a stale user pause must not block these downloads.
+                clearUserPaused()
                 AnimeDownloadJob.start(context)
             }
         }
@@ -397,7 +447,12 @@ class AnimeDownloader(
 
             val filename = DiskUtil.buildValidFilename("${download.anime.title} - ${download.episode.name}")
             tmpDir.findFile("${filename}_tmp.mkv")?.delete()
-            tmpDir.renameTo(episodeDirname)
+            if (!tmpDir.renameTo(episodeDirname)) {
+                // Keep the tmp directory so a later resume can finalize it
+                // instead of reporting a download that is not on disk.
+                download.status = AnimeDownload.State.ERROR
+                return
+            }
 
             cache.addEpisode(episodeDirname, animeDir, download.anime)
 
@@ -629,10 +684,9 @@ class AnimeDownloader(
             val session = FFmpegKit.executeWithArgumentsAsync(
                 ffmpegOptions,
                 {
-                    if (it.returnCode.isValueSuccess) {
-                        tmpDir.findFile("$filename.tmp")?.apply {
-                            renameTo("$filename.mkv")
-                        }
+                    val renamed = it.returnCode.isValueSuccess &&
+                        tmpDir.findFile("$filename.tmp")?.renameTo("$filename.mkv") == true
+                    if (renamed) {
                         continuation.resume(it)
                     } else {
                         continuation.resumeWithException(Exception("Error in ffmpeg!"))
@@ -830,7 +884,9 @@ class AnimeDownloader(
         download: AnimeDownload,
         tmpDir: UniFile,
     ): Boolean {
-        val downloadedVideo = tmpDir.listFiles().orEmpty().filterNot { it.extension == ".tmp" }
+        // UniFile.extension has no leading dot; a partial ".tmp" file must
+        // never count as a downloaded video.
+        val downloadedVideo = tmpDir.listFiles().orEmpty().filterNot { it.extension == "tmp" }
         return downloadedVideo.size == 1
     }
 
@@ -849,13 +905,15 @@ class AnimeDownloader(
         dirname: String,
     ) {
         // Ensure that the episode folder has the full video
-        val downloadedVideo = tmpDir.listFiles().orEmpty().filterNot { it.extension == ".tmp" }
+        val downloadedVideo = tmpDir.listFiles().orEmpty().filterNot { it.extension == "tmp" }
 
         download.status = if (downloadedVideo.size == 1) {
             // Only rename the directory if it's downloaded
             val filename = DiskUtil.buildValidFilename("${download.anime.title} - ${download.episode.name}")
             tmpDir.findFile("${filename}_tmp.mkv")?.delete()
-            tmpDir.renameTo(dirname)
+            if (!tmpDir.renameTo(dirname)) {
+                throw Exception("Unable to finalize download")
+            }
 
             cache.addEpisode(dirname, animeDir, download.anime)
 
@@ -874,12 +932,21 @@ class AnimeDownloader(
     }
 
     private fun addAllToQueue(downloads: List<AnimeDownload>) {
-        _queueState.update {
-            downloads.forEach { download ->
+        _queueState.update { queue ->
+            // Dedupe here, at add time, against the queue as it stands
+            // now: queueing filters against a snapshot taken before the
+            // async restore lands, so without this an episode queued
+            // during the restore window would be added twice (two jobs
+            // writing the same tmp directory) once the restore merges.
+            val queuedIds = queue.map { it.episode.id }.toSet()
+            val fresh = downloads
+                .filter { it.episode.id !in queuedIds }
+                .distinctBy { it.episode.id }
+            fresh.forEach { download ->
                 download.status = AnimeDownload.State.QUEUE
             }
-            store.addAll(downloads)
-            it + downloads
+            store.addAll(fresh)
+            queue + fresh
         }
     }
 

@@ -65,6 +65,7 @@ import tachiyomi.i18n.aniyomi.AYMR
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.io.File
+import java.io.IOException
 import java.util.Locale
 
 /**
@@ -127,19 +128,43 @@ class MangaDownloader(
     @Volatile
     var isPaused: Boolean = false
 
-    init {
-        // Restore on the IO scope like the anime twin: store.restore()
-        // does blocking DB reads per queued chapter, which must not
-        // run inline on the main thread during startup.
-        scope.launch {
-            try {
-                addAllToQueue(store.restore())
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                logcat(LogPriority.ERROR, e) { "Failed to restore download queue" }
-            }
+    // Restore on the IO scope like the anime twin: store.restore()
+    // does blocking DB reads per queued chapter, which must not
+    // run inline on the main thread during startup.
+    private val restoreJob: Job = scope.launch {
+        try {
+            addAllToQueue(store.restore())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to restore download queue" }
         }
+    }
+
+    /**
+     * Waits until the persisted queue has been restored. The download job
+     * awaits this before starting, so a worker rescheduled after process
+     * death cannot observe a still-empty queue and give up.
+     */
+    suspend fun awaitRestore() {
+        restoreJob.join()
+    }
+
+    /**
+     * Whether the user explicitly paused downloads. While set, the download
+     * job must neither start downloads nor reschedule itself for network
+     * return; only an explicit user start clears it. Internal transient
+     * pauses (queue edits) do not set it.
+     */
+    val isUserPaused: Boolean
+        get() = store.userPaused
+
+    fun markUserPaused() {
+        store.userPaused = true
+    }
+
+    fun clearUserPaused() {
+        store.userPaused = false
     }
 
     /**
@@ -173,7 +198,14 @@ class MangaDownloader(
             .forEach { it.status = MangaDownload.State.ERROR }
 
         if (reason != null) {
+            // Network-loss stop: the unique work is deliberately left alone.
+            // The download job observes the stopped downloader and
+            // reschedules itself for when connectivity returns; cancelling
+            // the work here would strand the queue in ERROR state.
             notifier.onWarning(reason)
+            // The worker is about to end and its foreground service with
+            // it; do not leave the ongoing progress notification behind.
+            notifier.dismissProgress()
             return
         }
 
@@ -186,6 +218,22 @@ class MangaDownloader(
         isPaused = false
 
         MangaDownloadJob.stop(context)
+    }
+
+    /**
+     * Stops the downloader because the hosting worker was stopped by the
+     * system. Unlike [stop], this does not cancel the unique work, so
+     * WorkManager can reschedule it and downloads resume afterwards.
+     * Queue entries left in ERROR state are re-queued by [start].
+     */
+    fun stopForWorkerStop() {
+        cancelDownloaderJob()
+        queueState.value
+            .filter { it.status == MangaDownload.State.DOWNLOADING }
+            .forEach { it.status = MangaDownload.State.ERROR }
+        // The worker and its foreground service are ending; progress is
+        // re-posted when downloads resume.
+        notifier.dismissProgress()
     }
 
     /**
@@ -340,6 +388,9 @@ class MangaDownloader(
                         NotificationHandler.openUrl(context, MangaLibraryUpdateNotifier.HELP_WARNING_URL),
                     )
                 }
+                // Explicitly queueing into an empty queue is a user start;
+                // a stale user pause must not block these downloads.
+                clearUserPaused()
                 MangaDownloadJob.start(context)
             }
         }
@@ -442,10 +493,16 @@ class MangaDownloader(
             )
 
             // Only rename the directory if it's downloaded
-            if (downloadPreferences.saveChaptersAsCBZ().get()) {
+            val finalized = if (downloadPreferences.saveChaptersAsCBZ().get()) {
                 archiveChapter(mangaDir, chapterDirname, tmpDir)
             } else {
                 tmpDir.renameTo(chapterDirname)
+            }
+            if (!finalized) {
+                // Keep the tmp directory so a later resume can finalize it
+                // instead of reporting a download that is not on disk.
+                download.status = MangaDownload.State.ERROR
+                return
             }
             cache.addChapter(chapterDirname, mangaDir, download.manga)
 
@@ -483,12 +540,16 @@ class MangaDownloader(
         val filename = "%0${digitCount}d".format(Locale.ENGLISH, page.index + 1)
         // A leftover .tmp file is a partial download; downloadImage resumes it.
 
-        // Try to find the image file
+        // Try to find the image file. A leftover ".tmp" partial also matches
+        // the "$filename." prefix but is not a downloaded page; it is
+        // handled by downloadImage instead.
         val imageFile = tmpDir.listFiles()?.firstOrNull {
-            it.name!!.startsWith("$filename.") ||
-                it.name!!.startsWith(
-                    "${filename}__001",
-                )
+            val name = it.name.orEmpty()
+            !name.endsWith(".tmp") &&
+                (
+                    name.startsWith("$filename.") ||
+                        name.startsWith("${filename}__001")
+                    )
         }
 
         try {
@@ -534,12 +595,24 @@ class MangaDownloader(
     ): UniFile {
         page.status = Page.State.DownloadImage
         page.progress = 0
+        var firstAttempt = true
         return flow {
-            val file = tmpDir.findFile("$filename.tmp") ?: tmpDir.createFile("$filename.tmp")!!
+            if (firstAttempt) {
+                // Drop partials left by earlier runs: the image URL may have
+                // changed since, so range-resuming them could splice two
+                // different images into one corrupt page. Retries within
+                // this run resume their own partials below.
+                tmpDir.findFile("$filename.tmp")?.delete()
+                firstAttempt = false
+            }
+            var file = tmpDir.findFile("$filename.tmp") ?: tmpDir.createFile("$filename.tmp")!!
             // Resume only reasonably sized partials; anything larger restarts cleanly.
             var existingSize = file.length()
             if (existingSize > MAX_RESUME_SIZE) {
                 file.delete()
+                // Recreate the handle: opening an output stream on a
+                // deleted SAF document would fail this attempt.
+                file = tmpDir.createFile("$filename.tmp")!!
                 existingSize = 0L
             }
             val existingBytes = if (existingSize > 0) {
@@ -560,6 +633,20 @@ class MangaDownloader(
                 throw e
             }
             try {
+                if (response.code == 206 && existingSize > 0) {
+                    // Only splice the partial onto a range that starts
+                    // exactly where it ends; anything else would corrupt
+                    // the page. Dropping the partial makes the retry
+                    // below restart the page from scratch.
+                    val rangeStart = response.header("Content-Range")
+                        ?.substringAfter("bytes ", "")
+                        ?.substringBefore("-")
+                        ?.toLongOrNull()
+                    if (rangeStart != existingSize) {
+                        file.delete()
+                        throw IOException()
+                    }
+                }
                 throttler.apply {
                     bytesPerSecond(downloadPreferences.downloadSpeedLimit().get().toLong() * 1024)
                 }
@@ -572,7 +659,12 @@ class MangaDownloader(
                 }
                 throttledSource.close()
                 val extension = getImageExtension(response, file)
-                file.renameTo("$filename.$extension")
+                if (!file.renameTo("$filename.$extension")) {
+                    // The page is not finalized under its real name; fail so
+                    // the retry below runs instead of counting a ".tmp"
+                    // partial as a downloaded page.
+                    throw IOException()
+                }
             } catch (e: Exception) {
                 response.close()
                 // Keep the partial file so the retry can resume it.
@@ -608,8 +700,9 @@ class MangaDownloader(
             }
         }
         val extension = ImageUtil.findImageType(cacheFile.inputStream()) ?: return tmpFile
-        tmpFile.renameTo("$filename.${extension.extension}")
-        cacheFile.delete()
+        if (tmpFile.renameTo("$filename.${extension.extension}")) {
+            cacheFile.delete()
+        }
         return tmpFile
     }
 
@@ -679,15 +772,21 @@ class MangaDownloader(
         mangaDir: UniFile,
         dirname: String,
         tmpDir: UniFile,
-    ) {
+    ): Boolean {
         val zip = mangaDir.createFile("$dirname.cbz$TMP_DIR_SUFFIX")!!
         ZipWriter(context, zip).use { writer ->
             tmpDir.listFiles()?.forEach { file ->
                 writer.write(file)
             }
         }
-        zip.renameTo("$dirname.cbz")
+        if (!zip.renameTo("$dirname.cbz")) {
+            // Keep the tmp directory intact so a later resume can retry
+            // archiving instead of losing the downloaded pages.
+            zip.delete()
+            return false
+        }
         tmpDir.delete()
+        return true
     }
 
     /**
@@ -731,12 +830,21 @@ class MangaDownloader(
     }
 
     private fun addAllToQueue(downloads: List<MangaDownload>) {
-        _queueState.update {
-            downloads.forEach { download ->
+        _queueState.update { queue ->
+            // Dedupe here, at add time, against the queue as it stands
+            // now: queueing filters against a snapshot taken before the
+            // async restore lands, so without this a chapter queued
+            // during the restore window would be added twice (two jobs
+            // writing the same tmp directory) once the restore merges.
+            val queuedIds = queue.map { it.chapter.id }.toSet()
+            val fresh = downloads
+                .filter { it.chapter.id !in queuedIds }
+                .distinctBy { it.chapter.id }
+            fresh.forEach { download ->
                 download.status = MangaDownload.State.QUEUE
             }
-            store.addAll(downloads)
-            it + downloads
+            store.addAll(fresh)
+            queue + fresh
         }
     }
 

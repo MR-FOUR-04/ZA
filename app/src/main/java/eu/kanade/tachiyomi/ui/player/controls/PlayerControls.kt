@@ -660,7 +660,7 @@ fun PlayerControls(
             onFillermarkClicked = viewModel::fillermarkEpisode,
             onEpisodeClicked = {
                 viewModel.showDialog(Dialogs.None)
-                activity.changeEpisode(it)
+                activity.switchEpisode(it)
             },
             onDismissRequest = { viewModel.showDialog(Dialogs.None) },
         )
