@@ -150,7 +150,34 @@ import tachiyomi.domain.entries.anime.interactor.GetAnime
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.release.interactor.GetApplicationRelease
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_install
+import tachiyomi.i18n.action_not_now
+import tachiyomi.i18n.action_ok
+import tachiyomi.i18n.action_retry
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.http_server_start_failure
+import tachiyomi.i18n.unknown_error
+import tachiyomi.i18n.update_check_notification_download_complete
+import tachiyomi.i18n.updated_version
+import tachiyomi.i18n.verse_copied
+import tachiyomi.i18n.verse_storage_full_body
+import tachiyomi.i18n.verse_storage_full_open_settings
+import tachiyomi.i18n.verse_storage_full_title
+import tachiyomi.i18n.verse_tamper_get_official
+import tachiyomi.i18n.verse_tamper_message
+import tachiyomi.i18n.verse_tamper_title
+import tachiyomi.i18n.verse_update_available_message
+import tachiyomi.i18n.verse_update_available_title
+import tachiyomi.i18n.verse_update_blocked_tamper
+import tachiyomi.i18n.verse_update_check_code
+import tachiyomi.i18n.verse_update_copy_code
+import tachiyomi.i18n.verse_update_later
+import tachiyomi.i18n.verse_update_now
+import tachiyomi.i18n.verse_update_required_message
+import tachiyomi.i18n.verse_update_required_title
+import tachiyomi.i18n.verse_update_verify_failed_message
+import tachiyomi.i18n.verse_update_verify_failed_title
+import tachiyomi.i18n.whats_new
 import tachiyomi.mi.data.AnimeDatabase
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.util.collectAsState
@@ -407,7 +434,7 @@ class MainActivity : BaseActivity() {
         val startTime = System.currentTimeMillis()
         splashScreen?.setKeepOnScreenCondition {
             val elapsed = System.currentTimeMillis() - startTime
-            elapsed <= SPLASH_MIN_DURATION || !ready && elapsed <= SPLASH_MAX_DURATION
+            elapsed <= SPLASH_MIN_DURATION || (!ready && elapsed <= SPLASH_MAX_DURATION)
         }
         setSplashScreenExitAnimation(splashScreen)
 
@@ -664,6 +691,7 @@ class MainActivity : BaseActivity() {
                     },
                 )
             }
+
             VerseUpdateLogic.Decision.SOFT_PROMPT -> {
                 if (softPromptVisible) {
                     // Any dismissal (Later, Back, tap outside) snoozes
@@ -706,6 +734,7 @@ class MainActivity : BaseActivity() {
                     )
                 }
             }
+
             VerseUpdateLogic.Decision.NONE -> Unit
         }
     }
@@ -825,10 +854,13 @@ class MainActivity : BaseActivity() {
                         scope.launch {
                             when (AppUpdateDownloadJob.install(context, update)) {
                                 AppUpdateDownloadJob.InstallResult.STARTED -> Unit
+
                                 AppUpdateDownloadJob.InstallResult.FAILED ->
                                     context.toast(MR.strings.unknown_error)
+
                                 AppUpdateDownloadJob.InstallResult.BLOCKED_TAMPERED ->
                                     context.toast(MR.strings.verse_update_blocked_tamper)
+
                                 AppUpdateDownloadJob.InstallResult.VERIFICATION_FAILED -> {
                                     // install() deleted the bad file; clear it
                                     // here because the download flow only
@@ -950,6 +982,7 @@ class MainActivity : BaseActivity() {
                         navigator.push(LanguagePickerScreen())
                     }
                 }
+
                 !preferences.firstRunV2TourDone().get() -> VerseTourController.startAt(savedTourStep)
             }
         }
@@ -1021,7 +1054,9 @@ class MainActivity : BaseActivity() {
 
             val tabToOpen = when (intent.action) {
                 Constants.SHORTCUT_ANIMELIB -> HomeScreen.Tab.AnimeLib()
+
                 Constants.SHORTCUT_LIBRARY -> HomeScreen.Tab.Library()
+
                 Constants.SHORTCUT_MANGA -> {
                     val idToOpen = intent.extras?.getLong(Constants.MANGA_EXTRA)
                     if (idToOpen == null) {
@@ -1031,6 +1066,7 @@ class MainActivity : BaseActivity() {
                     navigator.popUntilRoot()
                     HomeScreen.Tab.Library(idToOpen)
                 }
+
                 Constants.SHORTCUT_ANIME -> {
                     val idToOpen = intent.extras?.getLong(Constants.ANIME_EXTRA)
                     if (idToOpen == null) {
@@ -1040,19 +1076,27 @@ class MainActivity : BaseActivity() {
                     navigator.popUntilRoot()
                     HomeScreen.Tab.AnimeLib(idToOpen)
                 }
+
                 Constants.SHORTCUT_UPDATES -> HomeScreen.Tab.Updates
+
                 Constants.SHORTCUT_HISTORY -> HomeScreen.Tab.History
+
                 Constants.SHORTCUT_SOURCES -> HomeScreen.Tab.Browse(false)
+
                 Constants.SHORTCUT_ANIMEEXTENSIONS -> HomeScreen.Tab.Browse(true, true)
+
                 Constants.SHORTCUT_EXTENSIONS -> HomeScreen.Tab.Browse(true)
+
                 Constants.SHORTCUT_DOWNLOADS -> {
                     navigator.popUntilRoot()
                     HomeScreen.Tab.More(toDownloads = true)
                 }
+
                 Constants.SHORTCUT_ANIME_DOWNLOADS -> {
                     navigator.popUntilRoot()
                     HomeScreen.Tab.More(toDownloads = true)
                 }
+
                 Intent.ACTION_SEARCH, Intent.ACTION_SEND, "com.google.android.gms.actions.SEARCH_ACTION" -> {
                     // If the intent match the "standard" Android search intent
                     // or the Google-specific search intent (triggered by saying or typing "search *query* on *Tachiyomi*" in Google Search/Google Assistant)
@@ -1081,6 +1125,7 @@ class MainActivity : BaseActivity() {
                             DeepLinkScreenType.MANGA -> {
                                 navigator.push(DeepLinkMangaScreen(query))
                             }
+
                             DeepLinkScreenType.ANIME -> {
                                 navigator.push(DeepLinkAnimeScreen(query))
                             }
@@ -1088,6 +1133,7 @@ class MainActivity : BaseActivity() {
                     }
                     null
                 }
+
                 INTENT_SEARCH -> { // Used by extensions (url intent handlers)
                     val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
                     if (!query.isNullOrEmpty()) {
@@ -1096,6 +1142,7 @@ class MainActivity : BaseActivity() {
                     }
                     null
                 }
+
                 INTENT_ANIMESEARCH -> { // Same as above
                     val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
                     if (!query.isNullOrEmpty()) {
@@ -1104,6 +1151,7 @@ class MainActivity : BaseActivity() {
                     }
                     null
                 }
+
                 Intent.ACTION_VIEW -> {
                     // Handling opening of backup files
                     if (intent.data.toString().endsWith(".tachibk")) {
@@ -1125,6 +1173,7 @@ class MainActivity : BaseActivity() {
                     }
                     null
                 }
+
                 else -> {
                     ready = true
                     return false

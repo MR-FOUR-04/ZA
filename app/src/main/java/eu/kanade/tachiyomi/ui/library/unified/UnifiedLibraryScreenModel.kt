@@ -633,9 +633,12 @@ class UnifiedLibraryScreenModel(
             val sourceId = entry.anime!!.anime.source
             val warning = when {
                 sourceId == LocalAnimeSource.ID -> MangaContentWarning.SAFE
+
                 tierInputs.animeWarnings.containsKey(sourceId) ->
                     tierInputs.animeWarnings[sourceId]
+
                 !tierInputs.animeReady -> MangaContentWarning.NSFW
+
                 else -> null
             }
             UnifiedLibraryLogic.animeHiddenByTier(warning, tierInputs.tier, metadataAdult)
@@ -643,9 +646,12 @@ class UnifiedLibraryScreenModel(
             val sourceId = entry.manga!!.manga.source
             val warning = when {
                 sourceId == LocalMangaSource.ID -> MangaContentWarning.SAFE
+
                 tierInputs.mangaWarnings.containsKey(sourceId) ->
                     tierInputs.mangaWarnings[sourceId]
+
                 !tierInputs.mangaReady -> MangaContentWarning.NSFW
+
                 else -> null
             }
             UnifiedLibraryLogic.mangaHiddenByTier(warning, tierInputs.tier, metadataAdult)
@@ -1058,10 +1064,12 @@ class UnifiedLibraryScreenModel(
                 if (pending.identityChanged) typeResolutionVersion.update { it + 1 }
                 return
             }
+
             is ResolveStart.Empty -> {
                 if (pending.identityChanged) typeResolutionVersion.update { it + 1 }
                 return
             }
+
             is ResolveStart.Start -> Triple(
                 pending.pendingManga,
                 pending.pendingAnime,
@@ -1395,6 +1403,7 @@ class UnifiedLibraryScreenModel(
                                 markTypeFailed(manga.id)
                             }
                         }
+
                         is WorkMetadataService.MetadataResult.NoMatch -> {
                             // Settled NoMatch clears a stale adult
                             // flag from the previous identity: the
@@ -1443,6 +1452,7 @@ class UnifiedLibraryScreenModel(
                             }
                             markTypeFailed(manga.id)
                         }
+
                         is WorkMetadataService.MetadataResult.Failure -> {
                             // Not attempted, not failed yet: the
                             // title stays identifying while the
@@ -1628,6 +1638,7 @@ class UnifiedLibraryScreenModel(
                                 typeResolutionVersion.update { it + 1 }
                             }
                         }
+
                         is WorkMetadataService.MetadataResult.NoMatch -> {
                             // Settled NoMatch clears a stale adult
                             // flag, mirroring the manga side: the
@@ -1668,6 +1679,7 @@ class UnifiedLibraryScreenModel(
                                 typeResolutionVersion.update { it + 1 }
                             }
                         }
+
                         is WorkMetadataService.MetadataResult.Failure -> {
                             failedAnimeIds += anime.id
                         }

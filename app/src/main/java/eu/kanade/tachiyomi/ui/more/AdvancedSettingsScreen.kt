@@ -60,6 +60,27 @@ import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.ui.setting.PlayerSettingsScreen
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_player
+import tachiyomi.i18n.browse
+import tachiyomi.i18n.label_data_storage
+import tachiyomi.i18n.pref_category_advanced
+import tachiyomi.i18n.pref_category_appearance
+import tachiyomi.i18n.pref_category_downloads
+import tachiyomi.i18n.pref_category_library
+import tachiyomi.i18n.pref_category_reader
+import tachiyomi.i18n.pref_category_security
+import tachiyomi.i18n.pref_category_tracking
+import tachiyomi.i18n.verse_advanced_advanced_subtitle
+import tachiyomi.i18n.verse_advanced_appearance_subtitle
+import tachiyomi.i18n.verse_advanced_browse_subtitle
+import tachiyomi.i18n.verse_advanced_data_subtitle
+import tachiyomi.i18n.verse_advanced_downloads_subtitle
+import tachiyomi.i18n.verse_advanced_library_subtitle
+import tachiyomi.i18n.verse_advanced_player_subtitle
+import tachiyomi.i18n.verse_advanced_reader_subtitle
+import tachiyomi.i18n.verse_advanced_security_subtitle
+import tachiyomi.i18n.verse_advanced_tracking_subtitle
+import tachiyomi.i18n.verse_profile_advanced_title
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 

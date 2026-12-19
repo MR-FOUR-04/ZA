@@ -162,7 +162,94 @@ import tachiyomi.domain.entries.manga.model.asMangaCover
 import tachiyomi.domain.library.manga.model.MangaLibrarySort
 import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_move_category
+import tachiyomi.i18n.action_select_all
+import tachiyomi.i18n.action_sort
+import tachiyomi.i18n.action_sort_alpha
+import tachiyomi.i18n.action_sort_chapter_fetch_date
+import tachiyomi.i18n.action_sort_date_added
+import tachiyomi.i18n.action_sort_last_manga_update
+import tachiyomi.i18n.action_sort_last_read
+import tachiyomi.i18n.action_sort_random
+import tachiyomi.i18n.action_sort_total
+import tachiyomi.i18n.action_sort_unread_count
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.no_next_episode
+import tachiyomi.i18n.check_for_updates
+import tachiyomi.i18n.home_hero_continue
+import tachiyomi.i18n.information_no_entries_found
+import tachiyomi.i18n.label_library
+import tachiyomi.i18n.library_filter_all
+import tachiyomi.i18n.no_next_chapter
+import tachiyomi.i18n.sort_direction_ascending
+import tachiyomi.i18n.sort_direction_descending
+import tachiyomi.i18n.update_already_running
+import tachiyomi.i18n.updating_category
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_home_progress_chapters
+import tachiyomi.i18n.verse_home_progress_episodes
+import tachiyomi.i18n.verse_library_action_failed
+import tachiyomi.i18n.verse_library_action_move
+import tachiyomi.i18n.verse_library_action_read
+import tachiyomi.i18n.verse_library_action_unread
+import tachiyomi.i18n.verse_library_category_chip
+import tachiyomi.i18n.verse_library_category_empty_sentence
+import tachiyomi.i18n.verse_library_category_gone
+import tachiyomi.i18n.verse_library_category_main
+import tachiyomi.i18n.verse_library_clear_search
+import tachiyomi.i18n.verse_library_continue
+import tachiyomi.i18n.verse_library_create_list
+import tachiyomi.i18n.verse_library_discover_titles
+import tachiyomi.i18n.verse_library_done
+import tachiyomi.i18n.verse_library_empty_sentence
+import tachiyomi.i18n.verse_library_error_sentence
+import tachiyomi.i18n.verse_library_filter
+import tachiyomi.i18n.verse_library_identify_failed
+import tachiyomi.i18n.verse_library_identify_failed_soft
+import tachiyomi.i18n.verse_library_identifying
+import tachiyomi.i18n.verse_library_list_hidden
+import tachiyomi.i18n.verse_library_list_hidden_filter
+import tachiyomi.i18n.verse_library_list_hidden_search
+import tachiyomi.i18n.verse_library_list_keep_hidden
+import tachiyomi.i18n.verse_library_list_show
+import tachiyomi.i18n.verse_library_list_will_show
+import tachiyomi.i18n.verse_library_lists_showing
+import tachiyomi.i18n.verse_library_lists_title
+import tachiyomi.i18n.verse_library_more_options
+import tachiyomi.i18n.verse_library_new_list_hint
+import tachiyomi.i18n.verse_library_no_results_sentence
+import tachiyomi.i18n.verse_library_progress_short
+import tachiyomi.i18n.verse_library_random_title
+import tachiyomi.i18n.verse_library_remove
+import tachiyomi.i18n.verse_library_remove_confirm_many
+import tachiyomi.i18n.verse_library_remove_confirm_one
+import tachiyomi.i18n.verse_library_removed_count
+import tachiyomi.i18n.verse_library_retry
+import tachiyomi.i18n.verse_library_search_hidden_lists
+import tachiyomi.i18n.verse_library_search_hint
+import tachiyomi.i18n.verse_library_search_type_hidden
+import tachiyomi.i18n.verse_library_see_your_titles
+import tachiyomi.i18n.verse_library_select
+import tachiyomi.i18n.verse_library_select_titles
+import tachiyomi.i18n.verse_library_selected_count
+import tachiyomi.i18n.verse_library_selected_hidden
+import tachiyomi.i18n.verse_library_selected_list_a11y
+import tachiyomi.i18n.verse_library_show_all
+import tachiyomi.i18n.verse_library_tier_hidden_count
+import tachiyomi.i18n.verse_library_tier_hidden_one
+import tachiyomi.i18n.verse_library_titles_all_lists
+import tachiyomi.i18n.verse_library_titles_all_lists_one
+import tachiyomi.i18n.verse_library_titles_hidden_lists
+import tachiyomi.i18n.verse_library_titles_in_list
+import tachiyomi.i18n.verse_library_titles_in_list_one
+import tachiyomi.i18n.verse_library_type_empty_sentence
+import tachiyomi.i18n.verse_library_type_hidden_lists
+import tachiyomi.i18n.verse_library_undo
+import tachiyomi.i18n.verse_library_unread_count
+import tachiyomi.i18n.work_type_anime
+import tachiyomi.i18n.work_type_manga
+import tachiyomi.i18n.work_type_manhwa
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -544,9 +631,11 @@ data object UnifiedLibraryTab : Tab {
                                                         )
                                                     }
                                                 }
+
                                                 state.totalCount == 1 -> stringResource(
                                                     MR.strings.verse_library_titles_all_lists_one,
                                                 )
+
                                                 else -> stringResource(
                                                     MR.strings.verse_library_titles_all_lists,
                                                     state.totalCount,
@@ -701,6 +790,7 @@ data object UnifiedLibraryTab : Tab {
                                     LibrarySkeleton()
                                 }
                             }
+
                             state.hasError -> {
                                 LibraryTerminalState {
                                     ErrorState(
@@ -710,6 +800,7 @@ data object UnifiedLibraryTab : Tab {
                                     )
                                 }
                             }
+
                             state.isLibraryEmpty -> {
                                 LibraryTerminalState {
                                     EmptyState(
@@ -720,6 +811,7 @@ data object UnifiedLibraryTab : Tab {
                                     )
                                 }
                             }
+
                             else -> {
                                 // The search hint's visibility plan is fed
                                 // the header rows' measured heights, not a
@@ -995,6 +1087,7 @@ data object UnifiedLibraryTab : Tab {
                                             LibrarySkeleton()
                                         }
                                     }
+
                                     state.isAllHiddenByTier -> {
                                         LibraryTerminalState {
                                             LibraryEmptyState(
@@ -1016,6 +1109,7 @@ data object UnifiedLibraryTab : Tab {
                                             )
                                         }
                                     }
+
                                     !anyEntries && searchActive && !state.searchMatchesExist -> {
                                         LibraryTerminalState {
                                             if (state.searchMatchesInHiddenLists) {
@@ -1056,6 +1150,7 @@ data object UnifiedLibraryTab : Tab {
                                             }
                                         }
                                     }
+
                                     !anyEntries && searchActive -> {
                                         // Matches exist, but the type chip
                                         // hides every one of them.
@@ -1080,6 +1175,7 @@ data object UnifiedLibraryTab : Tab {
                                             )
                                         }
                                     }
+
                                     !anyEntries &&
                                         state.typeFilter ==
                                         UnifiedLibraryScreenModel.LibraryTypeFilter.ALL -> {
@@ -1134,6 +1230,7 @@ data object UnifiedLibraryTab : Tab {
                                             }
                                         }
                                     }
+
                                     !anyEntries -> {
                                         LibraryTerminalState {
                                             if (state.typeMatchesInHiddenLists) {
@@ -1182,6 +1279,7 @@ data object UnifiedLibraryTab : Tab {
                                             }
                                         }
                                     }
+
                                     page == null -> {
                                         // The picked list exists but the
                                         // current search/filter hides it:
@@ -1240,6 +1338,7 @@ data object UnifiedLibraryTab : Tab {
                                             }
                                         }
                                     }
+
                                     page.entries.isEmpty() -> {
                                         LibraryTerminalState {
                                             if (firstNonEmptyPage != null &&
@@ -1278,6 +1377,7 @@ data object UnifiedLibraryTab : Tab {
                                             }
                                         }
                                     }
+
                                     else -> {
                                         LazyVerticalGrid(
                                             state = gridState,
@@ -1417,6 +1517,7 @@ data object UnifiedLibraryTab : Tab {
                     },
                 )
             }
+
             UnifiedLibraryScreenModel.Dialog.ChangeCategory -> {
                 ChangeUnifiedCategoryDialog(
                     categories = state.categories,
@@ -1425,6 +1526,7 @@ data object UnifiedLibraryTab : Tab {
                     onDismiss = screenModel::dismissDialog,
                 )
             }
+
             null -> Unit
         }
     }

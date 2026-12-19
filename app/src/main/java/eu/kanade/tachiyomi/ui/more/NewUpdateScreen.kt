@@ -20,6 +20,7 @@ import eu.kanade.tachiyomi.data.updater.AppUpdateDownloadJob
 import eu.kanade.tachiyomi.util.system.openInBrowser
 import eu.kanade.tachiyomi.util.system.toast
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_update_blocked_tamper
 
 class NewUpdateScreen(
     private val versionName: String,

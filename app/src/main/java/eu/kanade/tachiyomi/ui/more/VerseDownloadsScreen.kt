@@ -90,6 +90,26 @@ import tachiyomi.domain.download.service.DownloadPreferences
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.domain.storage.service.StoragePreferences
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.file_picker_error
+import tachiyomi.i18n.pref_category_downloads
+import tachiyomi.i18n.verse_cancel
+import tachiyomi.i18n.verse_delete
+import tachiyomi.i18n.verse_downloads_delete_all
+import tachiyomi.i18n.verse_downloads_delete_all_subtitle
+import tachiyomi.i18n.verse_downloads_delete_confirm
+import tachiyomi.i18n.verse_downloads_delete_failed
+import tachiyomi.i18n.verse_downloads_delete_partial
+import tachiyomi.i18n.verse_downloads_delete_still_working
+import tachiyomi.i18n.verse_downloads_deleted
+import tachiyomi.i18n.verse_downloads_deleting
+import tachiyomi.i18n.verse_downloads_deleting_hide
+import tachiyomi.i18n.verse_downloads_location
+import tachiyomi.i18n.verse_downloads_location_app_folder
+import tachiyomi.i18n.verse_downloads_location_loading
+import tachiyomi.i18n.verse_downloads_see_titles
+import tachiyomi.i18n.verse_downloads_used
+import tachiyomi.i18n.verse_downloads_wifi_only
+import tachiyomi.i18n.verse_downloads_wifi_only_subtitle
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
@@ -218,9 +238,11 @@ class VerseDownloadsScreen : Screen() {
                 remaining == null -> {
                     snackbarHostState.showSnackbar(deleteFailedText)
                 }
+
                 remaining == 0L -> {
                     snackbarHostState.showSnackbar(deletedText)
                 }
+
                 else -> {
                     snackbarHostState.showSnackbar(
                         context.stringResource(

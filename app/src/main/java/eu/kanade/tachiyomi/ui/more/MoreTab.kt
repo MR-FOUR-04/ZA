@@ -30,6 +30,12 @@ import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
 import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.label_more
+import tachiyomi.i18n.pref_manga_content_tier_all
+import tachiyomi.i18n.pref_manga_content_tier_safe_only
+import tachiyomi.i18n.theme_dark
+import tachiyomi.i18n.theme_light
+import tachiyomi.i18n.theme_system
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -97,7 +103,9 @@ private fun SettingsHubContent(showBackButton: Boolean) {
                 // SAFE_AND_MIXED is a legacy stored value with
                 // SAFE_ONLY's visibility; both read "Hide 18+".
                 MangaContentTier.SAFE_ONLY -> MR.strings.pref_manga_content_tier_safe_only
+
                 MangaContentTier.SAFE_AND_MIXED -> MR.strings.pref_manga_content_tier_safe_only
+
                 MangaContentTier.ALL -> MR.strings.pref_manga_content_tier_all
             },
         ),
