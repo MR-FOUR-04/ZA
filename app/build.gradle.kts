@@ -250,7 +250,7 @@ dependencies {
 
     // Job scheduling
     implementation(androidx.workmanager)
-    implementation(androidx.workmanager.ktx)
+    implementation(androidx.workKtx)
 
     // RxJava
     implementation(libs.rxjava)
