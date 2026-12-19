@@ -57,7 +57,7 @@ dependencies {
     implementation(aniyomilibs.ffmpeg.kit)
 
     // TorrServer (16 KB-aligned rebuild, fetched from AV; see fetch-binaries.sh)
-    implementation(files("$rootDir/libs/torrserver-16kb.aar"))
+    implementation(project(":libs:torrserver"))
 
     // Tests
     testImplementation(libs.bundles.test)

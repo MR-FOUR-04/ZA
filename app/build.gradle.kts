@@ -325,7 +325,7 @@ dependencies {
     implementation(aniyomilibs.ffmpeg.kit)
     implementation(aniyomilibs.arthenica.smartexceptions)
     // TorrServer (16 KB-aligned rebuild, fetched from AV; see fetch-binaries.sh)
-    implementation(files("$rootDir/libs/torrserver-16kb.aar"))
+    implementation(project(":libs:torrserver"))
     // seeker seek bar
     implementation(aniyomilibs.seeker)
     // true type parser

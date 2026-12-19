@@ -1,0 +1,1 @@
+-keep class xyz.secozzi.torrserver.TorrServer { *; }

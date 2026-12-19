@@ -20,6 +20,13 @@ fetch() {
 
 # TorrServer 16 KB rebuild (MatriX.152, Go 1.27.5, NDK r30); GPL-3.0 source: libs/torrserver-16kb-src.tar.gz in AV
 fetch "libs/torrserver-16kb.aar" "148d1ee1a1e1202d1bf13a4b67690c7c1e1371eea751b9357037897223f34163"
+# Unpack the TorrServer AAR for the :libs:torrserver wrapper module
+# (AGP rejects direct local .aar deps in library modules).
+mkdir -p libs/torrserver/src/main/jniLibs/arm64-v8a
+unzip -qo libs/torrserver-16kb.aar classes.jar -d libs/torrserver
+unzip -qo libs/torrserver-16kb.aar "jni/arm64-v8a/*.so" -d libs/torrserver/src/main/jniLibs
+mv libs/torrserver/src/main/jniLibs/jni/arm64-v8a/*.so libs/torrserver/src/main/jniLibs/arm64-v8a/
+rmdir libs/torrserver/src/main/jniLibs/jni/arm64-v8a libs/torrserver/src/main/jniLibs/jni
 fetch ".github/assets/logo.png" "ecc6db7217cfde6e791d59f02699114b910dc4c2aa5c07d1d1c3b97916ddadb8"
 fetch ".idea/icon.png" "89706dd42584e4803bf80abe1878538604f55cdefc305b1a355bc432c97f0b45"
 fetch "app/src/debug/ic_launcher-playstore.png" "9b2006aa364726cdcf8997174e325c0746f96671a6de3f077534d8e2ed29baa2"
