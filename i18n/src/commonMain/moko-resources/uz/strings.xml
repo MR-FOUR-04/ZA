@@ -1050,7 +1050,7 @@
     <string name="verse_download_run_error">Nimadir xato ketdi, shuning uchun yuklab olish erta toʻxtadi. %1$d manba oʻrnatildi. Quyida qayta urinib koʻring.</string>
 
     <!-- Verse -->
-    <string name="verse_search_locals_only_sources_off">Hozir faqat mahalliy fayllaringizdan qidirish mumkin. Manbalaringiz o\\'chirilgan.</string>
+    <string name="verse_search_locals_only_sources_off">Hozir faqat mahalliy fayllaringizdan qidirish mumkin. Manbalaringiz o\'chirilgan.</string>
     <string name="verse_search_locals_only_language_hidden">Hozir faqat mahalliy fayllaringizdan qidirish mumkin. Til sozlamangiz manbalaringizni yashirmoqda.</string>
     <string name="verse_work_tier_checking">Bu sarlavha tekshirilmoqda…</string>
     <string name="verse_work_tier_unchecked_no_match">Bu sarlavha hali tekshirilmagan, shuning uchun hozircha yashirin boʻlib qoladi. Tekshirish uchun toʻgʻri sarlavhani toping yoki uni koʻrish uchun kontent sozlamangizni oʻzgartiring.</string>

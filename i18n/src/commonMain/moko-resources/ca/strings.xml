@@ -1486,8 +1486,8 @@
     <string name="verse_discover_trending_tier_hidden">La teva configuració de contingut amaga els títols en tendència. Canvia-la per veure\'ls aquí.</string>
 
     <!-- Verse -->
-    <string name="verse_download_done_skipped">Fet. S\\'han instal·lat %1$d fonts. %2$d s\'han omès per la teva configuració de contingut.</string>
-    <string name="verse_download_done_skipped_failures">%2$d s\'han omès per la teva configuració de contingut. %1$d instal·lades, %3$d no s\\'han pogut instal·lar. Torna-ho a provar a sota.</string>
+    <string name="verse_download_done_skipped">Fet. S\'han instal·lat %1$d fonts. %2$d s\'han omès per la teva configuració de contingut.</string>
+    <string name="verse_download_done_skipped_failures">%2$d s\'han omès per la teva configuració de contingut. %1$d instal·lades, %3$d no s\'han pogut instal·lar. Torna-ho a provar a sota.</string>
     <string name="verse_download_stopped_skipped">Aturat. %1$d fonts instal·lades. %2$d s\'han omès per la teva configuració de contingut.</string>
 
     <!-- Verse -->
@@ -1531,7 +1531,7 @@
 
     <!-- Verse -->
     <string name="verse_search_locals_only_sources_off">Ara mateix només es poden cercar els teus fitxers locals. Les teves fonts estan desactivades.</string>
-    <string name="verse_search_locals_only_language_hidden">Ara mateix només es poden cercar els teus fitxers locals. La teva configuració d\\'idioma amaga les teves fonts.</string>
+    <string name="verse_search_locals_only_language_hidden">Ara mateix només es poden cercar els teus fitxers locals. La teva configuració d\'idioma amaga les teves fonts.</string>
     <string name="verse_work_tier_checking">S\'està comprovant aquest títol…</string>
     <string name="verse_work_tier_unchecked_no_match">Aquest títol encara no s\'ha pogut comprovar, així que de moment roman ocult. Troba el títol correcte per comprovar-lo o canvia la configuració de contingut per veure\'l.</string>
     <string name="verse_profile_list_more_title_one">1 títol més</string>

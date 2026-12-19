@@ -1487,7 +1487,7 @@
 
     <!-- Verse -->
     <string name="verse_download_done_skipped">Terminé. %1$d sources installées. %2$d ignorées en raison de votre réglage de contenu.</string>
-    <string name="verse_download_done_skipped_failures">%2$d ignorées en raison de votre réglage de contenu. %1$d installées, %3$d n\\'ont pas pu être installées. Réessayez ci-dessous.</string>
+    <string name="verse_download_done_skipped_failures">%2$d ignorées en raison de votre réglage de contenu. %1$d installées, %3$d n\'ont pas pu être installées. Réessayez ci-dessous.</string>
     <string name="verse_download_stopped_skipped">Arrêté. %1$d sources installées. %2$d ignorées en raison de votre réglage de contenu.</string>
 
     <!-- Verse -->

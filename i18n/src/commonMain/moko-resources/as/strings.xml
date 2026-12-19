@@ -1553,5 +1553,5 @@
     <string name="verse_work_ratings_load_failed">মূল্যায়ন ল\'ড কৰিব পৰা নগ\'ল। আপোনাৰ সংযোগ পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।</string>
 
     <!-- Verse -->
-    <string name="verse_discover_found_in_explore">%1$s ত পোৱা গ\\'ল — তলৰ ফলাফলৰ পৰা খোলক</string>
+    <string name="verse_discover_found_in_explore">%1$s ত পোৱা গ\'ল — তলৰ ফলাফলৰ পৰা খোলক</string>
 </resources>
