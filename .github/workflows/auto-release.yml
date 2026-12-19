@@ -58,9 +58,10 @@ jobs:
       - name: Diagnose i18n generation
         run: |
             ./gradlew :i18n:assembleRelease --no-build-cache || true
-            find i18n/build -name "*.kt" -path "*generated*" | head -30
-            grep -rln "lock_always" i18n/build/generated 2>/dev/null || echo "lock_always NOT in generated sources"
-            grep -rn "val lock_always\|lock_always" i18n/build/generated 2>/dev/null | head -5
+            echo "commonMain vals:"; grep -c "public val" i18n/build/generated/moko-resources/commonMain/src/tachiyomi/i18n/MR.kt
+            echo "androidMain vals:"; grep -c "public val" i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt
+            grep -n "lock_always\|lock_never\|pref_incognito_mode\|information_cloudflare_bypass_failure\|information_webview_outdated\|information_webview_required" i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt || echo "NONE of the 6 in androidMain MR.kt"
+            grep -n "lock_always\|lock_never\|pref_incognito_mode\|information_cloudflare_bypass_failure\|information_webview_outdated\|information_webview_required" i18n/build/generated/moko-resources/androidMain/res/values/multiplatform_strings.xml || echo "NONE of the 6 in base res"
 
       - name: Check code format
         run: ./gradlew spotlessCheck
