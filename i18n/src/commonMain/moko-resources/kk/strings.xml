@@ -1421,4 +1421,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s ішінен табылды — оны төмендегі нәтижелерден ашыңыз</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Мәселелер туралы есептер жіберу</string>
+    <string name="pref_problem_reports_summary">Мәселелерді түзетуге көмектесу үшін анонимді апат есептерін автоматты түрде жіберу. Тек техникалық мәліметтер жіберіледі (қате түрі, қолданба мен құрылғы нұсқасы) — кітапханаңыз, тіркелгіңіз немесе оқу әрекетіңіз ешқашан жіберілмейді</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse-тің бұл көшірмесі түпнұсқа болмауы мүмкін</string>
+    <string name="verse_tamper_message">Verse өзін тексеріп, бұл көшірменің жасалғаннан кейін өзгертілгенін анықтады. Біреу оны көшіріп немесе өзгертіп жіберген болуы мүмкін. Қауіпсіздігіңіз үшін Verse-ті ресми жүктеу бетінен қайта алыңыз. Бұл көшірмеде жаңартулар өшірулі.</string>
+    <string name="verse_tamper_get_official">Ресми Verse-ті алу</string>
+    <string name="verse_update_blocked_tamper">Жаңартулар өшірулі, өйткені Verse-тің бұл көшірмесі түпнұсқа болмауы мүмкін.</string>
+    <string name="verse_update_check_code">Жаңартудың қауіпсіздік коды: %1$s</string>
+    <string name="verse_update_copy_code">Толық кодты көшіру</string>
+    <string name="verse_update_verify_failed_title">Жаңарту қауіпсіздігіңіз үшін тоқтатылды</string>
+    <string name="verse_update_verify_failed_message">Жүктелген жаңарту Verse-тің қауіпсіздік кодына сәйкес келмейді, сондықтан ол жойылды және орнатылмайды. Жаңартуды ресми беттен қайта жүктеп алыңыз.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Жад толы</string>
+    <string name="verse_storage_full_body">Бұл құрылғыда жад орны таусылғандықтан Verse кітапханасын аша алмады. Біраз орын босатып, қайталап көріңіз.</string>
+    <string name="verse_storage_full_open_settings">Жад параметрлерін ашу</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Сақтау қалтаңыз қолжетімсіз, сондықтан бұл сақтық көшірме қолданба қалтасына сақталды.</string>
+    <string name="verse_storage_fallback_in_use">Сақтау қалтасы қолжетімсіз — әзірге қолданба қалтасы пайдаланылуда</string>
 </resources>

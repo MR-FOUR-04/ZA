@@ -922,4 +922,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">រកឃើញក្នុង %1$s — បើកវាពីលទ្ធផលខាងក្រោម</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">ផ្ញើរបាយការណ៍បញ្ហា</string>
+    <string name="pref_problem_reports_summary">ផ្ញើរបាយការណ៍គាំងអនាមិកដោយស្វ័យប្រវត្តិ ដើម្បីជួយដោះស្រាយបញ្ហា។ មានតែព័ត៌មានបច្ចេកទេសប៉ុណ្ណោះដែលត្រូវបានផ្ញើ (ប្រភេទកំហុស កំណែកម្មវិធី និងឧបករណ៍) — មិនដែលផ្ញើបណ្ណាល័យ គណនី ឬសកម្មភាពអានរបស់អ្នកទេ</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">ច្បាប់ចម្លង Verse នេះអាចមិនពិតប្រាកដ</string>
+    <string name="verse_tamper_message">Verse បានពិនិត្យខ្លួនឯង ហើយរកឃើញថា ច្បាប់ចម្លងនេះត្រូវបានផ្លាស់ប្តូរបន្ទាប់ពីវាត្រូវបានបង្កើត។ នរណាម្នាក់អាចបានចម្លង ឬកែប្រែវា។ ដើម្បីសុវត្ថិភាពរបស់អ្នក សូមទាញយក Verse ម្តងទៀតពីទំព័រទាញយកផ្លូវការ។ ការអាប់ដេតត្រូវបានបិទនៅក្នុងច្បាប់ចម្លងនេះ។</string>
+    <string name="verse_tamper_get_official">ទទួលបាន Verse ផ្លូវការ</string>
+    <string name="verse_update_blocked_tamper">ការអាប់ដេតត្រូវបានបិទ ព្រោះច្បាប់ចម្លង Verse នេះអាចមិនពិតប្រាកដ។</string>
+    <string name="verse_update_check_code">កូដសុវត្ថិភាពនៃការអាប់ដេត៖ %1$s</string>
+    <string name="verse_update_copy_code">ចម្លងកូដពេញលេញ</string>
+    <string name="verse_update_verify_failed_title">ការអាប់ដេតត្រូវបានបញ្ឈប់ដើម្បីសុវត្ថិភាពរបស់អ្នក</string>
+    <string name="verse_update_verify_failed_message">ការអាប់ដេតដែលបានទាញយកមិនត្រូវគ្នានឹងកូដសុវត្ថិភាពពី Verse ទេ ដូច្នេះវាត្រូវបានលុប ហើយនឹងមិនត្រូវបានដំឡើងទេ។ សូមទាញយកការអាប់ដេតម្តងទៀតពីទំព័រផ្លូវការ។</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">ទំហំផ្ទុកពេញ</string>
+    <string name="verse_storage_full_body">Verse មិនអាចបើកបណ្ណាល័យរបស់វាបានទេ ព្រោះឧបករណ៍នេះអស់ទំហំផ្ទុក។ សូមបញ្ចេញទំហំខ្លះ រួចព្យាយាមម្ដងទៀត។</string>
+    <string name="verse_storage_full_open_settings">បើកការកំណត់ទំហំផ្ទុក</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">ថតផ្ទុករបស់អ្នកមិនអាចប្រើបានទេ ដូច្នេះការបម្រុងទុកនេះត្រូវបានរក្សាទុកក្នុងថតកម្មវិធីវិញ។</string>
+    <string name="verse_storage_fallback_in_use">ថតផ្ទុកមិនអាចប្រើបាន — កំពុងប្រើថតកម្មវិធីជាបណ្តោះអាសន្ន</string>
 </resources>

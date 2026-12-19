@@ -1221,4 +1221,27 @@
     <!-- Verse -->
     <string name="not_selected">ಆಯ್ಕೆಮಾಡಲಾಗಿಲ್ಲ</string>
     <string name="selected">ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">ಸಮಸ್ಯೆ ವರದಿಗಳನ್ನು ಕಳುಹಿಸಿ</string>
+    <string name="pref_problem_reports_summary">ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಲು ಸಹಾಯ ಮಾಡಲು ಅನಾಮಧೇಯ ಕ್ರ್ಯಾಶ್ ವರದಿಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಳುಹಿಸಿ. ತಾಂತ್ರಿಕ ವಿವರಗಳನ್ನು ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ (ದೋಷದ ಪ್ರಕಾರ, ಅಪ್ಲಿಕೇಶನ್ ಮತ್ತು ಸಾಧನ ಆವೃತ್ತಿ) — ನಿಮ್ಮ ಲೈಬ್ರರಿ, ಖಾತೆ ಅಥವಾ ಓದುವ ಚಟುವಟಿಕೆ ಎಂದಿಗೂ ಅಲ್ಲ</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse ನ ಈ ಪ್ರತಿಯು ನೈಜವಾಗಿರದಿರಬಹುದು</string>
+    <string name="verse_tamper_message">Verse ತನ್ನನ್ನು ತಾನು ಪರಿಶೀಲಿಸಿ, ಈ ಪ್ರತಿಯನ್ನು ರಚಿಸಿದ ನಂತರ ಬದಲಾಯಿಸಲಾಗಿದೆ ಎಂದು ಕಂಡುಕೊಂಡಿದೆ. ಯಾರಾದರೂ ಇದನ್ನು ನಕಲಿಸಿರಬಹುದು ಅಥವಾ ಬದಲಾಯಿಸಿರಬಹುದು. ನಿಮ್ಮ ಸುರಕ್ಷತೆಗಾಗಿ, ಅಧಿಕೃತ ಡೌನ್‌ಲೋಡ್ ಪುಟದಿಂದ Verse ಅನ್ನು ಮತ್ತೆ ಪಡೆಯಿರಿ. ಈ ಪ್ರತಿಯಲ್ಲಿ ನವೀಕರಣಗಳನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="verse_tamper_get_official">ಅಧಿಕೃತ Verse ಪಡೆಯಿರಿ</string>
+    <string name="verse_update_blocked_tamper">Verse ನ ಈ ಪ್ರತಿಯು ನೈಜವಾಗಿರದಿರಬಹುದಾದ್ದರಿಂದ ನವೀಕರಣಗಳನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="verse_update_check_code">ನವೀಕರಣ ಸುರಕ್ಷತಾ ಕೋಡ್: %1$s</string>
+    <string name="verse_update_copy_code">ಪೂರ್ಣ ಕೋಡ್ ನಕಲಿಸಿ</string>
+    <string name="verse_update_verify_failed_title">ನಿಮ್ಮ ಸುರಕ್ಷತೆಗಾಗಿ ನವೀಕರಣವನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ</string>
+    <string name="verse_update_verify_failed_message">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ನವೀಕರಣವು Verse ನ ಸುರಕ್ಷತಾ ಕೋಡ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದನ್ನು ಅಳಿಸಲಾಗಿದೆ ಮತ್ತು ಸ್ಥಾಪಿಸಲಾಗುವುದಿಲ್ಲ. ದಯವಿಟ್ಟು ಅಧಿಕೃತ ಪುಟದಿಂದ ನವೀಕರಣವನ್ನು ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">ಶೇಖರಣೆ ತುಂಬಿದೆ</string>
+    <string name="verse_storage_full_body">ಈ ಸಾಧನದಲ್ಲಿ ಶೇಖರಣಾ ಸ್ಥಳ ಮುಗಿದಿರುವುದರಿಂದ Verse ತನ್ನ ಲೈಬ್ರರಿಯನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಸ್ಥಳವನ್ನು ಖಾಲಿ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="verse_storage_full_open_settings">ಶೇಖರಣಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">ನಿಮ್ಮ ಸಂಗ್ರಹಣಾ ಫೋಲ್ಡರ್ ಲಭ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಬ್ಯಾಕಪ್ ಅನ್ನು ಆ್ಯಪ್ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="verse_storage_fallback_in_use">ಸಂಗ್ರಹಣಾ ಫೋಲ್ಡರ್ ಲಭ್ಯವಿಲ್ಲ — ಸದ್ಯಕ್ಕೆ ಆ್ಯಪ್ ಫೋಲ್ಡರ್ ಬಳಸಲಾಗುತ್ತಿದೆ</string>
 </resources>
