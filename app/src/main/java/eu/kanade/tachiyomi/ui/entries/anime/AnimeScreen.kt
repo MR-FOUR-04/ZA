@@ -42,6 +42,8 @@ import eu.kanade.presentation.util.AssistContentScreen
 import eu.kanade.presentation.util.Screen
 import eu.kanade.presentation.util.formatEpisodeNumber
 import eu.kanade.presentation.util.isTabletUi
+import eu.kanade.presentation.work.ManualMatchDialog
+import eu.kanade.presentation.work.WorkLoadingScreen
 import eu.kanade.tachiyomi.animesource.AnimeSource
 import eu.kanade.tachiyomi.animesource.model.FetchType
 import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
@@ -52,19 +54,19 @@ import eu.kanade.tachiyomi.ui.browse.anime.migration.anime.season.MigrateSeasonS
 import eu.kanade.tachiyomi.ui.browse.anime.migration.search.MigrateAnimeDialog
 import eu.kanade.tachiyomi.ui.browse.anime.migration.search.MigrateAnimeDialogScreenModel
 import eu.kanade.tachiyomi.ui.browse.anime.migration.search.MigrateAnimeSearchScreen
-import eu.kanade.tachiyomi.ui.browse.anime.source.browse.BrowseAnimeSourceScreen
-import eu.kanade.tachiyomi.ui.browse.anime.source.globalsearch.GlobalAnimeSearchScreen
 import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import eu.kanade.tachiyomi.ui.category.CategoriesTab
 import eu.kanade.tachiyomi.ui.entries.anime.track.AnimeTrackInfoDialogHomeScreen
-import eu.kanade.tachiyomi.ui.home.HomeScreen
 import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.profile.VerseProfileScreen
 import eu.kanade.tachiyomi.ui.setting.SettingsScreen
 import eu.kanade.tachiyomi.ui.webview.WebViewScreen
+import eu.kanade.tachiyomi.ui.work.WorkDetailsScreen
 import eu.kanade.tachiyomi.util.system.copyToClipboard
 import eu.kanade.tachiyomi.util.system.toShareIntent
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import logcat.LogPriority
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.launchIO
@@ -88,12 +90,12 @@ class AnimeScreen(
 
     @Composable
     override fun Content() {
+        val navigator = LocalNavigator.currentOrThrow
         if (!ifAnimeSourcesLoaded()) {
-            LoadingScreen()
+            WorkLoadingScreen(navigateUp = navigator::pop)
             return
         }
 
-        val navigator = LocalNavigator.currentOrThrow
         val context = LocalContext.current
         val haptic = LocalHapticFeedback.current
         val scope = rememberCoroutineScope()
@@ -104,7 +106,7 @@ class AnimeScreen(
         val state by screenModel.state.collectAsStateWithLifecycle()
 
         if (state is AnimeScreenModel.State.Loading) {
-            LoadingScreen()
+            WorkLoadingScreen(navigateUp = navigator::pop)
             return
         }
 
@@ -163,14 +165,15 @@ class AnimeScreen(
                     screenModel.source,
                 )
             }.takeIf { isAnimeHttpSource },
+            // Tracking works for season-type anime too, not just episodes.
             onTrackingClicked = {
                 if (!successState.hasLoggedInTrackers) {
                     navigator.push(SettingsScreen(SettingsScreen.Destination.Tracking))
                 } else {
                     screenModel.showTrackDialog()
                 }
-            }.takeIf { successState.anime.fetchType == FetchType.Episodes },
-            onTagSearch = { scope.launch { performGenreSearch(navigator, it, screenModel.source!!) } },
+            },
+            onTagSearch = { navigator.push(UnifiedSearchScreen(initialGenre = it)) },
             onFilterButtonClicked = screenModel::showSettingsDialog,
             onRefresh = screenModel::fetchAllFromSource,
             onContinueWatching = {
@@ -179,7 +182,7 @@ class AnimeScreen(
                     continueWatching(context, screenModel.getNextUnseenEpisode(), extPlayer)
                 }
             },
-            onSearch = { query, global -> scope.launch { performSearch(navigator, query, global) } },
+            onSearch = { query, _ -> navigator.push(UnifiedSearchScreen(initialQuery = query)) },
             onCoverClicked = screenModel::showImagesDialog,
             onShareClicked = {
                 shareAnime(
@@ -192,8 +195,9 @@ class AnimeScreen(
                 !successState.source.isLocalOrStub() && successState.anime.fetchType == FetchType.Episodes
             },
             onEditCategoryClicked = screenModel::showChangeCategoryDialog.takeIf { successState.anime.favorite },
+            // Hidden in release builds until custom intervals ship there.
             onEditFetchIntervalClicked = screenModel::showSetAnimeFetchIntervalDialog.takeIf {
-                successState.anime.favorite
+                successState.anime.favorite && !eu.kanade.tachiyomi.util.system.isReleaseBuildType
             },
             onMigrateClicked = {
                 navigator.push(MigrateAnimeSearchScreen(successState.anime.id))
@@ -210,25 +214,101 @@ class AnimeScreen(
             onAllEpisodeSelected = screenModel::toggleAllSelection,
             onInvertSelection = screenModel::invertSelection,
             onFranchiseClick = { related ->
+                // Same destination as Related: that work's page, where the
+                // Find button leads to sources. One tap behavior everywhere.
+                // No real AniList id (e.g. Jikan relations): no work
+                // page exists, so search for the title instead.
+                val relatedId = related.anilistId
+                if (relatedId != null && relatedId > 0) {
+                    navigator.push(
+                        WorkDetailsScreen(
+                            anilistId = relatedId,
+                            title = related.title,
+                            type = related.type,
+                            coverUrl = related.coverUrl,
+                            year = related.year,
+                            titleVariants = related.titleVariants,
+                            navIsAdult = related.isAdult,
+                        ),
+                    )
+                } else {
+                    navigator.push(
+                        UnifiedSearchScreen(
+                            initialQuery = related.title,
+                            highlightTitles = related.titleVariants.ifEmpty { listOf(related.title) },
+                            autoOpenSingleExact = true,
+                        ),
+                    )
+                }
+            },
+            onRelatedClick = { related ->
+                // No real AniList id (e.g. Jikan relations): no work
+                // page exists, so search for the title instead.
+                val relatedId = related.anilistId
+                if (relatedId != null && relatedId > 0) {
+                    navigator.push(
+                        WorkDetailsScreen(
+                            anilistId = relatedId,
+                            title = related.title,
+                            type = related.type,
+                            coverUrl = related.coverUrl,
+                            year = related.year,
+                            titleVariants = related.titleVariants,
+                            navIsAdult = related.isAdult,
+                        ),
+                    )
+                } else {
+                    navigator.push(
+                        UnifiedSearchScreen(
+                            initialQuery = related.title,
+                            highlightTitles = related.titleVariants.ifEmpty { listOf(related.title) },
+                            autoOpenSingleExact = true,
+                        ),
+                    )
+                }
+            },
+            onSortToggle = {
+                when (successState.anime.fetchType) {
+                    FetchType.Seasons -> screenModel.setSeasonSorting(successState.anime.seasonSorting)
+                    FetchType.Episodes -> screenModel.setSorting(successState.anime.sorting)
+                }
+            },
+            onClearFilters = screenModel::clearFilters,
+            onFindInOtherSources = {
                 navigator.push(
                     UnifiedSearchScreen(
-                        initialQuery = related.title,
-                        highlightTitles = related.titleVariants,
+                        initialQuery = successState.anime.title,
+                        // Auto-open keys on identity: only an exact
+                        // (confidence 3) match may lend its variants.
+                        highlightTitles = successState.metadata
+                            ?.takeIf { it.matchConfidence == 3 }
+                            ?.titleVariants
+                            ?: listOf(successState.anime.title),
                         autoOpenSingleExact = true,
                     ),
                 )
             },
             onVerseRate = screenModel::rateWork,
+            onVerseRetryRatings = screenModel::reloadVerseSocial,
             onVerseAddToList = screenModel::addToVerseList,
             onVerseCreateListAndAdd = screenModel::createVerseListAndAdd,
+            onVerseSignInClick = { navigator.push(VerseProfileScreen()) },
+            onManualMatchClick = screenModel::showManualMatchDialog,
             onSeasonClicked = {
                 navigator.push(AnimeScreen(it.id))
             },
-            onContinueWatchingClicked = {
+            onContinueWatchingClicked = { seasonAnime ->
                 scope.launchIO {
-                    val episode = screenModel.getNextUnseenEpisode(it.anime)
-                    episode?.let { ep ->
-                        openEpisode(context, ep, screenModel.alwaysUseExternalPlayer)
+                    // A tap must always act: play the next unseen episode
+                    // (ignoring the downloaded-only filter when needed),
+                    // or open the season when everything is seen.
+                    val episode = screenModel.getNextUnseenEpisodeWithFallback(seasonAnime.anime)
+                    if (episode != null) {
+                        openEpisode(context, episode, screenModel.alwaysUseExternalPlayer)
+                    } else {
+                        withContext(kotlinx.coroutines.Dispatchers.Main) {
+                            navigator.push(AnimeScreen(seasonAnime.id))
+                        }
                     }
                 }
             },
@@ -236,7 +316,7 @@ class AnimeScreen(
                 navigator.push(AnimeScreen(relatedAnime.id, fromSource = !relatedAnime.favorite))
             },
             onRelatedAnimeLongClicked = { relatedAnime ->
-                navigator.push(GlobalAnimeSearchScreen(relatedAnime.title))
+                navigator.push(UnifiedSearchScreen(initialQuery = relatedAnime.title))
             },
             relatedAnimeDisplayMode = screenModel.relatedAnimeDisplayMode,
         )
@@ -260,6 +340,20 @@ class AnimeScreen(
                     },
                 )
             }
+            is AnimeScreenModel.Dialog.ManualMatch -> {
+                ManualMatchDialog(
+                    candidates = dialog.candidates,
+                    loadFailed = dialog.loadFailed,
+                    initialQuery = dialog.query,
+                    onCandidateClick = screenModel::confirmManualMatch,
+                    onSearchQuery = screenModel::searchManualMatch,
+                    onRetry = { screenModel.searchManualMatch(dialog.query) },
+                    onDismissRequest = onDismissRequest,
+                    confirmingId = dialog.confirmingId,
+                    confirmFailed = dialog.confirmFailed,
+                    onConfirmRetry = screenModel::retryConfirmManualMatch,
+                )
+            }
             is AnimeScreenModel.Dialog.DeleteEpisodes -> {
                 DeleteItemsDialog(
                     onDismissRequest = onDismissRequest,
@@ -268,6 +362,7 @@ class AnimeScreen(
                         screenModel.deleteEpisodes(dialog.episodes)
                     },
                     isManga = false,
+                    count = dialog.episodes.size,
                 )
             }
 
@@ -477,56 +572,6 @@ class AnimeScreen(
             }
         } catch (e: Exception) {
             context.toast(e.message)
-        }
-    }
-
-    /**
-     * Perform a search using the provided query.
-     *
-     * @param query the search query to the parent controller
-     */
-    private suspend fun performSearch(navigator: Navigator, query: String, global: Boolean) {
-        if (global) {
-            navigator.push(GlobalAnimeSearchScreen(query))
-            return
-        }
-
-        if (navigator.size < 2) {
-            return
-        }
-
-        when (val previousController = navigator.items[navigator.size - 2]) {
-            is HomeScreen -> {
-                navigator.pop()
-                HomeScreen.search(query)
-            }
-            is BrowseAnimeSourceScreen -> {
-                navigator.pop()
-                previousController.search(query)
-            }
-        }
-    }
-
-    /**
-     * Performs a genre search using the provided genre name.
-     *
-     * @param genreName the search genre to the parent controller
-     */
-    private suspend fun performGenreSearch(
-        navigator: Navigator,
-        genreName: String,
-        source: AnimeSource,
-    ) {
-        if (navigator.size < 2) {
-            return
-        }
-
-        val previousController = navigator.items[navigator.size - 2]
-        if (previousController is BrowseAnimeSourceScreen && source is AnimeHttpSource) {
-            navigator.pop()
-            previousController.searchGenre(genreName)
-        } else {
-            performSearch(navigator, genreName, global = false)
         }
     }
 

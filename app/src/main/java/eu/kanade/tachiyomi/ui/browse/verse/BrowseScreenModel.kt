@@ -7,411 +7,1331 @@ import eu.kanade.domain.entries.anime.model.toDomainAnime
 import eu.kanade.domain.entries.manga.model.toDomainManga
 import eu.kanade.domain.source.anime.interactor.GetEnabledAnimeSources
 import eu.kanade.domain.source.manga.interactor.GetEnabledMangaSources
+import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.animesource.AnimeCatalogueSource
 import eu.kanade.tachiyomi.animesource.model.AnimeFilter
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
+import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
+import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
+import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.source.CatalogueSource
 import eu.kanade.tachiyomi.source.model.Filter
 import eu.kanade.tachiyomi.source.model.FilterList
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.supervisorScope
+import kotlinx.coroutines.withTimeoutOrNull
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.domain.entries.anime.interactor.NetworkToLocalAnime
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.entries.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.entries.manga.model.Manga
-import tachiyomi.domain.home.HomeSectionLogic
-import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.model.TrendingWork
+import tachiyomi.domain.work.model.UnifiedSearchRules
 import tachiyomi.domain.work.model.WorkType
+import tachiyomi.source.local.entries.anime.LocalAnimeSource
+import tachiyomi.source.local.entries.manga.LocalMangaSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
+import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Verse Browse: full-catalogue browsing over the user's own installed
- * sources — per-source tabs, Popular/Latest listings, genre chips from
- * the source's own filters, A–Z sorting, and grid/list views. Verse
- * hosts nothing; every result comes from the selected source.
+ * Discover state: a trending grid plus one popular section per
+ * installed source. Trending covers come from WorkMetadataService
+ * metadata; source sections come from the user's own sources and are
+ * labeled with the source name. Type and genre chips filter both.
+ *
+ * Genre matching goes through [VerseGenres]: chips carry AniList's
+ * canonical names, source filters and entry tags are matched by
+ * normalized synonyms, and a section with no titles for the active
+ * genre stays visible as a compact empty row instead of vanishing.
+ * Sections load in batches, first screen first; [loadMoreSections]
+ * brings in the next batch.
  */
 class BrowseScreenModel(
+    private val workMetadataService: WorkMetadataService = Injekt.get(),
+    private val sourcePreferences: SourcePreferences = Injekt.get(),
     private val getEnabledMangaSources: GetEnabledMangaSources = Injekt.get(),
     private val getEnabledAnimeSources: GetEnabledAnimeSources = Injekt.get(),
     private val mangaSourceManager: MangaSourceManager = Injekt.get(),
     private val animeSourceManager: AnimeSourceManager = Injekt.get(),
     private val networkToLocalManga: NetworkToLocalManga = Injekt.get(),
     private val networkToLocalAnime: NetworkToLocalAnime = Injekt.get(),
+    private val mangaExtensionManager: MangaExtensionManager = Injekt.get(),
+    private val animeExtensionManager: AnimeExtensionManager = Injekt.get(),
 ) : StateScreenModel<BrowseScreenModel.State>(State()) {
 
-    enum class Listing {
-        POPULAR,
-        LATEST,
+    enum class TypeFilter {
+        ALL,
+        ANIME,
+        MANGA,
+        MANHWA,
+        ;
+
+        /** Manga covers manga, manhua and novels; badges still show the true type. */
+        fun matches(type: WorkType): Boolean = when (this) {
+            ALL -> true
+            ANIME -> type == WorkType.ANIME
+            MANGA -> type == WorkType.MANGA || type == WorkType.MANHUA ||
+                type == WorkType.NOVEL || type == WorkType.OTHER
+            MANHWA -> type == WorkType.MANHWA
+        }
     }
 
-    enum class Sort {
-        SOURCE_ORDER,
-        ALPHABETICAL,
-    }
-
-    enum class ViewMode {
-        GRID,
-        LIST,
+    enum class SectionStatus {
+        LOADING,
+        RESULTS,
+        EMPTY,
+        ERROR,
     }
 
     @Immutable
-    data class BrowseSource(
+    data class DiscoverSource(
         val id: Long,
         val name: String,
         val lang: String,
         val isAnime: Boolean,
-        val type: WorkType,
-        val supportsLatest: Boolean,
-    )
+        /** Language-proxy type; only used until content tags classify the entries. */
+        val proxyType: WorkType,
+    ) {
+        val key: String
+            get() = "${if (isAnime) "anime" else "manga"}-$id"
+    }
 
-    private var loadJob: Job? = null
+    @Immutable
+    data class SourceSection(
+        val source: DiscoverSource,
+        val status: SectionStatus = SectionStatus.LOADING,
+        val mangaItems: List<Manga> = emptyList(),
+        val animeItems: List<Anime> = emptyList(),
+        /** Content-derived section type; null while only the language proxy speaks. */
+        val contentType: WorkType? = null,
+        /**
+         * A refresh of this section failed while its covers
+         * stayed on screen: the row keeps them and names the
+         * failure inline instead of collapsing to an error.
+         */
+        val refreshFailed: Boolean = false,
+    ) {
+        /** The type this section answers to under the type chips. */
+        val effectiveType: WorkType
+            get() = contentType ?: source.proxyType
+
+        fun mangaTypeOf(manga: Manga): VerseWorkClassifier.ClassifiedType {
+            return VerseWorkClassifier.classifyManga(manga.genre, source.lang)
+        }
+
+        /** Entries the active type chip lets through, classified by content. */
+        fun visibleMangaItems(typeFilter: TypeFilter): List<Manga> {
+            return mangaItems.filter { typeFilter.matches(mangaTypeOf(it).type) }
+        }
+
+        fun matchesType(typeFilter: TypeFilter): Boolean {
+            if (typeFilter == TypeFilter.ALL) return true
+            if (source.isAnime) return typeFilter.matches(WorkType.ANIME)
+            // A section answers the chip when its content does, not
+            // only when its language proxy does: an English source
+            // full of manhwa-tagged entries is a manhwa section.
+            return visibleMangaItems(typeFilter).isNotEmpty() ||
+                typeFilter.matches(effectiveType)
+        }
+    }
+
+    private var sectionsJob: Job? = null
+    // Every "More sources" batch runs to completion: a new batch
+    // never cancels the one before it, so no section is stranded
+    // in LOADING. Only a full section reload cancels them.
+    private val loadMoreJobs = mutableSetOf<Job>()
+    // Unfiltered trending, retained so a tier change re-filters
+    // immediately instead of waiting for the next refresh.
+    private var rawTrending: List<tachiyomi.domain.work.model.TrendingWork> = emptyList()
+
+    private var trendingJob: Job? = null
+    private val retryJobs = mutableMapOf<String, Job>()
+
+    // A pull-to-refresh keeps the loaded covers on screen and
+    // swaps each section as its reload lands, so the refresh
+    // indicator alone cannot say when it is done: these track
+    // the loads still in flight for it. Section keys are
+    // added and removed from IO coroutines, hence the
+    // concurrent set.
+    @Volatile
+    private var trendingLoadInFlight = false
+
+    // Only the newest trending load may clear the in-flight
+    // flag: a cancelled predecessor finishing late must not
+    // end a refresh its successor is still running.
+    @Volatile
+    private var trendingGeneration = 0
+    private val refreshPendingSections = ConcurrentHashMap.newKeySet<String>()
+
+    /**
+     * Genre option names per source key; filter lists themselves
+     * are re-read per load. Entries die with the extension set
+     * that produced them: an extension update can change a
+     * source's filters, so [extensionFingerprint] changing clears
+     * the cache instead of serving stale genre options.
+     */
+    private val genreOptionsCache = ConcurrentHashMap<String, List<String>>()
+    // Written by the source collector, read by section loads on
+    // other threads: volatile so a load's stamp check never reads
+    // a stale fingerprint.
+    @Volatile
+    private var extensionFingerprint: String = ""
 
     init {
+        // Tier changes re-filter retained trending immediately.
+        // Adult-filtered-to-empty is not an error: only a raw
+        // empty fetch is.
         screenModelScope.launchIO {
-            combine(
+            sourcePreferences.animeNsfwVisibleChanges().collect { showAdult ->
+                if (rawTrending.isEmpty()) return@collect
+                val trending = rawTrending.filter { showAdult || !it.isAdult }
+                mutableState.update {
+                    it.copy(
+                        trending = trending,
+                        trendingError = false,
+                        // The fetch succeeded and the tier alone
+                        // emptied it: said plainly, never silent.
+                        trendingHiddenByTier = trending.isEmpty(),
+                    )
+                }
+            }
+        }
+        loadTrending()
+        screenModelScope.launchIO {
+            // Until both extension managers finish their first
+            // load, warning lookups can miss sources that are
+            // already registered. The diagnosis below is held
+            // while that is the case, so the banner never flashes
+            // a guessed blocker on incomplete data.
+            val extensionsReady = combine(
+                mangaExtensionManager.isInitialized,
+                animeExtensionManager.isInitialized,
+            ) { mangaReady, animeReady -> mangaReady && animeReady }
+            val derivedSources = combine(
                 getEnabledMangaSources.subscribe(),
                 getEnabledAnimeSources.subscribe(),
-            ) { mangaSources, animeSources ->
-                val sources = mangaSources.map { source ->
-                    BrowseSource(
-                        id = source.id,
-                        name = source.name,
-                        lang = source.lang,
-                        isAnime = false,
-                        type = UnifiedLibraryLogic.classifyMangaType(source.lang),
-                        supportsLatest = source.supportsLatest,
-                    )
-                } +
-                    animeSources.map { source ->
-                        BrowseSource(
-                            id = source.id,
-                            name = source.name,
-                            lang = source.lang,
-                            isAnime = true,
-                            type = WorkType.ANIME,
-                            supportsLatest = source.supportsLatest,
+                // Tier changes re-filter the source list at once:
+                // installed NSFW sources stay hidden below ALL.
+                sourcePreferences.mangaContentTierChanges(),
+                // Warnings come from the flows, not a snapshot: a
+                // source registers a beat before its extension lands
+                // in the installed map, and fail-closed filtering
+                // must re-run when the warning arrives instead of
+                // leaving a safe source missing.
+                mangaExtensionManager.installedExtensionsFlow,
+                animeExtensionManager.installedExtensionsFlow,
+            ) { mangaSources, animeSources, tier, mangaExtensions, animeExtensions ->
+                // The enabled-sources interactors list the
+                // last-used source twice (the source itself plus
+                // an isUsedLast copy for the sources list's
+                // "last used" row). Discover keys its grid by
+                // source, so the duplicate must die here, at the
+                // derivation every consumer reads: first
+                // occurrence wins, and the interleaved list, the
+                // batch counts and the retry keys all stay
+                // single-entry per source.
+                val enabledMangaSources = mangaSources.distinctBy { it.id }
+                val enabledAnimeSources = animeSources.distinctBy { it.id }
+                val mangaWarnings = mangaExtensions
+                    .flatMap { extension ->
+                        extension.sources.map { it.id to extension.contentWarning }
+                    }
+                    .toMap()
+                val animeWarnings = animeExtensions
+                    .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
+                    .toMap()
+                val manga = enabledMangaSources
+                    .filter { source ->
+                        UnifiedSearchRules.isMangaSourceVisible(
+                            warning = mangaWarnings[source.id],
+                            tier = tier,
+                            isLocalSource = source.id == LocalMangaSource.ID,
                         )
                     }
-                sources
-            }.collect { sources ->
-                val selected = state.value.selectedSource?.takeIf { current ->
-                    sources.any { it.id == current.id && it.isAnime == current.isAnime }
-                } ?: sources.firstOrNull { !it.isAnime } ?: sources.firstOrNull()
+                    .map { source ->
+                        // Language codes are trimmed once, at
+                        // storage: a padded code ("ko ") must
+                        // proxy, classify and render as the
+                        // language it names, not fall through
+                        // as an unknown one.
+                        val lang = source.lang.trim()
+                        DiscoverSource(
+                            id = source.id,
+                            name = source.name,
+                            lang = lang,
+                            isAnime = false,
+                            proxyType = WorkType.fromSourceLanguage(lang),
+                        )
+                    }
+                val anime = enabledAnimeSources
+                    .filter { source ->
+                        UnifiedSearchRules.isAnimeSourceVisible(
+                            warning = animeWarnings[source.id],
+                            tier = tier,
+                            isLocalSource = source.id == LocalAnimeSource.ID,
+                        )
+                    }
+                    .map { source ->
+                        DiscoverSource(
+                            id = source.id,
+                            name = source.name,
+                            lang = source.lang.trim(),
+                            isAnime = true,
+                            proxyType = WorkType.ANIME,
+                        )
+                    }
+                // Why no extension source can browse matters for
+                // the banner's honesty: sources the content
+                // setting hides are not "turned off", and sources
+                // a language setting hides are not either. The
+                // built-in local sources are always present and
+                // always visible, so every diagnosis keys on
+                // extension sources alone — locals stay sectioned
+                // in the results, but they never mask a stranded
+                // user. The tier is blamed only when every
+                // enabled extension source is known
+                // tier-hidden: a just-registered source whose
+                // warning has not landed yet is fail-closed out
+                // of the list, but one unknown warning keeps
+                // the diagnosis pending instead of flashing the
+                // tier banner for a source that may be safe
+                // (Unified search's all-known rule, mirrored).
+                val hasExtensionSources = manga.any { it.id != LocalMangaSource.ID } ||
+                    anime.any { it.id != LocalAnimeSource.ID }
+                val hasEnabledExtensionSources =
+                    enabledMangaSources.any { it.id != LocalMangaSource.ID } ||
+                        enabledAnimeSources.any { it.id != LocalAnimeSource.ID }
+                val mangaExtensionSources = enabledMangaSources
+                    .filter { it.id != LocalMangaSource.ID }
+                val animeExtensionSources = enabledAnimeSources
+                    .filter { it.id != LocalAnimeSource.ID }
+                val allKnownTierHidden = hasEnabledExtensionSources &&
+                    mangaExtensionSources.all { source ->
+                        val warning = mangaWarnings[source.id]
+                        warning != null && warning !in tier.enabledWarnings()
+                    } && animeExtensionSources.all { source ->
+                        val warning = animeWarnings[source.id]
+                        warning != null && warning !in tier.enabledWarnings()
+                    }
+                val hiddenByTier = !hasExtensionSources && allKnownTierHidden
+                val hiddenByLanguage = !hiddenByTier &&
+                    !hasExtensionSources && !hasEnabledExtensionSources &&
+                    hasLanguageHiddenSources()
+                // Enabled extension sources exist but none can
+                // browse and the tier is not known to be the
+                // cause: their warnings are still landing. The
+                // diagnosis waits (bounded by the managers'
+                // first load) instead of guessing a blocker.
+                val diagnosisPending = hasEnabledExtensionSources &&
+                    !hasExtensionSources && !hiddenByTier
+                DerivedSources(
+                    sources = interleave(manga, anime),
+                    hasExtensionSources = hasExtensionSources,
+                    hasEnabledExtensionSources = hasEnabledExtensionSources,
+                    hiddenByTier = hiddenByTier,
+                    hiddenByLanguage = hiddenByLanguage,
+                    diagnosisPending = diagnosisPending,
+                    // Package + version of every installed
+                    // extension: any install, update or removal
+                    // changes it and retires cached genre options.
+                    extensionFingerprint = (mangaExtensions.map {
+                        "${it.pkgName}:${it.versionCode}"
+                    } + animeExtensions.map {
+                        "${it.pkgName}:${it.versionCode}"
+                    }).sorted().joinToString(","),
+                )
+            }
+            // Sources count as loaded only once the whole
+            // registration pipeline has landed: both extension
+            // managers finished their first load, both source
+            // managers report initialized, and their catalogues
+            // match the installed extensions. The catalogues
+            // rebuild a beat after each extension emission, so
+            // the first derived emission can carry an empty
+            // enabled list while sources are still landing;
+            // gating on the match (Unified search's
+            // catalogueStale rule, mirrored) keeps the
+            // add-sources banner from flashing on that beat.
+            // Collecting the catalogue flows makes the landing
+            // itself re-derive the gate.
+            val sourcesReadyFlow = combine(
+                extensionsReady,
+                mangaSourceManager.catalogueSources,
+                animeSourceManager.sources,
+                mangaSourceManager.isInitialized,
+                animeSourceManager.isInitialized,
+            ) { ready, _, _, mangaCatalogueReady, animeCatalogueReady ->
+                ready && mangaCatalogueReady && animeCatalogueReady && !catalogueStale()
+            }
+            combine(derivedSources, sourcesReadyFlow) { derived, sourcesReady ->
+                derived.copy(
+                    diagnosisPending = derived.diagnosisPending && !sourcesReady,
+                    sourcesReady = sourcesReady,
+                )
+            }.collect { derived ->
+                val sources = derived.sources
+                val previous = state.value
+                val changed = sources != previous.sources
+                val fingerprintChanged =
+                    derived.extensionFingerprint != extensionFingerprint
+                if (fingerprintChanged) {
+                    extensionFingerprint = derived.extensionFingerprint
+                    genreOptionsCache.clear()
+                    // Loads in flight are answering with the old
+                    // extension set's genre options: stop them
+                    // here, and let the reconcile below restart
+                    // every section still loading. A load that
+                    // slips past cancellation is dropped by its
+                    // fingerprint stamp when it lands.
+                    sectionsJob?.cancel()
+                    sectionsJob = null
+                    loadMoreJobs.forEach { it.cancel() }
+                    loadMoreJobs.clear()
+                    retryJobs.values.forEach { it.cancel() }
+                    retryJobs.clear()
+                    // The cancelled loads will never land: their
+                    // refresh-pending entries die with them, and
+                    // the reconcile below restarts what still
+                    // needs loading.
+                    refreshPendingSections.clear()
+                }
+                // The user's expansion intent survives a source-set
+                // change: the shown count is the intent capped by
+                // what exists, so a shrink caps the display
+                // without forgetting the expansion, and a regrow
+                // restores it instead of collapsing Discover back
+                // to the shrunk count.
+                val nextDesiredCount = if (previous.desiredShownCount == 0) {
+                    SECTION_BATCH_SIZE
+                } else {
+                    previous.desiredShownCount
+                }
+                val nextShownCount = minOf(nextDesiredCount, sources.size)
                 mutableState.update {
-                    it.copy(sources = sources, selectedSource = selected)
+                    it.copy(
+                        sources = sources,
+                        // Loaded is monotonic: once the pipeline
+                        // has landed, a later catalogue rebuild
+                        // (an install landing) never unloads the
+                        // screen back into its pending state.
+                        sourcesLoaded = it.sourcesLoaded || derived.sourcesReady,
+                        hasInstalledSources = hasInstalledSources(),
+                        hasExtensionSources = derived.hasExtensionSources,
+                        hasEnabledExtensionSources = derived.hasEnabledExtensionSources,
+                        hiddenByTier = derived.hiddenByTier,
+                        hiddenByLanguage = derived.hiddenByLanguage,
+                        sourcesDiagnosisPending = derived.diagnosisPending,
+                        shownSourceCount = nextShownCount,
+                        desiredShownCount = nextDesiredCount,
+                    )
                 }
-                if (selected != null && state.value.loadedSourceKey != selected.key()) {
-                    loadFirstPage()
+                if (changed || fingerprintChanged) {
+                    reconcileSections(
+                        sources.take(nextShownCount),
+                        reloadLoading = fingerprintChanged,
+                    )
                 }
             }
         }
     }
 
-    private fun BrowseSource.key(): String = "${if (isAnime) "anime" else "manga"}-$id"
+    /**
+     * Extension sources are installed. The local sources are
+     * always in the catalogues, so they never count here.
+     */
+    private fun hasInstalledSources(): Boolean {
+        return mangaSourceManager.getCatalogueSources()
+            .any { it.id != LocalMangaSource.ID } ||
+            animeSourceManager.getAll()
+                .filterIsInstance<AnimeCatalogueSource>()
+                .any { it.id != LocalAnimeSource.ID }
+    }
 
-    fun selectSource(source: BrowseSource) {
-        if (state.value.selectedSource?.key() == source.key()) return
-        mutableState.update {
-            it.copy(
-                selectedSource = source,
-                listing = Listing.POPULAR,
-                selectedGenre = null,
-            )
+    /** Installed sources exist that only the language setting keeps out. */
+    private fun hasLanguageHiddenSources(): Boolean {
+        // Codes compare trimmed and case-insensitively, the
+        // same normalization the enabled-sources gate and
+        // Unified search apply: a source reporting "en "
+        // with English enabled is not language-hidden.
+        val enabledLanguages = sourcePreferences.enabledLanguages().get()
+            .map { it.trim().lowercase() }
+            .toSet()
+        val disabledManga = sourcePreferences.disabledMangaSources().get()
+        val disabledAnime = sourcePreferences.disabledAnimeSources().get()
+        val mangaHidden = mangaSourceManager.getCatalogueSources().any { source ->
+            source.id != LocalMangaSource.ID &&
+                "${source.id}" !in disabledManga &&
+                source.lang.trim().lowercase() !in enabledLanguages
         }
-        loadFirstPage()
-    }
-
-    fun setListing(listing: Listing) {
-        if (state.value.listing == listing) return
-        mutableState.update { it.copy(listing = listing, selectedGenre = null) }
-        loadFirstPage()
-    }
-
-    fun setSort(sort: Sort) {
-        mutableState.update { it.copy(sort = sort) }
-    }
-
-    fun setViewMode(mode: ViewMode) {
-        mutableState.update { it.copy(viewMode = mode) }
-    }
-
-    fun setFormatFilter(filter: HomeSectionLogic.FormatFilter) {
-        mutableState.update { state ->
-            val filteredSources = state.sources.filter {
-                HomeSectionLogic.matchesFormat(it.type, filter)
+        val animeHidden = animeSourceManager.getAll()
+            .filterIsInstance<AnimeCatalogueSource>()
+            .any { source ->
+                source.id != LocalAnimeSource.ID &&
+                    "${source.id}" !in disabledAnime &&
+                    source.lang.trim().lowercase() !in enabledLanguages
             }
-            val selected = state.selectedSource?.takeIf { current ->
-                filteredSources.any { it.key() == current.key() }
-            } ?: filteredSources.firstOrNull()
-            state.copy(formatFilter = filter, selectedSource = selected)
-        }
-        loadFirstPage()
+        return mangaHidden || animeHidden
+    }
+
+    private data class DerivedSources(
+        val sources: List<DiscoverSource>,
+        val hasExtensionSources: Boolean,
+        val hasEnabledExtensionSources: Boolean,
+        val hiddenByTier: Boolean,
+        val hiddenByLanguage: Boolean,
+        val diagnosisPending: Boolean,
+        val extensionFingerprint: String,
+        /** The registration pipeline landed; set by the gate combine. */
+        val sourcesReady: Boolean = false,
+    )
+
+    /**
+     * The source-manager catalogues have not landed the latest
+     * installed-extension set yet: they rebuild from the
+     * extension flows on IO, a beat behind the emission that
+     * triggers a re-derivation here, so the catalogue id sets
+     * still disagree with the installed ones (Unified search's
+     * rule, mirrored).
+     */
+    private fun catalogueStale(): Boolean {
+        val mangaCatalogueIds = mangaSourceManager.getCatalogueSources()
+            .map { it.id }.toSet() - LocalMangaSource.ID
+        val mangaExtensionIds = mangaExtensionManager.installedExtensionsFlow.value
+            .flatMap { extension -> extension.sources }
+            .filterIsInstance<CatalogueSource>()
+            .map { it.id }.toSet()
+        if (mangaCatalogueIds != mangaExtensionIds) return true
+        val animeCatalogueIds = animeSourceManager.getAll()
+            .filterIsInstance<AnimeCatalogueSource>()
+            .map { it.id }.toSet() - LocalAnimeSource.ID
+        val animeExtensionIds = animeExtensionManager.installedExtensionsFlow.value
+            .flatMap { extension -> extension.sources }
+            .filterIsInstance<AnimeCatalogueSource>()
+            .map { it.id }.toSet()
+        return animeCatalogueIds != animeExtensionIds
+    }
+
+    fun refresh() {
+        mutableState.update { it.copy(isRefreshing = true) }
+        // Refresh keeps what is on screen: covers stay while
+        // the reloads run (the pull indicator shows progress)
+        // and each section swaps as its answer lands, instead
+        // of the whole grid collapsing to skeletons.
+        loadTrending(keepContent = true)
+        loadSections(keepContent = true)
+    }
+
+    fun setTypeFilter(filter: TypeFilter) {
+        mutableState.update { it.copy(typeFilter = filter) }
     }
 
     fun selectGenre(genre: String?) {
         if (state.value.selectedGenre == genre) return
         mutableState.update { it.copy(selectedGenre = genre) }
-        loadFirstPage()
+        loadSections()
     }
 
     fun clearFilters() {
+        mutableState.update { it.copy(selectedGenre = null, typeFilter = TypeFilter.ALL) }
+        loadSections()
+    }
+
+    fun setTrendingExpanded(expanded: Boolean) {
+        mutableState.update { it.copy(trendingExpanded = expanded) }
+    }
+
+    /** Brings the next batch of sources into Discover and loads their sections. */
+    fun loadMoreSections() {
+        val current = state.value
+        if (current.shownSourceCount >= current.sources.size) return
+        // The expansion intent grows by a batch; the shown count
+        // is the intent capped by what exists, so a later shrink
+        // and regrow restores this expansion.
+        val nextDesiredCount = current.desiredShownCount + SECTION_BATCH_SIZE
+        val nextCount = minOf(nextDesiredCount, current.sources.size)
+        val newSources = current.sources.subList(current.shownSourceCount, nextCount)
         mutableState.update {
             it.copy(
-                selectedGenre = null,
-                sort = Sort.SOURCE_ORDER,
-                formatFilter = HomeSectionLogic.FormatFilter.ALL,
+                shownSourceCount = nextCount,
+                desiredShownCount = nextDesiredCount,
+                sections = it.sections + newSources.map { source -> SourceSection(source = source) },
             )
         }
-        loadFirstPage()
-    }
-
-    fun loadFirstPage() {
-        loadJob?.cancel()
-        loadJob = screenModelScope.launchIO {
-            val source = state.value.selectedSource ?: return@launchIO
-            mutableState.update {
-                it.copy(
-                    isLoading = true,
-                    error = null,
-                    mangaItems = emptyList(),
-                    animeItems = emptyList(),
-                    page = 0,
-                    hasNextPage = false,
-                    loadedSourceKey = source.key(),
-                )
+        val genre = current.selectedGenre
+        val fingerprint = extensionFingerprint
+        val job = screenModelScope.launchIO {
+            supervisorScope {
+                newSources.map { source ->
+                    async {
+                        val loaded = loadSection(source, genre)
+                        applyLoadedSection(source, genre, fingerprint, loaded)
+                    }
+                }.awaitAll()
             }
-            loadGenres(source)
-            loadPage(source, page = 1, append = false)
         }
+        loadMoreJobs += job
+        job.invokeOnCompletion { loadMoreJobs.remove(job) }
     }
 
-    fun loadNextPage() {
-        val state = state.value
-        if (state.isLoading || state.isLoadingMore || !state.hasNextPage) return
-        val source = state.selectedSource ?: return
-        loadJob = screenModelScope.launchIO {
-            mutableState.update { it.copy(isLoadingMore = true) }
-            loadPage(source, page = state.page + 1, append = true)
-        }
+    fun retryTrending() {
+        loadTrending()
     }
 
-    private suspend fun loadPage(source: BrowseSource, page: Int, append: Boolean) {
+    fun retrySection(source: DiscoverSource) {
+        retryJobs[source.key]?.cancel()
         val genre = state.value.selectedGenre
-        try {
-            if (source.isAnime) {
-                val catalogue = animeSourceManager.get(source.id) as? AnimeCatalogueSource
-                    ?: throw IllegalStateException("Source unavailable")
-                val result = when {
-                    genre != null -> catalogue.getSearchAnime(
-                        page,
-                        "",
-                        animeFiltersWithGenre(catalogue, genre),
-                    )
-                    state.value.listing == Listing.LATEST && source.supportsLatest ->
-                        catalogue.getLatestUpdates(page)
-                    else -> catalogue.getPopularAnime(page)
-                }
-                val entries = result.animes.map {
-                    networkToLocalAnime.await(it.toDomainAnime(source.id))
-                }
-                mutableState.update { current ->
-                    current.copy(
-                        isLoading = false,
-                        isLoadingMore = false,
-                        animeItems = if (append) {
-                            (current.animeItems + entries).distinctBy { it.id }
-                        } else {
-                            entries
-                        },
-                        page = page,
-                        hasNextPage = result.hasNextPage,
-                    )
-                }
-            } else {
-                val catalogue = mangaSourceManager.get(source.id) as? CatalogueSource
-                    ?: throw IllegalStateException("Source unavailable")
-                val result = when {
-                    genre != null -> catalogue.getSearchManga(
-                        page,
-                        "",
-                        mangaFiltersWithGenre(catalogue, genre),
-                    )
-                    state.value.listing == Listing.LATEST && source.supportsLatest ->
-                        catalogue.getLatestUpdates(page)
-                    else -> catalogue.getPopularManga(page)
-                }
-                val entries = result.mangas.map {
-                    networkToLocalManga.await(it.toDomainManga(source.id))
-                }
-                mutableState.update { current ->
-                    current.copy(
-                        isLoading = false,
-                        isLoadingMore = false,
-                        mangaItems = if (append) {
-                            (current.mangaItems + entries).distinctBy { it.id }
-                        } else {
-                            entries
-                        },
-                        page = page,
-                        hasNextPage = result.hasNextPage,
-                    )
+        val fingerprint = extensionFingerprint
+        retryJobs[source.key] = screenModelScope.launchIO {
+            // A retry over covers already on screen keeps them
+            // (with their inline failure note) until the new
+            // answer lands; only an empty section skeletons.
+            updateSection(source) { section ->
+                if (section.mangaItems.isEmpty() && section.animeItems.isEmpty()) {
+                    section.copy(status = SectionStatus.LOADING)
+                } else {
+                    section
                 }
             }
-        } catch (e: Exception) {
+            val loaded = loadSection(source, genre)
+            applyLoadedSection(source, genre, fingerprint, loaded)
+        }
+    }
+
+    private fun loadTrending(keepContent: Boolean = false) {
+        trendingJob?.cancel()
+        val generation = ++trendingGeneration
+        trendingLoadInFlight = true
+        trendingJob = screenModelScope.launchIO {
+            // A refresh with covers already on screen keeps
+            // them: the loading flag (and its skeleton grid)
+            // only rises when there is nothing to keep.
             mutableState.update {
                 it.copy(
-                    isLoading = false,
-                    isLoadingMore = false,
-                    error = e.message,
+                    isLoadingTrending = !(keepContent && it.trending.isNotEmpty()),
+                    trendingError = false,
                 )
             }
+            val previousRaw = rawTrending
+            val fetched = try {
+                workMetadataService.getTrending()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                emptyList()
+            }
+            // A refresh that came back empty keeps the covers
+            // it was refreshing instead of swapping them for an
+            // error row; the error still registers, so a total
+            // failure (sections down too) names itself.
+            val keptPrevious = keepContent && fetched.isEmpty() && previousRaw.isNotEmpty()
+            rawTrending = if (keptPrevious) previousRaw else fetched
+            // The tier is read at update time, not before the
+            // fetch: a tier lowered mid-fetch must win over this
+            // completion, never be overwritten by a stale read.
+            val showAdult = sourcePreferences.animeNsfwVisible()
+            val trending = rawTrending.filter { showAdult || !it.isAdult }
+            mutableState.update { current ->
+                // The selected genre survives a trending refresh:
+                // genre chips offer the standard genre set, not
+                // whatever trending happens to carry, so the chip
+                // the user picked is always still on screen.
+                current.copy(
+                    isLoadingTrending = false,
+                    trending = trending,
+                    // Only a raw empty fetch is an error; adult
+                    // works filtered out by tier are not a failure.
+                    // A kept-previous refresh registers its failed
+                    // fetch here while its covers stay on screen.
+                    trendingError = fetched.isEmpty(),
+                    // Raw trending arrived but the tier filtered
+                    // every title out: the section names the
+                    // content setting instead of vanishing.
+                    trendingHiddenByTier = rawTrending.isNotEmpty() && trending.isEmpty(),
+                )
+            }
+            if (generation == trendingGeneration) trendingLoadInFlight = false
+            finishRefreshIfDone()
         }
     }
 
-    private fun loadGenres(source: BrowseSource) {
-        val genres = runCatching {
-            if (source.isAnime) {
-                val catalogue = animeSourceManager.get(source.id) as? AnimeCatalogueSource
-                catalogue?.getFilterList()?.let { animeGenreOptions(it) }.orEmpty()
+    private fun loadSections(keepContent: Boolean = false) {
+        sectionsJob?.cancel()
+        loadMoreJobs.forEach { it.cancel() }
+        loadMoreJobs.clear()
+        retryJobs.values.forEach { it.cancel() }
+        retryJobs.clear()
+        refreshPendingSections.clear()
+        val shown = state.value.shownSources
+        val genre = state.value.selectedGenre
+        if (keepContent) {
+            // Refresh: sections keep their loaded covers (and
+            // their errors) until each reload lands and swaps
+            // in; only a shown source with no section yet
+            // starts as a skeleton. The pending keys say when
+            // the refresh is actually done.
+            refreshPendingSections.addAll(shown.map { it.key })
+            mutableState.update { current ->
+                current.copy(
+                    sections = shown.map { source ->
+                        current.sections.firstOrNull { it.source.key == source.key }
+                            ?: SourceSection(source = source)
+                    },
+                )
+            }
+        } else {
+            mutableState.update {
+                it.copy(sections = shown.map { source -> SourceSection(source = source) })
+            }
+        }
+        if (shown.isEmpty()) {
+            finishRefreshIfDone()
+            return
+        }
+        val fingerprint = extensionFingerprint
+        sectionsJob = screenModelScope.launchIO {
+            supervisorScope {
+                shown.map { source ->
+                    async {
+                        val loaded = loadSection(source, genre)
+                        applyLoadedSection(source, genre, fingerprint, loaded)
+                    }
+                }.awaitAll()
+            }
+            finishRefreshIfDone()
+        }
+    }
+
+    /**
+     * Brings the shown sections in line with a changed source
+     * set without reloading the world: sections of sources that
+     * stayed keep their loaded covers (no skeleton flash), only
+     * new or changed sources load, and loads for sources that
+     * left Discover stop. A section still loading keeps its
+     * in-flight load, which applies by source key when it lands
+     * — unless [reloadLoading] says the extension set changed
+     * under it: that load was cancelled and its genre options
+     * retired, so the section starts over instead of stranding
+     * in LOADING or landing a pre-update answer.
+     */
+    private fun reconcileSections(shown: List<DiscoverSource>, reloadLoading: Boolean = false) {
+        val genre = state.value.selectedGenre
+        val fingerprint = extensionFingerprint
+        val oldByKey = state.value.sections.associateBy { it.source.key }
+        val shownKeys = shown.map { it.key }.toSet()
+        retryJobs.keys.filter { it !in shownKeys }.forEach { key ->
+            retryJobs.remove(key)?.cancel()
+        }
+        val toLoad = mutableListOf<DiscoverSource>()
+        val sections = shown.map { source ->
+            val old = oldByKey[source.key]
+            if (old != null && old.source == source &&
+                !(reloadLoading && old.status == SectionStatus.LOADING)
+            ) {
+                old
             } else {
-                val catalogue = mangaSourceManager.get(source.id) as? CatalogueSource
-                catalogue?.getFilterList()?.let { mangaGenreOptions(it) }.orEmpty()
-            }
-        }.getOrDefault(emptyList())
-        mutableState.update { it.copy(genres = genres) }
-    }
-
-    private fun mangaGenreOptions(filters: FilterList): List<String> {
-        for (filter in filters) {
-            if (!filter.name.contains("genre", ignoreCase = true)) continue
-            when (filter) {
-                is Filter.Group<*> -> return filter.state.mapNotNull { child ->
-                    (child as? Filter<*>)?.name
-                }
-                is Filter.Select<*> -> return filter.values.map { it.toString() }
-                else -> Unit
+                toLoad += source
+                SourceSection(source = source)
             }
         }
-        return emptyList()
+        mutableState.update { it.copy(sections = sections) }
+        if (toLoad.isEmpty()) {
+            finishRefreshIfDone()
+            return
+        }
+        toLoad.forEach { source ->
+            retryJobs[source.key]?.cancel()
+            retryJobs[source.key] = screenModelScope.launchIO {
+                val loaded = loadSection(source, genre)
+                applyLoadedSection(source, genre, fingerprint, loaded)
+            }
+        }
+    }
+
+    /**
+     * Applies a loaded section only while its genre is still the
+     * active one and the extension set it loaded against is
+     * still installed: a load stamped with a retired fingerprint
+     * answered with pre-update genre options and never lands.
+     */
+    private fun applyLoadedSection(
+        source: DiscoverSource,
+        genre: String?,
+        fingerprint: String,
+        loaded: SourceSection,
+    ) {
+        // The load finished either way: a dropped answer
+        // (genre moved on, extension set retired) still ends
+        // its refresh-pending entry, or the pull indicator
+        // would spin on a load nobody is waiting for.
+        refreshPendingSections.remove(source.key)
+        if (state.value.selectedGenre != genre) {
+            finishRefreshIfDone()
+            return
+        }
+        if (extensionFingerprint != fingerprint) {
+            finishRefreshIfDone()
+            return
+        }
+        updateSection(source) { current ->
+            // A failed refresh keeps the covers it was
+            // refreshing and flags the failure inline, like
+            // trending keeps its grid; only a section with
+            // nothing on screen becomes the plain error row.
+            if (loaded.status == SectionStatus.ERROR &&
+                (current.mangaItems.isNotEmpty() || current.animeItems.isNotEmpty())
+            ) {
+                current.copy(refreshFailed = true)
+            } else {
+                loaded
+            }
+        }
+        finishRefreshIfDone()
+    }
+
+    private fun finishRefreshIfDone() {
+        mutableState.update { current ->
+            val done = !trendingLoadInFlight &&
+                refreshPendingSections.isEmpty() &&
+                current.sections.none { it.status == SectionStatus.LOADING }
+            if (done) current.copy(isRefreshing = false) else current
+        }
+    }
+
+    private suspend fun loadSection(source: DiscoverSource, genre: String?): SourceSection {
+        val section = withTimeoutOrNull(SECTION_TIMEOUT_MS) {
+            try {
+                if (source.isAnime) {
+                    loadAnimeSection(source, genre)
+                } else {
+                    loadMangaSection(source, genre)
+                }
+            } catch (e: CancellationException) {
+                // A cancelled load is not a failed source: it
+                // must never land as a transient ERROR section.
+                throw e
+            } catch (e: Exception) {
+                null
+            }
+        }
+        return section ?: SourceSection(source = source, status = SectionStatus.ERROR)
+    }
+
+    private suspend fun loadMangaSection(source: DiscoverSource, genre: String?): SourceSection {
+        val catalogue = mangaSourceManager.get(source.id) as? CatalogueSource
+            ?: return SourceSection(source = source, status = SectionStatus.ERROR)
+        val entries = if (genre != null &&
+            VerseGenres.offersGenre(mangaGenreOptions(source, catalogue), genre)
+        ) {
+            catalogue.getSearchManga(1, "", mangaFiltersWithGenre(catalogue, genre))
+                .mangas
+                .toLocalManga(source.id)
+        } else {
+            val popular = catalogue.getPopularManga(1).mangas.toLocalManga(source.id)
+            if (genre == null) {
+                popular
+            } else {
+                // No genre filter speaks this genre: keep the popular
+                // titles whose own tags do, checking a second page
+                // before calling the section empty for the genre.
+                val matched = popular.filter { VerseGenres.matchesAny(it.genre, genre) }
+                if (matched.isNotEmpty()) {
+                    matched
+                } else {
+                    val secondPage = try {
+                        catalogue.getPopularManga(2).mangas.toLocalManga(source.id)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        emptyList()
+                    }
+                    secondPage.filter { VerseGenres.matchesAny(it.genre, genre) }
+                }
+            }
+        }
+        // A source returning the same entry twice must not
+        // produce duplicate lazy keys in the cover row: the
+        // first occurrence wins, here at derivation.
+        val shown = entries.distinctBy { it.id }.take(SECTION_ROW_SIZE)
+        return SourceSection(
+            source = source,
+            status = if (shown.isEmpty()) SectionStatus.EMPTY else SectionStatus.RESULTS,
+            mangaItems = shown,
+            contentType = VerseWorkClassifier.dominantContentType(
+                shown.map { VerseWorkClassifier.classifyManga(it.genre, source.lang) },
+            ),
+        )
+    }
+
+    private suspend fun loadAnimeSection(source: DiscoverSource, genre: String?): SourceSection {
+        val catalogue = animeSourceManager.get(source.id) as? AnimeCatalogueSource
+            ?: return SourceSection(source = source, status = SectionStatus.ERROR)
+        val entries = if (genre != null &&
+            VerseGenres.offersGenre(animeGenreOptions(source, catalogue), genre)
+        ) {
+            catalogue.getSearchAnime(1, "", animeFiltersWithGenre(catalogue, genre))
+                .animes
+                .toLocalAnime(source.id)
+        } else {
+            val popular = catalogue.getPopularAnime(1).animes.toLocalAnime(source.id)
+            if (genre == null) {
+                popular
+            } else {
+                val matched = popular.filter { VerseGenres.matchesAny(it.genre, genre) }
+                if (matched.isNotEmpty()) {
+                    matched
+                } else {
+                    val secondPage = try {
+                        catalogue.getPopularAnime(2).animes.toLocalAnime(source.id)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        emptyList()
+                    }
+                    secondPage.filter { VerseGenres.matchesAny(it.genre, genre) }
+                }
+            }
+        }
+        // A source returning the same entry twice must not
+        // produce duplicate lazy keys in the cover row: the
+        // first occurrence wins, here at derivation.
+        val shown = entries.distinctBy { it.id }.take(SECTION_ROW_SIZE)
+        return SourceSection(
+            source = source,
+            status = if (shown.isEmpty()) SectionStatus.EMPTY else SectionStatus.RESULTS,
+            animeItems = shown,
+            contentType = WorkType.ANIME,
+        )
+    }
+
+    private suspend fun List<eu.kanade.tachiyomi.source.model.SManga>.toLocalManga(
+        sourceId: Long,
+    ): List<Manga> = coroutineScope {
+        map { async { networkToLocalManga.await(it.toDomainManga(sourceId)) } }.awaitAll()
+    }
+
+    private suspend fun List<eu.kanade.tachiyomi.animesource.model.SAnime>.toLocalAnime(
+        sourceId: Long,
+    ): List<Anime> = coroutineScope {
+        map { async { networkToLocalAnime.await(it.toDomainAnime(sourceId)) } }.awaitAll()
+    }
+
+    private fun updateSection(source: DiscoverSource, transform: (SourceSection) -> SourceSection) {
+        mutableState.update { current ->
+            current.copy(
+                sections = current.sections.map { section ->
+                    if (section.source.key == source.key) transform(section) else section
+                },
+            )
+        }
+    }
+
+    private fun interleave(
+        manga: List<DiscoverSource>,
+        anime: List<DiscoverSource>,
+    ): List<DiscoverSource> {
+        val result = mutableListOf<DiscoverSource>()
+        val maxSize = maxOf(manga.size, anime.size)
+        for (i in 0 until maxSize) {
+            manga.getOrNull(i)?.let { result += it }
+            anime.getOrNull(i)?.let { result += it }
+        }
+        return result
+    }
+
+    private fun mangaGenreOptions(source: DiscoverSource, catalogue: CatalogueSource): List<String> {
+        // A load that started before an extension update can
+        // finish computing options after the cache was cleared;
+        // its options describe the old extension, so they are
+        // handed to that (stamp-dropped) load but never left in
+        // the cache for the next one.
+        val fingerprint = extensionFingerprint
+        val options = genreOptionsCache.computeIfAbsent(source.key) {
+            // Every filter's settable options, flattened:
+            // the Discover gate asks whether ANY filter
+            // offers the genre — the same any-filter test
+            // target selection uses — so a genre living on
+            // a second filter ("Tags" beside "Genres")
+            // takes the filter path instead of falling to
+            // popular-tag matching behind a false "no
+            // genre in source" row.
+            catalogue.getFilterList().flatMap { filter ->
+                mangaFilterShape(filter).optionNames
+            }
+        }
+        if (extensionFingerprint != fingerprint) {
+            genreOptionsCache.remove(source.key, options)
+        }
+        return options
+    }
+
+    private fun animeGenreOptions(
+        source: DiscoverSource,
+        catalogue: AnimeCatalogueSource,
+    ): List<String> {
+        // Same pre-update guard as the manga options: options
+        // computed against a retired extension set never stay
+        // cached for the next load.
+        val fingerprint = extensionFingerprint
+        val options = genreOptionsCache.computeIfAbsent(source.key) {
+            // Same any-filter flattening as manga.
+            catalogue.getFilterList().flatMap { filter ->
+                animeFilterShape(filter).optionNames
+            }
+        }
+        if (extensionFingerprint != fingerprint) {
+            genreOptionsCache.remove(source.key, options)
+        }
+        return options
+    }
+
+    /** A manga filter reduced to the shared genre shape: name + settable options. */
+    private fun mangaFilterShape(filter: Filter<*>): VerseGenres.GenreFilterShape {
+        return VerseGenres.GenreFilterShape(
+            name = filter.name,
+            optionNames = when (filter) {
+                // Only settable children are genre options: a
+                // header or text child named like a genre can
+                // never be switched on.
+                is Filter.Group<*> -> filter.state.mapNotNull { child ->
+                    when (child) {
+                        is Filter.TriState -> child.name
+                        is Filter.CheckBox -> child.name
+                        else -> null
+                    }
+                }
+                is Filter.Select<*> -> filter.values.map { it.toString() }
+                else -> emptyList()
+            },
+        )
+    }
+
+    /** An anime filter reduced to the shared genre shape: name + settable options. */
+    private fun animeFilterShape(filter: AnimeFilter<*>): VerseGenres.GenreFilterShape {
+        return VerseGenres.GenreFilterShape(
+            name = filter.name,
+            optionNames = when (filter) {
+                is AnimeFilter.Group<*> -> filter.state.mapNotNull { child ->
+                    when (child) {
+                        is AnimeFilter.TriState -> child.name
+                        is AnimeFilter.CheckBox -> child.name
+                        else -> null
+                    }
+                }
+                is AnimeFilter.Select<*> -> filter.values.map { it.toString() }
+                else -> emptyList()
+            },
+        )
     }
 
     private fun mangaFiltersWithGenre(source: CatalogueSource, genre: String): FilterList {
         val filters = source.getFilterList()
-        for (filter in filters) {
-            if (!filter.name.contains("genre", ignoreCase = true)) continue
-            when (filter) {
-                is Filter.Group<*> -> {
-                    filter.state.forEach { child ->
-                        when (child) {
-                            is Filter.TriState -> child.state = if (child.name == genre) {
-                                Filter.TriState.STATE_INCLUDE
-                            } else {
-                                Filter.TriState.STATE_IGNORE
-                            }
-                            is Filter.CheckBox -> child.state = child.name == genre
-                            else -> Unit
-                        }
+        // The filter that actually offers this genre gets it set —
+        // the genre-named filter when there is one, otherwise any
+        // filter offering the genre. Setting only genre-named
+        // filters would leave the search unfiltered while the UI
+        // presents it as genre results. Target choice, matched
+        // option and the genre-speaking qualification all come
+        // from the one shared implementation in VerseGenres.
+        val shapes = filters.map { mangaFilterShape(it) }
+        val targetIndex = VerseGenres.genreTargetIndex(shapes, genre)
+        when (val target = filters.getOrNull(targetIndex)) {
+            is Filter.Group<*> -> {
+                // The searched genre on, its genre-speaking
+                // siblings off; non-genre children (a
+                // "Completed" status default) and TriState
+                // exclusions keep their state — the same
+                // enforcement the catalogue chip tap and
+                // Unified search apply.
+                val primaryOrNamed =
+                    VerseGenres.isPrimaryOrNamedGenreFilter(targetIndex, shapes)
+                val settable = target.state.mapNotNull { child ->
+                    when (child) {
+                        is Filter.TriState -> child
+                        is Filter.CheckBox -> child
+                        else -> null
                     }
                 }
-                is Filter.Select<*> -> {
-                    val index = filter.values.indexOfFirst { it.toString() == genre }
-                    if (index >= 0) filter.state = index
+                val matched = settable.getOrNull(
+                    VerseGenres.matchedOptionIndex(settable.map { it.name }, genre),
+                )
+                target.state.forEach { child ->
+                    when (child) {
+                        is Filter.TriState -> {
+                            if (child === matched) {
+                                child.state = Filter.TriState.STATE_INCLUDE
+                            } else if (
+                                child.state == Filter.TriState.STATE_INCLUDE &&
+                                VerseGenres.isGenreSpeakingOption(child.name, primaryOrNamed)
+                            ) {
+                                child.state = Filter.TriState.STATE_IGNORE
+                            }
+                        }
+                        is Filter.CheckBox -> {
+                            if (child === matched) {
+                                child.state = true
+                            } else if (
+                                child.state &&
+                                VerseGenres.isGenreSpeakingOption(child.name, primaryOrNamed)
+                            ) {
+                                child.state = false
+                            }
+                        }
+                        else -> Unit
+                    }
                 }
-                else -> Unit
             }
+            is Filter.Select<*> -> {
+                val index = VerseGenres.matchedOptionIndex(
+                    target.values.map { it.toString() },
+                    genre,
+                )
+                if (index >= 0) target.state = index
+            }
+            else -> Unit
         }
         return filters
     }
 
-    private fun animeGenreOptions(filters: AnimeFilterList): List<String> {
-        for (filter in filters) {
-            if (!filter.name.contains("genre", ignoreCase = true)) continue
-            when (filter) {
-                is AnimeFilter.Group<*> -> return filter.state.mapNotNull { child ->
-                    (child as? AnimeFilter<*>)?.name
-                }
-                is AnimeFilter.Select<*> -> return filter.values.map { it.toString() }
-                else -> Unit
-            }
-        }
-        return emptyList()
-    }
-
     private fun animeFiltersWithGenre(source: AnimeCatalogueSource, genre: String): AnimeFilterList {
         val filters = source.getFilterList()
-        for (filter in filters) {
-            if (!filter.name.contains("genre", ignoreCase = true)) continue
-            when (filter) {
-                is AnimeFilter.Group<*> -> {
-                    filter.state.forEach { child ->
-                        when (child) {
-                            is AnimeFilter.TriState -> child.state = if (child.name == genre) {
-                                AnimeFilter.TriState.STATE_INCLUDE
-                            } else {
-                                AnimeFilter.TriState.STATE_IGNORE
-                            }
-                            is AnimeFilter.CheckBox -> child.state = child.name == genre
-                            else -> Unit
-                        }
+        // Same rule as manga: set the genre on the filter that
+        // offers it, genre-named first, never leave the search
+        // unfiltered behind a genre label.
+        val shapes = filters.map { animeFilterShape(it) }
+        val targetIndex = VerseGenres.genreTargetIndex(shapes, genre)
+        when (val target = filters.getOrNull(targetIndex)) {
+            is AnimeFilter.Group<*> -> {
+                // Same genre-sibling rule as manga.
+                val primaryOrNamed =
+                    VerseGenres.isPrimaryOrNamedGenreFilter(targetIndex, shapes)
+                val settable = target.state.mapNotNull { child ->
+                    when (child) {
+                        is AnimeFilter.TriState -> child
+                        is AnimeFilter.CheckBox -> child
+                        else -> null
                     }
                 }
-                is AnimeFilter.Select<*> -> {
-                    val index = filter.values.indexOfFirst { it.toString() == genre }
-                    if (index >= 0) filter.state = index
+                val matched = settable.getOrNull(
+                    VerseGenres.matchedOptionIndex(settable.map { it.name }, genre),
+                )
+                target.state.forEach { child ->
+                    when (child) {
+                        is AnimeFilter.TriState -> {
+                            if (child === matched) {
+                                child.state = AnimeFilter.TriState.STATE_INCLUDE
+                            } else if (
+                                child.state == AnimeFilter.TriState.STATE_INCLUDE &&
+                                VerseGenres.isGenreSpeakingOption(child.name, primaryOrNamed)
+                            ) {
+                                child.state = AnimeFilter.TriState.STATE_IGNORE
+                            }
+                        }
+                        is AnimeFilter.CheckBox -> {
+                            if (child === matched) {
+                                child.state = true
+                            } else if (
+                                child.state &&
+                                VerseGenres.isGenreSpeakingOption(child.name, primaryOrNamed)
+                            ) {
+                                child.state = false
+                            }
+                        }
+                        else -> Unit
+                    }
                 }
-                else -> Unit
             }
+            is AnimeFilter.Select<*> -> {
+                val index = VerseGenres.matchedOptionIndex(
+                    target.values.map { it.toString() },
+                    genre,
+                )
+                if (index >= 0) target.state = index
+            }
+            else -> Unit
         }
         return filters
     }
 
     @Immutable
     data class State(
-        val isLoading: Boolean = true,
-        val isLoadingMore: Boolean = false,
-        val error: String? = null,
-        val sources: List<BrowseSource> = emptyList(),
-        val selectedSource: BrowseSource? = null,
-        val loadedSourceKey: String? = null,
-        val listing: Listing = Listing.POPULAR,
-        val sort: Sort = Sort.SOURCE_ORDER,
-        val viewMode: ViewMode = ViewMode.GRID,
-        val formatFilter: HomeSectionLogic.FormatFilter = HomeSectionLogic.FormatFilter.ALL,
-        val genres: List<String> = emptyList(),
+        val isLoadingTrending: Boolean = true,
+        val isRefreshing: Boolean = false,
+        val trendingError: Boolean = false,
+        /**
+         * Trending fetched fine but the content setting
+         * filtered every title out (all-adult trending below
+         * ALL): the section says so instead of silently
+         * disappearing. Distinct from a chip-filtered grid
+         * (trending non-empty, filtered empty) and from a
+         * failed fetch ([trendingError]).
+         */
+        val trendingHiddenByTier: Boolean = false,
+        val trending: List<TrendingWork> = emptyList(),
+        val trendingExpanded: Boolean = false,
+        val sourcesLoaded: Boolean = false,
+        /** Extension sources are installed; the locals never count. */
+        val hasInstalledSources: Boolean = false,
+        /** An extension source can browse right now; locals never count. */
+        val hasExtensionSources: Boolean = false,
+        /** An extension source is enabled, browsable or not. */
+        val hasEnabledExtensionSources: Boolean = false,
+        /** Every enabled extension source is known-hidden by the content setting. */
+        val hiddenByTier: Boolean = false,
+        /** Every installed extension source is hidden by the language setting. */
+        val hiddenByLanguage: Boolean = false,
+        /**
+         * Enabled extension sources cannot browse yet and no
+         * blocker is known (warnings still landing): the banner
+         * waits instead of guessing.
+         */
+        val sourcesDiagnosisPending: Boolean = false,
+        val sources: List<DiscoverSource> = emptyList(),
+        /** Sources on screen: [desiredShownCount] capped by what exists. */
+        val shownSourceCount: Int = 0,
+        /**
+         * The user's expansion intent ("More sources" taps), kept
+         * apart from the shown count so a source-set shrink caps
+         * the display without forgetting the expansion and a
+         * regrow restores it.
+         */
+        val desiredShownCount: Int = 0,
+        val sections: List<SourceSection> = emptyList(),
+        val typeFilter: TypeFilter = TypeFilter.ALL,
         val selectedGenre: String? = null,
-        val mangaItems: List<Manga> = emptyList(),
-        val animeItems: List<Anime> = emptyList(),
-        val page: Int = 0,
-        val hasNextPage: Boolean = false,
     ) {
-        val visibleSources: List<BrowseSource>
-            get() = sources.filter { HomeSectionLogic.matchesFormat(it.type, formatFilter) }
+        /** Sources whose sections are on screen; the rest wait behind "More sources". */
+        val shownSources: List<DiscoverSource>
+            get() = sources.take(shownSourceCount)
 
-        val sortedMangaItems: List<Manga>
-            get() = if (sort == Sort.ALPHABETICAL) {
-                mangaItems.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.title })
-            } else {
-                mangaItems
+        val hasMoreSources: Boolean
+            get() = shownSourceCount < sources.size
+
+        /** Enabled sources exist and can load sections. */
+        val hasSources: Boolean
+            get() = sources.isNotEmpty()
+
+        /**
+         * Extension sources are installed and on, but the content
+         * setting hides every one of them. The banner names the
+         * setting and offers to change it instead of looping the
+         * user through a Sources room that hides them too.
+         */
+        val sourcesHiddenByTier: Boolean
+            get() = sourcesLoaded && !hasExtensionSources && hiddenByTier
+
+        /** Extension sources are installed, but the language setting hides every one. */
+        val sourcesHiddenByLanguage: Boolean
+            get() = sourcesLoaded && !hasExtensionSources && hiddenByLanguage
+
+        /** Extension sources are installed but every one is turned off. */
+        val sourcesTurnedOff: Boolean
+            get() = sourcesLoaded && hasInstalledSources &&
+                !hasEnabledExtensionSources && !hiddenByLanguage
+
+        /**
+         * The add-sources banner is on screen: sources are
+         * derived, no extension source can browse, and the
+         * diagnosis is not pending. One definition drives the
+         * banner, the top-bar gold and every neutral action
+         * under it, so gold ownership cannot drift between
+         * copies of the condition.
+         */
+        val bannerShown: Boolean
+            get() = sourcesLoaded && !hasExtensionSources && !sourcesDiagnosisPending
+
+        /**
+         * Nothing loaded and nothing on screen explains why:
+         * the dead-end recovery block owns the state (the
+         * banner and the offline banner own theirs, so it
+         * never adds a second gold primary beside them).
+         */
+        val deadEndShown: Boolean
+            get() = !isLoading && !everythingFailed && !bannerShown &&
+                visibleTrending.isEmpty() && visibleSections.isEmpty()
+
+        /**
+         * Genre chips offer the standard AniList genre set, not
+         * only the genres trending happens to carry today.
+         */
+        val genres: List<String>
+            get() = VerseGenres.canonical
+
+        val filteredTrending: List<TrendingWork>
+            get() = trending
+                .filter { typeFilter.matches(it.type) }
+                .filter { work ->
+                    selectedGenre == null ||
+                        work.genres.any { VerseGenres.matches(it, selectedGenre) }
+                }
+
+        val visibleTrending: List<TrendingWork>
+            get() = filteredTrending.take(
+                if (trendingExpanded) MAX_TRENDING else TRENDING_PREVIEW_COUNT,
+            )
+
+        val hasHiddenTrending: Boolean
+            get() = filteredTrending.size > TRENDING_PREVIEW_COUNT
+
+        /**
+         * Sections the chips let through. RESULTS sections are
+         * narrowed by the type chip through their content. A manga
+         * section's type is only known once its entries classify,
+         * so its LOADING, ERROR and EMPTY states always stay
+         * visible: a failure or a genre-empty row must never be
+         * hidden by a language-proxy guess, so "no titles for
+         * this genre here" holds under type + genre together and
+         * a broken source never silently vanishes. An anime
+         * section's type is a fact from the start, so it follows
+         * the type chip in every state instead of showing its
+         * skeleton or failure under another type's chip and
+         * vanishing when results land.
+         */
+        val visibleSections: List<SourceSection>
+            get() = sections.filter { section ->
+                when (section.status) {
+                    SectionStatus.RESULTS -> section.matchesType(typeFilter) &&
+                        (section.source.isAnime ||
+                            section.visibleMangaItems(typeFilter).isNotEmpty())
+                    SectionStatus.LOADING, SectionStatus.ERROR, SectionStatus.EMPTY ->
+                        !section.source.isAnime || typeFilter.matches(WorkType.ANIME)
+                }
             }
 
-        val sortedAnimeItems: List<Anime>
-            get() = if (sort == Sort.ALPHABETICAL) {
-                animeItems.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.title })
-            } else {
-                animeItems
-            }
+        val hasVisibleResults: Boolean
+            get() = visibleTrending.isNotEmpty() ||
+                visibleSections.any { it.status == SectionStatus.RESULTS }
 
-        val resultCount: Int
-            get() = mangaItems.size + animeItems.size
+        val hasSectionError: Boolean
+            get() = sections.any { it.status == SectionStatus.ERROR }
+
+        /** Every load failed: trending and all shown sections. */
+        val everythingFailed: Boolean
+            get() = trendingError && sections.isNotEmpty() &&
+                sections.all { it.status == SectionStatus.ERROR }
+
+        val isLoading: Boolean
+            get() = isLoadingTrending ||
+                !sourcesLoaded ||
+                sections.any { it.status == SectionStatus.LOADING }
 
         val hasActiveFilters: Boolean
-            get() = selectedGenre != null ||
-                sort != Sort.SOURCE_ORDER ||
-                formatFilter != HomeSectionLogic.FormatFilter.ALL
+            get() = selectedGenre != null || typeFilter != TypeFilter.ALL
+    }
+
+    private companion object {
+        const val SECTION_BATCH_SIZE = 6
+        const val MAX_TRENDING = 30
+        const val TRENDING_PREVIEW_COUNT = 9
+        const val SECTION_ROW_SIZE = 15
+        const val SECTION_TIMEOUT_MS = 10_000L
     }
 }

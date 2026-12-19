@@ -11,7 +11,7 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.util.Screen
-import eu.kanade.tachiyomi.ui.browse.anime.source.globalsearch.GlobalAnimeSearchScreen
+import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.player.PlayerActivity
 import tachiyomi.i18n.MR
@@ -46,7 +46,7 @@ class DeepLinkAnimeScreen(
                     LoadingScreen(Modifier.padding(contentPadding))
                 }
                 is DeepLinkAnimeScreenModel.State.NoResults -> {
-                    navigator.replace(GlobalAnimeSearchScreen(query))
+                    navigator.replace(UnifiedSearchScreen(initialQuery = query))
                 }
                 is DeepLinkAnimeScreenModel.State.Result -> {
                     val resultState = state as DeepLinkAnimeScreenModel.State.Result
