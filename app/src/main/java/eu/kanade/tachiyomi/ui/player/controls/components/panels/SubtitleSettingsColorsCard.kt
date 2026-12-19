@@ -63,7 +63,16 @@ import `is`.xyz.mpv.MPVLib
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.deleteAndGet
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_reset
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.player_sheets_sub_color_alpha
+import tachiyomi.i18n.aniyomi.player_sheets_sub_color_blue
+import tachiyomi.i18n.aniyomi.player_sheets_sub_color_green
+import tachiyomi.i18n.aniyomi.player_sheets_sub_color_red
+import tachiyomi.i18n.aniyomi.player_sheets_sub_colors_title
+import tachiyomi.i18n.aniyomi.player_sheets_subtitles_color_background
+import tachiyomi.i18n.aniyomi.player_sheets_subtitles_color_border
+import tachiyomi.i18n.aniyomi.player_sheets_subtitles_color_text
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt

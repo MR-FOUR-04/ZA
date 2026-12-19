@@ -42,6 +42,7 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import eu.kanade.tachiyomi.ui.player.settings.AudioPreferences
 import `is`.xyz.mpv.MPVLib
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.player_sheets_audio_delay_title
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt

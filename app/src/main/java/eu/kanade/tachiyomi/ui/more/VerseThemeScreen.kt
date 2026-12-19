@@ -50,6 +50,16 @@ import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.Screen
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.pref_category_theme
+import tachiyomi.i18n.theme_dark
+import tachiyomi.i18n.theme_light
+import tachiyomi.i18n.theme_system
+import tachiyomi.i18n.verse_theme_colors_off
+import tachiyomi.i18n.verse_theme_colors_on
+import tachiyomi.i18n.verse_theme_dark_subtitle
+import tachiyomi.i18n.verse_theme_light_subtitle
+import tachiyomi.i18n.verse_theme_sentence
+import tachiyomi.i18n.verse_theme_system_subtitle
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState

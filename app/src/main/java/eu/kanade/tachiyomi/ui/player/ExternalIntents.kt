@@ -51,6 +51,7 @@ import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.track.anime.interactor.GetAnimeTracks
 import tachiyomi.domain.track.anime.interactor.InsertAnimeTrack
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.http_server_start_failure
 import tachiyomi.source.local.entries.anime.LocalAnimeSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -334,16 +335,24 @@ class ExternalIntents {
     private fun getComponent(packageName: String): ComponentName? {
         return when (packageName) {
             MPV_PLAYER -> ComponentName(packageName, "$packageName.MPVActivity")
+
             MX_PLAYER, MX_PLAYER_FREE, MX_PLAYER_PRO -> ComponentName(
                 packageName,
                 "$packageName.ActivityScreen",
             )
+
             VLC_PLAYER -> ComponentName(packageName, "$packageName.gui.video.VideoPlayerActivity")
+
             MPV_KT, MPV_KT_PREVIEW -> ComponentName(packageName, "live.mehiz.mpvkt.ui.player.PlayerActivity")
+
             MPV_REMOTE -> ComponentName(packageName, "$packageName.MainActivity")
+
             JUST_PLAYER -> ComponentName(packageName, "$packageName.PlayerActivity")
+
             NEXT_PLAYER -> ComponentName(packageName, "$packageName.feature.player.PlayerActivity")
+
             X_PLAYER -> ComponentName(packageName, "com.inshot.xplayer.activities.PlayerActivity")
+
             else -> null
         }
     }

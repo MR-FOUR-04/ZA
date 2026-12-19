@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-/**
+/*
  * Code is a mix between PlayerViewModel from mpvKt and the former
  * PlayerViewModel from Aniyomi.
  */
@@ -133,6 +133,21 @@ import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.track.anime.interactor.GetAnimeTracks
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.disable_auto_play
+import tachiyomi.i18n.aniyomi.enable_auto_play
+import tachiyomi.i18n.aniyomi.no_available_videos
+import tachiyomi.i18n.aniyomi.no_hosters
+import tachiyomi.i18n.aniyomi.no_next_episode
+import tachiyomi.i18n.aniyomi.no_prev_episode
+import tachiyomi.i18n.aniyomi.player_aniskip_dontskip
+import tachiyomi.i18n.aniyomi.player_aniskip_dontskip_toast
+import tachiyomi.i18n.aniyomi.player_aniskip_skip
+import tachiyomi.i18n.aniyomi.player_intro_skipped
+import tachiyomi.i18n.aniyomi.player_skip_action
+import tachiyomi.i18n.aniyomi.select_hoster_from_empty_list
+import tachiyomi.i18n.aniyomi.toast_sleep_timer_ended
+import tachiyomi.i18n.error_saving_picture
+import tachiyomi.i18n.off
 import tachiyomi.source.local.entries.anime.isLocal
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -693,7 +708,9 @@ class PlayerViewModel @JvmOverloads constructor(
         _selectedSubtitles.update {
             when (id) {
                 selectedSubs.first -> Pair(selectedSubs.second, -1)
+
                 selectedSubs.second -> Pair(selectedSubs.first, -1)
+
                 else -> {
                     if (selectedSubs.first != -1) {
                         Pair(selectedSubs.first, id)
@@ -1056,12 +1073,15 @@ class PlayerViewModel @JvmOverloads constructor(
 
         when (property.substringAfterLast("/")) {
             "show_text" -> playerUpdate.update { PlayerUpdates.ShowText(data) }
+
             "toggle_ui" -> {
                 when (data) {
                     "show" -> showControls()
+
                     "toggle" -> {
                         if (controlsShown.value) hideControls() else showControls()
                     }
+
                     "hide" -> {
                         sheetShown.update { Sheets.None }
                         panelShown.update { Panels.None }
@@ -1070,6 +1090,7 @@ class PlayerViewModel @JvmOverloads constructor(
                     }
                 }
             }
+
             "show_panel" -> {
                 when (data) {
                     "subtitle_settings" -> showPanel(Panels.SubtitleSettings)
@@ -1078,20 +1099,24 @@ class PlayerViewModel @JvmOverloads constructor(
                     "video_filters" -> showPanel(Panels.VideoFilters)
                 }
             }
+
             "set_button_title" -> {
                 _primaryButtonTitle.update { _ -> data }
             }
+
             "reset_button_title" -> {
                 _customButtons.value.getButtons().firstOrNull { it.isFavorite }?.let {
                     setPrimaryCustomButtonTitle(it)
                 }
             }
+
             "switch_episode" -> {
                 when (data) {
                     "n" -> changeEpisode(false)
                     "p" -> changeEpisode(true)
                 }
             }
+
             "launch_int_picker" -> {
                 val (title, nameFormat, start, stop, step, pickerProperty) = data.split("|")
                 val defaultValue = MPVLib.getPropertyInt(pickerProperty)
@@ -1108,6 +1133,7 @@ class PlayerViewModel @JvmOverloads constructor(
                     ),
                 )
             }
+
             "pause" -> {
                 when (data) {
                     "pause" -> pause()
@@ -1115,16 +1141,21 @@ class PlayerViewModel @JvmOverloads constructor(
                     "pauseunpause" -> pauseUnpause()
                 }
             }
+
             "seek_to_with_text" -> {
                 val (seekValue, text) = data.split("|", limit = 2)
                 seekToWithText(seekValue.toInt(), text)
             }
+
             "seek_by_with_text" -> {
                 val (seekValue, text) = data.split("|", limit = 2)
                 seekByWithText(seekValue.toInt(), text)
             }
+
             "seek_by" -> seekByWithText(data.toInt(), null)
+
             "seek_to" -> seekToWithText(data.toInt(), null)
+
             "toggle_button" -> {
                 fun showButton() {
                     if (_primaryButton.value == null) {
@@ -1143,7 +1174,9 @@ class PlayerViewModel @JvmOverloads constructor(
 
             "software_keyboard" -> when (data) {
                 "show" -> forceShowSoftwareKeyboard()
+
                 "hide" -> forceHideSoftwareKeyboard()
+
                 "toggle" -> if (inputMethodManager.isActive) {
                     forceHideSoftwareKeyboard()
                 } else {
@@ -1179,7 +1212,15 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     private fun seekByWithText(value: Int, text: String?) {
-        _doubleTapSeekAmount.update { if (value < 0 && it < 0 || pos.value + value > duration.value) 0 else it + value }
+        _doubleTapSeekAmount.update {
+            if ((value < 0 && it < 0) ||
+                pos.value + value > duration.value
+            ) {
+                0
+            } else {
+                it + value
+            }
+        }
         _seekText.update { text }
         _isSeekingForwards.value = value > 0
         seekBy(value, preciseSeek)
@@ -1280,13 +1321,17 @@ class PlayerViewModel @JvmOverloads constructor(
             SingleActionGesture.Seek -> {
                 leftSeek()
             }
+
             SingleActionGesture.PlayPause -> {
                 pauseUnpause()
             }
+
             SingleActionGesture.Custom -> {
                 MPVLib.command(arrayOf("keypress", CustomKeyCodes.DoubleTapLeft.keyCode))
             }
+
             SingleActionGesture.None -> {}
+
             SingleActionGesture.Switch -> changeEpisode(true)
         }
     }
@@ -1296,11 +1341,15 @@ class PlayerViewModel @JvmOverloads constructor(
             SingleActionGesture.PlayPause -> {
                 pauseUnpause()
             }
+
             SingleActionGesture.Custom -> {
                 MPVLib.command(arrayOf("keypress", CustomKeyCodes.DoubleTapCenter.keyCode))
             }
+
             SingleActionGesture.Seek -> {}
+
             SingleActionGesture.None -> {}
+
             SingleActionGesture.Switch -> {}
         }
     }
@@ -1310,13 +1359,17 @@ class PlayerViewModel @JvmOverloads constructor(
             SingleActionGesture.Seek -> {
                 rightSeek()
             }
+
             SingleActionGesture.PlayPause -> {
                 pauseUnpause()
             }
+
             SingleActionGesture.Custom -> {
                 MPVLib.command(arrayOf("keypress", CustomKeyCodes.DoubleTapRight.keyCode))
             }
+
             SingleActionGesture.None -> {}
+
             SingleActionGesture.Switch -> changeEpisode(false)
         }
     }
@@ -1381,32 +1434,30 @@ class PlayerViewModel @JvmOverloads constructor(
             ?: error("Requested episode of id $selectedEpisodeId not found in episode list")
 
         val episodesForPlayer = episodes.filterNot {
-            anime.unseenFilterRaw == Anime.EPISODE_SHOW_SEEN &&
-                !it.seen ||
-                anime.unseenFilterRaw == Anime.EPISODE_SHOW_UNSEEN &&
-                it.seen ||
-                anime.downloadedFilterRaw == Anime.EPISODE_SHOW_DOWNLOADED &&
-                !downloadManager.isEpisodeDownloaded(
-                    it.name,
-                    it.scanlator,
-                    anime.title,
-                    anime.source,
-                ) ||
-                anime.downloadedFilterRaw == Anime.EPISODE_SHOW_NOT_DOWNLOADED &&
-                downloadManager.isEpisodeDownloaded(
-                    it.name,
-                    it.scanlator,
-                    anime.title,
-                    anime.source,
-                ) ||
-                anime.bookmarkedFilterRaw == Anime.EPISODE_SHOW_BOOKMARKED &&
-                !it.bookmark ||
-                anime.bookmarkedFilterRaw == Anime.EPISODE_SHOW_NOT_BOOKMARKED &&
-                it.bookmark ||
-                anime.fillermarkedFilterRaw == Anime.EPISODE_SHOW_FILLERMARKED &&
-                !it.fillermark ||
-                anime.fillermarkedFilterRaw == Anime.EPISODE_SHOW_NOT_FILLERMARKED &&
-                it.fillermark
+            (anime.unseenFilterRaw == Anime.EPISODE_SHOW_SEEN && !it.seen) ||
+                (anime.unseenFilterRaw == Anime.EPISODE_SHOW_UNSEEN && it.seen) ||
+                (
+                    anime.downloadedFilterRaw == Anime.EPISODE_SHOW_DOWNLOADED &&
+                        !downloadManager.isEpisodeDownloaded(
+                            it.name,
+                            it.scanlator,
+                            anime.title,
+                            anime.source,
+                        )
+                    ) ||
+                (
+                    anime.downloadedFilterRaw == Anime.EPISODE_SHOW_NOT_DOWNLOADED &&
+                        downloadManager.isEpisodeDownloaded(
+                            it.name,
+                            it.scanlator,
+                            anime.title,
+                            anime.source,
+                        )
+                    ) ||
+                (anime.bookmarkedFilterRaw == Anime.EPISODE_SHOW_BOOKMARKED && !it.bookmark) ||
+                (anime.bookmarkedFilterRaw == Anime.EPISODE_SHOW_NOT_BOOKMARKED && it.bookmark) ||
+                (anime.fillermarkedFilterRaw == Anime.EPISODE_SHOW_FILLERMARKED && !it.fillermark) ||
+                (anime.fillermarkedFilterRaw == Anime.EPISODE_SHOW_NOT_FILLERMARKED && it.fillermark)
         }.toMutableList()
 
         if (episodesForPlayer.all { it.id != selectedEpisodeId }) {
@@ -2118,6 +2169,7 @@ class PlayerViewModel @JvmOverloads constructor(
                 val expanded = _hosterExpandedList.value.getOrNull(index) ?: return
                 _hosterExpandedList.updateAt(index, !expanded)
             }
+
             is HosterState.Idle -> {
                 // Capture the hoster and source now: reading them by
                 // index inside the coroutine races an episode change
@@ -2147,6 +2199,7 @@ class PlayerViewModel @JvmOverloads constructor(
                 lazyHosterJobs.add(job)
                 job.invokeOnCompletion { lazyHosterJobs.remove(job) }
             }
+
             is HosterState.Loading, is HosterState.Error, null -> {}
         }
     }

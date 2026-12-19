@@ -53,6 +53,26 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_restore
+import tachiyomi.i18n.pref_restore_backup
+import tachiyomi.i18n.verse_cancel
+import tachiyomi.i18n.verse_library_done
+import tachiyomi.i18n.verse_profile_retry
+import tachiyomi.i18n.verse_restore_background
+import tachiyomi.i18n.verse_restore_cancelled
+import tachiyomi.i18n.verse_restore_checking
+import tachiyomi.i18n.verse_restore_chosen_file
+import tachiyomi.i18n.verse_restore_done
+import tachiyomi.i18n.verse_restore_done_tier_note
+import tachiyomi.i18n.verse_restore_failed
+import tachiyomi.i18n.verse_restore_foreign_running
+import tachiyomi.i18n.verse_restore_invalid_file
+import tachiyomi.i18n.verse_restore_missing_note
+import tachiyomi.i18n.verse_restore_pick_other
+import tachiyomi.i18n.verse_restore_sentence
+import tachiyomi.i18n.verse_restore_unnamed_file
+import tachiyomi.i18n.verse_restore_waiting
+import tachiyomi.i18n.verse_restore_working
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import java.util.UUID
@@ -144,6 +164,7 @@ class VerseRestoreScreen(
                                         text = stringResource(MR.strings.verse_restore_checking),
                                     )
                                 }
+
                                 VerseRestoreScreenModel.Phase.Invalid -> {
                                     Text(
                                         text = stringResource(
@@ -160,6 +181,7 @@ class VerseRestoreScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                     )
                                 }
+
                                 VerseRestoreScreenModel.Phase.Ready -> {
                                     if (state.missingNote) {
                                         Text(
@@ -181,6 +203,7 @@ class VerseRestoreScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                     )
                                 }
+
                                 VerseRestoreScreenModel.Phase.Waiting -> {
                                     RestoreProgressRow(
                                         text = stringResource(
@@ -192,11 +215,13 @@ class VerseRestoreScreen(
                                         ),
                                     )
                                 }
+
                                 VerseRestoreScreenModel.Phase.Restoring -> {
                                     RestoreProgressRow(
                                         text = stringResource(MR.strings.verse_restore_working),
                                     )
                                 }
+
                                 VerseRestoreScreenModel.Phase.Background -> {
                                     RestoreProgressRow(
                                         text = stringResource(
@@ -209,6 +234,7 @@ class VerseRestoreScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                     )
                                 }
+
                                 VerseRestoreScreenModel.Phase.Done -> {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
@@ -244,6 +270,7 @@ class VerseRestoreScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                     )
                                 }
+
                                 VerseRestoreScreenModel.Phase.Failed -> {
                                     Text(
                                         text = stringResource(
@@ -496,7 +523,9 @@ private class VerseRestoreScreenModel(
                                             state.failedWithoutVerdict
                                         )
                                 ) -> Phase.Invalid
+
                         results != null && state.phase == Phase.Checking -> Phase.Ready
+
                         else -> state.phase
                     },
                     missingNote = results != null &&
@@ -649,6 +678,7 @@ private class VerseRestoreScreenModel(
                                     settled = true
                                     current
                                 }
+
                                 Phase.Invalid -> {
                                     val ours = PendingRestoreStore
                                         .load(appContext)
@@ -669,6 +699,7 @@ private class VerseRestoreScreenModel(
                                         )
                                     }
                                 }
+
                                 else -> {
                                     settled = true
                                     current.copy(
@@ -763,6 +794,7 @@ private class VerseRestoreScreenModel(
                                     }
                                     break
                                 }
+
                                 WorkInfo.State.FAILED -> {
                                     PendingRestoreStore.clear(appContext)
                                     mutableState.update {
@@ -775,6 +807,7 @@ private class VerseRestoreScreenModel(
                                     }
                                     break
                                 }
+
                                 WorkInfo.State.CANCELLED -> {
                                     PendingRestoreStore.clear(appContext)
                                     mutableState.update {
@@ -787,6 +820,7 @@ private class VerseRestoreScreenModel(
                                     }
                                     break
                                 }
+
                                 else -> {
                                     mutableState.update {
                                         it.copy(phase = Phase.Restoring, queued = false)
@@ -867,6 +901,7 @@ private class VerseRestoreScreenModel(
                             when {
                                 current.phase == Phase.Done ||
                                     current.phase == Phase.Failed -> current
+
                                 vanishedInfo?.state ==
                                     WorkInfo.State.SUCCEEDED -> current.copy(
                                     phase = Phase.Done,
@@ -878,6 +913,7 @@ private class VerseRestoreScreenModel(
                                             false,
                                         ),
                                 )
+
                                 vanishedInfo?.state ==
                                     WorkInfo.State.FAILED -> current.copy(
                                     phase = Phase.Failed,
@@ -885,6 +921,7 @@ private class VerseRestoreScreenModel(
                                     cancelled = false,
                                     failedWithoutVerdict = false,
                                 )
+
                                 vanishedInfo?.state ==
                                     WorkInfo.State.CANCELLED -> current.copy(
                                     phase = Phase.Failed,
@@ -892,7 +929,9 @@ private class VerseRestoreScreenModel(
                                     cancelled = true,
                                     failedWithoutVerdict = false,
                                 )
+
                                 current.phase == Phase.Invalid -> current
+
                                 else -> current.copy(
                                     phase = Phase.Failed,
                                     queued = false,

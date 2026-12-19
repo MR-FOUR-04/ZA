@@ -64,6 +64,18 @@ import eu.kanade.tachiyomi.ui.player.settings.SubtitlePreferences
 import `is`.xyz.mpv.MPVLib
 import kotlinx.coroutines.delay
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.player_generic_unit_ms
+import tachiyomi.i18n.aniyomi.player_sheets_delay_set_as_default
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_audio_sound_heard
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_delay
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_sound_sound_spotted
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_speed
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_subtitle_text_seen
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_subtitle_type_primary
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_subtitle_type_primary_and_secondary
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_subtitle_type_secondary
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_subtitle_voice_heard
+import tachiyomi.i18n.aniyomi.player_sheets_sub_delay_title
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
@@ -98,7 +110,9 @@ fun SubtitleDelayPanel(
             val finalDelay = (if (affectedSubtitle == SubtitleDelayType.Secondary) secondaryDelay else delay) / 1000.0
             when (affectedSubtitle) {
                 SubtitleDelayType.Primary -> MPVLib.setPropertyDouble("sub-delay", finalDelay)
+
                 SubtitleDelayType.Secondary -> MPVLib.setPropertyDouble("secondary-sub-delay", finalDelay)
+
                 else -> {
                     MPVLib.setPropertyDouble("sub-delay", finalDelay)
                     MPVLib.setPropertyDouble("secondary-sub-delay", finalDelay)
