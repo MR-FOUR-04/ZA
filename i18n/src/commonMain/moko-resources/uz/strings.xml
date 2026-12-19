@@ -1075,4 +1075,27 @@
     <!-- Verse -->
     <string name="not_selected">Tanlanmagan</string>
     <string name="selected">Tanlangan</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Muammo hisobotlarini yuborish</string>
+    <string name="pref_problem_reports_summary">Muammolarni tuzatishga yordam berish uchun anonim nosozlik hisobotlarini avtomatik yuborish. Faqat texnik ma\'lumotlar yuboriladi (xato turi, ilova va qurilma versiyasi) — kutubxonangiz, hisobingiz yoki o\'qish faoliyatingiz hech qachon yuborilmaydi</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse ning ushbu nusxasi haqiqiy bo‘lmasligi mumkin</string>
+    <string name="verse_tamper_message">Verse o‘zini tekshirdi va ushbu nusxa yaratilgandan keyin o‘zgartirilganini aniqladi. Kimdir uni nusxalagan yoki o‘zgartirgan bo‘lishi mumkin. Xavfsizligingiz uchun Verse ni rasmiy yuklab olish sahifasidan qayta oling. Ushbu nusxada yangilanishlar o‘chirilgan.</string>
+    <string name="verse_tamper_get_official">Rasmiy Verse ni olish</string>
+    <string name="verse_update_blocked_tamper">Verse ning ushbu nusxasi haqiqiy bo‘lmasligi mumkinligi sababli yangilanishlar o‘chirilgan.</string>
+    <string name="verse_update_check_code">Yangilanish xavfsizlik kodi: %1$s</string>
+    <string name="verse_update_copy_code">To‘liq kodni nusxalash</string>
+    <string name="verse_update_verify_failed_title">Yangilanish xavfsizligingiz uchun to‘xtatildi</string>
+    <string name="verse_update_verify_failed_message">Yuklab olingan yangilanish Verse xavfsizlik kodiga mos kelmadi, shuning uchun u o‘chirildi va o‘rnatilmaydi. Iltimos, yangilanishni rasmiy sahifadan qayta yuklab oling.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Xotira toʻldi</string>
+    <string name="verse_storage_full_body">Ushbu qurilmada xotira joyi tugagani uchun Verse kutubxonasini ocha olmadi. Biroz joy boʻshatib, qayta urinib koʻring.</string>
+    <string name="verse_storage_full_open_settings">Xotira sozlamalarini ochish</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Saqlash papkangiz mavjud emas, shuning uchun bu zaxira nusxa ilova papkasiga saqlandi.</string>
+    <string name="verse_storage_fallback_in_use">Saqlash papkasi mavjud emas — hozircha ilova papkasi ishlatilmoqda</string>
 </resources>

@@ -1552,4 +1552,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Tìm thấy trong %1$s — mở nó từ kết quả bên dưới</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Gửi báo cáo sự cố</string>
+    <string name="pref_problem_reports_summary">Tự động gửi báo cáo sự cố ẩn danh để giúp khắc phục sự cố. Chỉ gửi chi tiết kỹ thuật (loại lỗi, phiên bản ứng dụng và thiết bị) — không bao giờ gửi thư viện, tài khoản hay hoạt động đọc của bạn</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Bản sao Verse này có thể không phải là bản gốc</string>
+    <string name="verse_tamper_message">Verse đã tự kiểm tra và phát hiện bản sao này đã bị thay đổi sau khi được tạo. Ai đó có thể đã sao chép hoặc sửa đổi nó. Để đảm bảo an toàn, hãy tải lại Verse từ trang tải xuống chính thức. Các bản cập nhật đã bị tắt trong bản sao này.</string>
+    <string name="verse_tamper_get_official">Tải Verse chính thức</string>
+    <string name="verse_update_blocked_tamper">Các bản cập nhật đã bị tắt vì bản sao Verse này có thể không phải là bản gốc.</string>
+    <string name="verse_update_check_code">Mã an toàn của bản cập nhật: %1$s</string>
+    <string name="verse_update_copy_code">Sao chép toàn bộ mã</string>
+    <string name="verse_update_verify_failed_title">Bản cập nhật đã dừng vì sự an toàn của bạn</string>
+    <string name="verse_update_verify_failed_message">Bản cập nhật đã tải xuống không khớp với mã an toàn từ Verse nên đã bị xóa và sẽ không được cài đặt. Vui lòng tải lại bản cập nhật từ trang chính thức.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Bộ nhớ đã đầy</string>
+    <string name="verse_storage_full_body">Verse không thể mở thư viện của mình vì thiết bị này đã hết dung lượng lưu trữ. Hãy giải phóng một ít dung lượng rồi thử lại.</string>
+    <string name="verse_storage_full_open_settings">Mở cài đặt bộ nhớ</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Thư mục lưu trữ của bạn không khả dụng, vì vậy bản sao lưu này đã được lưu vào thư mục ứng dụng.</string>
+    <string name="verse_storage_fallback_in_use">Thư mục lưu trữ không khả dụng — tạm thời dùng thư mục ứng dụng</string>
 </resources>

@@ -5,6 +5,7 @@ import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.LifecycleCoroutineScope
 import eu.kanade.tachiyomi.core.security.SecurityPreferences
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
@@ -39,6 +40,13 @@ class MangaWidgetManager(
                 } catch (e: Exception) {
                     logcat(LogPriority.ERROR, e) { "Failed to update widget" }
                 }
+            }
+            // Upstream failures (updates subscription,
+            // distinct derivation) end the widget watch
+            // quietly instead of reaching the app scope's
+            // uncaught handler.
+            .catch { e ->
+                logcat(LogPriority.ERROR, e) { "Manga widget updates flow failed" }
             }
             .flowOn(Dispatchers.Default)
             .launchIn(scope)

@@ -1553,4 +1553,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">在 %1$s 中找到 — 從下面的結果中開啟它</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">傳送問題報告</string>
+    <string name="pref_problem_reports_summary">自動傳送匿名當機報告，以協助修復問題。僅傳送技術細節（錯誤類型、應用程式和裝置版本）——絕不會傳送您的書庫、帳戶或閱讀活動</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">此 Verse 副本可能不是正版</string>
+    <string name="verse_tamper_message">Verse 已進行自我檢查，發現此副本在建立後被更改過。可能有人複製或修改了它。為了您的安全，請從官方下載頁面重新取得 Verse。此副本中的更新已關閉。</string>
+    <string name="verse_tamper_get_official">取得官方 Verse</string>
+    <string name="verse_update_blocked_tamper">由於此 Verse 副本可能不是正版，更新已關閉。</string>
+    <string name="verse_update_check_code">更新安全代碼：%1$s</string>
+    <string name="verse_update_copy_code">複製完整代碼</string>
+    <string name="verse_update_verify_failed_title">已為您的安全停止更新</string>
+    <string name="verse_update_verify_failed_message">下載的更新與 Verse 的安全代碼不符，因此已被刪除且不會安裝。請從官方頁面重新下載更新。</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">儲存空間已滿</string>
+    <string name="verse_storage_full_body">由於此裝置儲存空間不足，Verse 無法開啟其資料庫。請釋放一些空間後再試一次。</string>
+    <string name="verse_storage_full_open_settings">開啟儲存設定</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">您的儲存資料夾無法使用，因此此備份已儲存到應用程式資料夾中。</string>
+    <string name="verse_storage_fallback_in_use">儲存資料夾無法使用 — 暫時使用應用程式資料夾</string>
 </resources>

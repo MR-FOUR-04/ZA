@@ -115,9 +115,13 @@ private fun <T> WheelPicker(
     itemContent: @Composable LazyItemScope.(item: T) -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
-    val lazyListState = rememberLazyListState(startIndex)
+    // Callers can pass a restored preference value verbatim; a negative
+    // index throws inside LazyListState and an oversized one fires a
+    // spurious selection. Clamp into range before either is built.
+    val safeStartIndex = if (items.isEmpty()) 0 else startIndex.coerceIn(items.indices)
+    val lazyListState = rememberLazyListState(safeStartIndex)
 
-    var internalIndex by remember { mutableIntStateOf(startIndex) }
+    var internalIndex by remember { mutableIntStateOf(safeStartIndex) }
     val internalOnSelectionChanged: (Int) -> Unit = {
         internalIndex = it
         onSelectionChanged(it)
@@ -144,7 +148,7 @@ private fun <T> WheelPicker(
         var showManualInput by remember { mutableStateOf(false) }
         if (showManualInput) {
             val value = rememberSaveable(saver = TextFieldState.Saver) {
-                val currentString = items[internalIndex].toString()
+                val currentString = items.getOrNull(internalIndex)?.toString() ?: ""
                 TextFieldState(initialText = currentString, initialSelection = TextRange(currentString.length))
             }
 
@@ -248,8 +252,8 @@ private fun calculateAnimatedAlpha(
 
 private fun calculateSnappedItemIndex(lazyListState: LazyListState): Int {
     return lazyListState.layoutInfo.visibleItemsInfo
-        .maxBy { calculateAnimatedAlpha(lazyListState, it.index) }
-        .index
+        .maxByOrNull { calculateAnimatedAlpha(lazyListState, it.index) }
+        ?.index ?: 0
 }
 
 object WheelPickerDefaults {
