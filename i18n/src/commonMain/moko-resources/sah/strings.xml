@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="action_add">Киллэр</string>
     <string name="action_edit">Уларыт</string>
@@ -413,21 +413,15 @@
     <string name="action_sort_chapter_fetch_date">Кэлэр күнэ</string>
     <string name="action_filter_tracked">Суолун көрө сылдьабыт</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW аниме төрүттэрин көрдөр</string>
-    <string name="pref_manga_content_tier">Манга ис хоһооно таһыма</string>
-    <string name="pref_manga_content_tier_safe_only">Куттала суох эрэ</string>
-    <string name="pref_manga_content_tier_safe_mixed">Куттала суох + булкуйбут</string>
+    
+    <string name="pref_manga_content_tier">Контент таһыма</string>
+    <string name="pref_manga_content_tier_safe_only">18+ кистээ</string>
     <string name="pref_manga_content_tier_all">Барыта, NSFW эмиэ (18+)</string>
     <string name="unified_search_title">Биир көрдөөһүн</string>
     <string name="unified_search_hint">Бары төрүттэргэр көрдөө…</string>
     <string name="unified_search_tab_all">Барыта</string>
-    <string name="unified_search_tab_arabic">Араб төрүттэрэ</string>
-    <string name="unified_search_tab_english">Ааҥыл төрүттэрэ</string>
     <string name="unified_search_show_more">Элбэҕи көрдөр</string>
     <string name="unified_search_exact_match">Чопчу сөп түбэһии</string>
-    <string name="unified_search_source_error">Бу төрүккэ көрдүөххэ табыллыбата</string>
-    <string name="unified_search_no_sources">Билигин биир да төрүк туруоруллубата</string>
     <string name="work_type_anime">Аниме</string>
     <string name="work_type_manga">Манга</string>
     <string name="work_type_manhwa">Манхва</string>
@@ -448,10 +442,7 @@
     <string name="work_relation_summary">Кылгас ис хоһоон</string>
     <string name="work_relation_other">Ситимнээх</string>
     <string name="verse_profile">Профиль</string>
-    <string name="verse_profile_signed_out_title">Verse профилын</string>
-    <string name="verse_profile_signed_out_summary">Бэбэлэтиэкэҕин уонна ааҕыы сайдыыгын тэриллэр ыккардыларыгар синхроннаа, айымньылары сыаналаа, аһаҕас испииһэктэри оҥор уонна атын ааҕааччылары батыһар туһугар киир. Аккаунта суох да приложение толору үлэлиир.</string>
     <string name="verse_sign_in_google">Google нөҥүө киир</string>
-    <string name="verse_sign_in_coming_soon">Киирии сотору кэлиэ</string>
     <string name="verse_sign_out">Таҕыс</string>
     <string name="verse_delete_account">Аккаунту сот</string>
     <string name="verse_delete_account_confirm">Verse аккаункун уонна синхроннаммыт бары даннайдары сотуохха дуо? Бу төннөрүллүбэт. Бу тэрилгэ баар бэйэҥ бэбэлэтиэкэҥ таарыллыбакка хаалар.</string>
@@ -464,16 +455,10 @@
     <string name="verse_bio">Мин туспунан</string>
     <string name="verse_edit_profile">Профили уларыт</string>
     <string name="verse_change_avatar">Аватары уларыт</string>
-    <string name="verse_privacy_note">Синхроннааһын бэбэлэтиэкэҥ суруктарын уонна ааҕыы/көрүү сайдыыгын, сыанабылларгын уонна испииһэктэргин, профилгын хаалларар. Тахсан турар кэмҥэр туох да ыытыллыбат. Аккаункун сотуу барытын сервертэн ылан быраҕар.</string>
-    <string name="verse_stats_works">Айымньылар</string>
-    <string name="verse_stats_completed">Бүппүттэр</string>
     <string name="verse_followers">Батыһааччылар</string>
     <string name="verse_following">Батыһыллар</string>
     <string name="verse_follow">Батыһын</string>
     <string name="verse_unfollow">Батыһыыны тохтот</string>
-    <string name="verse_find_people">Дьону бул</string>
-    <string name="verse_username_search_hint">Туһанааччы аатынан көрдөө</string>
-    <string name="verse_user_not_found">Туһанааччы буллубата</string>
     <string name="verse_my_lists">Мин испииһэктэрим</string>
     <string name="verse_no_lists_yet">Билигин испииһэк суох</string>
     <string name="verse_create_list">Испииһэк оҥор</string>
@@ -483,8 +468,6 @@
     <string name="verse_add_to_list">Испииһэккэ эп</string>
     <string name="verse_added_to_list">Испииһэккэ эбилиннэ</string>
     <string name="verse_ratings">Сыанабыллар</string>
-    <string name="verse_rate_this">Бу айымньыны сыаналаа</string>
-    <string name="verse_rating_average">%2$d Verse сыанабылыттан %1$s орто</string>
     <string name="verse_rating_anilist">AniList ортото: %s</string>
     <string name="verse_reaction_love">Таптаатым</string>
     <string name="verse_reaction_like">Сөбүлээтим</string>
@@ -498,37 +481,16 @@
     <string name="verse_sync_failed">Синхроннааһын табыллыбата, хаттаан холоноо</string>
     <string name="verse_generic_error">Туох эрэ сыыһа буолла. Баһаалыста, хаттаан холоон.</string>
     <string name="communityStores.title">Түмсүү маҕаһыыннара</string>
-    <string name="communityStores.settingsSubtitle">Бэйэҥ аһар үһүс өрүт көҥүллүүр репозиторийдара</string>
-    <string name="communityStores.intro">Verse куттала суох уонна сокуоннай маҕаһыыннар эрэ аһыллан кэлэр. Аллараа түмсүү маҕаһыыннара — үһүс өрүт репозиторийдара: «Ас» диэни баттаабатахха туох да эбиллибэт, Verse кинилэр ис хоһооннорун уурбат да билиммэт да.</string>
     <string name="communityStores.sectionAnime">Аниме</string>
     <string name="communityStores.sectionManga">Манга, манхва уонна маньхуа</string>
-    <string name="communityStores.enableAll">Барытын ас</string>
-    <string name="communityStores.enable">Ас</string>
-    <string name="communityStores.enabled">Аһыллыбыт</string>
     <string name="communityStores.languages">Тыллар: %1$s</string>
     <string name="communityStores.arabicVerified">Араб төрүттэрэ бааллар</string>
     <string name="communityStores.origin">Төрүт: %1$s</string>
     <string name="communityStores.fingerprint">Илии баттааһын күлүүһэ: %1$s</string>
-    <string name="communityStores.tierSafe">Куттала суох</string>
-    <string name="communityStores.tierMixed">Булкуйбут</string>
-    <string name="communityStores.tierMixed18">Булкуйбут +18</string>
     <string name="communityStores.thirdPartyWarning">Үһүс өрүт репозиторийа, бэйэҥ талбыккынан эбиллибит. Verse кини ис хоһоонун уурбат да билиммэт да.</string>
     <string name="communityStores.selfHostedNote">Бэйэҥ хаалларыыҥ: бу бэйэҥ үлэлэтэр сервергар уонна бэбэлэтиэкэҕэр холбоннор. Аһаҕас каталог суох.</string>
     <string name="communityStores.upgradeNote">Бу маҕаһыын аныгы маҕаһыын форматын туһанар. Кини эбиитин быһа туруоруллар уонна үлэлиир.</string>
     <string name="communityStores.openMangaRepos">Манга эбии маҕаһыыннарын ас</string>
-    <string name="communityStores.enableAllDialogTitle">Бары түмсүү маҕаһыыннарын аһыахха дуо?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Бу аллараа хас биирдии аниме түмсүү маҕаһыынын бэйэҥ талбыккынан үһүс өрүт репозиторийын быһыытынан эбэр.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Бу аллараа хас биирдии манга түмсүү маҕаһыынын бэйэҥ талбыккынан үһүс өрүт репозиторийын быһыытынан эбэр.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Улааппыттар (+18) төрүттэрэ «Көрүү» түстэлгэ NSFW төрүттэрэ талбыккын аспатахха кистэнэн хаалаллар.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse үһүс өрүт ис хоһоонун, баарын эбэтэр куттала суоҕун иһин эппиэтинэһи сүкпэт. Ханнык баҕарар маҕаһыыны ханнык баҕарар кэмҥэ ылан быраҕыаххын сөп.</string>
-    <string name="communityStores.enableAllConfirm">Барытын ас</string>
-    <string name="communityStores.summaryTitle">Түмсүү маҕаһыыннара</string>
-    <string name="communityStores.summarySuccess">%1$s — аһыллыбыт</string>
-    <string name="communityStores.summaryFailed">%1$s — эбиллибэтэ</string>
-    <string name="communityStores.errorNetwork">Эбиллибэтэ: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Эбиллибэтэ: репозиторийы тургутуохха табыллыбата.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Эбиллибэтэ: атын репозиторий бу илии баттааһын күлүүһүн хайыы-үйэ туһанар.</string>
-    <string name="communityStores.errorNeedsUpgrade">Эбиллибэтэ: бу маҕаһыыны тургутуохха табыллыбата.</string>
     <string name="communityStores.descGeneric">Үһүс өрүт эбии репозиторийа.</string>
     <string name="communityStores.descYuzonoAnime">Саамай улахан аниме каталога, араб төрүттэрин саамай күүстээх хабаата уонна ааҥыл уонна аан дойду төрүттэрэ.</string>
     <string name="communityStores.descSecozzi">Бэйэҥ Jellyfin, Stremio эбэтэр Torbox бэбэлэтиэкэҕиттэн көр. Кини бэйэҥ уурбут медиагын эрэ биэрэрин иһин бастаан аһыллыбыт.</string>
@@ -547,91 +509,39 @@
     <string name="verse_update_now">Билигин саҥарт</string>
     <string name="verse_update_later">Кэнники</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse туһунан</string>
-    <string name="about_verse_disclaimer">Verse — бэйэҥ эбэр источнигтарыҥ ааҕааччы уонна оонньооччута. Verse тугу да харайбат, уурбат уонна тарҕаппат — эн библиотекаҥ, эн источнигтарыҥ.</string>
     <string name="browse_clear_filters">Фильтрдары ыраастаа</string>
-    <string name="browse_empty_results_hint">Манна фильтрдаргар сөп түбэһэр туох да суох. Кинилэри ыраастаа эбэтэр бары источнигтаргар көрдөө.</string>
-    <string name="browse_from_source">%1$s ттан</string>
     <string name="browse_genre_all">Бары жанрдар</string>
-    <string name="browse_listing_latest">Саҥалар</string>
     <string name="browse_listing_popular">Популярнайдар</string>
-    <string name="browse_no_sources_message">Verse эн эппит источнигтаргыттан ааҕар. Көрүүнү саҕалыырга бастакы источнигыҥ эп.</string>
-    <string name="browse_no_sources_title">Билигин источнигтар суохтар</string>
-    <string name="browse_results_count">%1$s түмүк</string>
-    <string name="browse_search_all_sources">Бары источнигтарга көрдөө</string>
-    <string name="browse_source_error_title">Бу источнигы хачайдаан кыаллыбата</string>
     <string name="ext_add_store_and_trust">Магаһыыны эп уонна эрэн</string>
     <string name="ext_add_store_named_and_trust">%1$s эп уонна эрэн</string>
     <string name="ext_counts_available">%1$s баар</string>
     <string name="ext_counts_hidden_content">%1$s ис хоһоон фильтрынан кистиллибит</string>
     <string name="ext_counts_hidden_language">%1$s тылынан кистиллибит</string>
     <string name="ext_no_stores_message">Билигин кэҥэтии магаһыыннара эбиллибэтэхтэр, онон туруорарга туох да суох. Кэҥэтиилэри көрөргө магаһыын эп.</string>
-    <string name="home_because_section">Эн аахпытыҥ иһин</string>
-    <string name="home_because_subtitle">Библиотекаҕар олоҕуран AniList метаданнайдарыттан сүбэлэр</string>
     <string name="home_because_title">Эн %1$s аахпытыҥ иһин</string>
-    <string name="home_browse_all">Бары источнигтаргын көр</string>
     <string name="home_continue_title">Салгыы</string>
-    <string name="home_customize">Сүрүнү туруор</string>
     <string name="home_empty_add_sources">Источнигтары эп</string>
-    <string name="home_empty_browse">Көрүү</string>
-    <string name="home_empty_message">Verse манна библиотекаҕын уонна источнигтаргын көрдөрөр. Ааҕыыны уонна көрүүнү саҕалыырга источнигтары эп.</string>
     <string name="home_empty_title">Эн Verse кураанах</string>
     <string name="home_hero_continue">Салгыы</string>
     <string name="home_hero_details">Сиһилии</string>
-    <string name="home_hero_read">Аах</string>
-    <string name="home_new_chapters_subtitle">Библиотекаҕыттан, бүтэһик 7 күҥҥэ</string>
     <string name="home_new_chapters_title">Саҥа бастар уонна сериялар</string>
     <string name="home_popular_on_source">%1$s популярнай</string>
-    <string name="home_popular_section">Источнигтаргар популярнайдар</string>
-    <string name="home_popular_source_note">Источнигыҥтан быһаччы — Verse тугу да харайбат</string>
-    <string name="home_search_hint">Источнигтаргар көрдөө</string>
-    <string name="home_section_hidden">Кистиллибит</string>
-    <string name="home_section_hide">Кистээ</string>
-    <string name="home_section_pin">Үөһэ ыйаа</string>
-    <string name="home_section_pinned">Ыйаммыт</string>
-    <string name="home_section_visible">Көрдөрүллэр</string>
     <string name="home_see_all">Барытын көр</string>
-    <string name="home_setup_choose">Магаһыыннары тал</string>
-    <string name="home_setup_enable_anime">Бары аниме магаһыыннарын холбуу</string>
-    <string name="home_setup_enable_manga">Бары манга магаһыыннарын холбуу</string>
-    <string name="home_setup_message">Verse тугу да харайбат — эн эппит источнигтаргыттан ааҕар уонна оонньоотур. Суумкаларын толорорго түмэл магаһыыннарын холбуу эбэтэр бэйэҥ киэнин тал.</string>
-    <string name="home_setup_title">Источнигтаргын эп</string>
-    <string name="home_tier_chip">Ис хоһоон: %1$s</string>
-    <string name="home_tier_dialog_message">Verse ис хоһоон таһымыгар сөп түбэһэр кэҥэтиилэри эрэ көрдөрөр. Кинини намтатыы тута туттуллар; үрдэтии Көрүү туруорууларыгар бигэргэтиини көрдүүр.</string>
-    <string name="home_top_ten_title">Бүгүҥҥү Топ 10</string>
-    <string name="home_trending_source_note">AniList метаданнайдарыттан тренд информацията — источнигтаргар булаары баттаа</string>
     <string name="home_trending_title">Билигин трендтэ</string>
     <string name="label_home">Сүрүн</string>
-    <string name="library_category_empty">Бу категорияҕа билигин туох да суох. Көрүүттэн эбэтэр Сүрүнтэн ааттары эп.</string>
-    <string name="library_empty_browse_sources">Источнигтары эп</string>
-    <string name="library_empty_discover">Арый</string>
-    <string name="library_empty_message">Источнигтаргыттан харайбыт ааттарыҥ манна буолуохтара — манга, манхва уонна аниме бииргэ.</string>
-    <string name="library_empty_title">Библиотекаҥ кураанах</string>
     <string name="library_filter_all">Барыта</string>
-    <string name="library_progress_count">%2$s ттан %1$s</string>
-    <string name="library_remove_confirmation">Талбыт ааттары библиотекаҕыттан сотуохха дуо? Ааҕыы историяҥ хаалыа.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Үрдээн иһэр</string>
     <string name="sort_direction_descending">Намтаан иһэр</string>
     <string name="sources_add_extensions">Кэҥэтиилэри эп</string>
     <string name="sources_anime_extensions">Аниме кэҥэтиилэрэ</string>
-    <string name="sources_anime_stores">Аниме кэҥэтии магаһыыннара</string>
-    <string name="sources_community_stores_subtitle">Бэйэҥ холбуур эбии үһүс өрүт магаһыыннара</string>
     <string name="sources_disable_source">Источнигы араарыы</string>
-    <string name="sources_intro">Verse тугу да харайбат — манна барыта эн эппит источнигтаргыттан кэлэр. Кэҥэтиилэри туруор, ол кэннэ Көрүүгэ кинилэртэн аах уонна көр.</string>
-    <string name="sources_manage_stores_subtitle">Кэҥэтиилэриҥ туруоруллар репозиторийдара</string>
     <string name="sources_manga_extensions">Манга уонна манхва кэҥэтиилэрэ</string>
-    <string name="sources_manga_stores">Манга кэҥэтии магаһыыннара</string>
-    <string name="sources_more_subtitle">Источнигтарыҥ, кэҥэтиилэриҥ уонна магаһыыннарыҥ</string>
-    <string name="sources_my_sources">Мин источнигтарым</string>
     <string name="sources_none_installed">Билигин источнигтар туруоруллубатахтар. Аллараа кэҥэтиин эп, кини источнигтара тута манна көстүөхтэрэ.</string>
     <string name="sources_open_source">Источнигы аһыы</string>
     <string name="sources_search_hint">Источнигтаргар көрдөө</string>
-    <string name="sources_stores">Магаһыыннар</string>
-    <string name="sources_tier_subtitle">Ханнык кэҥэтиилэр көстүөхтэрин салайар</string>
-    <string name="sources_title">Источнигтар уонна кэҥэтиилэр</string>
-    <string name="sources_untrusted_count">%1$s эрэммэт</string>
     <string name="sources_updates_count">%1$s саҥардыы</string>
     <string name="store_fetch_failed_title">Сорох магаһыыннарга тиийэн кыаллыбата</string>
     <string name="store_match_banner_message">Бу кэҥэтиилэр эн билигин эппэтэх магаһыыныҥ илии баттааһыннаахтар. Магаһыыны эп, кинилэр эрэниллиэхтэрэ.</string>
@@ -644,6 +554,581 @@
     <string name="updates_filter_yesterday">Бэҕэһээ</string>
     <string name="work_find_in_sources">Источнигтаргар бул</string>
     <string name="work_franchise_order">Көрүү / ааҕыы бэрээдэгэ</string>
-    <string name="work_metadata_source_note">Сиһилии уонна ойуу информацията AniList метаданнайдарыттан. Verse тугу да харайбат — ааҕыы уонна көрүү источнигтаргар буолар.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Сүрүн сирэйи хачайдыыр кыаллыбата. Ситимҥи бэрэбиэркэлээн, хатылаан көр.</string>
+    <string name="verse_home_featured_page">Талыллыбыт %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">Арый</string>
+    <string name="verse_discover_trending">Билигин популярнай</string>
+    <string name="verse_discover_no_sources">Ааҕарга уонна көрөргө саҕалыырга источник эп.</string>
+    <string name="verse_discover_no_results">Эн фильтрдарыҥҥа туох да сөп түбэспэтэ.</string>
+    <string name="verse_discover_search_prompt">Источниктарыҥҥа аниме, манга уонна манхва көрдөө.</string>
+    <string name="verse_discover_no_match">\"%1$s\" диэнҥэ түмүк суох.</string>
+    <string name="verse_discover_search_no_sources">Бастаан источник эп, онтон манна көрдөө.</string>
+    <string name="verse_discover_clear_search">Көрдөөһүнү ыраастаа</string>
+    <string name="verse_discover_trending_error">Популярнай билигин кыайан киирбэтэ.</string>
+
+    
+    <string name="verse_work_about">Туһунан</string>
+    <string name="verse_work_read_more">Эбии аах</string>
+    <string name="verse_work_read_less">Аҕыйах аах</string>
+    <string name="verse_work_no_description">Билигин даҕаны ойуулааһын суох.</string>
+    <string name="verse_work_details">Сиһилии</string>
+    <string name="verse_work_more">Эбии</string>
+    <string name="verse_work_load_error">Бу аат туһунан эбии сиһилиини хачайдыыр кыаллыбата.</string>
+    <string name="verse_work_start_reading">Ааҕарга саҕалаа</string>
+    <string name="verse_work_continue_reading">Салҕаа · %1$s баһа</string>
+    <string name="verse_work_read_from_start">Саҕаланыыттан аах</string>
+    <string name="verse_work_start_watching">Көрөргө саҕалаа</string>
+    <string name="verse_work_continue_watching">Салҕаа · %1$s серията</string>
+    <string name="verse_work_continue_watching_plain">Көрүүнү салҕаа</string>
+    <string name="verse_work_watch_from_start">Саҕаланыыттан көр</string>
+    <string name="verse_work_tracking">Кэтээһин</string>
+    <string name="verse_work_copy_link">Ссылканы куоппуйалаа</string>
+    <string name="verse_work_source_settings">Төрүт туруоруулара</string>
+    <string name="verse_work_sort_newest">Саҥалар бастакы</string>
+    <string name="verse_work_sort_oldest">Эргэлэр бастакы</string>
+    <string name="verse_work_no_chapters">Бастар билигин даҕаны суохтар.</string>
+    <string name="verse_work_no_episodes">Сериялар билигин даҕаны суохтар.</string>
+    <string name="verse_work_no_seasons">Сезоннар билигин даҕаны суохтар.</string>
+    <string name="verse_work_read_state">Ааҕыллыбыт</string>
+    <string name="verse_work_watched_state">Көрүллүбүт</string>
+    <string name="verse_work_next">Аныгыскы</string>
+    <string name="verse_work_downloaded">Хачайдаммыт</string>
+    <string name="verse_work_downloading">Хачайданар</string>
+    <string name="verse_work_sign_in">Киир</string>
+    <string name="verse_work_sign_in_prompt">Бу ааты сыаналаан, испииһэктэргэр хаалларарга киир.</string>
+    <string name="verse_work_your_rating">Эн сыанаҥ</string>
+    <string name="verse_work_your_reaction">Эн реакцияҥ</string>
+    <string name="verse_work_be_first">Бу ааты бастакы сыаналаа.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d сыана</string>
+    <string name="verse_work_average_rating">Орто сыана</string>
+    <string name="verse_work_find_hint">Бу ааты төрүттэргэр көрдөө.</string>
+    <string name="verse_work_also_known_as">Атын аат</string>
+    <string name="verse_work_format">Формат</string>
+    <string name="verse_work_year">Сыл</string>
+    <string name="verse_work_next_update">Аныгыскы саҥардыы</string>
+    <string name="verse_work_related_on_source">Бу төрүккэ сибээстээх</string>
+    <string name="verse_work_type">Көрүҥ</string>
+    <string name="verse_work_source">Төрүт</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Бу испииһэккэ өссө туох да суох.</string>
+    <string name="verse_library_category_main">Сүрүн</string>
+    <string name="verse_library_clear_search">Көрдөөһүнү ыраастаа</string>
+    <string name="verse_library_discover_titles">Ааттары бул</string>
+    <string name="verse_library_done">Бүттэ</string>
+    <string name="verse_library_empty_sentence">Эн харайар ааттарыҥ манна олордуохтара.</string>
+    <string name="verse_library_more_options">Атын варианттар</string>
+    <string name="verse_library_no_results_sentence">Эн көрдөөһүҥҥэ туох да сөп түбэспэт.</string>
+    <string name="verse_library_random_title">Туһааннаах ааты аһаҕас</string>
+    <string name="verse_library_remove">Ыл</string>
+    <string name="verse_library_search_hint">Библиотекаҕар көрдөө</string>
+    <string name="verse_library_selected_count">%1$s талыллыбыт</string>
+    <string name="verse_profile_about_anilist_credit">Ааттар туһунан уонна ойуулар туһунан информация AniList-тан кэлэр.</string>
+    <string name="verse_profile_account">Аккаунт</string>
+    <string name="verse_profile_following_empty">Ааҕааччылары батыһар буоллаххына, кинилэр манна көстүөхтэрэ.</string>
+    <string name="verse_profile_following_title">Эн батыһар дьонуҥ</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Эн даннайдарыҥ</string>
+    <string name="verse_profile_group_your_app">Эн приложениетыҥ</string>
+    <string name="verse_profile_no_followers_sentence">Өссө батыһааччылар суохтар.</string>
+    <string name="verse_profile_no_following_sentence">Эн өссө кими да батыспаккын.</string>
+    <string name="verse_profile_no_lists_sentence">Эйиэхэ өссө испииһэктэр суохтар.</string>
+    <string name="verse_profile_replay_tour">Тургу хатылаа</string>
+    <string name="verse_profile_retry">Өссө төгүл боруобалаа</string>
+    <string name="verse_profile_sign_in_sentence">Библиотекаҕын синхронизациялыырга уонна ааҕааччылары батыһарга киир.</string>
+    <string name="verse_profile_sources">Төрүттэр</string>
+    <string name="verse_profile_stats_chapters">Ааҕыллыбыт бастар</string>
+    <string name="verse_profile_stats_episodes">Көрүллүбүт сериэлэр</string>
+    <string name="verse_profile_stats_titles">Батыһыллар ааттар</string>
+    <string name="verse_profile_updates">Саҥардыылар</string>
+    <string name="verse_profile_user_not_found_sentence">Биһиги бу ааҕааччыны булбатыбыт.</string>
+    <string name="verse_profile_group_help">Көмө уонна туһунан</string>
+    <string name="verse_profile_advanced">Эбии</string>
+    <string name="verse_profile_advanced_subtitle">Ааҕааччы, плеер уонна атын</string>
+    <string name="verse_profile_content_tier_message">18+ кистиир 18+ ааттары уонна улахан дьоҥҥо анаан оҥоһуллубут источниктары кистиир. Бутуһук источниктар көстөллөр. Барытын көрдөрүүгэ тэрил бигэргэтиитэ наада.</string>
+
+    
+    <string name="verse_first_run_title">Тылы тал</string>
+    <string name="verse_first_run_subtitle">Кэлин Туруорууларга уларытыахха сөп.</string>
+    <string name="verse_first_run_continue">Салҕаа</string>
+    <string name="verse_tour_home">Бу эн сүрүн экраҥын. Манна саҥа уонна биллиилээх айымньылар көстөллөр.</string>
+    <string name="verse_tour_browse">Манна anime, manga уонна manhwa бул.</string>
+    <string name="verse_tour_library">Эн сурута сылдьар барыта манна баар.</string>
+    <string name="verse_tour_done_title">Эн бэлэмҥин!</string>
+    <string name="verse_tour_done">Verse туттан үөр. Источниктары хачайдаан саҕалаа.</string>
+    <string name="verse_tour_next">Салҕыы</string>
+    <string name="verse_tour_skip">Турну аһар</string>
+    <string name="verse_tour_finish">Источниктары ыл</string>
+    <string name="verse_download_all_sources">Бары источниктары хачайдаа</string>
+    <string name="verse_download_all_subtitle">Биир баттааһынынан источниктары эбэр. Аллараа бэйэҕит источниктаргытын да талыаххытын сөп.</string>
+    <string name="verse_downloading_sources">Источниктар хачайданаллар…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Бүттэ. %1$d источник туруорулунна.</string>
+    <string name="verse_download_done_failures">%1$d туруоруллубут, %2$d туруоруллубата. Аллараа хат боруобалааҥ.</string>
+    <string name="verse_source_install">Туруор</string>
+    <string name="verse_source_installing">Туруорулуллар…</string>
+    <string name="verse_source_installed">Туруорулунна</string>
+    <string name="verse_details">Сиһилии</string>
+    <string name="verse_hide_details">Сиһилиини кистээ</string>
+    <string name="verse_stores_intro_short">Кини источниктарын эбэргэ маҕаһыыны тал.</string>
+    <string name="verse_store_short_yuzono">Арабтыы, ааҥыллыы уонна атыттарга anime</string>
+    <string name="verse_store_short_secozzi">Бэйэҥ Jellyfin эбэтэр Stremio библиотекаҥ</string>
+    <string name="verse_store_short_salmanbappi">Элбэх тылга anime источниктара</string>
+    <string name="verse_store_short_project_nox">Өссө anime источниктара</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime резервнай копията</string>
+    <string name="verse_store_short_keiyoushi">Үгүс тылынан манга уонна манхва</string>
+    <string name="verse_store_short_bilalmesk">Арабтыы уонна ааҥыллыы manga уонна manhwa</string>
+    <string name="verse_store_short_kavita">Бэйэҥ Kavita сервераҥ</string>
+    <string name="verse_store_short_mhrepo">Элбэх тылга manga источниктара</string>
+    <string name="verse_store_short_nyora">Өссө manga источниктара</string>
+    <string name="verse_store_short_generic">Эн библиотекаҥар источниктар</string>
+    <string name="verse_sources_all_installed">Бары источниктар туруорулуннулар.</string>
+    <string name="verse_store_install_failed">Туруорар табыллыбата. Хатылаан көрөргө баттаа.</string>
+    <string name="verse_sources_title">Төрүттэр</string>
+    <string name="verse_sources_preparing">Бэлэмнэнэр…</string>
+    <string name="verse_sources_choose_extensions">Тупсарыылары тал</string>
+    <string name="verse_sources_installed_count">%2$d-тан %1$d туруорулунна</string>
+    <string name="verse_sources_load_failed">Төрүттэри хачайдыыр кыаллыбата. Ситимҥин бэрэбиэркэлээ уонна хаттаан боруобалаа.</string>
+    <string name="verse_tour_start_reading">Ааҕыыны саҕалаа</string>
+    <string name="verse_tour_step_progress">%2$d-тан %1$d</string>
+    <string name="verse_guide_title">Саҕалааһын</string>
+    <string name="verse_guide_subtitle">Аҕыйах талбарар хардыы. Барытын кэлин Туруорууларга уларытыахха сөп.</string>
+
+    
+    <string name="verse_home_empty_message">Источник эбиҥ, онуоха эһиги кэпсээннэргит манна көстүөхтэрэ.</string>
+    <string name="verse_home_progress_chapters">%2$s глава %1$s</string>
+    <string name="verse_home_progress_episodes">%2$s серия %1$s</string>
+    <string name="verse_discover_sources">Төрүттэр</string>
+    <string name="verse_discover_no_genre_in_source">%2$s иһигэр өссө %1$s ааттар суохтар.</string>
+    <string name="verse_discover_section_empty">Манна өссө туох да суох.</string>
+    <string name="verse_discover_nothing_loaded">Билигин туох да хачайдаммата.</string>
+    <string name="verse_discover_offline_banner">Туох да хачайдаммата. Ситимҥин көр уонна хат боруобалаа.</string>
+    <string name="verse_discover_see_all_trending">Бары трендтары көр</string>
+    <string name="verse_discover_show_less">Аҕыйахтык көрдөр</string>
+    <string name="verse_discover_more_sources">Өссө төрүттэр</string>
+    <string name="verse_discover_sources_off">Эн төрүттэриҥ арахсыбыттар. Ааттарын манна көрөргө биири холбоо.</string>
+    <string name="verse_discover_open_sources">Төрүттэри ас</string>
+    <string name="verse_discover_source_load_error">%1$s билигин хачайдаммата.</string>
+    <string name="verse_discover_search_unreachable">Көрдөөһүн төрүттэргитигэр тиийбэтэ.</string>
+    <string name="verse_discover_search_empty_sources">Өссө %1$d төрүккэ түмүк суох.</string>
+    <string name="verse_discover_found_in">%1$s иһигэр булулунна — аһыллар…</string>
+    <string name="verse_discover_popular_searches">Тапталлаах көрдөөһүннэр</string>
+    <string name="verse_discover_catalogue_error">Бу төрүт билигин хачайдаммата.</string>
+    <string name="verse_discover_catalogue_empty">Манна өссө туох да суох.</string>
+    <string name="verse_discover_in_library">Библиотекаҕа</string>
+    <string name="verse_discover_search_sources_off">Эн төрүттэриҥ арахсыбыттар. Биири холбоо уонна манна көрдөө.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Төрүттэргин ыл</string>
+    <string name="verse_download_all_subtitle_count">%2$d маҕаһыынтан %1$d төрүтү эбэр. Аллараа бэйэҥ киэннэрин да талаҕын.</string>
+    <string name="verse_sources_adding_stores">Маҕаһыыннары эбиилэр… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Манна туох да иһинээҕи туруоруугун кытта сөп түбэспэт.</string>
+    <string name="verse_store_change_content_setting">Иһинээҕи туруорууну уларыт</string>
+    <string name="verse_store_load_failed">Бу маҕаһыыны тиэйэр кыаллыбата.</string>
+    <string name="verse_store_loading">Төрүттэри тиэйиилэр…</string>
+    <string name="verse_store_set_up">Туруор</string>
+    <string name="verse_store_self_hosted_hint">Сервергит аадырыһын киллэрэргэ үөһээ Энньиги источниктаргытыттан аһыҥ.</string>
+    <string name="verse_stores_self_hosted_title">Бэйэҥ серверыҥ</string>
+    <string name="verse_stores_self_hosted_intro">Бу бэйэҥ салайар сервергар холбоноллор. «Барытын хачайдаа» диэнҥэ киирбэттэр.</string>
+    <string name="verse_store_backup_copy">Резервнай копия</string>
+    <string name="verse_tier_safe">Куттал суох</string>
+    <string name="verse_tier_mixed">Букаас</string>
+    <string name="verse_tier_some_18plus">Сорохтор 18+</string>
+    <string name="verse_store_error_plain">Бу маҕаһыыҥҥа тиийэр кыаллыбата. Холбонуугун бэрэбиэркэлээн хатылаа.</string>
+    <string name="verse_store_error_detail">Алҕас туһунан: %1$s</string>
+    <string name="verse_sources_no_search_results">«%1$s» диэҥҥэ сөп түбэһэр төрүт суох.</string>
+    <string name="verse_sources_clear_search">Көрдөөһүнү ыраастаа</string>
+    <string name="verse_sources_untrusted_plain">%1$d көҥүлгүн күүтэллэр</string>
+
+    
+    <string name="verse_work_clear_filters">Фильтрдары ыраастаа</string>
+    <string name="verse_work_continue_reading_plain">Ааҕыыны салҕаа</string>
+    <string name="verse_work_continue_season">Салҕаа · %1$s сезон</string>
+    <string name="verse_work_filtered_empty_chapters">Фильтрдаргыт бары баһы кистииллэр.</string>
+    <string name="verse_work_filtered_empty_episodes">Фильтрдаргыт бары серияны кистииллэр.</string>
+    <string name="verse_work_filtered_empty_seasons">Фильтрдаргыт бары сезону кистииллэр.</string>
+    <string name="verse_work_find_other_sources">Атын источниктарга бул</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Чэпчэки роман</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Киинэ</string>
+    <string name="verse_work_format_music">Музыка</string>
+    <string name="verse_work_format_novel">Роман</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Биир кэпсээн</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Анал</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Кылгас TV</string>
+    <string name="verse_work_list_failed">Маны испииһэккэ эбэр кыаллыбата. Өссө боруобалаа.</string>
+    <string name="verse_work_list_visibility">Бу испииһэги ким көрүөн сөбүй?</string>
+    <string name="verse_work_migrate_plain">Атын источникка көһөр</string>
+    <string name="verse_work_missing_items">Бу испииһэккэ %1$d нүөмэр суох.</string>
+    <string name="verse_work_open_anilist">AniList-га арый</string>
+    <string name="verse_work_open_season">%1$s сезону арый</string>
+    <string name="verse_work_open_source_page">Источник сирэйин арый</string>
+    <string name="verse_work_rating_failed">Сыанабылгын харыстаан кыаллыбата. Өссө боруобалаа.</string>
+    <string name="verse_work_ratings_count">%1$d сыанабыл</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Библиотекаттан сот</string>
+    <string name="verse_work_role_background">Фон</string>
+    <string name="verse_work_role_main">Сүрүн</string>
+    <string name="verse_work_role_supporting">Көмө</string>
+    <string name="verse_work_select_hint">Таларга эттиги уһуннук баттаа.</string>
+    <string name="verse_work_showing_of">%2$d-тан %1$d көрдөрүллэр</string>
+    <string name="verse_work_sort_alpha">Алфавитынан</string>
+    <string name="verse_work_sort_az">A-тан Z-ҕа диэри</string>
+    <string name="verse_work_sort_date">Күнүнэн</string>
+    <string name="verse_work_sort_number">Нүөмэринэн</string>
+    <string name="verse_work_sort_source">Источник бэрээдэгэ</string>
+    <string name="verse_work_sort_za">Z-тан A-ҕа диэри</string>
+    <string name="verse_work_update_interval_plain">Саҥардыыны бэрэбиэркэлиир кэм</string>
+    <string name="verse_work_verse_average">Verse ортото</string>
+    <string name="verse_work_view_cover">Халыбын көр</string>
+    <string name="verse_work_you_are_here">Эн манна бааргын</string>
+    <string name="verse_library_action_move">Көһөр</string>
+    <string name="verse_library_action_read">Ааҕыллыбыт</string>
+    <string name="verse_library_action_unread">Ааҕыллыбатах</string>
+    <string name="verse_library_continue">Салҕаа</string>
+    <string name="verse_library_error_sentence">Библиотекаҕын тиэйиигэ туох эрэ табыллыбата.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Библиотекаҕыттан %1$s ааты сотуохха дуо? Ааҕыы историяҥ хаалыа.</string>
+    <string name="verse_library_remove_confirm_one">Библиотекаҕыттан 1 ааты сотуохха дуо? Ааҕыы историяҥ хаалыа.</string>
+    <string name="verse_library_retry">Хаттыы боруобалаа</string>
+    <string name="verse_library_select_titles">Ааттары тал</string>
+    <string name="verse_library_show_all">Барытын көрдөр</string>
+    <string name="verse_library_type_empty_sentence">Бу көрүҥ ааттара билигин суох.</string>
+    <string name="verse_profile_advanced_title">Эбии туруоруулар</string>
+    <string name="verse_profile_back">Төттөрү</string>
+    <string name="verse_profile_backup_storage">Резервнай копия уонна харайыы</string>
+    <string name="verse_profile_copy_debug">Отладка информациятын копиялаа</string>
+    <string name="verse_profile_creating_list">Исписэги оҥорор…</string>
+    <string name="verse_profile_deleting_account">Аккауны сотор…</string>
+    <string name="verse_profile_downloads_subtitle">Ууруллубут бастар уонна эпизодтар</string>
+    <string name="verse_profile_follow_failed">Кэтэһиини саҥардыллыбата. Хаттыы боруобалаа.</string>
+    <string name="verse_profile_go_to_sign_in">Киириигэ бар</string>
+    <string name="verse_profile_list_empty_sentence">Бу исписэк кураанах.</string>
+    <string name="verse_profile_list_error_sentence">Бу исписэги тиэйиигэ туох эрэ табыллыбата.</string>
+    <string name="verse_profile_load_error_sentence">Бу ааҕааччыны тиэйиигэ туох эрэ табыллыбата.</string>
+    <string name="verse_profile_not_synced_yet">Билигин синхронизацияламматаҕа</string>
+    <string name="verse_profile_open_profile">Профили арый</string>
+    <string name="verse_profile_open_reader">Ааҕааччыны туттааччы аатынан арый</string>
+    <string name="verse_profile_saving">Уурар…</string>
+    <string name="verse_profile_sign_out_confirm">Verse-тэн тахсыахха дуо? Бу тэрилгэ библиотекаҥ хаалыа.</string>
+    <string name="verse_profile_signing_in">Киирэр…</string>
+    <string name="verse_profile_unnamed_reader">Verse ааҕааччыта</string>
+    <string name="verse_profile_uploading_avatar">Хаартысканы тиэйэр…</string>
+
+    
+    <string name="verse_tier_lock_needed">Контент таһымын үрдэтэргэ бастаан тэрил экранын хааччахтаа.</string>
+
+    
+    <string name="verse_home_hero_view">Көр</string>
+    <string name="verse_home_top_ten_trending">Трендка топ-10</string>
+    <string name="verse_home_search_hint">Сэһэннэри көрдөө</string>
+    <string name="verse_home_offline_note">Эн офлайнҥын. Библиотекаҥ көстөр.</string>
+
+    
+    <string name="verse_discover_filters">Фильтрдар</string>
+    <string name="verse_discover_more_genres">Өссө жанрдар</string>
+    <string name="verse_discover_genres">Жанрдар</string>
+    <string name="verse_discover_website">Сайт</string>
+    <string name="verse_discover_languages">Тыллар</string>
+    <string name="verse_discover_search_partial">Сорох источниктарга тиийбэтибит. Эппиэттээбиттэри көрдөрөбүт.</string>
+    <string name="verse_discover_search_partial_empty">Сорох источниктарга тиийбэтибит, атыттар \"%1$s\" диэн тугу да булбатылар.</string>
+
+    
+    <string name="verse_your_sources">Энньиги источниктаргыт</string>
+    <string name="verse_sources_see_stores">Аллараа маҕаһыыннары көрүҥ</string>
+    <string name="verse_sources_setup_needed">Энньиги ис хоһооҥҥут настройката бары источниктары кистиир. Источниктары ыларга ону уларытыҥ.</string>
+    <string name="verse_download_stopped">Тоҕоос. %1$d источник туруоруллубут.</string>
+    <string name="verse_source_queued">Кэккэлэҕэ</string>
+    <string name="verse_source_hidden_by_tier">Туруоруллубут — ис хоһооҥҥут настройката кистиир</string>
+    <string name="verse_language_no_match">Биир да тыл «%1$s» сөп түбэспэт.</string>
+    <string name="verse_tour_sources_hint">Бу кнопка энньиги источниктаргытын аҕалар. Экскурсия кэнниттэн ону баттааҥ — эбэтэр аллараа бэйэҕит источниктаргытын талыҥ.</string>
+    <string name="verse_store_search_hint">Кэҥэтиилэри көрдөөҥ</string>
+    <string name="verse_store_no_extension_match">Биир да кэҥэтии «%1$s» сөп түбэспэт.</string>
+
+    
+    <string name="verse_theme_sentence">Verse хайдах көстүөхтээҕин тал. Кини тута уларыйар.</string>
+    <string name="verse_theme_system_subtitle">Телефону батыс</string>
+    <string name="verse_theme_light_subtitle">Сырдык фон</string>
+    <string name="verse_theme_dark_subtitle">Хараҥа күөх фон</string>
+    <string name="verse_downloads_used">хачайдааһыннар тутталлар</string>
+    <string name="verse_downloads_see_titles">Хачайдаммыт ааттары көр</string>
+    <string name="verse_downloads_wifi_only">Wi-Fi нөҥүө эрэ хачайдаа</string>
+    <string name="verse_downloads_wifi_only_subtitle">Мобильнай дааннайы харыстаа</string>
+    <string name="verse_downloads_location">Хачайдааһыннар миэстэлэрэ</string>
+    <string name="verse_downloads_delete_all">Бары хачайдааһыннары сот</string>
+    <string name="verse_downloads_delete_all_subtitle">Бу телефонҥа миэстэни босхолоо</string>
+    <string name="verse_downloads_delete_confirm">Бары хачайдаммыт бастар уонна сериалар сотуллуохтара. Эн библиотекаҥ хаалыа.</string>
+    <string name="verse_downloads_deleted">Хачайдааһыннар сотулуннулар</string>
+    <string name="verse_downloads_delete_failed">Хачайдааһыннары сотуу кыаллыбата. Өссө холонон көр.</string>
+    <string name="verse_downloads_deleting">Хачайдааһыннары сотуу…</string>
+    <string name="verse_copied">Куоппуйаланна</string>
+    <string name="verse_language_search_hint">Тыллары көрдөө</string>
+    <string name="verse_language_clear_search">Көрдөөһүнү ыраастаа</string>
+    <string name="verse_language_no_results">Көрдөөһүҥҥэ биир да тыл сөп түбэспэт.</string>
+    <string name="verse_library_filter">Фильтр</string>
+    <string name="verse_library_select">Тал</string>
+    <string name="verse_library_selected_hidden">%1$s талылынна уонна фильтр кистээтэ</string>
+    <string name="verse_library_undo">Төнүннэр</string>
+    <string name="verse_library_action_failed">Табыллыбата. Өссө холонон көр.</string>
+    <string name="verse_library_category_gone">Бу испииһэк аны суох.</string>
+    <string name="verse_library_identifying">Биллэрии…</string>
+    <string name="verse_library_identify_failed">Сорох ааттары билии кыаллыбата.</string>
+    <string name="verse_library_lists_title">Испииһэктэр</string>
+    <string name="verse_library_lists_showing">%2$s испииһэктэн %1$s көстөр</string>
+    <string name="verse_library_list_hidden">Кистэммит</string>
+    <string name="verse_library_list_show">Көрдөр</string>
+    <string name="verse_library_new_list_hint">Саҥа испииһэк аата</string>
+    <string name="verse_library_create_list">Оҥор</string>
+    <string name="verse_library_unread_count">%1$s ааҕыллыбатах</string>
+    <string name="verse_list_add_titles">Ааттары эп</string>
+    <string name="verse_list_add_failed">Ааты эбии кыаллыбата. Өссө холонон көр.</string>
+    <string name="verse_list_not_found">Бу испииһэк аны суох.</string>
+    <string name="verse_list_no_candidates">Библиотекаҕа харайбыт ааттарыҥ манна көстүөхтэрэ.</string>
+    <string name="verse_list_already_added">Бу испииһэккэ баар</string>
+    <string name="verse_profile_last_synced">Бүтэһик синхронизация: %1$s</string>
+    <string name="verse_username_label">Туһанааччы аата</string>
+    <string name="verse_advanced_appearance_subtitle">Бары өҥ темалар уонна экран талыылара</string>
+    <string name="verse_advanced_downloads_subtitle">Түргэн, форматтар уонна автомат хачайдааһыннар</string>
+    <string name="verse_advanced_library_subtitle">Сорттааһын, категориялар уонна саҥардыылар</string>
+    <string name="verse_advanced_reader_subtitle">Сирэйдэр, хайысха уонна ааҕыы туһата</string>
+    <string name="verse_advanced_player_subtitle">Оонньотуу, субтитрдар уонна жесттар</string>
+    <string name="verse_advanced_tracking_subtitle">Кэтээн көрүү сулууспаларын холбот</string>
+    <string name="verse_advanced_browse_subtitle">Источниктар уонна кэҥэтиилер быһыыта</string>
+    <string name="verse_advanced_security_subtitle">Сыһыарыыны хатаа уонна киириини харыстаа</string>
+    <string name="verse_advanced_advanced_subtitle">Экспертэргэ техническэй талыылар</string>
+
+    
+    <string name="verse_work_airing_in">%1$s кэнниттэн тахсар</string>
+    <string name="verse_work_chapter_fallback">Түһүмэх</string>
+    <string name="verse_work_delete_chapters_count">%1$d түһүмэҕи сотуохха дуо?</string>
+    <string name="verse_work_delete_episodes_count">%1$d эпизоду сотуохха дуо?</string>
+    <string name="verse_work_episode_fallback">Эпизод</string>
+    <string name="verse_work_filter_any">Барыта</string>
+    <string name="verse_work_filter_exclude">Туттарбат</string>
+    <string name="verse_work_filter_include">Кииллэр</string>
+    <string name="verse_work_no_extra_info">Бу айымньы туһунан эбии информация суох.</string>
+    <string name="verse_work_ratings_unavailable">Бу аатха сыанабыллар суохтар.</string>
+    <string name="verse_work_scanlator_hidden">Кистэммит</string>
+    <string name="verse_work_scanlator_hidden_chapters">Эн сканлатор фильтраҥ бары түһүмэхтэри кистиир.</string>
+    <string name="verse_work_scanlator_shown">Көстөр</string>
+    <string name="verse_work_selected_count">%1$d талыллыбыт</string>
+    <string name="verse_work_show_badges">Бэлиэлэри көрдөр</string>
+    <string name="verse_work_show_titles">Ааттары көрдөр</string>
+    <string name="verse_work_tap_again_remove">Сотуохха сыанабылгын хат баттаа.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 источник эйиги контент туруоругунан кистэммит</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d источник эйиги контент туруоругунан кистэммит</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Барытын көрдөр</string>
+    <string name="verse_work_scanlator_hide_all">Барытын саһыар</string>
+
+    
+    <string name="verse_genre_dementia">Dementia</string>
+    <string name="verse_genre_demons">Demons</string>
+    <string name="verse_genre_game">Game</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Historical</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magic</string>
+    <string name="verse_genre_martial_arts">Martial Arts</string>
+    <string name="verse_genre_military">Military</string>
+    <string name="verse_genre_parody">Parody</string>
+    <string name="verse_genre_police">Police</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">School Life</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Space</string>
+    <string name="verse_genre_super_power">Super Power</string>
+    <string name="verse_genre_vampire">Vampire</string>
+    <string name="verse_search_genre_by_name">Аатынан көрдөөһүн</string>
+    <string name="verse_search_genre_chip">Жанр: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Библиотекаҕыт уонна туруорууларыҥ копиятын хараллаҥ эбэтэр биири төнүннэриҥ.</string>
+    <string name="verse_backup_now">Билигин резервнэй копияны оҥоруҥ</string>
+    <string name="verse_backup_started">Резервнэй копия саҕаланна</string>
+    <string name="verse_backup_last">Бүтэһик резервнэй копия: %1$s</string>
+    <string name="verse_backup_never">Бу төлөпүөҥҥэ резервнэй копия өссө суох.</string>
+    <string name="verse_advanced_data_subtitle">Резервнэй копия графига, кэш уонна библиотека экспорда</string>
+    <string name="verse_downloads_delete_partial">Сорох хачайдааһыннары сотуу кыаллыбата. %1$s төлөпүөҥҥэр хаалла.</string>
+    <string name="verse_downloads_location_app_folder">Verse сыһыарыы папката</string>
+    <string name="verse_library_identify_failed_soft">Билэр кыаллыбата — хатылааһыҥҥа баттааҥ</string>
+    <string name="verse_profile_sign_in_unavailable">Бу версияҕа киирии өссө суох. Атын барыта аккаунта суох үлэлиир.</string>
+    <string name="verse_theme_colors_on">Verse өҥнөрө холбоммуттар</string>
+    <string name="verse_theme_colors_off">Атын өҥнөр холбоммуттар. Verse өҥнөрүн туһанарга Сырдык, Хараҥа эбэтэр Системаны талыҥ.</string>
+    <string name="verse_list_candidates_loading">Ааттаргыт хачайданаллар…</string>
+    <string name="verse_list_candidates_failed">Ааттаргытын хачайдыыр кыаллыбата.</string>
+
+    
+    <string name="verse_sources_all_off">Эн источниктарыҥ арахсыбыттар. Ону Extensions-га төннөрү холбооххутун сөп.</string>
+    <string name="verse_sources_manage_extensions">Extensions-ны салайыы</string>
+
+    
+    <string name="verse_manual_match_action">Бу ааты бул</string>
+    <string name="verse_manual_match_explain">Бу ааты бэйэтинэн сөп түбэһиннэрэр кыах суох буолла. Сөптөөҕүн тал:</string>
+    <string name="verse_manual_match_none">Бу дьонтон биир даҕаны буолбатах</string>
+    <string name="verse_manual_match_no_results">Бу аакка тугу да булбатыбыт.</string>
+    <string name="verse_manual_match_failed">Сөп түбэһиилери хачайдыыр кыах суох. Ситимҥин бэрэбиэркэлээ уонна хат боруобалаа.</string>
+    <string name="verse_manual_match_searching">Көрдүүр…</string>
+    <string name="verse_work_scanlators_title">Сканлейтердар</string>
+
+    
+    <string name="verse_manual_match_search_hint">Ааты ааҥылыйдыы эбэтэр ромадзинан суруй</string>
+    <string name="verse_manual_match_search_action">Көрдөө</string>
+
+    
+    <string name="verse_restore_sentence">Бу эн талбыт резервнэй копияҥ файлыттан библиотекаҕын, испииһэктэргин уонна туруорууларгын төннөрүөҕэ. Билигин бу төлөпүөҥҥэ баар файл иһинээҕинэн солбуллуоҕа.</string>
+    <string name="verse_restore_chosen_file">Эн талбыт файлыҥ: %1$s</string>
+    <string name="verse_restore_unnamed_file">Резервнэй копия файла</string>
+    <string name="verse_restore_checking">Бу файлы бэрэбиэркэлиир…</string>
+    <string name="verse_restore_working">Резервнэй копияҕын төннөрөр… Бу бириэмэ ылыан сөп. Бу экрантан барыаххын сөп — бүтэҕинэ Verse эйиэхэ биллэриэҕэ.</string>
+    <string name="verse_restore_done">Эн бибилитиэкэҥ төннүбүт. Туруоруулар файлга сөп түбэһэллэр, эн ис хоһоон туруорууҥтан ураты — төннөрүү ону хаһан да үрдэппэт.</string>
+    <string name="verse_restore_failed">Төннөрүү бүтэ илик. Библиотекаҕын көр, онтон хатылаан боруобалаа — эбэтэр атын резервнэй копия файлын тал.</string>
+    <string name="verse_restore_invalid_file">Бу файлы Verse резервнэй копията курдук ааҕар кыаллыбата. Verse оҥорбут резервнэй копия файлын тал уонна хатылаан боруобалаа.</string>
+    <string name="verse_restore_missing_note">Бу резервнэй копияҕа сорох малларга бу төлөпүөҥҥэ өссө бэлэмэ суох источниктар эбэтэр аккаунтар наадалар. Эн син биир төннөрүөххүн сөп; ол чаастар эн кинилэри эппэккэ дылы аһыллыахтара суоҕа.</string>
+    <string name="verse_restore_pick_other">Атын файлы тал</string>
+    <string name="verse_downloads_location_loading">Бэрэбиэркэлиир…</string>
+    <string name="verse_library_list_will_show">«Бүттэ» диэн баттаатаххына көстүөҕэ</string>
+    <string name="verse_library_list_keep_hidden">Кистээбит хааллар</string>
+    <string name="verse_library_removed_count">Библиотекаҕыттан %1$d аат сотулунна</string>
+
+    
+    <string name="verse_genre_yaoi">Яой</string>
+    <string name="verse_genre_yuri">Юри</string>
+    <string name="verse_genre_shounen_ai">Сёнэн-ай</string>
+    <string name="verse_genre_shoujo_ai">Сёдзё-ай</string>
+    <string name="verse_search_clear_genre">Жанры ыраастаа</string>
+    <string name="verse_discover_sources_tier_hidden">Эн контент настройкаҥ источниктаргын кистиир. Кинилэри манна көрөргө уларыт.</string>
+    <string name="verse_discover_change_content_setting">Контент настройкатын уларыт</string>
+    <string name="verse_discover_sources_language_hidden">Эн тыл настройкаҥ источниктаргын кистиир. Кинилэри манна көрөргө Источниктарга тылы холбоо.</string>
+
+    
+    <string name="verse_restore_waiting">Бастаан атын сөргүтүү бүтэр. Энтиҥ бэйэтэ саҕаланыа. Бу экрана хаалларар кыахтааххын — Verse эйиэхэ саҕалыа.</string>
+    <string name="verse_restore_background">Сөргүтүү фонда билигин да барар. Барыаххын сөп — бүтэҕинэ библиотекаҥ саҥарыа.</string>
+    <string name="verse_library_selected_list_a11y">%1$s испииһэк талыллыбыт. Сүрүн испииһэги көрдөрөргө баттаа.</string>
+    <string name="verse_library_titles_in_list">бу испииһэккэ %1$s аат</string>
+    <string name="verse_library_titles_in_list_one">бу испииһэккэ 1 аат</string>
+    <string name="verse_library_titles_all_lists">бары испииһэктэргэ %1$s аат</string>
+    <string name="verse_library_titles_all_lists_one">бары испииһэктэргэ 1 аат</string>
+
+    
+    <string name="verse_home_badge_unread">Эн көрөр төрүттэргэ ааҕыллыбатах бастар уонна эпизодтар: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Уурар…</string>
+    <string name="verse_manual_match_confirm_failed">Бу сөп түбэһиини уурар кыаллыбата. Ситимҥин бэрэбиэркэлээ уонна хат боруобалаа.</string>
+
+    
+    <string name="verse_download_nothing_new">Саҥа хачайдыыр туох да суох.</string>
+    <string name="verse_sources_extensions_off">Олохтуллубут источниктаргыт арахсыбыттар. Кинилэри Extensions-ҥа хат холбуоххун сөп.</string>
+    <string name="verse_sources_only_local">Билигин эрэ сирэйдээх файлларгыт.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Эн контент туруорарыҥ бу төрүтү кистиир. Кини ааттарын манна көрөргө ону уларыт.</string>
+    <string name="verse_discover_trending_tier_hidden">Эн контент туруорарыҥ биллэр ааттары кистиир. Олорун манна көрөргө ону уларыт.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Бүттэ. %1$d источник туруорулунна. %2$d контент туруоруугуттан ааһылынна.</string>
+    <string name="verse_download_done_skipped_failures">%2$d контент туруоруугуттан ааһылынна. %1$d туруоруллубут, %3$d туруоруллубата. Аллараа хат боруобалааҥ.</string>
+    <string name="verse_download_stopped_skipped">Тоҕоос. %1$d источник туруоруллубут. %2$d контент туруоруугуттан ааһылынна.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Билигин %1$s тренд ааттар суохтар.</string>
+    <string name="verse_search_locals_only_tier_hidden">Билигин эн локальнай файлларыҥ эрэ көрдүөххэ сөп. Атын источниктарыҥ контент настройката кистиир.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Контеннэй туруорууҥ бу ааты кистиир. Манна кини туһунан элбэҕи көрөргө уларыт.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Сөргүтүү бүтэ илигинэ тохтотулунна.</string>
+    <string name="verse_restore_foreign_running">Сөргүтүү барда. Бүттэҕинэ бу файылы сөргүтүөххүн сөп.</string>
+    <string name="verse_library_tier_hidden_count">%1$d аат эһиги ис хоһооҥҥут туруоруутунан кистэммит</string>
+    <string name="verse_library_tier_hidden_one">1 аат эһиги ис хоһооҥҥут туруоруутунан кистэммит</string>
+    <string name="verse_library_list_hidden_search">Бу испииһэккэ сөп түһүү суох. Эн сөп түһүүлэриҥ атын испииһэктэргэ бааллар.</string>
+    <string name="verse_library_list_hidden_filter">Эн көрүҥ фильтрҥ бу испииһэги кистиир.</string>
+    <string name="verse_library_search_type_hidden">Эн көрүҥ фильтрҥ эн сөп түһүүлэргин кистиир.</string>
+    <string name="verse_library_see_your_titles">Эн ааттаргын көр</string>
+    <string name="verse_tier_auth_failed">Ол табыллыбата. Эн ис хоһоон туруорууҥ уларыйбата.</string>
+    <string name="verse_profile_avatar_too_large">Бу ойуу наһаа улахан. Кыраны тал.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s туһугар эбии туруоруулар</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Көрүнэр испииһэктэргэ сөп түбэһэр суох. Эн сөп түбэһэрдэриҥ кистэнэр испииһэктэргэ бааллар.</string>
+    <string name="verse_library_type_hidden_lists">Көрүнэр испииһэктэргэ бу көрүҥ ааттар суохтар. Эн ааттарыҥ кистэнэр испииһэктэргэ бааллар.</string>
+    <string name="verse_library_titles_hidden_lists">Эн ааттарыҥ кистэнэр испииһэктэргэ бааллар.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Кистэммит аат</string>
+    <string name="verse_list_add_check_failed">Бу ааты билигин бэрэбиэркэлиир кыаллыбата. Сотору хатылаа.</string>
+    <string name="verse_downloads_delete_still_working">Хачайдааныылар билигин да сотуллаллар. Бу өр буолуон сөп.</string>
+    <string name="verse_downloads_deleting_hide">Кистээ</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Эн олохтоох файлларгар «%1$s» диэн көрдөөһүҥҥэ түмүк суох. Өссө көрдүүрүҥ туһугар төрүттэри эп.</string>
+    <string name="verse_work_tier_unchecked">Бу аат өссө тургутулла илик, ол иһин билигин кистэнэн сылдьар. Хатылаан боруобалаа эбэтэр ону көрөөрү контент настройкаҕын уларыт.</string>
+    <string name="verse_list_add_hidden_by_tier">Бу аат ис хоһоон туруоруунан кистэммит, ол иһин эбиллибэтэ.</string>
+    <string name="verse_download_run_error">Туох эрэ табыллыбата, онон хачайдааһын эрдэ тохтоото. %1$d төрүт олордулунна. Аллараа хат боруобалааҥ.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Билигин эн локальнай файлларыҥ эрэ көрдүөххэ сөп. Эн төрүттэриҥ арахсыбыттар.</string>
+    <string name="verse_search_locals_only_language_hidden">Билигин эн локальнай файлларыҥ эрэ көрдүөххэ сөп. Эн тыл настройкаҥ источниктаргын кистиир.</string>
+    <string name="verse_work_tier_checking">Бу ааты тургутабыт…</string>
+    <string name="verse_work_tier_unchecked_no_match">Бу аат өссө тургутулла илик, ол иһин билигин кистэнэн сылдьар. Тургутарга сөптөөх ааты бул эбэтэр ону көрөөрү контент настройкаҕын уларыт.</string>
+    <string name="verse_profile_list_more_title_one">өссө 1 аат</string>
+    <string name="verse_profile_list_more_titles">өссө %1$d аат</string>
+    <string name="verse_language_results_count">Тыллар: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Эн ис хоһоон туруорууҥ төннөрүллүбэтэ, онон ол хайдах баарын курдук хаалар. Атын барыта төннүбүт.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 аат бэрэбиэркэлэнэр…</string>
+    <string name="verse_profile_list_checking_count">%1$d аат бэрэбиэркэлэнэр…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Сыанабыллары хачайдааһын кыаллыбата. Ситимҥитин бэрэбиэркэлээн хат боруобалааҥ.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s иһигэр булулунна — аллараа түмүктэртэн аһыҥ</string>
+
+    <!-- Verse -->
+    <string name="not_selected">Талыллыбатах</string>
+    <string name="selected">Талыллыбыт</string>
 </resources>

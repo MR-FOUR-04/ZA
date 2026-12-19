@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="label_recent_updates">नवीकरणानि</string>
     <string name="name">नाम</string>
@@ -570,21 +570,15 @@
     <string name="delete_downloaded">अवारोपितं नाशयतु</string>
     <string name="label_downloaded">अवारोपितम्</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW अनिमे-स्रोतांसि दर्शयतु</string>
-    <string name="pref_manga_content_tier">माङ्गा-विषयस्य स्तरः</string>
-    <string name="pref_manga_content_tier_safe_only">सुरक्षितम् एव</string>
-    <string name="pref_manga_content_tier_safe_mixed">सुरक्षितं मिश्रितं च</string>
+    
+    <string name="pref_manga_content_tier">विषयस्तरः</string>
+    <string name="pref_manga_content_tier_safe_only">18+ गोपयतु</string>
     <string name="pref_manga_content_tier_all">NSFW (18+) सहितं सर्वम्</string>
     <string name="unified_search_title">एकीकृतान्वेषणम्</string>
     <string name="unified_search_hint">भवतः सर्वेषु स्रोतेषु अन्विष्यतु…</string>
     <string name="unified_search_tab_all">सर्वम्</string>
-    <string name="unified_search_tab_arabic">अरबी-स्रोतांसि</string>
-    <string name="unified_search_tab_english">आङ्ग्ल-स्रोतांसि</string>
     <string name="unified_search_show_more">अधिकं दर्शयतु</string>
     <string name="unified_search_exact_match">यथातथं सङ्गतिः</string>
-    <string name="unified_search_source_error">अस्मिन् स्रोते अन्वेषणं न शक्यम्</string>
-    <string name="unified_search_no_sources">अद्यापि स्रोतांसि न स्थापितानि</string>
     <string name="work_type_anime">अनिमे</string>
     <string name="work_type_manga">माङ्गा</string>
     <string name="work_type_manhwa">म्यान्ह्वा</string>
@@ -605,10 +599,7 @@
     <string name="work_relation_summary">सारः</string>
     <string name="work_relation_other">सम्बद्धम्</string>
     <string name="verse_profile">परिचयपृष्ठम्</string>
-    <string name="verse_profile_signed_out_title">भवतः Verse-परिचयपृष्ठम्</string>
-    <string name="verse_profile_signed_out_summary">भवतः ग्रन्थालयस्य पठनप्रगतेश्च यन्त्रेषु समकालनाय, कृतीनां मूल्याङ्कनाय, सार्वजनिकसूचीनां निर्माणाय, अन्यपाठकानाम् अनुसरणाय च प्रविशतु। लेखा विना अपि अनुप्रयोगः पूर्णतया उपयोक्तुं शक्यः।</string>
     <string name="verse_sign_in_google">Google द्वारा प्रविशतु</string>
-    <string name="verse_sign_in_coming_soon">प्रवेशः शीघ्रम् आगमिष्यति</string>
     <string name="verse_sign_out">निर्गच्छतु</string>
     <string name="verse_delete_account">लेखां नाशयतु</string>
     <string name="verse_delete_account_confirm">भवतः Verse-लेखां समकालितं सर्वं च दत्तांशं नाशयितुं इच्छति वा? एतत् प्रत्यानयितुं न शक्यम्। अस्मिन् यन्त्रे भवतः स्थानिकग्रन्थालयः अपरिवर्तितः तिष्ठति।</string>
@@ -621,16 +612,10 @@
     <string name="verse_bio">परिचयः</string>
     <string name="verse_edit_profile">परिचयपृष्ठं सम्पादयतु</string>
     <string name="verse_change_avatar">अवतारं परिवर्तयतु</string>
-    <string name="verse_privacy_note">समकालनं भवतः ग्रन्थालयप्रविष्टीः पठनदर्शनप्रगतिं मूल्याङ्कनानि सूचीः परिचयपृष्ठं च सञ्चिनोति। भवान् निर्गतः चेत् किमपि न उपारोह्यते। लेखानाशेन एतत् सर्वं सेवकात् अपाक्रियते।</string>
-    <string name="verse_stats_works">कृतयः</string>
-    <string name="verse_stats_completed">पूर्णानि</string>
     <string name="verse_followers">अनुयायिनः</string>
     <string name="verse_following">अनुसरति</string>
     <string name="verse_follow">अनुसरतु</string>
     <string name="verse_unfollow">अनुसरणं त्यजतु</string>
-    <string name="verse_find_people">जनान् अन्विष्यतु</string>
-    <string name="verse_username_search_hint">उपयोक्तृनाम्ना अन्विष्यतु</string>
-    <string name="verse_user_not_found">उपयोक्ता न लब्धः</string>
     <string name="verse_my_lists">मम सूचीः</string>
     <string name="verse_no_lists_yet">अद्यापि सूचीः नास्ति</string>
     <string name="verse_create_list">सूचीं रचयतु</string>
@@ -640,8 +625,6 @@
     <string name="verse_add_to_list">सूच्यां योजयतु</string>
     <string name="verse_added_to_list">सूच्यां योजितम्</string>
     <string name="verse_ratings">मूल्याङ्कनानि</string>
-    <string name="verse_rate_this">एतां कृतिं मूल्याङ्कयतु</string>
-    <string name="verse_rating_average">%2$d Verse-मूल्याङ्कनेभ्यः %1$s मध्यमम्</string>
     <string name="verse_rating_anilist">AniList-मध्यमम् %s</string>
     <string name="verse_reaction_love">प्रेम</string>
     <string name="verse_reaction_like">रुचिः</string>
@@ -655,37 +638,16 @@
     <string name="verse_sync_failed">समकालनं विफलम्, पुनः प्रयतिष्यते</string>
     <string name="verse_generic_error">किञ्चित् त्रुटं जातम्। कृपया पुनः प्रयतताम्।</string>
     <string name="communityStores.title">समुदाय-आपणाः</string>
-    <string name="communityStores.settingsSubtitle">भवता एव सक्रियीक्रियमाणाः वैकल्पिकाः तृतीयपक्ष-भण्डाराः</string>
-    <string name="communityStores.intro">Verse सुरक्षितैः वैधैश्च आपणैः एव सक्रियीकृतैः आगच्छति। अधः स्थिताः समुदायापणाः तृतीयपक्षभण्डाराः सन्ति: भवान् सक्रियं कुरु इति न स्पृशति चेत् किमपि न योज्यते, Verse तेषां विषयं न धारयति न समर्थयति च।</string>
     <string name="communityStores.sectionAnime">अनिमे</string>
     <string name="communityStores.sectionManga">माङ्गा, म्यान्ह्वा, म्यान्हुआ च</string>
-    <string name="communityStores.enableAll">सर्वं सक्रियं कुरु</string>
-    <string name="communityStores.enable">सक्रियं कुरु</string>
-    <string name="communityStores.enabled">सक्रियं जातम्</string>
     <string name="communityStores.languages">भाषाः: %1$s</string>
     <string name="communityStores.arabicVerified">अरबी-स्रोतांसि अन्तर्भूतानि</string>
     <string name="communityStores.origin">मूलम्: %1$s</string>
     <string name="communityStores.fingerprint">हस्ताक्षरकुञ्जिका: %1$s</string>
-    <string name="communityStores.tierSafe">सुरक्षितम्</string>
-    <string name="communityStores.tierMixed">मिश्रितम्</string>
-    <string name="communityStores.tierMixed18">मिश्रितं +18</string>
     <string name="communityStores.thirdPartyWarning">तृतीयपक्षभण्डारः, भवतः चयनात् योजितः। Verse अस्य विषयं न धारयति न समर्थयति च।</string>
     <string name="communityStores.selfHostedNote">स्वधारितम्: एतत् भवता एव चाल्यमानेन सेवकेन ग्रन्थालयेन च युज्यते। सार्वजनिकसूची नास्ति।</string>
     <string name="communityStores.upgradeNote">अयम् आपणः आधुनिकम् आपणस्वरूपम् उपयुङ्क्ते। अस्य विस्ताराः साक्षात् स्थापिताः चलन्ति च।</string>
     <string name="communityStores.openMangaRepos">माङ्गा-विस्तारापणान् उद्घाटयतु</string>
-    <string name="communityStores.enableAllDialogTitle">सर्वान् समुदायापणान् सक्रियान् करोतु वा?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">अनेन अधः स्थिताः सर्वे अनिमे-समुदायापणाः भवतः स्वचयनात् तृतीयपक्षभण्डाररूपेण योज्यन्ते।</string>
-    <string name="communityStores.enableAllDialogBodyManga">अनेन अधः स्थिताः सर्वे माङ्गा-समुदायापणाः भवतः स्वचयनात् तृतीयपक्षभण्डाररूपेण योज्यन्ते।</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">पर्यालोचनसमायोजनेषु NSFW-स्रोतप्राधान्यं सक्रियं न करोति यावत् प्रौढ (+18) स्रोतांसि गूढानि तिष्ठन्ति।</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">तृतीयपक्षविषयस्य उपलब्धेः सुरक्षायाश्च विषये Verse उत्तरदायी नास्ति। कश्चिदपि आपणः कदापि अपाकर्तुं शक्यः।</string>
-    <string name="communityStores.enableAllConfirm">सर्वं सक्रियं कुरु</string>
-    <string name="communityStores.summaryTitle">समुदाय-आपणाः</string>
-    <string name="communityStores.summarySuccess">%1$s — सक्रियं जातम्</string>
-    <string name="communityStores.summaryFailed">%1$s — योजयितुं न शक्यम्</string>
-    <string name="communityStores.errorNetwork">योजयितुं न शक्यम्: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">योजयितुं न शक्यम्: भण्डारः सत्यापयितुं न शक्यः।</string>
-    <string name="communityStores.errorDuplicateFingerprint">योजयितुं न शक्यम्: अन्यः भण्डारः पूर्वमेव एतां हस्ताक्षरकुञ्जिकाम् उपयुङ्क्ते।</string>
-    <string name="communityStores.errorNeedsUpgrade">योजयितुं न शक्यम्: अयम् आपणः सत्यापयितुं न शक्यः।</string>
     <string name="communityStores.descGeneric">तृतीयपक्षविस्तारभण्डारः।</string>
     <string name="communityStores.descYuzonoAnime">बृहत्तमः अनिमे-सूचीपत्रः, प्रबलतमेन अरबीस्रोतव्याप्त्या सह आङ्ग्लानि वैश्विकानि च स्रोतांसि।</string>
     <string name="communityStores.descSecozzi">भवतः स्वकीयात् Jellyfin, Stremio, Torbox वा ग्रन्थालयात् पश्यतु। भवता एव धारितं माध्यमम् एव ददाति इति पूर्वनिर्धारिततया सक्रियः अस्ति।</string>
@@ -704,91 +666,39 @@
     <string name="verse_update_now">अधुना अद्यतनीकरोतु</string>
     <string name="verse_update_later">पश्चात्</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse विषये</string>
-    <string name="about_verse_disclaimer">Verse भवता स्वयमेव योजितानां स्रोतसां कृते पाठकं तथा च वादकं अस्ति। Verse किमपि माध्यमं न धारयति, न सञ्चिनोति, न च वितरति — भवतः पुस्तकालयः, भवतः स्रोतांसि।</string>
     <string name="browse_clear_filters">फ़िल्टराणि शोधयतु</string>
-    <string name="browse_empty_results_hint">अत्र किमपि भवतः फ़िल्टरैः न सङ्गच्छते। तानि शोधयतु, अथवा भवतः सर्वेषु स्रोतस्सु अन्विष्यतु।</string>
-    <string name="browse_from_source">%1$s तः</string>
     <string name="browse_genre_all">सर्वे प्रकाराः</string>
-    <string name="browse_listing_latest">नवीनतमम्</string>
     <string name="browse_listing_popular">लोकप्रियम्</string>
-    <string name="browse_no_sources_message">Verse भवता योजितेभ्यः स्रोतेभ्यः पठति। अन्वेषणं प्रारब्धुं प्रथमं स्रोतं योजयतु।</string>
-    <string name="browse_no_sources_title">अद्यापि स्रोतांसि न सन्ति</string>
-    <string name="browse_results_count">%1$s परिणामाः</string>
-    <string name="browse_search_all_sources">सर्वाणि स्रोतांसि अन्विष्यतु</string>
-    <string name="browse_source_error_title">इदं स्रोतं भारयितुं न शक्यते स्म</string>
     <string name="ext_add_store_and_trust">भण्डारं योजयतु तथा विश्वसतु</string>
     <string name="ext_add_store_named_and_trust">%1$s योजयतु तथा विश्वसतु</string>
     <string name="ext_counts_available">%1$s उपलब्धानि</string>
     <string name="ext_counts_hidden_content">%1$s विषयफ़िल्टरेण गोपितानि</string>
     <string name="ext_counts_hidden_language">%1$s भाषया गोपितानि</string>
     <string name="ext_no_stores_message">अद्यापि किमपि एक्सटेंशन-भण्डारं न योजितम्, अतः स्थापनाय किमपि नास्ति। एक्सटेंशनानि द्रष्टुं भण्डारं योजयतु।</string>
-    <string name="home_because_section">यतः भवान् अपठत्</string>
-    <string name="home_because_subtitle">भवतः पुस्तकालयाधारिताः AniList मेटाडेटातः अनुशंसाः</string>
     <string name="home_because_title">यतः भवान् %1$s अपठत्</string>
-    <string name="home_browse_all">भवतः सर्वाणि स्रोतांसि अन्विष्यतु</string>
     <string name="home_continue_title">अनुवर्तयतु</string>
-    <string name="home_customize">गृहपृष्ठं अनुकूलयतु</string>
     <string name="home_empty_add_sources">स्रोतांसि योजयतु</string>
-    <string name="home_empty_browse">अन्विष्यतु</string>
-    <string name="home_empty_message">Verse अत्र भवतः पुस्तकालयं तथा भवतः स्रोतांसि दर्शयति। पठनं दर्शनं च प्रारब्धुं स्रोतांसि योजयतु।</string>
     <string name="home_empty_title">भवतः Verse रिक्तम् अस्ति</string>
     <string name="home_hero_continue">अनुवर्तयतु</string>
     <string name="home_hero_details">विवरणानि</string>
-    <string name="home_hero_read">पठतु</string>
-    <string name="home_new_chapters_subtitle">भवतः पुस्तकालयात्, गतेषु ७ दिनेषु</string>
     <string name="home_new_chapters_title">नवीनाः अध्यायाः तथा प्रसङ्गाः</string>
     <string name="home_popular_on_source">%1$s उपरि लोकप्रियम्</string>
-    <string name="home_popular_section">भवतः स्रोतस्सु लोकप्रियम्</string>
-    <string name="home_popular_source_note">भवतः स्रोततः प्रत्यक्षम् — Verse किमपि न धारयति</string>
-    <string name="home_search_hint">भवतः स्रोतांसि अन्विष्यतु</string>
-    <string name="home_section_hidden">गोपितम्</string>
-    <string name="home_section_hide">गोपयतु</string>
-    <string name="home_section_pin">उपरि स्थापयतु</string>
-    <string name="home_section_pinned">उपरि स्थापितम्</string>
-    <string name="home_section_visible">दर्शितम्</string>
     <string name="home_see_all">सर्वं पश्यतु</string>
-    <string name="home_setup_choose">भण्डारान् चिनोतु</string>
-    <string name="home_setup_enable_anime">सर्वाणि anime भण्डाराणि सक्रियाणि करोतु</string>
-    <string name="home_setup_enable_manga">सर्वाणि manga भण्डाराणि सक्रियाणि करोतु</string>
-    <string name="home_setup_message">Verse किमपि न धारयति — तत् भवता योजितेभ्यः स्रोतेभ्यः पठति वादयति च। भवतः फलकानि पूरयितुं सामुदायिकभण्डारान् सक्रियान् करोतु, अथवा स्वकीयान् चिनोतु।</string>
-    <string name="home_setup_title">भवतः स्रोतांसि योजयतु</string>
-    <string name="home_tier_chip">विषयः: %1$s</string>
-    <string name="home_tier_dialog_message">Verse केवलं भवतः विषयस्तरेण सङ्गच्छन्ति एक्सटेंशनानि दर्शयति। तं न्यूनीकर्तुं तत्क्षणमेव प्रवर्तते; वर्धयितुं Browse सेटिङ्ग्स् मध्ये पुष्टिं पृच्छति।</string>
-    <string name="home_top_ten_title">अद्य शीर्ष १०</string>
-    <string name="home_trending_source_note">AniList मेटाडेटातः प्रवृत्तिसूचना — भवतः स्रोतस्सु तत् प्राप्तुं स्पृशतु</string>
     <string name="home_trending_title">अधुना प्रवृत्तम्</string>
     <string name="label_home">गृहम्</string>
-    <string name="library_category_empty">अस्मिन् वर्गे अद्यापि किमपि नास्ति। Browse अथवा गृहपृष्ठात् शीर्षकाणि योजयतु।</string>
-    <string name="library_empty_browse_sources">स्रोतांसि योजयतु</string>
-    <string name="library_empty_discover">आविष्करोतु</string>
-    <string name="library_empty_message">भवतः स्रोतेभ्यः रक्षितानि शीर्षकाणि अत्र निवसन्ति — manga, manhwa, anime च एकत्र।</string>
-    <string name="library_empty_title">भवतः पुस्तकालयः रिक्तः अस्ति</string>
     <string name="library_filter_all">सर्वम्</string>
-    <string name="library_progress_count">%2$s मध्ये %1$s</string>
-    <string name="library_remove_confirmation">चयनितानि शीर्षकाणि भवतः पुस्तकालयात् अपनयतु? भवतः पठनैतिहासः तिष्ठति।</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">आरोही</string>
     <string name="sort_direction_descending">अवरोही</string>
     <string name="sources_add_extensions">एक्सटेंशनानि योजयतु</string>
     <string name="sources_anime_extensions">Anime एक्सटेंशनानि</string>
-    <string name="sources_anime_stores">Anime एक्सटेंशन-भण्डाराणि</string>
-    <string name="sources_community_stores_subtitle">ऐच्छिकानि तृतीयपक्षभण्डाराणि यानि भवान् स्वयमेव सक्रियाणि करोति</string>
     <string name="sources_disable_source">स्रोतं निष्क्रियं करोतु</string>
-    <string name="sources_intro">Verse किमपि न धारयति — अत्र सर्वं भवता योजितेभ्यः स्रोतेभ्यः आगच्छति। एक्सटेंशनानि स्थापयतु, ततः Browse मध्ये तेभ्यः पठतु पश्यतु च।</string>
-    <string name="sources_manage_stores_subtitle">भण्डाराणि येभ्यः भवतः एक्सटेंशनानि स्थाप्यन्ते</string>
     <string name="sources_manga_extensions">Manga तथा manhwa एक्सटेंशनानि</string>
-    <string name="sources_manga_stores">Manga एक्सटेंशन-भण्डाराणि</string>
-    <string name="sources_more_subtitle">भवतः स्रोतांसि, एक्सटेंशनानि तथा भण्डाराणि</string>
-    <string name="sources_my_sources">मम स्रोतांसि</string>
     <string name="sources_none_installed">अद्यापि किमपि स्रोतं न स्थापितम्। अधः एक्सटेंशनं योजयतु, तस्य स्रोतांसि अत्र तत्क्षणमेव दृश्यन्ते।</string>
     <string name="sources_open_source">स्रोतं उद्घाटयतु</string>
     <string name="sources_search_hint">भवतः स्रोतांसि अन्विष्यतु</string>
-    <string name="sources_stores">भण्डाराणि</string>
-    <string name="sources_tier_subtitle">कानि एक्सटेंशनानि दर्शितानि इति नियन्त्रयति</string>
-    <string name="sources_title">स्रोतांसि तथा एक्सटेंशनानि</string>
-    <string name="sources_untrusted_count">%1$s अविश्वस्तानि</string>
     <string name="sources_updates_count">%1$s अद्यतनानि</string>
     <string name="store_fetch_failed_title">कानिचित् भण्डाराणि प्राप्तुं न शक्यन्ते स्म</string>
     <string name="store_match_banner_message">एतानि एक्सटेंशनानि भवता अद्यापि न योजितेन भण्डारेण हस्ताक्षरितानि सन्ति। भण्डारं योजयतु, तानि विश्वस्तानि भवन्ति।</string>
@@ -801,6 +711,581 @@
     <string name="updates_filter_yesterday">ह्यः</string>
     <string name="work_find_in_sources">भवतः स्रोतस्सु अन्विष्यतु</string>
     <string name="work_franchise_order">दर्शन / पठन क्रमः</string>
-    <string name="work_metadata_source_note">AniList मेटाडेटातः विवरणानि तथा कलाकृतिसूचना। Verse किमपि न धारयति — पठनं दर्शनं च भवतः स्रोतस्सु भवति।</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">मुखपृष्ठं भारयितुं न शक्यम्। स्वसम्बन्धं परीक्ष्य पुनः प्रयतध्वम्।</string>
+    <string name="verse_home_featured_page">विशेषम् %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">आविष्कुर्वन्तु</string>
+    <string name="verse_discover_trending">अधुना लोकप्रियम्</string>
+    <string name="verse_discover_no_sources">पठनं दर्शनं च आरब्धुं स्रोतः योजयन्तु।</string>
+    <string name="verse_discover_no_results">भवतः छन्नैः सह किमपि न मिलितम्।</string>
+    <string name="verse_discover_search_prompt">स्वस्रोतेषु एनिमे, मङ्गा, मन्ह्वा च अन्विष्यन्तु।</string>
+    <string name="verse_discover_no_match">\"%1$s\" कृते परिणामाः न सन्ति।</string>
+    <string name="verse_discover_search_no_sources">प्रथमं स्रोतः योजयन्तु, ततः अत्र अन्विष्यन्तु।</string>
+    <string name="verse_discover_clear_search">अन्वेषणं शोधयन्तु</string>
+    <string name="verse_discover_trending_error">लोकप्रियं अधुना आरोपयितुं न शक्यम्।</string>
+
+    
+    <string name="verse_work_about">विषये</string>
+    <string name="verse_work_read_more">अधिकं पठतु</string>
+    <string name="verse_work_read_less">न्यूनं पठतु</string>
+    <string name="verse_work_no_description">अद्यापि वर्णनं नास्ति।</string>
+    <string name="verse_work_details">विवरणम्</string>
+    <string name="verse_work_more">अधिकम्</string>
+    <string name="verse_work_load_error">अस्य शीर्षकस्य अतिरिक्तविवरणं भारयितुं न शक्यते।</string>
+    <string name="verse_work_start_reading">पठनम् आरभताम्</string>
+    <string name="verse_work_continue_reading">अनुवर्तताम् · अध्यायः %1$s</string>
+    <string name="verse_work_read_from_start">आरम्भात् पठतु</string>
+    <string name="verse_work_start_watching">दर्शनम् आरभताम्</string>
+    <string name="verse_work_continue_watching">अनुवर्तताम् · भागः %1$s</string>
+    <string name="verse_work_continue_watching_plain">दर्शनम् अनुवर्तताम्</string>
+    <string name="verse_work_watch_from_start">आरम्भात् पश्यतु</string>
+    <string name="verse_work_tracking">अनुसरणम्</string>
+    <string name="verse_work_copy_link">लिङ्कं प्रतिलिखतु</string>
+    <string name="verse_work_source_settings">स्रोतसेटिङ्ग्स्</string>
+    <string name="verse_work_sort_newest">नवीनतमं प्रथमम्</string>
+    <string name="verse_work_sort_oldest">प्राचीनतमं प्रथमम्</string>
+    <string name="verse_work_no_chapters">अद्यापि अध्यायाः न सन्ति।</string>
+    <string name="verse_work_no_episodes">अद्यापि भागाः न सन्ति।</string>
+    <string name="verse_work_no_seasons">अद्यापि ऋतवः न सन्ति।</string>
+    <string name="verse_work_read_state">पठितम्</string>
+    <string name="verse_work_watched_state">दृष्टम्</string>
+    <string name="verse_work_next">अग्रिमम्</string>
+    <string name="verse_work_downloaded">डाउनलोड् कृतम्</string>
+    <string name="verse_work_downloading">डाउनलोड् भवति</string>
+    <string name="verse_work_sign_in">प्रविशतु</string>
+    <string name="verse_work_sign_in_prompt">एतत् शीर्षकं मूल्याङ्कयितुं स्वसूचीषु रक्षितुं च प्रविशतु।</string>
+    <string name="verse_work_your_rating">भवतः मूल्याङ्कनम्</string>
+    <string name="verse_work_your_reaction">भवतः प्रतिक्रिया</string>
+    <string name="verse_work_be_first">एतत् शीर्षकं प्रथमं मूल्याङ्कयतु।</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d मूल्याङ्कनानि</string>
+    <string name="verse_work_average_rating">औसत मूल्याङ्कनम्</string>
+    <string name="verse_work_find_hint">स्वस्रोतःषु एतत् शीर्षकं अन्विष्यतु।</string>
+    <string name="verse_work_also_known_as">अपरं नाम</string>
+    <string name="verse_work_format">स्वरूपम्</string>
+    <string name="verse_work_year">वर्षम्</string>
+    <string name="verse_work_next_update">अग्रिमं अद्यतनम्</string>
+    <string name="verse_work_related_on_source">अस्मिन् स्रोतसि सम्बद्धम्</string>
+    <string name="verse_work_type">प्रकारः</string>
+    <string name="verse_work_source">स्रोतः</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">अस्यां सूच्याम् अधुना किमपि नास्ति।</string>
+    <string name="verse_library_category_main">मुख्यम्</string>
+    <string name="verse_library_clear_search">अन्वेषणं स्वच्छं कुरु</string>
+    <string name="verse_library_discover_titles">शीर्षकाणि अन्विष्य</string>
+    <string name="verse_library_done">सम्पन्नम्</string>
+    <string name="verse_library_empty_sentence">त्वं यानि शीर्षकाणि रक्षसि तानि अत्र निवत्स्यन्ति।</string>
+    <string name="verse_library_more_options">अधिकाः विकल्पाः</string>
+    <string name="verse_library_no_results_sentence">तव अन्वेषणेन किमपि न सङ्गच्छते।</string>
+    <string name="verse_library_random_title">यादृच्छिकं शीर्षकं उद्घाटय</string>
+    <string name="verse_library_remove">अपनय</string>
+    <string name="verse_library_search_hint">तव पुस्तकालये अन्विष्य</string>
+    <string name="verse_library_selected_count">%1$s चितानि</string>
+    <string name="verse_profile_about_anilist_credit">शीर्षकविवरणानि चित्रसूचनाश्च AniList-तः आगच्छन्ति।</string>
+    <string name="verse_profile_account">लेखा</string>
+    <string name="verse_profile_following_empty">यदा त्वं पाठकान् अनुसरसि, ते अत्र दृश्यन्ते।</string>
+    <string name="verse_profile_following_title">जनाः यान् त्वम् अनुसरसि</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">तव दत्तांशः</string>
+    <string name="verse_profile_group_your_app">तव अनुप्रयोगः</string>
+    <string name="verse_profile_no_followers_sentence">अधुना अनुसर्तारः न सन्ति।</string>
+    <string name="verse_profile_no_following_sentence">त्वम् अधुना कमपि न अनुसरसि।</string>
+    <string name="verse_profile_no_lists_sentence">तव अधुना सूचीः न सन्ति।</string>
+    <string name="verse_profile_replay_tour">भ्रमणं पुनः चालय</string>
+    <string name="verse_profile_retry">पुनः प्रयतस्व</string>
+    <string name="verse_profile_sign_in_sentence">तव पुस्तकालयं समकालिकं कर्तुं पाठकान् अनुसर्तुं च प्रविश।</string>
+    <string name="verse_profile_sources">स्रोतांसि</string>
+    <string name="verse_profile_stats_chapters">पठिताः अध्यायाः</string>
+    <string name="verse_profile_stats_episodes">दृष्टाः भागाः</string>
+    <string name="verse_profile_stats_titles">अनुसृतानि शीर्षकाणि</string>
+    <string name="verse_profile_updates">अद्यतनानि</string>
+    <string name="verse_profile_user_not_found_sentence">वयं एतं पाठकं न लब्धवन्तः।</string>
+    <string name="verse_profile_group_help">साहाय्यं विषये च</string>
+    <string name="verse_profile_advanced">उन्नतम्</string>
+    <string name="verse_profile_advanced_subtitle">पाठकः वादकः अधिकं च</string>
+    <string name="verse_profile_content_tier_message">18+गोपनं 18+ शीर्षकानि वयस्कस्रोतांसि च गोपयति। मिश्रस्रोतांसि दृश्यानि तिष्ठन्ति। सर्वं दर्शयितुं यन्त्रस्य पुष्टिः आवश्यकी।</string>
+
+    
+    <string name="verse_first_run_title">स्वभाषां चिनोतु</string>
+    <string name="verse_first_run_subtitle">पश्चात् विन्यासेषु परिवर्तयितुं शक्यते।</string>
+    <string name="verse_first_run_continue">अग्रे गच्छतु</string>
+    <string name="verse_tour_home">एतत् भवतः गृहम्। अत्र नूतनानि प्रसिद्धानि च शीर्षकाणि दृश्यन्ते।</string>
+    <string name="verse_tour_browse">अत्र anime, manga तथा manhwa लभ्यन्ते।</string>
+    <string name="verse_tour_library">यत् सर्वं भवान् अनुसरति तत् अत्र अस्ति।</string>
+    <string name="verse_tour_done_title">भवान् सिद्धः अस्ति!</string>
+    <string name="verse_tour_done">Verse इत्यस्य आनन्दं लभताम्। स्वस्रोतांसि अवतारयितुं आरभताम्।</string>
+    <string name="verse_tour_next">अग्रिमम्</string>
+    <string name="verse_tour_skip">मार्गदर्शनं त्यजतु</string>
+    <string name="verse_tour_finish">स्रोतांसि प्राप्नोतु</string>
+    <string name="verse_download_all_sources">सर्वाणि स्रोतांसि अवतारयतु</string>
+    <string name="verse_download_all_subtitle">एकस्पर्शेन स्रोतांसि योजयति। अधः स्वानि अपि चेतुं शक्नोषि।</string>
+    <string name="verse_downloading_sources">स्रोतांसि अवतार्यन्ते…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">सिद्धम्। %1$d स्रोतांसि स्थापितानि।</string>
+    <string name="verse_download_done_failures">%1$d स्थापितानि, %2$d स्थापितुं न शक्यन्ते। अधः पुनः प्रयतस्व।</string>
+    <string name="verse_source_install">स्थापयतु</string>
+    <string name="verse_source_installing">स्थाप्यते…</string>
+    <string name="verse_source_installed">स्थापितम्</string>
+    <string name="verse_details">विवरणम्</string>
+    <string name="verse_hide_details">विवरणं गोपयतु</string>
+    <string name="verse_stores_intro_short">तस्य स्रोतांसि योजयितुं आपणं चिनोतु।</string>
+    <string name="verse_store_short_yuzono">अरबी, आङ्ग्ल तथा अन्यभाषासु anime</string>
+    <string name="verse_store_short_secozzi">भवतः स्वकीया Jellyfin अथवा Stremio पुस्तकालयः</string>
+    <string name="verse_store_short_salmanbappi">बहुषु भाषासु anime स्रोतांसि</string>
+    <string name="verse_store_short_project_nox">अधिकानि anime स्रोतांसि</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime इत्यस्य सुरक्षाप्रतिलिपिः</string>
+    <string name="verse_store_short_keiyoushi">बहुभाषासु माङ्गा मन्ह्वा च</string>
+    <string name="verse_store_short_bilalmesk">अरबी तथा आङ्ग्लभाषायां manga तथा manhwa</string>
+    <string name="verse_store_short_kavita">भवतः स्वकीयः Kavita सेवकः</string>
+    <string name="verse_store_short_mhrepo">बहुषु भाषासु manga स्रोतांसि</string>
+    <string name="verse_store_short_nyora">अधिकानि manga स्रोतांसि</string>
+    <string name="verse_store_short_generic">भवतः पुस्तकालयाय स्रोतांसि</string>
+    <string name="verse_sources_all_installed">सर्वाणि स्रोतांसि स्थापितानि।</string>
+    <string name="verse_store_install_failed">स्थापयितुं न शक्तम्। पुनः प्रयतितुं स्पृशतु।</string>
+    <string name="verse_sources_title">स्रोताः</string>
+    <string name="verse_sources_preparing">सज्जीक्रियते…</string>
+    <string name="verse_sources_choose_extensions">विस्तारान् चिनुत</string>
+    <string name="verse_sources_installed_count">%2$d मध्ये %1$d स्थापिताः</string>
+    <string name="verse_sources_load_failed">स्रोताः लोड् कर्तुं न शक्याः। स्वसंयोजनं परीक्ष्य पुनः प्रयतताम्।</string>
+    <string name="verse_tour_start_reading">पठनम् आरभताम्</string>
+    <string name="verse_tour_step_progress">%2$d मध्ये %1$d</string>
+    <string name="verse_guide_title">आरम्भः</string>
+    <string name="verse_guide_subtitle">कानिचित् वैकल्पिकानि पदानि। भवान् पश्चात् विन्यासेषु सर्वं परिवर्तयितुं शक्नोति।</string>
+
+    
+    <string name="verse_home_empty_message">एकं स्रोतं योजयतु, भवतः कथाः अत्र दृश्यन्ते।</string>
+    <string name="verse_home_progress_chapters">%2$s अध्यायेषु %1$s</string>
+    <string name="verse_home_progress_episodes">%2$s भागेषु %1$s</string>
+    <string name="verse_discover_sources">स्रोताः</string>
+    <string name="verse_discover_no_genre_in_source">%2$s इत्यत्र अद्यापि %1$s शीर्षकाणि न सन्ति।</string>
+    <string name="verse_discover_section_empty">अत्र अद्यापि किमपि नास्ति।</string>
+    <string name="verse_discover_nothing_loaded">इदानीं किमपि लोड् कर्तुं नाशक्यत।</string>
+    <string name="verse_discover_offline_banner">किमपि न लोड् अभवत्। स्वसंयोजनं परीक्ष्य पुनः प्रयतस्व।</string>
+    <string name="verse_discover_see_all_trending">सर्वाणि ट्रेन्डिङ् पश्य</string>
+    <string name="verse_discover_show_less">न्यूनं दर्शय</string>
+    <string name="verse_discover_more_sources">अधिकाः स्रोताः</string>
+    <string name="verse_discover_sources_off">तव स्रोताः निवर्तिताः सन्ति। तेषां शीर्षकाणि अत्र द्रष्टुम् एकं प्रवर्तय।</string>
+    <string name="verse_discover_open_sources">स्रोताः उद्घाटय</string>
+    <string name="verse_discover_source_load_error">%1$s इदानीं लोड् कर्तुं नाशक्यत।</string>
+    <string name="verse_discover_search_unreachable">अन्वेषणं तव स्रोतॄन् प्राप्तुं नाशक्यत।</string>
+    <string name="verse_discover_search_empty_sources">अन्येषु %1$d स्रोतेषु फलानि न सन्ति।</string>
+    <string name="verse_discover_found_in">%1$s इत्यत्र लब्धम् — उद्घाट्यते…</string>
+    <string name="verse_discover_popular_searches">लोकप्रियान्वेषणानि</string>
+    <string name="verse_discover_catalogue_error">अयं स्रोतः इदानीं लोड् कर्तुं नाशक्यत।</string>
+    <string name="verse_discover_catalogue_empty">अत्र अद्यापि किमपि नास्ति।</string>
+    <string name="verse_discover_in_library">पुस्तकालये</string>
+    <string name="verse_discover_search_sources_off">तव स्रोताः निवर्तिताः सन्ति। एकं प्रवर्तय, ततः अत्र अन्विष्य।</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">स्वस्रोतांसि प्राप्नुहि</string>
+    <string name="verse_download_all_subtitle_count">%2$d आपणेभ्यः %1$d स्रोतांसि योजयति। अधः स्वकीयानि अपि चेतुं शक्नोषि।</string>
+    <string name="verse_sources_adding_stores">आपणाः योज्यन्ते… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">अत्र किमपि तव विषयवस्तुसज्जीकरणेन न सङ्गच्छते।</string>
+    <string name="verse_store_change_content_setting">विषयवस्तुसज्जीकरणं परिवर्तय</string>
+    <string name="verse_store_load_failed">एष आपणः आरोपयितुं न शक्यः।</string>
+    <string name="verse_store_loading">स्रोतांसि आरोप्यन्ते…</string>
+    <string name="verse_store_set_up">सज्जीकुरु</string>
+    <string name="verse_store_self_hosted_hint">स्वसर्वर-पत्रं प्रवेष्टुं उपरि तव स्रोतेभ्यः उद्घाटय।</string>
+    <string name="verse_stores_self_hosted_title">स्वकीयं सर्वरम्</string>
+    <string name="verse_stores_self_hosted_intro">एते त्वया स्वयं चाल्यमानेन सर्वरेण संयुज्यन्ते। एते सर्वं अवतारय इत्यस्य भागाः न सन्ति।</string>
+    <string name="verse_store_backup_copy">सुरक्षाप्रतिलिपिः</string>
+    <string name="verse_tier_safe">सुरक्षितम्</string>
+    <string name="verse_tier_mixed">मिश्रितम्</string>
+    <string name="verse_tier_some_18plus">कानिचन 18+</string>
+    <string name="verse_store_error_plain">एष आपणः प्राप्तुं न शक्यः। स्वसम्बन्धं परीक्ष्य पुनः प्रयतस्व।</string>
+    <string name="verse_store_error_detail">दोषविवरणम्: %1$s</string>
+    <string name="verse_sources_no_search_results">किमपि स्रोतं “%1$s” इत्यनेन न सङ्गच्छते।</string>
+    <string name="verse_sources_clear_search">अन्वेषणं शोधय</string>
+    <string name="verse_sources_untrusted_plain">%1$d तव अनुमतिं प्रतीक्षन्ते</string>
+
+    
+    <string name="verse_work_clear_filters">छानकान् मार्जयतु</string>
+    <string name="verse_work_continue_reading_plain">पठनं अनुवर्तताम्</string>
+    <string name="verse_work_continue_season">अनुवर्तताम् · ऋतुः %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">भवतः छानकाः सर्वान् अध्यायान् गोपयन्ति।</string>
+    <string name="verse_work_filtered_empty_episodes">भवतः छानकाः सर्वान् भागान् गोपयन्ति।</string>
+    <string name="verse_work_filtered_empty_seasons">भवतः छानकाः सर्वान् ऋतून् गोपयन्ति।</string>
+    <string name="verse_work_find_other_sources">अन्येषु स्रोतेषु अन्विष्यताम्</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">लघूपन्यासः</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">चलचित्रम्</string>
+    <string name="verse_work_format_music">सङ्गीतम्</string>
+    <string name="verse_work_format_novel">उपन्यासः</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">एककथा</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">विशेषम्</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">लघु TV</string>
+    <string name="verse_work_list_failed">इदं सूच्यां योजयितुं न शक्यते। पुनः प्रयतताम्।</string>
+    <string name="verse_work_list_visibility">इमां सूचीं कः द्रष्टुं शक्नोति?</string>
+    <string name="verse_work_migrate_plain">अन्यस्मिन् स्रोते नयतु</string>
+    <string name="verse_work_missing_items">अस्यां सूच्यां %1$d सङ्ख्याः न सन्ति।</string>
+    <string name="verse_work_open_anilist">AniList मध्ये उद्घाटयतु</string>
+    <string name="verse_work_open_season">%1$s ऋतुं उद्घाटयतु</string>
+    <string name="verse_work_open_source_page">स्रोतपृष्ठं उद्घाटयतु</string>
+    <string name="verse_work_rating_failed">भवतः मूल्याङ्कनं रक्षितुं न शक्यते। पुनः प्रयतताम्।</string>
+    <string name="verse_work_ratings_count">%1$d मूल्याङ्कनानि</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">पुस्तकालयात् अपनयतु</string>
+    <string name="verse_work_role_background">पृष्ठभूमिः</string>
+    <string name="verse_work_role_main">मुख्यम्</string>
+    <string name="verse_work_role_supporting">सहायकम्</string>
+    <string name="verse_work_select_hint">चयनाय वस्तु दीर्घं नुदतु।</string>
+    <string name="verse_work_showing_of">%2$d मध्ये %1$d दर्श्यते</string>
+    <string name="verse_work_sort_alpha">वर्णक्रमेण</string>
+    <string name="verse_work_sort_az">A तः Z पर्यन्तम्</string>
+    <string name="verse_work_sort_date">दिनाङ्केन</string>
+    <string name="verse_work_sort_number">सङ्ख्यया</string>
+    <string name="verse_work_sort_source">स्रोतक्रमः</string>
+    <string name="verse_work_sort_za">Z तः A पर्यन्तम्</string>
+    <string name="verse_work_update_interval_plain">अद्यतनपरीक्षान्तरालम्</string>
+    <string name="verse_work_verse_average">Verse मध्यमम्</string>
+    <string name="verse_work_view_cover">आवरणं पश्यतु</string>
+    <string name="verse_work_you_are_here">भवान् अत्र अस्ति</string>
+    <string name="verse_library_action_move">स्थानान्तरयतु</string>
+    <string name="verse_library_action_read">पठितम्</string>
+    <string name="verse_library_action_unread">अपठितम्</string>
+    <string name="verse_library_continue">अग्रे गच्छतु</string>
+    <string name="verse_library_error_sentence">भवतः पुस्तकालयं भारयितुं किञ्चित् दोषः अभवत्।</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">भवतः पुस्तकालयात् %1$s शीर्षकाणि अपसारयति वा? भवतः पठन-इतिहासः तिष्ठति।</string>
+    <string name="verse_library_remove_confirm_one">भवतः पुस्तकालयात् १ शीर्षकं अपसारयति वा? भवतः पठन-इतिहासः तिष्ठति।</string>
+    <string name="verse_library_retry">पुनः प्रयतध्वम्</string>
+    <string name="verse_library_select_titles">शीर्षकाणि चिनुत</string>
+    <string name="verse_library_show_all">सर्वाणि दर्शयतु</string>
+    <string name="verse_library_type_empty_sentence">अस्य प्रकारस्य शीर्षकाणि अद्यापि न सन्ति।</string>
+    <string name="verse_profile_advanced_title">उन्नताः व्यवस्थाः</string>
+    <string name="verse_profile_back">पश्चात्</string>
+    <string name="verse_profile_backup_storage">प्रतिलिपिः भण्डारणं च</string>
+    <string name="verse_profile_copy_debug">दोष-निवारण-सूचनां प्रतिलिपयतु</string>
+    <string name="verse_profile_creating_list">सूचीं निर्माति…</string>
+    <string name="verse_profile_deleting_account">खातं नाशयति…</string>
+    <string name="verse_profile_downloads_subtitle">रक्षिताः अध्यायाः भागाश्च</string>
+    <string name="verse_profile_follow_failed">अनुसरणं अद्यतनं कर्तुं न अशक्यत। पुनः प्रयतध्वम्।</string>
+    <string name="verse_profile_go_to_sign_in">प्रवेशं प्रति गच्छतु</string>
+    <string name="verse_profile_list_empty_sentence">इयं सूची शून्या अस्ति।</string>
+    <string name="verse_profile_list_error_sentence">इमां सूचीं भारयितुं किञ्चित् दोषः अभवत्।</string>
+    <string name="verse_profile_load_error_sentence">एनं पाठकं भारयितुं किञ्चित् दोषः अभवत्।</string>
+    <string name="verse_profile_not_synced_yet">अद्यापि समकालिकं न अभवत्</string>
+    <string name="verse_profile_open_profile">प्रोफाइलं उद्घाटयतु</string>
+    <string name="verse_profile_open_reader">उपयोक्तृनाम्ना पाठकं उद्घाटयतु</string>
+    <string name="verse_profile_saving">रक्षति…</string>
+    <string name="verse_profile_sign_out_confirm">Verse तः निर्गच्छति वा? अस्मिन् यन्त्रे भवतः पुस्तकालयः तिष्ठति।</string>
+    <string name="verse_profile_signing_in">प्रविशति…</string>
+    <string name="verse_profile_unnamed_reader">Verse पाठकः</string>
+    <string name="verse_profile_uploading_avatar">चित्रम् आरोपयति…</string>
+
+    
+    <string name="verse_tier_lock_needed">विषयस्तरं वर्धयितुं प्रथमं उपकरणस्य पर्दातालं स्थापयतु।</string>
+
+    
+    <string name="verse_home_hero_view">पश्यतु</string>
+    <string name="verse_home_top_ten_trending">शीर्ष १० प्रवृत्तिः</string>
+    <string name="verse_home_search_hint">कथाः अन्वेषयतु</string>
+    <string name="verse_home_offline_note">भवान् असंयुक्तः अस्ति। भवतः पुस्तकालयः दर्श्यते।</string>
+
+    
+    <string name="verse_discover_filters">छानकाः</string>
+    <string name="verse_discover_more_genres">अधिकाः विधाः</string>
+    <string name="verse_discover_genres">विधाः</string>
+    <string name="verse_discover_website">जालस्थानम्</string>
+    <string name="verse_discover_languages">भाषाः</string>
+    <string name="verse_discover_search_partial">केषाञ्चित् स्रोतसां प्राप्तिः न अभवत्। उत्तरं दत्तवन्तः दर्श्यन्ते।</string>
+    <string name="verse_discover_search_partial_empty">केषाञ्चित् स्रोतसां प्राप्तिः न अभवत्, अवशिष्टाः च \"%1$s\" इत्यर्थं किमपि न प्राप्तवन्तः।</string>
+
+    
+    <string name="verse_your_sources">तव स्रोतांसि</string>
+    <string name="verse_sources_see_stores">अधः आपणानि पश्य</string>
+    <string name="verse_sources_setup_needed">तव सामग्री-सेटिंग् सर्वाणि स्रोतांसि गोपयति। स्रोतांसि प्राप्तुं तां परिवर्तय।</string>
+    <string name="verse_download_stopped">स्थितम्। %1$d स्रोतांसि स्थापितानि।</string>
+    <string name="verse_source_queued">पङ्क्तौ</string>
+    <string name="verse_source_hidden_by_tier">स्थापितम् — तव सामग्री-सेटिंग् गोपितम्</string>
+    <string name="verse_language_no_match">कापि भाषा “%1$s” इत्यनेन न सङ्गच्छते।</string>
+    <string name="verse_tour_sources_hint">एषः बटनः तव स्रोतांसि आनयति। पर्यटनानन्तरं तं स्पृश — वा अधः स्वानि चिनु।</string>
+    <string name="verse_store_search_hint">विस्तारान् अन्विष्य</string>
+    <string name="verse_store_no_extension_match">कश्चन विस्तारः “%1$s” इत्यनेन न सङ्गच्छते।</string>
+
+    
+    <string name="verse_theme_sentence">Verse कथम् दृश्यताम् इति चिनुत। तत् शीघ्रमेव परिवर्तते।</string>
+    <string name="verse_theme_system_subtitle">दूरभाषमनुसरतु</string>
+    <string name="verse_theme_light_subtitle">प्रकाशपृष्ठभूमिः</string>
+    <string name="verse_theme_dark_subtitle">गाढनीलपृष्ठभूमिः</string>
+    <string name="verse_downloads_used">अवरोहणैः प्रयुक्तम्</string>
+    <string name="verse_downloads_see_titles">अवरोहितानि शीर्षकाणि पश्यतु</string>
+    <string name="verse_downloads_wifi_only">Wi-Fi द्वारा एव अवरोहतु</string>
+    <string name="verse_downloads_wifi_only_subtitle">चलदत्तांशं रक्षतु</string>
+    <string name="verse_downloads_location">अवरोहणानां स्थानम्</string>
+    <string name="verse_downloads_delete_all">सर्वाणि अवरोहणानि लोपयतु</string>
+    <string name="verse_downloads_delete_all_subtitle">अस्मिन् दूरभाषे स्थानं मुक्तं कुरुत</string>
+    <string name="verse_downloads_delete_confirm">सर्वाणि अवरोहितानि अध्यायाः भागाश्च लुप्यन्ते। भवतः पुस्तकालयः तिष्ठति।</string>
+    <string name="verse_downloads_deleted">अवरोहणानि लुप्तानि</string>
+    <string name="verse_downloads_delete_failed">अवरोहणानि लोपयितुं न शक्यम्। पुनः प्रयतध्वम्।</string>
+    <string name="verse_downloads_deleting">अवरोहणानि लोप्यन्ते…</string>
+    <string name="verse_copied">प्रतिलिपितम्</string>
+    <string name="verse_language_search_hint">भाषाः अन्विष्यतु</string>
+    <string name="verse_language_clear_search">अन्वेषणं शोधयतु</string>
+    <string name="verse_language_no_results">भवतः अन्वेषणेन सह कापि भाषा न मेलति।</string>
+    <string name="verse_library_filter">परिष्कारकम्</string>
+    <string name="verse_library_select">चिनुत</string>
+    <string name="verse_library_selected_hidden">%1$s चितानि परिष्कारकेण गूहितानि च</string>
+    <string name="verse_library_undo">प्रत्यावर्तयतु</string>
+    <string name="verse_library_action_failed">तत् न सिद्धम्। पुनः प्रयतध्वम्।</string>
+    <string name="verse_library_category_gone">सा सूची अधुना न उपलभ्यते।</string>
+    <string name="verse_library_identifying">परिचीयते…</string>
+    <string name="verse_library_identify_failed">कानिचित् शीर्षकाणि परिचेतुं न शक्यन्ते।</string>
+    <string name="verse_library_lists_title">सूचयः</string>
+    <string name="verse_library_lists_showing">%2$s सूचीनां मध्ये %1$s दृश्यन्ते</string>
+    <string name="verse_library_list_hidden">गूहिता</string>
+    <string name="verse_library_list_show">दर्शयतु</string>
+    <string name="verse_library_new_list_hint">नूतनसूच्याः नाम</string>
+    <string name="verse_library_create_list">सृजतु</string>
+    <string name="verse_library_unread_count">%1$s अपठितानि</string>
+    <string name="verse_list_add_titles">शीर्षकाणि योजयतु</string>
+    <string name="verse_list_add_failed">तत् शीर्षकं योजयितुं न शक्यम्। पुनः प्रयतध्वम्।</string>
+    <string name="verse_list_not_found">एषा सूची अधुना न उपलभ्यते।</string>
+    <string name="verse_list_no_candidates">पुस्तकालये रक्षितानि शीर्षकाणि अत्र दृश्यन्ते।</string>
+    <string name="verse_list_already_added">अस्यां सूच्यां पूर्वमेव अस्ति</string>
+    <string name="verse_profile_last_synced">अन्तिमं समकालनम्: %1$s</string>
+    <string name="verse_username_label">उपयोक्तृनाम</string>
+    <string name="verse_advanced_appearance_subtitle">सर्वाणि वर्णविषयाः प्रदर्शनविकल्पाश्च</string>
+    <string name="verse_advanced_downloads_subtitle">वेगः, प्रारूपाणि स्वचालितावरोहणानि च</string>
+    <string name="verse_advanced_library_subtitle">क्रमः, वर्गाः अद्यतनानि च</string>
+    <string name="verse_advanced_reader_subtitle">पृष्ठानि, दिक् पठनसुखं च</string>
+    <string name="verse_advanced_player_subtitle">पुनःवादनम्, उपशीर्षकाणि इङ्गितानि च</string>
+    <string name="verse_advanced_tracking_subtitle">अनुगमनसेवाः संयोजयतु</string>
+    <string name="verse_advanced_browse_subtitle">स्रोतसां विस्ताराणां च व्यवहारः</string>
+    <string name="verse_advanced_security_subtitle">अनुप्रयोगं तालुकयतु प्रवेशं च रक्षतु</string>
+    <string name="verse_advanced_advanced_subtitle">विशेषज्ञेभ्यः तान्त्रिकविकल्पाः</string>
+
+    
+    <string name="verse_work_airing_in">%1$s मध्ये प्रसार्यते</string>
+    <string name="verse_work_chapter_fallback">अध्यायः</string>
+    <string name="verse_work_delete_chapters_count">%1$d अध्यायान् अपाकर्तुं वा?</string>
+    <string name="verse_work_delete_episodes_count">%1$d भागान् अपाकर्तुं वा?</string>
+    <string name="verse_work_episode_fallback">भागः</string>
+    <string name="verse_work_filter_any">किमपि</string>
+    <string name="verse_work_filter_exclude">वर्जय</string>
+    <string name="verse_work_filter_include">समावेशय</string>
+    <string name="verse_work_no_extra_info">अस्य कृतेः अधिका सूचना नास्ति।</string>
+    <string name="verse_work_ratings_unavailable">अस्य शीर्षकस्य मूल्याङ्कनानि न लभ्यन्ते।</string>
+    <string name="verse_work_scanlator_hidden">गुप्तम्</string>
+    <string name="verse_work_scanlator_hidden_chapters">भवतः स्कैनलेटर-छननी सर्वान् अध्यायान् गोपयति।</string>
+    <string name="verse_work_scanlator_shown">दर्शितम्</string>
+    <string name="verse_work_selected_count">%1$d चितम्</string>
+    <string name="verse_work_show_badges">चिह्नानि दर्शय</string>
+    <string name="verse_work_show_titles">शीर्षकाणि दर्शय</string>
+    <string name="verse_work_tap_again_remove">अपाकर्तुं स्वमूल्याङ्कनं पुनः स्पृश।</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 स्रोतः भवतः विषयवस्तु-विन्यासेन गोपितः अस्ति</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d स्रोताः भवतः विषयवस्तु-विन्यासेन गोपिताः सन्ति</string>
+
+    
+    <string name="verse_work_scanlator_show_all">सर्वं दर्शय</string>
+    <string name="verse_work_scanlator_hide_all">सर्वं गोपय</string>
+
+    
+    <string name="verse_genre_dementia">स्मृतिभ्रंशः</string>
+    <string name="verse_genre_demons">राक्षसाः</string>
+    <string name="verse_genre_game">क्रीडा</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">ऐतिहासिकम्</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">माया</string>
+    <string name="verse_genre_martial_arts">युद्धकला</string>
+    <string name="verse_genre_military">सैन्यम्</string>
+    <string name="verse_genre_parody">विडम्बना</string>
+    <string name="verse_genre_police">आरक्षिणः</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">विद्यालयजीवनम्</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">अन्तरिक्षम्</string>
+    <string name="verse_genre_super_power">अतिशक्तिः</string>
+    <string name="verse_genre_vampire">रक्तपिपासुः</string>
+    <string name="verse_search_genre_by_name">नाम्ना अन्वेषितम्</string>
+    <string name="verse_search_genre_chip">विधा: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">स्वस्य पुस्तकालयस्य विन्यासानां च प्रतिलिपिं रक्षतु, अथवा एकां प्रत्याहरतु।</string>
+    <string name="verse_backup_now">इदानीमेव पृष्ठरक्षणं कुरुत</string>
+    <string name="verse_backup_started">पृष्ठरक्षणं आरब्धम्</string>
+    <string name="verse_backup_last">अन्तिमं पृष्ठरक्षणम्: %1$s</string>
+    <string name="verse_backup_never">अस्मिन् दूरभाषे अद्यापि पृष्ठरक्षणं नास्ति।</string>
+    <string name="verse_advanced_data_subtitle">पृष्ठरक्षणसमयसूची, सञ्चयः, पुस्तकालयनिर्यातश्च</string>
+    <string name="verse_downloads_delete_partial">काश्चन अवतारणाः लोपयितुं न शक्याः। %1$s अद्यापि भवतः दूरभाषे अस्ति।</string>
+    <string name="verse_downloads_location_app_folder">Verse-अनुप्रयोगकोशः</string>
+    <string name="verse_library_identify_failed_soft">परिचेतुं न शक्यम् — पुनः प्रयत्नाय स्पृशतु</string>
+    <string name="verse_profile_sign_in_unavailable">अस्मिन् संस्करणे प्रवेशः अद्यापि नोपलभ्यते। अन्यत् सर्वं लेखा विना कार्यं करोति।</string>
+    <string name="verse_theme_colors_on">Verse-वर्णाः प्रवृत्ताः सन्ति</string>
+    <string name="verse_theme_colors_off">अन्ये वर्णाः प्रवृत्ताः सन्ति। Verse-वर्णान् उपयोक्तुं प्रकाशः, अन्धकारः, प्रणाली वा चिनोतु।</string>
+    <string name="verse_list_candidates_loading">भवतः शीर्षकाणि भार्यन्ते…</string>
+    <string name="verse_list_candidates_failed">भवतः शीर्षकाणि भारयितुं न शक्यानि।</string>
+
+    
+    <string name="verse_sources_all_off">भवतः स्रोतांसि निष्क्रियाणि सन्ति। Extensions इत्यत्र तानि पुनः सक्रियाणि कर्तुं शक्नोषि।</string>
+    <string name="verse_sources_manage_extensions">Extensions प्रबन्धनम्</string>
+
+    
+    <string name="verse_manual_match_action">इदं शीर्षकं अन्विष्यताम्</string>
+    <string name="verse_manual_match_explain">वयं इदं शीर्षकं स्वयमेव मेलयितुं न अशक्नुम। सम्यग् चिनुत:</string>
+    <string name="verse_manual_match_none">एतेषु किमपि न</string>
+    <string name="verse_manual_match_no_results">अस्य शीर्षकस्य कृते वयं किमपि न अलभामहि।</string>
+    <string name="verse_manual_match_failed">मेलानि आरोढुं न शक्यन्ते। स्वसम्बन्धं परीक्ष्य पुनः प्रयतध्वम्।</string>
+    <string name="verse_manual_match_searching">अन्विष्यते…</string>
+    <string name="verse_work_scanlators_title">स्कैनलेटराः</string>
+
+    
+    <string name="verse_manual_match_search_hint">शीर्षकं आङ्ग्लभाषायां रोमाज्यां वा लिखत</string>
+    <string name="verse_manual_match_search_action">अन्वेषणम्</string>
+
+    
+    <string name="verse_restore_sentence">एतत् भवता चितात् सुरक्षाप्रतिलिपिसञ्चिकातः भवतः पुस्तकालयं, सूचयः, विन्यासांश्च प्रत्याहरिष्यति। अस्मिन् दूरभाषे इदानीं यद् अस्ति तत् सञ्चिकायां स्थितेन परिवर्तयिष्यते।</string>
+    <string name="verse_restore_chosen_file">भवता चिता सञ्चिका: %1$s</string>
+    <string name="verse_restore_unnamed_file">सुरक्षाप्रतिलिपिसञ्चिका</string>
+    <string name="verse_restore_checking">एषा सञ्चिका परीक्ष्यते…</string>
+    <string name="verse_restore_working">भवतः सुरक्षाप्रतिलिपिः प्रत्याह्रियते… एतत् किञ्चित् कालं गृहीतुं शक्नोति। भवान् एतत् पटलं त्यक्तुं शक्नोति — समाप्तौ Verse भवन्तं सूचयिष्यति।</string>
+    <string name="verse_restore_done">भवतः पुस्तकालयः प्रत्यागतः। व्यवस्थाः सञ्चिकया सह सङ्गच्छन्ते, भवतः विषयव्यवस्थां विहाय — पुनःस्थापना तां कदापि न वर्धयति।</string>
+    <string name="verse_restore_failed">प्रत्याहरणं न समाप्तम्। भवतः पुस्तकालयं परीक्ष्य पुनः प्रयत्नं करोतु — अथवा अन्यां सुरक्षाप्रतिलिपिसञ्चिकां चिनोतु।</string>
+    <string name="verse_restore_invalid_file">एषा सञ्चिका Verse-सुरक्षाप्रतिलिपित्वेन पठितुं न अशक्यत। Verse-निर्मितां सुरक्षाप्रतिलिपिसञ्चिकां चित्वा पुनः प्रयत्नं करोतु।</string>
+    <string name="verse_restore_missing_note">अस्यां सुरक्षाप्रतिलिप्यां केषाञ्चित् वस्तूनां तादृशाः स्रोतांसि लेखाः वा अपेक्षिताः ये अस्मिन् दूरभाषे अद्यापि सज्जाः न सन्ति। तथापि भवान् प्रत्याहर्तुं शक्नोति; ते भागाः भवता योजनपर्यन्तं न उद्घाटयितुं शक्नुवन्ति।</string>
+    <string name="verse_restore_pick_other">अन्यां सञ्चिकां चिनोतु</string>
+    <string name="verse_downloads_location_loading">परीक्ष्यते…</string>
+    <string name="verse_library_list_will_show">«समाप्तम्» इति स्पृशति चेत् दर्शयिष्यते</string>
+    <string name="verse_library_list_keep_hidden">गोपितं रक्षतु</string>
+    <string name="verse_library_removed_count">भवतः पुस्तकालयात् %1$d शीर्षकाणि अपसारितानि</string>
+
+    
+    <string name="verse_genre_yaoi">याओई</string>
+    <string name="verse_genre_yuri">यूरी</string>
+    <string name="verse_genre_shounen_ai">शोनेन आई</string>
+    <string name="verse_genre_shoujo_ai">शोजो आई</string>
+    <string name="verse_search_clear_genre">विधां शोधयतु</string>
+    <string name="verse_discover_sources_tier_hidden">भवतः विषयवस्तु-विन्यासः भवतः स्रोतांसि गोपयति। तानि अत्र द्रष्टुं तं परिवर्तयतु।</string>
+    <string name="verse_discover_change_content_setting">विषयवस्तु-विन्यासं परिवर्तयतु</string>
+    <string name="verse_discover_sources_language_hidden">भवतः भाषा-विन्यासः भवतः स्रोतांसि गोपयति। तानि अत्र द्रष्टुं स्रोतेषु भाषां चालयतु।</string>
+
+    
+    <string name="verse_restore_waiting">अन्यत् पुनःस्थापनं प्रथमं सम्पद्यते। भवतः स्वयम् आरभ्यते। भवान् एतं पटलं त्यक्तुं शक्नोति — Verse भवते तत् आरभते।</string>
+    <string name="verse_restore_background">पृष्ठभूमौ अद्यापि पुनःस्थापनं चलति। भवान् गन्तुं शक्नोति — समाप्ते सति भवतः पुस्तकालयः नवीकरिष्यते।</string>
+    <string name="verse_library_selected_list_a11y">%1$s सूची चिता। मुख्यसूचीं दर्शयितुं स्पृशतु।</string>
+    <string name="verse_library_titles_in_list">अस्यां सूच्यां %1$s शीर्षकाणि</string>
+    <string name="verse_library_titles_in_list_one">अस्यां सूच्यां 1 शीर्षकम्</string>
+    <string name="verse_library_titles_all_lists">सर्वासु सूचीषु %1$s शीर्षकाणि</string>
+    <string name="verse_library_titles_all_lists_one">सर्वासु सूचीषु 1 शीर्षकम्</string>
+
+    
+    <string name="verse_home_badge_unread">भवता दृश्येषु स्रोतेषु अपठिताः अध्यायाः खण्डाश्च: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">सञ्चयति…</string>
+    <string name="verse_manual_match_confirm_failed">एतत् साम्यं सञ्चेतुं न शक्यते। सम्बन्धं परीक्ष्य पुनः प्रयतस्व।</string>
+
+    
+    <string name="verse_download_nothing_new">अवतारयितुं नूतनं किमपि नास्ति।</string>
+    <string name="verse_sources_extensions_off">भवतः स्थापिताः स्रोताः निष्क्रियाः सन्ति। तान् Extensions इत्यत्र पुनः सक्रियान् करोतु।</string>
+    <string name="verse_sources_only_local">अधुना यावत् केवलं भवतः स्थानीयसञ्चिकाः।</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">भवतः विषयवस्तु-विन्यासः एतं स्रोतं गोपयति। अस्य शीर्षकाणि अत्र द्रष्टुं तं परिवर्तयतु।</string>
+    <string name="verse_discover_trending_tier_hidden">भवतः विषयवस्तु-विन्यासः प्रचलितानि शीर्षकाणि गोपयति। तानि अत्र द्रष्टुं तं परिवर्तयतु।</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">सिद्धम्। %1$d स्रोतांसि स्थापितानि। %2$d भवतः विषयवस्तु-विन्यासात् त्यक्तम्.</string>
+    <string name="verse_download_done_skipped_failures">%2$d भवतः विषयवस्तु-विन्यासात् त्यक्तम्. %1$d स्थापितानि, %3$d स्थापितुं न शक्यन्ते। अधः पुनः प्रयतस्व।</string>
+    <string name="verse_download_stopped_skipped">स्थितम्। %1$d स्रोतांसि स्थापितानि। %2$d भवतः विषयवस्तु-विन्यासात् त्यक्तम्.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">अधुना कोऽपि प्रचलितः %1$s शीर्षकः नास्ति।</string>
+    <string name="verse_search_locals_only_tier_hidden">अधुना केवलं भवतः स्थानीयसञ्चिकासु अन्वेष्टुं शक्यते। भवतः अन्ये स्रोताः भवतः विषयवस्तुसेटिङ्गेन गोपिताः सन्ति।</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">भवतः विषयवस्तु-विन्यासः एतत् शीर्षकं गोपयति। अत्र अस्य विषये अधिकं द्रष्टुं तं परिवर्तयतु।</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">पुनर्स्थापनं समाप्तेः पूर्वं निरस्तम्।</string>
+    <string name="verse_restore_foreign_running">पुनर्स्थापनं पूर्वमेव प्रचलति। समाप्ते सति भवान् एतां सञ्चिकां पुनः स्थापयितुं शक्नोति।</string>
+    <string name="verse_library_tier_hidden_count">%1$d शीर्षकाणि भवतः विषयसेटिङ्गेन गोपितानि सन्ति</string>
+    <string name="verse_library_tier_hidden_one">1 शीर्षकं भवतः विषयसेटिङ्गेन गोपितम् अस्ति</string>
+    <string name="verse_library_list_hidden_search">अस्यां सूच्यां न किमपि मेलनम्। भवतः मेलनानि अन्यासु सूचिषु सन्ति।</string>
+    <string name="verse_library_list_hidden_filter">भवतः प्रकारछन्नं एतां सूचीं गोपयति।</string>
+    <string name="verse_library_search_type_hidden">भवतः प्रकारछन्नं भवतः मेलनानि गोपयति।</string>
+    <string name="verse_library_see_your_titles">भवतः शीर्षकाणि पश्यतु</string>
+    <string name="verse_tier_auth_failed">तत् न सिद्धम्। भवतः विषयसेटिङ्गं अपरिवर्तितम् अस्ति।</string>
+    <string name="verse_profile_avatar_too_large">तत् चित्रं बहु बृहत् अस्ति। लघुतरं चिनोतु।</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s कृते अधिकानि विकल्पानि</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">भवतः दर्शितासु सूचिषु किमपि न मिलति। भवतः मेलनानि गूढासु सूचिषु सन्ति।</string>
+    <string name="verse_library_type_hidden_lists">भवतः दर्शितासु सूचिषु अस्य प्रकारस्य शीर्षकाणि न सन्ति। भवतः शीर्षकाणि गूढासु सूचिषु सन्ति।</string>
+    <string name="verse_library_titles_hidden_lists">भवतः शीर्षकाणि गूढासु सूचिषु सन्ति।</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">गुप्तं शीर्षकम्</string>
+    <string name="verse_list_add_check_failed">इदं शीर्षकं अधुना परीक्षितुं न शक्यते। क्षणानन्तरं पुनः प्रयतध्वम्।</string>
+    <string name="verse_downloads_delete_still_working">अवतरणानि अद्यापि लुप्यन्ते। एतत् किञ्चित् कालं गृह्णीयात्।</string>
+    <string name="verse_downloads_deleting_hide">गोपय</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">भवतः स्थानीयसञ्चिकासु \"%1$s\" इत्यस्य कृते कोऽपि परिणामः नास्ति। अधिकं अन्वेष्टुं स्रोतांसि योजयतु।</string>
+    <string name="verse_work_tier_unchecked">एतत् शीर्षकं अद्यापि परीक्षितुं न शक्यते, अतः अधुना एतत् गुप्तं तिष्ठति। पुनः प्रयतध्वम्, अथवा एतत् द्रष्टुं स्वविषयसेटिङ्गं परिवर्तयत।</string>
+    <string name="verse_list_add_hidden_by_tier">इदं शीर्षकं भवतः विषयवस्तु-विन्यासेन गोपितम् अस्ति, अतः न योजितम्।</string>
+    <string name="verse_download_run_error">किमपि दोषः अभवत्, अतः अवतारणं शीघ्रं विरमितम्। %1$d स्रोतांसि स्थापितानि। अधः पुनः प्रयतध्वम्।</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">अधुना केवलं भवतः स्थानीयसञ्चिकासु अन्वेष्टुं शक्यते। तव स्रोताः निवर्तिताः सन्ति।</string>
+    <string name="verse_search_locals_only_language_hidden">अधुना केवलं भवतः स्थानीयसञ्चिकासु अन्वेष्टुं शक्यते। भवतः भाषा-विन्यासः भवतः स्रोतांसि गोपयति।</string>
+    <string name="verse_work_tier_checking">एतत् शीर्षकं परीक्ष्यते…</string>
+    <string name="verse_work_tier_unchecked_no_match">एतत् शीर्षकं अद्यापि परीक्षितुं न शक्यते, अतः अधुना एतत् गुप्तं तिष्ठति। परीक्षितुं सम्यक् शीर्षकं अन्विष्यताम्, अथवा एतत् द्रष्टुं स्वविषयसेटिङ्गं परिवर्तयत।</string>
+    <string name="verse_profile_list_more_title_one">एकं अधिकं शीर्षकम्</string>
+    <string name="verse_profile_list_more_titles">%1$d अधिकानि शीर्षकाणि</string>
+    <string name="verse_language_results_count">भाषाः: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">भवतः विषयव्यवस्था पुनःस्थापयितुं न शक्यते स्म, अतः सा यथा आसीत् तथैव तिष्ठति। अन्यत् सर्वं प्रत्यागतम्।</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">१ शीर्षकं परीक्ष्यते…</string>
+    <string name="verse_profile_list_checking_count">%1$d शीर्षकाणि परीक्ष्यन्ते…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">मूल्याङ्कनानि आरोपयितुं न शक्तानि। स्वसंयोजनं परीक्ष्य पुनः प्रयतध्वम्।</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s इत्यत्र लब्धम् — अधस्तात् परिणामेभ्यः उद्घाटयतु</string>
+
+    <!-- Verse -->
+    <string name="not_selected">न चितम्</string>
+    <string name="selected">चितम्</string>
 </resources>
