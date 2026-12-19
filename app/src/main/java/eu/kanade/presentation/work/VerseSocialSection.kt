@@ -252,6 +252,7 @@ fun VerseSocialSection(
                 val aggregateStale = ratingState.aggregateStale
                 val verseAverage = ratingState.aggregate?.average
                 val verseCount = ratingState.aggregate?.count ?: 0
+                val anilistAverage = ratingState.anilistStats?.averageScore
                 when {
                     !aggregateStale && ratingState.hasVerseRatings && verseAverage != null -> {
                         RatingSummary(
@@ -271,11 +272,11 @@ fun VerseSocialSection(
                             suffix = stringResource(MR.strings.verse_work_verse_average),
                         )
                     }
-                    ratingState.anilistStats?.averageScore != null -> {
+                    anilistAverage != null -> {
                         RatingSummary(
                             text = stringResource(
                                 MR.strings.verse_rating_anilist,
-                                formatWorkRating(ratingState.anilistStats.averageScore / 10.0),
+                                formatWorkRating(anilistAverage / 10.0),
                             ),
                         )
                     }

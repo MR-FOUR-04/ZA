@@ -1202,9 +1202,16 @@ class VerseListDetailScreenModel(
             }
             val initialIdentity = readFreshIdentity()
             var identity: FreshEntryIdentity? = initialIdentity
-            var metadataResult: WorkMetadataService.MetadataResult
-            var fingerprintBefore: String
-            var fingerprintAfter: String
+            var metadataResult: WorkMetadataService.MetadataResult =
+                WorkMetadataService.MetadataResult.Failure()
+            var fingerprintBefore: String = candidate.identityFingerprint
+            var fingerprintAfter: String = identityFingerprint(
+                title = candidate.title,
+                isAnime = candidate.isAnime,
+                anilistId = candidate.anilistId,
+                entrySourceId = candidate.entrySourceId,
+                entryUrl = candidate.entryUrl,
+            )
 
             // The entry left the library or cannot be
             // read: uncheckable. No lookup runs on the

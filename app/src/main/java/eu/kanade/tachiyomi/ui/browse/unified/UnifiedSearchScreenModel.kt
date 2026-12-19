@@ -20,6 +20,7 @@ import eu.kanade.tachiyomi.ui.browse.verse.VerseWorkClassifier
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -860,26 +861,27 @@ class UnifiedSearchScreenModel(
             else -> VerseGenres.textQueryFor(genre, source.lang)
         }
         val filters = genreFilters?.first ?: mangaSource.getFilterList()
-        val items = mangaSource.getSearchManga(1, searchQuery, filters)
-            .mangas
-            .map {
-                async { networkToLocalManga.await(it.toDomainManga(mangaSource.id)) }
-            }
-            .awaitAll()
-            .map { manga ->
-                val classified = VerseWorkClassifier.classifyManga(manga.genre, source.lang)
-                UnifiedItem(
-                    key = "manga-${manga.source}-${manga.url}",
-                    title = manga.title,
-                    thumbnailUrl = manga.thumbnailUrl,
-                    type = classified.type,
-                    typeContentDerived = classified.contentDerived,
-                    genres = manga.genre.orEmpty(),
-                    isExactMatch = isExact(manga.title),
-                    manga = manga,
-                    anime = null,
-                )
-            }
+        val items = coroutineScope {
+            mangaSource.getSearchManga(1, searchQuery, filters)
+                .mangas
+                .map {
+                    async { networkToLocalManga.await(it.toDomainManga(mangaSource.id)) }
+                }
+                .awaitAll()
+        }.map { manga ->
+            val classified = VerseWorkClassifier.classifyManga(manga.genre, source.lang)
+            UnifiedItem(
+                key = "manga-${manga.source}-${manga.url}",
+                title = manga.title,
+                thumbnailUrl = manga.thumbnailUrl,
+                type = classified.type,
+                typeContentDerived = classified.contentDerived,
+                genres = manga.genre.orEmpty(),
+                isExactMatch = isExact(manga.title),
+                manga = manga,
+                anime = null,
+            )
+        }
         return SourceResult(narrowToGenre(items, genre, byFilter), byFilter)
     }
 
@@ -899,25 +901,26 @@ class UnifiedSearchScreenModel(
             else -> VerseGenres.textQueryFor(genre, source.lang)
         }
         val filters = genreFilters?.first ?: animeSource.getFilterList()
-        val items = animeSource.getSearchAnime(1, searchQuery, filters)
-            .animes
-            .map {
-                async { networkToLocalAnime.await(it.toDomainAnime(animeSource.id)) }
-            }
-            .awaitAll()
-            .map { anime ->
-                UnifiedItem(
-                    key = "anime-${anime.source}-${anime.url}",
-                    title = anime.title,
-                    thumbnailUrl = anime.thumbnailUrl,
-                    type = WorkType.ANIME,
-                    typeContentDerived = true,
-                    genres = anime.genre.orEmpty(),
-                    isExactMatch = isExact(anime.title),
-                    manga = null,
-                    anime = anime,
-                )
-            }
+        val items = coroutineScope {
+            animeSource.getSearchAnime(1, searchQuery, filters)
+                .animes
+                .map {
+                    async { networkToLocalAnime.await(it.toDomainAnime(animeSource.id)) }
+                }
+                .awaitAll()
+        }.map { anime ->
+            UnifiedItem(
+                key = "anime-${anime.source}-${anime.url}",
+                title = anime.title,
+                thumbnailUrl = anime.thumbnailUrl,
+                type = WorkType.ANIME,
+                typeContentDerived = true,
+                genres = anime.genre.orEmpty(),
+                isExactMatch = isExact(anime.title),
+                manga = null,
+                anime = anime,
+            )
+        }
         return SourceResult(narrowToGenre(items, genre, byFilter), byFilter)
     }
 
