@@ -38,8 +38,7 @@ jobs:
           # GitHub Actions cache for the Gradle User Home only.
           cache-provider: basic
 
-      - name: Clear stale Kotlin caches
-              run: rm -rf ~/.gradle/caches/kotlin-dsl ~/.gradle/caches/build-cache-1; find ~/.gradle/caches -maxdepth 3 -iname "*kotlin*" -exec rm -rf {} + 2>/dev/null || true
+      - {name: Clear stale Kotlin caches, run: "rm -rf ~/.gradle/caches/kotlin-dsl ~/.gradle/caches/build-cache-1; find ~/.gradle/caches -maxdepth 3 -iname '*kotlin*' -exec rm -rf {} + 2>/dev/null || true"}
                   
       - name: Check code format
         run: ./gradlew spotlessCheck
