@@ -745,10 +745,12 @@ class MangaHistoryScreenModel(
                                 adultAfterSettlement = metadata.isAdult
                             }
                         }
+
                         is WorkMetadataService.MetadataResult.NoMatch -> {
                             settled = true
                             adultAfterSettlement = false
                         }
+
                         is WorkMetadataService.MetadataResult.Failure -> {
                             failedIds += mangaId
                         }
@@ -884,6 +886,7 @@ class MangaHistoryScreenModel(
                                         }
                                     }
                                 }
+
                                 is WorkMetadataService.MetadataResult.NoMatch -> {
                                     attemptedAdultFingerprints[mangaId] = fingerprint
                                     priorityIds -= mangaId
@@ -898,6 +901,7 @@ class MangaHistoryScreenModel(
                                         landingChanged = true
                                     }
                                 }
+
                                 is WorkMetadataService.MetadataResult.Failure -> Unit
                             }
                         }
@@ -936,6 +940,7 @@ class MangaHistoryScreenModel(
                                 }
                             }
                         }
+
                         !isFinalRetry -> {
                             // One final retry after five quiet
                             // minutes: a double rate-limit can
@@ -956,6 +961,7 @@ class MangaHistoryScreenModel(
                                 }
                             }
                         }
+
                         else -> Unit
                     }
                 }
@@ -1004,6 +1010,7 @@ class MangaHistoryScreenModel(
                 val afterDate = after?.item?.readAt?.time?.toLocalDate()
                 when {
                     beforeDate != afterDate && afterDate != null -> MangaHistoryUiModel.Header(afterDate)
+
                     // Return null to avoid adding a separator between two items.
                     else -> null
                 }

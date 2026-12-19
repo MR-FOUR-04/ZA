@@ -745,10 +745,12 @@ class AnimeHistoryScreenModel(
                                 adultAfterSettlement = metadata.isAdult
                             }
                         }
+
                         is WorkMetadataService.MetadataResult.NoMatch -> {
                             settled = true
                             adultAfterSettlement = false
                         }
+
                         is WorkMetadataService.MetadataResult.Failure -> {
                             failedIds += animeId
                         }
@@ -884,6 +886,7 @@ class AnimeHistoryScreenModel(
                                         }
                                     }
                                 }
+
                                 is WorkMetadataService.MetadataResult.NoMatch -> {
                                     attemptedAdultFingerprints[animeId] = fingerprint
                                     priorityIds -= animeId
@@ -898,6 +901,7 @@ class AnimeHistoryScreenModel(
                                         landingChanged = true
                                     }
                                 }
+
                                 is WorkMetadataService.MetadataResult.Failure -> Unit
                             }
                         }
@@ -936,6 +940,7 @@ class AnimeHistoryScreenModel(
                                 }
                             }
                         }
+
                         !isFinalRetry -> {
                             // One final retry after five quiet
                             // minutes: a double rate-limit can
@@ -956,6 +961,7 @@ class AnimeHistoryScreenModel(
                                 }
                             }
                         }
+
                         else -> Unit
                     }
                 }
@@ -1004,6 +1010,7 @@ class AnimeHistoryScreenModel(
                 val afterDate = after?.item?.seenAt?.time?.toLocalDate()
                 when {
                     beforeDate != afterDate && afterDate != null -> AnimeHistoryUiModel.Header(afterDate)
+
                     // Return null to avoid adding a separator between two items.
                     else -> null
                 }

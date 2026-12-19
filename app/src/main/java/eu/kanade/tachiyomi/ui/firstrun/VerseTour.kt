@@ -90,6 +90,17 @@ import eu.kanade.tachiyomi.ui.home.HomeScreen
 import eu.kanade.tachiyomi.ui.sources.SourcesScreen
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_tour_browse
+import tachiyomi.i18n.verse_tour_done
+import tachiyomi.i18n.verse_tour_done_title
+import tachiyomi.i18n.verse_tour_finish
+import tachiyomi.i18n.verse_tour_home
+import tachiyomi.i18n.verse_tour_library
+import tachiyomi.i18n.verse_tour_next
+import tachiyomi.i18n.verse_tour_skip
+import tachiyomi.i18n.verse_tour_sources_hint
+import tachiyomi.i18n.verse_tour_start_reading
+import tachiyomi.i18n.verse_tour_step_progress
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import kotlin.math.roundToInt
@@ -274,6 +285,7 @@ fun VerseTourOverlay(
                 scope.launch { HomeScreen.openTab(HomeScreen.Tab.Browse()) }
                 VerseTourController.setStep(1)
             }
+
             1 -> {
                 // The spotlight must wait for the download button's
                 // fresh position, not a stale rect from an earlier visit.
@@ -283,6 +295,7 @@ fun VerseTourOverlay(
                 }
                 VerseTourController.setStep(2)
             }
+
             2 -> {
                 if (navigator.lastItem is SourcesScreen) {
                     navigator.pop()
@@ -290,7 +303,9 @@ fun VerseTourOverlay(
                 scope.launch { HomeScreen.openTab(HomeScreen.Tab.Library()) }
                 VerseTourController.setStep(3)
             }
+
             3 -> VerseTourController.setStep(4)
+
             else -> finish(landOnSources = true)
         }
     }

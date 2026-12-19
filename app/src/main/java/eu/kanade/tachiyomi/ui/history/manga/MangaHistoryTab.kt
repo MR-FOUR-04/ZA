@@ -50,6 +50,14 @@ import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.domain.items.chapter.model.Chapter
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_history
+import tachiyomi.i18n.clear_history_completed
+import tachiyomi.i18n.internal_error
+import tachiyomi.i18n.no_next_chapter
+import tachiyomi.i18n.pref_clear_history
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_library_tier_hidden_count
+import tachiyomi.i18n.verse_library_tier_hidden_one
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
 
@@ -180,12 +188,14 @@ fun Screen.mangaHistoryTab(
                         isManga = true,
                     )
                 }
+
                 is MangaHistoryScreenModel.Dialog.DeleteAll -> {
                     HistoryDeleteAllDialog(
                         onDismissRequest = onDismissRequest,
                         onDelete = screenModel::removeAllHistory,
                     )
                 }
+
                 is MangaHistoryScreenModel.Dialog.DuplicateManga -> {
                     DuplicateMangaDialog(
                         onDismissRequest = onDismissRequest,
@@ -198,6 +208,7 @@ fun Screen.mangaHistoryTab(
                         },
                     )
                 }
+
                 is MangaHistoryScreenModel.Dialog.ChangeCategory -> {
                     ChangeCategoryDialog(
                         initialSelection = dialog.initialSelection,
@@ -211,6 +222,7 @@ fun Screen.mangaHistoryTab(
                         },
                     )
                 }
+
                 is MangaHistoryScreenModel.Dialog.Migrate -> {
                     MigrateMangaDialog(
                         oldManga = dialog.oldManga,
@@ -221,6 +233,7 @@ fun Screen.mangaHistoryTab(
                         onPopScreen = { navigator.replace(MangaScreen(dialog.newManga.id)) },
                     )
                 }
+
                 null -> {}
             }
 
@@ -235,8 +248,10 @@ fun Screen.mangaHistoryTab(
                     when (e) {
                         MangaHistoryScreenModel.Event.InternalError ->
                             snackbarHostState.showSnackbar(context.stringResource(MR.strings.internal_error))
+
                         MangaHistoryScreenModel.Event.HistoryCleared ->
                             snackbarHostState.showSnackbar(context.stringResource(MR.strings.clear_history_completed))
+
                         is MangaHistoryScreenModel.Event.OpenChapter -> openChapter(context, e.chapter)
                     }
                 }

@@ -24,6 +24,8 @@ import eu.kanade.tachiyomi.ui.history.manga.mangaHistoryTab
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.history
+import tachiyomi.i18n.label_recent_manga
 import tachiyomi.presentation.core.i18n.stringResource
 
 data object HistoriesTab : Tab {

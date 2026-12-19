@@ -66,6 +66,7 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.items.chapter.model.Chapter
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_share
 import tachiyomi.presentation.core.screens.LoadingScreen
 
 class MangaScreen(
@@ -261,6 +262,7 @@ class MangaScreen(
         }
         when (val dialog = successState.dialog) {
             null -> {}
+
             is MangaScreenModel.Dialog.ChangeCategory -> {
                 ChangeCategoryDialog(
                     initialSelection = dialog.initialSelection,
@@ -274,6 +276,7 @@ class MangaScreen(
                     },
                 )
             }
+
             is MangaScreenModel.Dialog.DeleteChapters -> {
                 DeleteItemsDialog(
                     onDismissRequest = onDismissRequest,
@@ -307,6 +310,7 @@ class MangaScreen(
                     onPopScreen = { navigator.replace(MangaScreen(dialog.newManga.id)) },
                 )
             }
+
             MangaScreenModel.Dialog.SettingsSheet -> ChapterSettingsDialog(
                 onDismissRequest = onDismissRequest,
                 manga = successState.manga,
@@ -320,6 +324,7 @@ class MangaScreen(
                 scanlatorFilterActive = successState.scanlatorFilterActive,
                 onScanlatorFilterClicked = { showScanlatorsDialog = true },
             )
+
             MangaScreenModel.Dialog.TrackSheet -> {
                 NavigatorAdaptiveSheet(
                     screen = MangaTrackInfoDialogHomeScreen(
@@ -331,6 +336,7 @@ class MangaScreen(
                     onDismissRequest = onDismissRequest,
                 )
             }
+
             MangaScreenModel.Dialog.FullCover -> {
                 val sm = rememberScreenModel { MangaCoverScreenModel(successState.manga.id) }
                 val manga by sm.state.collectAsState()
@@ -359,6 +365,7 @@ class MangaScreen(
                     LoadingScreen(Modifier.systemBarsPadding())
                 }
             }
+
             is MangaScreenModel.Dialog.ManualMatch -> {
                 ManualMatchDialog(
                     candidates = dialog.candidates,
@@ -373,6 +380,7 @@ class MangaScreen(
                     onConfirmRetry = screenModel::retryConfirmManualMatch,
                 )
             }
+
             is MangaScreenModel.Dialog.SetMangaFetchInterval -> {
                 SetIntervalDialog(
                     interval = dialog.manga.fetchInterval,

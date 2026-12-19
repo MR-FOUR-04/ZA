@@ -73,6 +73,15 @@ import eu.kanade.tachiyomi.util.system.LocaleHelper
 import kotlinx.coroutines.flow.first
 import org.xmlpull.v1.XmlPullParser
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_search
+import tachiyomi.i18n.app_name
+import tachiyomi.i18n.verse_first_run_continue
+import tachiyomi.i18n.verse_first_run_subtitle
+import tachiyomi.i18n.verse_first_run_title
+import tachiyomi.i18n.verse_language_no_match
+import tachiyomi.i18n.verse_language_results_count
+import tachiyomi.i18n.verse_language_search_hint
+import tachiyomi.i18n.verse_sources_clear_search
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
@@ -148,6 +157,7 @@ class LanguagePickerScreen : Screen() {
                 // Fully below the fold: bring the row itself
                 // to the top.
                 selectedItem == null -> listState.scrollToItem(selectedItemIndex)
+
                 // Cut off at the bottom edge: scroll by
                 // exactly the cut-off amount.
                 selectedItem.offset + selectedItem.size > layoutInfo.viewportEndOffset ->
