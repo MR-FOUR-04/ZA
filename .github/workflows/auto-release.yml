@@ -55,6 +55,13 @@ jobs:
       - name: Set version code
         run: echo "VERSE_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
 
+      - name: Diagnose i18n generation
+        run: |
+            ./gradlew :i18n:assembleRelease --no-build-cache || true
+            find i18n/build -name "*.kt" -path "*generated*" | head -30
+            grep -rln "lock_always" i18n/build/generated 2>/dev/null || echo "lock_always NOT in generated sources"
+            grep -rn "val lock_always\|lock_always" i18n/build/generated 2>/dev/null | head -5
+
       - name: Check code format
         run: ./gradlew spotlessCheck
 
