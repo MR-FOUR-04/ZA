@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Όνομα</string>
     <string name="categories">Κατηγορίες</string>
@@ -854,21 +854,15 @@
     <string name="action_toggle_private_off">Παρακολούθηση δημόσια</string>
     <string name="action_toggle_private_on">Παρακολούθηση ιδιωτικά</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Εμφάνιση πηγών anime NSFW</string>
-    <string name="pref_manga_content_tier">Επίπεδο περιεχομένου manga</string>
-    <string name="pref_manga_content_tier_safe_only">Μόνο ασφαλές</string>
-    <string name="pref_manga_content_tier_safe_mixed">Ασφαλές + μικτό</string>
+    
+    <string name="pref_manga_content_tier">Επίπεδο περιεχομένου</string>
+    <string name="pref_manga_content_tier_safe_only">Απόκρυψη 18+</string>
     <string name="pref_manga_content_tier_all">Όλα, συμπεριλαμβανομένου NSFW (18+)</string>
     <string name="unified_search_title">Ενιαία αναζήτηση</string>
     <string name="unified_search_hint">Αναζήτηση σε όλες τις πηγές σας…</string>
     <string name="unified_search_tab_all">Όλες</string>
-    <string name="unified_search_tab_arabic">Αραβικές πηγές</string>
-    <string name="unified_search_tab_english">Αγγλικές πηγές</string>
     <string name="unified_search_show_more">Εμφάνιση περισσότερων</string>
     <string name="unified_search_exact_match">Ακριβής αντιστοίχιση</string>
-    <string name="unified_search_source_error">Δεν ήταν δυνατή η αναζήτηση σε αυτήν την πηγή</string>
-    <string name="unified_search_no_sources">Δεν έχουν εγκατασταθεί ακόμη πηγές</string>
     <string name="work_type_anime">Άνιμε</string>
     <string name="work_type_manga">Μάνγκα</string>
     <string name="work_type_manhwa">Μάνχουα</string>
@@ -889,10 +883,7 @@
     <string name="work_relation_summary">Περίληψη</string>
     <string name="work_relation_other">Σχετικά</string>
     <string name="verse_profile">Προφίλ</string>
-    <string name="verse_profile_signed_out_title">Το προφίλ σας στο Verse</string>
-    <string name="verse_profile_signed_out_summary">Συνδεθείτε για να συγχρονίσετε τη βιβλιοθήκη και την πρόοδο ανάγνωσης μεταξύ συσκευών, να αξιολογείτε έργα, να δημιουργείτε δημόσιες λίστες και να ακολουθείτε άλλους αναγνώστες. Η εφαρμογή παραμένει πλήρως χρησιμοποιήσιμη και χωρίς λογαριασμό.</string>
     <string name="verse_sign_in_google">Σύνδεση με Google</string>
-    <string name="verse_sign_in_coming_soon">Η σύνδεση έρχεται σύντομα</string>
     <string name="verse_sign_out">Αποσύνδεση</string>
     <string name="verse_delete_account">Διαγραφή λογαριασμού</string>
     <string name="verse_delete_account_confirm">Να διαγραφεί ο λογαριασμός σας στο Verse και όλα τα συγχρονισμένα δεδομένα; Αυτό δεν μπορεί να αναιρεθεί. Η τοπική βιβλιοθήκη σε αυτήν τη συσκευή παραμένει ανέπαφη.</string>
@@ -905,16 +896,10 @@
     <string name="verse_bio">Βιογραφικό</string>
     <string name="verse_edit_profile">Επεξεργασία προφίλ</string>
     <string name="verse_change_avatar">Αλλαγή άβαταρ</string>
-    <string name="verse_privacy_note">Ο συγχρονισμός αποθηκεύει τις καταχωρήσεις της βιβλιοθήκης σας και την πρόοδο ανάγνωσης και παρακολούθησης, τις αξιολογήσεις και τις λίστες σας, καθώς και το προφίλ σας. Όσο είστε αποσυνδεδεμένοι, δεν ανεβαίνει τίποτα. Η διαγραφή του λογαριασμού αφαιρεί όλα αυτά από τον διακομιστή.</string>
-    <string name="verse_stats_works">Έργα</string>
-    <string name="verse_stats_completed">Ολοκληρωμένα</string>
     <string name="verse_followers">Ακόλουθοι</string>
     <string name="verse_following">Ακολουθείτε</string>
     <string name="verse_follow">Ακολούθηση</string>
     <string name="verse_unfollow">Κατάργηση ακολούθησης</string>
-    <string name="verse_find_people">Εύρεση ατόμων</string>
-    <string name="verse_username_search_hint">Αναζήτηση με όνομα χρήστη</string>
-    <string name="verse_user_not_found">Ο χρήστης δεν βρέθηκε</string>
     <string name="verse_my_lists">Οι λίστες μου</string>
     <string name="verse_no_lists_yet">Δεν υπάρχουν ακόμη λίστες</string>
     <string name="verse_create_list">Δημιουργία λίστας</string>
@@ -924,8 +909,6 @@
     <string name="verse_add_to_list">Προσθήκη σε λίστα</string>
     <string name="verse_added_to_list">Προστέθηκε στη λίστα</string>
     <string name="verse_ratings">Αξιολογήσεις</string>
-    <string name="verse_rate_this">Αξιολογήστε αυτό το έργο</string>
-    <string name="verse_rating_average">%1$s κατά μέσο όρο από %2$d αξιολογήσεις Verse</string>
     <string name="verse_rating_anilist">Μέσος όρος AniList: %s</string>
     <string name="verse_reaction_love">Λατρεύω</string>
     <string name="verse_reaction_like">Μου αρέσει</string>
@@ -939,37 +922,16 @@
     <string name="verse_sync_failed">Ο συγχρονισμός απέτυχε, θα γίνει νέα προσπάθεια</string>
     <string name="verse_generic_error">Κάτι πήγε στραβά. Δοκιμάστε ξανά.</string>
     <string name="communityStores.title">Καταστήματα κοινότητας</string>
-    <string name="communityStores.settingsSubtitle">Προαιρετικά αποθετήρια τρίτων που ενεργοποιείτε εσείς</string>
-    <string name="communityStores.intro">Το Verse παρέχεται μόνο με ενεργοποιημένα ασφαλή και νόμιμα καταστήματα. Τα παρακάτω καταστήματα κοινότητας είναι αποθετήρια τρίτων: τίποτα δεν προστίθεται μέχρι να πατήσετε «Ενεργοποίηση» και το Verse δεν φιλοξενεί ούτε εγκρίνει το περιεχόμενό τους.</string>
     <string name="communityStores.sectionAnime">Άνιμε</string>
     <string name="communityStores.sectionManga">Μάνγκα, μάνχουα και μανχούα</string>
-    <string name="communityStores.enableAll">Ενεργοποίηση όλων</string>
-    <string name="communityStores.enable">Ενεργοποίηση</string>
-    <string name="communityStores.enabled">Ενεργοποιημένο</string>
     <string name="communityStores.languages">Γλώσσες: %1$s</string>
     <string name="communityStores.arabicVerified">Περιλαμβάνει αραβικές πηγές</string>
     <string name="communityStores.origin">Προέλευση: %1$s</string>
     <string name="communityStores.fingerprint">Κλειδί υπογραφής: %1$s</string>
-    <string name="communityStores.tierSafe">Ασφαλές</string>
-    <string name="communityStores.tierMixed">Μικτό</string>
-    <string name="communityStores.tierMixed18">Μικτό +18</string>
     <string name="communityStores.thirdPartyWarning">Αποθετήριο τρίτου μέρους, προστέθηκε με δική σας επιλογή. Το Verse δεν φιλοξενεί ούτε εγκρίνει το περιεχόμενό του.</string>
     <string name="communityStores.selfHostedNote">Αυτοφιλοξενούμενο: συνδέεται με διακομιστή και βιβλιοθήκη που λειτουργείτε εσείς. Δεν υπάρχει δημόσιος κατάλογος.</string>
     <string name="communityStores.upgradeNote">Αυτό το κατάστημα χρησιμοποιεί τη σύγχρονη μορφή καταστημάτων. Οι επεκτάσεις του εγκαθίστανται και εκτελούνται απευθείας.</string>
     <string name="communityStores.openMangaRepos">Άνοιγμα καταστημάτων επεκτάσεων manga</string>
-    <string name="communityStores.enableAllDialogTitle">Ενεργοποίηση όλων των καταστημάτων κοινότητας;</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Αυτό προσθέτει όλα τα παρακάτω καταστήματα κοινότητας anime ως αποθετήρια τρίτων, με δική σας επιλογή.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Αυτό προσθέτει όλα τα παρακάτω καταστήματα κοινότητας manga ως αποθετήρια τρίτων, με δική σας επιλογή.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Οι πηγές ενηλίκων (+18) παραμένουν κρυφές μέχρι να ενεργοποιήσετε την επιλογή πηγών NSFW στις ρυθμίσεις περιήγησης.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Το Verse δεν ευθύνεται για το περιεχόμενο, τη διαθεσιμότητα ή την ασφάλεια τρίτων. Μπορείτε να αφαιρέσετε οποιοδήποτε κατάστημα ανά πάσα στιγμή.</string>
-    <string name="communityStores.enableAllConfirm">Ενεργοποίηση όλων</string>
-    <string name="communityStores.summaryTitle">Καταστήματα κοινότητας</string>
-    <string name="communityStores.summarySuccess">%1$s — ενεργοποιήθηκε</string>
-    <string name="communityStores.summaryFailed">%1$s — δεν ήταν δυνατή η προσθήκη</string>
-    <string name="communityStores.errorNetwork">Δεν ήταν δυνατή η προσθήκη: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Δεν ήταν δυνατή η προσθήκη: το αποθετήριο δεν μπόρεσε να επαληθευτεί.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Δεν ήταν δυνατή η προσθήκη: ένα άλλο αποθετήριο χρησιμοποιεί ήδη αυτό το κλειδί υπογραφής.</string>
-    <string name="communityStores.errorNeedsUpgrade">Δεν ήταν δυνατή η προσθήκη: αυτό το κατάστημα δεν μπόρεσε να επαληθευτεί.</string>
     <string name="communityStores.descGeneric">Αποθετήριο επεκτάσεων τρίτου μέρους.</string>
     <string name="communityStores.descYuzonoAnime">Ο μεγαλύτερος κατάλογος anime, με την καλύτερη κάλυψη αραβικών πηγών, καθώς και αγγλικές και παγκόσμιες πηγές.</string>
     <string name="communityStores.descSecozzi">Παρακολουθήστε από τη δική σας βιβλιοθήκη Jellyfin, Stremio ή Torbox. Είναι ενεργοποιημένο από προεπιλογή επειδή παρέχει μόνο πολυμέσα που φιλοξενείτε εσείς.</string>
@@ -988,91 +950,39 @@
     <string name="verse_update_now">Ενημέρωση τώρα</string>
     <string name="verse_update_later">Αργότερα</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Σχετικά με το Verse</string>
-    <string name="about_verse_disclaimer">Το Verse είναι αναγνώστης και αναπαραγωγέας για πηγές που προσθέτεις εσύ. Το Verse δεν φιλοξενεί, δεν αποθηκεύει και δεν διανέμει κανένα μέσο — η βιβλιοθήκη σου, οι πηγές σου.</string>
     <string name="browse_clear_filters">Εκκαθάριση φίλτρων</string>
-    <string name="browse_empty_results_hint">Τίποτα εδώ δεν ταιριάζει με τα φίλτρα σου. Εκκαθάρισέ τα ή αναζήτησε σε όλες τις πηγές σου.</string>
-    <string name="browse_from_source">από %1$s</string>
     <string name="browse_genre_all">Όλα τα είδη</string>
-    <string name="browse_listing_latest">Πιο πρόσφατα</string>
     <string name="browse_listing_popular">Δημοφιλή</string>
-    <string name="browse_no_sources_message">Το Verse διαβάζει από πηγές που προσθέτεις εσύ. Πρόσθεσε την πρώτη σου πηγή για να ξεκινήσεις την περιήγηση.</string>
-    <string name="browse_no_sources_title">Δεν υπάρχουν πηγές ακόμα</string>
-    <string name="browse_results_count">%1$s αποτελέσματα</string>
-    <string name="browse_search_all_sources">Αναζήτηση σε όλες τις πηγές</string>
-    <string name="browse_source_error_title">Αυτή η πηγή δεν μπόρεσε να φορτωθεί</string>
     <string name="ext_add_store_and_trust">Προσθήκη καταστήματος &amp; εμπιστοσύνη</string>
     <string name="ext_add_store_named_and_trust">Προσθήκη %1$s &amp; εμπιστοσύνη</string>
     <string name="ext_counts_available">%1$s διαθέσιμα</string>
     <string name="ext_counts_hidden_content">%1$s κρυμμένα από το φίλτρο περιεχομένου</string>
     <string name="ext_counts_hidden_language">%1$s κρυμμένα ανά γλώσσα</string>
     <string name="ext_no_stores_message">Δεν έχουν προστεθεί ακόμα καταστήματα επεκτάσεων, οπότε δεν υπάρχει τίποτα για εγκατάσταση. Πρόσθεσε ένα κατάστημα για να δεις επεκτάσεις.</string>
-    <string name="home_because_section">Επειδή διάβασες</string>
-    <string name="home_because_subtitle">Προτάσεις από μεταδεδομένα AniList, βάσει της βιβλιοθήκης σου</string>
     <string name="home_because_title">Επειδή διάβασες %1$s</string>
-    <string name="home_browse_all">Περιήγηση σε όλες τις πηγές σου</string>
     <string name="home_continue_title">Συνέχεια</string>
-    <string name="home_customize">Προσαρμογή Αρχικής</string>
     <string name="home_empty_add_sources">Προσθήκη πηγών</string>
-    <string name="home_empty_browse">Περιήγηση</string>
-    <string name="home_empty_message">Το Verse δείχνει εδώ τη βιβλιοθήκη και τις πηγές σου. Πρόσθεσε πηγές για να ξεκινήσεις να διαβάζεις και να παρακολουθείς.</string>
     <string name="home_empty_title">Το Verse σου είναι άδειο</string>
     <string name="home_hero_continue">Συνέχεια</string>
     <string name="home_hero_details">Λεπτομέρειες</string>
-    <string name="home_hero_read">Διάβασμα</string>
-    <string name="home_new_chapters_subtitle">Από τη βιβλιοθήκη σου, τις τελευταίες 7 ημέρες</string>
     <string name="home_new_chapters_title">Νέα κεφάλαια &amp; επεισόδια</string>
     <string name="home_popular_on_source">Δημοφιλή στο %1$s</string>
-    <string name="home_popular_section">Δημοφιλή στις πηγές σου</string>
-    <string name="home_popular_source_note">Ζωντανά από την πηγή σου — το Verse δεν φιλοξενεί τίποτα</string>
-    <string name="home_search_hint">Αναζήτηση στις πηγές σου</string>
-    <string name="home_section_hidden">Κρυμμένο</string>
-    <string name="home_section_hide">Απόκρυψη</string>
-    <string name="home_section_pin">Καρφίτσωμα στην κορυφή</string>
-    <string name="home_section_pinned">Καρφιτσωμένο</string>
-    <string name="home_section_visible">Εμφανίζεται</string>
     <string name="home_see_all">Προβολή όλων</string>
-    <string name="home_setup_choose">Επιλογή καταστημάτων</string>
-    <string name="home_setup_enable_anime">Ενεργοποίηση όλων των καταστημάτων anime</string>
-    <string name="home_setup_enable_manga">Ενεργοποίηση όλων των καταστημάτων manga</string>
-    <string name="home_setup_message">Το Verse δεν φιλοξενεί τίποτα — διαβάζει και αναπαράγει από πηγές που προσθέτεις εσύ. Ενεργοποίησε καταστήματα της κοινότητας για να γεμίσεις τα ράφια σου ή διάλεξε τα δικά σου.</string>
-    <string name="home_setup_title">Πρόσθεσε τις πηγές σου</string>
-    <string name="home_tier_chip">Περιεχόμενο: %1$s</string>
-    <string name="home_tier_dialog_message">Το Verse εμφανίζει μόνο επεκτάσεις που ταιριάζουν με το επίπεδο περιεχομένου σου. Η μείωσή του εφαρμόζεται αμέσως· η αύξησή του ζητά επιβεβαίωση στις ρυθμίσεις Περιήγησης.</string>
-    <string name="home_top_ten_title">Top 10 σήμερα</string>
-    <string name="home_trending_source_note">Πληροφορίες τάσεων από μεταδεδομένα AniList — πάτησε για να το βρεις στις πηγές σου</string>
     <string name="home_trending_title">Τάσεις τώρα</string>
     <string name="label_home">Αρχική</string>
-    <string name="library_category_empty">Δεν υπάρχει τίποτα ακόμα σε αυτή την κατηγορία. Πρόσθεσε τίτλους από την Περιήγηση ή την Αρχική.</string>
-    <string name="library_empty_browse_sources">Προσθήκη πηγών</string>
-    <string name="library_empty_discover">Ανακάλυψη</string>
-    <string name="library_empty_message">Οι τίτλοι που αποθηκεύεις από τις πηγές σου θα ζουν εδώ — manga, manhwa και anime μαζί.</string>
-    <string name="library_empty_title">Η βιβλιοθήκη σου είναι άδεια</string>
     <string name="library_filter_all">Όλα</string>
-    <string name="library_progress_count">%1$s από %2$s</string>
-    <string name="library_remove_confirmation">Αφαίρεση των επιλεγμένων τίτλων από τη βιβλιοθήκη σου; Το ιστορικό ανάγνωσής σου παραμένει.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Αύξουσα</string>
     <string name="sort_direction_descending">Φθίνουσα</string>
     <string name="sources_add_extensions">Προσθήκη επεκτάσεων</string>
     <string name="sources_anime_extensions">Επεκτάσεις anime</string>
-    <string name="sources_anime_stores">Καταστήματα επεκτάσεων anime</string>
-    <string name="sources_community_stores_subtitle">Προαιρετικά καταστήματα τρίτων που ενεργοποιείς εσύ</string>
     <string name="sources_disable_source">Απενεργοποίηση πηγής</string>
-    <string name="sources_intro">Το Verse δεν φιλοξενεί τίποτα — όλα εδώ προέρχονται από πηγές που προσθέτεις εσύ. Εγκατάστησε επεκτάσεις και μετά διάβασε και παρακολούθησε από αυτές στην Περιήγηση.</string>
-    <string name="sources_manage_stores_subtitle">Αποθετήρια από τα οποία εγκαθίστανται οι επεκτάσεις σου</string>
     <string name="sources_manga_extensions">Επεκτάσεις manga &amp; manhwa</string>
-    <string name="sources_manga_stores">Καταστήματα επεκτάσεων manga</string>
-    <string name="sources_more_subtitle">Οι πηγές, οι επεκτάσεις και τα καταστήματά σου</string>
-    <string name="sources_my_sources">Οι πηγές μου</string>
     <string name="sources_none_installed">Δεν έχουν εγκατασταθεί πηγές ακόμα. Πρόσθεσε μια επέκταση παρακάτω και οι πηγές της θα εμφανιστούν εδώ αμέσως.</string>
     <string name="sources_open_source">Άνοιγμα πηγής</string>
     <string name="sources_search_hint">Αναζήτηση στις πηγές σου</string>
-    <string name="sources_stores">Καταστήματα</string>
-    <string name="sources_tier_subtitle">Ελέγχει ποιες επεκτάσεις εμφανίζονται</string>
-    <string name="sources_title">Πηγές &amp; επεκτάσεις</string>
-    <string name="sources_untrusted_count">%1$s μη αξιόπιστες</string>
     <string name="sources_updates_count">%1$s ενημερώσεις</string>
     <string name="store_fetch_failed_title">Δεν ήταν δυνατή η πρόσβαση σε ορισμένα καταστήματα</string>
     <string name="store_match_banner_message">Αυτές οι επεκτάσεις υπογράφονται από κατάστημα που δεν έχεις προσθέσει ακόμα. Πρόσθεσε το κατάστημα και θα γίνουν αξιόπιστες.</string>
@@ -1085,6 +995,577 @@
     <string name="updates_filter_yesterday">Χθες</string>
     <string name="work_find_in_sources">Εύρεση στις πηγές σου</string>
     <string name="work_franchise_order">Σειρά παρακολούθησης / ανάγνωσης</string>
-    <string name="work_metadata_source_note">Πληροφορίες λεπτομερειών και έργων τέχνης από μεταδεδομένα AniList. Το Verse δεν φιλοξενεί τίποτα — η ανάγνωση και η παρακολούθηση γίνονται στις πηγές σου.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Δεν ήταν δυνατή η φόρτωση της αρχικής. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="verse_home_featured_page">Προτεινόμενο %1$d από %2$d</string>
+
+    
+    <string name="verse_discover_title">Ανακάλυψε</string>
+    <string name="verse_discover_trending">Δημοφιλή τώρα</string>
+    <string name="verse_discover_no_sources">Πρόσθεσε μια πηγή για να ξεκινήσεις να διαβάζεις και να βλέπεις.</string>
+    <string name="verse_discover_no_results">Τίποτα δεν ταίριαξε με τα φίλτρα σου.</string>
+    <string name="verse_discover_search_prompt">Αναζήτησε anime, manga και manhwa στις πηγές σου.</string>
+    <string name="verse_discover_no_match">Κανένα αποτέλεσμα για «%1$s».</string>
+    <string name="verse_discover_search_no_sources">Πρόσθεσε πρώτα μια πηγή και μετά αναζήτησε εδώ.</string>
+    <string name="verse_discover_clear_search">Καθαρισμός αναζήτησης</string>
+    <string name="verse_discover_trending_error">Τα δημοφιλή δεν φορτώθηκαν τώρα.</string>
+
+    
+    <string name="verse_work_about">Σχετικά</string>
+    <string name="verse_work_read_more">Διαβάστε περισσότερα</string>
+    <string name="verse_work_read_less">Διαβάστε λιγότερα</string>
+    <string name="verse_work_no_description">Δεν υπάρχει περιγραφή ακόμη.</string>
+    <string name="verse_work_details">Λεπτομέρειες</string>
+    <string name="verse_work_more">Περισσότερα</string>
+    <string name="verse_work_load_error">Δεν ήταν δυνατή η φόρτωση επιπλέον λεπτομερειών για αυτόν τον τίτλο.</string>
+    <string name="verse_work_start_reading">Ξεκινήστε να διαβάζετε</string>
+    <string name="verse_work_continue_reading">Συνέχεια · Κεφάλαιο %1$s</string>
+    <string name="verse_work_read_from_start">Διαβάστε από την αρχή</string>
+    <string name="verse_work_start_watching">Ξεκινήστε να παρακολουθείτε</string>
+    <string name="verse_work_continue_watching">Συνέχεια · Επεισόδιο %1$s</string>
+    <string name="verse_work_continue_watching_plain">Συνεχίστε να παρακολουθείτε</string>
+    <string name="verse_work_watch_from_start">Παρακολουθήστε από την αρχή</string>
+    <string name="verse_work_tracking">Παρακολούθηση</string>
+    <string name="verse_work_copy_link">Αντιγραφή συνδέσμου</string>
+    <string name="verse_work_source_settings">Ρυθμίσεις πηγής</string>
+    <string name="verse_work_sort_newest">Πρώτα τα νεότερα</string>
+    <string name="verse_work_sort_oldest">Πρώτα τα παλαιότερα</string>
+    <string name="verse_work_no_chapters">Δεν υπάρχουν κεφάλαια ακόμη.</string>
+    <string name="verse_work_no_episodes">Δεν υπάρχουν επεισόδια ακόμη.</string>
+    <string name="verse_work_no_seasons">Δεν υπάρχουν σεζόν ακόμη.</string>
+    <string name="verse_work_read_state">Διαβασμένο</string>
+    <string name="verse_work_watched_state">Παρακολουθημένο</string>
+    <string name="verse_work_next">Επόμενο</string>
+    <string name="verse_work_downloaded">Λήφθηκε</string>
+    <string name="verse_work_downloading">Γίνεται λήψη</string>
+    <string name="verse_work_sign_in">Σύνδεση</string>
+    <string name="verse_work_sign_in_prompt">Συνδεθείτε για να βαθμολογήσετε αυτόν τον τίτλο και να τον αποθηκεύσετε στις λίστες σας.</string>
+    <string name="verse_work_your_rating">Η βαθμολογία σας</string>
+    <string name="verse_work_your_reaction">Η αντίδρασή σας</string>
+    <string name="verse_work_be_first">Βαθμολογήστε πρώτοι αυτόν τον τίτλο.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d βαθμολογίες</string>
+    <string name="verse_work_average_rating">Μέση βαθμολογία</string>
+    <string name="verse_work_find_hint">Αναζητήστε αυτόν τον τίτλο στις πηγές σας.</string>
+    <string name="verse_work_also_known_as">Γνωστός και ως</string>
+    <string name="verse_work_format">Μορφή</string>
+    <string name="verse_work_year">Έτος</string>
+    <string name="verse_work_next_update">Επόμενη ενημέρωση</string>
+    <string name="verse_work_related_on_source">Σχετικά σε αυτήν την πηγή</string>
+    <string name="verse_work_type">Τύπος</string>
+    <string name="verse_work_source">Πηγή</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Δεν υπάρχει τίποτα σε αυτή τη λίστα ακόμη.</string>
+    <string name="verse_library_category_main">Κύρια</string>
+    <string name="verse_library_clear_search">Καθαρισμός αναζήτησης</string>
+    <string name="verse_library_discover_titles">Ανακάλυψε τίτλους</string>
+    <string name="verse_library_done">Τέλος</string>
+    <string name="verse_library_empty_sentence">Οι τίτλοι που αποθηκεύεις θα ζουν εδώ.</string>
+    <string name="verse_library_more_options">Περισσότερες επιλογές</string>
+    <string name="verse_library_no_results_sentence">Τίποτα δεν ταιριάζει με την αναζήτησή σου.</string>
+    <string name="verse_library_random_title">Άνοιγμα τυχαίου τίτλου</string>
+    <string name="verse_library_remove">Αφαίρεση</string>
+    <string name="verse_library_search_hint">Αναζήτηση στη βιβλιοθήκη σου</string>
+    <string name="verse_library_selected_count">%1$s επιλεγμένα</string>
+    <string name="verse_profile_about_anilist_credit">Οι λεπτομέρειες τίτλων και οι πληροφορίες εικονογράφησης προέρχονται από το AniList.</string>
+    <string name="verse_profile_account">Λογαριασμός</string>
+    <string name="verse_profile_following_empty">Όταν ακολουθείς αναγνώστες, θα εμφανίζονται εδώ.</string>
+    <string name="verse_profile_following_title">Άτομα που ακολουθείς</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Τα δεδομένα σου</string>
+    <string name="verse_profile_group_your_app">Η εφαρμογή σου</string>
+    <string name="verse_profile_no_followers_sentence">Δεν υπάρχουν ακόλουθοι ακόμη.</string>
+    <string name="verse_profile_no_following_sentence">Δεν ακολουθείς κανέναν ακόμη.</string>
+    <string name="verse_profile_no_lists_sentence">Δεν έχεις λίστες ακόμη.</string>
+    <string name="verse_profile_replay_tour">Επανάληψη ξενάγησης</string>
+    <string name="verse_profile_retry">Δοκίμασε ξανά</string>
+    <string name="verse_profile_sign_in_sentence">Συνδέσου για να συγχρονίσεις τη βιβλιοθήκη σου και να ακολουθείς αναγνώστες.</string>
+    <string name="verse_profile_sources">Πηγές</string>
+    <string name="verse_profile_stats_chapters">Κεφάλαια που διαβάστηκαν</string>
+    <string name="verse_profile_stats_episodes">Επεισόδια που παρακολουθήθηκαν</string>
+    <string name="verse_profile_stats_titles">Τίτλοι που ακολουθείς</string>
+    <string name="verse_profile_updates">Ενημερώσεις</string>
+    <string name="verse_profile_user_not_found_sentence">Δεν μπορέσαμε να βρούμε αυτόν τον αναγνώστη.</string>
+    <string name="verse_profile_group_help">Βοήθεια και πληροφορίες</string>
+    <string name="verse_profile_advanced">Για προχωρημένους</string>
+    <string name="verse_profile_advanced_subtitle">Αναγνώστης, αναπαραγωγέας και άλλα</string>
+    <string name="verse_profile_content_tier_message">Η απόκρυψη 18+ αποκρύπτει τίτλους 18+ και πηγές ενηλίκων. Οι μικτές πηγές παραμένουν ορατές. Η εμφάνιση όλων ζητά επιβεβαίωση στη συσκευή σας.</string>
+
+    
+    <string name="verse_first_run_title">Επιλέξτε τη γλώσσα σας</string>
+    <string name="verse_first_run_subtitle">Μπορείτε να την αλλάξετε αργότερα στις Ρυθμίσεις.</string>
+    <string name="verse_first_run_continue">Συνέχεια</string>
+    <string name="verse_tour_home">Αυτή είναι η αρχική σας σελίδα. Εδώ εμφανίζονται νέοι και δημοφιλείς τίτλοι.</string>
+    <string name="verse_tour_browse">Βρείτε εδώ anime, manga και manhwa.</string>
+    <string name="verse_tour_library">Όλα όσα ακολουθείτε βρίσκονται εδώ.</string>
+    <string name="verse_tour_done_title">Είστε έτοιμοι!</string>
+    <string name="verse_tour_done">Απολαύστε το Verse. Ξεκινήστε κατεβάζοντας τις πηγές σας.</string>
+    <string name="verse_tour_next">Επόμενο</string>
+    <string name="verse_tour_skip">Παράλειψη ξενάγησης</string>
+    <string name="verse_tour_finish">Λήψη πηγών</string>
+    <string name="verse_download_all_sources">Λήψη όλων των πηγών</string>
+    <string name="verse_download_all_subtitle">Προσθέτει πηγές με ένα πάτημα. Μπορείτε επίσης να επιλέξετε τις δικές σας παρακάτω.</string>
+    <string name="verse_downloading_sources">Γίνεται λήψη πηγών…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Ολοκληρώθηκε. Εγκαταστάθηκαν %1$d πηγές.</string>
+    <string name="verse_download_done_failures">Εγκαταστάθηκαν %1$d, απέτυχαν %2$d. Δοκιμάστε ξανά παρακάτω.</string>
+    <string name="verse_source_install">Εγκατάσταση</string>
+    <string name="verse_source_installing">Γίνεται εγκατάσταση…</string>
+    <string name="verse_source_installed">Εγκαταστάθηκε</string>
+    <string name="verse_details">Λεπτομέρειες</string>
+    <string name="verse_hide_details">Απόκρυψη λεπτομερειών</string>
+    <string name="verse_stores_intro_short">Επιλέξτε ένα κατάστημα για να προσθέσετε τις πηγές του.</string>
+    <string name="verse_store_short_yuzono">Anime στα αραβικά, αγγλικά και άλλα</string>
+    <string name="verse_store_short_secozzi">Η δική σας βιβλιοθήκη Jellyfin ή Stremio</string>
+    <string name="verse_store_short_salmanbappi">Πηγές anime σε πολλές γλώσσες</string>
+    <string name="verse_store_short_project_nox">Περισσότερες πηγές anime</string>
+    <string name="verse_store_short_amrkmn">Αντίγραφο ασφαλείας του Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga και manhwa σε πολλές γλώσσες</string>
+    <string name="verse_store_short_bilalmesk">Manga και manhwa στα αραβικά και αγγλικά</string>
+    <string name="verse_store_short_kavita">Ο δικός σας διακομιστής Kavita</string>
+    <string name="verse_store_short_mhrepo">Πηγές manga σε πολλές γλώσσες</string>
+    <string name="verse_store_short_nyora">Περισσότερες πηγές manga</string>
+    <string name="verse_store_short_generic">Πηγές για τη βιβλιοθήκη σας</string>
+    <string name="verse_sources_all_installed">Όλες οι πηγές έχουν εγκατασταθεί.</string>
+    <string name="verse_store_install_failed">Δεν ήταν δυνατή η εγκατάσταση. Πατήστε για νέα προσπάθεια.</string>
+    <string name="verse_sources_title">Πηγές</string>
+    <string name="verse_sources_preparing">Προετοιμασία…</string>
+    <string name="verse_sources_choose_extensions">Επιλέξτε επεκτάσεις</string>
+    <string name="verse_sources_installed_count">Εγκαταστάθηκαν %1$d από %2$d</string>
+    <string name="verse_sources_load_failed">Δεν ήταν δυνατή η φόρτωση των πηγών. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="verse_tour_start_reading">Ξεκινήστε το διάβασμα</string>
+    <string name="verse_tour_step_progress">%1$d από %2$d</string>
+    <string name="verse_guide_title">Ξεκινώντας</string>
+    <string name="verse_guide_subtitle">Μερικά προαιρετικά βήματα. Μπορείτε να τα αλλάξετε όλα αργότερα στις Ρυθμίσεις.</string>
+
+    
+    <string name="verse_home_empty_message">Προσθέστε μια πηγή και οι ιστορίες σας θα εμφανιστούν εδώ.</string>
+    <string name="verse_home_progress_chapters">%1$s από %2$s κεφάλαια</string>
+    <string name="verse_home_progress_episodes">%1$s από %2$s επεισόδια</string>
+    <string name="verse_discover_sources">Πηγές</string>
+    <string name="verse_discover_no_genre_in_source">Δεν υπάρχουν ακόμη τίτλοι %1$s στο %2$s.</string>
+    <string name="verse_discover_section_empty">Τίποτα εδώ ακόμη.</string>
+    <string name="verse_discover_nothing_loaded">Τίποτα δεν φορτώθηκε αυτή τη στιγμή.</string>
+    <string name="verse_discover_offline_banner">Τίποτα δεν φορτώθηκε. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.</string>
+    <string name="verse_discover_see_all_trending">Δες όλες τις τάσεις</string>
+    <string name="verse_discover_show_less">Εμφάνιση λιγότερων</string>
+    <string name="verse_discover_more_sources">Περισσότερες πηγές</string>
+    <string name="verse_discover_sources_off">Οι πηγές σου είναι απενεργοποιημένες. Ενεργοποίησε μία για να δεις τους τίτλους της εδώ.</string>
+    <string name="verse_discover_open_sources">Άνοιγμα πηγών</string>
+    <string name="verse_discover_source_load_error">Το %1$s δεν φορτώθηκε αυτή τη στιγμή.</string>
+    <string name="verse_discover_search_unreachable">Η αναζήτηση δεν μπόρεσε να φτάσει στις πηγές σου.</string>
+    <string name="verse_discover_search_empty_sources">Κανένα αποτέλεσμα σε %1$d άλλες πηγές.</string>
+    <string name="verse_discover_found_in">Βρέθηκε στο %1$s — άνοιγμα…</string>
+    <string name="verse_discover_popular_searches">Δημοφιλείς αναζητήσεις</string>
+    <string name="verse_discover_catalogue_error">Αυτή η πηγή δεν φορτώθηκε αυτή τη στιγμή.</string>
+    <string name="verse_discover_catalogue_empty">Τίποτα εδώ ακόμη.</string>
+    <string name="verse_discover_in_library">Στη βιβλιοθήκη</string>
+    <string name="verse_discover_search_sources_off">Οι πηγές σου είναι απενεργοποιημένες. Ενεργοποίησε μία και μετά ψάξε εδώ.</string>
+    <string name="verse_genre_action">Δράση</string>
+    <string name="verse_genre_adventure">Περιπέτεια</string>
+    <string name="verse_genre_comedy">Κωμωδία</string>
+    <string name="verse_genre_drama">Δράμα</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Φαντασία</string>
+    <string name="verse_genre_horror">Τρόμος</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Μουσική</string>
+    <string name="verse_genre_mystery">Μυστήριο</string>
+    <string name="verse_genre_psychological">Ψυχολογικό</string>
+    <string name="verse_genre_romance">Ρομαντικό</string>
+    <string name="verse_genre_sci_fi">Επιστημονική φαντασία</string>
+    <string name="verse_genre_slice_of_life">Καθημερινότητα</string>
+    <string name="verse_genre_sports">Αθλητικό</string>
+    <string name="verse_genre_supernatural">Υπερφυσικό</string>
+    <string name="verse_genre_thriller">Θρίλερ</string>
+    <string name="verse_sources_hero_title">Πάρε τις πηγές σου</string>
+    <string name="verse_download_all_subtitle_count">Προσθέτει %1$d πηγές από %2$d καταστήματα. Μπορείς επίσης να διαλέξεις τις δικές σου παρακάτω.</string>
+    <string name="verse_sources_adding_stores">Προσθήκη καταστημάτων… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Τίποτα εδώ δεν ταιριάζει με τη ρύθμιση περιεχομένου σου.</string>
+    <string name="verse_store_change_content_setting">Αλλαγή ρύθμισης περιεχομένου</string>
+    <string name="verse_store_load_failed">Δεν ήταν δυνατή η φόρτωση αυτού του καταστήματος.</string>
+    <string name="verse_store_loading">Φόρτωση πηγών…</string>
+    <string name="verse_store_set_up">Ρύθμιση</string>
+    <string name="verse_store_self_hosted_hint">Ανοίξτε το από τις Πηγές σας παραπάνω για να εισαγάγετε τη διεύθυνση του διακομιστή σας.</string>
+    <string name="verse_stores_self_hosted_title">Ο δικός σου διακομιστής</string>
+    <string name="verse_stores_self_hosted_intro">Αυτά συνδέονται σε διακομιστή που διαχειρίζεσαι εσύ. Δεν αποτελούν μέρος της Λήψης όλων.</string>
+    <string name="verse_store_backup_copy">Αντίγραφο ασφαλείας</string>
+    <string name="verse_tier_safe">Ασφαλές</string>
+    <string name="verse_tier_mixed">Μικτό</string>
+    <string name="verse_tier_some_18plus">Μερικά 18+</string>
+    <string name="verse_store_error_plain">Δεν ήταν δυνατή η πρόσβαση σε αυτό το κατάστημα. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.</string>
+    <string name="verse_store_error_detail">Λεπτομέρεια σφάλματος: %1$s</string>
+    <string name="verse_sources_no_search_results">Καμία πηγή δεν ταιριάζει με «%1$s».</string>
+    <string name="verse_sources_clear_search">Εκκαθάριση αναζήτησης</string>
+    <string name="verse_sources_untrusted_plain">%1$d περιμένουν την έγκρισή σου</string>
+
+    
+    <string name="verse_work_clear_filters">Εκκαθάριση φίλτρων</string>
+    <string name="verse_work_continue_reading_plain">Συνέχεια ανάγνωσης</string>
+    <string name="verse_work_continue_season">Συνέχεια · Σεζόν %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Τα φίλτρα σας κρύβουν όλα τα κεφάλαια.</string>
+    <string name="verse_work_filtered_empty_episodes">Τα φίλτρα σας κρύβουν όλα τα επεισόδια.</string>
+    <string name="verse_work_filtered_empty_seasons">Τα φίλτρα σας κρύβουν όλες τις σεζόν.</string>
+    <string name="verse_work_find_other_sources">Εύρεση σε άλλες πηγές</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Ελαφρύ μυθιστόρημα</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Ταινία</string>
+    <string name="verse_work_format_music">Μουσική</string>
+    <string name="verse_work_format_novel">Μυθιστόρημα</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Αυτοτελής ιστορία</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Ειδικό</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Σύντομο TV</string>
+    <string name="verse_work_list_failed">Αυτό δεν προστέθηκε στη λίστα. Δοκιμάστε ξανά.</string>
+    <string name="verse_work_list_visibility">Ποιος μπορεί να δει αυτή τη λίστα;</string>
+    <string name="verse_work_migrate_plain">Μετακίνηση σε άλλη πηγή</string>
+    <string name="verse_work_missing_items">Λείπουν %1$d αριθμοί σε αυτή τη λίστα.</string>
+    <string name="verse_work_open_anilist">Άνοιγμα στο AniList</string>
+    <string name="verse_work_open_season">Άνοιγμα σεζόν %1$s</string>
+    <string name="verse_work_open_source_page">Άνοιγμα σελίδας πηγής</string>
+    <string name="verse_work_rating_failed">Η αξιολόγησή σας δεν αποθηκεύτηκε. Δοκιμάστε ξανά.</string>
+    <string name="verse_work_ratings_count">%1$d αξιολογήσεις</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Αφαίρεση από τη βιβλιοθήκη</string>
+    <string name="verse_work_role_background">Φόντο</string>
+    <string name="verse_work_role_main">Κύριος</string>
+    <string name="verse_work_role_supporting">Υποστηρικτικός</string>
+    <string name="verse_work_select_hint">Πατήστε παρατεταμένα ένα στοιχείο για να το επιλέξετε.</string>
+    <string name="verse_work_showing_of">Εμφάνιση %1$d από %2$d</string>
+    <string name="verse_work_sort_alpha">Αλφαβητικά</string>
+    <string name="verse_work_sort_az">Α έως Ω</string>
+    <string name="verse_work_sort_date">Κατά ημερομηνία</string>
+    <string name="verse_work_sort_number">Κατά αριθμό</string>
+    <string name="verse_work_sort_source">Σειρά πηγής</string>
+    <string name="verse_work_sort_za">Ω έως Α</string>
+    <string name="verse_work_update_interval_plain">Διάστημα ελέγχου ενημερώσεων</string>
+    <string name="verse_work_verse_average">Μέσος όρος Verse</string>
+    <string name="verse_work_view_cover">Προβολή εξωφύλλου</string>
+    <string name="verse_work_you_are_here">Είστε εδώ</string>
+    <string name="verse_library_action_move">Μετακίνηση</string>
+    <string name="verse_library_action_read">Διαβασμένο</string>
+    <string name="verse_library_action_unread">Αδιάβαστο</string>
+    <string name="verse_library_continue">Συνέχεια</string>
+    <string name="verse_library_error_sentence">Κάτι πήγε στραβά κατά τη φόρτωση της βιβλιοθήκης σου.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Αφαίρεση %1$s τίτλων από τη βιβλιοθήκη σου; Το ιστορικό ανάγνωσής σου θα παραμείνει.</string>
+    <string name="verse_library_remove_confirm_one">Αφαίρεση 1 τίτλου από τη βιβλιοθήκη σου; Το ιστορικό ανάγνωσής σου θα παραμείνει.</string>
+    <string name="verse_library_retry">Δοκίμασε ξανά</string>
+    <string name="verse_library_select_titles">Επιλογή τίτλων</string>
+    <string name="verse_library_show_all">Εμφάνιση όλων</string>
+    <string name="verse_library_type_empty_sentence">Δεν υπάρχουν ακόμη τίτλοι αυτού του τύπου.</string>
+    <string name="verse_profile_advanced_title">Ρυθμίσεις για προχωρημένους</string>
+    <string name="verse_profile_back">Πίσω</string>
+    <string name="verse_profile_backup_storage">Αντίγραφο ασφαλείας και αποθήκευση</string>
+    <string name="verse_profile_copy_debug">Αντιγραφή πληροφοριών εντοπισμού σφαλμάτων</string>
+    <string name="verse_profile_creating_list">Δημιουργία λίστας…</string>
+    <string name="verse_profile_deleting_account">Διαγραφή λογαριασμού…</string>
+    <string name="verse_profile_downloads_subtitle">Αποθηκευμένα κεφάλαια και επεισόδια</string>
+    <string name="verse_profile_follow_failed">Δεν ήταν δυνατή η ενημέρωση της ακολούθησης. Δοκίμασε ξανά.</string>
+    <string name="verse_profile_go_to_sign_in">Μετάβαση στη σύνδεση</string>
+    <string name="verse_profile_list_empty_sentence">Αυτή η λίστα είναι κενή.</string>
+    <string name="verse_profile_list_error_sentence">Κάτι πήγε στραβά κατά τη φόρτωση αυτής της λίστας.</string>
+    <string name="verse_profile_load_error_sentence">Κάτι πήγε στραβά κατά τη φόρτωση αυτού του αναγνώστη.</string>
+    <string name="verse_profile_not_synced_yet">Δεν έχει συγχρονιστεί ακόμη</string>
+    <string name="verse_profile_open_profile">Άνοιγμα προφίλ</string>
+    <string name="verse_profile_open_reader">Άνοιγμα αναγνώστη με όνομα χρήστη</string>
+    <string name="verse_profile_saving">Αποθήκευση…</string>
+    <string name="verse_profile_sign_out_confirm">Αποσύνδεση από το Verse; Η βιβλιοθήκη σου σε αυτή τη συσκευή θα παραμείνει.</string>
+    <string name="verse_profile_signing_in">Σύνδεση…</string>
+    <string name="verse_profile_unnamed_reader">Αναγνώστης Verse</string>
+    <string name="verse_profile_uploading_avatar">Μεταφόρτωση φωτογραφίας…</string>
+
+    
+    <string name="verse_tier_lock_needed">Ορίστε πρώτα ένα κλείδωμα οθόνης συσκευής για να αυξήσετε το επίπεδο περιεχομένου.</string>
+
+    
+    <string name="verse_home_hero_view">Προβολή</string>
+    <string name="verse_home_top_ten_trending">Top 10 τάσεων</string>
+    <string name="verse_home_search_hint">Αναζήτηση ιστοριών</string>
+    <string name="verse_home_offline_note">Είστε εκτός σύνδεσης. Εμφανίζεται η βιβλιοθήκη σας.</string>
+
+    
+    <string name="verse_discover_filters">Φίλτρα</string>
+    <string name="verse_discover_more_genres">Περισσότερα είδη</string>
+    <string name="verse_discover_genres">Είδη</string>
+    <string name="verse_discover_website">Ιστότοπος</string>
+    <string name="verse_discover_languages">Γλώσσες</string>
+    <string name="verse_discover_search_partial">Δεν ήταν δυνατή η πρόσβαση σε ορισμένες πηγές. Εμφανίζονται όσες απάντησαν.</string>
+    <string name="verse_discover_search_partial_empty">Δεν ήταν δυνατή η πρόσβαση σε ορισμένες πηγές και οι υπόλοιπες δεν βρήκαν τίποτα για \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Οι πηγές σας</string>
+    <string name="verse_sources_see_stores">Δείτε τα καταστήματα παρακάτω</string>
+    <string name="verse_sources_setup_needed">Η ρύθμιση περιεχομένου σας κρύβει όλες τις πηγές. Αλλάξτε την για να αποκτήσετε πηγές.</string>
+    <string name="verse_download_stopped">Σταμάτησε. Εγκαταστάθηκαν %1$d πηγές.</string>
+    <string name="verse_source_queued">Σε ουρά</string>
+    <string name="verse_source_hidden_by_tier">Εγκαταστάθηκε — κρυμμένο από τη ρύθμιση περιεχομένου σας</string>
+    <string name="verse_language_no_match">Καμία γλώσσα δεν ταιριάζει με «%1$s».</string>
+    <string name="verse_tour_sources_hint">Αυτό το κουμπί φέρνει τις πηγές σας. Μετά την ξενάγηση πατήστε το — ή επιλέξτε τις δικές σας παρακάτω.</string>
+    <string name="verse_store_search_hint">Αναζήτηση επεκτάσεων</string>
+    <string name="verse_store_no_extension_match">Καμία επέκταση δεν ταιριάζει με «%1$s».</string>
+
+    
+    <string name="verse_theme_sentence">Επιλέξτε πώς θα φαίνεται το Verse. Αλλάζει αμέσως.</string>
+    <string name="verse_theme_system_subtitle">Ακολούθησε το τηλέφωνο</string>
+    <string name="verse_theme_light_subtitle">Φωτεινό φόντο</string>
+    <string name="verse_theme_dark_subtitle">Σκούρο μπλε φόντο</string>
+    <string name="verse_downloads_used">χρησιμοποιείται από λήψεις</string>
+    <string name="verse_downloads_see_titles">Δείτε τους τίτλους που έχετε κατεβάσει</string>
+    <string name="verse_downloads_wifi_only">Λήψη μόνο μέσω Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Εξοικονόμηση δεδομένων κινητής</string>
+    <string name="verse_downloads_location">Τοποθεσία λήψεων</string>
+    <string name="verse_downloads_delete_all">Διαγραφή όλων των λήψεων</string>
+    <string name="verse_downloads_delete_all_subtitle">Ελευθέρωση χώρου σε αυτό το τηλέφωνο</string>
+    <string name="verse_downloads_delete_confirm">Όλα τα κεφάλαια και επεισόδια που έχουν ληφθεί θα διαγραφούν. Η βιβλιοθήκη σας παραμένει.</string>
+    <string name="verse_downloads_deleted">Οι λήψεις διαγράφηκαν</string>
+    <string name="verse_downloads_delete_failed">Δεν ήταν δυνατή η διαγραφή των λήψεων. Δοκιμάστε ξανά.</string>
+    <string name="verse_downloads_deleting">Διαγραφή λήψεων…</string>
+    <string name="verse_copied">Αντιγράφηκε</string>
+    <string name="verse_language_search_hint">Αναζήτηση γλωσσών</string>
+    <string name="verse_language_clear_search">Εκκαθάριση αναζήτησης</string>
+    <string name="verse_language_no_results">Καμία γλώσσα δεν ταιριάζει με την αναζήτησή σας.</string>
+    <string name="verse_library_filter">Φίλτρο</string>
+    <string name="verse_library_select">Επιλογή</string>
+    <string name="verse_library_selected_hidden">%1$s επιλεγμένα και κρυμμένα από το φίλτρο</string>
+    <string name="verse_library_undo">Αναίρεση</string>
+    <string name="verse_library_action_failed">Δεν λειτούργησε. Δοκιμάστε ξανά.</string>
+    <string name="verse_library_category_gone">Αυτή η λίστα δεν είναι πλέον διαθέσιμη.</string>
+    <string name="verse_library_identifying">Αναγνώριση…</string>
+    <string name="verse_library_identify_failed">Ορισμένοι τίτλοι δεν αναγνωρίστηκαν.</string>
+    <string name="verse_library_lists_title">Λίστες</string>
+    <string name="verse_library_lists_showing">Εμφάνιση %1$s από %2$s λίστες</string>
+    <string name="verse_library_list_hidden">Κρυμμένη</string>
+    <string name="verse_library_list_show">Εμφάνιση</string>
+    <string name="verse_library_new_list_hint">Όνομα νέας λίστας</string>
+    <string name="verse_library_create_list">Δημιουργία</string>
+    <string name="verse_library_unread_count">%1$s αδιάβαστα</string>
+    <string name="verse_list_add_titles">Προσθήκη τίτλων</string>
+    <string name="verse_list_add_failed">Δεν ήταν δυνατή η προσθήκη του τίτλου. Δοκιμάστε ξανά.</string>
+    <string name="verse_list_not_found">Αυτή η λίστα δεν είναι πλέον διαθέσιμη.</string>
+    <string name="verse_list_no_candidates">Οι τίτλοι που αποθηκεύετε στη βιβλιοθήκη θα εμφανίζονται εδώ.</string>
+    <string name="verse_list_already_added">Ήδη σε αυτή τη λίστα</string>
+    <string name="verse_profile_last_synced">Τελευταίος συγχρονισμός: %1$s</string>
+    <string name="verse_username_label">Όνομα χρήστη</string>
+    <string name="verse_advanced_appearance_subtitle">Όλα τα χρωματικά θέματα και επιλογές εμφάνισης</string>
+    <string name="verse_advanced_downloads_subtitle">Ταχύτητα, μορφές και αυτόματες λήψεις</string>
+    <string name="verse_advanced_library_subtitle">Ταξινόμηση, κατηγορίες και ενημερώσεις</string>
+    <string name="verse_advanced_reader_subtitle">Σελίδες, κατεύθυνση και άνεση ανάγνωσης</string>
+    <string name="verse_advanced_player_subtitle">Αναπαραγωγή, υπότιτλοι και χειρονομίες</string>
+    <string name="verse_advanced_tracking_subtitle">Σύνδεση υπηρεσιών παρακολούθησης</string>
+    <string name="verse_advanced_browse_subtitle">Συμπεριφορά πηγών και επεκτάσεων</string>
+    <string name="verse_advanced_security_subtitle">Κλείδωμα της εφαρμογής και προστασία πρόσβασης</string>
+    <string name="verse_advanced_advanced_subtitle">Τεχνικές επιλογές για ειδικούς</string>
+
+    
+    <string name="verse_work_airing_in">Προβάλλεται σε %1$s</string>
+    <string name="verse_work_chapter_fallback">Κεφάλαιο</string>
+    <string name="verse_work_delete_chapters_count">Διαγραφή %1$d κεφαλαίων;</string>
+    <string name="verse_work_delete_episodes_count">Διαγραφή %1$d επεισοδίων;</string>
+    <string name="verse_work_episode_fallback">Επεισόδιο</string>
+    <string name="verse_work_filter_any">Όλα</string>
+    <string name="verse_work_filter_exclude">Εξαίρεση</string>
+    <string name="verse_work_filter_include">Συμπερίληψη</string>
+    <string name="verse_work_no_extra_info">Δεν υπάρχουν επιπλέον πληροφορίες για αυτό το έργο.</string>
+    <string name="verse_work_ratings_unavailable">Οι αξιολογήσεις δεν είναι διαθέσιμες για αυτόν τον τίτλο.</string>
+    <string name="verse_work_scanlator_hidden">Κρυμμένο</string>
+    <string name="verse_work_scanlator_hidden_chapters">Το φίλτρο scanlator κρύβει όλα τα κεφάλαια.</string>
+    <string name="verse_work_scanlator_shown">Εμφανές</string>
+    <string name="verse_work_selected_count">Επιλέχθηκαν %1$d</string>
+    <string name="verse_work_show_badges">Εμφάνιση σημάτων</string>
+    <string name="verse_work_show_titles">Εμφάνιση τίτλων</string>
+    <string name="verse_work_tap_again_remove">Πατήστε ξανά την αξιολόγησή σας για να την αφαιρέσετε.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 πηγή είναι κρυμμένη από τη ρύθμιση περιεχομένου σας</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d πηγές είναι κρυμμένες από τη ρύθμιση περιεχομένου σας</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Εμφάνιση όλων</string>
+    <string name="verse_work_scanlator_hide_all">Απόκρυψη όλων</string>
+
+    
+    <string name="verse_genre_dementia">Άνοια</string>
+    <string name="verse_genre_demons">Δαίμονες</string>
+    <string name="verse_genre_game">Παιχνίδι</string>
+    <string name="verse_genre_harem">Χαρέμι</string>
+    <string name="verse_genre_historical">Ιστορικό</string>
+    <string name="verse_genre_isekai">Ισέκαϊ</string>
+    <string name="verse_genre_josei">Τζοσέι</string>
+    <string name="verse_genre_magic">Μαγεία</string>
+    <string name="verse_genre_martial_arts">Πολεμικές τέχνες</string>
+    <string name="verse_genre_military">Στρατιωτικό</string>
+    <string name="verse_genre_parody">Παρωδία</string>
+    <string name="verse_genre_police">Αστυνομία</string>
+    <string name="verse_genre_samurai">Σαμουράι</string>
+    <string name="verse_genre_school_life">Σχολική ζωή</string>
+    <string name="verse_genre_seinen">Σέινεν</string>
+    <string name="verse_genre_shoujo">Σότζο</string>
+    <string name="verse_genre_shounen">Σόνεν</string>
+    <string name="verse_genre_space">Διάστημα</string>
+    <string name="verse_genre_super_power">Υπερδύναμη</string>
+    <string name="verse_genre_vampire">Βρικόλακας</string>
+    <string name="verse_search_genre_by_name">Αναζήτηση με όνομα</string>
+    <string name="verse_search_genre_chip">Είδος: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Αποθηκεύστε ένα αντίγραφο της βιβλιοθήκης και των ρυθμίσεών σας ή επαναφέρετε ένα.</string>
+    <string name="verse_backup_now">Δημιουργία αντιγράφου τώρα</string>
+    <string name="verse_backup_started">Ξεκίνησε η δημιουργία αντιγράφου</string>
+    <string name="verse_backup_last">Τελευταίο αντίγραφο: %1$s</string>
+    <string name="verse_backup_never">Δεν υπάρχει ακόμη αντίγραφο σε αυτό το τηλέφωνο.</string>
+    <string name="verse_advanced_data_subtitle">Πρόγραμμα αντιγράφων, προσωρινή μνήμη και εξαγωγή βιβλιοθήκης</string>
+    <string name="verse_downloads_delete_partial">Ορισμένες λήψεις δεν μπόρεσαν να διαγραφούν. Το %1$s είναι ακόμα στο τηλέφωνό σας.</string>
+    <string name="verse_downloads_location_app_folder">Φάκελος εφαρμογής Verse</string>
+    <string name="verse_library_identify_failed_soft">Δεν ήταν δυνατή η αναγνώριση — πατήστε για επανάληψη</string>
+    <string name="verse_profile_sign_in_unavailable">Η σύνδεση δεν είναι ακόμη διαθέσιμη σε αυτή την έκδοση. Όλα τα υπόλοιπα λειτουργούν χωρίς λογαριασμό.</string>
+    <string name="verse_theme_colors_on">Τα χρώματα Verse είναι ενεργά</string>
+    <string name="verse_theme_colors_off">Είναι ενεργά άλλα χρώματα. Επιλέξτε Φωτεινό, Σκούρο ή Σύστημα για να χρησιμοποιήσετε τα χρώματα Verse.</string>
+    <string name="verse_list_candidates_loading">Φόρτωση των τίτλων σας…</string>
+    <string name="verse_list_candidates_failed">Δεν ήταν δυνατή η φόρτωση των τίτλων σας.</string>
+
+    
+    <string name="verse_sources_all_off">Οι πηγές σας είναι απενεργοποιημένες. Μπορείτε να τις ενεργοποιήσετε ξανά στο Extensions.</string>
+    <string name="verse_sources_manage_extensions">Διαχείριση Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Βρείτε αυτόν τον τίτλο</string>
+    <string name="verse_manual_match_explain">Δεν μπορέσαμε να αντιστοιχίσουμε αυτόματα αυτόν τον τίτλο. Επιλέξτε τον σωστό:</string>
+    <string name="verse_manual_match_none">Κανένας από αυτούς</string>
+    <string name="verse_manual_match_no_results">Δεν βρήκαμε τίποτα για αυτόν τον τίτλο.</string>
+    <string name="verse_manual_match_failed">Δεν ήταν δυνατή η φόρτωση των αντιστοιχίσεων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="verse_manual_match_searching">Αναζήτηση…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Πληκτρολογήστε τον τίτλο στα αγγλικά ή romaji</string>
+    <string name="verse_manual_match_search_action">Αναζήτηση</string>
+
+    
+    <string name="verse_restore_sentence">Αυτό επαναφέρει τη βιβλιοθήκη, τις λίστες και τις ρυθμίσεις σας από το αρχείο αντιγράφου που επιλέξατε. Ό,τι υπάρχει τώρα σε αυτό το τηλέφωνο θα αντικατασταθεί από το περιεχόμενο του αρχείου.</string>
+    <string name="verse_restore_chosen_file">Αρχείο που επιλέξατε: %1$s</string>
+    <string name="verse_restore_unnamed_file">Αρχείο αντιγράφου</string>
+    <string name="verse_restore_checking">Έλεγχος αυτού του αρχείου…</string>
+    <string name="verse_restore_working">Επαναφορά του αντιγράφου σας… Αυτό μπορεί να πάρει λίγο χρόνο. Μπορείτε να φύγετε από αυτήν την οθόνη — το Verse θα σας ενημερώσει όταν ολοκληρωθεί.</string>
+    <string name="verse_restore_done">Η βιβλιοθήκη σας επέστρεψε. Οι ρυθμίσεις ταιριάζουν με το αρχείο, εκτός από τη ρύθμιση περιεχομένου σας, την οποία μια επαναφορά δεν αυξάνει ποτέ.</string>
+    <string name="verse_restore_failed">Η επαναφορά δεν ολοκληρώθηκε. Ελέγξτε τη βιβλιοθήκη σας και δοκιμάστε ξανά — ή επιλέξτε άλλο αρχείο αντιγράφου.</string>
+    <string name="verse_restore_invalid_file">Αυτό το αρχείο δεν μπόρεσε να διαβαστεί ως αντίγραφο του Verse. Επιλέξτε ένα αρχείο αντιγράφου που δημιουργήθηκε από το Verse και δοκιμάστε ξανά.</string>
+    <string name="verse_restore_missing_note">Ορισμένα πράγματα σε αυτό το αντίγραφο χρειάζονται πηγές ή λογαριασμούς που δεν είναι ακόμη έτοιμοι σε αυτό το τηλέφωνο. Μπορείτε να επαναφέρετε ούτως ή άλλως· αυτά τα μέρη ίσως δεν ανοίγουν μέχρι να τα προσθέσετε.</string>
+    <string name="verse_restore_pick_other">Επιλέξτε άλλο αρχείο</string>
+    <string name="verse_downloads_location_loading">Έλεγχος…</string>
+    <string name="verse_library_list_will_show">Θα εμφανιστεί όταν πατήσετε Τέλος</string>
+    <string name="verse_library_list_keep_hidden">Διατήρηση απόκρυψης</string>
+    <string name="verse_library_removed_count">Αφαιρέθηκαν %1$d τίτλοι από τη βιβλιοθήκη σας</string>
+
+    
+    <string name="verse_genre_yaoi">Γιάοι</string>
+    <string name="verse_genre_yuri">Γιούρι</string>
+    <string name="verse_genre_shounen_ai">Σόνεν άι</string>
+    <string name="verse_genre_shoujo_ai">Σότζο άι</string>
+    <string name="verse_search_clear_genre">Εκκαθάριση είδους</string>
+    <string name="verse_discover_sources_tier_hidden">Η ρύθμιση περιεχομένου σας κρύβει τις πηγές σας. Αλλάξτε την για να τις δείτε εδώ.</string>
+    <string name="verse_discover_change_content_setting">Αλλαγή ρύθμισης περιεχομένου</string>
+    <string name="verse_discover_sources_language_hidden">Η ρύθμιση γλώσσας σας κρύβει τις πηγές σας. Ενεργοποιήστε μια γλώσσα στις Πηγές για να τις δείτε εδώ.</string>
+
+    
+    <string name="verse_restore_waiting">Μια άλλη επαναφορά ολοκληρώνεται πρώτη. Η δική σας θα ξεκινήσει μόνη της. Μπορείτε να φύγετε από αυτή την οθόνη — το Verse θα την ξεκινήσει για εσάς.</string>
+    <string name="verse_restore_background">Η επαναφορά συνεχίζεται στο παρασκήνιο. Μπορείτε να φύγετε — η βιβλιοθήκη σας θα ενημερωθεί όταν ολοκληρωθεί.</string>
+    <string name="verse_library_selected_list_a11y">Η λίστα %1$s επιλέχθηκε. Πατήστε για να εμφανιστεί η κύρια λίστα σας.</string>
+    <string name="verse_library_titles_in_list">%1$s τίτλοι σε αυτή τη λίστα</string>
+    <string name="verse_library_titles_in_list_one">1 τίτλος σε αυτή τη λίστα</string>
+    <string name="verse_library_titles_all_lists">%1$s τίτλοι σε όλες τις λίστες</string>
+    <string name="verse_library_titles_all_lists_one">1 τίτλος σε όλες τις λίστες</string>
+
+    
+    <string name="verse_home_badge_unread">Μη αναγνωσμένα κεφάλαια και επεισόδια σε πηγές που μπορείτε να δείτε: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Αποθήκευση…</string>
+    <string name="verse_manual_match_confirm_failed">Δεν ήταν δυνατή η αποθήκευση αυτής της αντιστοίχισης. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+
+    
+    <string name="verse_download_nothing_new">Δεν υπάρχει τίποτα νέο για λήψη.</string>
+    <string name="verse_sources_extensions_off">Οι εγκατεστημένες πηγές σας είναι απενεργοποιημένες. Ενεργοποιήστε τις ξανά στα Extensions.</string>
+    <string name="verse_sources_only_local">Μέχρι στιγμής μόνο τα τοπικά σας αρχεία.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Η ρύθμιση περιεχομένου σας κρύβει αυτή την πηγή. Αλλάξτε την για να δείτε τους τίτλους της εδώ.</string>
+    <string name="verse_discover_trending_tier_hidden">Η ρύθμιση περιεχομένου σας κρύβει τους δημοφιλείς τίτλους. Αλλάξτε την για να τους δείτε εδώ.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Ολοκληρώθηκε. Εγκαταστάθηκαν %1$d πηγές. %2$d παραλείφθηκαν λόγω της ρύθμισης περιεχομένου σας.</string>
+    <string name="verse_download_done_skipped_failures">%2$d παραλείφθηκαν λόγω της ρύθμισης περιεχομένου σας. Εγκαταστάθηκαν %1$d, απέτυχαν %3$d. Δοκιμάστε ξανά παρακάτω.</string>
+    <string name="verse_download_stopped_skipped">Σταμάτησε. Εγκαταστάθηκαν %1$d πηγές. %2$d παραλείφθηκαν λόγω της ρύθμισης περιεχομένου σας.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Δεν υπάρχουν δημοφιλείς τίτλοι %1$s αυτή τη στιγμή.</string>
+    <string name="verse_search_locals_only_tier_hidden">Αυτή τη στιγμή μπορούν να αναζητηθούν μόνο τα τοπικά σας αρχεία. Οι άλλες πηγές σας είναι κρυμμένες από τη ρύθμιση περιεχομένου σας.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Η ρύθμιση περιεχομένου σας κρύβει αυτόν τον τίτλο. Αλλάξτε την για να δείτε περισσότερα γι\' αυτόν εδώ.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Η επαναφορά ακυρώθηκε πριν ολοκληρωθεί.</string>
+    <string name="verse_restore_foreign_running">Μια επαναφορά εκτελείται ήδη. Όταν ολοκληρωθεί, μπορείτε να επαναφέρετε αυτό το αρχείο.</string>
+    <string name="verse_library_tier_hidden_count">%1$d τίτλοι είναι κρυμμένοι από τη ρύθμιση περιεχομένου σας</string>
+    <string name="verse_library_tier_hidden_one">1 τίτλος είναι κρυμμένος από τη ρύθμιση περιεχομένου σας</string>
+    <string name="verse_library_list_hidden_search">Δεν υπάρχουν αντιστοιχίες σε αυτή τη λίστα. Οι αντιστοιχίες σας είναι στις άλλες λίστες σας.</string>
+    <string name="verse_library_list_hidden_filter">Το φίλτρο τύπου σας κρύβει αυτή τη λίστα.</string>
+    <string name="verse_library_search_type_hidden">Το φίλτρο τύπου σας κρύβει τις αντιστοιχίες σας.</string>
+    <string name="verse_library_see_your_titles">Δείτε τους τίτλους σας</string>
+    <string name="verse_tier_auth_failed">Αυτό δεν πέρασε. Η ρύθμιση περιεχομένου σας δεν άλλαξε.</string>
+    <string name="verse_profile_avatar_too_large">Αυτή η εικόνα είναι πολύ μεγάλη. Επιλέξτε μια μικρότερη.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Περισσότερες επιλογές για %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Δεν υπάρχουν αποτελέσματα στις εμφανείς λίστες σας. Τα αποτελέσματά σας είναι στις κρυμμένες λίστες σας.</string>
+    <string name="verse_library_type_hidden_lists">Δεν υπάρχουν τίτλοι αυτού του είδους στις εμφανείς λίστες σας. Οι δικοί σας είναι στις κρυμμένες λίστες σας.</string>
+    <string name="verse_library_titles_hidden_lists">Οι τίτλοι σας είναι στις κρυμμένες λίστες σας.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Κρυμμένος τίτλος</string>
+    <string name="verse_list_add_check_failed">Δεν ήταν δυνατός ο έλεγχος αυτού του τίτλου τώρα. Δοκίμασε ξανά σε λίγο.</string>
+    <string name="verse_downloads_delete_still_working">Οι λήψεις διαγράφονται ακόμη. Αυτό μπορεί να πάρει λίγη ώρα.</string>
+    <string name="verse_downloads_deleting_hide">Απόκρυψη</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Δεν υπάρχουν αποτελέσματα για «%1$s» στα τοπικά σας αρχεία. Προσθέστε πηγές για να αναζητήσετε περισσότερα.</string>
+    <string name="verse_work_tier_unchecked">Αυτός ο τίτλος δεν έχει ελεγχθεί ακόμη, οπότε παραμένει κρυμμένος προς το παρόν. Δοκιμάστε ξανά ή αλλάξτε τη ρύθμιση περιεχομένου για να τον δείτε.</string>
+    <string name="verse_list_add_hidden_by_tier">Αυτός ο τίτλος είναι κρυμμένος από τη ρύθμιση περιεχομένου σου, οπότε δεν προστέθηκε.</string>
+    <string name="verse_download_run_error">Κάτι πήγε στραβά, οπότε η λήψη σταμάτησε νωρίς. Εγκαταστάθηκαν %1$d πηγές. Δοκιμάστε ξανά παρακάτω.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Αυτή τη στιγμή μπορούν να αναζητηθούν μόνο τα τοπικά σας αρχεία. Οι πηγές σου είναι απενεργοποιημένες.</string>
+    <string name="verse_search_locals_only_language_hidden">Αυτή τη στιγμή μπορούν να αναζητηθούν μόνο τα τοπικά σας αρχεία. Η ρύθμιση γλώσσας σας κρύβει τις πηγές σας.</string>
+    <string name="verse_work_tier_checking">Γίνεται έλεγχος αυτού του τίτλου…</string>
+    <string name="verse_work_tier_unchecked_no_match">Αυτός ο τίτλος δεν έχει ελεγχθεί ακόμη, οπότε παραμένει κρυμμένος προς το παρόν. Βρείτε τον σωστό τίτλο για να τον ελέγξετε ή αλλάξτε τη ρύθμιση περιεχομένου για να τον δείτε.</string>
+    <string name="verse_profile_list_more_title_one">1 ακόμη τίτλος</string>
+    <string name="verse_profile_list_more_titles">%1$d ακόμη τίτλοι</string>
+    <string name="verse_language_results_count">Γλώσσες: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Η ρύθμιση περιεχομένου σας δεν μπόρεσε να επαναφερθεί, οπότε παραμένει όπως ήταν. Όλα τα υπόλοιπα επέστρεψαν.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Έλεγχος 1 τίτλου…</string>
+    <string name="verse_profile_list_checking_count">Έλεγχος %1$d τίτλων…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Δεν ήταν δυνατή η φόρτωση των αξιολογήσεων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Βρέθηκε στο %1$s — ανοίξτε το από τα αποτελέσματα παρακάτω</string>
 </resources>

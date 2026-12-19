@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="manga">Вулавӑшри хайлавсем</string>
     <string name="used_cache">Усӑ курнӑ: %1$s</string>
@@ -607,21 +607,15 @@
     <string name="onboarding_permission_analytics">Тӗпчевлеме ирӗк</string>
     <string name="action_add_anyway">Пур пӗрех хуш</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW аниме ҫӑлкуҫӗсене кӑтарт</string>
-    <string name="pref_manga_content_tier">Манга содержани шайӗ</string>
-    <string name="pref_manga_content_tier_safe_only">Хӑрушсӑр ҫеҫ</string>
-    <string name="pref_manga_content_tier_safe_mixed">Хӑрушсӑр + хутӑш</string>
+    
+    <string name="pref_manga_content_tier">Контент шайĕ</string>
+    <string name="pref_manga_content_tier_safe_only">18+ пытар</string>
     <string name="pref_manga_content_tier_all">Пурте, NSFW та (18+)</string>
     <string name="unified_search_title">Пӗрлештернӗ шырав</string>
     <string name="unified_search_hint">Пур ҫӑлкуҫӳнче шыра…</string>
     <string name="unified_search_tab_all">Пурте</string>
-    <string name="unified_search_tab_arabic">Араб ҫӑлкуҫӗсем</string>
-    <string name="unified_search_tab_english">Акӑлчан ҫӑлкуҫӗсем</string>
     <string name="unified_search_show_more">Ытларах кӑтарт</string>
     <string name="unified_search_exact_match">Шӑп пӗрпек</string>
-    <string name="unified_search_source_error">Ку ҫӑлкуҫра шырама май пулмарӗ</string>
-    <string name="unified_search_no_sources">Халлӗхе пӗр ҫӑлкуҫ та вырнаҫтарман</string>
     <string name="work_type_anime">Аниме</string>
     <string name="work_type_manga">Манга</string>
     <string name="work_type_manhwa">Манхва</string>
@@ -642,10 +636,7 @@
     <string name="work_relation_summary">Кӗске содержани</string>
     <string name="work_relation_other">Ҫыхӑннӑ</string>
     <string name="verse_profile">Профиль</string>
-    <string name="verse_profile_signed_out_title">Санӑн Verse профилӳ</string>
-    <string name="verse_profile_signed_out_summary">Кӗр, вулавӑшӑна тата вулав малалӑхна хатӗрсем хушшинче синхронла, хайлавсене хакла, уҫӑ списоксем ту тата ытти вулакансене йӗрле. Аккаунт ҫук чухне те приложени тулли усӑ курма пулать.</string>
     <string name="verse_sign_in_google">Google урлӑ кӗр</string>
-    <string name="verse_sign_in_coming_soon">Кӗрӳ кӗҫех пулать</string>
     <string name="verse_sign_out">Тух</string>
     <string name="verse_delete_account">Аккаунта катерт</string>
     <string name="verse_delete_account_confirm">Verse аккаунтна тата синхронланӑ пур даннӑйсене катертмелле-и? Ӑна каялла тавӑрма ҫук. Ку хатӗрти вырӑнти вулавӑшу тӗкӗнмесӗрех юлать.</string>
@@ -658,16 +649,10 @@
     <string name="verse_bio">Ман ҫинчен</string>
     <string name="verse_edit_profile">Профиле улӑштар</string>
     <string name="verse_change_avatar">Аватара улӑштар</string>
-    <string name="verse_privacy_note">Синхронлани вулавӑш ҫырӑвӗсене тата вулав/пӑхӑв малалӑхна, хаклавӳсене тата списокӳсене, профилӳне упрать. Тухнӑ чухне нимӗн те тиенмест. Аккаунтна катертни пурне те сервертан илсе пӑрахать.</string>
-    <string name="verse_stats_works">Хайлавсем</string>
-    <string name="verse_stats_completed">Вӗҫленӗ</string>
     <string name="verse_followers">Йӗрлекенсем</string>
     <string name="verse_following">Йӗрленисем</string>
     <string name="verse_follow">Йӗрле</string>
     <string name="verse_unfollow">Йӗрлеме пӑрах</string>
-    <string name="verse_find_people">Ҫынсене туп</string>
-    <string name="verse_username_search_hint">Усӑ куракан ячӗ тӑрӑх шыра</string>
-    <string name="verse_user_not_found">Усӑ куракана тупмарӗҫ</string>
     <string name="verse_my_lists">Манӑн списоксем</string>
     <string name="verse_no_lists_yet">Халлӗхе список ҫук</string>
     <string name="verse_create_list">Список ту</string>
@@ -677,8 +662,6 @@
     <string name="verse_add_to_list">Списка хуш</string>
     <string name="verse_added_to_list">Списка хушнӑ</string>
     <string name="verse_ratings">Хаклавсем</string>
-    <string name="verse_rate_this">Ку хайлава хакла</string>
-    <string name="verse_rating_average">%2$d Verse хаклавӗнчен %1$s вӑтам</string>
     <string name="verse_rating_anilist">AniList вӑтамӗ: %s</string>
     <string name="verse_reaction_love">Юрататӑп</string>
     <string name="verse_reaction_like">Килӗшет</string>
@@ -692,37 +675,16 @@
     <string name="verse_sync_failed">Синхронлани пулмарӗ, тепӗр хут тӑрӑшӗ</string>
     <string name="verse_generic_error">Мӗн те пулин йӑнӑш пулчӗ. Тархасшӑн тепӗр хут тӑрӑш.</string>
     <string name="communityStores.title">Пӗрлӗх лавккисем</string>
-    <string name="communityStores.settingsSubtitle">Хӑвӑх уҫакан виҫҫӗмӗш енӗн ырӑллӑ репозиторисем</string>
-    <string name="communityStores.intro">Verse хӑрушсӑр тата законлӑ лавккасем ҫеҫ уҫӑлла килет. Аялти пӗрлӗх лавккисем — виҫҫӗмӗш енӗн репозиторисем: «Уҫ» пусмасан нимӗн те хушӑнмасть, Verse вӗсен содержанине вырнаҫтармасть те ырламасть те.</string>
     <string name="communityStores.sectionAnime">Аниме</string>
     <string name="communityStores.sectionManga">Манга, манхва тата маньхуа</string>
-    <string name="communityStores.enableAll">Пурне те уҫ</string>
-    <string name="communityStores.enable">Уҫ</string>
-    <string name="communityStores.enabled">Уҫӑ</string>
     <string name="communityStores.languages">Чӗлхесем: %1$s</string>
     <string name="communityStores.arabicVerified">Араб ҫӑлкуҫӗсем пур</string>
     <string name="communityStores.origin">Ҫӑлкуҫ: %1$s</string>
     <string name="communityStores.fingerprint">Алӑ пусӑ ҫӑраҫҫи: %1$s</string>
-    <string name="communityStores.tierSafe">Хӑрушсӑр</string>
-    <string name="communityStores.tierMixed">Хутӑш</string>
-    <string name="communityStores.tierMixed18">Хутӑш +18</string>
     <string name="communityStores.thirdPartyWarning">Виҫҫӗмӗш енӗн репозиторийӗ, хӑв суйласа хушнӑ. Verse унӑн содержанине вырнаҫтармасть те ырламасть те.</string>
     <string name="communityStores.selfHostedNote">Хӑвӑх тытни: ку хӑвӑх ӗҫлеттерекен серверпа вулавӑшпа ҫыхӑнать. Уҫӑ каталог ҫук.</string>
     <string name="communityStores.upgradeNote">Ку лавкка хальхи лавкка форматне усӑ курать. Унӑн хушӑвӗсем тӳрӗх вырнаҫаҫҫӗ те ӗҫлеҫҫӗ.</string>
     <string name="communityStores.openMangaRepos">Манга хушӑв лавккисене уҫ</string>
-    <string name="communityStores.enableAllDialogTitle">Пур пӗрлӗх лавккисене уҫмалла-и?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Ку аялти кашни аниме пӗрлӗх лавккине хӑв суйласа виҫҫӗмӗш енӗн репозиторийӗ пек хушать.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Ку аялти кашни манга пӗрлӗх лавккине хӑв суйласа виҫҫӗмӗш енӗн репозиторийӗ пек хушать.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Ҫитӗннӗсен (+18) ҫӑлкуҫӗсем «Пӑхӑв» ӗнерӳсенче NSFW ҫӑлкуҫӗсен суйлавне уҫмасан пытанса юлаҫҫӗ.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse виҫҫӗмӗш енӗн содержанийӗ, пурлӑхӗ е хӑрушсӑрлӑхӗшӗн яваплӑ мар. Кирек хӑш лавккана кирек хӑҫан та илсе пӑрахма пултаратӑн.</string>
-    <string name="communityStores.enableAllConfirm">Пурне те уҫ</string>
-    <string name="communityStores.summaryTitle">Пӗрлӗх лавккисем</string>
-    <string name="communityStores.summarySuccess">%1$s — уҫӑ</string>
-    <string name="communityStores.summaryFailed">%1$s — хушма май пулмарӗ</string>
-    <string name="communityStores.errorNetwork">Хушма май пулмарӗ: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Хушма май пулмарӗ: репозиторие тӗрӗслеме май пулмарӗ.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Хушма май пулмарӗ: урӑх репозитори ку алӑ пусӑ ҫӑраҫҫипе ӗнтӗ усӑ курать.</string>
-    <string name="communityStores.errorNeedsUpgrade">Хушма май пулмарӗ: ку лавккана тӗрӗслеме май пулмарӗ.</string>
     <string name="communityStores.descGeneric">Виҫҫӗмӗш енӗн хушӑв репозиторийӗ.</string>
     <string name="communityStores.descYuzonoAnime">Чи пысӑк аниме каталогӗ, араб ҫӑлкуҫӗсен чи вӑйлӑ сӑнавӗ тата акӑлчанпа тӗнче ҫӑлкуҫӗсем.</string>
     <string name="communityStores.descSecozzi">Хӑвӑн Jellyfin, Stremio е Torbox вулавӑшӳнчен пӑх. Вӑл хӑвӑх вырнаҫтаракан медиана ҫеҫ панӑран малтан уҫӑ.</string>
@@ -741,91 +703,39 @@
     <string name="verse_update_now">Халь ҫӗнет</string>
     <string name="verse_update_later">Кайран</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse çинчен</string>
-    <string name="about_verse_disclaimer">Verse — эсир хушакан çăлкуçсем валли вулавçă тата выляткăч. Verse нимĕн те усрамасть, вырнаçтармасть тата сармасть — сирĕн библиотекар, сирĕн çăлкуçсем.</string>
     <string name="browse_clear_filters">Фильтрсене тасат</string>
-    <string name="browse_empty_results_hint">Кунта фильтрсене тивĕçтерекен нимĕн те çук. Вĕсене тасатăр е пур çăлкуçсенче шырар.</string>
-    <string name="browse_from_source">%1$s çăлкуçран</string>
     <string name="browse_genre_all">Пур жанрсем</string>
-    <string name="browse_listing_latest">Чи çĕнисем</string>
     <string name="browse_listing_popular">Популярлă</string>
-    <string name="browse_no_sources_message">Verse эсир хушнă çăлкуçсенчен вулать. Пăхма пуçлама пĕрремĕш çăлкуça хушăр.</string>
-    <string name="browse_no_sources_title">Халĕ çăлкуçсем çук</string>
-    <string name="browse_results_count">%1$s результат</string>
-    <string name="browse_search_all_sources">Пур çăлкуçсенче шыра</string>
-    <string name="browse_source_error_title">Ку çăлкуça тиеме пулмарĕ</string>
     <string name="ext_add_store_and_trust">Магазина хуш тата шан</string>
     <string name="ext_add_store_named_and_trust">%1$s хуш тата шан</string>
     <string name="ext_counts_available">%1$s пур</string>
     <string name="ext_counts_hidden_content">%1$s содержани фильтрĕ пытарчĕ</string>
     <string name="ext_counts_hidden_language">%1$s чĕлхе тăрăх пытарнă</string>
     <string name="ext_no_stores_message">Анлăлатăвсен магазинисем халĕ хушман, çавăнпа лартма нимĕн те çук. Анлăлатăвсене курма магазин хушăр.</string>
-    <string name="home_because_section">Эсир вуланăран</string>
-    <string name="home_because_subtitle">Библиотекар тăрăх AniList метаданнăйĕсенчен сĕнÿсем</string>
     <string name="home_because_title">Эсир %1$s вуланăран</string>
-    <string name="home_browse_all">Пур çăлкуçсене пăх</string>
     <string name="home_continue_title">Малалла</string>
-    <string name="home_customize">Тĕп страницăна майла</string>
     <string name="home_empty_add_sources">Çăлкуçсем хуш</string>
-    <string name="home_empty_browse">Пăх</string>
-    <string name="home_empty_message">Verse кунта библиотекарпа çăлкуçсене кăтартать. Вулама тата пăхма пуçлама çăлкуçсем хушăр.</string>
     <string name="home_empty_title">Сирĕн Verse пушă</string>
     <string name="home_hero_continue">Малалла</string>
     <string name="home_hero_details">Тĕплĕнрех</string>
-    <string name="home_hero_read">Вула</string>
-    <string name="home_new_chapters_subtitle">Библиотекăран, юлашки 7 кунта</string>
     <string name="home_new_chapters_title">Çĕнĕ пайсем тата серисем</string>
     <string name="home_popular_on_source">%1$s çинче популярлă</string>
-    <string name="home_popular_section">Çăлкуçсенче популярлă</string>
-    <string name="home_popular_source_note">Сирĕн çăлкуçран тÿрремĕн — Verse нимĕн те усрамасть</string>
-    <string name="home_search_hint">Çăлкуçсенче шыра</string>
-    <string name="home_section_hidden">Пытарнă</string>
-    <string name="home_section_hide">Пытар</string>
-    <string name="home_section_pin">Çÿле çирĕплет</string>
-    <string name="home_section_pinned">Çирĕплетнĕ</string>
-    <string name="home_section_visible">Кăтартать</string>
     <string name="home_see_all">Пурне те кур</string>
-    <string name="home_setup_choose">Магазинсем суйла</string>
-    <string name="home_setup_enable_anime">Пур аниме магазинĕсене çут</string>
-    <string name="home_setup_enable_manga">Пур манга магазинĕсене çут</string>
-    <string name="home_setup_message">Verse нимĕн те усрамасть — эсир хушнă çăлкуçсенчен вулать тата вылятать. Çÿлĕксене тултарма пĕрлĕх магазинĕсене çутăр е хăвăрăннисене суйлăр.</string>
-    <string name="home_setup_title">Çăлкуçсене хушăр</string>
-    <string name="home_tier_chip">Содержани: %1$s</string>
-    <string name="home_tier_dialog_message">Verse содержани шайне тивĕçтерекен анлăлатăвсене çеç кăтартать. Ăна чакарни тÿрремĕн ĕçлет; ÿстерни Пăху настройкăсенче çирĕплетме ыйтать.</string>
-    <string name="home_top_ten_title">Паянхи Топ 10</string>
-    <string name="home_trending_source_note">AniList метаданнăйĕсенчен тренд информацийĕ — çăлкуçсенче тупма пусăр</string>
     <string name="home_trending_title">Халь трендра</string>
     <string name="label_home">Тĕп страница</string>
-    <string name="library_category_empty">Ку категорире халĕ нимĕн те çук. Пăхуран е Тĕп страницăран ятсем хушăр.</string>
-    <string name="library_empty_browse_sources">Çăлкуçсем хуш</string>
-    <string name="library_empty_discover">Уç</string>
-    <string name="library_empty_message">Çăлкуçсенчен упранă ятсем кунта пулĕç — манга, манхва тата аниме пĕрле.</string>
-    <string name="library_empty_title">Библиотекар пушă</string>
     <string name="library_filter_all">Пурте</string>
-    <string name="library_progress_count">%2$s çинчен %1$s</string>
-    <string name="library_remove_confirmation">Суйланă ятсене библиотекăран кăларас-и? Вулав историйĕ юлать.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Ÿссе пыракан</string>
     <string name="sort_direction_descending">Чакса пыракан</string>
     <string name="sources_add_extensions">Анлăлатăвсем хуш</string>
     <string name="sources_anime_extensions">Аниме анлăлатăвĕсем</string>
-    <string name="sources_anime_stores">Аниме анлăлатăв магазинĕсем</string>
-    <string name="sources_community_stores_subtitle">Эсир хута яракан виççĕмĕш ен магазинĕсем</string>
     <string name="sources_disable_source">Çăлкуça сÿнтер</string>
-    <string name="sources_intro">Verse нимĕн те усрамасть — кунти пурте эсир хушнă çăлкуçсенчен килет. Анлăлатăвсене лартăр, унтан Пăхура вĕсенчен вулăр тата пăхăр.</string>
-    <string name="sources_manage_stores_subtitle">Анлăлатăвсем лартакан репозиторийсем</string>
     <string name="sources_manga_extensions">Манга тата манхва анлăлатăвĕсем</string>
-    <string name="sources_manga_stores">Манга анлăлатăв магазинĕсем</string>
-    <string name="sources_more_subtitle">Çăлкуçсем, анлăлатăвсем тата магазинсем</string>
-    <string name="sources_my_sources">Манăн çăлкуçсем</string>
     <string name="sources_none_installed">Халĕ çăлкуçсем лартман. Аялта анлăлатăв хушăр, унăн çăлкуçĕсем тÿрремĕн кунта курăнĕç.</string>
     <string name="sources_open_source">Çăлкуça уç</string>
     <string name="sources_search_hint">Çăлкуçсенче шыра</string>
-    <string name="sources_stores">Магазинсем</string>
-    <string name="sources_tier_subtitle">Хăш анлăлатăвсем курăннине тытса тăрать</string>
-    <string name="sources_title">Çăлкуçсем тата анлăлатăвсем</string>
-    <string name="sources_untrusted_count">%1$s шанăçсăр</string>
     <string name="sources_updates_count">%1$s çĕнетÿ</string>
     <string name="store_fetch_failed_title">Хăш-пĕр магазинсене çитеймерĕмĕр</string>
     <string name="store_match_banner_message">Ку анлăлатăвсене эсир халĕ хушман магазин алă пуснă. Магазина хушăр, вĕсем шанăçлă пулĕç.</string>
@@ -838,6 +748,577 @@
     <string name="updates_filter_yesterday">Ĕнер</string>
     <string name="work_find_in_sources">Çăлкуçсенче туп</string>
     <string name="work_franchise_order">Пăху / вулав йĕрки</string>
-    <string name="work_metadata_source_note">Тĕплĕхсем тата ÿкерчĕк информацийĕ AniList метаданнăйĕсенчен. Verse нимĕн те усрамасть — вулав тата пăху çăлкуçсенче пулать.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Тӗп страницӑна тиеме пулмарӗ. Ҫыхӑнӑва тӗрӗслӗр те тепӗр хут тӑрӑшӑр.</string>
+    <string name="verse_home_featured_page">Суйлани %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">Уçăр</string>
+    <string name="verse_discover_trending">Халĕ популярлă</string>
+    <string name="verse_discover_no_sources">Вулама тата пăхма пуçлама çăлкуç хушăр.</string>
+    <string name="verse_discover_no_results">Сирĕн фильтрсемпе нимĕн те килĕшмерĕ.</string>
+    <string name="verse_discover_search_prompt">Хăвăр çăлкуçсенче аниме, манга тата манхва шырар.</string>
+    <string name="verse_discover_no_match">«%1$s» валли результат çук.</string>
+    <string name="verse_discover_search_no_sources">Малтан çăлкуç хушăр, унтан кунта шырар.</string>
+    <string name="verse_discover_clear_search">Шырав тасатăр</string>
+    <string name="verse_discover_trending_error">Популярлă халĕ тиеме пулмарĕ.</string>
+
+    
+    <string name="verse_work_about">Ҫинчен</string>
+    <string name="verse_work_read_more">Ытларах вула</string>
+    <string name="verse_work_read_less">Сахалрах вула</string>
+    <string name="verse_work_no_description">Халлӗхе ҫырса кӑтартни ҫук.</string>
+    <string name="verse_work_details">Тӗплӗнрех</string>
+    <string name="verse_work_more">Ытларах</string>
+    <string name="verse_work_load_error">Ку ят валли хушма детальсене тиеме пулмарӗ.</string>
+    <string name="verse_work_start_reading">Вулама пуҫла</string>
+    <string name="verse_work_continue_reading">Малалла · %1$s сыпӑк</string>
+    <string name="verse_work_read_from_start">Пуҫламӑшӗнчен вула</string>
+    <string name="verse_work_start_watching">Пӑхма пуҫла</string>
+    <string name="verse_work_continue_watching">Малалла · %1$s сери</string>
+    <string name="verse_work_continue_watching_plain">Пӑхма малалла</string>
+    <string name="verse_work_watch_from_start">Пуҫламӑшӗнчен пӑх</string>
+    <string name="verse_work_tracking">Йӗрлесе пыни</string>
+    <string name="verse_work_copy_link">Ссылкӑна копиле</string>
+    <string name="verse_work_source_settings">Ҫӑлкуҫ кӑтартӑвӗсем</string>
+    <string name="verse_work_sort_newest">Малтан ҫӗнисем</string>
+    <string name="verse_work_sort_oldest">Малтан киввисем</string>
+    <string name="verse_work_no_chapters">Сыпӑксем халлӗхе ҫук.</string>
+    <string name="verse_work_no_episodes">Серисем халлӗхе ҫук.</string>
+    <string name="verse_work_no_seasons">Сезонсем халлӗхе ҫук.</string>
+    <string name="verse_work_read_state">Вуланӑ</string>
+    <string name="verse_work_watched_state">Пӑхнӑ</string>
+    <string name="verse_work_next">Тепӗр</string>
+    <string name="verse_work_downloaded">Тискерленӗ</string>
+    <string name="verse_work_downloading">Тискерлет</string>
+    <string name="verse_work_sign_in">Кӗр</string>
+    <string name="verse_work_sign_in_prompt">Ку ята хаклама тата хӑвӑн списоксене упрама кӗр.</string>
+    <string name="verse_work_your_rating">Сирӗн хак</string>
+    <string name="verse_work_your_reaction">Сирӗн реакци</string>
+    <string name="verse_work_be_first">Ку ята пӗрремӗш хаклӑр.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d хак</string>
+    <string name="verse_work_average_rating">Вӑтам хак</string>
+    <string name="verse_work_find_hint">Ку ята хӑвӑн ҫӑлкуҫсенче шыра.</string>
+    <string name="verse_work_also_known_as">Урӑх ят</string>
+    <string name="verse_work_format">Формат</string>
+    <string name="verse_work_year">Ҫул</string>
+    <string name="verse_work_next_update">Тепӗр ҫӗнетӳ</string>
+    <string name="verse_work_related_on_source">Ку ҫӑлкуҫра ҫыхӑннӑ</string>
+    <string name="verse_work_type">Тӗс</string>
+    <string name="verse_work_source">Ҫӑлкуҫ</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Ку списокра халлӗхе нимӗн те ҫук.</string>
+    <string name="verse_library_category_main">Тӗп</string>
+    <string name="verse_library_clear_search">Шырава тасат</string>
+    <string name="verse_library_discover_titles">Ятсене туп</string>
+    <string name="verse_library_done">Хатер</string>
+    <string name="verse_library_empty_sentence">Эсир упракан ятсем кунта пуранӗҫ.</string>
+    <string name="verse_library_more_options">Ытти вариантсем</string>
+    <string name="verse_library_no_results_sentence">Сирӗн шыравпа нимӗн те килӗшмест.</string>
+    <string name="verse_library_random_title">Ӑнсӑрт ята уҫ</string>
+    <string name="verse_library_remove">Кӑларса пӑрах</string>
+    <string name="verse_library_search_hint">Хӑвӑр вулавӑшра шырар</string>
+    <string name="verse_library_selected_count">%1$s суйланӑ</string>
+    <string name="verse_profile_about_anilist_credit">Ятсен ҫинчен тӗплӗнрех тата ӳкерчӗксем ҫинчен информаци AniList-ран килет.</string>
+    <string name="verse_profile_account">Аккаунт</string>
+    <string name="verse_profile_following_empty">Эсир вулакансене йӗрлеме тытӑнсан, вӗсем кунта курӑнӗҫ.</string>
+    <string name="verse_profile_following_title">Эсир йӗрлекен ҫынсем</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Сирӗн даннӑйсем</string>
+    <string name="verse_profile_group_your_app">Сирӗн приложени</string>
+    <string name="verse_profile_no_followers_sentence">Халлӗхе йӗрлекенсем ҫук.</string>
+    <string name="verse_profile_no_following_sentence">Эсир халлӗхе никама та йӗрлеместӗр.</string>
+    <string name="verse_profile_no_lists_sentence">Сирӗн халлӗхе списоксем ҫук.</string>
+    <string name="verse_profile_replay_tour">Экскурсие тепӗр хут кӑтарт</string>
+    <string name="verse_profile_retry">Тепӗр хут тӑрӑш</string>
+    <string name="verse_profile_sign_in_sentence">Вулавӑша синхронизацилеме тата вулакансене йӗрлеме кӗрӗр.</string>
+    <string name="verse_profile_sources">Ҫӑлкуҫсем</string>
+    <string name="verse_profile_stats_chapters">Вуланӑ сыпӑксем</string>
+    <string name="verse_profile_stats_episodes">Пӑхнӑ серисем</string>
+    <string name="verse_profile_stats_titles">Йӗрлекен ятсем</string>
+    <string name="verse_profile_updates">Ҫӗнетӳсем</string>
+    <string name="verse_profile_user_not_found_sentence">Эпир ку вулакана тупаймарӑмӑр.</string>
+    <string name="verse_profile_group_help">Пулашу тата ҫинчен</string>
+    <string name="verse_profile_advanced">Анлӑрах</string>
+    <string name="verse_profile_advanced_subtitle">Вулакан, плеер тата ытти те</string>
+    <string name="verse_profile_content_tier_message">18+ пытару 18+ ятсемпе аслисем валли ҫӑлкуҫсене пытарать. Хутӑш ҫӑлкуҫсем курӑнаҫҫӗ. Пурне те кӑтартма хатӗрӗн ҫирӗплетӗвӗ кирлӗ.</string>
+
+    
+    <string name="verse_first_run_title">Чӗлхӗре суйла</string>
+    <string name="verse_first_run_subtitle">Кайран ӑна Настройкисенче улӑштарма пулать.</string>
+    <string name="verse_first_run_continue">Малалла</string>
+    <string name="verse_tour_home">Ку сан тӗп страници. Кунта ҫӗнӗ тата паллӑ ятсем курӑнаҫҫӗ.</string>
+    <string name="verse_tour_browse">Кунта аниме, манга тата манхва туп.</string>
+    <string name="verse_tour_library">Эсӗ йӗрлекен пурте кунта.</string>
+    <string name="verse_tour_done_title">Эсӗ хатӗр!</string>
+    <string name="verse_tour_done">Verse-пӑ килен. Ҫӑлкуҫусене уҫласа пусла.</string>
+    <string name="verse_tour_next">Малалла</string>
+    <string name="verse_tour_skip">Тура сиктер</string>
+    <string name="verse_tour_finish">Ҫӑлкуҫсене ил</string>
+    <string name="verse_download_all_sources">Пур ҫӑлкуҫсене те уҫла</string>
+    <string name="verse_download_all_subtitle">Пӗр пуснипе ҫӑлкуҫсем хушать. Аялта хӑвӑрӑннисене те суйлама пултаратӑр.</string>
+    <string name="verse_downloading_sources">Ҫӑлкуҫсене уҫлать…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Пулчӗ. %1$d ҫӑлкуҫ лартнӑ.</string>
+    <string name="verse_download_done_failures">%1$d лартрӗҫ, %2$d лартаймарӗҫ. Аялта тепӗр хут тӑрӑшӑр.</string>
+    <string name="verse_source_install">Ларт</string>
+    <string name="verse_source_installing">Лартать…</string>
+    <string name="verse_source_installed">Лартнӑ</string>
+    <string name="verse_details">Тӗплӗн</string>
+    <string name="verse_hide_details">Тӗплӗнхӗ пыта</string>
+    <string name="verse_stores_intro_short">Унӑн ҫӑлкуҫӗсене хушма магазин суйла.</string>
+    <string name="verse_store_short_yuzono">Арабла, акӑлчанла тата ыттипе аниме</string>
+    <string name="verse_store_short_secozzi">Санӑн Jellyfin е Stremio библиотеку</string>
+    <string name="verse_store_short_salmanbappi">Нумай чӗлхепе аниме ҫӑлкуҫӗсем</string>
+    <string name="verse_store_short_project_nox">Ытти аниме ҫӑлкуҫӗсем</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime резерв копийĕ</string>
+    <string name="verse_store_short_keiyoushi">Манга тата манхва нумай чӗлхепе</string>
+    <string name="verse_store_short_bilalmesk">Арабла тата акӑлчанла манга тата манхва</string>
+    <string name="verse_store_short_kavita">Санӑн Kavita серверу</string>
+    <string name="verse_store_short_mhrepo">Нумай чӗлхепе манга ҫӑлкуҫӗсем</string>
+    <string name="verse_store_short_nyora">Ытти манга ҫӑлкуҫӗсем</string>
+    <string name="verse_store_short_generic">Библиотеку валли ҫӑлкуҫсем</string>
+    <string name="verse_sources_all_installed">Пур ҫӑлкуҫсем те лартнӑ.</string>
+    <string name="verse_store_install_failed">Лартма пулмарӗ. Тепӗр хут тӑрӑшма пус.</string>
+    <string name="verse_sources_title">Ҫӑлкуҫсем</string>
+    <string name="verse_sources_preparing">Хатӗрленет…</string>
+    <string name="verse_sources_choose_extensions">Хушӑмсем суйласа илӗр</string>
+    <string name="verse_sources_installed_count">%2$d-ран %1$d лартнӑ</string>
+    <string name="verse_sources_load_failed">Ҫӑлкуҫсене тиеме пулмарӗ. Ҫыхӑнӑва тӗрӗслӗр те татах тӑрӑшӑр.</string>
+    <string name="verse_tour_start_reading">Вулама пуҫлаӑр</string>
+    <string name="verse_tour_step_progress">%2$d-ран %1$d</string>
+    <string name="verse_guide_title">Пуҫлани</string>
+    <string name="verse_guide_subtitle">Темиҫе суйласа илмелли утӑм. Пурне те кайран Настройкасенче улӑштарма пулать.</string>
+
+    
+    <string name="verse_home_empty_message">Ҫӑлкуҫ хушӑр тата сирӗн историсем кунта курӑнӗҫ.</string>
+    <string name="verse_home_progress_chapters">%2$s сыпӑкран %1$s</string>
+    <string name="verse_home_progress_episodes">%2$s серирен %1$s</string>
+    <string name="verse_discover_sources">Çăлкуçсем</string>
+    <string name="verse_discover_no_genre_in_source">%2$s-ра %1$s ячĕсем халĕ çук.</string>
+    <string name="verse_discover_section_empty">Кунта халĕ нимĕн те çук.</string>
+    <string name="verse_discover_nothing_loaded">Халь нимĕн те тиейеймерĕç.</string>
+    <string name="verse_discover_offline_banner">Нимĕн те тиейеймерĕç. Çыхăнăва тĕрĕслĕр те тепĕр хут тăвăр.</string>
+    <string name="verse_discover_see_all_trending">Пур трендсене пăх</string>
+    <string name="verse_discover_show_less">Сахалрах кăтарт</string>
+    <string name="verse_discover_more_sources">Ытларах çăлкуç</string>
+    <string name="verse_discover_sources_off">Сирĕн çăлкуçсем сӳнĕ. Ячĕсене кунта курма пĕрне çутăр.</string>
+    <string name="verse_discover_open_sources">Çăлкуçсене уç</string>
+    <string name="verse_discover_source_load_error">%1$s халь тиейеймерĕç.</string>
+    <string name="verse_discover_search_unreachable">Шырав сирĕн çăлкуçсене çитеймерĕ.</string>
+    <string name="verse_discover_search_empty_sources">Ытти %1$d çăлкуçра нимĕн те çук.</string>
+    <string name="verse_discover_found_in">%1$s-ра тупăннă — уçăлать…</string>
+    <string name="verse_discover_popular_searches">Паллă шыравсем</string>
+    <string name="verse_discover_catalogue_error">Ку çăлкуç халь тиейеймерĕç.</string>
+    <string name="verse_discover_catalogue_empty">Кунта халĕ нимĕн те çук.</string>
+    <string name="verse_discover_in_library">Библиотекăра</string>
+    <string name="verse_discover_search_sources_off">Сирĕн çăлкуçсем сӳнĕ. Пĕрне çутăр та кунта шырар.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Хăвăр çăлкуçĕсене илĕр</string>
+    <string name="verse_download_all_subtitle_count">%2$d лавккаран %1$d çăлкуç хушать. Аялта хăвăрăннисене те суйлама пултаратăр.</string>
+    <string name="verse_sources_adding_stores">Лавккасене хушаççĕ… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Кунта нимĕн те сирĕн содержани настройкине тивĕçмест.</string>
+    <string name="verse_store_change_content_setting">Содержани настройкине улăштар</string>
+    <string name="verse_store_load_failed">Çак лавккана тийеме пулмарĕ.</string>
+    <string name="verse_store_loading">Çăлкуçсене тиеççĕ…</string>
+    <string name="verse_store_set_up">Йĕркелемелле</string>
+    <string name="verse_store_self_hosted_hint">Сервер адресне кӗртме ҫӳлти Сирӗн ҫӑлкуҫсенчен уҫӑр.</string>
+    <string name="verse_stores_self_hosted_title">Хăвăр серверăр</string>
+    <string name="verse_stores_self_hosted_intro">Çаксем хăвăр тытса тăракан сервера çыхăнаççĕ. Вĕсем «Пурне те ил» шутне кĕмеççĕ.</string>
+    <string name="verse_store_backup_copy">Резерв копийĕ</string>
+    <string name="verse_tier_safe">Хăрушсăр</string>
+    <string name="verse_tier_mixed">Хутăш</string>
+    <string name="verse_tier_some_18plus">Хăшĕсем 18+</string>
+    <string name="verse_store_error_plain">Çак лавккана çитме пулмарĕ. Çыхăнăва тĕрĕслĕр те тепĕр хут тăрăшăр.</string>
+    <string name="verse_store_error_detail">Йăнăш тĕплĕнлĕхĕ: %1$s</string>
+    <string name="verse_sources_no_search_results">«%1$s» тенине тивĕçекен çăлкуç çук.</string>
+    <string name="verse_sources_clear_search">Шырава тасат</string>
+    <string name="verse_sources_untrusted_plain">%1$d сирĕн ирĕке кĕтеççĕ</string>
+
+    
+    <string name="verse_work_clear_filters">Фильтрсене тасат</string>
+    <string name="verse_work_continue_reading_plain">Вулассине малалла</string>
+    <string name="verse_work_continue_season">Малалла · Сезон %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Сирӗн фильтрсем пӗтӗм сыпӑксене пытарса тӑраҫҫӗ.</string>
+    <string name="verse_work_filtered_empty_episodes">Сирӗн фильтрсем пӗтӗм сериисене пытарса тӑраҫҫӗ.</string>
+    <string name="verse_work_filtered_empty_seasons">Сирӗн фильтрсем пӗтӗм сезонсене пытарса тӑраҫҫӗ.</string>
+    <string name="verse_work_find_other_sources">Урӑх ҫӑлкуҫсенче туп</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Ҫӑмӑл роман</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Фильм</string>
+    <string name="verse_work_format_music">Музыка</string>
+    <string name="verse_work_format_novel">Роман</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Пӗр калав</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Ятарлӑ</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Кӗске TV</string>
+    <string name="verse_work_list_failed">Куна списка хушма пулмарӗ. Тӑрӑшса пӑхӑр тепӗр хут.</string>
+    <string name="verse_work_list_visibility">Ку списка кам курма пултарать?</string>
+    <string name="verse_work_migrate_plain">Урӑх ҫӑлкуҫа куҫар</string>
+    <string name="verse_work_missing_items">Ку списокра %1$d номер ҫук.</string>
+    <string name="verse_work_open_anilist">AniListра уҫ</string>
+    <string name="verse_work_open_season">%1$s сезона уҫ</string>
+    <string name="verse_work_open_source_page">Ҫӑлкуҫ страницине уҫ</string>
+    <string name="verse_work_rating_failed">Сирӗн хаклава упрама пулмарӗ. Тӑрӑшса пӑхӑр тепӗр хут.</string>
+    <string name="verse_work_ratings_count">%1$d хаклав</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Библиотекӑран кӑлар</string>
+    <string name="verse_work_role_background">Фонлӑ</string>
+    <string name="verse_work_role_main">Тӗп</string>
+    <string name="verse_work_role_supporting">Пулашуллӑ</string>
+    <string name="verse_work_select_hint">Суйлама япалана нумайрах тытӑр.</string>
+    <string name="verse_work_showing_of">%2$dран %1$d кӑтартать</string>
+    <string name="verse_work_sort_alpha">Алфавитпа</string>
+    <string name="verse_work_sort_az">Aран Z таранах</string>
+    <string name="verse_work_sort_date">Кунпа</string>
+    <string name="verse_work_sort_number">Номерпа</string>
+    <string name="verse_work_sort_source">Ҫӑлкуҫ йӗрки</string>
+    <string name="verse_work_sort_za">Zран A таранах</string>
+    <string name="verse_work_update_interval_plain">Ҫӗнетӳ тӗрӗслев интервалӗ</string>
+    <string name="verse_work_verse_average">Verse вӑтамми</string>
+    <string name="verse_work_view_cover">Хуплашкине пӑх</string>
+    <string name="verse_work_you_are_here">Эсир кунта</string>
+    <string name="verse_library_action_move">Куҫар</string>
+    <string name="verse_library_action_read">Вуланӑ</string>
+    <string name="verse_library_action_unread">Вуланман</string>
+    <string name="verse_library_continue">Малалла</string>
+    <string name="verse_library_error_sentence">Сирӗн вулавӑша тиене чухне темӗн йӑнӑш пулчӗ.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Хӑвӑр вулавӑшран %1$s ята кӑларса пӑрахас-и? Сирӗн вулав истори юлӗ.</string>
+    <string name="verse_library_remove_confirm_one">Хӑвӑр вулавӑшран 1 ята кӑларса пӑрахас-и? Сирӗн вулав истори юлӗ.</string>
+    <string name="verse_library_retry">Тепӗр хут тӑрӑш</string>
+    <string name="verse_library_select_titles">Ятсене суйла</string>
+    <string name="verse_library_show_all">Пурне те кӑтарт</string>
+    <string name="verse_library_type_empty_sentence">Ку тӗрлӗ ятсем халлӗхе ҫук.</string>
+    <string name="verse_profile_advanced_title">Анлӑ настройкӑсем</string>
+    <string name="verse_profile_back">Каялла</string>
+    <string name="verse_profile_backup_storage">Резерв копи тата управ</string>
+    <string name="verse_profile_copy_debug">Отладка информацине копиле</string>
+    <string name="verse_profile_creating_list">Список тӑватпӑр…</string>
+    <string name="verse_profile_deleting_account">Аккаунта пӑрахӑҫлатпӑр…</string>
+    <string name="verse_profile_downloads_subtitle">Упранӑ сыпӑксем тата серисем</string>
+    <string name="verse_profile_follow_failed">Йӗрлеве ҫӗнетеймерӗмӗр. Тепӗр хут тӑрӑшӑр.</string>
+    <string name="verse_profile_go_to_sign_in">Кӗме кай</string>
+    <string name="verse_profile_list_empty_sentence">Ку список пушӑ.</string>
+    <string name="verse_profile_list_error_sentence">Ку списка тиене чухне темӗн йӑнӑш пулчӗ.</string>
+    <string name="verse_profile_load_error_sentence">Ку вулакана тиене чухне темӗн йӑнӑш пулчӗ.</string>
+    <string name="verse_profile_not_synced_yet">Халлӗхе синхронизациленмен</string>
+    <string name="verse_profile_open_profile">Профиле уҫ</string>
+    <string name="verse_profile_open_reader">Вулакана усӑ куракан ячӗпе уҫ</string>
+    <string name="verse_profile_saving">Упранатпӑр…</string>
+    <string name="verse_profile_sign_out_confirm">Verse-ран тухас-и? Ку хатӗрти сирӗн вулавӑш юлӗ.</string>
+    <string name="verse_profile_signing_in">Кӗретпӗр…</string>
+    <string name="verse_profile_unnamed_reader">Verse вулаканӗ</string>
+    <string name="verse_profile_uploading_avatar">Сӑнӳкерчӗке тиетпӗр…</string>
+
+    
+    <string name="verse_tier_lock_needed">Контент шайӗн ӳстерме малтан хатӗрӗн экранне хупӑнӑва лартӑр.</string>
+
+    
+    <string name="verse_home_hero_view">Пӑх</string>
+    <string name="verse_home_top_ten_trending">Топ-10 трендра</string>
+    <string name="verse_home_search_hint">Историсене шыра</string>
+    <string name="verse_home_offline_note">Эсир офлайн. Сирӗн библиотека кӑтартать.</string>
+
+    
+    <string name="verse_discover_filters">Фильтрсем</string>
+    <string name="verse_discover_more_genres">Тата жанрсем</string>
+    <string name="verse_discover_genres">Жанрсем</string>
+    <string name="verse_discover_website">Сайт</string>
+    <string name="verse_discover_languages">Чӗлхесем</string>
+    <string name="verse_discover_search_partial">Хӑш-пӗр ҫӑлкуҫсене ҫитеймерӗмӗр. Хуравланисене кӑтартатпӑр.</string>
+    <string name="verse_discover_search_partial_empty">Хӑш-пӗр ҫӑлкуҫсене ҫитеймерӗмӗр, ыттисем \"%1$s\" валли нимӗн те тупаймарӗҫ.</string>
+
+    
+    <string name="verse_your_sources">Сирӗн ҫӑлкуҫсем</string>
+    <string name="verse_sources_see_stores">Аялти лавккасене пӑхӑр</string>
+    <string name="verse_sources_setup_needed">Сирӗн контент настройки пур ҫӑлкуҫсене пытарса тӑрать. Ҫӑлкуҫсем илме ӑна улӑштарӑр.</string>
+    <string name="verse_download_stopped">Чарӑнчӗ. %1$d ҫӑлкуҫ лартрӗҫ.</string>
+    <string name="verse_source_queued">Черетре</string>
+    <string name="verse_source_hidden_by_tier">Лартрӗҫ — сирӗн контент настройки пытарса тӑрать</string>
+    <string name="verse_language_no_match">Пӗр чӗлхе те «%1$s» тӗл килмест.</string>
+    <string name="verse_tour_sources_hint">Ку кнопка сирӗн ҫӑлкуҫсене илсе парать. Экскурси хыҫҫӑн ӑна пусӑр — е аялта хӑвӑрӑннисене суйлӑр.</string>
+    <string name="verse_store_search_hint">Анлӑлатусем шырар</string>
+    <string name="verse_store_no_extension_match">Пӗр анлӑлату та «%1$s» тӗл килмест.</string>
+
+    
+    <string name="verse_theme_sentence">Verse мĕнле курăнассине суйласа илĕр. Вăл тӳрех улшăнать.</string>
+    <string name="verse_theme_system_subtitle">Телефона пăхса</string>
+    <string name="verse_theme_light_subtitle">Çутă фон</string>
+    <string name="verse_theme_dark_subtitle">Тĕттĕм кăвак фон</string>
+    <string name="verse_downloads_used">downloadсем йышăнаççĕ</string>
+    <string name="verse_downloads_see_titles">Downloadланă ятсене курăр</string>
+    <string name="verse_downloads_wifi_only">Wi-Fi урлă çеç downloadлăр</string>
+    <string name="verse_downloads_wifi_only_subtitle">Мобильлĕ датана перекетлĕр</string>
+    <string name="verse_downloads_location">Downloadсен вырăнĕ</string>
+    <string name="verse_downloads_delete_all">Мĕнпур downloadсене тăкăр</string>
+    <string name="verse_downloads_delete_all_subtitle">Ку телефонта вырăн ирĕклĕ тăвăр</string>
+    <string name="verse_downloads_delete_confirm">Мĕнпур downloadланă сыпăксемпе серисем тăкăнĕç. Сирĕн библиотека юлĕ.</string>
+    <string name="verse_downloads_deleted">Downloadсем тăкăннă</string>
+    <string name="verse_downloads_delete_failed">Downloadсене тăкма пулмарĕ. Тепĕр хут тăрăшăр.</string>
+    <string name="verse_downloads_deleting">Downloadсене тăкнă вăхăтра…</string>
+    <string name="verse_copied">Копиленĕ</string>
+    <string name="verse_language_search_hint">Чĕлхесене шырар</string>
+    <string name="verse_language_clear_search">Шырава тасатăр</string>
+    <string name="verse_language_no_results">Сирĕн шыравпа пĕр чĕлхе те килĕшмест.</string>
+    <string name="verse_library_filter">Фильтр</string>
+    <string name="verse_library_select">Суйласа илĕр</string>
+    <string name="verse_library_selected_hidden">%1$s фильтрпа пытаннă тата суйланнă</string>
+    <string name="verse_library_undo">Каялла тавăрăр</string>
+    <string name="verse_library_action_failed">Пулмарĕ. Тепĕр хут тăрăшăр.</string>
+    <string name="verse_library_category_gone">Ку список тек çук.</string>
+    <string name="verse_library_identifying">Палласа илнĕ вăхăтра…</string>
+    <string name="verse_library_identify_failed">Хăш-пĕр ятсене палласа илме пулмарĕ.</string>
+    <string name="verse_library_lists_title">Списксем</string>
+    <string name="verse_library_lists_showing">%2$s спискран %1$s кăтартнă</string>
+    <string name="verse_library_list_hidden">Пытаннă</string>
+    <string name="verse_library_list_show">Кăтартăр</string>
+    <string name="verse_library_new_list_hint">Çĕнĕ список ячĕ</string>
+    <string name="verse_library_create_list">Тăвăр</string>
+    <string name="verse_library_unread_count">%1$s вуламан</string>
+    <string name="verse_list_add_titles">Ятсем хушăр</string>
+    <string name="verse_list_add_failed">Ку ята хушма пулмарĕ. Тепĕр хут тăрăшăр.</string>
+    <string name="verse_list_not_found">Ку список тек çук.</string>
+    <string name="verse_list_no_candidates">Библиотекăна упранă ятсем кунта курăнĕç.</string>
+    <string name="verse_list_already_added">Ку спискра ĕнтĕ пур</string>
+    <string name="verse_profile_last_synced">Юлашки синхронизаци: %1$s</string>
+    <string name="verse_username_label">Усă куракан ячĕ</string>
+    <string name="verse_advanced_appearance_subtitle">Мĕнпур тĕс темăсем тата экран суйлавĕсем</string>
+    <string name="verse_advanced_downloads_subtitle">Хăвăртлăх, форматсем тата автоматлă downloadсем</string>
+    <string name="verse_advanced_library_subtitle">Сортлани, категорисем тата çĕнетӳсем</string>
+    <string name="verse_advanced_reader_subtitle">Страницăсем, ен тата вулав канаçлăхĕ</string>
+    <string name="verse_advanced_player_subtitle">Выляв, субтитрсем тата жестсем</string>
+    <string name="verse_advanced_tracking_subtitle">Йĕрлев сервисĕсене çыхăнтарăр</string>
+    <string name="verse_advanced_browse_subtitle">Çăлсен тата анлăлатăвсен тытăмĕ</string>
+    <string name="verse_advanced_security_subtitle">Приложенине хупăр тата кĕме хӳтĕлĕр</string>
+    <string name="verse_advanced_advanced_subtitle">Экспертсем валли техника суйлавĕсем</string>
+
+    
+    <string name="verse_work_airing_in">%1$s хыҫҫăн тухать</string>
+    <string name="verse_work_chapter_fallback">Сыпăк</string>
+    <string name="verse_work_delete_chapters_count">%1$d сыпăка кăларса пăрахас-и?</string>
+    <string name="verse_work_delete_episodes_count">%1$d эпизода кăларса пăрахас-и?</string>
+    <string name="verse_work_episode_fallback">Эпизод</string>
+    <string name="verse_work_filter_any">Кирек хăшĕ</string>
+    <string name="verse_work_filter_exclude">Кăларса пăрах</string>
+    <string name="verse_work_filter_include">Кĕрт</string>
+    <string name="verse_work_no_extra_info">Ку ĕҫ пирки хушма хыпар ҫук.</string>
+    <string name="verse_work_ratings_unavailable">Ку ят валли хаклавсем ҫук.</string>
+    <string name="verse_work_scanlator_hidden">Пытартнă</string>
+    <string name="verse_work_scanlator_hidden_chapters">Сирĕн сканлатор фильтрĕ пур сыпăксене пытарать.</string>
+    <string name="verse_work_scanlator_shown">Кăтартнă</string>
+    <string name="verse_work_selected_count">Суйланă: %1$d</string>
+    <string name="verse_work_show_badges">Знаксене кăтарт</string>
+    <string name="verse_work_show_titles">Ятсене кăтарт</string>
+    <string name="verse_work_tap_again_remove">Кăларса пăрахас тесе хаклавăра тепĕр хут пусăр.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 ҫӑлкуҫ сирӗн контент настройки пытарса тӑрать</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d ҫӑлкуҫ сирӗн контент настройки пытарса тӑрать</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Пурне кăтарт</string>
+    <string name="verse_work_scanlator_hide_all">Пурне пытар</string>
+
+    
+    <string name="verse_genre_dementia">Dementia</string>
+    <string name="verse_genre_demons">Demons</string>
+    <string name="verse_genre_game">Game</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Historical</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magic</string>
+    <string name="verse_genre_martial_arts">Martial Arts</string>
+    <string name="verse_genre_military">Military</string>
+    <string name="verse_genre_parody">Parody</string>
+    <string name="verse_genre_police">Police</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">School Life</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Space</string>
+    <string name="verse_genre_super_power">Super Power</string>
+    <string name="verse_genre_vampire">Vampire</string>
+    <string name="verse_search_genre_by_name">Ятпа шырав</string>
+    <string name="verse_search_genre_chip">Жанр: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Хăвăр вулавăшпа ĕçсен копине упрăр е пĕрне каялла тавăрăр.</string>
+    <string name="verse_backup_now">Халĕ резервлă копи тăвăр</string>
+    <string name="verse_backup_started">Резервлă копи пуçланчĕ</string>
+    <string name="verse_backup_last">Юлашки резервлă копи: %1$s</string>
+    <string name="verse_backup_never">Ку телефонра резервлă копи çук-ха.</string>
+    <string name="verse_advanced_data_subtitle">Резервлă копи расписанийĕ, кэш тата вулавăш экспортчĕ</string>
+    <string name="verse_downloads_delete_partial">Хăш-пĕр çăкăртăвасене тĕптерме пулмарĕ. %1$s телефонра юлчĕ.</string>
+    <string name="verse_downloads_location_app_folder">Verse приложени папки</string>
+    <string name="verse_library_identify_failed_soft">Паллама пулмарĕ — тепĕр хут тăвас тесен пусăр</string>
+    <string name="verse_profile_sign_in_unavailable">Ку версире кĕме çук-ха. Ытти пурте аккаунтсăр ĕçлет.</string>
+    <string name="verse_theme_colors_on">Verse тĕсĕсем ĕçлеççĕ</string>
+    <string name="verse_theme_colors_off">Ытти тĕссем ĕçлеççĕ. Verse тĕсĕсемпе усă курма Çутă, Тĕттĕм е Система суйлăр.</string>
+    <string name="verse_list_candidates_loading">Ятсем тиенеççĕ…</string>
+    <string name="verse_list_candidates_failed">Ятсем тиенме пулмарĕ.</string>
+
+    
+    <string name="verse_sources_all_off">Сирĕн çăлкуçсем сӳнтернĕ. Вĕсене Extensions-ра каялла çутма пулать.</string>
+    <string name="verse_sources_manage_extensions">Extensions тытса пыма</string>
+
+    
+    <string name="verse_manual_match_action">Ку ята туп</string>
+    <string name="verse_manual_match_explain">Ку ята автоматлă майпа тÿрлетме пулмарĕ. Тĕрĕссине суйла:</string>
+    <string name="verse_manual_match_none">Кусенчен пĕри те мар</string>
+    <string name="verse_manual_match_no_results">Ку ят валли нимĕн те тупăнмарĕ.</string>
+    <string name="verse_manual_match_failed">Тÿрлетÿсене тиеме пулмарĕ. Çыхăнăва тĕрĕсле те тепĕр хут тăрăш.</string>
+    <string name="verse_manual_match_searching">Шырать…</string>
+    <string name="verse_work_scanlators_title">Сканлейтерсем</string>
+
+    
+    <string name="verse_manual_match_search_hint">Ятне акăлчанла е ромадзипе çырăр</string>
+    <string name="verse_manual_match_search_action">Шыра</string>
+
+    
+    <string name="verse_restore_sentence">Ку эсир суйласа илнĕ резерв копийĕн файлĕнчен сирĕн вулавăша, списоксене тата ĕçсене тавăрать. Халĕ ку телефонра мĕн пурри файлрипе улшăнать.</string>
+    <string name="verse_restore_chosen_file">Эсир суйласа илнĕ файл: %1$s</string>
+    <string name="verse_restore_unnamed_file">Резерв копийĕн файлĕ</string>
+    <string name="verse_restore_checking">Ку файла тĕрĕслет…</string>
+    <string name="verse_restore_working">Сирĕн резерв копине тавăрать… Ку вăхăт илме пултарать. Эсир ку экрана хăварма пултаратăр — пĕтсен Verse сире пĕлтерĕ.</string>
+    <string name="verse_restore_done">Сирĕн вулавăш таврăнчĕ. Настройкăсем файлпа пĕрешкел, сирĕн содержани настройкине хăшĕнчен пуçне — тавăру ăна нихăçан та хăпартмасть.</string>
+    <string name="verse_restore_failed">Тавăрасси пĕтмерĕ. Хăвăр вулавăша тĕрĕслĕр, унтан тата хут тăвăр — е урăх резерв копийĕн файлне суйласа илĕр.</string>
+    <string name="verse_restore_invalid_file">Ку файла Verse резерв копийĕ пек вулама пулмарĕ. Verse тунă резерв копийĕн файлне суйласа илĕр те тата хут тăвăр.</string>
+    <string name="verse_restore_missing_note">Ку резерв копири хăш-пĕр япаласене ку телефонра хатĕр мар çăлкуçсем е аккаунтсем кирлĕ. Эсир çапах та тавăрма пултаратăр; çав пайсем эсир вĕсене хушмасар уçăлма пултараймаççĕ.</string>
+    <string name="verse_restore_pick_other">Урăх файл суйласа илĕр</string>
+    <string name="verse_downloads_location_loading">Тĕрĕслет…</string>
+    <string name="verse_library_list_will_show">«Пĕтрĕ» тесе пуссан курăнать</string>
+    <string name="verse_library_list_keep_hidden">Пытарса хăвар</string>
+    <string name="verse_library_removed_count">Сирĕн вулавăшран %1$d ят кăларса пăрахрĕ</string>
+
+    
+    <string name="verse_genre_yaoi">Яой</string>
+    <string name="verse_genre_yuri">Юри</string>
+    <string name="verse_genre_shounen_ai">Сёнэн-ай</string>
+    <string name="verse_genre_shoujo_ai">Сёдзё-ай</string>
+    <string name="verse_search_clear_genre">Жанра тасат</string>
+    <string name="verse_discover_sources_tier_hidden">Сирĕн контент настройки çăлкуçсене пытарса тăрать. Вĕсене кунта курма улăштарăр.</string>
+    <string name="verse_discover_change_content_setting">Контент настройкине улăштар</string>
+    <string name="verse_discover_sources_language_hidden">Сирĕн чĕлхе настройки çăлкуçсене пытарса тăрать. Вĕсене кунта курма Çăлкуçсенче чĕлхене уçăр.</string>
+
+    
+    <string name="verse_restore_waiting">Малтан тепĕр юсав вĕçленет. Сирĕнни хăй тĕллĕн пуçланать. Çак экрана хăварма пулать — Verse ăна сирĕншĕн пуçлать.</string>
+    <string name="verse_restore_background">Юсав хыçалта халĕ те пырать. Кайма пултаратăр — вĕçленсен библиотека çĕнелет.</string>
+    <string name="verse_library_selected_list_a11y">%1$s список суйланă. Тĕп списокна кăтартма пусар.</string>
+    <string name="verse_library_titles_in_list">ку списокра %1$s ят</string>
+    <string name="verse_library_titles_in_list_one">ку списокра 1 ят</string>
+    <string name="verse_library_titles_all_lists">пур списоксенче %1$s ят</string>
+    <string name="verse_library_titles_all_lists_one">пур списоксенче 1 ят</string>
+
+    
+    <string name="verse_home_badge_unread">Эсир куракан çăлкуçсенче вуламан сыпăксем тата серисем: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Упранать…</string>
+    <string name="verse_manual_match_confirm_failed">Ку тавашăва упрама май пулмарĕ. Çыхăнăва тĕрĕслĕр те тепĕр хут тăрăшăр.</string>
+
+    
+    <string name="verse_download_nothing_new">Çĕнĕ кăлармалли çук.</string>
+    <string name="verse_sources_extensions_off">Сирĕн лартнă çăлкуçсем çуннă. Вĕсене Extensions-ра тепĕр хут çутăр.</string>
+    <string name="verse_sources_only_local">Хальхи вăхăтра вырăнти файлсем çеç.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Сирĕн контент ĕçлевĕ ку çăлкуçа пытарса тăрать. Унăн ячĕсене кунта курма ăна улăштарăр.</string>
+    <string name="verse_discover_trending_tier_hidden">Сирĕн контент ĕçлевĕ паллă ятсене пытарса тăрать. Вĕсене кунта курма ăна улăштарăр.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Пулчӗ. %1$d ҫӑлкуҫ лартнӑ. %2$d сирӗн контент йӗркелӗвӗ пирки сиктерсе хӑварнӑ.</string>
+    <string name="verse_download_done_skipped_failures">%2$d сирӗн контент йӗркелӗвӗ пирки сиктерсе хӑварнӑ. %1$d лартрӗҫ, %3$d лартаймарӗҫ. Аялта тепӗр хут тӑрӑшӑр.</string>
+    <string name="verse_download_stopped_skipped">Чарӑнчӗ. %1$d ҫӑлкуҫ лартрӗҫ. %2$d сирӗн контент йӗркелӗвӗ пирки сиктерсе хӑварнӑ.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Халӗ %1$s трендлӑ ятсем ҫук.</string>
+    <string name="verse_search_locals_only_tier_hidden">Халӗ сирӗн вырӑнти файлсем кӑна шырама пулать. Ытти ҫӑлкуҫсене контент настройки пытарнӑ.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Контент настройки сирĕн çак ята пытарать. Кунта ун çинчен ытларах курма улăштарăр.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Юсава вĕçленсенччен пăрахăçланă.</string>
+    <string name="verse_restore_foreign_running">Юсав ĕнтĕ пырать. Вĕçленсен, çак файла юсама пултаратăр.</string>
+    <string name="verse_library_tier_hidden_count">%1$d ят сирĕн содержани настройкипе пытарнă</string>
+    <string name="verse_library_tier_hidden_one">1 ят сирĕн содержани настройкипе пытарнă</string>
+    <string name="verse_library_list_hidden_search">Çак списокра нимĕн те çук. Сирĕн тупнăсем ытти списоксенче.</string>
+    <string name="verse_library_list_hidden_filter">Сирĕн тип фильтрĕ çак списка пытарса тăрать.</string>
+    <string name="verse_library_search_type_hidden">Сирĕн тип фильтрĕ сирĕн тупнăсене пытарса тăрать.</string>
+    <string name="verse_library_see_your_titles">Сирĕн ятсене пăхăр</string>
+    <string name="verse_tier_auth_failed">Çавăнпа пулмарĕ. Сирĕн содержани настройки улшăнман.</string>
+    <string name="verse_profile_avatar_too_large">Çав ӳкерчĕк ытла пысăк. Пĕчĕкреххине суйлăр.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s валли ытларах суйлав</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Курăнакан списоксенче тивĕçлĕх çук. Сирĕн тивĕçлĕхсем пытарнă списоксенче.</string>
+    <string name="verse_library_type_hidden_lists">Курăнакан списоксенче çак тĕслĕ ятсем çук. Сирĕннисем пытарнă списоксенче.</string>
+    <string name="verse_library_titles_hidden_lists">Сирĕн ятсем пытарнă списоксенче.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Пытарнă ят</string>
+    <string name="verse_list_add_check_failed">Ку ята халĕ тĕрĕслеме пулмарĕ. Кăштахран каллех тăрăшăр.</string>
+    <string name="verse_downloads_delete_still_working">Сывăхлатнисене халĕ те кăлараççĕ. Ку чылай вăхăт илет пулĕ.</string>
+    <string name="verse_downloads_deleting_hide">Пытарт</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Сирĕн вырăнти файлсенче «%1$s» валли результат çук. Ытларах шырама çăлкуçсем хушăр.</string>
+    <string name="verse_work_tier_unchecked">Ку ят яланах тӗрӗслемен, çавăнпа халлӗхе вăл пытарăнса тăрать. Тепре хăтланăр е ăна курмашкăн контент настройкине улăштарăр.</string>
+    <string name="verse_list_add_hidden_by_tier">Ку ят сирĕн содержани настройкипе пытарнă, çавăнпа ăна хушман.</string>
+    <string name="verse_download_run_error">Мӗн те пулчӗ, ҫавӑнпа кӗртӳ маларах чарӑнчӗ. %1$d ҫӑлкуҫ лартнӑ. Аялта татах тӑрӑшӑр.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Халӗ сирӗн вырӑнти файлсем кӑна шырама пулать. Сирĕн çăлкуçсем сӳнĕ.</string>
+    <string name="verse_search_locals_only_language_hidden">Халӗ сирӗн вырӑнти файлсем кӑна шырама пулать. Сирĕн чĕлхе настройки çăлкуçсене пытарса тăрать.</string>
+    <string name="verse_work_tier_checking">Ку ята тӗрӗслетпӗр…</string>
+    <string name="verse_work_tier_unchecked_no_match">Ку ят яланах тӗрӗслемен, çавăнпа халлӗхе вăл пытарăнса тăрать. Ăна тӗрӗслеме тӗрӗс ятне тупăр е ăна курмашкăн контент настройкине улăштарăр.</string>
+    <string name="verse_profile_list_more_title_one">тата 1 ят</string>
+    <string name="verse_profile_list_more_titles">тата %1$d ят</string>
+    <string name="verse_language_results_count">Чĕлхесем: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Сирĕн содержани настройкине тавăрма пулмарĕ, çавăнпа вăл малтанхи пекех юлчĕ. Ытти пурте таврăнчĕ.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 ят тӗрӗслет…</string>
+    <string name="verse_profile_list_checking_count">%1$d ят тӗрӗслет…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Хаклавсене тиеме пулмарӗ. Ҫыхӑнӑва тӗрӗслӗр те тепӗр хут тӑрӑшӑр.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s-ра тупăннă — айăнчи результатсенчен уçăр</string>
 </resources>
