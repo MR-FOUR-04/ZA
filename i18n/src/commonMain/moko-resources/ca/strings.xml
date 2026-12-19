@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Nom</string>
     <string name="categories">Categories</string>
@@ -837,21 +837,15 @@
     <string name="library_list">Llista de la biblioteca</string>
     <string name="action_toggle_private_on">Segueix de manera privada</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Mostra fonts d’anime NSFW</string>
-    <string name="pref_manga_content_tier">Nivell de contingut de manga</string>
-    <string name="pref_manga_content_tier_safe_only">Només segur</string>
-    <string name="pref_manga_content_tier_safe_mixed">Segur + mixt</string>
+    
+    <string name="pref_manga_content_tier">Nivell de contingut</string>
+    <string name="pref_manga_content_tier_safe_only">Amaga 18+</string>
     <string name="pref_manga_content_tier_all">Tot, inclòs NSFW (18+)</string>
     <string name="unified_search_title">Cerca unificada</string>
     <string name="unified_search_hint">Cerca a totes les teves fonts…</string>
     <string name="unified_search_tab_all">Tot</string>
-    <string name="unified_search_tab_arabic">Fonts en àrab</string>
-    <string name="unified_search_tab_english">Fonts en anglès</string>
     <string name="unified_search_show_more">Mostra’n més</string>
     <string name="unified_search_exact_match">Coincidència exacta</string>
-    <string name="unified_search_source_error">No s’ha pogut cercar en aquesta font</string>
-    <string name="unified_search_no_sources">Encara no hi ha fonts instal·lades</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -872,10 +866,7 @@
     <string name="work_relation_summary">Resum</string>
     <string name="work_relation_other">Relacionat</string>
     <string name="verse_profile">Perfil</string>
-    <string name="verse_profile_signed_out_title">El teu perfil de Verse</string>
-    <string name="verse_profile_signed_out_summary">Inicia la sessió per sincronitzar la teva biblioteca i el progrés de lectura entre dispositius, valorar obres, crear llistes públiques i seguir altres lectors. L’aplicació continua sent totalment utilitzable sense compte.</string>
     <string name="verse_sign_in_google">Inicia la sessió amb Google</string>
-    <string name="verse_sign_in_coming_soon">Inici de sessió aviat</string>
     <string name="verse_sign_out">Tanca la sessió</string>
     <string name="verse_delete_account">Suprimeix el compte</string>
     <string name="verse_delete_account_confirm">Suprimir el teu compte de Verse i totes les dades sincronitzades? Això no es pot desfer. La teva biblioteca local en aquest dispositiu quedarà intacta.</string>
@@ -888,16 +879,10 @@
     <string name="verse_bio">Biografia</string>
     <string name="verse_edit_profile">Edita el perfil</string>
     <string name="verse_change_avatar">Canvia l’avatar</string>
-    <string name="verse_privacy_note">La sincronització desa les entrades de la teva biblioteca i el progrés de lectura i visualització, les teves valoracions i llistes, i el teu perfil. No es puja res mentre no hagis iniciat la sessió. Suprimir el compte ho elimina tot del servidor.</string>
-    <string name="verse_stats_works">Obres</string>
-    <string name="verse_stats_completed">Completades</string>
     <string name="verse_followers">Seguidors</string>
     <string name="verse_following">Seguint</string>
     <string name="verse_follow">Segueix</string>
     <string name="verse_unfollow">Deixa de seguir</string>
-    <string name="verse_find_people">Troba persones</string>
-    <string name="verse_username_search_hint">Cerca per nom d’usuari</string>
-    <string name="verse_user_not_found">Usuari no trobat</string>
     <string name="verse_my_lists">Les meves llistes</string>
     <string name="verse_no_lists_yet">Encara no hi ha llistes</string>
     <string name="verse_create_list">Crea una llista</string>
@@ -907,8 +892,6 @@
     <string name="verse_add_to_list">Afegeix a una llista</string>
     <string name="verse_added_to_list">Afegit a la llista</string>
     <string name="verse_ratings">Valoracions</string>
-    <string name="verse_rate_this">Valora aquesta obra</string>
-    <string name="verse_rating_average">%1$s de mitjana de %2$d valoracions de Verse</string>
     <string name="verse_rating_anilist">Mitjana d’AniList %s</string>
     <string name="verse_reaction_love">M’encanta</string>
     <string name="verse_reaction_like">M’agrada</string>
@@ -922,37 +905,16 @@
     <string name="verse_sync_failed">La sincronització ha fallat, es tornarà a provar</string>
     <string name="verse_generic_error">Alguna cosa ha anat malament. Torna-ho a provar.</string>
     <string name="communityStores.title">Botigues de la comunitat</string>
-    <string name="communityStores.settingsSubtitle">Repositoris opcionals de tercers que actives tu mateix</string>
-    <string name="communityStores.intro">Verse només inclou botigues segures i legals activades. Les botigues de la comunitat següents són repositoris de tercers: no s’afegeix res fins que toques Activa, i Verse no allotja ni aprova el seu contingut.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa i manhua</string>
-    <string name="communityStores.enableAll">Activa-ho tot</string>
-    <string name="communityStores.enable">Activa</string>
-    <string name="communityStores.enabled">Activada</string>
     <string name="communityStores.languages">Idiomes: %1$s</string>
     <string name="communityStores.arabicVerified">Inclou fonts en àrab</string>
     <string name="communityStores.origin">Origen: %1$s</string>
     <string name="communityStores.fingerprint">Clau de signatura: %1$s</string>
-    <string name="communityStores.tierSafe">Segur</string>
-    <string name="communityStores.tierMixed">Mixt</string>
-    <string name="communityStores.tierMixed18">Mixt +18</string>
     <string name="communityStores.thirdPartyWarning">Repositori de tercers, afegit per la teva elecció. Verse no allotja ni aprova el seu contingut.</string>
     <string name="communityStores.selfHostedNote">Autoallotjat: això es connecta a un servidor i una biblioteca que gestiones tu mateix. No hi ha catàleg públic.</string>
     <string name="communityStores.upgradeNote">Aquesta botiga usa el format modern de botigues. Les seves extensions s’instal·len i funcionen directament.</string>
     <string name="communityStores.openMangaRepos">Obre les botigues d’extensions de manga</string>
-    <string name="communityStores.enableAllDialogTitle">Activar totes les botigues de la comunitat?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Això afegeix cada botiga d’anime de la comunitat següent com a repositori de tercers, per la teva pròpia elecció.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Això afegeix cada botiga de manga de la comunitat següent com a repositori de tercers, per la teva pròpia elecció.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Les fonts per a adults (+18) romanen ocultes tret que activis la preferència de fonts NSFW a la configuració d’Explora.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse no és responsable del contingut, la disponibilitat ni la seguretat de tercers. Pots eliminar qualsevol botiga en qualsevol moment.</string>
-    <string name="communityStores.enableAllConfirm">Activa-ho tot</string>
-    <string name="communityStores.summaryTitle">Botigues de la comunitat</string>
-    <string name="communityStores.summarySuccess">%1$s — activada</string>
-    <string name="communityStores.summaryFailed">%1$s — no s’ha pogut afegir</string>
-    <string name="communityStores.errorNetwork">No s’ha pogut afegir: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">No s’ha pogut afegir: no s’ha pogut verificar el repositori.</string>
-    <string name="communityStores.errorDuplicateFingerprint">No s’ha pogut afegir: un altre repositori ja usa aquesta clau de signatura.</string>
-    <string name="communityStores.errorNeedsUpgrade">No s’ha pogut afegir: no s’ha pogut verificar aquesta botiga.</string>
     <string name="communityStores.descGeneric">Repositori d’extensions de tercers.</string>
     <string name="communityStores.descYuzonoAnime">El catàleg d’anime més gran, amb la millor cobertura de fonts en àrab, a més de fonts en anglès i globals.</string>
     <string name="communityStores.descSecozzi">Mira des de la teva pròpia biblioteca de Jellyfin, Stremio o Torbox. Activada per defecte perquè només ofereix contingut que allotges tu mateix.</string>
@@ -971,91 +933,39 @@
     <string name="verse_update_now">Actualitza ara</string>
     <string name="verse_update_later">Més tard</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Quant a Verse</string>
-    <string name="about_verse_disclaimer">Verse és un lector i reproductor per a les fonts que afegeixes tu. Verse no allotja, emmagatzema ni distribueix cap contingut multimèdia: la teva biblioteca, les teves fonts.</string>
     <string name="browse_clear_filters">Esborra els filtres</string>
-    <string name="browse_empty_results_hint">Res no coincideix amb els teus filtres. Esborra\'ls o cerca en totes les teves fonts.</string>
-    <string name="browse_from_source">de %1$s</string>
     <string name="browse_genre_all">Tots els gèneres</string>
-    <string name="browse_listing_latest">Recents</string>
     <string name="browse_listing_popular">Populars</string>
-    <string name="browse_no_sources_message">Verse llegeix des de les fonts que afegeixes. Afegeix la teva primera font per començar a explorar.</string>
-    <string name="browse_no_sources_title">Encara no hi ha fonts</string>
-    <string name="browse_results_count">%1$s resultats</string>
-    <string name="browse_search_all_sources">Cerca en totes les fonts</string>
-    <string name="browse_source_error_title">No s\'ha pogut carregar aquesta font</string>
     <string name="ext_add_store_and_trust">Afegeix la botiga i confia-hi</string>
     <string name="ext_add_store_named_and_trust">Afegeix %1$s i confia-hi</string>
     <string name="ext_counts_available">%1$s disponibles</string>
     <string name="ext_counts_hidden_content">%1$s amagades pel filtre de contingut</string>
     <string name="ext_counts_hidden_language">%1$s amagades per idioma</string>
     <string name="ext_no_stores_message">Encara no s\'ha afegit cap botiga d\'extensions, així que no hi ha res per instal·lar. Afegeix una botiga per veure extensions.</string>
-    <string name="home_because_section">Perquè has llegit</string>
-    <string name="home_because_subtitle">Recomanacions de les metadades d\'AniList, basades en la teva biblioteca</string>
     <string name="home_because_title">Perquè has llegit %1$s</string>
-    <string name="home_browse_all">Explora totes les teves fonts</string>
     <string name="home_continue_title">Continua</string>
-    <string name="home_customize">Personalitza l\'inici</string>
     <string name="home_empty_add_sources">Afegeix fonts</string>
-    <string name="home_empty_browse">Explora</string>
-    <string name="home_empty_message">Verse mostra aquí la teva biblioteca i les teves fonts. Afegeix fonts per començar a llegir i mirar.</string>
     <string name="home_empty_title">El teu Verse és buit</string>
     <string name="home_hero_continue">Continua</string>
     <string name="home_hero_details">Detalls</string>
-    <string name="home_hero_read">Llegeix</string>
-    <string name="home_new_chapters_subtitle">De la teva biblioteca, els últims 7 dies</string>
     <string name="home_new_chapters_title">Capítols i episodis nous</string>
     <string name="home_popular_on_source">Popular a %1$s</string>
-    <string name="home_popular_section">Popular a les teves fonts</string>
-    <string name="home_popular_source_note">En directe des de la teva font: Verse no allotja res</string>
-    <string name="home_search_hint">Cerca a les teves fonts</string>
-    <string name="home_section_hidden">Amagada</string>
-    <string name="home_section_hide">Amaga</string>
-    <string name="home_section_pin">Fixa a dalt</string>
-    <string name="home_section_pinned">Fixada</string>
-    <string name="home_section_visible">Visible</string>
     <string name="home_see_all">Veure-ho tot</string>
-    <string name="home_setup_choose">Tria botigues</string>
-    <string name="home_setup_enable_anime">Activa totes les botigues d\'anime</string>
-    <string name="home_setup_enable_manga">Activa totes les botigues de manga</string>
-    <string name="home_setup_message">Verse no allotja res: llegeix i reprodueix des de les fonts que afegeixes. Activa botigues de la comunitat per omplir les teves prestatgeries o tria les teves.</string>
-    <string name="home_setup_title">Afegeix les teves fonts</string>
-    <string name="home_tier_chip">Contingut: %1$s</string>
-    <string name="home_tier_dialog_message">Verse només mostra les extensions que coincideixen amb el teu nivell de contingut. Baixar-lo s\'aplica de seguida; pujar-lo demana confirmació a la configuració d\'Explorar.</string>
-    <string name="home_top_ten_title">Top 10 d\'avui</string>
-    <string name="home_trending_source_note">Informació de tendències de les metadades d\'AniList: toca per trobar-la a les teves fonts</string>
     <string name="home_trending_title">Tendències ara</string>
     <string name="label_home">Inici</string>
-    <string name="library_category_empty">Encara no hi ha res en aquesta categoria. Afegeix títols des d\'Explorar o Inici.</string>
-    <string name="library_empty_browse_sources">Afegeix fonts</string>
-    <string name="library_empty_discover">Descobreix</string>
-    <string name="library_empty_message">Els títols que desis de les teves fonts viuran aquí: manga, manhwa i anime junts.</string>
-    <string name="library_empty_title">La teva biblioteca és buida</string>
     <string name="library_filter_all">Tots</string>
-    <string name="library_progress_count">%1$s de %2$s</string>
-    <string name="library_remove_confirmation">Vols treure els títols seleccionats de la teva biblioteca? El teu historial de lectura es conserva.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Ascendent</string>
     <string name="sort_direction_descending">Descendent</string>
     <string name="sources_add_extensions">Afegeix extensions</string>
     <string name="sources_anime_extensions">Extensions d\'anime</string>
-    <string name="sources_anime_stores">Botigues d\'extensions d\'anime</string>
-    <string name="sources_community_stores_subtitle">Botigues de tercers opcionals que actives tu</string>
     <string name="sources_disable_source">Desactiva la font</string>
-    <string name="sources_intro">Verse no allotja res: tot el d\'aquí ve de les fonts que afegeixes. Instal·la extensions i després llegeix i mira des d\'elles a Explorar.</string>
-    <string name="sources_manage_stores_subtitle">Repositoris des d\'on s\'instal·len les teves extensions</string>
     <string name="sources_manga_extensions">Extensions de manga i manhwa</string>
-    <string name="sources_manga_stores">Botigues d\'extensions de manga</string>
-    <string name="sources_more_subtitle">Les teves fonts, extensions i botigues</string>
-    <string name="sources_my_sources">Les meves fonts</string>
     <string name="sources_none_installed">Encara no hi ha fonts instal·lades. Afegeix una extensió a sota i les seves fonts apareixeran aquí de seguida.</string>
     <string name="sources_open_source">Obre la font</string>
     <string name="sources_search_hint">Cerca a les teves fonts</string>
-    <string name="sources_stores">Botigues</string>
-    <string name="sources_tier_subtitle">Controla quines extensions es mostren</string>
-    <string name="sources_title">Fonts i extensions</string>
-    <string name="sources_untrusted_count">%1$s sense confiança</string>
     <string name="sources_updates_count">%1$s actualitzacions</string>
     <string name="store_fetch_failed_title">No s\'ha pogut contactar amb algunes botigues</string>
     <string name="store_match_banner_message">Aquestes extensions estan signades per una botiga que encara no has afegit. Afegeix la botiga i passaran a ser de confiança.</string>
@@ -1068,6 +978,577 @@
     <string name="updates_filter_yesterday">Ahir</string>
     <string name="work_find_in_sources">Troba-ho a les teves fonts</string>
     <string name="work_franchise_order">Ordre per mirar / llegir</string>
-    <string name="work_metadata_source_note">Detalls i informació de les il·lustracions de les metadades d\'AniList. Verse no allotja res: la lectura i la visualització passen a les teves fonts.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">No s\'ha pogut carregar l\'inici. Comprova la connexió i torna-ho a provar.</string>
+    <string name="verse_home_featured_page">Destacat %1$d de %2$d</string>
+
+    
+    <string name="verse_discover_title">Descobreix</string>
+    <string name="verse_discover_trending">Tendència ara</string>
+    <string name="verse_discover_no_sources">Afegeix una font per començar a llegir i mirar.</string>
+    <string name="verse_discover_no_results">Res no coincideix amb els teus filtres.</string>
+    <string name="verse_discover_search_prompt">Cerca anime, manga i manhwa a les teves fonts.</string>
+    <string name="verse_discover_no_match">Sense resultats per a «%1$s».</string>
+    <string name="verse_discover_search_no_sources">Afegeix primer una font i després cerca aquí.</string>
+    <string name="verse_discover_clear_search">Esborra la cerca</string>
+    <string name="verse_discover_trending_error">La tendència no s\'ha pogut carregar ara.</string>
+
+    
+    <string name="verse_work_about">Quant a</string>
+    <string name="verse_work_read_more">Llegeix-ne més</string>
+    <string name="verse_work_read_less">Llegeix-ne menys</string>
+    <string name="verse_work_no_description">Encara no hi ha descripció.</string>
+    <string name="verse_work_details">Detalls</string>
+    <string name="verse_work_more">Més</string>
+    <string name="verse_work_load_error">No s\'han pogut carregar detalls addicionals d\'aquest títol.</string>
+    <string name="verse_work_start_reading">Comença a llegir</string>
+    <string name="verse_work_continue_reading">Continua · Capítol %1$s</string>
+    <string name="verse_work_read_from_start">Llegeix des del principi</string>
+    <string name="verse_work_start_watching">Comença a mirar</string>
+    <string name="verse_work_continue_watching">Continua · Episodi %1$s</string>
+    <string name="verse_work_continue_watching_plain">Continua mirant</string>
+    <string name="verse_work_watch_from_start">Mira des del principi</string>
+    <string name="verse_work_tracking">Seguiment</string>
+    <string name="verse_work_copy_link">Copia l\'enllaç</string>
+    <string name="verse_work_source_settings">Configuració de la font</string>
+    <string name="verse_work_sort_newest">Més recents primer</string>
+    <string name="verse_work_sort_oldest">Més antics primer</string>
+    <string name="verse_work_no_chapters">Encara no hi ha capítols.</string>
+    <string name="verse_work_no_episodes">Encara no hi ha episodis.</string>
+    <string name="verse_work_no_seasons">Encara no hi ha temporades.</string>
+    <string name="verse_work_read_state">Llegit</string>
+    <string name="verse_work_watched_state">Vist</string>
+    <string name="verse_work_next">Següent</string>
+    <string name="verse_work_downloaded">Descarregat</string>
+    <string name="verse_work_downloading">S\'està descarregant</string>
+    <string name="verse_work_sign_in">Inicia la sessió</string>
+    <string name="verse_work_sign_in_prompt">Inicia la sessió per valorar aquest títol i desar-lo a les teves llistes.</string>
+    <string name="verse_work_your_rating">La teva valoració</string>
+    <string name="verse_work_your_reaction">La teva reacció</string>
+    <string name="verse_work_be_first">Sigues la primera persona a valorar aquest títol.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d valoracions</string>
+    <string name="verse_work_average_rating">Valoració mitjana</string>
+    <string name="verse_work_find_hint">Cerca aquest títol a les teves fonts.</string>
+    <string name="verse_work_also_known_as">També conegut com a</string>
+    <string name="verse_work_format">Format</string>
+    <string name="verse_work_year">Any</string>
+    <string name="verse_work_next_update">Pròxima actualització</string>
+    <string name="verse_work_related_on_source">Relacionats en aquesta font</string>
+    <string name="verse_work_type">Tipus</string>
+    <string name="verse_work_source">Font</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Encara no hi ha res en aquesta llista.</string>
+    <string name="verse_library_category_main">Principal</string>
+    <string name="verse_library_clear_search">Esborra la cerca</string>
+    <string name="verse_library_discover_titles">Descobreix títols</string>
+    <string name="verse_library_done">Fet</string>
+    <string name="verse_library_empty_sentence">Els títols que desis viuran aquí.</string>
+    <string name="verse_library_more_options">Més opcions</string>
+    <string name="verse_library_no_results_sentence">Res no coincideix amb la teva cerca.</string>
+    <string name="verse_library_random_title">Obre un títol a l\'atzar</string>
+    <string name="verse_library_remove">Elimina</string>
+    <string name="verse_library_search_hint">Cerca a la teva biblioteca</string>
+    <string name="verse_library_selected_count">%1$s seleccionats</string>
+    <string name="verse_profile_about_anilist_credit">Els detalls dels títols i la informació de les il·lustracions provenen d\'AniList.</string>
+    <string name="verse_profile_account">Compte</string>
+    <string name="verse_profile_following_empty">Quan segueixis lectors, apareixeran aquí.</string>
+    <string name="verse_profile_following_title">Persones que segueixes</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Les teves dades</string>
+    <string name="verse_profile_group_your_app">La teva aplicació</string>
+    <string name="verse_profile_no_followers_sentence">Encara no hi ha seguidors.</string>
+    <string name="verse_profile_no_following_sentence">Encara no segueixes ningú.</string>
+    <string name="verse_profile_no_lists_sentence">Encara no tens llistes.</string>
+    <string name="verse_profile_replay_tour">Repeteix la visita guiada</string>
+    <string name="verse_profile_retry">Torna-ho a provar</string>
+    <string name="verse_profile_sign_in_sentence">Inicia la sessió per sincronitzar la teva biblioteca i seguir lectors.</string>
+    <string name="verse_profile_sources">Fonts</string>
+    <string name="verse_profile_stats_chapters">Capítols llegits</string>
+    <string name="verse_profile_stats_episodes">Episodis vistos</string>
+    <string name="verse_profile_stats_titles">Títols seguits</string>
+    <string name="verse_profile_updates">Actualitzacions</string>
+    <string name="verse_profile_user_not_found_sentence">No hem pogut trobar aquest lector.</string>
+    <string name="verse_profile_group_help">Ajuda i quant a</string>
+    <string name="verse_profile_advanced">Avançat</string>
+    <string name="verse_profile_advanced_subtitle">Lector, reproductor i més</string>
+    <string name="verse_profile_content_tier_message">Amagar 18+ amaga els títols 18+ i les fonts per a adults. Les fonts mixtes continuen visibles. Mostrar-ho tot demana la confirmació del dispositiu.</string>
+
+    
+    <string name="verse_first_run_title">Trieu el vostre idioma</string>
+    <string name="verse_first_run_subtitle">El podeu canviar més tard a Configuració.</string>
+    <string name="verse_first_run_continue">Continua</string>
+    <string name="verse_tour_home">Aquest és el vostre inici. Aquí apareixen els títols nous i populars.</string>
+    <string name="verse_tour_browse">Trobeu anime, manga i manhwa aquí.</string>
+    <string name="verse_tour_library">Tot el que seguiu és aquí.</string>
+    <string name="verse_tour_done_title">Ja esteu a punt!</string>
+    <string name="verse_tour_done">Gaudiu de Verse. Comenceu descarregant les vostres fonts.</string>
+    <string name="verse_tour_next">Següent</string>
+    <string name="verse_tour_skip">Omet la visita</string>
+    <string name="verse_tour_finish">Obtenir fonts</string>
+    <string name="verse_download_all_sources">Descarregar totes les fonts</string>
+    <string name="verse_download_all_subtitle">Afegeix fonts amb un toc. També pots triar les teves a sota.</string>
+    <string name="verse_downloading_sources">S\'estan descarregant les fonts…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Fet. S\'han instal·lat %1$d fonts.</string>
+    <string name="verse_download_done_failures">%1$d instal·lades, %2$d no s\'han pogut instal·lar. Torna-ho a provar a sota.</string>
+    <string name="verse_source_install">Instal·la</string>
+    <string name="verse_source_installing">S\'està instal·lant…</string>
+    <string name="verse_source_installed">Instal·lat</string>
+    <string name="verse_details">Detalls</string>
+    <string name="verse_hide_details">Amaga els detalls</string>
+    <string name="verse_stores_intro_short">Trieu una botiga per afegir les seves fonts.</string>
+    <string name="verse_store_short_yuzono">Anime en àrab, anglès i més</string>
+    <string name="verse_store_short_secozzi">La vostra biblioteca de Jellyfin o Stremio</string>
+    <string name="verse_store_short_salmanbappi">Fonts d\'anime en molts idiomes</string>
+    <string name="verse_store_short_project_nox">Més fonts d\'anime</string>
+    <string name="verse_store_short_amrkmn">Còpia de seguretat de Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga i manhwa en molts idiomes</string>
+    <string name="verse_store_short_bilalmesk">Manga i manhwa en àrab i anglès</string>
+    <string name="verse_store_short_kavita">El vostre servidor Kavita</string>
+    <string name="verse_store_short_mhrepo">Fonts de manga en molts idiomes</string>
+    <string name="verse_store_short_nyora">Més fonts de manga</string>
+    <string name="verse_store_short_generic">Fonts per a la vostra biblioteca</string>
+    <string name="verse_sources_all_installed">Totes les fonts estan instal·lades.</string>
+    <string name="verse_store_install_failed">No s\'ha pogut instal·lar. Toqueu per tornar-ho a provar.</string>
+    <string name="verse_sources_title">Fonts</string>
+    <string name="verse_sources_preparing">S\'està preparant…</string>
+    <string name="verse_sources_choose_extensions">Tria extensions</string>
+    <string name="verse_sources_installed_count">%1$d de %2$d instal·lades</string>
+    <string name="verse_sources_load_failed">No s\'han pogut carregar les fonts. Comprova la connexió i torna-ho a provar.</string>
+    <string name="verse_tour_start_reading">Comença a llegir</string>
+    <string name="verse_tour_step_progress">%1$d de %2$d</string>
+    <string name="verse_guide_title">Primers passos</string>
+    <string name="verse_guide_subtitle">Uns quants passos opcionals. Ho pots canviar tot més tard a la Configuració.</string>
+
+    
+    <string name="verse_home_empty_message">Afegeix una font i les teves històries apareixeran aquí.</string>
+    <string name="verse_home_progress_chapters">%1$s de %2$s capítols</string>
+    <string name="verse_home_progress_episodes">%1$s de %2$s episodis</string>
+    <string name="verse_discover_sources">Fonts</string>
+    <string name="verse_discover_no_genre_in_source">Encara no hi ha títols de %1$s a %2$s.</string>
+    <string name="verse_discover_section_empty">Encara no hi ha res aquí.</string>
+    <string name="verse_discover_nothing_loaded">No s\'ha pogut carregar res ara.</string>
+    <string name="verse_discover_offline_banner">No s\'ha carregat res. Comprova la connexió i torna-ho a provar.</string>
+    <string name="verse_discover_see_all_trending">Veure totes les tendències</string>
+    <string name="verse_discover_show_less">Mostra menys</string>
+    <string name="verse_discover_more_sources">Més fonts</string>
+    <string name="verse_discover_sources_off">Les teves fonts estan desactivades. Activa\'n una per veure els seus títols aquí.</string>
+    <string name="verse_discover_open_sources">Obre les fonts</string>
+    <string name="verse_discover_source_load_error">%1$s no s\'ha pogut carregar ara.</string>
+    <string name="verse_discover_search_unreachable">La cerca no ha pogut arribar a les teves fonts.</string>
+    <string name="verse_discover_search_empty_sources">Sense resultats en %1$d fonts més.</string>
+    <string name="verse_discover_found_in">Trobat a %1$s — obrint…</string>
+    <string name="verse_discover_popular_searches">Cerques populars</string>
+    <string name="verse_discover_catalogue_error">Aquesta font no s\'ha pogut carregar ara.</string>
+    <string name="verse_discover_catalogue_empty">Encara no hi ha res aquí.</string>
+    <string name="verse_discover_in_library">A la biblioteca</string>
+    <string name="verse_discover_search_sources_off">Les teves fonts estan desactivades. Activa\'n una i després cerca aquí.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Obtingues les teves fonts</string>
+    <string name="verse_download_all_subtitle_count">Afegeix %1$d fonts de %2$d botigues. També pots triar les teves a sota.</string>
+    <string name="verse_sources_adding_stores">S\'estan afegint botigues… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Res aquí coincideix amb la teva configuració de contingut.</string>
+    <string name="verse_store_change_content_setting">Canvia la configuració de contingut</string>
+    <string name="verse_store_load_failed">No s\'ha pogut carregar aquesta botiga.</string>
+    <string name="verse_store_loading">S\'estan carregant les fonts…</string>
+    <string name="verse_store_set_up">Configura</string>
+    <string name="verse_store_self_hosted_hint">Obre\'l des de Les teves fonts de dalt per introduir l\'adreça del teu servidor.</string>
+    <string name="verse_stores_self_hosted_title">El teu propi servidor</string>
+    <string name="verse_stores_self_hosted_intro">Aquestes es connecten a un servidor que gestiones tu. No formen part de Baixa-ho tot.</string>
+    <string name="verse_store_backup_copy">Còpia de seguretat</string>
+    <string name="verse_tier_safe">Segur</string>
+    <string name="verse_tier_mixed">Mixt</string>
+    <string name="verse_tier_some_18plus">Alguns 18+</string>
+    <string name="verse_store_error_plain">No s\'ha pogut arribar a aquesta botiga. Comprova la connexió i torna-ho a provar.</string>
+    <string name="verse_store_error_detail">Detall de l\'error: %1$s</string>
+    <string name="verse_sources_no_search_results">Cap font coincideix amb «%1$s».</string>
+    <string name="verse_sources_clear_search">Esborra la cerca</string>
+    <string name="verse_sources_untrusted_plain">%1$d esperen el teu permís</string>
+
+    
+    <string name="verse_work_clear_filters">Esborra els filtres</string>
+    <string name="verse_work_continue_reading_plain">Continua llegint</string>
+    <string name="verse_work_continue_season">Continua · Temporada %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Els teus filtres amaguen tots els capítols.</string>
+    <string name="verse_work_filtered_empty_episodes">Els teus filtres amaguen tots els episodis.</string>
+    <string name="verse_work_filtered_empty_seasons">Els teus filtres amaguen totes les temporades.</string>
+    <string name="verse_work_find_other_sources">Cerca en altres fonts</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Novel·la lleugera</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Pel·lícula</string>
+    <string name="verse_work_format_music">Música</string>
+    <string name="verse_work_format_novel">Novel·la</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Història única</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Especial</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV curt</string>
+    <string name="verse_work_list_failed">No s\'ha pogut afegir això a la llista. Torna-ho a provar.</string>
+    <string name="verse_work_list_visibility">Qui pot veure aquesta llista?</string>
+    <string name="verse_work_migrate_plain">Mou a una altra font</string>
+    <string name="verse_work_missing_items">Falten %1$d números en aquesta llista.</string>
+    <string name="verse_work_open_anilist">Obre a AniList</string>
+    <string name="verse_work_open_season">Obre la temporada %1$s</string>
+    <string name="verse_work_open_source_page">Obre la pàgina de la font</string>
+    <string name="verse_work_rating_failed">No s\'ha pogut desar la teva valoració. Torna-ho a provar.</string>
+    <string name="verse_work_ratings_count">%1$d valoracions</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Treu de la biblioteca</string>
+    <string name="verse_work_role_background">De fons</string>
+    <string name="verse_work_role_main">Principal</string>
+    <string name="verse_work_role_supporting">Secundari</string>
+    <string name="verse_work_select_hint">Mantén premut un element per seleccionar-lo.</string>
+    <string name="verse_work_showing_of">Mostrant %1$d de %2$d</string>
+    <string name="verse_work_sort_alpha">Alfabètic</string>
+    <string name="verse_work_sort_az">De la A a la Z</string>
+    <string name="verse_work_sort_date">Per data</string>
+    <string name="verse_work_sort_number">Per número</string>
+    <string name="verse_work_sort_source">Ordre de la font</string>
+    <string name="verse_work_sort_za">De la Z a la A</string>
+    <string name="verse_work_update_interval_plain">Interval de comprovació d\'actualitzacions</string>
+    <string name="verse_work_verse_average">Mitjana de Verse</string>
+    <string name="verse_work_view_cover">Veure la portada</string>
+    <string name="verse_work_you_are_here">Ets aquí</string>
+    <string name="verse_library_action_move">Mou</string>
+    <string name="verse_library_action_read">Llegit</string>
+    <string name="verse_library_action_unread">No llegit</string>
+    <string name="verse_library_continue">Continua</string>
+    <string name="verse_library_error_sentence">Alguna cosa ha anat malament en carregar la teva biblioteca.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Vols eliminar %1$s títols de la teva biblioteca? El teu historial de lectura es conservarà.</string>
+    <string name="verse_library_remove_confirm_one">Vols eliminar 1 títol de la teva biblioteca? El teu historial de lectura es conservarà.</string>
+    <string name="verse_library_retry">Torna-ho a provar</string>
+    <string name="verse_library_select_titles">Selecciona títols</string>
+    <string name="verse_library_show_all">Mostra-ho tot</string>
+    <string name="verse_library_type_empty_sentence">Encara no hi ha títols d\'aquest tipus.</string>
+    <string name="verse_profile_advanced_title">Configuració avançada</string>
+    <string name="verse_profile_back">Enrere</string>
+    <string name="verse_profile_backup_storage">Còpia de seguretat i emmagatzematge</string>
+    <string name="verse_profile_copy_debug">Copia la informació de depuració</string>
+    <string name="verse_profile_creating_list">Creant la llista…</string>
+    <string name="verse_profile_deleting_account">Eliminant el compte…</string>
+    <string name="verse_profile_downloads_subtitle">Capítols i episodis desats</string>
+    <string name="verse_profile_follow_failed">No s\'ha pogut actualitzar el seguiment. Torna-ho a provar.</string>
+    <string name="verse_profile_go_to_sign_in">Ves a iniciar sessió</string>
+    <string name="verse_profile_list_empty_sentence">Aquesta llista és buida.</string>
+    <string name="verse_profile_list_error_sentence">Alguna cosa ha anat malament en carregar aquesta llista.</string>
+    <string name="verse_profile_load_error_sentence">Alguna cosa ha anat malament en carregar aquest lector.</string>
+    <string name="verse_profile_not_synced_yet">Encara no sincronitzat</string>
+    <string name="verse_profile_open_profile">Obre el perfil</string>
+    <string name="verse_profile_open_reader">Obre un lector pel nom d\'usuari</string>
+    <string name="verse_profile_saving">Desant…</string>
+    <string name="verse_profile_sign_out_confirm">Vols tancar la sessió de Verse? La teva biblioteca en aquest dispositiu es conservarà.</string>
+    <string name="verse_profile_signing_in">Iniciant la sessió…</string>
+    <string name="verse_profile_unnamed_reader">Lector de Verse</string>
+    <string name="verse_profile_uploading_avatar">Pujant la foto…</string>
+
+    
+    <string name="verse_tier_lock_needed">Configura primer un bloqueig de pantalla del dispositiu per pujar el nivell de contingut.</string>
+
+    
+    <string name="verse_home_hero_view">Veure</string>
+    <string name="verse_home_top_ten_trending">Top 10 de tendències</string>
+    <string name="verse_home_search_hint">Cerca històries</string>
+    <string name="verse_home_offline_note">No tens connexió. Es mostra la teva biblioteca.</string>
+
+    
+    <string name="verse_discover_filters">Filtres</string>
+    <string name="verse_discover_more_genres">Més gèneres</string>
+    <string name="verse_discover_genres">Gèneres</string>
+    <string name="verse_discover_website">Lloc web</string>
+    <string name="verse_discover_languages">Idiomes</string>
+    <string name="verse_discover_search_partial">No s\'ha pogut accedir a algunes fonts. Es mostren les que han respost.</string>
+    <string name="verse_discover_search_partial_empty">No s\'ha pogut accedir a algunes fonts i la resta no ha trobat res per a \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Les teves fonts</string>
+    <string name="verse_sources_see_stores">Vegeu les botigues de sota</string>
+    <string name="verse_sources_setup_needed">La teva configuració de contingut amaga totes les fonts. Canvia-la per obtenir fonts.</string>
+    <string name="verse_download_stopped">Aturat. %1$d fonts instal·lades.</string>
+    <string name="verse_source_queued">En cua</string>
+    <string name="verse_source_hidden_by_tier">Instal·lat — amagat per la teva configuració de contingut</string>
+    <string name="verse_language_no_match">Cap idioma coincideix amb «%1$s».</string>
+    <string name="verse_tour_sources_hint">Aquest botó afegeix les teves fonts. Després de la visita, toca\'l — o tria les teves a sota.</string>
+    <string name="verse_store_search_hint">Cerca extensions</string>
+    <string name="verse_store_no_extension_match">Cap extensió coincideix amb «%1$s».</string>
+
+    
+    <string name="verse_theme_sentence">Tria com es veu Verse. Canvia de seguida.</string>
+    <string name="verse_theme_system_subtitle">Segueix el telèfon</string>
+    <string name="verse_theme_light_subtitle">Fons clar</string>
+    <string name="verse_theme_dark_subtitle">Fons blau marí fosc</string>
+    <string name="verse_downloads_used">ocupat per les descàrregues</string>
+    <string name="verse_downloads_see_titles">Veure els títols descarregats</string>
+    <string name="verse_downloads_wifi_only">Descarregar només amb Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Estalvia dades mòbils</string>
+    <string name="verse_downloads_location">Ubicació de les descàrregues</string>
+    <string name="verse_downloads_delete_all">Elimina totes les descàrregues</string>
+    <string name="verse_downloads_delete_all_subtitle">Allibera espai en aquest telèfon</string>
+    <string name="verse_downloads_delete_confirm">S\'eliminaran tots els capítols i episodis descarregats. La teva biblioteca es manté.</string>
+    <string name="verse_downloads_deleted">Descàrregues eliminades</string>
+    <string name="verse_downloads_delete_failed">No s\'han pogut eliminar les descàrregues. Torna-ho a provar.</string>
+    <string name="verse_downloads_deleting">Eliminant les descàrregues…</string>
+    <string name="verse_copied">Copiat</string>
+    <string name="verse_language_search_hint">Cerca idiomes</string>
+    <string name="verse_language_clear_search">Esborra la cerca</string>
+    <string name="verse_language_no_results">Cap idioma coincideix amb la cerca.</string>
+    <string name="verse_library_filter">Filtre</string>
+    <string name="verse_library_select">Selecciona</string>
+    <string name="verse_library_selected_hidden">%1$s seleccionats i amagats pel filtre</string>
+    <string name="verse_library_undo">Desfés</string>
+    <string name="verse_library_action_failed">No ha funcionat. Torna-ho a provar.</string>
+    <string name="verse_library_category_gone">Aquesta llista ja no està disponible.</string>
+    <string name="verse_library_identifying">Identificant…</string>
+    <string name="verse_library_identify_failed">Alguns títols no s\'han pogut identificar.</string>
+    <string name="verse_library_lists_title">Llistes</string>
+    <string name="verse_library_lists_showing">Es mostren %1$s de %2$s llistes</string>
+    <string name="verse_library_list_hidden">Amagada</string>
+    <string name="verse_library_list_show">Mostra</string>
+    <string name="verse_library_new_list_hint">Nom de la llista nova</string>
+    <string name="verse_library_create_list">Crea</string>
+    <string name="verse_library_unread_count">%1$s sense llegir</string>
+    <string name="verse_list_add_titles">Afegeix títols</string>
+    <string name="verse_list_add_failed">No s\'ha pogut afegir aquest títol. Torna-ho a provar.</string>
+    <string name="verse_list_not_found">Aquesta llista ja no està disponible.</string>
+    <string name="verse_list_no_candidates">Els títols que desis a la biblioteca apareixeran aquí.</string>
+    <string name="verse_list_already_added">Ja és en aquesta llista</string>
+    <string name="verse_profile_last_synced">Última sincronització: %1$s</string>
+    <string name="verse_username_label">Nom d\'usuari</string>
+    <string name="verse_advanced_appearance_subtitle">Tots els temes de color i opcions de pantalla</string>
+    <string name="verse_advanced_downloads_subtitle">Velocitat, formats i descàrregues automàtiques</string>
+    <string name="verse_advanced_library_subtitle">Ordenació, categories i actualitzacions</string>
+    <string name="verse_advanced_reader_subtitle">Pàgines, direcció i comoditat de lectura</string>
+    <string name="verse_advanced_player_subtitle">Reproducció, subtítols i gestos</string>
+    <string name="verse_advanced_tracking_subtitle">Connecta serveis de seguiment</string>
+    <string name="verse_advanced_browse_subtitle">Comportament de fonts i extensions</string>
+    <string name="verse_advanced_security_subtitle">Bloqueja l\'aplicació i protegeix l\'accés</string>
+    <string name="verse_advanced_advanced_subtitle">Opcions tècniques per a experts</string>
+
+    
+    <string name="verse_work_airing_in">S\'emet en %1$s</string>
+    <string name="verse_work_chapter_fallback">Capítol</string>
+    <string name="verse_work_delete_chapters_count">Vols suprimir %1$d capítols?</string>
+    <string name="verse_work_delete_episodes_count">Vols suprimir %1$d episodis?</string>
+    <string name="verse_work_episode_fallback">Episodi</string>
+    <string name="verse_work_filter_any">Qualsevol</string>
+    <string name="verse_work_filter_exclude">Exclou</string>
+    <string name="verse_work_filter_include">Inclou</string>
+    <string name="verse_work_no_extra_info">No hi ha informació addicional per a aquesta obra.</string>
+    <string name="verse_work_ratings_unavailable">Les valoracions no estan disponibles per a aquest títol.</string>
+    <string name="verse_work_scanlator_hidden">Ocult</string>
+    <string name="verse_work_scanlator_hidden_chapters">El filtre de scanlators amaga tots els capítols.</string>
+    <string name="verse_work_scanlator_shown">Visible</string>
+    <string name="verse_work_selected_count">%1$d seleccionats</string>
+    <string name="verse_work_show_badges">Mostra les insígnies</string>
+    <string name="verse_work_show_titles">Mostra els títols</string>
+    <string name="verse_work_tap_again_remove">Toca la teva valoració de nou per eliminar-la.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 font està amagada per la teva configuració de contingut</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d fonts estan amagades per la teva configuració de contingut</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Mostra-ho tot</string>
+    <string name="verse_work_scanlator_hide_all">Amaga-ho tot</string>
+
+    
+    <string name="verse_genre_dementia">Demència</string>
+    <string name="verse_genre_demons">Dimonis</string>
+    <string name="verse_genre_game">Joc</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Històric</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Màgia</string>
+    <string name="verse_genre_martial_arts">Arts marcials</string>
+    <string name="verse_genre_military">Militar</string>
+    <string name="verse_genre_parody">Paròdia</string>
+    <string name="verse_genre_police">Policia</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Vida escolar</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Espai</string>
+    <string name="verse_genre_super_power">Superpoder</string>
+    <string name="verse_genre_vampire">Vampir</string>
+    <string name="verse_search_genre_by_name">Cercat per nom</string>
+    <string name="verse_search_genre_chip">Gènere: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Deseu una còpia de la vostra biblioteca i la configuració, o recupereu-ne una.</string>
+    <string name="verse_backup_now">Fes una còpia ara</string>
+    <string name="verse_backup_started">S\'ha iniciat la còpia de seguretat</string>
+    <string name="verse_backup_last">Última còpia de seguretat: %1$s</string>
+    <string name="verse_backup_never">Encara no hi ha cap còpia de seguretat en aquest telèfon.</string>
+    <string name="verse_advanced_data_subtitle">Programació de còpies, memòria cau i exportació de la biblioteca</string>
+    <string name="verse_downloads_delete_partial">Algunes baixades no s\'han pogut suprimir. %1$s encara és al telèfon.</string>
+    <string name="verse_downloads_location_app_folder">Carpeta de l\'aplicació Verse</string>
+    <string name="verse_library_identify_failed_soft">No s\'ha pogut identificar — toqueu per tornar-ho a provar</string>
+    <string name="verse_profile_sign_in_unavailable">L\'inici de sessió encara no està disponible en aquesta versió. Tota la resta funciona sense compte.</string>
+    <string name="verse_theme_colors_on">Els colors de Verse estan activats</string>
+    <string name="verse_theme_colors_off">Hi ha altres colors activats. Trieu Clar, Fosc o Sistema per utilitzar els colors de Verse.</string>
+    <string name="verse_list_candidates_loading">S\'estan carregant els títols…</string>
+    <string name="verse_list_candidates_failed">No s\'han pogut carregar els títols.</string>
+
+    
+    <string name="verse_sources_all_off">Les vostres fonts estan desactivades. Podeu tornar-les a activar a Extensions.</string>
+    <string name="verse_sources_manage_extensions">Gestiona Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Cerca aquest títol</string>
+    <string name="verse_manual_match_explain">No hem pogut fer coincidir aquest títol automàticament. Tria el correcte:</string>
+    <string name="verse_manual_match_none">Cap d\'aquests</string>
+    <string name="verse_manual_match_no_results">No hem trobat res per a aquest títol.</string>
+    <string name="verse_manual_match_failed">No s\'han pogut carregar les coincidències. Comprova la connexió i torna-ho a provar.</string>
+    <string name="verse_manual_match_searching">Cercant…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Escriviu el títol en anglès o romaji</string>
+    <string name="verse_manual_match_search_action">Cerca</string>
+
+    
+    <string name="verse_restore_sentence">Això recupera la vostra biblioteca, llistes i configuració del fitxer de còpia de seguretat que heu triat. El que hi ha ara en aquest telèfon es substituirà pel contingut del fitxer.</string>
+    <string name="verse_restore_chosen_file">Fitxer triat: %1$s</string>
+    <string name="verse_restore_unnamed_file">Fitxer de còpia de seguretat</string>
+    <string name="verse_restore_checking">S\'està comprovant aquest fitxer…</string>
+    <string name="verse_restore_working">S\'està restaurant la vostra còpia de seguretat… Això pot trigar una estona. Podeu sortir d\'aquesta pantalla: Verse us avisarà quan acabi.</string>
+    <string name="verse_restore_done">La vostra biblioteca ha tornat. La configuració coincideix amb el fitxer, excepte la vostra configuració de contingut, que una restauració mai no puja.</string>
+    <string name="verse_restore_failed">La restauració no s\'ha completat. Comproveu la vostra biblioteca i torneu-ho a provar, o trieu un altre fitxer de còpia de seguretat.</string>
+    <string name="verse_restore_invalid_file">Aquest fitxer no s\'ha pogut llegir com una còpia de seguretat de Verse. Trieu un fitxer de còpia creat per Verse i torneu-ho a provar.</string>
+    <string name="verse_restore_missing_note">Algunes coses d\'aquesta còpia de seguretat necessiten fonts o comptes que encara no estan preparats en aquest telèfon. Podeu restaurar igualment; és possible que aquestes parts no s\'obrin fins que les afegiu.</string>
+    <string name="verse_restore_pick_other">Trieu un altre fitxer</string>
+    <string name="verse_downloads_location_loading">S\'està comprovant…</string>
+    <string name="verse_library_list_will_show">Es mostrarà quan toqueu Fet</string>
+    <string name="verse_library_list_keep_hidden">Mantén-la amagada</string>
+    <string name="verse_library_removed_count">S\'han eliminat %1$d títols de la vostra biblioteca</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Esborra el gènere</string>
+    <string name="verse_discover_sources_tier_hidden">La teva configuració de contingut amaga les teves fonts. Canvia-la per veure-les aquí.</string>
+    <string name="verse_discover_change_content_setting">Canvia la configuració de contingut</string>
+    <string name="verse_discover_sources_language_hidden">La teva configuració d\'idioma amaga les teves fonts. Activa un idioma a Fonts per veure-les aquí.</string>
+
+    
+    <string name="verse_restore_waiting">Una altra restauració s\'està acabant primer. La vostra començarà sola. Podeu sortir d\'aquesta pantalla: Verse la iniciarà per vosaltres.</string>
+    <string name="verse_restore_background">Encara s\'està restaurant en segon pla. Podeu marxar — la vostra biblioteca s\'actualitzarà quan acabi.</string>
+    <string name="verse_library_selected_list_a11y">Llista %1$s seleccionada. Toqueu per mostrar la llista principal.</string>
+    <string name="verse_library_titles_in_list">%1$s títols en aquesta llista</string>
+    <string name="verse_library_titles_in_list_one">1 títol en aquesta llista</string>
+    <string name="verse_library_titles_all_lists">%1$s títols en totes les llistes</string>
+    <string name="verse_library_titles_all_lists_one">1 títol en totes les llistes</string>
+
+    
+    <string name="verse_home_badge_unread">Capítols i episodis no llegits a les fonts que podeu veure: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">S\'està desant…</string>
+    <string name="verse_manual_match_confirm_failed">No s\'ha pogut desar aquesta coincidència. Comprova la connexió i torna-ho a provar.</string>
+
+    
+    <string name="verse_download_nothing_new">No hi ha res nou per baixar.</string>
+    <string name="verse_sources_extensions_off">Les teves fonts instal·lades estan desactivades. Torna-les a activar a Extensions.</string>
+    <string name="verse_sources_only_local">De moment, només els teus fitxers locals.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">La teva configuració de contingut amaga aquesta font. Canvia-la per veure\'n els títols aquí.</string>
+    <string name="verse_discover_trending_tier_hidden">La teva configuració de contingut amaga els títols en tendència. Canvia-la per veure\'ls aquí.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Fet. S\\'han instal·lat %1$d fonts. %2$d s\'han omès per la teva configuració de contingut.</string>
+    <string name="verse_download_done_skipped_failures">%2$d s\'han omès per la teva configuració de contingut. %1$d instal·lades, %3$d no s\\'han pogut instal·lar. Torna-ho a provar a sota.</string>
+    <string name="verse_download_stopped_skipped">Aturat. %1$d fonts instal·lades. %2$d s\'han omès per la teva configuració de contingut.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Ara mateix no hi ha títols %1$s en tendència.</string>
+    <string name="verse_search_locals_only_tier_hidden">Ara mateix només es poden cercar els teus fitxers locals. Les altres fonts estan ocultes per la teva configuració de contingut.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">La teva configuració de contingut amaga aquest títol. Canvia-la per veure\'n més aquí.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">La restauració s\'ha cancel·lat abans d\'acabar.</string>
+    <string name="verse_restore_foreign_running">Ja s\'està executant una restauració. Quan acabi, podreu restaurar aquest fitxer.</string>
+    <string name="verse_library_tier_hidden_count">%1$d títols estan ocults per la vostra configuració de contingut</string>
+    <string name="verse_library_tier_hidden_one">1 títol està ocult per la vostra configuració de contingut</string>
+    <string name="verse_library_list_hidden_search">No hi ha coincidències en aquesta llista. Les vostres coincidències són a les altres llistes.</string>
+    <string name="verse_library_list_hidden_filter">El vostre filtre de tipus amaga aquesta llista.</string>
+    <string name="verse_library_search_type_hidden">El vostre filtre de tipus amaga les vostres coincidències.</string>
+    <string name="verse_library_see_your_titles">Vegeu els vostres títols</string>
+    <string name="verse_tier_auth_failed">Això no ha funcionat. La vostra configuració de contingut no ha canviat.</string>
+    <string name="verse_profile_avatar_too_large">Aquesta imatge és massa gran. Trieu-ne una de més petita.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Més opcions per a %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">No hi ha coincidències a les vostres llistes visibles. Les vostres coincidències són a les llistes ocultes.</string>
+    <string name="verse_library_type_hidden_lists">No hi ha títols d\'aquest tipus a les vostres llistes visibles. Els vostres són a les llistes ocultes.</string>
+    <string name="verse_library_titles_hidden_lists">Els vostres títols són a les llistes ocultes.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Títol ocult</string>
+    <string name="verse_list_add_check_failed">No s\'ha pogut comprovar aquest títol ara. Torna-ho a provar d\'aquí a un moment.</string>
+    <string name="verse_downloads_delete_still_working">Encara s\'estan suprimint les descàrregues. Això pot trigar una mica.</string>
+    <string name="verse_downloads_deleting_hide">Amaga</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">No hi ha resultats per a «%1$s» als vostres fitxers locals. Afegiu fonts per cercar més.</string>
+    <string name="verse_work_tier_unchecked">Aquest títol encara no s\'ha pogut comprovar, així que de moment roman ocult. Torna-ho a provar o canvia la configuració de contingut per veure\'l.</string>
+    <string name="verse_list_add_hidden_by_tier">Aquest títol està ocult per la vostra configuració de contingut, així que no s\'ha afegit.</string>
+    <string name="verse_download_run_error">Alguna cosa ha anat malament i la baixada s\'ha aturat abans d\'hora. S\'han instal·lat %1$d fonts. Torneu-ho a provar a baix.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Ara mateix només es poden cercar els teus fitxers locals. Les teves fonts estan desactivades.</string>
+    <string name="verse_search_locals_only_language_hidden">Ara mateix només es poden cercar els teus fitxers locals. La teva configuració d\\'idioma amaga les teves fonts.</string>
+    <string name="verse_work_tier_checking">S\'està comprovant aquest títol…</string>
+    <string name="verse_work_tier_unchecked_no_match">Aquest títol encara no s\'ha pogut comprovar, així que de moment roman ocult. Troba el títol correcte per comprovar-lo o canvia la configuració de contingut per veure\'l.</string>
+    <string name="verse_profile_list_more_title_one">1 títol més</string>
+    <string name="verse_profile_list_more_titles">%1$d títols més</string>
+    <string name="verse_language_results_count">Idiomes: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">No s’ha pogut restaurar la vostra configuració de contingut, així que es queda com estava. Tota la resta ha tornat.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">S\'està comprovant 1 títol…</string>
+    <string name="verse_profile_list_checking_count">S\'estan comprovant %1$d títols…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">No s\'han pogut carregar les valoracions. Comprova la connexió i torna-ho a provar.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Trobat a %1$s — obre\'l des dels resultats de sota</string>
 </resources>

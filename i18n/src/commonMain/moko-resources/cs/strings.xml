@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="categories">Kategorie</string>
     <string name="manga">Záznamy v knihovně</string>
@@ -849,21 +849,15 @@
     <string name="action_toggle_private_on">Sledovat soukromě</string>
     <string name="action_toggle_private_off">Sledovat veřejně</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Zobrazit NSFW anime zdroje</string>
-    <string name="pref_manga_content_tier">Úroveň obsahu mangy</string>
-    <string name="pref_manga_content_tier_safe_only">Jen bezpečný</string>
-    <string name="pref_manga_content_tier_safe_mixed">Bezpečný + smíšený</string>
+    
+    <string name="pref_manga_content_tier">Úroveň obsahu</string>
+    <string name="pref_manga_content_tier_safe_only">Skrýt 18+</string>
     <string name="pref_manga_content_tier_all">Vše včetně NSFW (18+)</string>
     <string name="unified_search_title">Jednotné vyhledávání</string>
     <string name="unified_search_hint">Hledat ve všech vašich zdrojích…</string>
     <string name="unified_search_tab_all">Vše</string>
-    <string name="unified_search_tab_arabic">Arabské zdroje</string>
-    <string name="unified_search_tab_english">Anglické zdroje</string>
     <string name="unified_search_show_more">Zobrazit více</string>
     <string name="unified_search_exact_match">Přesná shoda</string>
-    <string name="unified_search_source_error">Tento zdroj se nepodařilo prohledat</string>
-    <string name="unified_search_no_sources">Zatím nejsou nainstalované žádné zdroje</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -884,10 +878,7 @@
     <string name="work_relation_summary">Shrnutí</string>
     <string name="work_relation_other">Související</string>
     <string name="verse_profile">Profil</string>
-    <string name="verse_profile_signed_out_title">Váš profil Verse</string>
-    <string name="verse_profile_signed_out_summary">Přihlaste se a synchronizujte svou knihovnu a pokrok ve čtení mezi zařízeními, hodnoťte díla, vytvářejte veřejné seznamy a sledujte ostatní čtenáře. Aplikace zůstává plně použitelná i bez účtu.</string>
     <string name="verse_sign_in_google">Přihlásit se přes Google</string>
-    <string name="verse_sign_in_coming_soon">Přihlášení již brzy</string>
     <string name="verse_sign_out">Odhlásit se</string>
     <string name="verse_delete_account">Smazat účet</string>
     <string name="verse_delete_account_confirm">Smazat váš účet Verse a všechna synchronizovaná data? Tuto akci nelze vrátit zpět. Místní knihovna v tomto zařízení zůstane nedotčená.</string>
@@ -900,16 +891,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Upravit profil</string>
     <string name="verse_change_avatar">Změnit avatar</string>
-    <string name="verse_privacy_note">Synchronizace ukládá záznamy ve vaší knihovně a pokrok ve čtení a sledování, vaše hodnocení a seznamy i váš profil. Dokud nejste přihlášeni, nic se nenahrává. Smazání účtu vše odstraní ze serveru.</string>
-    <string name="verse_stats_works">Díla</string>
-    <string name="verse_stats_completed">Dokončeno</string>
     <string name="verse_followers">Sledující</string>
     <string name="verse_following">Sledovaní</string>
     <string name="verse_follow">Sledovat</string>
     <string name="verse_unfollow">Přestat sledovat</string>
-    <string name="verse_find_people">Najít lidi</string>
-    <string name="verse_username_search_hint">Hledat podle uživatelského jména</string>
-    <string name="verse_user_not_found">Uživatel nenalezen</string>
     <string name="verse_my_lists">Moje seznamy</string>
     <string name="verse_no_lists_yet">Zatím žádné seznamy</string>
     <string name="verse_create_list">Vytvořit seznam</string>
@@ -919,8 +904,6 @@
     <string name="verse_add_to_list">Přidat do seznamu</string>
     <string name="verse_added_to_list">Přidáno do seznamu</string>
     <string name="verse_ratings">Hodnocení</string>
-    <string name="verse_rate_this">Ohodnotit toto dílo</string>
-    <string name="verse_rating_average">%1$s v průměru z %2$d hodnocení Verse</string>
     <string name="verse_rating_anilist">Průměr AniList: %s</string>
     <string name="verse_reaction_love">Miluju</string>
     <string name="verse_reaction_like">Líbí se mi</string>
@@ -934,37 +917,16 @@
     <string name="verse_sync_failed">Synchronizace se nezdařila, bude zopakována</string>
     <string name="verse_generic_error">Něco se pokazilo. Zkuste to prosím znovu.</string>
     <string name="communityStores.title">Obchody komunity</string>
-    <string name="communityStores.settingsSubtitle">Volitelná úložiště třetích stran, která si zapnete sami</string>
-    <string name="communityStores.intro">Verse se dodává pouze se zapnutými bezpečnými a legálními obchody. Obchody komunity níže jsou úložiště třetích stran: nic se nepřidá, dokud neklepnete na „Zapnout“, a Verse jejich obsah nehostuje ani neschvaluje.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa a manhua</string>
-    <string name="communityStores.enableAll">Zapnout vše</string>
-    <string name="communityStores.enable">Zapnout</string>
-    <string name="communityStores.enabled">Zapnuto</string>
     <string name="communityStores.languages">Jazyky: %1$s</string>
     <string name="communityStores.arabicVerified">Obsahuje arabské zdroje</string>
     <string name="communityStores.origin">Původ: %1$s</string>
     <string name="communityStores.fingerprint">Podpisový klíč: %1$s</string>
-    <string name="communityStores.tierSafe">Bezpečný</string>
-    <string name="communityStores.tierMixed">Smíšený</string>
-    <string name="communityStores.tierMixed18">Smíšený +18</string>
     <string name="communityStores.thirdPartyWarning">Úložiště třetí strany přidané podle vašeho výběru. Verse jeho obsah nehostuje ani neschvaluje.</string>
     <string name="communityStores.selfHostedNote">Vlastní server: připojuje se k serveru a knihovně, které provozujete sami. Žádný veřejný katalog neexistuje.</string>
     <string name="communityStores.upgradeNote">Tento obchod používá moderní formát obchodů. Jeho rozšíření se instalují a běží přímo.</string>
     <string name="communityStores.openMangaRepos">Otevřít obchody s rozšířeními mangy</string>
-    <string name="communityStores.enableAllDialogTitle">Zapnout všechny obchody komunity?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Tím se všechny obchody komunity pro anime níže přidají jako úložiště třetích stran podle vašeho vlastního výběru.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Tím se všechny obchody komunity pro mangu níže přidají jako úložiště třetích stran podle vašeho vlastního výběru.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Zdroje pro dospělé (+18) zůstanou skryté, dokud v nastavení procházení nezapnete volbu zdrojů NSFW.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse nenese odpovědnost za obsah, dostupnost ani bezpečnost třetích stran. Kterýkoli obchod můžete kdykoli odebrat.</string>
-    <string name="communityStores.enableAllConfirm">Zapnout vše</string>
-    <string name="communityStores.summaryTitle">Obchody komunity</string>
-    <string name="communityStores.summarySuccess">%1$s — zapnuto</string>
-    <string name="communityStores.summaryFailed">%1$s — nepodařilo se přidat</string>
-    <string name="communityStores.errorNetwork">Nepodařilo se přidat: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Nepodařilo se přidat: úložiště se nepodařilo ověřit.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Nepodařilo se přidat: jiné úložiště již používá tento podpisový klíč.</string>
-    <string name="communityStores.errorNeedsUpgrade">Nepodařilo se přidat: tento obchod se nepodařilo ověřit.</string>
     <string name="communityStores.descGeneric">Úložiště rozšíření třetí strany.</string>
     <string name="communityStores.descYuzonoAnime">Největší katalog anime s nejlepším pokrytím arabských zdrojů a také anglickými a globálními zdroji.</string>
     <string name="communityStores.descSecozzi">Sledujte ze své vlastní knihovny Jellyfin, Stremio nebo Torbox. Je zapnutý ve výchozím nastavení, protože poskytuje pouze média, která sami hostujete.</string>
@@ -983,91 +945,39 @@
     <string name="verse_update_now">Aktualizovat nyní</string>
     <string name="verse_update_later">Později</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">O aplikaci Verse</string>
-    <string name="about_verse_disclaimer">Verse je čtečka a přehrávač pro zdroje, které sami přidáte. Verse nic nehostuje, neukládá ani nedistribuuje žádná média — vaše knihovna, vaše zdroje.</string>
     <string name="browse_clear_filters">Vymazat filtry</string>
-    <string name="browse_empty_results_hint">Nic zde neodpovídá vašim filtrům. Vymažte je, nebo prohledejte všechny své zdroje.</string>
-    <string name="browse_from_source">z %1$s</string>
     <string name="browse_genre_all">Všechny žánry</string>
-    <string name="browse_listing_latest">Nejnovější</string>
     <string name="browse_listing_popular">Populární</string>
-    <string name="browse_no_sources_message">Verse čte ze zdrojů, které přidáte. Přidejte svůj první zdroj a začněte procházet.</string>
-    <string name="browse_no_sources_title">Zatím žádné zdroje</string>
-    <string name="browse_results_count">%1$s výsledků</string>
-    <string name="browse_search_all_sources">Prohledat všechny zdroje</string>
-    <string name="browse_source_error_title">Tento zdroj se nepodařilo načíst</string>
     <string name="ext_add_store_and_trust">Přidat obchod a důvěřovat</string>
     <string name="ext_add_store_named_and_trust">Přidat %1$s a důvěřovat</string>
     <string name="ext_counts_available">%1$s k dispozici</string>
     <string name="ext_counts_hidden_content">%1$s skryto filtrem obsahu</string>
     <string name="ext_counts_hidden_language">%1$s skryto podle jazyka</string>
     <string name="ext_no_stores_message">Zatím nejsou přidány žádné obchody s rozšířeními, takže není odkud instalovat. Přidejte obchod, abyste viděli rozšíření.</string>
-    <string name="home_because_section">Protože jste četli</string>
-    <string name="home_because_subtitle">Doporučení z metadat AniList na základě vaší knihovny</string>
     <string name="home_because_title">Protože jste četli %1$s</string>
-    <string name="home_browse_all">Procházet všechny zdroje</string>
     <string name="home_continue_title">Pokračovat</string>
-    <string name="home_customize">Přizpůsobit domovskou obrazovku</string>
     <string name="home_empty_add_sources">Přidat zdroje</string>
-    <string name="home_empty_browse">Procházet</string>
-    <string name="home_empty_message">Verse zde zobrazuje vaši knihovnu a vaše zdroje. Přidejte zdroje a začněte číst a sledovat.</string>
     <string name="home_empty_title">Váš Verse je prázdný</string>
     <string name="home_hero_continue">Pokračovat</string>
     <string name="home_hero_details">Podrobnosti</string>
-    <string name="home_hero_read">Číst</string>
-    <string name="home_new_chapters_subtitle">Z vaší knihovny za posledních 7 dní</string>
     <string name="home_new_chapters_title">Nové kapitoly a epizody</string>
     <string name="home_popular_on_source">Populární na %1$s</string>
-    <string name="home_popular_section">Populární ve vašich zdrojích</string>
-    <string name="home_popular_source_note">Živě z vašeho zdroje — Verse nic nehostuje</string>
-    <string name="home_search_hint">Prohledat své zdroje</string>
-    <string name="home_section_hidden">Skryto</string>
-    <string name="home_section_hide">Skrýt</string>
-    <string name="home_section_pin">Připnout nahoru</string>
-    <string name="home_section_pinned">Připnuto</string>
-    <string name="home_section_visible">Zobrazeno</string>
     <string name="home_see_all">Zobrazit vše</string>
-    <string name="home_setup_choose">Vybrat obchody</string>
-    <string name="home_setup_enable_anime">Povolit všechny anime obchody</string>
-    <string name="home_setup_enable_manga">Povolit všechny manga obchody</string>
-    <string name="home_setup_message">Verse nic nehostuje — čte a přehrává ze zdrojů, které přidáte. Povolte komunitní obchody, abyste naplnili police, nebo si vyberte vlastní.</string>
-    <string name="home_setup_title">Přidejte své zdroje</string>
-    <string name="home_tier_chip">Obsah: %1$s</string>
-    <string name="home_tier_dialog_message">Verse zobrazuje pouze rozšíření, která odpovídají vaší úrovni obsahu. Snížení se projeví okamžitě; zvýšení vyžaduje potvrzení v nastavení procházení.</string>
-    <string name="home_top_ten_title">Top 10 dnes</string>
-    <string name="home_trending_source_note">Informace o trendech z metadat AniList — klepněte a najděte je ve svých zdrojích</string>
     <string name="home_trending_title">Právě populární</string>
     <string name="label_home">Domů</string>
-    <string name="library_category_empty">V této kategorii zatím nic není. Přidejte tituly z procházení nebo z domovské obrazovky.</string>
-    <string name="library_empty_browse_sources">Přidat zdroje</string>
-    <string name="library_empty_discover">Objevovat</string>
-    <string name="library_empty_message">Tituly, které si uložíte ze svých zdrojů, budou žít zde — manga, manhwa a anime společně.</string>
-    <string name="library_empty_title">Vaše knihovna je prázdná</string>
     <string name="library_filter_all">Vše</string>
-    <string name="library_progress_count">%1$s z %2$s</string>
-    <string name="library_remove_confirmation">Odebrat vybrané tituly z vaší knihovny? Vaše historie čtení zůstane.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Vzestupně</string>
     <string name="sort_direction_descending">Sestupně</string>
     <string name="sources_add_extensions">Přidat rozšíření</string>
     <string name="sources_anime_extensions">Anime rozšíření</string>
-    <string name="sources_anime_stores">Obchody s anime rozšířeními</string>
-    <string name="sources_community_stores_subtitle">Volitelné obchody třetích stran, které povolíte sami</string>
     <string name="sources_disable_source">Zakázat zdroj</string>
-    <string name="sources_intro">Verse nic nehostuje — vše zde pochází ze zdrojů, které přidáte. Nainstalujte rozšíření a poté z nich čtěte a sledujte v procházení.</string>
-    <string name="sources_manage_stores_subtitle">Repozitáře, ze kterých se instalují vaše rozšíření</string>
     <string name="sources_manga_extensions">Rozšíření pro mangu a manhwu</string>
-    <string name="sources_manga_stores">Obchody s manga rozšířeními</string>
-    <string name="sources_more_subtitle">Vaše zdroje, rozšíření a obchody</string>
-    <string name="sources_my_sources">Moje zdroje</string>
     <string name="sources_none_installed">Zatím nejsou nainstalovány žádné zdroje. Přidejte rozšíření níže a jeho zdroje se zde okamžitě objeví.</string>
     <string name="sources_open_source">Otevřít zdroj</string>
     <string name="sources_search_hint">Prohledat své zdroje</string>
-    <string name="sources_stores">Obchody</string>
-    <string name="sources_tier_subtitle">Určuje, která rozšíření se zobrazují</string>
-    <string name="sources_title">Zdroje a rozšíření</string>
-    <string name="sources_untrusted_count">%1$s nedůvěryhodných</string>
     <string name="sources_updates_count">%1$s aktualizací</string>
     <string name="store_fetch_failed_title">Některé obchody se nepodařilo kontaktovat</string>
     <string name="store_match_banner_message">Tato rozšíření podepsal obchod, který jste zatím nepřidali. Přidejte obchod a stanou se důvěryhodnými.</string>
@@ -1080,6 +990,577 @@
     <string name="updates_filter_yesterday">Včera</string>
     <string name="work_find_in_sources">Najít ve svých zdrojích</string>
     <string name="work_franchise_order">Pořadí sledování / čtení</string>
-    <string name="work_metadata_source_note">Podrobnosti a informace o grafice z metadat AniList. Verse nic nehostuje — čtení a sledování probíhá ve vašich zdrojích.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Domovskou stránku se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="verse_home_featured_page">Doporučeno %1$d z %2$d</string>
+
+    
+    <string name="verse_discover_title">Objevujte</string>
+    <string name="verse_discover_trending">Právě populární</string>
+    <string name="verse_discover_no_sources">Přidejte zdroj a začněte číst a sledovat.</string>
+    <string name="verse_discover_no_results">Nic neodpovídá vašim filtrům.</string>
+    <string name="verse_discover_search_prompt">Hledejte anime, mangu a manhwu ve svých zdrojích.</string>
+    <string name="verse_discover_no_match">Žádné výsledky pro „%1$s“.</string>
+    <string name="verse_discover_search_no_sources">Nejprve přidejte zdroj, pak hledejte zde.</string>
+    <string name="verse_discover_clear_search">Vymazat hledání</string>
+    <string name="verse_discover_trending_error">Populární se teď nepodařilo načíst.</string>
+
+    
+    <string name="verse_work_about">O díle</string>
+    <string name="verse_work_read_more">Číst více</string>
+    <string name="verse_work_read_less">Číst méně</string>
+    <string name="verse_work_no_description">Zatím žádný popis.</string>
+    <string name="verse_work_details">Podrobnosti</string>
+    <string name="verse_work_more">Více</string>
+    <string name="verse_work_load_error">Nepodařilo se načíst další podrobnosti o tomto titulu.</string>
+    <string name="verse_work_start_reading">Začít číst</string>
+    <string name="verse_work_continue_reading">Pokračovat · Kapitola %1$s</string>
+    <string name="verse_work_read_from_start">Číst od začátku</string>
+    <string name="verse_work_start_watching">Začít sledovat</string>
+    <string name="verse_work_continue_watching">Pokračovat · Epizoda %1$s</string>
+    <string name="verse_work_continue_watching_plain">Pokračovat ve sledování</string>
+    <string name="verse_work_watch_from_start">Sledovat od začátku</string>
+    <string name="verse_work_tracking">Sledování</string>
+    <string name="verse_work_copy_link">Kopírovat odkaz</string>
+    <string name="verse_work_source_settings">Nastavení zdroje</string>
+    <string name="verse_work_sort_newest">Nejnovější první</string>
+    <string name="verse_work_sort_oldest">Nejstarší první</string>
+    <string name="verse_work_no_chapters">Zatím žádné kapitoly.</string>
+    <string name="verse_work_no_episodes">Zatím žádné epizody.</string>
+    <string name="verse_work_no_seasons">Zatím žádné řady.</string>
+    <string name="verse_work_read_state">Přečteno</string>
+    <string name="verse_work_watched_state">Zhlédnuto</string>
+    <string name="verse_work_next">Další</string>
+    <string name="verse_work_downloaded">Staženo</string>
+    <string name="verse_work_downloading">Stahování</string>
+    <string name="verse_work_sign_in">Přihlásit se</string>
+    <string name="verse_work_sign_in_prompt">Přihlaste se a ohodnoťte tento titul a uložte si ho do seznamů.</string>
+    <string name="verse_work_your_rating">Vaše hodnocení</string>
+    <string name="verse_work_your_reaction">Vaše reakce</string>
+    <string name="verse_work_be_first">Ohodnoťte tento titul jako první.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d hodnocení</string>
+    <string name="verse_work_average_rating">Průměrné hodnocení</string>
+    <string name="verse_work_find_hint">Vyhledejte tento titul ve svých zdrojích.</string>
+    <string name="verse_work_also_known_as">Známé také jako</string>
+    <string name="verse_work_format">Formát</string>
+    <string name="verse_work_year">Rok</string>
+    <string name="verse_work_next_update">Další aktualizace</string>
+    <string name="verse_work_related_on_source">Související v tomto zdroji</string>
+    <string name="verse_work_type">Typ</string>
+    <string name="verse_work_source">Zdroj</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">V tomto seznamu zatím nic není.</string>
+    <string name="verse_library_category_main">Hlavní</string>
+    <string name="verse_library_clear_search">Vymazat hledání</string>
+    <string name="verse_library_discover_titles">Objevit tituly</string>
+    <string name="verse_library_done">Hotovo</string>
+    <string name="verse_library_empty_sentence">Tituly, které si uložíte, budou žít tady.</string>
+    <string name="verse_library_more_options">Další možnosti</string>
+    <string name="verse_library_no_results_sentence">Nic neodpovídá vašemu hledání.</string>
+    <string name="verse_library_random_title">Otevřít náhodný titul</string>
+    <string name="verse_library_remove">Odebrat</string>
+    <string name="verse_library_search_hint">Hledat ve vaší knihovně</string>
+    <string name="verse_library_selected_count">Vybráno: %1$s</string>
+    <string name="verse_profile_about_anilist_credit">Podrobnosti o titulech a informace o ilustracích pocházejí z AniList.</string>
+    <string name="verse_profile_account">Účet</string>
+    <string name="verse_profile_following_empty">Když začnete sledovat čtenáře, objeví se tady.</string>
+    <string name="verse_profile_following_title">Lidé, které sledujete</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Vaše data</string>
+    <string name="verse_profile_group_your_app">Vaše aplikace</string>
+    <string name="verse_profile_no_followers_sentence">Zatím žádní sledující.</string>
+    <string name="verse_profile_no_following_sentence">Zatím nikoho nesledujete.</string>
+    <string name="verse_profile_no_lists_sentence">Zatím nemáte žádné seznamy.</string>
+    <string name="verse_profile_replay_tour">Přehrát prohlídku znovu</string>
+    <string name="verse_profile_retry">Zkusit znovu</string>
+    <string name="verse_profile_sign_in_sentence">Přihlaste se, abyste synchronizovali svou knihovnu a sledovali čtenáře.</string>
+    <string name="verse_profile_sources">Zdroje</string>
+    <string name="verse_profile_stats_chapters">Přečtené kapitoly</string>
+    <string name="verse_profile_stats_episodes">Zhlédnuté epizody</string>
+    <string name="verse_profile_stats_titles">Sledované tituly</string>
+    <string name="verse_profile_updates">Aktualizace</string>
+    <string name="verse_profile_user_not_found_sentence">Tohoto čtenáře se nám nepodařilo najít.</string>
+    <string name="verse_profile_group_help">Nápověda a o aplikaci</string>
+    <string name="verse_profile_advanced">Pokročilé</string>
+    <string name="verse_profile_advanced_subtitle">Čtečka, přehrávač a další</string>
+    <string name="verse_profile_content_tier_message">Skrytí 18+ skrývá tituly 18+ a zdroje pro dospělé. Smíšené zdroje zůstávají viditelné. Zobrazení všeho vyžaduje potvrzení zařízení.</string>
+
+    
+    <string name="verse_first_run_title">Vyberte si jazyk</string>
+    <string name="verse_first_run_subtitle">Můžete ho později změnit v Nastavení.</string>
+    <string name="verse_first_run_continue">Pokračovat</string>
+    <string name="verse_tour_home">Toto je vaše domovská obrazovka. Zobrazují se zde nové a oblíbené tituly.</string>
+    <string name="verse_tour_browse">Najděte zde anime, mangu a manhwu.</string>
+    <string name="verse_tour_library">Vše, co sledujete, je tady.</string>
+    <string name="verse_tour_done_title">Jste připraveni!</string>
+    <string name="verse_tour_done">Užijte si Verse. Začněte stažením zdrojů.</string>
+    <string name="verse_tour_next">Další</string>
+    <string name="verse_tour_skip">Přeskočit prohlídku</string>
+    <string name="verse_tour_finish">Získat zdroje</string>
+    <string name="verse_download_all_sources">Stáhnout všechny zdroje</string>
+    <string name="verse_download_all_subtitle">Přidá zdroje jedním klepnutím. Můžete si také vybrat vlastní níže.</string>
+    <string name="verse_downloading_sources">Stahování zdrojů…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Hotovo. Nainstalováno zdrojů: %1$d.</string>
+    <string name="verse_download_done_failures">Nainstalováno: %1$d, nepodařilo se: %2$d. Zkuste to znovu níže.</string>
+    <string name="verse_source_install">Nainstalovat</string>
+    <string name="verse_source_installing">Instalace…</string>
+    <string name="verse_source_installed">Nainstalováno</string>
+    <string name="verse_details">Podrobnosti</string>
+    <string name="verse_hide_details">Skrýt podrobnosti</string>
+    <string name="verse_stores_intro_short">Vyberte obchod, abyste přidali jeho zdroje.</string>
+    <string name="verse_store_short_yuzono">Anime v arabštině, angličtině a dalších</string>
+    <string name="verse_store_short_secozzi">Vaše vlastní knihovna Jellyfin nebo Stremio</string>
+    <string name="verse_store_short_salmanbappi">Zdroje anime v mnoha jazycích</string>
+    <string name="verse_store_short_project_nox">Další zdroje anime</string>
+    <string name="verse_store_short_amrkmn">Záložní kopie Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga a manhwa v mnoha jazycích</string>
+    <string name="verse_store_short_bilalmesk">Manga a manhwa v arabštině a angličtině</string>
+    <string name="verse_store_short_kavita">Váš vlastní server Kavita</string>
+    <string name="verse_store_short_mhrepo">Zdroje mangy v mnoha jazycích</string>
+    <string name="verse_store_short_nyora">Další zdroje mangy</string>
+    <string name="verse_store_short_generic">Zdroje pro vaši knihovnu</string>
+    <string name="verse_sources_all_installed">Všechny zdroje jsou nainstalované.</string>
+    <string name="verse_store_install_failed">Instalace se nezdařila. Klepněte pro opakování.</string>
+    <string name="verse_sources_title">Zdroje</string>
+    <string name="verse_sources_preparing">Připravuje se…</string>
+    <string name="verse_sources_choose_extensions">Vybrat rozšíření</string>
+    <string name="verse_sources_installed_count">Nainstalováno %1$d z %2$d</string>
+    <string name="verse_sources_load_failed">Zdroje se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="verse_tour_start_reading">Začít číst</string>
+    <string name="verse_tour_step_progress">%1$d z %2$d</string>
+    <string name="verse_guide_title">Začínáme</string>
+    <string name="verse_guide_subtitle">Několik volitelných kroků. Vše můžete později změnit v Nastavení.</string>
+
+    
+    <string name="verse_home_empty_message">Přidejte zdroj a vaše příběhy se zobrazí zde.</string>
+    <string name="verse_home_progress_chapters">%1$s z %2$s kapitol</string>
+    <string name="verse_home_progress_episodes">%1$s z %2$s epizod</string>
+    <string name="verse_discover_sources">Zdroje</string>
+    <string name="verse_discover_no_genre_in_source">V %2$s zatím nejsou tituly %1$s.</string>
+    <string name="verse_discover_section_empty">Zatím tu nic není.</string>
+    <string name="verse_discover_nothing_loaded">Právě teď se nic nepodařilo načíst.</string>
+    <string name="verse_discover_offline_banner">Nic se nenačetlo. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="verse_discover_see_all_trending">Zobrazit všechny trendy</string>
+    <string name="verse_discover_show_less">Zobrazit méně</string>
+    <string name="verse_discover_more_sources">Další zdroje</string>
+    <string name="verse_discover_sources_off">Vaše zdroje jsou vypnuté. Zapněte jeden, abyste tu viděli jeho tituly.</string>
+    <string name="verse_discover_open_sources">Otevřít zdroje</string>
+    <string name="verse_discover_source_load_error">%1$s se právě teď nepodařilo načíst.</string>
+    <string name="verse_discover_search_unreachable">Vyhledávání se nemohlo spojit s vašimi zdroji.</string>
+    <string name="verse_discover_search_empty_sources">Žádné výsledky v %1$d dalších zdrojích.</string>
+    <string name="verse_discover_found_in">Nalezeno v %1$s — otevírá se…</string>
+    <string name="verse_discover_popular_searches">Oblíbená vyhledávání</string>
+    <string name="verse_discover_catalogue_error">Tento zdroj se právě teď nepodařilo načíst.</string>
+    <string name="verse_discover_catalogue_empty">Zatím tu nic není.</string>
+    <string name="verse_discover_in_library">V knihovně</string>
+    <string name="verse_discover_search_sources_off">Vaše zdroje jsou vypnuté. Zapněte jeden a pak hledejte zde.</string>
+    <string name="verse_genre_action">Akce</string>
+    <string name="verse_genre_adventure">Dobrodružství</string>
+    <string name="verse_genre_comedy">Komedie</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horor</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Hudba</string>
+    <string name="verse_genre_mystery">Záhada</string>
+    <string name="verse_genre_psychological">Psychologický</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sport</string>
+    <string name="verse_genre_supernatural">Nadpřirozené</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Získejte své zdroje</string>
+    <string name="verse_download_all_subtitle_count">Přidá %1$d zdrojů z %2$d obchodů. Níže si můžete vybrat i vlastní.</string>
+    <string name="verse_sources_adding_stores">Přidávání obchodů… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Nic zde neodpovídá vašemu nastavení obsahu.</string>
+    <string name="verse_store_change_content_setting">Změnit nastavení obsahu</string>
+    <string name="verse_store_load_failed">Tento obchod se nepodařilo načíst.</string>
+    <string name="verse_store_loading">Načítání zdrojů…</string>
+    <string name="verse_store_set_up">Nastavit</string>
+    <string name="verse_store_self_hosted_hint">Otevřete to z Vašich zdrojů výše a zadejte adresu svého serveru.</string>
+    <string name="verse_stores_self_hosted_title">Váš vlastní server</string>
+    <string name="verse_stores_self_hosted_intro">Tyto se připojují k serveru, který provozujete sami. Nejsou součástí funkce Stáhnout vše.</string>
+    <string name="verse_store_backup_copy">Záložní kopie</string>
+    <string name="verse_tier_safe">Bezpečné</string>
+    <string name="verse_tier_mixed">Smíšené</string>
+    <string name="verse_tier_some_18plus">Některé 18+</string>
+    <string name="verse_store_error_plain">K tomuto obchodu se nepodařilo připojit. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="verse_store_error_detail">Detail chyby: %1$s</string>
+    <string name="verse_sources_no_search_results">Žádné zdroje neodpovídají „%1$s“.</string>
+    <string name="verse_sources_clear_search">Vymazat hledání</string>
+    <string name="verse_sources_untrusted_plain">%1$d čeká na vaše schválení</string>
+
+    
+    <string name="verse_work_clear_filters">Vymazat filtry</string>
+    <string name="verse_work_continue_reading_plain">Pokračovat ve čtení</string>
+    <string name="verse_work_continue_season">Pokračovat · Řada %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Vaše filtry skrývají všechny kapitoly.</string>
+    <string name="verse_work_filtered_empty_episodes">Vaše filtry skrývají všechny epizody.</string>
+    <string name="verse_work_filtered_empty_seasons">Vaše filtry skrývají všechny řady.</string>
+    <string name="verse_work_find_other_sources">Najít v jiných zdrojích</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Lehký román</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Hudba</string>
+    <string name="verse_work_format_novel">Román</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Jednorázový příběh</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Speciál</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Krátké TV</string>
+    <string name="verse_work_list_failed">Nepodařilo se to přidat do seznamu. Zkuste to prosím znovu.</string>
+    <string name="verse_work_list_visibility">Kdo může tento seznam vidět?</string>
+    <string name="verse_work_migrate_plain">Přesunout do jiného zdroje</string>
+    <string name="verse_work_missing_items">V tomto seznamu chybí %1$d čísel.</string>
+    <string name="verse_work_open_anilist">Otevřít na AniList</string>
+    <string name="verse_work_open_season">Otevřít řadu %1$s</string>
+    <string name="verse_work_open_source_page">Otevřít stránku zdroje</string>
+    <string name="verse_work_rating_failed">Vaše hodnocení se nepodařilo uložit. Zkuste to prosím znovu.</string>
+    <string name="verse_work_ratings_count">%1$d hodnocení</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Odebrat z knihovny</string>
+    <string name="verse_work_role_background">Pozadí</string>
+    <string name="verse_work_role_main">Hlavní</string>
+    <string name="verse_work_role_supporting">Vedlejší</string>
+    <string name="verse_work_select_hint">Dlouhým stisknutím položky ji vyberete.</string>
+    <string name="verse_work_showing_of">Zobrazeno %1$d z %2$d</string>
+    <string name="verse_work_sort_alpha">Abecedně</string>
+    <string name="verse_work_sort_az">A až Z</string>
+    <string name="verse_work_sort_date">Podle data</string>
+    <string name="verse_work_sort_number">Podle čísla</string>
+    <string name="verse_work_sort_source">Pořadí zdroje</string>
+    <string name="verse_work_sort_za">Z až A</string>
+    <string name="verse_work_update_interval_plain">Interval kontroly aktualizací</string>
+    <string name="verse_work_verse_average">Průměr Verse</string>
+    <string name="verse_work_view_cover">Zobrazit obálku</string>
+    <string name="verse_work_you_are_here">Jste zde</string>
+    <string name="verse_library_action_move">Přesunout</string>
+    <string name="verse_library_action_read">Přečteno</string>
+    <string name="verse_library_action_unread">Nepřečteno</string>
+    <string name="verse_library_continue">Pokračovat</string>
+    <string name="verse_library_error_sentence">Při načítání vaší knihovny se něco pokazilo.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Odebrat %1$s titulů z vaší knihovny? Vaše historie čtení zůstane.</string>
+    <string name="verse_library_remove_confirm_one">Odebrat 1 titul z vaší knihovny? Vaše historie čtení zůstane.</string>
+    <string name="verse_library_retry">Zkusit znovu</string>
+    <string name="verse_library_select_titles">Vybrat tituly</string>
+    <string name="verse_library_show_all">Zobrazit vše</string>
+    <string name="verse_library_type_empty_sentence">Zatím žádné tituly tohoto typu.</string>
+    <string name="verse_profile_advanced_title">Pokročilá nastavení</string>
+    <string name="verse_profile_back">Zpět</string>
+    <string name="verse_profile_backup_storage">Záloha a úložiště</string>
+    <string name="verse_profile_copy_debug">Kopírovat ladicí informace</string>
+    <string name="verse_profile_creating_list">Vytváření seznamu…</string>
+    <string name="verse_profile_deleting_account">Mazání účtu…</string>
+    <string name="verse_profile_downloads_subtitle">Uložené kapitoly a epizody</string>
+    <string name="verse_profile_follow_failed">Sledování se nepodařilo aktualizovat. Zkuste to znovu.</string>
+    <string name="verse_profile_go_to_sign_in">Přejít na přihlášení</string>
+    <string name="verse_profile_list_empty_sentence">Tento seznam je prázdný.</string>
+    <string name="verse_profile_list_error_sentence">Při načítání tohoto seznamu se něco pokazilo.</string>
+    <string name="verse_profile_load_error_sentence">Při načítání tohoto čtenáře se něco pokazilo.</string>
+    <string name="verse_profile_not_synced_yet">Zatím nesynchronizováno</string>
+    <string name="verse_profile_open_profile">Otevřít profil</string>
+    <string name="verse_profile_open_reader">Otevřít čtenáře podle uživatelského jména</string>
+    <string name="verse_profile_saving">Ukládání…</string>
+    <string name="verse_profile_sign_out_confirm">Odhlásit se z Verse? Vaše knihovna v tomto zařízení zůstane.</string>
+    <string name="verse_profile_signing_in">Přihlašování…</string>
+    <string name="verse_profile_unnamed_reader">Čtenář Verse</string>
+    <string name="verse_profile_uploading_avatar">Nahrávání fotky…</string>
+
+    
+    <string name="verse_tier_lock_needed">Chcete-li zvýšit úroveň obsahu, nejprve nastavte zámek obrazovky zařízení.</string>
+
+    
+    <string name="verse_home_hero_view">Zobrazit</string>
+    <string name="verse_home_top_ten_trending">Top 10 trendů</string>
+    <string name="verse_home_search_hint">Hledat příběhy</string>
+    <string name="verse_home_offline_note">Jste offline. Zobrazuje se vaše knihovna.</string>
+
+    
+    <string name="verse_discover_filters">Filtry</string>
+    <string name="verse_discover_more_genres">Další žánry</string>
+    <string name="verse_discover_genres">Žánry</string>
+    <string name="verse_discover_website">Web</string>
+    <string name="verse_discover_languages">Jazyky</string>
+    <string name="verse_discover_search_partial">Některé zdroje se nepodařilo oslovit. Zobrazujeme ty, které odpověděly.</string>
+    <string name="verse_discover_search_partial_empty">Některé zdroje se nepodařilo oslovit a ostatní nenašly nic pro \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Vaše zdroje</string>
+    <string name="verse_sources_see_stores">Podívejte se na obchody níže</string>
+    <string name="verse_sources_setup_needed">Vaše nastavení obsahu skrývá všechny zdroje. Změňte ho, abyste zdroje získali.</string>
+    <string name="verse_download_stopped">Zastaveno. Nainstalováno zdrojů: %1$d.</string>
+    <string name="verse_source_queued">Ve frontě</string>
+    <string name="verse_source_hidden_by_tier">Nainstalováno — skryto vaším nastavením obsahu</string>
+    <string name="verse_language_no_match">Žádný jazyk neodpovídá „%1$s“.</string>
+    <string name="verse_tour_sources_hint">Toto tlačítko přidá vaše zdroje. Po prohlídce na něj klepněte — nebo si vyberte vlastní níže.</string>
+    <string name="verse_store_search_hint">Hledat rozšíření</string>
+    <string name="verse_store_no_extension_match">Žádné rozšíření neodpovídá „%1$s“.</string>
+
+    
+    <string name="verse_theme_sentence">Vyberte, jak má Verse vypadat. Změní se hned.</string>
+    <string name="verse_theme_system_subtitle">Podle telefonu</string>
+    <string name="verse_theme_light_subtitle">Světlé pozadí</string>
+    <string name="verse_theme_dark_subtitle">Tmavě modré pozadí</string>
+    <string name="verse_downloads_used">zabírají stahování</string>
+    <string name="verse_downloads_see_titles">Zobrazit stažené tituly</string>
+    <string name="verse_downloads_wifi_only">Stahovat jen přes Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Šetřit mobilní data</string>
+    <string name="verse_downloads_location">Umístění stažených souborů</string>
+    <string name="verse_downloads_delete_all">Smazat všechna stažení</string>
+    <string name="verse_downloads_delete_all_subtitle">Uvolnit místo v tomto telefonu</string>
+    <string name="verse_downloads_delete_confirm">Všechny stažené kapitoly a epizody budou smazány. Vaše knihovna zůstane.</string>
+    <string name="verse_downloads_deleted">Stažení smazána</string>
+    <string name="verse_downloads_delete_failed">Stažení se nepodařilo smazat. Zkuste to znovu.</string>
+    <string name="verse_downloads_deleting">Mažou se stažení…</string>
+    <string name="verse_copied">Zkopírováno</string>
+    <string name="verse_language_search_hint">Hledat jazyky</string>
+    <string name="verse_language_clear_search">Vymazat hledání</string>
+    <string name="verse_language_no_results">Žádný jazyk neodpovídá hledání.</string>
+    <string name="verse_library_filter">Filtr</string>
+    <string name="verse_library_select">Vybrat</string>
+    <string name="verse_library_selected_hidden">%1$s vybráno a skryto filtrem</string>
+    <string name="verse_library_undo">Vrátit zpět</string>
+    <string name="verse_library_action_failed">Nepovedlo se. Zkuste to znovu.</string>
+    <string name="verse_library_category_gone">Tento seznam už není k dispozici.</string>
+    <string name="verse_library_identifying">Rozpoznávání…</string>
+    <string name="verse_library_identify_failed">Některé tituly se nepodařilo rozpoznat.</string>
+    <string name="verse_library_lists_title">Seznamy</string>
+    <string name="verse_library_lists_showing">Zobrazeno %1$s z %2$s seznamů</string>
+    <string name="verse_library_list_hidden">Skryto</string>
+    <string name="verse_library_list_show">Zobrazit</string>
+    <string name="verse_library_new_list_hint">Název nového seznamu</string>
+    <string name="verse_library_create_list">Vytvořit</string>
+    <string name="verse_library_unread_count">%1$s nepřečteno</string>
+    <string name="verse_list_add_titles">Přidat tituly</string>
+    <string name="verse_list_add_failed">Titul se nepodařilo přidat. Zkuste to znovu.</string>
+    <string name="verse_list_not_found">Tento seznam už není k dispozici.</string>
+    <string name="verse_list_no_candidates">Tituly uložené do knihovny se objeví tady.</string>
+    <string name="verse_list_already_added">Už je v tomto seznamu</string>
+    <string name="verse_profile_last_synced">Poslední synchronizace: %1$s</string>
+    <string name="verse_username_label">Uživatelské jméno</string>
+    <string name="verse_advanced_appearance_subtitle">Všechna barevná témata a volby zobrazení</string>
+    <string name="verse_advanced_downloads_subtitle">Rychlost, formáty a automatické stahování</string>
+    <string name="verse_advanced_library_subtitle">Řazení, kategorie a aktualizace</string>
+    <string name="verse_advanced_reader_subtitle">Stránky, směr a pohodlí čtení</string>
+    <string name="verse_advanced_player_subtitle">Přehrávání, titulky a gesta</string>
+    <string name="verse_advanced_tracking_subtitle">Připojit sledovací služby</string>
+    <string name="verse_advanced_browse_subtitle">Chování zdrojů a rozšíření</string>
+    <string name="verse_advanced_security_subtitle">Zamknout aplikaci a chránit přístup</string>
+    <string name="verse_advanced_advanced_subtitle">Technické možnosti pro experty</string>
+
+    
+    <string name="verse_work_airing_in">Vysílá se za %1$s</string>
+    <string name="verse_work_chapter_fallback">Kapitola</string>
+    <string name="verse_work_delete_chapters_count">Smazat %1$d kapitol?</string>
+    <string name="verse_work_delete_episodes_count">Smazat %1$d epizod?</string>
+    <string name="verse_work_episode_fallback">Epizoda</string>
+    <string name="verse_work_filter_any">Libovolné</string>
+    <string name="verse_work_filter_exclude">Vyloučit</string>
+    <string name="verse_work_filter_include">Zahrnout</string>
+    <string name="verse_work_no_extra_info">Pro toto dílo nejsou další informace.</string>
+    <string name="verse_work_ratings_unavailable">Hodnocení nejsou pro tento titul dostupná.</string>
+    <string name="verse_work_scanlator_hidden">Skryto</string>
+    <string name="verse_work_scanlator_hidden_chapters">Váš filtr scanlatorů skrývá všechny kapitoly.</string>
+    <string name="verse_work_scanlator_shown">Zobrazeno</string>
+    <string name="verse_work_selected_count">Vybráno: %1$d</string>
+    <string name="verse_work_show_badges">Zobrazit odznaky</string>
+    <string name="verse_work_show_titles">Zobrazit názvy</string>
+    <string name="verse_work_tap_again_remove">Klepněte znovu na své hodnocení, abyste je odstranili.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 zdroj je skryt vaším nastavením obsahu</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d zdrojů je skryto vaším nastavením obsahu</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Zobrazit vše</string>
+    <string name="verse_work_scanlator_hide_all">Skrýt vše</string>
+
+    
+    <string name="verse_genre_dementia">Demence</string>
+    <string name="verse_genre_demons">Démoni</string>
+    <string name="verse_genre_game">Hra</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Historický</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Kouzla</string>
+    <string name="verse_genre_martial_arts">Bojová umění</string>
+    <string name="verse_genre_military">Vojenský</string>
+    <string name="verse_genre_parody">Parodie</string>
+    <string name="verse_genre_police">Policie</string>
+    <string name="verse_genre_samurai">Samuraj</string>
+    <string name="verse_genre_school_life">Školní život</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Vesmír</string>
+    <string name="verse_genre_super_power">Superschopnosti</string>
+    <string name="verse_genre_vampire">Upír</string>
+    <string name="verse_search_genre_by_name">Hledáno podle názvu</string>
+    <string name="verse_search_genre_chip">Žánr: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Uložte kopii své knihovny a nastavení, nebo jednu vraťte zpět.</string>
+    <string name="verse_backup_now">Zálohovat nyní</string>
+    <string name="verse_backup_started">Zálohování začalo</string>
+    <string name="verse_backup_last">Poslední záloha: %1$s</string>
+    <string name="verse_backup_never">Na tomto telefonu zatím žádná záloha není.</string>
+    <string name="verse_advanced_data_subtitle">Plán zálohování, mezipaměť a export knihovny</string>
+    <string name="verse_downloads_delete_partial">Některé soubory ke stažení se nepodařilo smazat. %1$s je stále v telefonu.</string>
+    <string name="verse_downloads_location_app_folder">Složka aplikace Verse</string>
+    <string name="verse_library_identify_failed_soft">Nepodařilo se rozpoznat — klepněte pro opakování</string>
+    <string name="verse_profile_sign_in_unavailable">Přihlášení zatím není v této verzi dostupné. Vše ostatní funguje bez účtu.</string>
+    <string name="verse_theme_colors_on">Barvy Verse jsou zapnuté</string>
+    <string name="verse_theme_colors_off">Jsou zapnuté jiné barvy. Pro použití barev Verse vyberte Světlý, Tmavý nebo Systémový.</string>
+    <string name="verse_list_candidates_loading">Načítají se vaše tituly…</string>
+    <string name="verse_list_candidates_failed">Vaše tituly se nepodařilo načíst.</string>
+
+    
+    <string name="verse_sources_all_off">Vaše zdroje jsou vypnuté. Můžete je znovu zapnout v Extensions.</string>
+    <string name="verse_sources_manage_extensions">Spravovat Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Najít tento název</string>
+    <string name="verse_manual_match_explain">Tento název se nám nepodařilo automaticky přiřadit. Vyberte správný:</string>
+    <string name="verse_manual_match_none">Žádný z těchto</string>
+    <string name="verse_manual_match_no_results">Pro tento název jsme nic nenašli.</string>
+    <string name="verse_manual_match_failed">Nepodařilo se načíst shody. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="verse_manual_match_searching">Hledání…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Zadejte název v angličtině nebo rómadži</string>
+    <string name="verse_manual_match_search_action">Hledat</string>
+
+    
+    <string name="verse_restore_sentence">Toto vrátí vaši knihovnu, seznamy a nastavení ze záložního souboru, který jste vybrali. To, co je nyní v tomto telefonu, bude nahrazeno obsahem souboru.</string>
+    <string name="verse_restore_chosen_file">Vybraný soubor: %1$s</string>
+    <string name="verse_restore_unnamed_file">Záložní soubor</string>
+    <string name="verse_restore_checking">Kontroluje se tento soubor…</string>
+    <string name="verse_restore_working">Obnovuje se vaše záloha… Může to chvíli trvat. Tuto obrazovku můžete opustit — Verse vám dá vědět, až bude hotovo.</string>
+    <string name="verse_restore_done">Vaše knihovna je zpět. Nastavení odpovídá souboru, kromě vašeho nastavení obsahu, které obnovení nikdy nezvýší.</string>
+    <string name="verse_restore_failed">Obnovení se nedokončilo. Zkontrolujte svou knihovnu a zkuste to znovu — nebo vyberte jiný záložní soubor.</string>
+    <string name="verse_restore_invalid_file">Tento soubor se nepodařilo načíst jako zálohu Verse. Vyberte záložní soubor vytvořený aplikací Verse a zkuste to znovu.</string>
+    <string name="verse_restore_missing_note">Některé věci v této záloze potřebují zdroje nebo účty, které v tomto telefonu ještě nejsou připravené. Přesto můžete obnovit; ty části se nemusí otevřít, dokud je nepřidáte.</string>
+    <string name="verse_restore_pick_other">Vybrat jiný soubor</string>
+    <string name="verse_downloads_location_loading">Kontroluje se…</string>
+    <string name="verse_library_list_will_show">Zobrazí se po klepnutí na Hotovo</string>
+    <string name="verse_library_list_keep_hidden">Ponechat skryté</string>
+    <string name="verse_library_removed_count">Odebráno titulů z vaší knihovny: %1$d</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Vymazat žánr</string>
+    <string name="verse_discover_sources_tier_hidden">Vaše nastavení obsahu skrývá vaše zdroje. Změňte ho, abyste je zde viděli.</string>
+    <string name="verse_discover_change_content_setting">Změnit nastavení obsahu</string>
+    <string name="verse_discover_sources_language_hidden">Vaše nastavení jazyka skrývá vaše zdroje. Zapněte jazyk ve Zdroje, abyste je zde viděli.</string>
+
+    
+    <string name="verse_restore_waiting">Nejprve se dokončuje jiné obnovení. Vaše začne samo. Tuto obrazovku můžete opustit — Verse je spustí za vás.</string>
+    <string name="verse_restore_background">Obnovení stále běží na pozadí. Můžete odejít — vaše knihovna se po dokončení aktualizuje.</string>
+    <string name="verse_library_selected_list_a11y">Seznam %1$s je vybrán. Klepnutím zobrazíte hlavní seznam.</string>
+    <string name="verse_library_titles_in_list">%1$s titulů v tomto seznamu</string>
+    <string name="verse_library_titles_in_list_one">1 titul v tomto seznamu</string>
+    <string name="verse_library_titles_all_lists">%1$s titulů ve všech seznamech</string>
+    <string name="verse_library_titles_all_lists_one">1 titul ve všech seznamech</string>
+
+    
+    <string name="verse_home_badge_unread">Nepřečtené kapitoly a epizody ve zdrojích, které vidíte: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Ukládání…</string>
+    <string name="verse_manual_match_confirm_failed">Tuto shodu se nepodařilo uložit. Zkontrolujte připojení a zkuste to znovu.</string>
+
+    
+    <string name="verse_download_nothing_new">Není nic nového ke stažení.</string>
+    <string name="verse_sources_extensions_off">Vaše nainstalované zdroje jsou vypnuté. Zapněte je znovu v Extensions.</string>
+    <string name="verse_sources_only_local">Zatím jen vaše místní soubory.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Vaše nastavení obsahu skrývá tento zdroj. Změňte ho, abyste zde viděli jeho tituly.</string>
+    <string name="verse_discover_trending_tier_hidden">Vaše nastavení obsahu skrývá trendy tituly. Změňte ho, abyste je zde viděli.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Hotovo. Nainstalováno zdrojů: %1$d. %2$d přeskočeno kvůli vašemu nastavení obsahu.</string>
+    <string name="verse_download_done_skipped_failures">%2$d přeskočeno kvůli vašemu nastavení obsahu. Nainstalováno: %1$d, nepodařilo se: %3$d. Zkuste to znovu níže.</string>
+    <string name="verse_download_stopped_skipped">Zastaveno. Nainstalováno zdrojů: %1$d. %2$d přeskočeno kvůli vašemu nastavení obsahu.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Momentálně nejsou žádné trendy tituly %1$s.</string>
+    <string name="verse_search_locals_only_tier_hidden">Momentálně lze prohledávat pouze vaše místní soubory. Ostatní zdroje jsou skryté vaším nastavením obsahu.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Vaše nastavení obsahu tento titul skrývá. Změňte ho, abyste o něm zde viděli více.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Obnovení bylo zrušeno před dokončením.</string>
+    <string name="verse_restore_foreign_running">Obnovení již probíhá. Až skončí, můžete obnovit tento soubor.</string>
+    <string name="verse_library_tier_hidden_count">%1$d titulů je skryto vaším nastavením obsahu</string>
+    <string name="verse_library_tier_hidden_one">1 titul je skryt vaším nastavením obsahu</string>
+    <string name="verse_library_list_hidden_search">V tomto seznamu nejsou žádné shody. Vaše shody jsou v ostatních seznamech.</string>
+    <string name="verse_library_list_hidden_filter">Váš filtr typu skrývá tento seznam.</string>
+    <string name="verse_library_search_type_hidden">Váš filtr typu skrývá vaše shody.</string>
+    <string name="verse_library_see_your_titles">Zobrazit vaše tituly</string>
+    <string name="verse_tier_auth_failed">To se nepodařilo. Vaše nastavení obsahu se nezměnilo.</string>
+    <string name="verse_profile_avatar_too_large">Ten obrázek je příliš velký. Vyberte menší.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Další možnosti pro %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Ve vašich zobrazených seznamech nejsou žádné shody. Vaše shody jsou ve skrytých seznamech.</string>
+    <string name="verse_library_type_hidden_lists">Ve vašich zobrazených seznamech nejsou žádné tituly tohoto typu. Vaše jsou ve skrytých seznamech.</string>
+    <string name="verse_library_titles_hidden_lists">Vaše tituly jsou ve skrytých seznamech.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Skrytý titul</string>
+    <string name="verse_list_add_check_failed">Tento titul se teď nepodařilo zkontrolovat. Zkuste to znovu za chvíli.</string>
+    <string name="verse_downloads_delete_still_working">Stahování se stále maže. Může to chvíli trvat.</string>
+    <string name="verse_downloads_deleting_hide">Skrýt</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Žádné výsledky pro „%1$s“ ve vašich místních souborech. Přidejte zdroje pro další hledání.</string>
+    <string name="verse_work_tier_unchecked">Tento titul se zatím nepodařilo zkontrolovat, takže prozatím zůstává skrytý. Zkuste to znovu, nebo změňte nastavení obsahu, abyste ho viděli.</string>
+    <string name="verse_list_add_hidden_by_tier">Tento titul je skryt vaším nastavením obsahu, takže nebyl přidán.</string>
+    <string name="verse_download_run_error">Něco se pokazilo, takže stahování skončilo předčasně. Nainstalováno zdrojů: %1$d. Zkuste to znovu níže.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Momentálně lze prohledávat pouze vaše místní soubory. Vaše zdroje jsou vypnuté.</string>
+    <string name="verse_search_locals_only_language_hidden">Momentálně lze prohledávat pouze vaše místní soubory. Vaše nastavení jazyka skrývá vaše zdroje.</string>
+    <string name="verse_work_tier_checking">Kontrolujeme tento titul…</string>
+    <string name="verse_work_tier_unchecked_no_match">Tento titul se zatím nepodařilo zkontrolovat, takže prozatím zůstává skrytý. Najděte správný titul a zkontrolujte ho, nebo změňte nastavení obsahu, abyste ho viděli.</string>
+    <string name="verse_profile_list_more_title_one">další 1 titul</string>
+    <string name="verse_profile_list_more_titles">dalších %1$d titulů</string>
+    <string name="verse_language_results_count">Jazyky: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Vaše nastavení obsahu se nepodařilo obnovit, takže zůstává, jak bylo. Všechno ostatní je zpět.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Kontroluje se 1 titul…</string>
+    <string name="verse_profile_list_checking_count">Kontroluje se %1$d titulů…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Hodnocení se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Nalezeno v %1$s — otevřete jej z výsledků níže</string>
 </resources>

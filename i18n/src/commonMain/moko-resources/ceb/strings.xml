@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="history">Kasaysayan</string>
     <string name="label_recent_updates">Mga update</string>
@@ -444,21 +444,15 @@
     <string name="information_webview_required">Gikinahanlan ang WebView alang sa Mihon</string>
     <string name="information_required_plain">*gikinahanlan</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Ipakita ang mga NSFW anime source</string>
-    <string name="pref_manga_content_tier">Antas sa sulod sa manga</string>
-    <string name="pref_manga_content_tier_safe_only">Luwas ra</string>
-    <string name="pref_manga_content_tier_safe_mixed">Luwas + sagol</string>
+    
+    <string name="pref_manga_content_tier">Ang-ang sa sulod</string>
+    <string name="pref_manga_content_tier_safe_only">Tagoi ang 18+</string>
     <string name="pref_manga_content_tier_all">Tanan, apil NSFW (18+)</string>
     <string name="unified_search_title">Hiniusang pagpangita</string>
     <string name="unified_search_hint">Pangitaa ang tanan nimong source…</string>
     <string name="unified_search_tab_all">Tanan</string>
-    <string name="unified_search_tab_arabic">Mga Arabic source</string>
-    <string name="unified_search_tab_english">Mga English source</string>
     <string name="unified_search_show_more">Ipakita pa</string>
     <string name="unified_search_exact_match">Eksaktong tugma</string>
-    <string name="unified_search_source_error">Dili mapangita kini nga source</string>
-    <string name="unified_search_no_sources">Wala pa’y na-install nga source</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -479,10 +473,7 @@
     <string name="work_relation_summary">Katingbanan</string>
     <string name="work_relation_other">Kalabot</string>
     <string name="verse_profile">Profile</string>
-    <string name="verse_profile_signed_out_title">Imong Verse profile</string>
-    <string name="verse_profile_signed_out_summary">Mag-sign in aron i-sync ang imong librarya ug progreso sa pagbasa latas sa mga device, mag-rate og mga buhat, maghimo og publikong mga lista, ug mo-follow sa ubang magbabasa. Magamit gihapon sa hingpit ang app bisan walay account.</string>
     <string name="verse_sign_in_google">Mag-sign in gamit ang Google</string>
-    <string name="verse_sign_in_coming_soon">Moabot na ang pag-sign in</string>
     <string name="verse_sign_out">Mag-sign out</string>
     <string name="verse_delete_account">Pagtangtang sa account</string>
     <string name="verse_delete_account_confirm">Tangtangon ang imong Verse account ug tanang na-sync nga data? Dili na kini mabalik. Magpabiling wala mahilabti ang imong lokal nga librarya sa kini nga device.</string>
@@ -495,16 +486,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Usba ang profile</string>
     <string name="verse_change_avatar">Ilisi ang avatar</string>
-    <string name="verse_privacy_note">Gitipigan sa pag-sync ang mga entry sa imong librarya ug progreso sa pagbasa/pagtan-aw, imong mga rating ug lista, ug imong profile. Walay i-upload samtang naka-sign out ka. Ang pagtangtang sa imong account magtangtang sa tanan niini gikan sa server.</string>
-    <string name="verse_stats_works">Mga buhat</string>
-    <string name="verse_stats_completed">Nahuman</string>
     <string name="verse_followers">Mga follower</string>
     <string name="verse_following">Gisundan</string>
     <string name="verse_follow">I-follow</string>
     <string name="verse_unfollow">I-unfollow</string>
-    <string name="verse_find_people">Pangita og mga tawo</string>
-    <string name="verse_username_search_hint">Pangita pinaagi sa username</string>
-    <string name="verse_user_not_found">Wala makit-i ang user</string>
     <string name="verse_my_lists">Akong mga lista</string>
     <string name="verse_no_lists_yet">Wala pa’y mga lista</string>
     <string name="verse_create_list">Maghimo og lista</string>
@@ -514,8 +499,6 @@
     <string name="verse_add_to_list">Idugang sa lista</string>
     <string name="verse_added_to_list">Nadugang sa lista</string>
     <string name="verse_ratings">Mga rating</string>
-    <string name="verse_rate_this">I-rate kini nga buhat</string>
-    <string name="verse_rating_average">Aberids nga %1$s gikan sa %2$d ka Verse rating</string>
     <string name="verse_rating_anilist">Aberids sa AniList %s</string>
     <string name="verse_reaction_love">Gihigugma</string>
     <string name="verse_reaction_like">Ganahan</string>
@@ -529,37 +512,16 @@
     <string name="verse_sync_failed">Napakyas ang pag-sync, sulayan pag-usab</string>
     <string name="verse_generic_error">Adunay nasayop. Palihug sulayi pag-usab.</string>
     <string name="communityStores.title">Mga community store</string>
-    <string name="communityStores.settingsSubtitle">Opsyonal nga third-party repository nga ikaw mismo ang mo-enable</string>
-    <string name="communityStores.intro">Mga luwas ug legal nga store lang ang gi-enable sa Verse sa pag-install. Ang mga community store sa ubos kay third-party repository: walay idugang hangtod imong i-tap ang I-enable, ug dili mag-host o mo-endorso ang Verse sa ilang sulod.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
-    <string name="communityStores.enableAll">I-enable tanan</string>
-    <string name="communityStores.enable">I-enable</string>
-    <string name="communityStores.enabled">Na-enable</string>
     <string name="communityStores.languages">Mga pinulongan: %1$s</string>
     <string name="communityStores.arabicVerified">Apil ang mga Arabic source</string>
     <string name="communityStores.origin">Gigikanan: %1$s</string>
     <string name="communityStores.fingerprint">Signing key: %1$s</string>
-    <string name="communityStores.tierSafe">Luwas</string>
-    <string name="communityStores.tierMixed">Sagol</string>
-    <string name="communityStores.tierMixed18">Sagol +18</string>
     <string name="communityStores.thirdPartyWarning">Third-party repository, gidugang pinaagi sa imong pagpili. Dili mag-host o mo-endorso ang Verse sa sulod niini.</string>
     <string name="communityStores.selfHostedNote">Self-hosted: mokonektar kini sa server ug librarya nga ikaw mismo ang nagpadagan. Walay publikong katalogo.</string>
     <string name="communityStores.upgradeNote">Gigamit niini nga store ang modernong format sa store. Direkta nga ma-install ug modagan ang mga extension niini.</string>
     <string name="communityStores.openMangaRepos">Ablihi ang mga manga extension store</string>
-    <string name="communityStores.enableAllDialogTitle">I-enable ang tanang community store?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Idugang niini ang matag anime community store sa ubos isip third-party repository, pinaagi sa imong kaugalingong pagpili.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Idugang niini ang matag manga community store sa ubos isip third-party repository, pinaagi sa imong kaugalingong pagpili.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Magpabiling natago ang mga adult (+18) source gawas kon i-on nimo ang NSFW source preference sa Browse settings.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Dili responsable ang Verse sa sulod, availability, o kaluwasan sa third party. Mahimo nimong tangtangon ang bisan unsang store bisan kanus-a.</string>
-    <string name="communityStores.enableAllConfirm">I-enable tanan</string>
-    <string name="communityStores.summaryTitle">Mga community store</string>
-    <string name="communityStores.summarySuccess">%1$s — na-enable</string>
-    <string name="communityStores.summaryFailed">%1$s — dili madugang</string>
-    <string name="communityStores.errorNetwork">Dili madugang: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Dili madugang: dili ma-verify ang repository.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Dili madugang: gigamit na sa laing repository kini nga signing key.</string>
-    <string name="communityStores.errorNeedsUpgrade">Dili madugang: dili ma-verify kini nga store.</string>
     <string name="communityStores.descGeneric">Repository sa mga extension gikan sa third party.</string>
     <string name="communityStores.descYuzonoAnime">Ang pinakadakong katalogo sa anime, nga adunay labing kusog nga sakop sa Arabic source dugang mga English ug global source.</string>
     <string name="communityStores.descSecozzi">Tan-aw gikan sa imong kaugalingong Jellyfin, Stremio, o Torbox librarya. Gi-enable pinaagi sa default tungod kay media ra nga ikaw mismo ang nag-host ang gihatag niini.</string>
@@ -578,91 +540,39 @@
     <string name="verse_update_now">I-update karon</string>
     <string name="verse_update_later">Unya na</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Bahin sa Verse</string>
-    <string name="about_verse_disclaimer">Ang Verse usa ka magbabasa ug magpaplay para sa mga tinubdan nga ikaw mismo ang nagdugang. Ang Verse dili mag-host, magtipig, o mag-apod-apod og bisan unsang media — imong library, imong mga tinubdan.</string>
     <string name="browse_clear_filters">Hawan ang mga filter</string>
-    <string name="browse_empty_results_hint">Walay dinhi nga motukma sa imong mga filter. Hawani sila, o pangitaa sa tanan nimong mga tinubdan.</string>
-    <string name="browse_from_source">gikan sa %1$s</string>
     <string name="browse_genre_all">Tanan nga genre</string>
-    <string name="browse_listing_latest">Pinakabag-o</string>
     <string name="browse_listing_popular">Sikat</string>
-    <string name="browse_no_sources_message">Ang Verse mobasa gikan sa mga tinubdan nga imong gidugang. Idugang ang imong unang tinubdan aron magsugod sa pag-browse.</string>
-    <string name="browse_no_sources_title">Wala pay mga tinubdan</string>
-    <string name="browse_results_count">%1$s ka resulta</string>
-    <string name="browse_search_all_sources">Pangitaa ang tanang tinubdan</string>
-    <string name="browse_source_error_title">Dili ma-load kini nga tinubdan</string>
     <string name="ext_add_store_and_trust">Idugang ang tindahan &amp; salig</string>
     <string name="ext_add_store_named_and_trust">Idugang ang %1$s &amp; salig</string>
     <string name="ext_counts_available">%1$s available</string>
     <string name="ext_counts_hidden_content">%1$s gitago sa content filter</string>
     <string name="ext_counts_hidden_language">%1$s gitago sa pinulongan</string>
     <string name="ext_no_stores_message">Wala pay gidugang nga mga tindahan sa extension, busa walay ma-install. Idugang ang usa ka tindahan aron makita ang mga extension.</string>
-    <string name="home_because_section">Tungod kay gibasa nimo</string>
-    <string name="home_because_subtitle">Mga rekomendasyon gikan sa metadata sa AniList, base sa imong library</string>
     <string name="home_because_title">Tungod kay gibasa nimo ang %1$s</string>
-    <string name="home_browse_all">I-browse ang tanan nimong mga tinubdan</string>
     <string name="home_continue_title">Padayon</string>
-    <string name="home_customize">I-customize ang Home</string>
     <string name="home_empty_add_sources">Idugang ang mga tinubdan</string>
-    <string name="home_empty_browse">I-browse</string>
-    <string name="home_empty_message">Ang Verse mopakita sa imong library ug mga tinubdan dinhi. Idugang ang mga tinubdan aron magsugod sa pagbasa ug pagtan-aw.</string>
     <string name="home_empty_title">Walay sulod ang imong Verse</string>
     <string name="home_hero_continue">Padayon</string>
     <string name="home_hero_details">Mga detalye</string>
-    <string name="home_hero_read">Basaha</string>
-    <string name="home_new_chapters_subtitle">Gikan sa imong library, sa miaging 7 ka adlaw</string>
     <string name="home_new_chapters_title">Bag-ong mga kapitulo &amp; episode</string>
     <string name="home_popular_on_source">Sikat sa %1$s</string>
-    <string name="home_popular_section">Sikat sa imong mga tinubdan</string>
-    <string name="home_popular_source_note">Live gikan sa imong tinubdan — walay gi-host ang Verse</string>
-    <string name="home_search_hint">Pangitaa ang imong mga tinubdan</string>
-    <string name="home_section_hidden">Gitago</string>
-    <string name="home_section_hide">Tagoa</string>
-    <string name="home_section_pin">I-pin sa ibabaw</string>
-    <string name="home_section_pinned">Gi-pin</string>
-    <string name="home_section_visible">Gipakita</string>
     <string name="home_see_all">Tan-awa tanan</string>
-    <string name="home_setup_choose">Pilia ang mga tindahan</string>
-    <string name="home_setup_enable_anime">I-enable ang tanang anime store</string>
-    <string name="home_setup_enable_manga">I-enable ang tanang manga store</string>
-    <string name="home_setup_message">Walay gi-host ang Verse — mobasa ug mo-play kini gikan sa mga tinubdan nga imong gidugang. I-enable ang mga community store aron mapuno ang imong mga shelf, o pilia ang imoha.</string>
-    <string name="home_setup_title">Idugang ang imong mga tinubdan</string>
-    <string name="home_tier_chip">Content: %1$s</string>
-    <string name="home_tier_dialog_message">Ang Verse mopakita lang sa mga extension nga motukma sa imong lebel sa content. Ang pagpaubos niini magamit dayon; ang pagpataas mangayo og kumpirmasyon sa mga setting sa Browse.</string>
-    <string name="home_top_ten_title">Top 10 karon</string>
-    <string name="home_trending_source_note">Impormasyon sa trending gikan sa metadata sa AniList — i-tap aron pangitaon kini sa imong mga tinubdan</string>
     <string name="home_trending_title">Trending karon</string>
     <string name="label_home">Home</string>
-    <string name="library_category_empty">Wala pa sa kini nga kategorya. Idugang ang mga titulo gikan sa Browse o Home.</string>
-    <string name="library_empty_browse_sources">Idugang ang mga tinubdan</string>
-    <string name="library_empty_discover">Diskubreha</string>
-    <string name="library_empty_message">Ang mga titulo nga imong i-save gikan sa imong mga tinubdan magpuyo dinhi — manga, manhwa, ug anime nga magkauban.</string>
-    <string name="library_empty_title">Walay sulod ang imong library</string>
     <string name="library_filter_all">Tanan</string>
-    <string name="library_progress_count">%1$s sa %2$s</string>
-    <string name="library_remove_confirmation">Kuhaon ang napili nga mga titulo gikan sa imong library? Magpabilin ang imong kasaysayan sa pagbasa.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Pataas</string>
     <string name="sort_direction_descending">Paubos</string>
     <string name="sources_add_extensions">Idugang ang mga extension</string>
     <string name="sources_anime_extensions">Mga anime extension</string>
-    <string name="sources_anime_stores">Mga anime extension store</string>
-    <string name="sources_community_stores_subtitle">Opsyonal nga third-party nga mga tindahan nga ikaw mismo ang nag-enable</string>
     <string name="sources_disable_source">I-disable ang tinubdan</string>
-    <string name="sources_intro">Walay gi-host ang Verse — ang tanan dinhi gikan sa mga tinubdan nga imong gidugang. I-install ang mga extension, dayon basaha ug tan-awa gikan kanila sa Browse.</string>
-    <string name="sources_manage_stores_subtitle">Mga repository diin nag-install ang imong mga extension</string>
     <string name="sources_manga_extensions">Mga manga &amp; manhwa extension</string>
-    <string name="sources_manga_stores">Mga manga extension store</string>
-    <string name="sources_more_subtitle">Imong mga tinubdan, extension, ug tindahan</string>
-    <string name="sources_my_sources">Akong mga tinubdan</string>
     <string name="sources_none_installed">Wala pay na-install nga tinubdan. Idugang ang usa ka extension sa ubos ug ang mga tinubdan niini makita dayon dinhi.</string>
     <string name="sources_open_source">Ablihi ang tinubdan</string>
     <string name="sources_search_hint">Pangitaa ang imong mga tinubdan</string>
-    <string name="sources_stores">Mga tindahan</string>
-    <string name="sources_tier_subtitle">Nagkontrol kung unsang mga extension ang gipakita</string>
-    <string name="sources_title">Mga tinubdan &amp; extension</string>
-    <string name="sources_untrusted_count">%1$s dili kasaligan</string>
     <string name="sources_updates_count">%1$s ka update</string>
     <string name="store_fetch_failed_title">Dili maabot ang pipila ka tindahan</string>
     <string name="store_match_banner_message">Kini nga mga extension gipirmahan sa usa ka tindahan nga wala pa nimo gidugang. Idugang ang tindahan ug mahimo silang kasaligan.</string>
@@ -675,6 +585,581 @@
     <string name="updates_filter_yesterday">Gahapon</string>
     <string name="work_find_in_sources">Pangitaa sa imong mga tinubdan</string>
     <string name="work_franchise_order">Han-ay sa pagtan-aw / pagbasa</string>
-    <string name="work_metadata_source_note">Mga detalye ug impormasyon sa artwork gikan sa metadata sa AniList. Walay gi-host ang Verse — ang pagbasa ug pagtan-aw mahitabo sa imong mga tinubdan.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Dili ma-load ang Home. Susiha ang imong koneksyon ug sulayi pag-usab.</string>
+    <string name="verse_home_featured_page">Gipili %1$d sa %2$d</string>
+
+    
+    <string name="verse_discover_title">Diskobreha</string>
+    <string name="verse_discover_trending">Trending karon</string>
+    <string name="verse_discover_no_sources">Pagdugang og tinubdan aron makasugod og basa ug tan-aw.</string>
+    <string name="verse_discover_no_results">Walay nakatugma sa imong mga filter.</string>
+    <string name="verse_discover_search_prompt">Pangitaa ang anime, manga ug manhwa sa imong mga tinubdan.</string>
+    <string name="verse_discover_no_match">Walay resulta para sa \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Pagdugang una og tinubdan, dayon pangitaa dinhi.</string>
+    <string name="verse_discover_clear_search">Hawani ang pagpangita</string>
+    <string name="verse_discover_trending_error">Dili ma-load ang trending karon.</string>
+
+    
+    <string name="verse_work_about">Mahitungod</string>
+    <string name="verse_work_read_more">Basaha pa</string>
+    <string name="verse_work_read_less">Basaha og gamay</string>
+    <string name="verse_work_no_description">Wala pa\'y deskripsyon.</string>
+    <string name="verse_work_details">Mga detalye</string>
+    <string name="verse_work_more">Dugang pa</string>
+    <string name="verse_work_load_error">Dili ma-load ang dugang detalye alang niini nga titulo.</string>
+    <string name="verse_work_start_reading">Sugdi ang pagbasa</string>
+    <string name="verse_work_continue_reading">Padayon · Kapitulo %1$s</string>
+    <string name="verse_work_read_from_start">Basaha gikan sa sinugdanan</string>
+    <string name="verse_work_start_watching">Sugdi ang pagtan-aw</string>
+    <string name="verse_work_continue_watching">Padayon · Episode %1$s</string>
+    <string name="verse_work_continue_watching_plain">Padayon sa pagtan-aw</string>
+    <string name="verse_work_watch_from_start">Tan-awa gikan sa sinugdanan</string>
+    <string name="verse_work_tracking">Pagsubay</string>
+    <string name="verse_work_copy_link">Kopyaha ang link</string>
+    <string name="verse_work_source_settings">Mga setting sa source</string>
+    <string name="verse_work_sort_newest">Pinakabag-o una</string>
+    <string name="verse_work_sort_oldest">Pinakadaaan una</string>
+    <string name="verse_work_no_chapters">Wala pa\'y mga kapitulo.</string>
+    <string name="verse_work_no_episodes">Wala pa\'y mga episode.</string>
+    <string name="verse_work_no_seasons">Wala pa\'y mga season.</string>
+    <string name="verse_work_read_state">Nabasa na</string>
+    <string name="verse_work_watched_state">Natan-aw na</string>
+    <string name="verse_work_next">Sunod</string>
+    <string name="verse_work_downloaded">Na-download na</string>
+    <string name="verse_work_downloading">Nag-download</string>
+    <string name="verse_work_sign_in">Pag-sign in</string>
+    <string name="verse_work_sign_in_prompt">Pag-sign in aron i-rate kini nga titulo ug i-save sa imong mga lista.</string>
+    <string name="verse_work_your_rating">Imong rating</string>
+    <string name="verse_work_your_reaction">Imong reaksyon</string>
+    <string name="verse_work_be_first">Mahimong unang mo-rate niini nga titulo.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d ka rating</string>
+    <string name="verse_work_average_rating">Kasagarang rating</string>
+    <string name="verse_work_find_hint">Pangitaa kini nga titulo sa imong mga source.</string>
+    <string name="verse_work_also_known_as">Nailhan usab nga</string>
+    <string name="verse_work_format">Format</string>
+    <string name="verse_work_year">Tuig</string>
+    <string name="verse_work_next_update">Sunod nga update</string>
+    <string name="verse_work_related_on_source">Kalabotan niining source</string>
+    <string name="verse_work_type">Tipo</string>
+    <string name="verse_work_source">Source</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Wala pa\'y sulod kini nga lista.</string>
+    <string name="verse_library_category_main">Pangunang</string>
+    <string name="verse_library_clear_search">Hawana ang pagpangita</string>
+    <string name="verse_library_discover_titles">Pangitaa ang mga titulo</string>
+    <string name="verse_library_done">Nahuman</string>
+    <string name="verse_library_empty_sentence">Ang mga titulo nga imong gitipigan dinhi magpuyo.</string>
+    <string name="verse_library_more_options">Dugang kapilian</string>
+    <string name="verse_library_no_results_sentence">Walay motakdo sa imong pagpangita.</string>
+    <string name="verse_library_random_title">Ablihi ang random nga titulo</string>
+    <string name="verse_library_remove">Tangtanga</string>
+    <string name="verse_library_search_hint">Pangitaa sa imong librarya</string>
+    <string name="verse_library_selected_count">%1$s napili</string>
+    <string name="verse_profile_about_anilist_credit">Ang mga detalye sa titulo ug impormasyon sa artwork gikan sa AniList.</string>
+    <string name="verse_profile_account">Account</string>
+    <string name="verse_profile_following_empty">Kon mosunod ka sa mga magbabasa, motungha sila dinhi.</string>
+    <string name="verse_profile_following_title">Mga tawo nga imong gisundan</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Imong datos</string>
+    <string name="verse_profile_group_your_app">Imong app</string>
+    <string name="verse_profile_no_followers_sentence">Wala pa\'y mga sumusunod.</string>
+    <string name="verse_profile_no_following_sentence">Wala pa ka mosunod kang bisan kinsa.</string>
+    <string name="verse_profile_no_lists_sentence">Wala pa kay mga lista.</string>
+    <string name="verse_profile_replay_tour">Ibalik ang tour</string>
+    <string name="verse_profile_retry">Sulayi pag-usab</string>
+    <string name="verse_profile_sign_in_sentence">Pag-sign in aron i-sync ang imong librarya ug sundan ang mga magbabasa.</string>
+    <string name="verse_profile_sources">Mga tinubdan</string>
+    <string name="verse_profile_stats_chapters">Mga kapitulo nga nabasa</string>
+    <string name="verse_profile_stats_episodes">Mga episode nga natan-aw</string>
+    <string name="verse_profile_stats_titles">Mga titulo nga gisundan</string>
+    <string name="verse_profile_updates">Mga update</string>
+    <string name="verse_profile_user_not_found_sentence">Wala namo makit-i kini nga magbabasa.</string>
+    <string name="verse_profile_group_help">Tabang ug bahin</string>
+    <string name="verse_profile_advanced">Advanced</string>
+    <string name="verse_profile_advanced_subtitle">Magbabasa, player ug uban pa</string>
+    <string name="verse_profile_content_tier_message">Ang pagtago sa 18+ magtago sa mga titulo nga 18+ ug mga tinubdan alang sa hamtong. Magpabiling makita ang sagol nga mga tinubdan. Ang pagpakita sa tanan mangayo og kumpirmasyon sa imong device.</string>
+
+    
+    <string name="verse_first_run_title">Pilia ang imong pinulongan</string>
+    <string name="verse_first_run_subtitle">Mahimo nimo kining usbon sa ulahi sa Settings.</string>
+    <string name="verse_first_run_continue">Padayon</string>
+    <string name="verse_tour_home">Kini ang imong home. Ang bag-o ug sikat nga mga titulo makita dinhi.</string>
+    <string name="verse_tour_browse">Pangitaa dinhi ang anime, manga ug manhwa.</string>
+    <string name="verse_tour_library">Ang tanan nimong gisundan naa dinhi.</string>
+    <string name="verse_tour_done_title">Andam ka na!</string>
+    <string name="verse_tour_done">Lingawa ang Verse. Sugdi pinaagi sa pag-download sa imong mga source.</string>
+    <string name="verse_tour_next">Sunod</string>
+    <string name="verse_tour_skip">Laktawi ang tour</string>
+    <string name="verse_tour_finish">Kuhaa ang mga source</string>
+    <string name="verse_download_all_sources">I-download ang tanang source</string>
+    <string name="verse_download_all_subtitle">Modugang og mga tinubdan sa usa ka hikap. Makapili ka usab sa imoha sa ubos.</string>
+    <string name="verse_downloading_sources">Nag-download sa mga source…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Nahuman. %1$d ka source ang na-install.</string>
+    <string name="verse_download_done_failures">%1$d ang na-install, %2$d ang wala ma-install. Sulayi pag-usab sa ubos.</string>
+    <string name="verse_source_install">I-install</string>
+    <string name="verse_source_installing">Nag-install…</string>
+    <string name="verse_source_installed">Na-install</string>
+    <string name="verse_details">Mga detalye</string>
+    <string name="verse_hide_details">Itago ang mga detalye</string>
+    <string name="verse_stores_intro_short">Pilia ang tindahan aron idugang ang mga source niini.</string>
+    <string name="verse_store_short_yuzono">Anime sa Arabic, English ug uban pa</string>
+    <string name="verse_store_short_secozzi">Ang imong kaugalingong Jellyfin o Stremio library</string>
+    <string name="verse_store_short_salmanbappi">Mga source sa anime sa daghang pinulongan</string>
+    <string name="verse_store_short_project_nox">Dugang mga source sa anime</string>
+    <string name="verse_store_short_amrkmn">Backup nga kopya sa Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga ug manhwa sa daghang pinulongan</string>
+    <string name="verse_store_short_bilalmesk">Manga ug manhwa sa Arabic ug English</string>
+    <string name="verse_store_short_kavita">Ang imong kaugalingong Kavita server</string>
+    <string name="verse_store_short_mhrepo">Mga source sa manga sa daghang pinulongan</string>
+    <string name="verse_store_short_nyora">Dugang mga source sa manga</string>
+    <string name="verse_store_short_generic">Mga source para sa imong library</string>
+    <string name="verse_sources_all_installed">Na-install na ang tanang source.</string>
+    <string name="verse_store_install_failed">Dili ma-install. I-tap aron sulayan pag-usab.</string>
+    <string name="verse_sources_title">Mga tinubdan</string>
+    <string name="verse_sources_preparing">Nag-andam…</string>
+    <string name="verse_sources_choose_extensions">Pilia ang mga extension</string>
+    <string name="verse_sources_installed_count">%1$d sa %2$d ang nainstall</string>
+    <string name="verse_sources_load_failed">Dili ma-load ang mga tinubdan. Susihon ang imong koneksyon ug sulayi pag-usab.</string>
+    <string name="verse_tour_start_reading">Sugdi ang pagbasa</string>
+    <string name="verse_tour_step_progress">%1$d sa %2$d</string>
+    <string name="verse_guide_title">Pagsugod</string>
+    <string name="verse_guide_subtitle">Pipila ka opsyonal nga lakang. Mahimo nimong usbon ang tanan sa ulahi sa Settings.</string>
+
+    
+    <string name="verse_home_empty_message">Pagdugang og tinubdan ug ang imong mga istorya motungha dinhi.</string>
+    <string name="verse_home_progress_chapters">%1$s sa %2$s ka kapitulo</string>
+    <string name="verse_home_progress_episodes">%1$s sa %2$s ka episode</string>
+    <string name="verse_discover_sources">Mga tinubdan</string>
+    <string name="verse_discover_no_genre_in_source">Wala pa\'y mga titulo nga %1$s sa %2$s.</string>
+    <string name="verse_discover_section_empty">Wala pa\'y bisan unsa dinhi.</string>
+    <string name="verse_discover_nothing_loaded">Walay na-load karon.</string>
+    <string name="verse_discover_offline_banner">Walay na-load. Susiha ang imong koneksyon ug sulayi pag-usab.</string>
+    <string name="verse_discover_see_all_trending">Tan-awa ang tanang trending</string>
+    <string name="verse_discover_show_less">Ipakita ang mas gamay</string>
+    <string name="verse_discover_more_sources">Dugang mga tinubdan</string>
+    <string name="verse_discover_sources_off">Gipalong ang imong mga tinubdan. I-on ang usa aron makita ang mga titulo niini dinhi.</string>
+    <string name="verse_discover_open_sources">Ablihi ang mga tinubdan</string>
+    <string name="verse_discover_source_load_error">Dili ma-load ang %1$s karon.</string>
+    <string name="verse_discover_search_unreachable">Dili maabot sa pagpangita ang imong mga tinubdan.</string>
+    <string name="verse_discover_search_empty_sources">Walay resulta sa %1$d ka ubang tinubdan.</string>
+    <string name="verse_discover_found_in">Nakit-an sa %1$s — giablihan…</string>
+    <string name="verse_discover_popular_searches">Mga sikat nga pagpangita</string>
+    <string name="verse_discover_catalogue_error">Dili ma-load kini nga tinubdan karon.</string>
+    <string name="verse_discover_catalogue_empty">Wala pa\'y bisan unsa dinhi.</string>
+    <string name="verse_discover_in_library">Sa library</string>
+    <string name="verse_discover_search_sources_off">Gipalong ang imong mga tinubdan. I-on ang usa, dayon pangita dinhi.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Kuhaa ang imong mga tinubdan</string>
+    <string name="verse_download_all_subtitle_count">Nagadugang og %1$d ka tinubdan gikan sa %2$d ka tindahan. Mahimo sab nimo pilion ang imoha sa ubos.</string>
+    <string name="verse_sources_adding_stores">Gidugang ang mga tindahan… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Walay bisan unsa dinhi nga motakdo sa imong setting sa sulod.</string>
+    <string name="verse_store_change_content_setting">Usba ang setting sa sulod</string>
+    <string name="verse_store_load_failed">Dili ma-load kini nga tindahan.</string>
+    <string name="verse_store_loading">Giload ang mga tinubdan…</string>
+    <string name="verse_store_set_up">I-set up</string>
+    <string name="verse_store_self_hosted_hint">Ablihi kini gikan sa Imong mga tinubdan sa ibabaw aron isulod ang adres sa imong server.</string>
+    <string name="verse_stores_self_hosted_title">Imong kaugalingong server</string>
+    <string name="verse_stores_self_hosted_intro">Kini mokonektar sa server nga ikaw mismo ang nagpadagan. Dili kini bahin sa I-download ang tanan.</string>
+    <string name="verse_store_backup_copy">Backup nga kopya</string>
+    <string name="verse_tier_safe">Luwas</string>
+    <string name="verse_tier_mixed">Sinagol</string>
+    <string name="verse_tier_some_18plus">Pipila ka 18+</string>
+    <string name="verse_store_error_plain">Dili maabot kini nga tindahan. Susiha ang imong koneksyon ug sulayi pag-usab.</string>
+    <string name="verse_store_error_detail">Detalye sa sayop: %1$s</string>
+    <string name="verse_sources_no_search_results">Walay tinubdan nga motakdo sa “%1$s”.</string>
+    <string name="verse_sources_clear_search">Hawani ang pagpangita</string>
+    <string name="verse_sources_untrusted_plain">%1$d naghulat sa imong pagtugot</string>
+
+    
+    <string name="verse_work_clear_filters">Hawani ang mga filter</string>
+    <string name="verse_work_continue_reading_plain">Padayon sa pagbasa</string>
+    <string name="verse_work_continue_season">Padayon · Season %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Gitago sa imong mga filter ang tanang kapitulo.</string>
+    <string name="verse_work_filtered_empty_episodes">Gitago sa imong mga filter ang tanang episode.</string>
+    <string name="verse_work_filtered_empty_seasons">Gitago sa imong mga filter ang tanang season.</string>
+    <string name="verse_work_find_other_sources">Pangitaa sa ubang mga tinubdan</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Gaan nga nobela</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Pelikula</string>
+    <string name="verse_work_format_music">Musika</string>
+    <string name="verse_work_format_novel">Nobela</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Usa ka istorya</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Espesyal</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Mubo nga TV</string>
+    <string name="verse_work_list_failed">Dili madugang kini sa lista. Palihug sulayi pag-usab.</string>
+    <string name="verse_work_list_visibility">Kinsa ang makakita niini nga lista?</string>
+    <string name="verse_work_migrate_plain">Ibalhin sa laing tinubdan</string>
+    <string name="verse_work_missing_items">%1$d ka numero ang nawala niini nga lista.</string>
+    <string name="verse_work_open_anilist">Ablihi sa AniList</string>
+    <string name="verse_work_open_season">Ablihi ang Season %1$s</string>
+    <string name="verse_work_open_source_page">Ablihi ang panid sa tinubdan</string>
+    <string name="verse_work_rating_failed">Dili matipigan ang imong rating. Palihug sulayi pag-usab.</string>
+    <string name="verse_work_ratings_count">%1$d ka rating</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Kuhaa gikan sa library</string>
+    <string name="verse_work_role_background">Background</string>
+    <string name="verse_work_role_main">Panguna</string>
+    <string name="verse_work_role_supporting">Suporta</string>
+    <string name="verse_work_select_hint">Pugngi og dugay ang usa ka butang aron pilion kini.</string>
+    <string name="verse_work_showing_of">Gipakita ang %1$d sa %2$d</string>
+    <string name="verse_work_sort_alpha">Alpabetiko</string>
+    <string name="verse_work_sort_az">A hangtod Z</string>
+    <string name="verse_work_sort_date">Pinaagi sa petsa</string>
+    <string name="verse_work_sort_number">Pinaagi sa numero</string>
+    <string name="verse_work_sort_source">Han-ay sa tinubdan</string>
+    <string name="verse_work_sort_za">Z hangtod A</string>
+    <string name="verse_work_update_interval_plain">Interval sa pagsusi sa update</string>
+    <string name="verse_work_verse_average">Kasagaran sa Verse</string>
+    <string name="verse_work_view_cover">Tan-awa ang hapin</string>
+    <string name="verse_work_you_are_here">Naa ka dinhi</string>
+    <string name="verse_library_action_move">Ibalhin</string>
+    <string name="verse_library_action_read">Nabasa</string>
+    <string name="verse_library_action_unread">Wala pa nabasa</string>
+    <string name="verse_library_continue">Padayon</string>
+    <string name="verse_library_error_sentence">Adunay nasayop sa pagkarga sa imong librarya.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Tangtangon ang %1$s ka titulo gikan sa imong librarya? Magpabilin ang imong kasaysayan sa pagbasa.</string>
+    <string name="verse_library_remove_confirm_one">Tangtangon ang 1 ka titulo gikan sa imong librarya? Magpabilin ang imong kasaysayan sa pagbasa.</string>
+    <string name="verse_library_retry">Sulayi pag-usab</string>
+    <string name="verse_library_select_titles">Pilia ang mga titulo</string>
+    <string name="verse_library_show_all">Ipakita ang tanan</string>
+    <string name="verse_library_type_empty_sentence">Wala pa\'y mga titulo niini nga matang.</string>
+    <string name="verse_profile_advanced_title">Advanced nga mga setting</string>
+    <string name="verse_profile_back">Balik</string>
+    <string name="verse_profile_backup_storage">Backup ug storage</string>
+    <string name="verse_profile_copy_debug">Kopyaha ang debug info</string>
+    <string name="verse_profile_creating_list">Naghimo og lista…</string>
+    <string name="verse_profile_deleting_account">Nagtangtang sa account…</string>
+    <string name="verse_profile_downloads_subtitle">Gitipigan nga mga kapitulo ug episode</string>
+    <string name="verse_profile_follow_failed">Dili ma-update ang pagsunod. Sulayi pag-usab.</string>
+    <string name="verse_profile_go_to_sign_in">Adto sa sign in</string>
+    <string name="verse_profile_list_empty_sentence">Walay sulod kini nga lista.</string>
+    <string name="verse_profile_list_error_sentence">Adunay nasayop sa pagkarga niini nga lista.</string>
+    <string name="verse_profile_load_error_sentence">Adunay nasayop sa pagkarga niini nga magbabasa.</string>
+    <string name="verse_profile_not_synced_yet">Wala pa ma-sync</string>
+    <string name="verse_profile_open_profile">Ablihi ang profile</string>
+    <string name="verse_profile_open_reader">Ablihi ang magbabasa pinaagi sa username</string>
+    <string name="verse_profile_saving">Nagtipig…</string>
+    <string name="verse_profile_sign_out_confirm">Mag-sign out sa Verse? Magpabilin ang imong librarya niini nga device.</string>
+    <string name="verse_profile_signing_in">Nag-sign in…</string>
+    <string name="verse_profile_unnamed_reader">Magbabasa sa Verse</string>
+    <string name="verse_profile_uploading_avatar">Nag-upload og litrato…</string>
+
+    
+    <string name="verse_tier_lock_needed">Ibutang una ang screen lock sa device aron ipataas ang lebel sa sulod.</string>
+
+    
+    <string name="verse_home_hero_view">Tan-awa</string>
+    <string name="verse_home_top_ten_trending">Top 10 nga uso</string>
+    <string name="verse_home_search_hint">Pangitaa ang mga istorya</string>
+    <string name="verse_home_offline_note">Offline ka. Gipakita ang imong library.</string>
+
+    
+    <string name="verse_discover_filters">Mga filter</string>
+    <string name="verse_discover_more_genres">Dugang genre</string>
+    <string name="verse_discover_genres">Mga genre</string>
+    <string name="verse_discover_website">Website</string>
+    <string name="verse_discover_languages">Mga pinulongan</string>
+    <string name="verse_discover_search_partial">Dili maabot ang ubang tinubdan. Gipakita ang mitubag.</string>
+    <string name="verse_discover_search_partial_empty">Dili maabot ang ubang tinubdan, ug ang uban walay nakit-an alang sa \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Imong mga tinubdan</string>
+    <string name="verse_sources_see_stores">Tan-awa ang mga tindahan sa ubos</string>
+    <string name="verse_sources_setup_needed">Gitago sa imong setting sa sulod ang tanang tinubdan. Usba kini aron makakuha og mga tinubdan.</string>
+    <string name="verse_download_stopped">Gihunong. %1$d ka tinubdan ang na-install.</string>
+    <string name="verse_source_queued">Naa sa linya</string>
+    <string name="verse_source_hidden_by_tier">Na-install — gitago sa imong setting sa sulod</string>
+    <string name="verse_language_no_match">Walay pinulongan nga motakdo sa “%1$s”.</string>
+    <string name="verse_tour_sources_hint">Kini nga buton mokuha sa imong mga tinubdan. Human sa tour, hikapa kini — o pilia ang imoha sa ubos.</string>
+    <string name="verse_store_search_hint">Pangitaa ang mga extension</string>
+    <string name="verse_store_no_extension_match">Walay extension nga motakdo sa “%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">Pilia kung unsa ang hitsura sa Verse. Mausab kini dayon.</string>
+    <string name="verse_theme_system_subtitle">Sunda ang imong telepono</string>
+    <string name="verse_theme_light_subtitle">Hayag nga background</string>
+    <string name="verse_theme_dark_subtitle">Ngitngit nga navy nga background</string>
+    <string name="verse_downloads_used">gigamit sa mga download</string>
+    <string name="verse_downloads_see_titles">Tan-awa ang na-download nga mga titulo</string>
+    <string name="verse_downloads_wifi_only">Mag-download lang sa Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Daginota ang mobile data</string>
+    <string name="verse_downloads_location">Lokasyon sa mga download</string>
+    <string name="verse_downloads_delete_all">Papasa ang tanang download</string>
+    <string name="verse_downloads_delete_all_subtitle">Bakantehi og espasyo kini nga telepono</string>
+    <string name="verse_downloads_delete_confirm">Ang tanang na-download nga kapitulo ug episode mapapas. Magpabilin ang imong library.</string>
+    <string name="verse_downloads_deleted">Napas na ang mga download</string>
+    <string name="verse_downloads_delete_failed">Dili mapapas ang mga download. Sulayi pag-usab.</string>
+    <string name="verse_downloads_deleting">Gipapas ang mga download…</string>
+    <string name="verse_copied">Nakopya</string>
+    <string name="verse_language_search_hint">Pangitaa ang mga pinulongan</string>
+    <string name="verse_language_clear_search">Hawani ang pagpangita</string>
+    <string name="verse_language_no_results">Walay pinulongan nga motakdo sa imong gipangita.</string>
+    <string name="verse_library_filter">Filter</string>
+    <string name="verse_library_select">Pilia</string>
+    <string name="verse_library_selected_hidden">%1$s napili ug gitago sa filter</string>
+    <string name="verse_library_undo">Bawi-a</string>
+    <string name="verse_library_action_failed">Wala molampos. Sulayi pag-usab.</string>
+    <string name="verse_library_category_gone">Kana nga lista dili na magamit.</string>
+    <string name="verse_library_identifying">Giila…</string>
+    <string name="verse_library_identify_failed">Ang pipila ka titulo dili mailhan.</string>
+    <string name="verse_library_lists_title">Mga lista</string>
+    <string name="verse_library_lists_showing">Gipakita ang %1$s sa %2$s ka lista</string>
+    <string name="verse_library_list_hidden">Gitago</string>
+    <string name="verse_library_list_show">Ipakita</string>
+    <string name="verse_library_new_list_hint">Ngalan sa bag-ong lista</string>
+    <string name="verse_library_create_list">Paghimo</string>
+    <string name="verse_library_unread_count">%1$s wala mabasa</string>
+    <string name="verse_list_add_titles">Pagdugang og mga titulo</string>
+    <string name="verse_list_add_failed">Dili madugang kana nga titulo. Sulayi pag-usab.</string>
+    <string name="verse_list_not_found">Kini nga lista dili na magamit.</string>
+    <string name="verse_list_no_candidates">Ang mga titulo nga imong i-save sa library makita dinhi.</string>
+    <string name="verse_list_already_added">Naa na sa kini nga lista</string>
+    <string name="verse_profile_last_synced">Katapusang gi-sync: %1$s</string>
+    <string name="verse_username_label">Username</string>
+    <string name="verse_advanced_appearance_subtitle">Tanan nga kolor nga tema ug kapilian sa display</string>
+    <string name="verse_advanced_downloads_subtitle">Katulin, format ug awtomatikong download</string>
+    <string name="verse_advanced_library_subtitle">Paghan-ay, kategorya ug update</string>
+    <string name="verse_advanced_reader_subtitle">Mga panid, direksyon ug kahayahay sa pagbasa</string>
+    <string name="verse_advanced_player_subtitle">Playback, subtitle ug gesture</string>
+    <string name="verse_advanced_tracking_subtitle">Ikonektar ang mga serbisyo sa pagsubay</string>
+    <string name="verse_advanced_browse_subtitle">Kinaiya sa mga source ug extension</string>
+    <string name="verse_advanced_security_subtitle">I-lock ang app ug panalipdi ang access</string>
+    <string name="verse_advanced_advanced_subtitle">Teknikal nga kapilian alang sa mga eksperto</string>
+
+    
+    <string name="verse_work_airing_in">Ipagawas sa %1$s</string>
+    <string name="verse_work_chapter_fallback">Kapitulo</string>
+    <string name="verse_work_delete_chapters_count">Papason ang %1$d ka kapitulo?</string>
+    <string name="verse_work_delete_episodes_count">Papason ang %1$d ka episode?</string>
+    <string name="verse_work_episode_fallback">Episode</string>
+    <string name="verse_work_filter_any">Bisan unsa</string>
+    <string name="verse_work_filter_exclude">Iapil og wala</string>
+    <string name="verse_work_filter_include">Iapil</string>
+    <string name="verse_work_no_extra_info">Walay dugang impormasyon alang niini nga obra.</string>
+    <string name="verse_work_ratings_unavailable">Dili magamit ang mga rating alang niini nga titulo.</string>
+    <string name="verse_work_scanlator_hidden">Gitago</string>
+    <string name="verse_work_scanlator_hidden_chapters">Gitago sa imong scanlator filter ang tanang kapitulo.</string>
+    <string name="verse_work_scanlator_shown">Gipakita</string>
+    <string name="verse_work_selected_count">%1$d napili</string>
+    <string name="verse_work_show_badges">Ipakita ang mga badge</string>
+    <string name="verse_work_show_titles">Ipakita ang mga titulo</string>
+    <string name="verse_work_tap_again_remove">I-tap pag-usab ang imong rating aron tangtangon kini.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 ka tinubdan ang gitago sa imong setting sa sulod</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d ka tinubdan ang gitago sa imong setting sa sulod</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Ipakita tanan</string>
+    <string name="verse_work_scanlator_hide_all">Itago tanan</string>
+
+    
+    <string name="verse_genre_dementia">Dementia</string>
+    <string name="verse_genre_demons">Mga demonyo</string>
+    <string name="verse_genre_game">Dula</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Kasaysayan</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Mahika</string>
+    <string name="verse_genre_martial_arts">Martial Arts</string>
+    <string name="verse_genre_military">Militar</string>
+    <string name="verse_genre_parody">Parody</string>
+    <string name="verse_genre_police">Pulis</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Kinabuhi sa eskwelahan</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Kawanangan</string>
+    <string name="verse_genre_super_power">Super Power</string>
+    <string name="verse_genre_vampire">Bampira</string>
+    <string name="verse_search_genre_by_name">Gipangita pinaagi sa ngalan</string>
+    <string name="verse_search_genre_chip">Genre: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">I-save ang kopya sa imong library ug mga setting, o ibalik ang usa.</string>
+    <string name="verse_backup_now">I-back up karon</string>
+    <string name="verse_backup_started">Nagsugod ang backup</string>
+    <string name="verse_backup_last">Kataposang backup: %1$s</string>
+    <string name="verse_backup_never">Wala pa\'y backup niining teleponoha.</string>
+    <string name="verse_advanced_data_subtitle">Iskedyul sa backup, cache ug export sa library</string>
+    <string name="verse_downloads_delete_partial">Ang ubang mga download dili matangtang. Ang %1$s naa pa sa imong telepono.</string>
+    <string name="verse_downloads_location_app_folder">Folder sa app nga Verse</string>
+    <string name="verse_library_identify_failed_soft">Dili mailhan — i-tap aron sulayan pag-usab</string>
+    <string name="verse_profile_sign_in_unavailable">Ang pag-sign in dili pa magamit niini nga build. Ang tanan uban molihok nga walay account.</string>
+    <string name="verse_theme_colors_on">Naka-on ang mga kolor sa Verse</string>
+    <string name="verse_theme_colors_off">Naka-on ang ubang mga kolor. Pilia ang Kahayag, Kangitngit o Sistema aron gamiton ang mga kolor sa Verse.</string>
+    <string name="verse_list_candidates_loading">Gikarga ang imong mga titulo…</string>
+    <string name="verse_list_candidates_failed">Dili makarga ang imong mga titulo.</string>
+
+    
+    <string name="verse_sources_all_off">Gipalong ang imong mga tinubdan. Mahimo nimo silang i-on pag-usab sa Extensions.</string>
+    <string name="verse_sources_manage_extensions">Dumalaa ang Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Pangitaa kini nga titulo</string>
+    <string name="verse_manual_match_explain">Dili namo awtomatikong mapares kini nga titulo. Pilia ang sakto:</string>
+    <string name="verse_manual_match_none">Wala niini</string>
+    <string name="verse_manual_match_no_results">Wala kami nakit-an alang niini nga titulo.</string>
+    <string name="verse_manual_match_failed">Dili ma-load ang mga pares. Susiha ang imong koneksyon ug sulayi pag-usab.</string>
+    <string name="verse_manual_match_searching">Nangita…</string>
+    <string name="verse_work_scanlators_title">Mga scanlator</string>
+
+    
+    <string name="verse_manual_match_search_hint">I-type ang titulo sa Iningles o romaji</string>
+    <string name="verse_manual_match_search_action">Pangita</string>
+
+    
+    <string name="verse_restore_sentence">Kini magbalik sa imong library, mga lista ug mga setting gikan sa backup file nga imong gipili. Ang naa karon niini nga telepono ilisan sa naa sa file.</string>
+    <string name="verse_restore_chosen_file">File nga imong gipili: %1$s</string>
+    <string name="verse_restore_unnamed_file">File sa backup</string>
+    <string name="verse_restore_checking">Gisusi kini nga file…</string>
+    <string name="verse_restore_working">Gipasig-uli ang imong backup… Mahimong magdugay kini. Mahimo nimong biyaan kini nga screen — pahibaloon ka sa Verse kung mahuman na.</string>
+    <string name="verse_restore_done">Nibalik na ang imong library. Motakdo ang mga setting sa file, gawas sa imong setting sa sulod, nga dili gayod ipataas sa pag-restore.</string>
+    <string name="verse_restore_failed">Wala mahuman ang pagpasig-uli. Susihon ang imong library, dayon sulayi pag-usab — o pagpili og laing backup file.</string>
+    <string name="verse_restore_invalid_file">Dili mabasa kini nga file isip Verse backup. Pagpili og backup file nga gihimo sa Verse ug sulayi pag-usab.</string>
+    <string name="verse_restore_missing_note">Ang ubang butang niini nga backup nagkinahanglan og mga tinubdan o account nga dili pa andam niini nga telepono. Mahimo gihapon nimong ipasig-uli; kadtong mga bahin basin dili maablihan hangtod idugang nimo sila.</string>
+    <string name="verse_restore_pick_other">Pagpili og laing file</string>
+    <string name="verse_downloads_location_loading">Gisusi…</string>
+    <string name="verse_library_list_will_show">Mopakita kung hikapon nimo ang Done</string>
+    <string name="verse_library_list_keep_hidden">Ipabiling gitago</string>
+    <string name="verse_library_removed_count">Gikuha ang %1$d ka titulo gikan sa imong library</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Hawani ang genre</string>
+    <string name="verse_discover_sources_tier_hidden">Gitago sa imong setting sa sulod ang imong mga tinubdan. Usba kini aron makita sila dinhi.</string>
+    <string name="verse_discover_change_content_setting">Usba ang setting sa sulod</string>
+    <string name="verse_discover_sources_language_hidden">Gitago sa imong setting sa pinulongan ang imong mga tinubdan. Paandara ang usa ka pinulongan sa Mga Tinubdan aron makita sila dinhi.</string>
+
+    
+    <string name="verse_restore_waiting">Laing pagbalik ang mahuman una. Ang imo magsugod sa iyang kaugalingon. Mahimo nimong biyaan kini nga screen — sugdan kini sa Verse alang kanimo.</string>
+    <string name="verse_restore_background">Nagbalik pa sa background. Mahimo kang mobiya — ma-update ang imong library kon mahuman na.</string>
+    <string name="verse_library_selected_list_a11y">Napili ang lista nga %1$s. I-tap aron ipakita ang imong main nga lista.</string>
+    <string name="verse_library_titles_in_list">%1$s ka titulo niini nga lista</string>
+    <string name="verse_library_titles_in_list_one">1 ka titulo niini nga lista</string>
+    <string name="verse_library_titles_all_lists">%1$s ka titulo sa tanang lista</string>
+    <string name="verse_library_titles_all_lists_one">1 ka titulo sa tanang lista</string>
+
+    
+    <string name="verse_home_badge_unread">Wala pa mabasa nga mga kapitulo ug episode sa mga tinubdan nga makita nimo: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Gitipigan…</string>
+    <string name="verse_manual_match_confirm_failed">Dili matipigan kini nga katugbang. Susiha ang imong koneksyon ug sulayi pag-usab.</string>
+
+    
+    <string name="verse_download_nothing_new">Walay bag-o nga i-download.</string>
+    <string name="verse_sources_extensions_off">Gipalong ang imong na-install nga mga tinubdan. I-on sila pag-usab sa Extensions.</string>
+    <string name="verse_sources_only_local">Ang imong lokal nga mga file pa lang sa pagkakaron.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Gitago sa imong setting sa sulod kini nga tinubdan. Usba kini aron makita ang mga titulo niini dinhi.</string>
+    <string name="verse_discover_trending_tier_hidden">Gitago sa imong setting sa sulod ang nag-trending nga mga titulo. Usba kini aron makita sila dinhi.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Nahuman. %1$d ka source ang na-install. %2$d gilaktaw tungod sa imong setting sa sulod.</string>
+    <string name="verse_download_done_skipped_failures">%2$d gilaktaw tungod sa imong setting sa sulod. %1$d ang na-install, %3$d ang wala ma-install. Sulayi pag-usab sa ubos.</string>
+    <string name="verse_download_stopped_skipped">Gihunong. %1$d ka tinubdan ang na-install. %2$d gilaktaw tungod sa imong setting sa sulod.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Walay nag-trending nga %1$s nga mga titulo karon.</string>
+    <string name="verse_search_locals_only_tier_hidden">Ang imong lokal nga mga file ra ang mapangita karon. Ang ubang mga tinubdan gitago sa imong setting sa sulod.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Gitago sa imong setting sa sulod kini nga titulo. Usba kini aron makakita og dugang bahin niini dinhi.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Gikansela ang pagbalik sa wala pa kini mahuman.</string>
+    <string name="verse_restore_foreign_running">Adunay pagbalik nga nagdagan na. Kung mahuman kini, mahimo nimong ibalik kini nga file.</string>
+    <string name="verse_library_tier_hidden_count">%1$d ka titulo ang gitago sa imong setting sa sulod</string>
+    <string name="verse_library_tier_hidden_one">1 ka titulo ang gitago sa imong setting sa sulod</string>
+    <string name="verse_library_list_hidden_search">Walay match niini nga lista. Ang imong mga match naa sa imong ubang mga lista.</string>
+    <string name="verse_library_list_hidden_filter">Ang imong filter sa tipo nagtago niini nga lista.</string>
+    <string name="verse_library_search_type_hidden">Ang imong filter sa tipo nagtago sa imong mga match.</string>
+    <string name="verse_library_see_your_titles">Tan-awa ang imong mga titulo</string>
+    <string name="verse_tier_auth_failed">Wala kana molampos. Wala mausab ang imong setting sa sulod.</string>
+    <string name="verse_profile_avatar_too_large">Dako kaayo kana nga hulagway. Pagpili og mas gamay.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Dugang mga kapilian alang sa %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Walay katugbang sa imong gipakita nga mga lista. Ang imong mga katugbang naa sa imong gitago nga mga lista.</string>
+    <string name="verse_library_type_hidden_lists">Walay mga titulo sa niini nga matang sa imong gipakita nga mga lista. Ang imo naa sa imong gitago nga mga lista.</string>
+    <string name="verse_library_titles_hidden_lists">Ang imong mga titulo naa sa imong gitago nga mga lista.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Gitago nga titulo</string>
+    <string name="verse_list_add_check_failed">Dili masusi kini nga titulo karon. Sulayi pag-usab sa makadiyot.</string>
+    <string name="verse_downloads_delete_still_working">Gipapas pa ang mga download. Mahimong magdugay kini.</string>
+    <string name="verse_downloads_deleting_hide">Tagoa</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Walay resulta para sa \"%1$s\" sa imong lokal nga mga file. Pagdugang og mga tinubdan aron makapangita og dugang.</string>
+    <string name="verse_work_tier_unchecked">Kini nga titulo wala pa masusi, busa nagpabilin kini nga gitago sa pagkakaron. Sulayi pag-usab, o usba ang imong setting sa sulod aron makita kini.</string>
+    <string name="verse_list_add_hidden_by_tier">Kana nga titulo gitago sa imong setting sa sulod, busa wala kini gidugang.</string>
+    <string name="verse_download_run_error">Adunay nasayop, busa nihunong sayo ang pag-download. %1$d ka tinubdan ang nainstal. Sulayi pag-usab sa ubos.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Ang imong lokal nga mga file ra ang mapangita karon. Gipalong ang imong mga tinubdan.</string>
+    <string name="verse_search_locals_only_language_hidden">Ang imong lokal nga mga file ra ang mapangita karon. Gitago sa imong setting sa pinulongan ang imong mga tinubdan.</string>
+    <string name="verse_work_tier_checking">Gisusi kini nga titulo…</string>
+    <string name="verse_work_tier_unchecked_no_match">Kini nga titulo wala pa masusi, busa nagpabilin kini nga gitago sa pagkakaron. Pangitaa ang husto nga titulo aron masusi kini, o usba ang imong setting sa sulod aron makita kini.</string>
+    <string name="verse_profile_list_more_title_one">1 pa ka titulo</string>
+    <string name="verse_profile_list_more_titles">%1$d pa ka titulo</string>
+    <string name="verse_language_results_count">Mga pinulongan: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Dili ma-restore ang imong setting sa sulod, busa nagpabilin kini sama sa kaniadto. Nibalik na ang tanang uban.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Gisusi ang 1 ka titulo…</string>
+    <string name="verse_profile_list_checking_count">Gisusi ang %1$d ka titulo…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Dili ma-load ang mga rating. Susiha ang imong koneksyon ug sulayi pag-usab.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Nakit-an sa %1$s — ablihi kini gikan sa mga resulta sa ubos</string>
+
+    <!-- Verse -->
+    <string name="not_selected">Wala napili</string>
+    <string name="selected">Napili</string>
 </resources>
