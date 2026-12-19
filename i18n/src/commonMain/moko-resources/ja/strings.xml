@@ -1551,4 +1551,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s で見つかりました — 下の結果から開いてください</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">問題レポートを送信</string>
+    <string name="pref_problem_reports_summary">問題の修正に役立つよう、匿名のクラッシュレポートを自動的に送信します。送信されるのは技術的な詳細（エラーの種類、アプリとデバイスのバージョン）のみで、ライブラリ、アカウント、読書履歴が送信されることはありません</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">このVerseのコピーは本物ではない可能性があります</string>
+    <string name="verse_tamper_message">Verseは自己チェックを行い、このコピーが作成後に変更されたことを検出しました。誰かがコピーまたは改変した可能性があります。安全のため、公式ダウンロードページからVerseを再度入手してください。このコピーではアップデートが無効になっています。</string>
+    <string name="verse_tamper_get_official">公式のVerseを入手</string>
+    <string name="verse_update_blocked_tamper">このVerseのコピーは本物ではない可能性があるため、アップデートは無効になっています。</string>
+    <string name="verse_update_check_code">アップデートの安全コード: %1$s</string>
+    <string name="verse_update_copy_code">コード全体をコピー</string>
+    <string name="verse_update_verify_failed_title">安全のためアップデートを停止しました</string>
+    <string name="verse_update_verify_failed_message">ダウンロードしたアップデートがVerseの安全コードと一致しないため、削除され、インストールされません。公式ページからアップデートを再度ダウンロードしてください。</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">ストレージがいっぱいです</string>
+    <string name="verse_storage_full_body">このデバイスのストレージ容量が不足しているため、Verse はライブラリを開けませんでした。空き容量を確保してからもう一度お試しください。</string>
+    <string name="verse_storage_full_open_settings">ストレージ設定を開く</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">ストレージフォルダーが利用できないため、このバックアップはアプリフォルダーに保存されました。</string>
+    <string name="verse_storage_fallback_in_use">ストレージフォルダーが利用できません — 当面はアプリフォルダーを使用しています</string>
 </resources>

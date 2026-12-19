@@ -1141,4 +1141,27 @@
     <!-- Verse -->
     <string name="not_selected">არ არის არჩეული</string>
     <string name="selected">არჩეულია</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">პრობლემების ანგარიშების გაგზავნა</string>
+    <string name="pref_problem_reports_summary">ავტომატურად გააგზავნეთ ანონიმური ავარიის ანგარიშები პრობლემების გამოსასწორებლად. იგზავნება მხოლოდ ტექნიკური დეტალები (შეცდომის ტიპი, აპის და მოწყობილობის ვერსია) — არასოდეს თქვენი ბიბლიოთეკა, ანგარიში ან კითხვის აქტივობა</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse-ის ეს ასლი შეიძლება არ იყოს ნამდვილი</string>
+    <string name="verse_tamper_message">Verse-მა თავი შეამოწმა და დაადგინა, რომ ეს ასლი შექმნის შემდეგ შეიცვალა. ვიღაცამ შეიძლება დააკოპირა ან შეცვალა იგი. თქვენი უსაფრთხოებისთვის, ჩამოტვირთეთ Verse ხელახლა ოფიციალური ჩამოტვირთვის გვერდიდან. ამ ასლში განახლებები გამორთულია.</string>
+    <string name="verse_tamper_get_official">მიიღეთ ოფიციალური Verse</string>
+    <string name="verse_update_blocked_tamper">განახლებები გამორთულია, რადგან Verse-ის ეს ასლი შეიძლება არ იყოს ნამდვილი.</string>
+    <string name="verse_update_check_code">განახლების უსაფრთხოების კოდი: %1$s</string>
+    <string name="verse_update_copy_code">სრული კოდის კოპირება</string>
+    <string name="verse_update_verify_failed_title">განახლება შეჩერდა თქვენი უსაფრთხოებისთვის</string>
+    <string name="verse_update_verify_failed_message">ჩამოტვირთული განახლება არ ემთხვევა Verse-ის უსაფრთხოების კოდს, ამიტომ იგი წაიშალა და არ დაინსტალირდება. გთხოვთ, ჩამოტვირთოთ განახლება ხელახლა ოფიციალური გვერდიდან.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">მეხსიერება სავსეა</string>
+    <string name="verse_storage_full_body">Verse-მ ვერ გახსნა თავისი ბიბლიოთეკა, რადგან ამ მოწყობილობას მეხსიერების ადგილი ამოეწურა. გაათავისუფლეთ ადგილი და სცადეთ ხელახლა.</string>
+    <string name="verse_storage_full_open_settings">მეხსიერების პარამეტრების გახსნა</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">თქვენი საცავის საქაღალდე მიუწვდომელია, ამიტომ ეს სარეზერვო ასლი აპლიკაციის საქაღალდეში შეინახა.</string>
+    <string name="verse_storage_fallback_in_use">საცავის საქაღალდე მიუწვდომელია — ჯერჯერობით აპლიკაციის საქაღალდე გამოიყენება</string>
 </resources>

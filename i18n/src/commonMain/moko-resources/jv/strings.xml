@@ -1025,4 +1025,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Ditemokake ing %1$s — bukaken saka asil ing ngisor</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Kirim laporan masalah</string>
+    <string name="pref_problem_reports_summary">Kirim laporan kacilakan anonim kanthi otomatis kanggo mbantu ndandani masalah. Mung rincian teknis sing dikirim (jinis kesalahan, versi app lan piranti) — ora tau perpustakaan, akun, utawa aktivitas maca sampeyan</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Salinan Verse iki bisa uga ora asli</string>
+    <string name="verse_tamper_message">Verse wis mriksa awake dhewe lan nemokake yen salinan iki diowahi sawise digawe. Ana wong sing bisa uga nyalin utawa ngowahi. Kanggo keamanan sampeyan, entuk Verse maneh saka kaca download resmi. Update dipateni ing salinan iki.</string>
+    <string name="verse_tamper_get_official">Entuk Verse resmi</string>
+    <string name="verse_update_blocked_tamper">Update dipateni amarga salinan Verse iki bisa uga ora asli.</string>
+    <string name="verse_update_check_code">Kode keamanan update: %1$s</string>
+    <string name="verse_update_copy_code">Salin kode lengkap</string>
+    <string name="verse_update_verify_failed_title">Update dihentikan kanggo keamanan sampeyan</string>
+    <string name="verse_update_verify_failed_message">Update sing diundhuh ora cocog karo kode keamanan saka Verse, mula wis dibusak lan ora bakal diinstal. Mangga undhuh update maneh saka kaca resmi.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Panyimpenan kebak</string>
+    <string name="verse_storage_full_body">Verse ora bisa mbukak pustakane amarga piranti iki keentekan papan panyimpenan. Kosongna sawetara papan, banjur coba maneh.</string>
+    <string name="verse_storage_full_open_settings">Bukak setelan panyimpenan</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Folder panyimpenan sampeyan ora kasedhiya, mula serepan iki disimpen ing folder aplikasi.</string>
+    <string name="verse_storage_fallback_in_use">Folder panyimpenan ora kasedhiya — sauntara nganggo folder aplikasi</string>
 </resources>
