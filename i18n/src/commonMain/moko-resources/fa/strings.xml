@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="update_check_notification_update_available">نسخه جدید موجود است!</string>
     <string name="update_check_notification_download_error">خطا در دانلود</string>
@@ -667,21 +667,15 @@
     <string name="pref_dns_over_https">DNS بیش از HTTPS (DoH)</string>
     <string name="library_sync_complete">همگام سازی کتاب خانه کامل شد</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">نمایش منابع انیمهٔ NSFW</string>
-    <string name="pref_manga_content_tier">سطح محتوای مانگا</string>
-    <string name="pref_manga_content_tier_safe_only">فقط امن</string>
-    <string name="pref_manga_content_tier_safe_mixed">امن + ترکیبی</string>
+    
+    <string name="pref_manga_content_tier">سطح محتوا</string>
+    <string name="pref_manga_content_tier_safe_only">پنهان کردن 18+</string>
     <string name="pref_manga_content_tier_all">همه، از جمله NSFW (18+)</string>
     <string name="unified_search_title">جست‌وجوی یکپارچه</string>
     <string name="unified_search_hint">همهٔ منابع خود را جست‌وجو کنید…</string>
     <string name="unified_search_tab_all">همه</string>
-    <string name="unified_search_tab_arabic">منابع عربی</string>
-    <string name="unified_search_tab_english">منابع انگلیسی</string>
     <string name="unified_search_show_more">نمایش بیشتر</string>
     <string name="unified_search_exact_match">تطابق دقیق</string>
-    <string name="unified_search_source_error">این منبع قابل جست‌وجو نبود</string>
-    <string name="unified_search_no_sources">هنوز منبعی نصب نشده است</string>
     <string name="work_type_anime">انیمه</string>
     <string name="work_type_manga">مانگا</string>
     <string name="work_type_manhwa">مانهوا</string>
@@ -702,10 +696,7 @@
     <string name="work_relation_summary">خلاصه</string>
     <string name="work_relation_other">مرتبط</string>
     <string name="verse_profile">پروفایل</string>
-    <string name="verse_profile_signed_out_title">پروفایل Verse شما</string>
-    <string name="verse_profile_signed_out_summary">وارد شوید تا کتابخانه و پیشرفت مطالعه‌تان بین دستگاه‌ها همگام شود، به آثار امتیاز بدهید، فهرست‌های عمومی بسازید و خوانندگان دیگر را دنبال کنید. برنامه بدون حساب هم کاملاً قابل استفاده است.</string>
     <string name="verse_sign_in_google">ورود با Google</string>
-    <string name="verse_sign_in_coming_soon">ورود به‌زودی می‌آید</string>
     <string name="verse_sign_out">خروج</string>
     <string name="verse_delete_account">حذف حساب</string>
     <string name="verse_delete_account_confirm">حساب Verse و همهٔ داده‌های همگام‌شده‌تان حذف شود؟ این کار برگشت‌پذیر نیست. کتابخانهٔ محلی شما روی این دستگاه دست‌نخورده می‌ماند.</string>
@@ -718,16 +709,10 @@
     <string name="verse_bio">دربارهٔ من</string>
     <string name="verse_edit_profile">ویرایش پروفایل</string>
     <string name="verse_change_avatar">تغییر آواتار</string>
-    <string name="verse_privacy_note">همگام‌سازی، ورودی‌های کتابخانه و پیشرفت خواندن/تماشای شما، امتیازها و فهرست‌هایتان و پروفایلتان را ذخیره می‌کند. تا وقتی وارد نشده‌اید چیزی بارگذاری نمی‌شود. حذف حساب همهٔ آن‌ها را از سرور پاک می‌کند.</string>
-    <string name="verse_stats_works">آثار</string>
-    <string name="verse_stats_completed">تکمیل‌شده</string>
     <string name="verse_followers">دنبال‌کنندگان</string>
     <string name="verse_following">دنبال‌شده‌ها</string>
     <string name="verse_follow">دنبال کردن</string>
     <string name="verse_unfollow">لغو دنبال‌کردن</string>
-    <string name="verse_find_people">یافتن افراد</string>
-    <string name="verse_username_search_hint">جست‌وجو بر اساس نام کاربری</string>
-    <string name="verse_user_not_found">کاربر یافت نشد</string>
     <string name="verse_my_lists">فهرست‌های من</string>
     <string name="verse_no_lists_yet">هنوز فهرستی نیست</string>
     <string name="verse_create_list">ساختن فهرست</string>
@@ -737,8 +722,6 @@
     <string name="verse_add_to_list">افزودن به فهرست</string>
     <string name="verse_added_to_list">به فهرست افزوده شد</string>
     <string name="verse_ratings">امتیازها</string>
-    <string name="verse_rate_this">به این اثر امتیاز دهید</string>
-    <string name="verse_rating_average">میانگین %1$s از %2$d امتیاز Verse</string>
     <string name="verse_rating_anilist">میانگین AniList: %s</string>
     <string name="verse_reaction_love">عاشقشم</string>
     <string name="verse_reaction_like">خوشم میاد</string>
@@ -752,37 +735,16 @@
     <string name="verse_sync_failed">همگام‌سازی ناموفق بود، دوباره تلاش می‌شود</string>
     <string name="verse_generic_error">مشکلی پیش آمد. لطفاً دوباره تلاش کنید.</string>
     <string name="communityStores.title">فروشگاه‌های انجمنی</string>
-    <string name="communityStores.settingsSubtitle">مخزن‌های اختیاری شخص ثالث که خودتان فعال می‌کنید</string>
-    <string name="communityStores.intro">Verse فقط با فروشگاه‌های امن و قانونی فعال عرضه می‌شود. فروشگاه‌های انجمنی زیر مخزن‌های شخص ثالث هستند: تا وقتی روی «فعال کردن» نزنید چیزی افزوده نمی‌شود و Verse محتوای آن‌ها را میزبانی یا تأیید نمی‌کند.</string>
     <string name="communityStores.sectionAnime">انیمه</string>
     <string name="communityStores.sectionManga">مانگا، مانهوا و مانهوا چینی</string>
-    <string name="communityStores.enableAll">فعال کردن همه</string>
-    <string name="communityStores.enable">فعال کردن</string>
-    <string name="communityStores.enabled">فعال است</string>
     <string name="communityStores.languages">زبان‌ها: %1$s</string>
     <string name="communityStores.arabicVerified">منابع عربی دارد</string>
     <string name="communityStores.origin">منشأ: %1$s</string>
     <string name="communityStores.fingerprint">کلید امضا: %1$s</string>
-    <string name="communityStores.tierSafe">امن</string>
-    <string name="communityStores.tierMixed">ترکیبی</string>
-    <string name="communityStores.tierMixed18">ترکیبی +18</string>
     <string name="communityStores.thirdPartyWarning">مخزن شخص ثالث، با انتخاب خودتان افزوده شده است. Verse محتوای آن را میزبانی یا تأیید نمی‌کند.</string>
     <string name="communityStores.selfHostedNote">خودمیزبان: این به سرور و کتابخانه‌ای وصل می‌شود که خودتان اداره می‌کنید. کاتالوگ عمومی وجود ندارد.</string>
     <string name="communityStores.upgradeNote">این فروشگاه از قالب مدرن فروشگاه استفاده می‌کند. افزونه‌هایش مستقیم نصب و اجرا می‌شوند.</string>
     <string name="communityStores.openMangaRepos">باز کردن فروشگاه‌های افزونهٔ مانگا</string>
-    <string name="communityStores.enableAllDialogTitle">همهٔ فروشگاه‌های انجمنی فعال شوند؟</string>
-    <string name="communityStores.enableAllDialogBodyAnime">این کار هر فروشگاه انجمنی انیمهٔ زیر را به انتخاب خودتان به‌عنوان مخزن شخص ثالث اضافه می‌کند.</string>
-    <string name="communityStores.enableAllDialogBodyManga">این کار هر فروشگاه انجمنی مانگای زیر را به انتخاب خودتان به‌عنوان مخزن شخص ثالث اضافه می‌کند.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">منابع بزرگسالان (+18) پنهان می‌مانند مگر اینکه تنظیم منابع NSFW را در تنظیمات مرور روشن کنید.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse مسئول محتوای شخص ثالث، در دسترس بودن یا ایمنی آن نیست. هر فروشگاهی را هر وقت بخواهید می‌توانید حذف کنید.</string>
-    <string name="communityStores.enableAllConfirm">فعال کردن همه</string>
-    <string name="communityStores.summaryTitle">فروشگاه‌های انجمنی</string>
-    <string name="communityStores.summarySuccess">%1$s — فعال شد</string>
-    <string name="communityStores.summaryFailed">%1$s — افزوده نشد</string>
-    <string name="communityStores.errorNetwork">افزوده نشد: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">افزوده نشد: مخزن قابل تأیید نبود.</string>
-    <string name="communityStores.errorDuplicateFingerprint">افزوده نشد: مخزن دیگری از همین کلید امضا استفاده می‌کند.</string>
-    <string name="communityStores.errorNeedsUpgrade">افزوده نشد: این فروشگاه قابل تأیید نبود.</string>
     <string name="communityStores.descGeneric">مخزن افزونهٔ شخص ثالث.</string>
     <string name="communityStores.descYuzonoAnime">بزرگ‌ترین کاتالوگ انیمه، با قوی‌ترین پوشش منابع عربی به‌علاوهٔ منابع انگلیسی و جهانی.</string>
     <string name="communityStores.descSecozzi">از کتابخانهٔ Jellyfin، Stremio یا Torbox خودتان تماشا کنید. به‌صورت پیش‌فرض فعال است چون فقط رسانه‌ای را ارائه می‌دهد که خودتان میزبانی می‌کنید.</string>
@@ -801,91 +763,39 @@
     <string name="verse_update_now">همین حالا به‌روزرسانی کنید</string>
     <string name="verse_update_later">بعداً</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">درباره Verse</string>
-    <string name="about_verse_disclaimer">Verse یک خواننده و پخش‌کننده برای منابعی است که خودتان اضافه می‌کنید. Verse هیچ رسانه‌ای را میزبانی، ذخیره یا توزیع نمی‌کند — کتابخانه شما، منابع شما.</string>
     <string name="browse_clear_filters">پاک کردن فیلترها</string>
-    <string name="browse_empty_results_hint">اینجا چیزی با فیلترهای شما مطابقت ندارد. آن‌ها را پاک کنید یا در همه منابع خود جستجو کنید.</string>
-    <string name="browse_from_source">از %1$s</string>
     <string name="browse_genre_all">همه ژانرها</string>
-    <string name="browse_listing_latest">تازه‌ترین</string>
     <string name="browse_listing_popular">محبوب</string>
-    <string name="browse_no_sources_message">Verse از منابعی که اضافه می‌کنید می‌خواند. اولین منبع خود را برای شروع مرور اضافه کنید.</string>
-    <string name="browse_no_sources_title">هنوز منبعی نیست</string>
-    <string name="browse_results_count">%1$s نتیجه</string>
-    <string name="browse_search_all_sources">جستجو در همه منابع</string>
-    <string name="browse_source_error_title">این منبع بارگذاری نشد</string>
     <string name="ext_add_store_and_trust">افزودن فروشگاه و اعتماد</string>
     <string name="ext_add_store_named_and_trust">افزودن %1$s و اعتماد</string>
     <string name="ext_counts_available">%1$s موجود</string>
     <string name="ext_counts_hidden_content">%1$s توسط فیلتر محتوا پنهان شده</string>
     <string name="ext_counts_hidden_language">%1$s بر اساس زبان پنهان شده</string>
     <string name="ext_no_stores_message">هنوز هیچ فروشگاه افزونه‌ای اضافه نشده است، بنابراین چیزی برای نصب وجود ندارد. یک فروشگاه اضافه کنید تا افزونه‌ها را ببینید.</string>
-    <string name="home_because_section">چون خواندید</string>
-    <string name="home_because_subtitle">پیشنهادها از فراداده AniList، بر اساس کتابخانه شما</string>
     <string name="home_because_title">چون %1$s را خواندید</string>
-    <string name="home_browse_all">مرور همه منابع شما</string>
     <string name="home_continue_title">ادامه</string>
-    <string name="home_customize">سفارشی‌سازی خانه</string>
     <string name="home_empty_add_sources">افزودن منابع</string>
-    <string name="home_empty_browse">مرور</string>
-    <string name="home_empty_message">Verse کتابخانه و منابع شما را اینجا نشان می‌دهد. منابع را اضافه کنید تا خواندن و تماشا را شروع کنید.</string>
     <string name="home_empty_title">Verse شما خالی است</string>
     <string name="home_hero_continue">ادامه</string>
     <string name="home_hero_details">جزئیات</string>
-    <string name="home_hero_read">خواندن</string>
-    <string name="home_new_chapters_subtitle">از کتابخانه شما، در ۷ روز گذشته</string>
     <string name="home_new_chapters_title">فصل‌ها و قسمت‌های جدید</string>
     <string name="home_popular_on_source">محبوب در %1$s</string>
-    <string name="home_popular_section">محبوب در منابع شما</string>
-    <string name="home_popular_source_note">زنده از منبع شما — Verse چیزی را میزبانی نمی‌کند</string>
-    <string name="home_search_hint">جستجو در منابع شما</string>
-    <string name="home_section_hidden">پنهان</string>
-    <string name="home_section_hide">پنهان کردن</string>
-    <string name="home_section_pin">سنجاق کردن در بالا</string>
-    <string name="home_section_pinned">سنجاق‌شده</string>
-    <string name="home_section_visible">نمایش داده‌شده</string>
     <string name="home_see_all">مشاهده همه</string>
-    <string name="home_setup_choose">انتخاب فروشگاه‌ها</string>
-    <string name="home_setup_enable_anime">فعال کردن همه فروشگاه‌های انیمه</string>
-    <string name="home_setup_enable_manga">فعال کردن همه فروشگاه‌های مانگا</string>
-    <string name="home_setup_message">Verse چیزی را میزبانی نمی‌کند — از منابعی که اضافه می‌کنید می‌خواند و پخش می‌کند. فروشگاه‌های جامعه را فعال کنید تا قفسه‌هایتان پر شود، یا فروشگاه‌های خودتان را انتخاب کنید.</string>
-    <string name="home_setup_title">منابع خود را اضافه کنید</string>
-    <string name="home_tier_chip">محتوا: %1$s</string>
-    <string name="home_tier_dialog_message">Verse فقط افزونه‌هایی را نشان می‌دهد که با سطح محتوای شما مطابقت دارند. کاهش آن بلافاصله اعمال می‌شود؛ افزایش آن در تنظیمات مرور نیازمند تأیید است.</string>
-    <string name="home_top_ten_title">۱۰ برتر امروز</string>
-    <string name="home_trending_source_note">اطلاعات پرطرفدار از فراداده AniList — برای یافتن آن در منابع خود ضربه بزنید</string>
     <string name="home_trending_title">اکنون پرطرفدار</string>
     <string name="label_home">خانه</string>
-    <string name="library_category_empty">هنوز چیزی در این دسته نیست. از مرور یا خانه عنوان اضافه کنید.</string>
-    <string name="library_empty_browse_sources">افزودن منابع</string>
-    <string name="library_empty_discover">کشف کنید</string>
-    <string name="library_empty_message">عنوان‌هایی که از منابع خود ذخیره می‌کنید اینجا خواهند بود — مانگا، مانهوا و انیمه با هم.</string>
-    <string name="library_empty_title">کتابخانه شما خالی است</string>
     <string name="library_filter_all">همه</string>
-    <string name="library_progress_count">%1$s از %2$s</string>
-    <string name="library_remove_confirmation">عنوان‌های انتخاب‌شده از کتابخانه شما حذف شوند؟ سابقه خواندن شما باقی می‌ماند.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">صعودی</string>
     <string name="sort_direction_descending">نزولی</string>
     <string name="sources_add_extensions">افزودن افزونه‌ها</string>
     <string name="sources_anime_extensions">افزونه‌های انیمه</string>
-    <string name="sources_anime_stores">فروشگاه‌های افزونه انیمه</string>
-    <string name="sources_community_stores_subtitle">فروشگاه‌های اختیاری شخص ثالث که خودتان فعال می‌کنید</string>
     <string name="sources_disable_source">غیرفعال کردن منبع</string>
-    <string name="sources_intro">Verse چیزی را میزبانی نمی‌کند — همه چیز اینجا از منابعی می‌آید که اضافه می‌کنید. افزونه‌ها را نصب کنید، سپس از آن‌ها در مرور بخوانید و تماشا کنید.</string>
-    <string name="sources_manage_stores_subtitle">مخزن‌هایی که افزونه‌های شما از آن‌ها نصب می‌شوند</string>
     <string name="sources_manga_extensions">افزونه‌های مانگا و مانهوا</string>
-    <string name="sources_manga_stores">فروشگاه‌های افزونه مانگا</string>
-    <string name="sources_more_subtitle">منابع، افزونه‌ها و فروشگاه‌های شما</string>
-    <string name="sources_my_sources">منابع من</string>
     <string name="sources_none_installed">هنوز منبعی نصب نشده است. یک افزونه در زیر اضافه کنید و منابع آن بلافاصله اینجا ظاهر می‌شوند.</string>
     <string name="sources_open_source">باز کردن منبع</string>
     <string name="sources_search_hint">جستجو در منابع شما</string>
-    <string name="sources_stores">فروشگاه‌ها</string>
-    <string name="sources_tier_subtitle">کنترل می‌کند کدام افزونه‌ها نمایش داده شوند</string>
-    <string name="sources_title">منابع و افزونه‌ها</string>
-    <string name="sources_untrusted_count">%1$s غیرقابل اعتماد</string>
     <string name="sources_updates_count">%1$s به‌روزرسانی</string>
     <string name="store_fetch_failed_title">به برخی فروشگاه‌ها دسترسی نشد</string>
     <string name="store_match_banner_message">این افزونه‌ها توسط فروشگاهی امضا شده‌اند که هنوز اضافه نکرده‌اید. فروشگاه را اضافه کنید تا مورد اعتماد شوند.</string>
@@ -898,6 +808,577 @@
     <string name="updates_filter_yesterday">دیروز</string>
     <string name="work_find_in_sources">یافتن در منابع شما</string>
     <string name="work_franchise_order">ترتیب تماشا / خواندن</string>
-    <string name="work_metadata_source_note">جزئیات و اطلاعات آثار هنری از فراداده AniList. Verse چیزی را میزبانی نمی‌کند — خواندن و تماشا در منابع شما انجام می‌شود.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">صفحه اصلی بارگیری نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="verse_home_featured_page">ویژه %1$d از %2$d</string>
+
+    
+    <string name="verse_discover_title">کشف کنید</string>
+    <string name="verse_discover_trending">پربازدیدهای اکنون</string>
+    <string name="verse_discover_no_sources">برای شروع خواندن و تماشا یک منبع اضافه کنید.</string>
+    <string name="verse_discover_no_results">چیزی با فیلترهای شما مطابقت نداشت.</string>
+    <string name="verse_discover_search_prompt">انیمه، مانگا و مانهوا را در منابع خود جستجو کنید.</string>
+    <string name="verse_discover_no_match">نتیجه‌ای برای «%1$s» نیست.</string>
+    <string name="verse_discover_search_no_sources">ابتدا یک منبع اضافه کنید، سپس اینجا جستجو کنید.</string>
+    <string name="verse_discover_clear_search">پاک کردن جستجو</string>
+    <string name="verse_discover_trending_error">پربازدیدها اکنون بارگیری نشد.</string>
+
+    
+    <string name="verse_work_about">درباره</string>
+    <string name="verse_work_read_more">بیشتر بخوانید</string>
+    <string name="verse_work_read_less">کمتر بخوانید</string>
+    <string name="verse_work_no_description">هنوز توضیحی وجود ندارد.</string>
+    <string name="verse_work_details">جزئیات</string>
+    <string name="verse_work_more">بیشتر</string>
+    <string name="verse_work_load_error">جزئیات بیشتری برای این عنوان بارگیری نشد.</string>
+    <string name="verse_work_start_reading">شروع خواندن</string>
+    <string name="verse_work_continue_reading">ادامه · فصل %1$s</string>
+    <string name="verse_work_read_from_start">از ابتدا بخوانید</string>
+    <string name="verse_work_start_watching">شروع تماشا</string>
+    <string name="verse_work_continue_watching">ادامه · قسمت %1$s</string>
+    <string name="verse_work_continue_watching_plain">ادامه تماشا</string>
+    <string name="verse_work_watch_from_start">از ابتدا تماشا کنید</string>
+    <string name="verse_work_tracking">ردیابی</string>
+    <string name="verse_work_copy_link">کپی پیوند</string>
+    <string name="verse_work_source_settings">تنظیمات منبع</string>
+    <string name="verse_work_sort_newest">جدیدترین‌ها اول</string>
+    <string name="verse_work_sort_oldest">قدیمی‌ترین‌ها اول</string>
+    <string name="verse_work_no_chapters">هنوز فصلی وجود ندارد.</string>
+    <string name="verse_work_no_episodes">هنوز قسمتی وجود ندارد.</string>
+    <string name="verse_work_no_seasons">هنوز فصلی وجود ندارد.</string>
+    <string name="verse_work_read_state">خوانده‌شده</string>
+    <string name="verse_work_watched_state">دیده‌شده</string>
+    <string name="verse_work_next">بعدی</string>
+    <string name="verse_work_downloaded">دانلودشده</string>
+    <string name="verse_work_downloading">در حال دانلود</string>
+    <string name="verse_work_sign_in">ورود</string>
+    <string name="verse_work_sign_in_prompt">وارد شوید تا به این عنوان امتیاز دهید و آن را در فهرست‌های خود ذخیره کنید.</string>
+    <string name="verse_work_your_rating">امتیاز شما</string>
+    <string name="verse_work_your_reaction">واکنش شما</string>
+    <string name="verse_work_be_first">اولین نفری باشید که به این عنوان امتیاز می‌دهد.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d امتیاز</string>
+    <string name="verse_work_average_rating">میانگین امتیاز</string>
+    <string name="verse_work_find_hint">این عنوان را در منابع خود جستجو کنید.</string>
+    <string name="verse_work_also_known_as">شناخته‌شده به‌عنوان</string>
+    <string name="verse_work_format">قالب</string>
+    <string name="verse_work_year">سال</string>
+    <string name="verse_work_next_update">به‌روزرسانی بعدی</string>
+    <string name="verse_work_related_on_source">مرتبط در این منبع</string>
+    <string name="verse_work_type">نوع</string>
+    <string name="verse_work_source">منبع</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">هنوز چیزی در این فهرست نیست.</string>
+    <string name="verse_library_category_main">اصلی</string>
+    <string name="verse_library_clear_search">پاک کردن جستجو</string>
+    <string name="verse_library_discover_titles">کشف عنوان‌ها</string>
+    <string name="verse_library_done">انجام شد</string>
+    <string name="verse_library_empty_sentence">عنوان‌هایی که ذخیره می‌کنید اینجا خواهند بود.</string>
+    <string name="verse_library_more_options">گزینه‌های بیشتر</string>
+    <string name="verse_library_no_results_sentence">چیزی با جستجوی شما مطابقت ندارد.</string>
+    <string name="verse_library_random_title">باز کردن عنوان تصادفی</string>
+    <string name="verse_library_remove">حذف</string>
+    <string name="verse_library_search_hint">در کتابخانه‌تان جستجو کنید</string>
+    <string name="verse_library_selected_count">%1$s انتخاب شده</string>
+    <string name="verse_profile_about_anilist_credit">جزئیات عنوان‌ها و اطلاعات تصویرها از AniList می‌آید.</string>
+    <string name="verse_profile_account">حساب</string>
+    <string name="verse_profile_following_empty">وقتی خوانندگان را دنبال کنید، اینجا ظاهر می‌شوند.</string>
+    <string name="verse_profile_following_title">افرادی که دنبال می‌کنید</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">داده‌های شما</string>
+    <string name="verse_profile_group_your_app">برنامه شما</string>
+    <string name="verse_profile_no_followers_sentence">هنوز دنبال‌کننده‌ای نیست.</string>
+    <string name="verse_profile_no_following_sentence">هنوز کسی را دنبال نمی‌کنید.</string>
+    <string name="verse_profile_no_lists_sentence">هنوز فهرستی ندارید.</string>
+    <string name="verse_profile_replay_tour">پخش دوباره تور</string>
+    <string name="verse_profile_retry">دوباره تلاش کنید</string>
+    <string name="verse_profile_sign_in_sentence">برای همگام‌سازی کتابخانه و دنبال کردن خوانندگان وارد شوید.</string>
+    <string name="verse_profile_sources">منابع</string>
+    <string name="verse_profile_stats_chapters">فصل‌های خوانده‌شده</string>
+    <string name="verse_profile_stats_episodes">قسمت‌های دیده‌شده</string>
+    <string name="verse_profile_stats_titles">عنوان‌های دنبال‌شده</string>
+    <string name="verse_profile_updates">به‌روزرسانی‌ها</string>
+    <string name="verse_profile_user_not_found_sentence">نتوانستیم این خواننده را پیدا کنیم.</string>
+    <string name="verse_profile_group_help">راهنما و درباره</string>
+    <string name="verse_profile_advanced">پیشرفته</string>
+    <string name="verse_profile_advanced_subtitle">خواننده، پخش‌کننده و بیشتر</string>
+    <string name="verse_profile_content_tier_message">پنهان‌کردن 18+ عنوان‌های 18+ و منابع بزرگسالان را پنهان می‌کند. منابع مختلط همچنان دیده می‌شوند. نمایش همه‌چیز به تأیید دستگاه شما نیاز دارد.</string>
+
+    
+    <string name="verse_first_run_title">زبان خود را انتخاب کنید</string>
+    <string name="verse_first_run_subtitle">می‌توانید بعداً آن را در تنظیمات تغییر دهید.</string>
+    <string name="verse_first_run_continue">ادامه</string>
+    <string name="verse_tour_home">این صفحه اصلی شماست. عنوان‌های جدید و محبوب اینجا نمایش داده می‌شوند.</string>
+    <string name="verse_tour_browse">انیمه، مانگا و مانهوا را اینجا پیدا کنید.</string>
+    <string name="verse_tour_library">هر چیزی که دنبال می‌کنید اینجاست.</string>
+    <string name="verse_tour_done_title">آماده‌اید!</string>
+    <string name="verse_tour_done">از Verse لذت ببرید. با دانلود منابع خود شروع کنید.</string>
+    <string name="verse_tour_next">بعدی</string>
+    <string name="verse_tour_skip">رد کردن تور</string>
+    <string name="verse_tour_finish">دریافت منابع</string>
+    <string name="verse_download_all_sources">دانلود همه منابع</string>
+    <string name="verse_download_all_subtitle">با یک ضربه منابع را اضافه می‌کند. می‌توانید منابع خودتان را هم در زیر انتخاب کنید.</string>
+    <string name="verse_downloading_sources">در حال دانلود منابع…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">انجام شد. %1$d منبع نصب شد.</string>
+    <string name="verse_download_done_failures">%1$d نصب شد، %2$d نصب نشد. در زیر دوباره تلاش کنید.</string>
+    <string name="verse_source_install">نصب</string>
+    <string name="verse_source_installing">در حال نصب…</string>
+    <string name="verse_source_installed">نصب شد</string>
+    <string name="verse_details">جزئیات</string>
+    <string name="verse_hide_details">پنهان کردن جزئیات</string>
+    <string name="verse_stores_intro_short">برای افزودن منابع یک فروشگاه، آن را انتخاب کنید.</string>
+    <string name="verse_store_short_yuzono">انیمه به عربی، انگلیسی و بیشتر</string>
+    <string name="verse_store_short_secozzi">کتابخانه Jellyfin یا Stremio خودتان</string>
+    <string name="verse_store_short_salmanbappi">منابع انیمه به زبان‌های بسیار</string>
+    <string name="verse_store_short_project_nox">منابع بیشتر انیمه</string>
+    <string name="verse_store_short_amrkmn">نسخه پشتیبان Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">مانگا و مانهوا به زبان‌های زیاد</string>
+    <string name="verse_store_short_bilalmesk">مانگا و مانهوا به عربی و انگلیسی</string>
+    <string name="verse_store_short_kavita">سرور Kavita خودتان</string>
+    <string name="verse_store_short_mhrepo">منابع مانگا به زبان‌های بسیار</string>
+    <string name="verse_store_short_nyora">منابع بیشتر مانگا</string>
+    <string name="verse_store_short_generic">منابع برای کتابخانه شما</string>
+    <string name="verse_sources_all_installed">همه منابع نصب شده‌اند.</string>
+    <string name="verse_store_install_failed">نصب انجام نشد. برای تلاش دوباره ضربه بزنید.</string>
+    <string name="verse_sources_title">منابع</string>
+    <string name="verse_sources_preparing">در حال آماده‌سازی…</string>
+    <string name="verse_sources_choose_extensions">افزونه‌ها را انتخاب کنید</string>
+    <string name="verse_sources_installed_count">%1$d از %2$d نصب شده</string>
+    <string name="verse_sources_load_failed">بارگذاری منابع ممکن نشد. اتصال خود را بررسی و دوباره تلاش کنید.</string>
+    <string name="verse_tour_start_reading">شروع خواندن</string>
+    <string name="verse_tour_step_progress">%1$d از %2$d</string>
+    <string name="verse_guide_title">شروع کار</string>
+    <string name="verse_guide_subtitle">چند مرحله اختیاری. می‌توانید همه چیز را بعداً در تنظیمات تغییر دهید.</string>
+
+    
+    <string name="verse_home_empty_message">یک منبع اضافه کنید و داستان‌های شما اینجا نمایش داده می‌شود.</string>
+    <string name="verse_home_progress_chapters">%1$s از %2$s فصل</string>
+    <string name="verse_home_progress_episodes">%1$s از %2$s قسمت</string>
+    <string name="verse_discover_sources">منابع</string>
+    <string name="verse_discover_no_genre_in_source">هنوز عنوان %1$s در %2$s نیست.</string>
+    <string name="verse_discover_section_empty">هنوز چیزی اینجا نیست.</string>
+    <string name="verse_discover_nothing_loaded">الان هیچ چیزی بارگذاری نشد.</string>
+    <string name="verse_discover_offline_banner">هیچ چیزی بارگذاری نشد. اتصال خود را بررسی و دوباره تلاش کنید.</string>
+    <string name="verse_discover_see_all_trending">مشاهده همه ترندها</string>
+    <string name="verse_discover_show_less">نمایش کمتر</string>
+    <string name="verse_discover_more_sources">منابع بیشتر</string>
+    <string name="verse_discover_sources_off">منابع شما خاموش‌اند. یکی را روشن کنید تا عنوان‌هایش را اینجا ببینید.</string>
+    <string name="verse_discover_open_sources">باز کردن منابع</string>
+    <string name="verse_discover_source_load_error">%1$s الان بارگذاری نشد.</string>
+    <string name="verse_discover_search_unreachable">جستجو نتوانست به منابع شما برسد.</string>
+    <string name="verse_discover_search_empty_sources">در %1$d منبع دیگر نتیجه‌ای نیست.</string>
+    <string name="verse_discover_found_in">در %1$s پیدا شد — در حال باز کردن…</string>
+    <string name="verse_discover_popular_searches">جستجوهای محبوب</string>
+    <string name="verse_discover_catalogue_error">این منبع الان بارگذاری نشد.</string>
+    <string name="verse_discover_catalogue_empty">هنوز چیزی اینجا نیست.</string>
+    <string name="verse_discover_in_library">در کتابخانه</string>
+    <string name="verse_discover_search_sources_off">منابع شما خاموش‌اند. یکی را روشن کنید، سپس اینجا جستجو کنید.</string>
+    <string name="verse_genre_action">اکشن</string>
+    <string name="verse_genre_adventure">ماجراجویی</string>
+    <string name="verse_genre_comedy">کمدی</string>
+    <string name="verse_genre_drama">درام</string>
+    <string name="verse_genre_ecchi">اچی</string>
+    <string name="verse_genre_fantasy">فانتزی</string>
+    <string name="verse_genre_horror">ترسناک</string>
+    <string name="verse_genre_mahou_shoujo">ماهو شوجو</string>
+    <string name="verse_genre_mecha">مکا</string>
+    <string name="verse_genre_music">موسیقی</string>
+    <string name="verse_genre_mystery">معمایی</string>
+    <string name="verse_genre_psychological">روانشناختی</string>
+    <string name="verse_genre_romance">عاشقانه</string>
+    <string name="verse_genre_sci_fi">علمی تخیلی</string>
+    <string name="verse_genre_slice_of_life">برشی از زندگی</string>
+    <string name="verse_genre_sports">ورزشی</string>
+    <string name="verse_genre_supernatural">ماورایی</string>
+    <string name="verse_genre_thriller">هیجانی</string>
+    <string name="verse_sources_hero_title">منابع خود را بگیرید</string>
+    <string name="verse_download_all_subtitle_count">%1$d منبع از %2$d فروشگاه اضافه می‌کند. می‌توانید منابع خودتان را هم در پایین انتخاب کنید.</string>
+    <string name="verse_sources_adding_stores">در حال افزودن فروشگاه‌ها… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">اینجا چیزی با تنظیم محتوای شما مطابقت ندارد.</string>
+    <string name="verse_store_change_content_setting">تغییر تنظیم محتوا</string>
+    <string name="verse_store_load_failed">این فروشگاه بارگذاری نشد.</string>
+    <string name="verse_store_loading">در حال بارگذاری منابع…</string>
+    <string name="verse_store_set_up">راه‌اندازی</string>
+    <string name="verse_store_self_hosted_hint">برای وارد کردن نشانی سرور خود، آن را از منابع شما در بالا باز کنید.</string>
+    <string name="verse_stores_self_hosted_title">سرور خودتان</string>
+    <string name="verse_stores_self_hosted_intro">این‌ها به سروری که خودتان اجرا می‌کنید وصل می‌شوند. بخشی از «دانلود همه» نیستند.</string>
+    <string name="verse_store_backup_copy">نسخه پشتیبان</string>
+    <string name="verse_tier_safe">امن</string>
+    <string name="verse_tier_mixed">ترکیبی</string>
+    <string name="verse_tier_some_18plus">برخی 18+</string>
+    <string name="verse_store_error_plain">به این فروشگاه دسترسی پیدا نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="verse_store_error_detail">جزئیات خطا: %1$s</string>
+    <string name="verse_sources_no_search_results">هیچ منبعی با «%1$s» مطابقت ندارد.</string>
+    <string name="verse_sources_clear_search">پاک کردن جستجو</string>
+    <string name="verse_sources_untrusted_plain">%1$d منتظر تأیید شما هستند</string>
+
+    
+    <string name="verse_work_clear_filters">پاک کردن فیلترها</string>
+    <string name="verse_work_continue_reading_plain">ادامه خواندن</string>
+    <string name="verse_work_continue_season">ادامه · فصل %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">فیلترهای شما همه فصل‌ها را پنهان کرده‌اند.</string>
+    <string name="verse_work_filtered_empty_episodes">فیلترهای شما همه قسمت‌ها را پنهان کرده‌اند.</string>
+    <string name="verse_work_filtered_empty_seasons">فیلترهای شما همه فصل‌ها را پنهان کرده‌اند.</string>
+    <string name="verse_work_find_other_sources">جستجو در منابع دیگر</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">رمان سبک</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">فیلم</string>
+    <string name="verse_work_format_music">موسیقی</string>
+    <string name="verse_work_format_novel">رمان</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">تک‌قسمتی</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">ویژه</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV کوتاه</string>
+    <string name="verse_work_list_failed">افزودن این مورد به فهرست ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="verse_work_list_visibility">چه کسی می‌تواند این فهرست را ببیند؟</string>
+    <string name="verse_work_migrate_plain">انتقال به منبع دیگر</string>
+    <string name="verse_work_missing_items">%1$d شماره در این فهرست وجود ندارد.</string>
+    <string name="verse_work_open_anilist">باز کردن در AniList</string>
+    <string name="verse_work_open_season">باز کردن فصل %1$s</string>
+    <string name="verse_work_open_source_page">باز کردن صفحه منبع</string>
+    <string name="verse_work_rating_failed">امتیاز شما ذخیره نشد. دوباره تلاش کنید.</string>
+    <string name="verse_work_ratings_count">%1$d امتیاز</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">حذف از کتابخانه</string>
+    <string name="verse_work_role_background">پس‌زمینه</string>
+    <string name="verse_work_role_main">اصلی</string>
+    <string name="verse_work_role_supporting">فرعی</string>
+    <string name="verse_work_select_hint">برای انتخاب، یک مورد را طولانی فشار دهید.</string>
+    <string name="verse_work_showing_of">نمایش %1$d از %2$d</string>
+    <string name="verse_work_sort_alpha">الفبایی</string>
+    <string name="verse_work_sort_az">از A تا Z</string>
+    <string name="verse_work_sort_date">بر اساس تاریخ</string>
+    <string name="verse_work_sort_number">بر اساس شماره</string>
+    <string name="verse_work_sort_source">ترتیب منبع</string>
+    <string name="verse_work_sort_za">از Z تا A</string>
+    <string name="verse_work_update_interval_plain">فاصله بررسی به‌روزرسانی</string>
+    <string name="verse_work_verse_average">میانگین Verse</string>
+    <string name="verse_work_view_cover">مشاهده جلد</string>
+    <string name="verse_work_you_are_here">شما اینجا هستید</string>
+    <string name="verse_library_action_move">انتقال</string>
+    <string name="verse_library_action_read">خوانده‌شده</string>
+    <string name="verse_library_action_unread">خوانده‌نشده</string>
+    <string name="verse_library_continue">ادامه</string>
+    <string name="verse_library_error_sentence">هنگام بارگذاری کتابخانه‌تان مشکلی پیش آمد.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">%1$s عنوان از کتابخانه‌تان حذف شود؟ سابقه خواندن شما باقی می‌ماند.</string>
+    <string name="verse_library_remove_confirm_one">۱ عنوان از کتابخانه‌تان حذف شود؟ سابقه خواندن شما باقی می‌ماند.</string>
+    <string name="verse_library_retry">دوباره تلاش کنید</string>
+    <string name="verse_library_select_titles">انتخاب عنوان‌ها</string>
+    <string name="verse_library_show_all">نمایش همه</string>
+    <string name="verse_library_type_empty_sentence">هنوز عنوانی از این نوع نیست.</string>
+    <string name="verse_profile_advanced_title">تنظیمات پیشرفته</string>
+    <string name="verse_profile_back">بازگشت</string>
+    <string name="verse_profile_backup_storage">پشتیبان و ذخیره‌سازی</string>
+    <string name="verse_profile_copy_debug">کپی اطلاعات اشکال‌زدایی</string>
+    <string name="verse_profile_creating_list">در حال ساخت فهرست…</string>
+    <string name="verse_profile_deleting_account">در حال حذف حساب…</string>
+    <string name="verse_profile_downloads_subtitle">فصل‌ها و قسمت‌های ذخیره‌شده</string>
+    <string name="verse_profile_follow_failed">به‌روزرسانی دنبال‌کردن ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="verse_profile_go_to_sign_in">رفتن به ورود</string>
+    <string name="verse_profile_list_empty_sentence">این فهرست خالی است.</string>
+    <string name="verse_profile_list_error_sentence">هنگام بارگذاری این فهرست مشکلی پیش آمد.</string>
+    <string name="verse_profile_load_error_sentence">هنگام بارگذاری این خواننده مشکلی پیش آمد.</string>
+    <string name="verse_profile_not_synced_yet">هنوز همگام نشده</string>
+    <string name="verse_profile_open_profile">باز کردن نمایه</string>
+    <string name="verse_profile_open_reader">باز کردن خواننده با نام کاربری</string>
+    <string name="verse_profile_saving">در حال ذخیره…</string>
+    <string name="verse_profile_sign_out_confirm">از Verse خارج شوید؟ کتابخانه‌تان در این دستگاه باقی می‌ماند.</string>
+    <string name="verse_profile_signing_in">در حال ورود…</string>
+    <string name="verse_profile_unnamed_reader">خواننده Verse</string>
+    <string name="verse_profile_uploading_avatar">در حال بارگذاری عکس…</string>
+
+    
+    <string name="verse_tier_lock_needed">برای افزایش سطح محتوا، ابتدا قفل صفحه دستگاه را تنظیم کنید.</string>
+
+    
+    <string name="verse_home_hero_view">مشاهده</string>
+    <string name="verse_home_top_ten_trending">۱۰ برتر پرطرفدار</string>
+    <string name="verse_home_search_hint">جستجوی داستان‌ها</string>
+    <string name="verse_home_offline_note">آفلاین هستید. کتابخانه شما نمایش داده می‌شود.</string>
+
+    
+    <string name="verse_discover_filters">فیلترها</string>
+    <string name="verse_discover_more_genres">ژانرهای بیشتر</string>
+    <string name="verse_discover_genres">ژانرها</string>
+    <string name="verse_discover_website">وب‌سایت</string>
+    <string name="verse_discover_languages">زبان‌ها</string>
+    <string name="verse_discover_search_partial">به برخی منابع دسترسی پیدا نشد. آن‌هایی که پاسخ دادند نمایش داده می‌شوند.</string>
+    <string name="verse_discover_search_partial_empty">به برخی منابع دسترسی پیدا نشد و بقیه برای «%1$s» چیزی پیدا نکردند.</string>
+
+    
+    <string name="verse_your_sources">منابع شما</string>
+    <string name="verse_sources_see_stores">فروشگاه‌های زیر را ببینید</string>
+    <string name="verse_sources_setup_needed">تنظیم محتوای شما همه منابع را پنهان می‌کند. برای گرفتن منابع آن را تغییر دهید.</string>
+    <string name="verse_download_stopped">متوقف شد. %1$d منبع نصب شد.</string>
+    <string name="verse_source_queued">در صف</string>
+    <string name="verse_source_hidden_by_tier">نصب شده — با تنظیم محتوای شما پنهان است</string>
+    <string name="verse_language_no_match">هیچ زبانی با «%1$s» مطابقت ندارد.</string>
+    <string name="verse_tour_sources_hint">این دکمه منابع شما را می‌گیرد. بعد از تور روی آن بزنید — یا منابع خودتان را در زیر انتخاب کنید.</string>
+    <string name="verse_store_search_hint">جستجوی افزونه‌ها</string>
+    <string name="verse_store_no_extension_match">هیچ افزونه‌ای با «%1$s» مطابقت ندارد.</string>
+
+    
+    <string name="verse_theme_sentence">انتخاب کنید Verse چطور دیده شود. فوراً تغییر می‌کند.</string>
+    <string name="verse_theme_system_subtitle">پیروی از گوشی</string>
+    <string name="verse_theme_light_subtitle">پس‌زمینه روشن</string>
+    <string name="verse_theme_dark_subtitle">پس‌زمینه سرمه‌ای تیره</string>
+    <string name="verse_downloads_used">توسط دانلودها استفاده شده</string>
+    <string name="verse_downloads_see_titles">مشاهده عنوان‌های دانلودشده</string>
+    <string name="verse_downloads_wifi_only">دانلود فقط با Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">صرفه‌جویی در داده تلفن همراه</string>
+    <string name="verse_downloads_location">محل دانلودها</string>
+    <string name="verse_downloads_delete_all">حذف همه دانلودها</string>
+    <string name="verse_downloads_delete_all_subtitle">آزاد کردن فضا در این گوشی</string>
+    <string name="verse_downloads_delete_confirm">همه فصل‌ها و قسمت‌های دانلودشده حذف می‌شوند. کتابخانه شما می‌ماند.</string>
+    <string name="verse_downloads_deleted">دانلودها حذف شدند</string>
+    <string name="verse_downloads_delete_failed">حذف دانلودها ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="verse_downloads_deleting">در حال حذف دانلودها…</string>
+    <string name="verse_copied">کپی شد</string>
+    <string name="verse_language_search_hint">جستجوی زبان‌ها</string>
+    <string name="verse_language_clear_search">پاک کردن جستجو</string>
+    <string name="verse_language_no_results">زبانی با جستجوی شما مطابقت ندارد.</string>
+    <string name="verse_library_filter">فیلتر</string>
+    <string name="verse_library_select">انتخاب</string>
+    <string name="verse_library_selected_hidden">%1$s انتخاب‌شده با فیلتر پنهان است</string>
+    <string name="verse_library_undo">واگردانی</string>
+    <string name="verse_library_action_failed">این کار نکرد. دوباره تلاش کنید.</string>
+    <string name="verse_library_category_gone">این فهرست دیگر در دسترس نیست.</string>
+    <string name="verse_library_identifying">در حال شناسایی…</string>
+    <string name="verse_library_identify_failed">برخی عنوان‌ها شناسایی نشدند.</string>
+    <string name="verse_library_lists_title">فهرست‌ها</string>
+    <string name="verse_library_lists_showing">نمایش %1$s از %2$s فهرست</string>
+    <string name="verse_library_list_hidden">پنهان</string>
+    <string name="verse_library_list_show">نمایش</string>
+    <string name="verse_library_new_list_hint">نام فهرست جدید</string>
+    <string name="verse_library_create_list">ایجاد</string>
+    <string name="verse_library_unread_count">%1$s خوانده‌نشده</string>
+    <string name="verse_list_add_titles">افزودن عنوان‌ها</string>
+    <string name="verse_list_add_failed">افزودن این عنوان ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="verse_list_not_found">این فهرست دیگر در دسترس نیست.</string>
+    <string name="verse_list_no_candidates">عنوان‌هایی که در کتابخانه ذخیره می‌کنید اینجا نمایش داده می‌شوند.</string>
+    <string name="verse_list_already_added">در این فهرست هست</string>
+    <string name="verse_profile_last_synced">آخرین همگام‌سازی %1$s</string>
+    <string name="verse_username_label">نام کاربری</string>
+    <string name="verse_advanced_appearance_subtitle">همه تم‌های رنگی و گزینه‌های نمایش</string>
+    <string name="verse_advanced_downloads_subtitle">سرعت، قالب‌ها و دانلودهای خودکار</string>
+    <string name="verse_advanced_library_subtitle">مرتب‌سازی، دسته‌ها و به‌روزرسانی‌ها</string>
+    <string name="verse_advanced_reader_subtitle">صفحه‌ها، جهت و راحتی خواندن</string>
+    <string name="verse_advanced_player_subtitle">پخش، زیرنویس و حرکت‌ها</string>
+    <string name="verse_advanced_tracking_subtitle">اتصال سرویس‌های پیگیری</string>
+    <string name="verse_advanced_browse_subtitle">رفتار منابع و افزونه‌ها</string>
+    <string name="verse_advanced_security_subtitle">قفل برنامه و محافظت از دسترسی</string>
+    <string name="verse_advanced_advanced_subtitle">گزینه‌های فنی برای متخصصان</string>
+
+    
+    <string name="verse_work_airing_in">پخش در %1$s دیگر</string>
+    <string name="verse_work_chapter_fallback">قسمت</string>
+    <string name="verse_work_delete_chapters_count">حذف %1$d قسمت؟</string>
+    <string name="verse_work_delete_episodes_count">حذف %1$d قسمت؟</string>
+    <string name="verse_work_episode_fallback">قسمت</string>
+    <string name="verse_work_filter_any">همه</string>
+    <string name="verse_work_filter_exclude">حذف</string>
+    <string name="verse_work_filter_include">شامل</string>
+    <string name="verse_work_no_extra_info">اطلاعات بیشتری برای این اثر وجود ندارد.</string>
+    <string name="verse_work_ratings_unavailable">امتیازها برای این عنوان در دسترس نیستند.</string>
+    <string name="verse_work_scanlator_hidden">پنهان</string>
+    <string name="verse_work_scanlator_hidden_chapters">فیلتر اسکنلتور شما همه قسمت‌ها را پنهان کرده است.</string>
+    <string name="verse_work_scanlator_shown">نمایش داده شده</string>
+    <string name="verse_work_selected_count">%1$d انتخاب شده</string>
+    <string name="verse_work_show_badges">نمایش نشان‌ها</string>
+    <string name="verse_work_show_titles">نمایش عنوان‌ها</string>
+    <string name="verse_work_tap_again_remove">برای حذف امتیازتان دوباره روی آن بزنید.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">۱ منبع با تنظیم محتوای شما پنهان است</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d منبع با تنظیم محتوای شما پنهان است</string>
+
+    
+    <string name="verse_work_scanlator_show_all">نمایش همه</string>
+    <string name="verse_work_scanlator_hide_all">پنهان کردن همه</string>
+
+    
+    <string name="verse_genre_dementia">زوال عقل</string>
+    <string name="verse_genre_demons">شیاطین</string>
+    <string name="verse_genre_game">بازی</string>
+    <string name="verse_genre_harem">حرمسرا</string>
+    <string name="verse_genre_historical">تاریخی</string>
+    <string name="verse_genre_isekai">ایسکای</string>
+    <string name="verse_genre_josei">جوسی</string>
+    <string name="verse_genre_magic">جادو</string>
+    <string name="verse_genre_martial_arts">فنون رزمی</string>
+    <string name="verse_genre_military">نظامی</string>
+    <string name="verse_genre_parody">پارودی</string>
+    <string name="verse_genre_police">پلیس</string>
+    <string name="verse_genre_samurai">سامورایی</string>
+    <string name="verse_genre_school_life">زندگی مدرسه‌ای</string>
+    <string name="verse_genre_seinen">سینن</string>
+    <string name="verse_genre_shoujo">شوجو</string>
+    <string name="verse_genre_shounen">شونن</string>
+    <string name="verse_genre_space">فضا</string>
+    <string name="verse_genre_super_power">قدرت فوق‌العاده</string>
+    <string name="verse_genre_vampire">خون‌آشام</string>
+    <string name="verse_search_genre_by_name">جستجو بر اساس نام</string>
+    <string name="verse_search_genre_chip">ژانر: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">یک نسخه از کتابخانه و تنظیمات خود ذخیره کنید یا یکی را برگردانید.</string>
+    <string name="verse_backup_now">هم‌اکنون پشتیبان بگیرید</string>
+    <string name="verse_backup_started">پشتیبان‌گیری آغاز شد</string>
+    <string name="verse_backup_last">آخرین پشتیبان: %1$s</string>
+    <string name="verse_backup_never">هنوز پشتیبانی روی این تلفن نیست.</string>
+    <string name="verse_advanced_data_subtitle">زمان‌بندی پشتیبان، حافظه پنهان و برون‌بری کتابخانه</string>
+    <string name="verse_downloads_delete_partial">برخی دانلودها حذف نشدند. %1$s هنوز روی تلفن شماست.</string>
+    <string name="verse_downloads_location_app_folder">پوشه برنامه Verse</string>
+    <string name="verse_library_identify_failed_soft">شناسایی نشد — برای تلاش دوباره ضربه بزنید</string>
+    <string name="verse_profile_sign_in_unavailable">ورود در این نسخه هنوز در دسترس نیست. بقیه چیزها بدون حساب کار می‌کنند.</string>
+    <string name="verse_theme_colors_on">رنگ‌های Verse فعال‌اند</string>
+    <string name="verse_theme_colors_off">رنگ‌های دیگری فعال‌اند. برای استفاده از رنگ‌های Verse، روشن، تیره یا سیستم را انتخاب کنید.</string>
+    <string name="verse_list_candidates_loading">در حال بارگذاری عنوان‌های شما…</string>
+    <string name="verse_list_candidates_failed">عنوان‌های شما بارگذاری نشدند.</string>
+
+    
+    <string name="verse_sources_all_off">منابع شما خاموش هستند. می‌توانید آن‌ها را در Extensions دوباره روشن کنید.</string>
+    <string name="verse_sources_manage_extensions">مدیریت Extensions</string>
+
+    
+    <string name="verse_manual_match_action">این عنوان را پیدا کن</string>
+    <string name="verse_manual_match_explain">نتوانستیم این عنوان را به‌طور خودکار تطبیق دهیم. مورد درست را انتخاب کن:</string>
+    <string name="verse_manual_match_none">هیچ‌کدام از این‌ها</string>
+    <string name="verse_manual_match_no_results">برای این عنوان چیزی پیدا نکردیم.</string>
+    <string name="verse_manual_match_failed">بارگذاری موارد منطبق ممکن نشد. اتصال خود را بررسی کن و دوباره تلاش کن.</string>
+    <string name="verse_manual_match_searching">در حال جستجو…</string>
+    <string name="verse_work_scanlators_title">اسکنلیترها</string>
+
+    
+    <string name="verse_manual_match_search_hint">عنوان را به انگلیسی یا روماجی بنویسید</string>
+    <string name="verse_manual_match_search_action">جستجو</string>
+
+    
+    <string name="verse_restore_sentence">این کار کتابخانه، فهرست‌ها و تنظیمات شما را از فایل پشتیبانی که انتخاب کردید برمی‌گرداند. آنچه اکنون در این تلفن است با محتوای فایل جایگزین می‌شود.</string>
+    <string name="verse_restore_chosen_file">فایلی که انتخاب کردید: %1$s</string>
+    <string name="verse_restore_unnamed_file">فایل پشتیبان</string>
+    <string name="verse_restore_checking">در حال بررسی این فایل…</string>
+    <string name="verse_restore_working">در حال بازیابی نسخه پشتیبان شما… این کار ممکن است مدتی طول بکشد. می‌توانید این صفحه را ترک کنید — وقتی تمام شد Verse به شما اطلاع می‌دهد.</string>
+    <string name="verse_restore_done">کتابخانه شما برگشته است. تنظیمات با فایل مطابقت دارد، به‌جز تنظیم محتوای شما که بازیابی هرگز آن را افزایش نمی‌دهد.</string>
+    <string name="verse_restore_failed">بازیابی تمام نشد. کتابخانه خود را بررسی کنید، سپس دوباره تلاش کنید — یا فایل پشتیبان دیگری انتخاب کنید.</string>
+    <string name="verse_restore_invalid_file">این فایل به‌عنوان نسخه پشتیبان Verse خوانده نشد. یک فایل پشتیبان ساخته‌شده توسط Verse انتخاب کنید و دوباره تلاش کنید.</string>
+    <string name="verse_restore_missing_note">بعضی چیزها در این نسخه پشتیبان به منابع یا حساب‌هایی نیاز دارند که هنوز در این تلفن آماده نیستند. باز هم می‌توانید بازیابی کنید؛ آن بخش‌ها ممکن است تا وقتی آن‌ها را اضافه نکنید باز نشوند.</string>
+    <string name="verse_restore_pick_other">فایل دیگری انتخاب کنید</string>
+    <string name="verse_downloads_location_loading">در حال بررسی…</string>
+    <string name="verse_library_list_will_show">وقتی «انجام شد» را بزنید نشان داده می‌شود</string>
+    <string name="verse_library_list_keep_hidden">پنهان بماند</string>
+    <string name="verse_library_removed_count">%1$d عنوان از کتابخانه شما حذف شد</string>
+
+    
+    <string name="verse_genre_yaoi">یائویی</string>
+    <string name="verse_genre_yuri">یوری</string>
+    <string name="verse_genre_shounen_ai">شونن آی</string>
+    <string name="verse_genre_shoujo_ai">شوجو آی</string>
+    <string name="verse_search_clear_genre">پاک کردن ژانر</string>
+    <string name="verse_discover_sources_tier_hidden">تنظیم محتوای شما منابع شما را پنهان می‌کند. آن را تغییر دهید تا آن‌ها را اینجا ببینید.</string>
+    <string name="verse_discover_change_content_setting">تغییر تنظیم محتوا</string>
+    <string name="verse_discover_sources_language_hidden">تنظیم زبان شما منابع شما را پنهان می‌کند. برای دیدن آن‌ها اینجا، زبانی را در منابع روشن کنید.</string>
+
+    
+    <string name="verse_restore_waiting">بازیابی دیگری ابتدا تمام می‌شود. بازیابی شما خودبه‌خود شروع می‌شود. می‌توانید این صفحه را ترک کنید — Verse آن را برای شما شروع می‌کند.</string>
+    <string name="verse_restore_background">بازیابی هنوز در پس‌زمینه در حال انجام است. می‌توانید بروید — وقتی تمام شود کتابخانه‌تان به‌روز می‌شود.</string>
+    <string name="verse_library_selected_list_a11y">فهرست %1$s انتخاب شده است. برای نمایش فهرست اصلی ضربه بزنید.</string>
+    <string name="verse_library_titles_in_list">%1$s عنوان در این فهرست</string>
+    <string name="verse_library_titles_in_list_one">1 عنوان در این فهرست</string>
+    <string name="verse_library_titles_all_lists">%1$s عنوان در همه فهرست‌ها</string>
+    <string name="verse_library_titles_all_lists_one">1 عنوان در همه فهرست‌ها</string>
+
+    
+    <string name="verse_home_badge_unread">فصل‌ها و قسمت‌های خوانده‌نشده در منابعی که می‌بینید: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">در حال ذخیره…</string>
+    <string name="verse_manual_match_confirm_failed">ذخیره این تطابق ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
+
+    
+    <string name="verse_download_nothing_new">چیز جدیدی برای دانلود وجود ندارد.</string>
+    <string name="verse_sources_extensions_off">منابع نصب‌شده شما خاموش هستند. آن‌ها را در Extensions دوباره روشن کنید.</string>
+    <string name="verse_sources_only_local">تا اینجا فقط فایل‌های محلی شما.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">تنظیمات محتوای شما این منبع را پنهان می‌کند. آن را تغییر دهید تا عنوان‌هایش را اینجا ببینید.</string>
+    <string name="verse_discover_trending_tier_hidden">تنظیمات محتوای شما عنوان‌های پرطرفدار را پنهان می‌کند. آن را تغییر دهید تا آن‌ها را اینجا ببینید.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">انجام شد. %1$d منبع نصب شد. %2$d به دلیل تنظیم محتوای شما رد شدند.</string>
+    <string name="verse_download_done_skipped_failures">%2$d به دلیل تنظیم محتوای شما رد شدند. %1$d نصب شد، %3$d نصب نشد. در زیر دوباره تلاش کنید.</string>
+    <string name="verse_download_stopped_skipped">متوقف شد. %1$d منبع نصب شد. %2$d به دلیل تنظیم محتوای شما رد شدند.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">در حال حاضر هیچ عنوان پرطرفدار %1$s وجود ندارد.</string>
+    <string name="verse_search_locals_only_tier_hidden">در حال حاضر فقط فایل‌های محلی شما قابل جستجو هستند. منابع دیگر شما توسط تنظیم محتوای شما پنهان شده‌اند.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">تنظیمات محتوای شما این عنوان را پنهان می‌کند. آن را تغییر دهید تا اینجا بیشتر درباره آن ببینید.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">بازیابی پیش از تمام شدن لغو شد.</string>
+    <string name="verse_restore_foreign_running">یک بازیابی در حال انجام است. وقتی تمام شد، می‌توانید این فایل را بازیابی کنید.</string>
+    <string name="verse_library_tier_hidden_count">%1$d عنوان با تنظیم محتوای شما پنهان شده است</string>
+    <string name="verse_library_tier_hidden_one">1 عنوان با تنظیم محتوای شما پنهان شده است</string>
+    <string name="verse_library_list_hidden_search">در این فهرست موردی نیست. موارد شما در فهرست‌های دیگرتان است.</string>
+    <string name="verse_library_list_hidden_filter">فیلتر نوع شما این فهرست را پنهان کرده است.</string>
+    <string name="verse_library_search_type_hidden">فیلتر نوع شما موارد شما را پنهان کرده است.</string>
+    <string name="verse_library_see_your_titles">عنوان‌هایتان را ببینید</string>
+    <string name="verse_tier_auth_failed">انجام نشد. تنظیم محتوای شما تغییر نکرده است.</string>
+    <string name="verse_profile_avatar_too_large">این تصویر خیلی بزرگ است. یک تصویر کوچک‌تر انتخاب کنید.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">گزینه‌های بیشتر برای %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">در فهرست‌های نمایان شما موردی نیست. موارد شما در فهرست‌های پنهان شما هستند.</string>
+    <string name="verse_library_type_hidden_lists">در فهرست‌های نمایان شما عنوانی از این نوع نیست. عنوان‌های شما در فهرست‌های پنهان شما هستند.</string>
+    <string name="verse_library_titles_hidden_lists">عنوان‌های شما در فهرست‌های پنهان شما هستند.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">عنوان پنهان</string>
+    <string name="verse_list_add_check_failed">بررسی این عنوان اکنون ممکن نشد. لحظه‌ای دیگر دوباره تلاش کنید.</string>
+    <string name="verse_downloads_delete_still_working">حذف دانلودها هنوز ادامه دارد. این کار ممکن است مدتی طول بکشد.</string>
+    <string name="verse_downloads_deleting_hide">پنهان کردن</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">هیچ نتیجه‌ای برای «%1$s» در فایل‌های محلی شما نیست. برای جستجوی بیشتر منبع اضافه کنید.</string>
+    <string name="verse_work_tier_unchecked">این عنوان هنوز بررسی نشده است، بنابراین فعلاً پنهان می‌ماند. دوباره تلاش کنید یا تنظیمات محتوای خود را تغییر دهید تا آن را ببینید.</string>
+    <string name="verse_list_add_hidden_by_tier">این عنوان با تنظیم محتوای شما پنهان است، بنابراین اضافه نشد.</string>
+    <string name="verse_download_run_error">مشکلی پیش آمد، بنابراین دانلود زود متوقف شد. %1$d منبع نصب شد. در پایین دوباره تلاش کنید.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">در حال حاضر فقط فایل‌های محلی شما قابل جستجو هستند. منابع شما خاموش‌اند.</string>
+    <string name="verse_search_locals_only_language_hidden">در حال حاضر فقط فایل‌های محلی شما قابل جستجو هستند. تنظیم زبان شما منابع شما را پنهان می‌کند.</string>
+    <string name="verse_work_tier_checking">در حال بررسی این عنوان…</string>
+    <string name="verse_work_tier_unchecked_no_match">این عنوان هنوز بررسی نشده است، بنابراین فعلاً پنهان می‌ماند. عنوان درست را پیدا کنید تا بررسی شود، یا تنظیمات محتوای خود را تغییر دهید تا آن را ببینید.</string>
+    <string name="verse_profile_list_more_title_one">۱ عنوان دیگر</string>
+    <string name="verse_profile_list_more_titles">%1$d عنوان دیگر</string>
+    <string name="verse_language_results_count">زبان‌ها: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">تنظیم محتوای شما بازیابی نشد، پس همان‌طور که بود می‌ماند. بقیه چیزها برگشته‌اند.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">در حال بررسی ۱ عنوان…</string>
+    <string name="verse_profile_list_checking_count">در حال بررسی %1$d عنوان…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">بارگذاری امتیازها ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">در %1$s پیدا شد — آن را از نتایج زیر باز کنید</string>
 </resources>

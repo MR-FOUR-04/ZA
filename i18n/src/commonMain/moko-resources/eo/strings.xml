@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="label_sources">Fontoj</string>
     <string name="label_recent_manga">Historio</string>
@@ -718,21 +718,15 @@
     <string name="pref_acra_summary">Helpas ripari cimojn. Neniuj konfidencaj datumoj estos sendotaj</string>
     <string name="fdroid_warning">Eldonoj ĉe F-Droid ne estas oficiale subtenataj.\nTuŝetu por lerni pli.</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Montri NSFW animeajn fontojn</string>
-    <string name="pref_manga_content_tier">Enhavnivelo de mangao</string>
-    <string name="pref_manga_content_tier_safe_only">Nur sekura</string>
-    <string name="pref_manga_content_tier_safe_mixed">Sekura + miksita</string>
+    
+    <string name="pref_manga_content_tier">Enhavnivelo</string>
+    <string name="pref_manga_content_tier_safe_only">Kaŝi 18+</string>
     <string name="pref_manga_content_tier_all">Ĉio, inkluzive NSFW (18+)</string>
     <string name="unified_search_title">Unuigita serĉo</string>
     <string name="unified_search_hint">Serĉi en ĉiuj viaj fontoj…</string>
     <string name="unified_search_tab_all">Ĉio</string>
-    <string name="unified_search_tab_arabic">Arabaj fontoj</string>
-    <string name="unified_search_tab_english">Anglaj fontoj</string>
     <string name="unified_search_show_more">Montri pli</string>
     <string name="unified_search_exact_match">Ekzakta kongruo</string>
-    <string name="unified_search_source_error">Ĉi tiu fonto ne povis esti serĉita</string>
-    <string name="unified_search_no_sources">Ankoraŭ neniuj fontoj instalitaj</string>
     <string name="work_type_anime">Animeo</string>
     <string name="work_type_manga">Mangao</string>
     <string name="work_type_manhwa">Manŭao</string>
@@ -753,10 +747,7 @@
     <string name="work_relation_summary">Resumo</string>
     <string name="work_relation_other">Rilata</string>
     <string name="verse_profile">Profilo</string>
-    <string name="verse_profile_signed_out_title">Via Verse-profilo</string>
-    <string name="verse_profile_signed_out_summary">Ensalutu por sinkronigi vian bibliotekon kaj legprogreson inter aparatoj, taksi verkojn, krei publikajn listojn kaj sekvi aliajn legantojn. La apo restas plene uzebla sen konto.</string>
     <string name="verse_sign_in_google">Ensaluti per Google</string>
-    <string name="verse_sign_in_coming_soon">Ensaluto baldaŭ venos</string>
     <string name="verse_sign_out">Elsaluti</string>
     <string name="verse_delete_account">Forigi konton</string>
     <string name="verse_delete_account_confirm">Forigi vian Verse-konton kaj ĉiujn sinkronigitajn datumojn? Tio ne povas esti malfarita. Via loka biblioteko en ĉi tiu aparato restos netuŝita.</string>
@@ -769,16 +760,10 @@
     <string name="verse_bio">Pri mi</string>
     <string name="verse_edit_profile">Redakti profilon</string>
     <string name="verse_change_avatar">Ŝanĝi avataron</string>
-    <string name="verse_privacy_note">Sinkronigo konservas viajn bibliotekajn enskribojn kaj legan/spektan progreson, viajn taksojn kaj listojn, kaj vian profilon. Nenio estas alŝutata dum vi estas elsalutinta. Forigo de via konto forigas ĉion el la servilo.</string>
-    <string name="verse_stats_works">Verkoj</string>
-    <string name="verse_stats_completed">Kompletigitaj</string>
     <string name="verse_followers">Antaŭsekvantoj</string>
     <string name="verse_following">Sekvataj</string>
     <string name="verse_follow">Antaŭsekvi</string>
     <string name="verse_unfollow">Ĉesi antaŭsekvi</string>
-    <string name="verse_find_people">Trovi homojn</string>
-    <string name="verse_username_search_hint">Serĉi laŭ uzantnomo</string>
-    <string name="verse_user_not_found">Uzanto ne trovita</string>
     <string name="verse_my_lists">Miaj listoj</string>
     <string name="verse_no_lists_yet">Ankoraŭ neniuj listoj</string>
     <string name="verse_create_list">Krei liston</string>
@@ -788,8 +773,6 @@
     <string name="verse_add_to_list">Aldoni al listo</string>
     <string name="verse_added_to_list">Aldonita al listo</string>
     <string name="verse_ratings">Taksoj</string>
-    <string name="verse_rate_this">Taksi ĉi tiun verkon</string>
-    <string name="verse_rating_average">%1$s averaĝo el %2$d Verse-taksoj</string>
     <string name="verse_rating_anilist">AniList-averaĝo: %s</string>
     <string name="verse_reaction_love">Amo</string>
     <string name="verse_reaction_like">Ŝato</string>
@@ -803,37 +786,16 @@
     <string name="verse_sync_failed">Sinkronigo malsukcesis, reprovas</string>
     <string name="verse_generic_error">Io misiris. Bonvolu reprovi.</string>
     <string name="communityStores.title">Komunumaj vendejoj</string>
-    <string name="communityStores.settingsSubtitle">Laŭvolaj triapartaj deponejoj, kiujn vi mem ebligas</string>
-    <string name="communityStores.intro">Verse liveriĝas kun nur sekuraj, laŭleĝaj vendejoj ebligitaj. La komunumaj vendejoj sube estas triapartaj deponejoj: nenio aldoniĝas ĝis vi frapas Ebligi, kaj Verse nek gastigas nek aprobas ilian enhavon.</string>
     <string name="communityStores.sectionAnime">Animeo</string>
     <string name="communityStores.sectionManga">Mangao, manŭao kaj manhuao</string>
-    <string name="communityStores.enableAll">Ebligi ĉion</string>
-    <string name="communityStores.enable">Ebligi</string>
-    <string name="communityStores.enabled">Ebligita</string>
     <string name="communityStores.languages">Lingvoj: %1$s</string>
     <string name="communityStores.arabicVerified">Entenas arabajn fontojn</string>
     <string name="communityStores.origin">Deveno: %1$s</string>
     <string name="communityStores.fingerprint">Subskriba ŝlosilo: %1$s</string>
-    <string name="communityStores.tierSafe">Sekura</string>
-    <string name="communityStores.tierMixed">Miksita</string>
-    <string name="communityStores.tierMixed18">Miksita +18</string>
     <string name="communityStores.thirdPartyWarning">Triaparta deponejo, aldonita laŭ via elekto. Verse nek gastigas nek aprobas ĝian enhavon.</string>
     <string name="communityStores.selfHostedNote">Memgastigata: ĉi tio konektiĝas al servilo kaj biblioteko, kiujn vi mem funkciigas. Ne estas publika katalogo.</string>
     <string name="communityStores.upgradeNote">Ĉi tiu vendejo uzas la modernan vendejan formaton. Ĝiaj etendaĵoj instaliĝas kaj funkcias rekte.</string>
     <string name="communityStores.openMangaRepos">Malfermi mangao-etendaĵajn vendejojn</string>
-    <string name="communityStores.enableAllDialogTitle">Ebligi ĉiujn komunumajn vendejojn?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Tio aldonas ĉiun animean komunuman vendejon sube kiel triapartajn deponejon, laŭ via propra elekto.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Tio aldonas ĉiun mangaan komunuman vendejon sube kiel triapartajn deponejon, laŭ via propra elekto.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Plenkreskulaj (+18) fontoj restas kaŝitaj ĝis vi ŝaltas la preferon pri NSFW-fontoj en la agordoj de Foliumado.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse ne respondecas pri triaparta enhavo, havebleco aŭ sekureco. Vi povas forigi ajnan vendejon iam ajn.</string>
-    <string name="communityStores.enableAllConfirm">Ebligi ĉion</string>
-    <string name="communityStores.summaryTitle">Komunumaj vendejoj</string>
-    <string name="communityStores.summarySuccess">%1$s — ebligita</string>
-    <string name="communityStores.summaryFailed">%1$s — ne povis esti aldonita</string>
-    <string name="communityStores.errorNetwork">Ne povis esti aldonita: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Ne povis esti aldonita: la deponejo ne povis esti kontrolita.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Ne povis esti aldonita: alia deponejo jam uzas ĉi tiun subskriban ŝlosilon.</string>
-    <string name="communityStores.errorNeedsUpgrade">Ne povis esti aldonita: ĉi tiu vendejo ne povis esti kontrolita.</string>
     <string name="communityStores.descGeneric">Triaparta etendaĵa deponejo.</string>
     <string name="communityStores.descYuzonoAnime">La plej granda animea katalogo, kun la plej forta kovro de arabaj fontoj plus anglaj kaj tutmondaj fontoj.</string>
     <string name="communityStores.descSecozzi">Spekti el via propra Jellyfin-, Stremio- aŭ Torbox-biblioteko. Ebligita defaŭlte, ĉar ĝi servas nur medion, kiun vi mem gastigas.</string>
@@ -852,91 +814,39 @@
     <string name="verse_update_now">Ĝisdatigi nun</string>
     <string name="verse_update_later">Poste</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Pri Verse</string>
-    <string name="about_verse_disclaimer">Verse estas legilo kaj ludilo por fontoj, kiujn vi mem aldonas. Verse ne gastigas, konservas aŭ distribuas ian ajn amaskomunikilon — via biblioteko, viaj fontoj.</string>
     <string name="browse_clear_filters">Forigi filtrilojn</string>
-    <string name="browse_empty_results_hint">Nenio ĉi tie kongruas kun viaj filtriloj. Forigu ilin, aŭ serĉu tra ĉiuj viaj fontoj.</string>
-    <string name="browse_from_source">de %1$s</string>
     <string name="browse_genre_all">Ĉiuj ĝenroj</string>
-    <string name="browse_listing_latest">Plej novaj</string>
     <string name="browse_listing_popular">Popularaj</string>
-    <string name="browse_no_sources_message">Verse legas el fontoj, kiujn vi aldonas. Aldonu vian unuan fonton por komenci foliumi.</string>
-    <string name="browse_no_sources_title">Ankoraŭ neniuj fontoj</string>
-    <string name="browse_results_count">%1$s rezultoj</string>
-    <string name="browse_search_all_sources">Serĉi en ĉiuj fontoj</string>
-    <string name="browse_source_error_title">Ĉi tiu fonto ne povis esti ŝargita</string>
     <string name="ext_add_store_and_trust">Aldoni butikon kaj fidi</string>
     <string name="ext_add_store_named_and_trust">Aldoni %1$s kaj fidi</string>
     <string name="ext_counts_available">%1$s disponeblaj</string>
     <string name="ext_counts_hidden_content">%1$s kaŝitaj de enhavfiltrilo</string>
     <string name="ext_counts_hidden_language">%1$s kaŝitaj pro lingvo</string>
     <string name="ext_no_stores_message">Ankoraŭ neniuj kromaĵbutikoj estas aldonitaj, do ne estas io por instali. Aldonu butikon por vidi kromaĵojn.</string>
-    <string name="home_because_section">Ĉar vi legis</string>
-    <string name="home_because_subtitle">Rekomendoj el AniList-metadatumoj, bazitaj sur via biblioteko</string>
     <string name="home_because_title">Ĉar vi legis %1$s</string>
-    <string name="home_browse_all">Foliumi ĉiujn viajn fontojn</string>
     <string name="home_continue_title">Daŭrigi</string>
-    <string name="home_customize">Agordi Hejmon</string>
     <string name="home_empty_add_sources">Aldoni fontojn</string>
-    <string name="home_empty_browse">Foliumi</string>
-    <string name="home_empty_message">Verse montras vian bibliotekon kaj viajn fontojn ĉi tie. Aldonu fontojn por komenci legi kaj spekti.</string>
     <string name="home_empty_title">Via Verse estas malplena</string>
     <string name="home_hero_continue">Daŭrigi</string>
     <string name="home_hero_details">Detaloj</string>
-    <string name="home_hero_read">Legi</string>
-    <string name="home_new_chapters_subtitle">El via biblioteko, en la lastaj 7 tagoj</string>
     <string name="home_new_chapters_title">Novaj ĉapitroj kaj epizodoj</string>
     <string name="home_popular_on_source">Populara ĉe %1$s</string>
-    <string name="home_popular_section">Populara en viaj fontoj</string>
-    <string name="home_popular_source_note">Rekte el via fonto — Verse gastigas nenion</string>
-    <string name="home_search_hint">Serĉi en viaj fontoj</string>
-    <string name="home_section_hidden">Kaŝita</string>
-    <string name="home_section_hide">Kaŝi</string>
-    <string name="home_section_pin">Alpingli supren</string>
-    <string name="home_section_pinned">Alpinglita</string>
-    <string name="home_section_visible">Montrita</string>
     <string name="home_see_all">Vidi ĉion</string>
-    <string name="home_setup_choose">Elekti butikojn</string>
-    <string name="home_setup_enable_anime">Ebligi ĉiujn animebutikojn</string>
-    <string name="home_setup_enable_manga">Ebligi ĉiujn mangabutikojn</string>
-    <string name="home_setup_message">Verse gastigas nenion — ĝi legas kaj ludas el fontoj, kiujn vi aldonas. Ebligu komunumajn butikojn por plenigi viajn bretojn, aŭ elektu viajn proprajn.</string>
-    <string name="home_setup_title">Aldonu viajn fontojn</string>
-    <string name="home_tier_chip">Enhavo: %1$s</string>
-    <string name="home_tier_dialog_message">Verse nur montras kromaĵojn, kiuj kongruas kun via enhavnivelo. Malaltigi ĝin aplikiĝas tuj; altigi ĝin petas konfirmon en la agordoj de Foliumi.</string>
-    <string name="home_top_ten_title">La 10 plej bonaj hodiaŭ</string>
-    <string name="home_trending_source_note">Tendencaj informoj el AniList-metadatumoj — frapetu por trovi ĝin en viaj fontoj</string>
     <string name="home_trending_title">Tendencas nun</string>
     <string name="label_home">Hejmo</string>
-    <string name="library_category_empty">Ankoraŭ nenio en ĉi tiu kategorio. Aldonu titolojn el Foliumi aŭ Hejmo.</string>
-    <string name="library_empty_browse_sources">Aldoni fontojn</string>
-    <string name="library_empty_discover">Malkovri</string>
-    <string name="library_empty_message">Titoloj, kiujn vi konservas el viaj fontoj, loĝos ĉi tie — mangao, manhŭao kaj animeo kune.</string>
-    <string name="library_empty_title">Via biblioteko estas malplena</string>
     <string name="library_filter_all">Ĉiuj</string>
-    <string name="library_progress_count">%1$s el %2$s</string>
-    <string name="library_remove_confirmation">Forigi la elektitajn titolojn el via biblioteko? Via leghistorio restos.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Kreskanta</string>
     <string name="sort_direction_descending">Malkreskanta</string>
     <string name="sources_add_extensions">Aldoni kromaĵojn</string>
     <string name="sources_anime_extensions">Anime-kromaĵoj</string>
-    <string name="sources_anime_stores">Anime-kromaĵbutikoj</string>
-    <string name="sources_community_stores_subtitle">Laŭvolaj triapartaj butikoj, kiujn vi mem ebligas</string>
     <string name="sources_disable_source">Malŝalti fonton</string>
-    <string name="sources_intro">Verse gastigas nenion — ĉio ĉi tie venas el fontoj, kiujn vi aldonas. Instalu kromaĵojn, poste legu kaj spektu el ili en Foliumi.</string>
-    <string name="sources_manage_stores_subtitle">Deponejoj, el kiuj viaj kromaĵoj instaliĝas</string>
     <string name="sources_manga_extensions">Mangao- kaj manhŭao-kromaĵoj</string>
-    <string name="sources_manga_stores">Mangao-kromaĵbutikoj</string>
-    <string name="sources_more_subtitle">Viaj fontoj, kromaĵoj kaj butikoj</string>
-    <string name="sources_my_sources">Miaj fontoj</string>
     <string name="sources_none_installed">Ankoraŭ neniuj fontoj instalitaj. Aldonu kromaĵon sube kaj ĝiaj fontoj aperos ĉi tie tuj.</string>
     <string name="sources_open_source">Malfermi fonton</string>
     <string name="sources_search_hint">Serĉi en viaj fontoj</string>
-    <string name="sources_stores">Butikoj</string>
-    <string name="sources_tier_subtitle">Regas, kiuj kromaĵoj montriĝas</string>
-    <string name="sources_title">Fontoj kaj kromaĵoj</string>
-    <string name="sources_untrusted_count">%1$s nefidataj</string>
     <string name="sources_updates_count">%1$s ĝisdatigoj</string>
     <string name="store_fetch_failed_title">Kelkaj butikoj ne povis esti atingitaj</string>
     <string name="store_match_banner_message">Ĉi tiuj kromaĵoj estas subskribitaj de butiko, kiun vi ankoraŭ ne aldonis. Aldonu la butikon kaj ili fariĝos fidataj.</string>
@@ -949,6 +859,577 @@
     <string name="updates_filter_yesterday">Hieraŭ</string>
     <string name="work_find_in_sources">Trovi en viaj fontoj</string>
     <string name="work_franchise_order">Ordo por spekti / legi</string>
-    <string name="work_metadata_source_note">Detaloj kaj bildinformoj el AniList-metadatumoj. Verse gastigas nenion — legado kaj spektado okazas en viaj fontoj.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Ne eblis ŝargi la hejmon. Kontrolu vian konekton kaj provu denove.</string>
+    <string name="verse_home_featured_page">Elstara %1$d el %2$d</string>
+
+    
+    <string name="verse_discover_title">Malkovru</string>
+    <string name="verse_discover_trending">Populara nun</string>
+    <string name="verse_discover_no_sources">Aldonu fonton por komenci legi kaj spekti.</string>
+    <string name="verse_discover_no_results">Nenio kongruis kun viaj filtriloj.</string>
+    <string name="verse_discover_search_prompt">Serĉu animeon, mangaon kaj manhwaon en viaj fontoj.</string>
+    <string name="verse_discover_no_match">Neniuj rezultoj por \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Unue aldonu fonton, poste serĉu ĉi tie.</string>
+    <string name="verse_discover_clear_search">Forviŝi serĉon</string>
+    <string name="verse_discover_trending_error">Popularaĵoj ne ŝargiĝis nun.</string>
+
+    
+    <string name="verse_work_about">Pri</string>
+    <string name="verse_work_read_more">Legi pli</string>
+    <string name="verse_work_read_less">Legi malpli</string>
+    <string name="verse_work_no_description">Ankoraŭ neniu priskribo.</string>
+    <string name="verse_work_details">Detaloj</string>
+    <string name="verse_work_more">Pli</string>
+    <string name="verse_work_load_error">Ne eblis ŝargi pliajn detalojn pri ĉi tiu titolo.</string>
+    <string name="verse_work_start_reading">Komenci legi</string>
+    <string name="verse_work_continue_reading">Daŭrigi · Ĉapitro %1$s</string>
+    <string name="verse_work_read_from_start">Legi de la komenco</string>
+    <string name="verse_work_start_watching">Komenci spekti</string>
+    <string name="verse_work_continue_watching">Daŭrigi · Epizodo %1$s</string>
+    <string name="verse_work_continue_watching_plain">Daŭrigi spekti</string>
+    <string name="verse_work_watch_from_start">Spekti de la komenco</string>
+    <string name="verse_work_tracking">Spurado</string>
+    <string name="verse_work_copy_link">Kopii ligilon</string>
+    <string name="verse_work_source_settings">Fontaj agordoj</string>
+    <string name="verse_work_sort_newest">Plej novaj unue</string>
+    <string name="verse_work_sort_oldest">Plej malnovaj unue</string>
+    <string name="verse_work_no_chapters">Ankoraŭ neniuj ĉapitroj.</string>
+    <string name="verse_work_no_episodes">Ankoraŭ neniuj epizodoj.</string>
+    <string name="verse_work_no_seasons">Ankoraŭ neniuj sezonoj.</string>
+    <string name="verse_work_read_state">Legita</string>
+    <string name="verse_work_watched_state">Spektita</string>
+    <string name="verse_work_next">Sekva</string>
+    <string name="verse_work_downloaded">Elŝutita</string>
+    <string name="verse_work_downloading">Elŝutado</string>
+    <string name="verse_work_sign_in">Ensaluti</string>
+    <string name="verse_work_sign_in_prompt">Ensalutu por taksi ĉi tiun titolon kaj konservi ĝin en viaj listoj.</string>
+    <string name="verse_work_your_rating">Via takso</string>
+    <string name="verse_work_your_reaction">Via reago</string>
+    <string name="verse_work_be_first">Taksu ĉi tiun titolon unue.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d taksoj</string>
+    <string name="verse_work_average_rating">Meza takso</string>
+    <string name="verse_work_find_hint">Serĉu ĉi tiun titolon en viaj fontoj.</string>
+    <string name="verse_work_also_known_as">Ankaŭ konata kiel</string>
+    <string name="verse_work_format">Formato</string>
+    <string name="verse_work_year">Jaro</string>
+    <string name="verse_work_next_update">Sekva ĝisdatigo</string>
+    <string name="verse_work_related_on_source">Rilataj en ĉi tiu fonto</string>
+    <string name="verse_work_type">Tipo</string>
+    <string name="verse_work_source">Fonto</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Ankoraŭ nenio estas en ĉi tiu listo.</string>
+    <string name="verse_library_category_main">Ĉefa</string>
+    <string name="verse_library_clear_search">Forviŝi serĉon</string>
+    <string name="verse_library_discover_titles">Malkovri titolojn</string>
+    <string name="verse_library_done">Preta</string>
+    <string name="verse_library_empty_sentence">Titoloj, kiujn vi konservas, loĝos ĉi tie.</string>
+    <string name="verse_library_more_options">Pliaj opcioj</string>
+    <string name="verse_library_no_results_sentence">Nenio kongruas kun via serĉo.</string>
+    <string name="verse_library_random_title">Malfermi hazardan titolon</string>
+    <string name="verse_library_remove">Forigi</string>
+    <string name="verse_library_search_hint">Serĉi en via biblioteko</string>
+    <string name="verse_library_selected_count">%1$s elektitaj</string>
+    <string name="verse_profile_about_anilist_credit">Titolaj detaloj kaj informoj pri ilustraĵoj venas de AniList.</string>
+    <string name="verse_profile_account">Konto</string>
+    <string name="verse_profile_following_empty">Kiam vi sekvos legantojn, ili aperos ĉi tie.</string>
+    <string name="verse_profile_following_title">Homoj, kiujn vi sekvas</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Viaj datumoj</string>
+    <string name="verse_profile_group_your_app">Via aplikaĵo</string>
+    <string name="verse_profile_no_followers_sentence">Ankoraŭ neniuj sekvantoj.</string>
+    <string name="verse_profile_no_following_sentence">Vi ankoraŭ sekvas neniun.</string>
+    <string name="verse_profile_no_lists_sentence">Vi ankoraŭ havas neniujn listojn.</string>
+    <string name="verse_profile_replay_tour">Reludi la rondiron</string>
+    <string name="verse_profile_retry">Provi denove</string>
+    <string name="verse_profile_sign_in_sentence">Ensalutu por sinkronigi vian bibliotekon kaj sekvi legantojn.</string>
+    <string name="verse_profile_sources">Fontoj</string>
+    <string name="verse_profile_stats_chapters">Legitaj ĉapitroj</string>
+    <string name="verse_profile_stats_episodes">Spektitaj epizodoj</string>
+    <string name="verse_profile_stats_titles">Sekvitaj titoloj</string>
+    <string name="verse_profile_updates">Ĝisdatigoj</string>
+    <string name="verse_profile_user_not_found_sentence">Ni ne povis trovi ĉi tiun leganton.</string>
+    <string name="verse_profile_group_help">Helpo kaj pri</string>
+    <string name="verse_profile_advanced">Altnivela</string>
+    <string name="verse_profile_advanced_subtitle">Legilo, ludilo kaj pli</string>
+    <string name="verse_profile_content_tier_message">Kaŝi 18+ kaŝas titolojn 18+ kaj plenkreskulajn fontojn. Miksitaj fontoj restas videblaj. Montri ĉion petas konfirmon de via aparato.</string>
+
+    
+    <string name="verse_first_run_title">Elektu vian lingvon</string>
+    <string name="verse_first_run_subtitle">Vi povas ŝanĝi ĝin poste en Agordoj.</string>
+    <string name="verse_first_run_continue">Daŭrigu</string>
+    <string name="verse_tour_home">Ĉi tio estas via hejmo. Novaj kaj popularaj titoloj aperas ĉi tie.</string>
+    <string name="verse_tour_browse">Trovu animeon, mangaojn kaj manhŭaojn ĉi tie.</string>
+    <string name="verse_tour_library">Ĉio, kion vi sekvas, estas ĉi tie.</string>
+    <string name="verse_tour_done_title">Vi estas preta!</string>
+    <string name="verse_tour_done">Ĝuu Verse. Komencu elŝutante viajn fontojn.</string>
+    <string name="verse_tour_next">Sekva</string>
+    <string name="verse_tour_skip">Preterlasu la rondiron</string>
+    <string name="verse_tour_finish">Akiri fontojn</string>
+    <string name="verse_download_all_sources">Elŝuti ĉiujn fontojn</string>
+    <string name="verse_download_all_subtitle">Aldonas fontojn per unu tuŝo. Vi ankaŭ povas elekti viajn proprajn sube.</string>
+    <string name="verse_downloading_sources">Elŝutado de fontoj…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Finite. %1$d fontoj instalitaj.</string>
+    <string name="verse_download_done_failures">%1$d instalitaj, %2$d ne povis instaliĝi. Provu denove sube.</string>
+    <string name="verse_source_install">Instali</string>
+    <string name="verse_source_installing">Instalado…</string>
+    <string name="verse_source_installed">Instalita</string>
+    <string name="verse_details">Detaloj</string>
+    <string name="verse_hide_details">Kaŝi detalojn</string>
+    <string name="verse_stores_intro_short">Elektu butikon por aldoni ĝiajn fontojn.</string>
+    <string name="verse_store_short_yuzono">Animeo en la araba, angla kaj pli</string>
+    <string name="verse_store_short_secozzi">Via propra biblioteko Jellyfin aŭ Stremio</string>
+    <string name="verse_store_short_salmanbappi">Animefontoj en multaj lingvoj</string>
+    <string name="verse_store_short_project_nox">Pliaj animefontoj</string>
+    <string name="verse_store_short_amrkmn">Rezerva kopio de Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Mangao kaj manhwa en multaj lingvoj</string>
+    <string name="verse_store_short_bilalmesk">Mangao kaj manhŭao en la araba kaj angla</string>
+    <string name="verse_store_short_kavita">Via propra servilo Kavita</string>
+    <string name="verse_store_short_mhrepo">Mangaofontoj en multaj lingvoj</string>
+    <string name="verse_store_short_nyora">Pliaj mangaofontoj</string>
+    <string name="verse_store_short_generic">Fontoj por via biblioteko</string>
+    <string name="verse_sources_all_installed">Ĉiuj fontoj estas instalitaj.</string>
+    <string name="verse_store_install_failed">Ne povis instali. Frapetu por reprovi.</string>
+    <string name="verse_sources_title">Fontoj</string>
+    <string name="verse_sources_preparing">Preparado…</string>
+    <string name="verse_sources_choose_extensions">Elektu etendaĵojn</string>
+    <string name="verse_sources_installed_count">%1$d el %2$d instalitaj</string>
+    <string name="verse_sources_load_failed">Ne eblis ŝargi fontojn. Kontrolu vian konekton kaj provu denove.</string>
+    <string name="verse_tour_start_reading">Komencu legi</string>
+    <string name="verse_tour_step_progress">%1$d el %2$d</string>
+    <string name="verse_guide_title">Komenco</string>
+    <string name="verse_guide_subtitle">Kelkaj laŭvolaj paŝoj. Vi povas ŝanĝi ĉion poste en Agordoj.</string>
+
+    
+    <string name="verse_home_empty_message">Aldonu fonton kaj viaj rakontoj aperos ĉi tie.</string>
+    <string name="verse_home_progress_chapters">%1$s el %2$s ĉapitroj</string>
+    <string name="verse_home_progress_episodes">%1$s el %2$s epizodoj</string>
+    <string name="verse_discover_sources">Fontoj</string>
+    <string name="verse_discover_no_genre_in_source">Ankoraŭ neniuj %1$s-titoloj en %2$s.</string>
+    <string name="verse_discover_section_empty">Ankoraŭ nenio ĉi tie.</string>
+    <string name="verse_discover_nothing_loaded">Nenio povis ŝargiĝi nun.</string>
+    <string name="verse_discover_offline_banner">Nenio ŝargiĝis. Kontrolu vian konekton kaj provu denove.</string>
+    <string name="verse_discover_see_all_trending">Vidi ĉiujn tendencojn</string>
+    <string name="verse_discover_show_less">Montri malpli</string>
+    <string name="verse_discover_more_sources">Pli da fontoj</string>
+    <string name="verse_discover_sources_off">Viaj fontoj estas malŝaltitaj. Ŝaltu unu por vidi ĝiajn titolojn ĉi tie.</string>
+    <string name="verse_discover_open_sources">Malfermi fontojn</string>
+    <string name="verse_discover_source_load_error">%1$s ne povis ŝargiĝi nun.</string>
+    <string name="verse_discover_search_unreachable">La serĉo ne povis atingi viajn fontojn.</string>
+    <string name="verse_discover_search_empty_sources">Neniuj rezultoj en %1$d aliaj fontoj.</string>
+    <string name="verse_discover_found_in">Trovita en %1$s — malfermiĝas…</string>
+    <string name="verse_discover_popular_searches">Popularaj serĉoj</string>
+    <string name="verse_discover_catalogue_error">Ĉi tiu fonto ne povis ŝargiĝi nun.</string>
+    <string name="verse_discover_catalogue_empty">Ankoraŭ nenio ĉi tie.</string>
+    <string name="verse_discover_in_library">En biblioteko</string>
+    <string name="verse_discover_search_sources_off">Viaj fontoj estas malŝaltitaj. Ŝaltu unu, poste serĉu ĉi tie.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Akiru viajn fontojn</string>
+    <string name="verse_download_all_subtitle_count">Aldonas %1$d fontojn el %2$d vendejoj. Vi povas ankaŭ elekti viajn proprajn sube.</string>
+    <string name="verse_sources_adding_stores">Aldonado de vendejoj… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Nenio ĉi tie kongruas kun via enhava agordo.</string>
+    <string name="verse_store_change_content_setting">Ŝanĝi enhavan agordon</string>
+    <string name="verse_store_load_failed">Ne eblis ŝargi ĉi tiun vendejon.</string>
+    <string name="verse_store_loading">Ŝargado de fontoj…</string>
+    <string name="verse_store_set_up">Agordi</string>
+    <string name="verse_store_self_hosted_hint">Malfermu ĝin el Viaj fontoj supre por enigi la adreson de via servilo.</string>
+    <string name="verse_stores_self_hosted_title">Via propra servilo</string>
+    <string name="verse_stores_self_hosted_intro">Ĉi tiuj konektiĝas al servilo, kiun vi mem funkciigas. Ili ne estas parto de Elŝuti ĉiujn.</string>
+    <string name="verse_store_backup_copy">Rezerva kopio</string>
+    <string name="verse_tier_safe">Sekura</string>
+    <string name="verse_tier_mixed">Miksita</string>
+    <string name="verse_tier_some_18plus">Kelkaj 18+</string>
+    <string name="verse_store_error_plain">Ne eblis atingi ĉi tiun vendejon. Kontrolu vian konekton kaj provu denove.</string>
+    <string name="verse_store_error_detail">Eraro-detalo: %1$s</string>
+    <string name="verse_sources_no_search_results">Neniuj fontoj kongruas kun «%1$s».</string>
+    <string name="verse_sources_clear_search">Forviŝi serĉon</string>
+    <string name="verse_sources_untrusted_plain">%1$d atendas vian permeson</string>
+
+    
+    <string name="verse_work_clear_filters">Forigi filtrilojn</string>
+    <string name="verse_work_continue_reading_plain">Daŭrigi legadon</string>
+    <string name="verse_work_continue_season">Daŭrigi · Sezono %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Viaj filtriloj kaŝas ĉiujn ĉapitrojn.</string>
+    <string name="verse_work_filtered_empty_episodes">Viaj filtriloj kaŝas ĉiujn epizodojn.</string>
+    <string name="verse_work_filtered_empty_seasons">Viaj filtriloj kaŝas ĉiujn sezonojn.</string>
+    <string name="verse_work_find_other_sources">Trovi en aliaj fontoj</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Malpeza romano</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Filmo</string>
+    <string name="verse_work_format_music">Muziko</string>
+    <string name="verse_work_format_novel">Romano</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Unuopa rakonto</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Speciala</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Mallonga TV</string>
+    <string name="verse_work_list_failed">Ne eblis aldoni ĉi tion al la listo. Bonvolu reprovi.</string>
+    <string name="verse_work_list_visibility">Kiu povas vidi ĉi tiun liston?</string>
+    <string name="verse_work_migrate_plain">Movi al alia fonto</string>
+    <string name="verse_work_missing_items">%1$d numeroj mankas en ĉi tiu listo.</string>
+    <string name="verse_work_open_anilist">Malfermi en AniList</string>
+    <string name="verse_work_open_season">Malfermi sezonon %1$s</string>
+    <string name="verse_work_open_source_page">Malfermi fontan paĝon</string>
+    <string name="verse_work_rating_failed">Ne eblis konservi vian takson. Bonvolu reprovi.</string>
+    <string name="verse_work_ratings_count">%1$d taksoj</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Forigi el biblioteko</string>
+    <string name="verse_work_role_background">Fona</string>
+    <string name="verse_work_role_main">Ĉefa</string>
+    <string name="verse_work_role_supporting">Flanka</string>
+    <string name="verse_work_select_hint">Longe premu eron por elekti ĝin.</string>
+    <string name="verse_work_showing_of">Montras %1$d el %2$d</string>
+    <string name="verse_work_sort_alpha">Alfabete</string>
+    <string name="verse_work_sort_az">A ĝis Z</string>
+    <string name="verse_work_sort_date">Laŭ dato</string>
+    <string name="verse_work_sort_number">Laŭ numero</string>
+    <string name="verse_work_sort_source">Fonta ordo</string>
+    <string name="verse_work_sort_za">Z ĝis A</string>
+    <string name="verse_work_update_interval_plain">Intervalo de ĝisdatig-kontrolo</string>
+    <string name="verse_work_verse_average">Verse-averaĝo</string>
+    <string name="verse_work_view_cover">Vidi kovrilon</string>
+    <string name="verse_work_you_are_here">Vi estas ĉi tie</string>
+    <string name="verse_library_action_move">Movi</string>
+    <string name="verse_library_action_read">Legita</string>
+    <string name="verse_library_action_unread">Nelegita</string>
+    <string name="verse_library_continue">Daŭrigi</string>
+    <string name="verse_library_error_sentence">Io misiris dum ŝargado de via biblioteko.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Forigi %1$s titolojn el via biblioteko? Via lega historio restos.</string>
+    <string name="verse_library_remove_confirm_one">Forigi 1 titolon el via biblioteko? Via lega historio restos.</string>
+    <string name="verse_library_retry">Provi denove</string>
+    <string name="verse_library_select_titles">Elekti titolojn</string>
+    <string name="verse_library_show_all">Montri ĉiujn</string>
+    <string name="verse_library_type_empty_sentence">Ankoraŭ neniuj titoloj de ĉi tiu tipo.</string>
+    <string name="verse_profile_advanced_title">Altnivelaj agordoj</string>
+    <string name="verse_profile_back">Reen</string>
+    <string name="verse_profile_backup_storage">Sekurkopio kaj stokejo</string>
+    <string name="verse_profile_copy_debug">Kopii erarserĉajn informojn</string>
+    <string name="verse_profile_creating_list">Kreado de listo…</string>
+    <string name="verse_profile_deleting_account">Forigado de konto…</string>
+    <string name="verse_profile_downloads_subtitle">Konservitaj ĉapitroj kaj epizodoj</string>
+    <string name="verse_profile_follow_failed">Ne eblis ĝisdatigi sekvadon. Provu denove.</string>
+    <string name="verse_profile_go_to_sign_in">Iri al ensaluto</string>
+    <string name="verse_profile_list_empty_sentence">Ĉi tiu listo estas malplena.</string>
+    <string name="verse_profile_list_error_sentence">Io misiris dum ŝargado de ĉi tiu listo.</string>
+    <string name="verse_profile_load_error_sentence">Io misiris dum ŝargado de ĉi tiu leganto.</string>
+    <string name="verse_profile_not_synced_yet">Ankoraŭ ne sinkronigita</string>
+    <string name="verse_profile_open_profile">Malfermi profilon</string>
+    <string name="verse_profile_open_reader">Malfermi leganton laŭ uzantnomo</string>
+    <string name="verse_profile_saving">Konservado…</string>
+    <string name="verse_profile_sign_out_confirm">Elsaluti el Verse? Via biblioteko en ĉi tiu aparato restos.</string>
+    <string name="verse_profile_signing_in">Ensalutado…</string>
+    <string name="verse_profile_unnamed_reader">Leganto de Verse</string>
+    <string name="verse_profile_uploading_avatar">Alŝutado de foto…</string>
+
+    
+    <string name="verse_tier_lock_needed">Unue agordu ekranŝlosilon de la aparato por altigi la enhavnivelon.</string>
+
+    
+    <string name="verse_home_hero_view">Vidi</string>
+    <string name="verse_home_top_ten_trending">Top 10 tendencaj</string>
+    <string name="verse_home_search_hint">Serĉi rakontojn</string>
+    <string name="verse_home_offline_note">Vi estas senkonekte. Via biblioteko estas montrata.</string>
+
+    
+    <string name="verse_discover_filters">Filtriloj</string>
+    <string name="verse_discover_more_genres">Pli da ĝenroj</string>
+    <string name="verse_discover_genres">Ĝenroj</string>
+    <string name="verse_discover_website">Retejo</string>
+    <string name="verse_discover_languages">Lingvoj</string>
+    <string name="verse_discover_search_partial">Kelkaj fontoj ne estis atingeblaj. Montras tiujn, kiuj respondis.</string>
+    <string name="verse_discover_search_partial_empty">Kelkaj fontoj ne estis atingeblaj, kaj la ceteraj trovis nenion por \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Viaj fontoj</string>
+    <string name="verse_sources_see_stores">Vidu la butikojn sube</string>
+    <string name="verse_sources_setup_needed">Via enhavagordo kaŝas ĉiujn fontojn. Ŝanĝu ĝin por akiri fontojn.</string>
+    <string name="verse_download_stopped">Haltigita. %1$d fontoj instalitaj.</string>
+    <string name="verse_source_queued">En vico</string>
+    <string name="verse_source_hidden_by_tier">Instalita — kaŝita de via enhavagordo</string>
+    <string name="verse_language_no_match">Neniu lingvo kongruas kun “%1$s”.</string>
+    <string name="verse_tour_sources_hint">Ĉi tiu butono akiras viajn fontojn. Post la rondiro, tuŝu ĝin — aŭ elektu viajn proprajn sube.</string>
+    <string name="verse_store_search_hint">Serĉi etendaĵojn</string>
+    <string name="verse_store_no_extension_match">Neniuj etendaĵoj kongruas kun “%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">Elektu kiel Verse aspektu. Ĝi ŝanĝiĝas tuj.</string>
+    <string name="verse_theme_system_subtitle">Sekvi la telefonon</string>
+    <string name="verse_theme_light_subtitle">Hela fono</string>
+    <string name="verse_theme_dark_subtitle">Malhela marblua fono</string>
+    <string name="verse_downloads_used">uzata de elŝutoj</string>
+    <string name="verse_downloads_see_titles">Vidi elŝutitajn titolojn</string>
+    <string name="verse_downloads_wifi_only">Elŝuti nur per Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Ŝpari mobilajn datumojn</string>
+    <string name="verse_downloads_location">Loko de elŝutoj</string>
+    <string name="verse_downloads_delete_all">Forigi ĉiujn elŝutojn</string>
+    <string name="verse_downloads_delete_all_subtitle">Liberigi spacon en ĉi tiu telefono</string>
+    <string name="verse_downloads_delete_confirm">Ĉiuj elŝutitaj ĉapitroj kaj epizodoj estos forigitaj. Via biblioteko restos.</string>
+    <string name="verse_downloads_deleted">Elŝutoj forigitaj</string>
+    <string name="verse_downloads_delete_failed">Ne eblis forigi la elŝutojn. Provu denove.</string>
+    <string name="verse_downloads_deleting">Forigas elŝutojn…</string>
+    <string name="verse_copied">Kopiita</string>
+    <string name="verse_language_search_hint">Serĉi lingvojn</string>
+    <string name="verse_language_clear_search">Purigi serĉon</string>
+    <string name="verse_language_no_results">Neniu lingvo kongruas kun via serĉo.</string>
+    <string name="verse_library_filter">Filtrilo</string>
+    <string name="verse_library_select">Elekti</string>
+    <string name="verse_library_selected_hidden">%1$s elektitaj kaj kaŝitaj de la filtrilo</string>
+    <string name="verse_library_undo">Malfari</string>
+    <string name="verse_library_action_failed">Tio ne funkciis. Provu denove.</string>
+    <string name="verse_library_category_gone">Tiu listo ne plu disponeblas.</string>
+    <string name="verse_library_identifying">Identigas…</string>
+    <string name="verse_library_identify_failed">Iuj titoloj ne povis esti identigitaj.</string>
+    <string name="verse_library_lists_title">Listoj</string>
+    <string name="verse_library_lists_showing">Montras %1$s el %2$s listoj</string>
+    <string name="verse_library_list_hidden">Kaŝita</string>
+    <string name="verse_library_list_show">Montri</string>
+    <string name="verse_library_new_list_hint">Nomo de nova listo</string>
+    <string name="verse_library_create_list">Krei</string>
+    <string name="verse_library_unread_count">%1$s nelegitaj</string>
+    <string name="verse_list_add_titles">Aldoni titolojn</string>
+    <string name="verse_list_add_failed">Ne eblis aldoni tiun titolon. Provu denove.</string>
+    <string name="verse_list_not_found">Ĉi tiu listo ne plu disponeblas.</string>
+    <string name="verse_list_no_candidates">Titoloj, kiujn vi konservas en via biblioteko, aperos ĉi tie.</string>
+    <string name="verse_list_already_added">Jam en ĉi tiu listo</string>
+    <string name="verse_profile_last_synced">Laste sinkronigita: %1$s</string>
+    <string name="verse_username_label">Uzantnomo</string>
+    <string name="verse_advanced_appearance_subtitle">Ĉiuj koloraj temoj kaj ekranaj elektoj</string>
+    <string name="verse_advanced_downloads_subtitle">Rapideco, formatoj kaj aŭtomataj elŝutoj</string>
+    <string name="verse_advanced_library_subtitle">Ordigo, kategorioj kaj ĝisdatigoj</string>
+    <string name="verse_advanced_reader_subtitle">Paĝoj, direkto kaj legkomforto</string>
+    <string name="verse_advanced_player_subtitle">Reproduktado, subtekstoj kaj gestoj</string>
+    <string name="verse_advanced_tracking_subtitle">Konekti spurajn servojn</string>
+    <string name="verse_advanced_browse_subtitle">Konduto de fontoj kaj etendaĵoj</string>
+    <string name="verse_advanced_security_subtitle">Ŝlosi la apon kaj protekti aliron</string>
+    <string name="verse_advanced_advanced_subtitle">Teknikaj opcioj por fakuloj</string>
+
+    
+    <string name="verse_work_airing_in">Eldoniĝos post %1$s</string>
+    <string name="verse_work_chapter_fallback">Ĉapitro</string>
+    <string name="verse_work_delete_chapters_count">Ĉu forigi %1$d ĉapitrojn?</string>
+    <string name="verse_work_delete_episodes_count">Ĉu forigi %1$d epizodojn?</string>
+    <string name="verse_work_episode_fallback">Epizodo</string>
+    <string name="verse_work_filter_any">Ĉiu</string>
+    <string name="verse_work_filter_exclude">Ekskludi</string>
+    <string name="verse_work_filter_include">Inkludi</string>
+    <string name="verse_work_no_extra_info">Neniu plia informo pri ĉi tiu verko.</string>
+    <string name="verse_work_ratings_unavailable">Taksoj ne haveblas por ĉi tiu titolo.</string>
+    <string name="verse_work_scanlator_hidden">Kaŝita</string>
+    <string name="verse_work_scanlator_hidden_chapters">Via scanlator-filtrilo kaŝas ĉiujn ĉapitrojn.</string>
+    <string name="verse_work_scanlator_shown">Montrita</string>
+    <string name="verse_work_selected_count">%1$d elektitaj</string>
+    <string name="verse_work_show_badges">Montri insignojn</string>
+    <string name="verse_work_show_titles">Montri titolojn</string>
+    <string name="verse_work_tap_again_remove">Denove frapu vian takson por forigi ĝin.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 fonto estas kaŝita de via enhavagordo</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d fontoj estas kaŝitaj de via enhavagordo</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Montri ĉiujn</string>
+    <string name="verse_work_scanlator_hide_all">Kaŝi ĉiujn</string>
+
+    
+    <string name="verse_genre_dementia">Demenco</string>
+    <string name="verse_genre_demons">Demonoj</string>
+    <string name="verse_genre_game">Ludo</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Historia</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magio</string>
+    <string name="verse_genre_martial_arts">Batalartoj</string>
+    <string name="verse_genre_military">Militista</string>
+    <string name="verse_genre_parody">Parodio</string>
+    <string name="verse_genre_police">Polico</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Lerneja vivo</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Kosmo</string>
+    <string name="verse_genre_super_power">Superpovo</string>
+    <string name="verse_genre_vampire">Vampiro</string>
+    <string name="verse_search_genre_by_name">Serĉita laŭ nomo</string>
+    <string name="verse_search_genre_chip">Ĝenro: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Konservu kopion de via biblioteko kaj agordoj, aŭ restarigu unu.</string>
+    <string name="verse_backup_now">Rezervkopiu nun</string>
+    <string name="verse_backup_started">Rezervkopio komenciĝis</string>
+    <string name="verse_backup_last">Lasta rezervkopio: %1$s</string>
+    <string name="verse_backup_never">Ankoraŭ ne estas rezervkopio en ĉi tiu telefono.</string>
+    <string name="verse_advanced_data_subtitle">Rezervkopia horaro, kaŝmemoro kaj biblioteka eksporto</string>
+    <string name="verse_downloads_delete_partial">Iuj elŝutoj ne povis esti forigitaj. %1$s ankoraŭ estas en via telefono.</string>
+    <string name="verse_downloads_location_app_folder">Dosierujo de la apo Verse</string>
+    <string name="verse_library_identify_failed_soft">Ne povis identigi — frapetu por reprovi</string>
+    <string name="verse_profile_sign_in_unavailable">Ensaluto ankoraŭ ne disponeblas en ĉi tiu versio. Ĉio alia funkcias sen konto.</string>
+    <string name="verse_theme_colors_on">La koloroj de Verse estas ŝaltitaj</string>
+    <string name="verse_theme_colors_off">Aliaj koloroj estas ŝaltitaj. Elektu Helan, Malhelan aŭ Sisteman por uzi la kolorojn de Verse.</string>
+    <string name="verse_list_candidates_loading">Ŝarĝas viajn titolojn…</string>
+    <string name="verse_list_candidates_failed">Viaj titoloj ne povis esti ŝarĝitaj.</string>
+
+    
+    <string name="verse_sources_all_off">Viaj fontoj estas malŝaltitaj. Vi povas reŝalti ilin en Extensions.</string>
+    <string name="verse_sources_manage_extensions">Administri Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Trovi ĉi tiun titolon</string>
+    <string name="verse_manual_match_explain">Ni ne povis aŭtomate kongruigi ĉi tiun titolon. Elektu la ĝustan:</string>
+    <string name="verse_manual_match_none">Neniu el ĉi tiuj</string>
+    <string name="verse_manual_match_no_results">Ni trovis nenion por ĉi tiu titolo.</string>
+    <string name="verse_manual_match_failed">Ne eblis ŝargi kongruojn. Kontrolu vian konekton kaj provu denove.</string>
+    <string name="verse_manual_match_searching">Serĉado…</string>
+    <string name="verse_work_scanlators_title">Skantradukistoj</string>
+
+    
+    <string name="verse_manual_match_search_hint">Tajpu la titolon angle aŭ romaĝi</string>
+    <string name="verse_manual_match_search_action">Serĉi</string>
+
+    
+    <string name="verse_restore_sentence">Ĉi tio redonas vian bibliotekon, listojn kaj agordojn el la sekurkopi-dosiero, kiun vi elektis. Tio, kio nun estas en ĉi tiu telefono, estos anstataŭigita per la enhavo de la dosiero.</string>
+    <string name="verse_restore_chosen_file">Dosiero, kiun vi elektis: %1$s</string>
+    <string name="verse_restore_unnamed_file">Sekurkopi-dosiero</string>
+    <string name="verse_restore_checking">Kontrolante ĉi tiun dosieron…</string>
+    <string name="verse_restore_working">Restarigante vian sekurkopion… Tio povas daŭri iom. Vi povas forlasi ĉi tiun ekranon — Verse sciigos vin kiam ĝi finiĝos.</string>
+    <string name="verse_restore_done">Via biblioteko revenis. La agordoj kongruas kun la dosiero, krom via enhava agordo, kiun restarigo neniam altigas.</string>
+    <string name="verse_restore_failed">La restarigo ne finiĝis. Kontrolu vian bibliotekon, poste provu denove — aŭ elektu alian sekurkopi-dosieron.</string>
+    <string name="verse_restore_invalid_file">Ĉi tiu dosiero ne povis esti legata kiel Verse-sekurkopio. Elektu sekurkopi-dosieron faritan de Verse kaj provu denove.</string>
+    <string name="verse_restore_missing_note">Kelkaj aferoj en ĉi tiu sekurkopio bezonas fontojn aŭ kontojn, kiuj ankoraŭ ne pretas en ĉi tiu telefono. Vi tamen povas restarigi; tiuj partoj eble ne malfermiĝos ĝis vi aldonos ilin.</string>
+    <string name="verse_restore_pick_other">Elektu alian dosieron</string>
+    <string name="verse_downloads_location_loading">Kontrolante…</string>
+    <string name="verse_library_list_will_show">Montriĝos kiam vi premos Finite</string>
+    <string name="verse_library_list_keep_hidden">Teni kaŝita</string>
+    <string name="verse_library_removed_count">Forigis %1$d titolojn el via biblioteko</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Forigi ĝenron</string>
+    <string name="verse_discover_sources_tier_hidden">Via enhavagordo kaŝas viajn fontojn. Ŝanĝu ĝin por vidi ilin ĉi tie.</string>
+    <string name="verse_discover_change_content_setting">Ŝanĝi enhavagordon</string>
+    <string name="verse_discover_sources_language_hidden">Via lingvoagordo kaŝas viajn fontojn. Ŝaltu lingvon en Fontoj por vidi ilin ĉi tie.</string>
+
+    
+    <string name="verse_restore_waiting">Alia restarigo finiĝas unue. Via komenciĝos mem. Vi povas forlasi ĉi tiun ekranon — Verse komencos ĝin por vi.</string>
+    <string name="verse_restore_background">Restarigo ankoraŭ daŭras en la fono. Vi povas foriri — via biblioteko ĝisdatiĝos kiam ĝi finiĝos.</string>
+    <string name="verse_library_selected_list_a11y">Listo %1$s elektita. Frapu por montri vian ĉefan liston.</string>
+    <string name="verse_library_titles_in_list">%1$s titoloj en ĉi tiu listo</string>
+    <string name="verse_library_titles_in_list_one">1 titolo en ĉi tiu listo</string>
+    <string name="verse_library_titles_all_lists">%1$s titoloj en ĉiuj listoj</string>
+    <string name="verse_library_titles_all_lists_one">1 titolo en ĉiuj listoj</string>
+
+    
+    <string name="verse_home_badge_unread">Nelegitaj ĉapitroj kaj epizodoj en fontoj, kiujn vi povas vidi: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Konservante…</string>
+    <string name="verse_manual_match_confirm_failed">Ne eblis konservi ĉi tiun kongruon. Kontrolu vian konekton kaj provu denove.</string>
+
+    
+    <string name="verse_download_nothing_new">Nenio nova por elŝuti.</string>
+    <string name="verse_sources_extensions_off">Viaj instalitaj fontoj estas malŝaltitaj. Reŝaltu ilin en Extensions.</string>
+    <string name="verse_sources_only_local">Ĝis nun nur viaj lokaj dosieroj.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Via enhava agordo kaŝas ĉi tiun fonton. Ŝanĝu ĝin por vidi ĝiajn titolojn ĉi tie.</string>
+    <string name="verse_discover_trending_tier_hidden">Via enhava agordo kaŝas tendencajn titolojn. Ŝanĝu ĝin por vidi ilin ĉi tie.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Finite. %1$d fontoj instalitaj. %2$d preterlasitaj pro via enhava agordo.</string>
+    <string name="verse_download_done_skipped_failures">%2$d preterlasitaj pro via enhava agordo. %1$d instalitaj, %3$d ne povis instaliĝi. Provu denove sube.</string>
+    <string name="verse_download_stopped_skipped">Haltigita. %1$d fontoj instalitaj. %2$d preterlasitaj pro via enhava agordo.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Nun ne estas popularaj titoloj %1$s.</string>
+    <string name="verse_search_locals_only_tier_hidden">Nun nur viaj lokaj dosieroj povas esti serĉataj. Viaj aliaj fontoj estas kaŝitaj de via enhava agordo.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Via enhava agordo kaŝas ĉi tiun titolon. Ŝanĝu ĝin por vidi pli pri ĝi ĉi tie.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">La restaŭro estis nuligita antaŭ ol ĝi finiĝis.</string>
+    <string name="verse_restore_foreign_running">Restaŭro jam funkcias. Kiam ĝi finiĝos, vi povos restaŭri ĉi tiun dosieron.</string>
+    <string name="verse_library_tier_hidden_count">%1$d titoloj estas kaŝitaj de via enhava agordo</string>
+    <string name="verse_library_tier_hidden_one">1 titolo estas kaŝita de via enhava agordo</string>
+    <string name="verse_library_list_hidden_search">Neniuj kongruoj en ĉi tiu listo. Viaj kongruoj estas en viaj aliaj listoj.</string>
+    <string name="verse_library_list_hidden_filter">Via tipa filtrilo kaŝas ĉi tiun liston.</string>
+    <string name="verse_library_search_type_hidden">Via tipa filtrilo kaŝas viajn kongruojn.</string>
+    <string name="verse_library_see_your_titles">Vidu viajn titolojn</string>
+    <string name="verse_tier_auth_failed">Tio ne sukcesis. Via enhava agordo estas senŝanĝa.</string>
+    <string name="verse_profile_avatar_too_large">Tiu bildo estas tro granda. Elektu pli malgrandan.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Pliaj opcioj por %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Neniu kongruo en viaj montrataj listoj. Viaj kongruoj estas en viaj kaŝitaj listoj.</string>
+    <string name="verse_library_type_hidden_lists">Neniu titolo de ĉi tiu tipo en viaj montrataj listoj. Viaj estas en viaj kaŝitaj listoj.</string>
+    <string name="verse_library_titles_hidden_lists">Viaj titoloj estas en viaj kaŝitaj listoj.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Kaŝita titolo</string>
+    <string name="verse_list_add_check_failed">Ne eblis kontroli ĉi tiun titolon nun. Provu denove post momento.</string>
+    <string name="verse_downloads_delete_still_working">Ankoraŭ forigas elŝutojn. Tio povas daŭri iom.</string>
+    <string name="verse_downloads_deleting_hide">Kaŝi</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Neniuj rezultoj por \"%1$s\" en viaj lokaj dosieroj. Aldonu fontojn por serĉi pli.</string>
+    <string name="verse_work_tier_unchecked">Ĉi tiu titolo ankoraŭ ne povis esti kontrolita, do ĝi restas kaŝita por nun. Provu denove, aŭ ŝanĝu vian enhavan agordon por vidi ĝin.</string>
+    <string name="verse_list_add_hidden_by_tier">Tiu titolo estas kaŝita de via enhava agordo, do ĝi ne estis aldonita.</string>
+    <string name="verse_download_run_error">Io misfunkciis, do la elŝuto haltis frue. %1$d fontoj instalitaj. Provu denove sube.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Nun nur viaj lokaj dosieroj povas esti serĉataj. Viaj fontoj estas malŝaltitaj.</string>
+    <string name="verse_search_locals_only_language_hidden">Nun nur viaj lokaj dosieroj povas esti serĉataj. Via lingvoagordo kaŝas viajn fontojn.</string>
+    <string name="verse_work_tier_checking">Kontrolante ĉi tiun titolon…</string>
+    <string name="verse_work_tier_unchecked_no_match">Ĉi tiu titolo ankoraŭ ne povis esti kontrolita, do ĝi restas kaŝita por nun. Trovu la ĝustan titolon por kontroli ĝin, aŭ ŝanĝu vian enhavan agordon por vidi ĝin.</string>
+    <string name="verse_profile_list_more_title_one">1 plia titolo</string>
+    <string name="verse_profile_list_more_titles">%1$d pliaj titoloj</string>
+    <string name="verse_language_results_count">Lingvoj: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Via enhava agordo ne povis esti restarigita, do ĝi restas kia ĝi estis. Ĉio alia revenis.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Kontrolante 1 titolon…</string>
+    <string name="verse_profile_list_checking_count">Kontrolante %1$d titolojn…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Ne eblis ŝargi taksojn. Kontrolu vian konekton kaj provu denove.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Trovita en %1$s — malfermu ĝin el la rezultoj sube</string>
 </resources>

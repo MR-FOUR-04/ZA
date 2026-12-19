@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Nombre</string>
     <string name="label_settings">Ajustes</string>
@@ -848,21 +848,15 @@
     <string name="pref_behavior">Comportamiento</string>
     <string name="pref_mark_duplicate_read_chapter_read_existing">Al terminar de leer un capítulo</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Mostrar fuentes de anime NSFW</string>
-    <string name="pref_manga_content_tier">Nivel de contenido de manga</string>
-    <string name="pref_manga_content_tier_safe_only">Solo seguro</string>
-    <string name="pref_manga_content_tier_safe_mixed">Seguro + mixto</string>
+    
+    <string name="pref_manga_content_tier">Nivel de contenido</string>
+    <string name="pref_manga_content_tier_safe_only">Ocultar 18+</string>
     <string name="pref_manga_content_tier_all">Todo, incluido NSFW (18+)</string>
     <string name="unified_search_title">Búsqueda unificada</string>
     <string name="unified_search_hint">Busca en todas tus fuentes…</string>
     <string name="unified_search_tab_all">Todo</string>
-    <string name="unified_search_tab_arabic">Fuentes en árabe</string>
-    <string name="unified_search_tab_english">Fuentes en inglés</string>
     <string name="unified_search_show_more">Mostrar más</string>
     <string name="unified_search_exact_match">Coincidencia exacta</string>
-    <string name="unified_search_source_error">No se pudo buscar en esta fuente</string>
-    <string name="unified_search_no_sources">Aún no hay fuentes instaladas</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -883,10 +877,7 @@
     <string name="work_relation_summary">Resumen</string>
     <string name="work_relation_other">Relacionado</string>
     <string name="verse_profile">Perfil</string>
-    <string name="verse_profile_signed_out_title">Tu perfil de Verse</string>
-    <string name="verse_profile_signed_out_summary">Inicia sesión para sincronizar tu biblioteca y tu progreso de lectura entre dispositivos, valorar obras, crear listas públicas y seguir a otros lectores. La app sigue siendo totalmente utilizable sin una cuenta.</string>
     <string name="verse_sign_in_google">Iniciar sesión con Google</string>
-    <string name="verse_sign_in_coming_soon">Inicio de sesión próximamente</string>
     <string name="verse_sign_out">Cerrar sesión</string>
     <string name="verse_delete_account">Eliminar cuenta</string>
     <string name="verse_delete_account_confirm">¿Eliminar tu cuenta de Verse y todos los datos sincronizados? Esto no se puede deshacer. Tu biblioteca local en este dispositivo no se verá afectada.</string>
@@ -899,16 +890,10 @@
     <string name="verse_bio">Biografía</string>
     <string name="verse_edit_profile">Editar perfil</string>
     <string name="verse_change_avatar">Cambiar avatar</string>
-    <string name="verse_privacy_note">La sincronización guarda las entradas de tu biblioteca y tu progreso de lectura y visionado, tus valoraciones y listas, y tu perfil. No se sube nada mientras no hayas iniciado sesión. Eliminar tu cuenta borra todo ello del servidor.</string>
-    <string name="verse_stats_works">Obras</string>
-    <string name="verse_stats_completed">Completadas</string>
     <string name="verse_followers">Seguidores</string>
     <string name="verse_following">Siguiendo</string>
     <string name="verse_follow">Seguir</string>
     <string name="verse_unfollow">Dejar de seguir</string>
-    <string name="verse_find_people">Buscar personas</string>
-    <string name="verse_username_search_hint">Buscar por nombre de usuario</string>
-    <string name="verse_user_not_found">Usuario no encontrado</string>
     <string name="verse_my_lists">Mis listas</string>
     <string name="verse_no_lists_yet">Aún no hay listas</string>
     <string name="verse_create_list">Crear lista</string>
@@ -918,8 +903,6 @@
     <string name="verse_add_to_list">Añadir a una lista</string>
     <string name="verse_added_to_list">Añadido a la lista</string>
     <string name="verse_ratings">Valoraciones</string>
-    <string name="verse_rate_this">Valora esta obra</string>
-    <string name="verse_rating_average">%1$s de media de %2$d valoraciones de Verse</string>
     <string name="verse_rating_anilist">Media de AniList %s</string>
     <string name="verse_reaction_love">Me encanta</string>
     <string name="verse_reaction_like">Me gusta</string>
@@ -933,37 +916,16 @@
     <string name="verse_sync_failed">La sincronización falló, se reintentará</string>
     <string name="verse_generic_error">Algo salió mal. Inténtalo de nuevo.</string>
     <string name="communityStores.title">Tiendas de la comunidad</string>
-    <string name="communityStores.settingsSubtitle">Repositorios opcionales de terceros que activas tú mismo</string>
-    <string name="communityStores.intro">Verse solo incluye tiendas seguras y legales activadas. Las tiendas de la comunidad siguientes son repositorios de terceros: no se añade nada hasta que tocas Activar, y Verse no aloja ni respalda su contenido.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa y manhua</string>
-    <string name="communityStores.enableAll">Activar todo</string>
-    <string name="communityStores.enable">Activar</string>
-    <string name="communityStores.enabled">Activada</string>
     <string name="communityStores.languages">Idiomas: %1$s</string>
     <string name="communityStores.arabicVerified">Incluye fuentes en árabe</string>
     <string name="communityStores.origin">Origen: %1$s</string>
     <string name="communityStores.fingerprint">Clave de firma: %1$s</string>
-    <string name="communityStores.tierSafe">Seguro</string>
-    <string name="communityStores.tierMixed">Mixto</string>
-    <string name="communityStores.tierMixed18">Mixto +18</string>
     <string name="communityStores.thirdPartyWarning">Repositorio de terceros, añadido por tu elección. Verse no aloja ni respalda su contenido.</string>
     <string name="communityStores.selfHostedNote">Autoalojado: esto se conecta a un servidor y una biblioteca que gestionas tú mismo. No hay catálogo público.</string>
     <string name="communityStores.upgradeNote">Esta tienda usa el formato moderno de tiendas. Sus extensiones se instalan y funcionan directamente.</string>
     <string name="communityStores.openMangaRepos">Abrir tiendas de extensiones de manga</string>
-    <string name="communityStores.enableAllDialogTitle">¿Activar todas las tiendas de la comunidad?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Esto añade cada tienda de anime de la comunidad siguiente como repositorio de terceros, por tu propia elección.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Esto añade cada tienda de manga de la comunidad siguiente como repositorio de terceros, por tu propia elección.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Las fuentes para adultos (+18) permanecen ocultas a menos que actives la preferencia de fuentes NSFW en los ajustes de Explorar.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse no es responsable del contenido, la disponibilidad ni la seguridad de terceros. Puedes eliminar cualquier tienda en cualquier momento.</string>
-    <string name="communityStores.enableAllConfirm">Activar todo</string>
-    <string name="communityStores.summaryTitle">Tiendas de la comunidad</string>
-    <string name="communityStores.summarySuccess">%1$s — activada</string>
-    <string name="communityStores.summaryFailed">%1$s — no se pudo añadir</string>
-    <string name="communityStores.errorNetwork">No se pudo añadir: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">No se pudo añadir: no se pudo verificar el repositorio.</string>
-    <string name="communityStores.errorDuplicateFingerprint">No se pudo añadir: otro repositorio ya usa esta clave de firma.</string>
-    <string name="communityStores.errorNeedsUpgrade">No se pudo añadir: no se pudo verificar esta tienda.</string>
     <string name="communityStores.descGeneric">Repositorio de extensiones de terceros.</string>
     <string name="communityStores.descYuzonoAnime">El catálogo de anime más grande, con la mayor cobertura de fuentes en árabe, además de fuentes en inglés y globales.</string>
     <string name="communityStores.descSecozzi">Mira desde tu propia biblioteca de Jellyfin, Stremio o Torbox. Activada por defecto porque solo ofrece contenido que alojas tú mismo.</string>
@@ -982,91 +944,39 @@
     <string name="verse_update_now">Actualizar ahora</string>
     <string name="verse_update_later">Más tarde</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Acerca de Verse</string>
-    <string name="about_verse_disclaimer">Verse es un lector y reproductor para las fuentes que tú añades. Verse no aloja, almacena ni distribuye ningún contenido multimedia: tu biblioteca, tus fuentes.</string>
     <string name="browse_clear_filters">Borrar filtros</string>
-    <string name="browse_empty_results_hint">Nada coincide con tus filtros. Bórralos o busca en todas tus fuentes.</string>
-    <string name="browse_from_source">de %1$s</string>
     <string name="browse_genre_all">Todos los géneros</string>
-    <string name="browse_listing_latest">Recientes</string>
     <string name="browse_listing_popular">Populares</string>
-    <string name="browse_no_sources_message">Verse lee desde las fuentes que añades. Añade tu primera fuente para empezar a explorar.</string>
-    <string name="browse_no_sources_title">Aún no hay fuentes</string>
-    <string name="browse_results_count">%1$s resultados</string>
-    <string name="browse_search_all_sources">Buscar en todas las fuentes</string>
-    <string name="browse_source_error_title">No se pudo cargar esta fuente</string>
     <string name="ext_add_store_and_trust">Añadir tienda y confiar</string>
     <string name="ext_add_store_named_and_trust">Añadir %1$s y confiar</string>
     <string name="ext_counts_available">%1$s disponibles</string>
     <string name="ext_counts_hidden_content">%1$s ocultos por el filtro de contenido</string>
     <string name="ext_counts_hidden_language">%1$s ocultos por idioma</string>
     <string name="ext_no_stores_message">Aún no se ha añadido ninguna tienda de extensiones, así que no hay nada que instalar. Añade una tienda para ver las extensiones.</string>
-    <string name="home_because_section">Porque leíste</string>
-    <string name="home_because_subtitle">Recomendaciones de los metadatos de AniList, basadas en tu biblioteca</string>
     <string name="home_because_title">Porque leíste %1$s</string>
-    <string name="home_browse_all">Explorar todas tus fuentes</string>
     <string name="home_continue_title">Continuar</string>
-    <string name="home_customize">Personalizar inicio</string>
     <string name="home_empty_add_sources">Añadir fuentes</string>
-    <string name="home_empty_browse">Explorar</string>
-    <string name="home_empty_message">Verse muestra aquí tu biblioteca y tus fuentes. Añade fuentes para empezar a leer y ver.</string>
     <string name="home_empty_title">Tu Verse está vacío</string>
     <string name="home_hero_continue">Continuar</string>
     <string name="home_hero_details">Detalles</string>
-    <string name="home_hero_read">Leer</string>
-    <string name="home_new_chapters_subtitle">De tu biblioteca, en los últimos 7 días</string>
     <string name="home_new_chapters_title">Nuevos capítulos y episodios</string>
     <string name="home_popular_on_source">Popular en %1$s</string>
-    <string name="home_popular_section">Popular en tus fuentes</string>
-    <string name="home_popular_source_note">En directo desde tu fuente: Verse no aloja nada</string>
-    <string name="home_search_hint">Busca en tus fuentes</string>
-    <string name="home_section_hidden">Oculto</string>
-    <string name="home_section_hide">Ocultar</string>
-    <string name="home_section_pin">Fijar arriba</string>
-    <string name="home_section_pinned">Fijado</string>
-    <string name="home_section_visible">Visible</string>
     <string name="home_see_all">Ver todo</string>
-    <string name="home_setup_choose">Elegir tiendas</string>
-    <string name="home_setup_enable_anime">Activar todas las tiendas de anime</string>
-    <string name="home_setup_enable_manga">Activar todas las tiendas de manga</string>
-    <string name="home_setup_message">Verse no aloja nada: lee y reproduce desde las fuentes que añades. Activa tiendas de la comunidad para llenar tus estanterías o elige las tuyas.</string>
-    <string name="home_setup_title">Añade tus fuentes</string>
-    <string name="home_tier_chip">Contenido: %1$s</string>
-    <string name="home_tier_dialog_message">Verse solo muestra las extensiones que coinciden con tu nivel de contenido. Bajarlo se aplica de inmediato; subirlo pide confirmación en los ajustes de Explorar.</string>
-    <string name="home_top_ten_title">Top 10 de hoy</string>
-    <string name="home_trending_source_note">Información de tendencias de los metadatos de AniList: toca para encontrarla en tus fuentes</string>
     <string name="home_trending_title">Tendencias ahora</string>
     <string name="label_home">Inicio</string>
-    <string name="library_category_empty">Aún no hay nada en esta categoría. Añade títulos desde Explorar o Inicio.</string>
-    <string name="library_empty_browse_sources">Añadir fuentes</string>
-    <string name="library_empty_discover">Descubrir</string>
-    <string name="library_empty_message">Los títulos que guardes de tus fuentes vivirán aquí: manga, manhwa y anime juntos.</string>
-    <string name="library_empty_title">Tu biblioteca está vacía</string>
     <string name="library_filter_all">Todos</string>
-    <string name="library_progress_count">%1$s de %2$s</string>
-    <string name="library_remove_confirmation">¿Quitar los títulos seleccionados de tu biblioteca? Tu historial de lectura se conserva.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Ascendente</string>
     <string name="sort_direction_descending">Descendente</string>
     <string name="sources_add_extensions">Añadir extensiones</string>
     <string name="sources_anime_extensions">Extensiones de anime</string>
-    <string name="sources_anime_stores">Tiendas de extensiones de anime</string>
-    <string name="sources_community_stores_subtitle">Tiendas de terceros opcionales que activas tú</string>
     <string name="sources_disable_source">Desactivar fuente</string>
-    <string name="sources_intro">Verse no aloja nada: todo lo de aquí viene de las fuentes que añades. Instala extensiones y luego lee y mira desde ellas en Explorar.</string>
-    <string name="sources_manage_stores_subtitle">Repositorios desde los que se instalan tus extensiones</string>
     <string name="sources_manga_extensions">Extensiones de manga y manhwa</string>
-    <string name="sources_manga_stores">Tiendas de extensiones de manga</string>
-    <string name="sources_more_subtitle">Tus fuentes, extensiones y tiendas</string>
-    <string name="sources_my_sources">Mis fuentes</string>
     <string name="sources_none_installed">Aún no hay fuentes instaladas. Añade una extensión abajo y sus fuentes aparecerán aquí al instante.</string>
     <string name="sources_open_source">Abrir fuente</string>
     <string name="sources_search_hint">Busca en tus fuentes</string>
-    <string name="sources_stores">Tiendas</string>
-    <string name="sources_tier_subtitle">Controla qué extensiones se muestran</string>
-    <string name="sources_title">Fuentes y extensiones</string>
-    <string name="sources_untrusted_count">%1$s sin confianza</string>
     <string name="sources_updates_count">%1$s actualizaciones</string>
     <string name="store_fetch_failed_title">No se pudo conectar con algunas tiendas</string>
     <string name="store_match_banner_message">Estas extensiones están firmadas por una tienda que aún no has añadido. Añade la tienda y pasarán a ser de confianza.</string>
@@ -1079,6 +989,577 @@
     <string name="updates_filter_yesterday">Ayer</string>
     <string name="work_find_in_sources">Buscar en tus fuentes</string>
     <string name="work_franchise_order">Orden para ver / leer</string>
-    <string name="work_metadata_source_note">Detalles e información de las ilustraciones de los metadatos de AniList. Verse no aloja nada: la lectura y la visualización ocurren en tus fuentes.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">No se pudo cargar Inicio. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="verse_home_featured_page">Destacado %1$d de %2$d</string>
+
+    
+    <string name="verse_discover_title">Descubrir</string>
+    <string name="verse_discover_trending">Tendencias ahora</string>
+    <string name="verse_discover_no_sources">Añade una fuente para empezar a leer y ver.</string>
+    <string name="verse_discover_no_results">Nada coincide con tus filtros.</string>
+    <string name="verse_discover_search_prompt">Busca anime, manga y manhwa en tus fuentes.</string>
+    <string name="verse_discover_no_match">Sin resultados para «%1$s».</string>
+    <string name="verse_discover_search_no_sources">Añade primero una fuente y luego busca aquí.</string>
+    <string name="verse_discover_clear_search">Borrar búsqueda</string>
+    <string name="verse_discover_trending_error">Las tendencias no se pudieron cargar ahora.</string>
+
+    
+    <string name="verse_work_about">Acerca de</string>
+    <string name="verse_work_read_more">Leer más</string>
+    <string name="verse_work_read_less">Leer menos</string>
+    <string name="verse_work_no_description">Aún no hay descripción.</string>
+    <string name="verse_work_details">Detalles</string>
+    <string name="verse_work_more">Más</string>
+    <string name="verse_work_load_error">No se pudieron cargar más detalles de este título.</string>
+    <string name="verse_work_start_reading">Empezar a leer</string>
+    <string name="verse_work_continue_reading">Continuar · Capítulo %1$s</string>
+    <string name="verse_work_read_from_start">Leer desde el inicio</string>
+    <string name="verse_work_start_watching">Empezar a ver</string>
+    <string name="verse_work_continue_watching">Continuar · Episodio %1$s</string>
+    <string name="verse_work_continue_watching_plain">Seguir viendo</string>
+    <string name="verse_work_watch_from_start">Ver desde el inicio</string>
+    <string name="verse_work_tracking">Seguimiento</string>
+    <string name="verse_work_copy_link">Copiar enlace</string>
+    <string name="verse_work_source_settings">Ajustes de la fuente</string>
+    <string name="verse_work_sort_newest">Más recientes primero</string>
+    <string name="verse_work_sort_oldest">Más antiguos primero</string>
+    <string name="verse_work_no_chapters">Aún no hay capítulos.</string>
+    <string name="verse_work_no_episodes">Aún no hay episodios.</string>
+    <string name="verse_work_no_seasons">Aún no hay temporadas.</string>
+    <string name="verse_work_read_state">Leído</string>
+    <string name="verse_work_watched_state">Visto</string>
+    <string name="verse_work_next">Siguiente</string>
+    <string name="verse_work_downloaded">Descargado</string>
+    <string name="verse_work_downloading">Descargando</string>
+    <string name="verse_work_sign_in">Iniciar sesión</string>
+    <string name="verse_work_sign_in_prompt">Inicia sesión para valorar este título y guardarlo en tus listas.</string>
+    <string name="verse_work_your_rating">Tu valoración</string>
+    <string name="verse_work_your_reaction">Tu reacción</string>
+    <string name="verse_work_be_first">Sé la primera persona en valorar este título.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d valoraciones</string>
+    <string name="verse_work_average_rating">Valoración media</string>
+    <string name="verse_work_find_hint">Busca este título en tus fuentes.</string>
+    <string name="verse_work_also_known_as">También conocido como</string>
+    <string name="verse_work_format">Formato</string>
+    <string name="verse_work_year">Año</string>
+    <string name="verse_work_next_update">Próxima actualización</string>
+    <string name="verse_work_related_on_source">Relacionados en esta fuente</string>
+    <string name="verse_work_type">Tipo</string>
+    <string name="verse_work_source">Fuente</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Aún no hay nada en esta lista.</string>
+    <string name="verse_library_category_main">Principal</string>
+    <string name="verse_library_clear_search">Borrar búsqueda</string>
+    <string name="verse_library_discover_titles">Descubrir títulos</string>
+    <string name="verse_library_done">Listo</string>
+    <string name="verse_library_empty_sentence">Los títulos que guardes vivirán aquí.</string>
+    <string name="verse_library_more_options">Más opciones</string>
+    <string name="verse_library_no_results_sentence">Nada coincide con tu búsqueda.</string>
+    <string name="verse_library_random_title">Abrir un título al azar</string>
+    <string name="verse_library_remove">Eliminar</string>
+    <string name="verse_library_search_hint">Buscar en tu biblioteca</string>
+    <string name="verse_library_selected_count">%1$s seleccionados</string>
+    <string name="verse_profile_about_anilist_credit">Los detalles de los títulos y la información de las ilustraciones provienen de AniList.</string>
+    <string name="verse_profile_account">Cuenta</string>
+    <string name="verse_profile_following_empty">Cuando sigas a lectores, aparecerán aquí.</string>
+    <string name="verse_profile_following_title">Personas que sigues</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Tus datos</string>
+    <string name="verse_profile_group_your_app">Tu aplicación</string>
+    <string name="verse_profile_no_followers_sentence">Aún no hay seguidores.</string>
+    <string name="verse_profile_no_following_sentence">Aún no sigues a nadie.</string>
+    <string name="verse_profile_no_lists_sentence">Aún no tienes listas.</string>
+    <string name="verse_profile_replay_tour">Repetir la visita guiada</string>
+    <string name="verse_profile_retry">Intentar de nuevo</string>
+    <string name="verse_profile_sign_in_sentence">Inicia sesión para sincronizar tu biblioteca y seguir a lectores.</string>
+    <string name="verse_profile_sources">Fuentes</string>
+    <string name="verse_profile_stats_chapters">Capítulos leídos</string>
+    <string name="verse_profile_stats_episodes">Episodios vistos</string>
+    <string name="verse_profile_stats_titles">Títulos seguidos</string>
+    <string name="verse_profile_updates">Actualizaciones</string>
+    <string name="verse_profile_user_not_found_sentence">No pudimos encontrar a este lector.</string>
+    <string name="verse_profile_group_help">Ayuda y acerca de</string>
+    <string name="verse_profile_advanced">Avanzado</string>
+    <string name="verse_profile_advanced_subtitle">Lector, reproductor y más</string>
+    <string name="verse_profile_content_tier_message">Ocultar 18+ oculta los títulos 18+ y las fuentes para adultos. Las fuentes mixtas siguen visibles. Mostrar todo pide la confirmación de tu dispositivo.</string>
+
+    
+    <string name="verse_first_run_title">Elige tu idioma</string>
+    <string name="verse_first_run_subtitle">Puedes cambiarlo más tarde en Ajustes.</string>
+    <string name="verse_first_run_continue">Continuar</string>
+    <string name="verse_tour_home">Este es tu inicio. Aquí aparecen los títulos nuevos y populares.</string>
+    <string name="verse_tour_browse">Encuentra anime, manga y manhwa aquí.</string>
+    <string name="verse_tour_library">Todo lo que sigues está aquí.</string>
+    <string name="verse_tour_done_title">¡Ya estás listo!</string>
+    <string name="verse_tour_done">Disfruta de Verse. Empieza descargando tus fuentes.</string>
+    <string name="verse_tour_next">Siguiente</string>
+    <string name="verse_tour_skip">Omitir la visita</string>
+    <string name="verse_tour_finish">Obtener fuentes</string>
+    <string name="verse_download_all_sources">Descargar todas las fuentes</string>
+    <string name="verse_download_all_subtitle">Añade fuentes con un toque. También puedes elegir las tuyas abajo.</string>
+    <string name="verse_downloading_sources">Descargando fuentes…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Listo. %1$d fuentes instaladas.</string>
+    <string name="verse_download_done_failures">%1$d instaladas, %2$d no se pudieron instalar. Inténtalo de nuevo abajo.</string>
+    <string name="verse_source_install">Instalar</string>
+    <string name="verse_source_installing">Instalando…</string>
+    <string name="verse_source_installed">Instalado</string>
+    <string name="verse_details">Detalles</string>
+    <string name="verse_hide_details">Ocultar detalles</string>
+    <string name="verse_stores_intro_short">Elige una tienda para añadir sus fuentes.</string>
+    <string name="verse_store_short_yuzono">Anime en árabe, inglés y más</string>
+    <string name="verse_store_short_secozzi">Tu propia biblioteca de Jellyfin o Stremio</string>
+    <string name="verse_store_short_salmanbappi">Fuentes de anime en muchos idiomas</string>
+    <string name="verse_store_short_project_nox">Más fuentes de anime</string>
+    <string name="verse_store_short_amrkmn">Copia de seguridad de Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga y manhwa en muchos idiomas</string>
+    <string name="verse_store_short_bilalmesk">Manga y manhwa en árabe e inglés</string>
+    <string name="verse_store_short_kavita">Tu propio servidor Kavita</string>
+    <string name="verse_store_short_mhrepo">Fuentes de manga en muchos idiomas</string>
+    <string name="verse_store_short_nyora">Más fuentes de manga</string>
+    <string name="verse_store_short_generic">Fuentes para tu biblioteca</string>
+    <string name="verse_sources_all_installed">Todas las fuentes están instaladas.</string>
+    <string name="verse_store_install_failed">No se pudo instalar. Toca para intentarlo de nuevo.</string>
+    <string name="verse_sources_title">Fuentes</string>
+    <string name="verse_sources_preparing">Preparando…</string>
+    <string name="verse_sources_choose_extensions">Elegir extensiones</string>
+    <string name="verse_sources_installed_count">%1$d de %2$d instaladas</string>
+    <string name="verse_sources_load_failed">No se pudieron cargar las fuentes. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="verse_tour_start_reading">Empezar a leer</string>
+    <string name="verse_tour_step_progress">%1$d de %2$d</string>
+    <string name="verse_guide_title">Primeros pasos</string>
+    <string name="verse_guide_subtitle">Algunos pasos opcionales. Puedes cambiarlo todo más tarde en Ajustes.</string>
+
+    
+    <string name="verse_home_empty_message">Añade una fuente y tus historias aparecerán aquí.</string>
+    <string name="verse_home_progress_chapters">%1$s de %2$s capítulos</string>
+    <string name="verse_home_progress_episodes">%1$s de %2$s episodios</string>
+    <string name="verse_discover_sources">Fuentes</string>
+    <string name="verse_discover_no_genre_in_source">Aún no hay títulos de %1$s en %2$s.</string>
+    <string name="verse_discover_section_empty">Aún no hay nada aquí.</string>
+    <string name="verse_discover_nothing_loaded">No se pudo cargar nada ahora.</string>
+    <string name="verse_discover_offline_banner">No se pudo cargar nada. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="verse_discover_see_all_trending">Ver todo lo popular</string>
+    <string name="verse_discover_show_less">Mostrar menos</string>
+    <string name="verse_discover_more_sources">Más fuentes</string>
+    <string name="verse_discover_sources_off">Tus fuentes están desactivadas. Activa una para ver sus títulos aquí.</string>
+    <string name="verse_discover_open_sources">Abrir fuentes</string>
+    <string name="verse_discover_source_load_error">%1$s no se pudo cargar ahora.</string>
+    <string name="verse_discover_search_unreachable">La búsqueda no pudo llegar a tus fuentes.</string>
+    <string name="verse_discover_search_empty_sources">Sin resultados en %1$d fuentes más.</string>
+    <string name="verse_discover_found_in">Encontrado en %1$s — abriendo…</string>
+    <string name="verse_discover_popular_searches">Búsquedas populares</string>
+    <string name="verse_discover_catalogue_error">Esta fuente no se pudo cargar ahora.</string>
+    <string name="verse_discover_catalogue_empty">Aún no hay nada aquí.</string>
+    <string name="verse_discover_in_library">En la biblioteca</string>
+    <string name="verse_discover_search_sources_off">Tus fuentes están desactivadas. Activa una y luego busca aquí.</string>
+    <string name="verse_genre_action">Acción</string>
+    <string name="verse_genre_adventure">Aventura</string>
+    <string name="verse_genre_comedy">Comedia</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasía</string>
+    <string name="verse_genre_horror">Terror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Música</string>
+    <string name="verse_genre_mystery">Misterio</string>
+    <string name="verse_genre_psychological">Psicológico</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Ciencia ficción</string>
+    <string name="verse_genre_slice_of_life">Recuentos de la vida</string>
+    <string name="verse_genre_sports">Deportes</string>
+    <string name="verse_genre_supernatural">Sobrenatural</string>
+    <string name="verse_genre_thriller">Suspenso</string>
+    <string name="verse_sources_hero_title">Consigue tus fuentes</string>
+    <string name="verse_download_all_subtitle_count">Añade %1$d fuentes de %2$d tiendas. También puedes elegir las tuyas abajo.</string>
+    <string name="verse_sources_adding_stores">Añadiendo tiendas… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Nada aquí coincide con tu ajuste de contenido.</string>
+    <string name="verse_store_change_content_setting">Cambiar ajuste de contenido</string>
+    <string name="verse_store_load_failed">No se pudo cargar esta tienda.</string>
+    <string name="verse_store_loading">Cargando fuentes…</string>
+    <string name="verse_store_set_up">Configurar</string>
+    <string name="verse_store_self_hosted_hint">Ábrelo desde Tus fuentes arriba para introducir la dirección de tu servidor.</string>
+    <string name="verse_stores_self_hosted_title">Tu propio servidor</string>
+    <string name="verse_stores_self_hosted_intro">Estas se conectan a un servidor que gestionas tú. No forman parte de Descargar todo.</string>
+    <string name="verse_store_backup_copy">Copia de seguridad</string>
+    <string name="verse_tier_safe">Seguro</string>
+    <string name="verse_tier_mixed">Mixto</string>
+    <string name="verse_tier_some_18plus">Algunos 18+</string>
+    <string name="verse_store_error_plain">No se pudo llegar a esta tienda. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="verse_store_error_detail">Detalle del error: %1$s</string>
+    <string name="verse_sources_no_search_results">Ninguna fuente coincide con «%1$s».</string>
+    <string name="verse_sources_clear_search">Borrar búsqueda</string>
+    <string name="verse_sources_untrusted_plain">%1$d esperan tu aprobación</string>
+
+    
+    <string name="verse_work_clear_filters">Borrar filtros</string>
+    <string name="verse_work_continue_reading_plain">Seguir leyendo</string>
+    <string name="verse_work_continue_season">Continuar · Temporada %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Tus filtros ocultan todos los capítulos.</string>
+    <string name="verse_work_filtered_empty_episodes">Tus filtros ocultan todos los episodios.</string>
+    <string name="verse_work_filtered_empty_seasons">Tus filtros ocultan todas las temporadas.</string>
+    <string name="verse_work_find_other_sources">Buscar en otras fuentes</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Novela ligera</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Película</string>
+    <string name="verse_work_format_music">Música</string>
+    <string name="verse_work_format_novel">Novela</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Historia única</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Especial</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV corto</string>
+    <string name="verse_work_list_failed">No se pudo añadir esto a la lista. Inténtalo de nuevo.</string>
+    <string name="verse_work_list_visibility">¿Quién puede ver esta lista?</string>
+    <string name="verse_work_migrate_plain">Mover a otra fuente</string>
+    <string name="verse_work_missing_items">Faltan %1$d números en esta lista.</string>
+    <string name="verse_work_open_anilist">Abrir en AniList</string>
+    <string name="verse_work_open_season">Abrir temporada %1$s</string>
+    <string name="verse_work_open_source_page">Abrir página de la fuente</string>
+    <string name="verse_work_rating_failed">No se pudo guardar tu valoración. Inténtalo de nuevo.</string>
+    <string name="verse_work_ratings_count">%1$d valoraciones</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Quitar de la biblioteca</string>
+    <string name="verse_work_role_background">De fondo</string>
+    <string name="verse_work_role_main">Principal</string>
+    <string name="verse_work_role_supporting">Secundario</string>
+    <string name="verse_work_select_hint">Mantén pulsado un elemento para seleccionarlo.</string>
+    <string name="verse_work_showing_of">Mostrando %1$d de %2$d</string>
+    <string name="verse_work_sort_alpha">Alfabético</string>
+    <string name="verse_work_sort_az">De la A a la Z</string>
+    <string name="verse_work_sort_date">Por fecha</string>
+    <string name="verse_work_sort_number">Por número</string>
+    <string name="verse_work_sort_source">Orden de la fuente</string>
+    <string name="verse_work_sort_za">De la Z a la A</string>
+    <string name="verse_work_update_interval_plain">Intervalo de comprobación de actualizaciones</string>
+    <string name="verse_work_verse_average">Media de Verse</string>
+    <string name="verse_work_view_cover">Ver portada</string>
+    <string name="verse_work_you_are_here">Estás aquí</string>
+    <string name="verse_library_action_move">Mover</string>
+    <string name="verse_library_action_read">Leído</string>
+    <string name="verse_library_action_unread">No leído</string>
+    <string name="verse_library_continue">Continuar</string>
+    <string name="verse_library_error_sentence">Algo salió mal al cargar tu biblioteca.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">¿Eliminar %1$s títulos de tu biblioteca? Tu historial de lectura se conservará.</string>
+    <string name="verse_library_remove_confirm_one">¿Eliminar 1 título de tu biblioteca? Tu historial de lectura se conservará.</string>
+    <string name="verse_library_retry">Intentar de nuevo</string>
+    <string name="verse_library_select_titles">Seleccionar títulos</string>
+    <string name="verse_library_show_all">Mostrar todo</string>
+    <string name="verse_library_type_empty_sentence">Aún no hay títulos de este tipo.</string>
+    <string name="verse_profile_advanced_title">Ajustes avanzados</string>
+    <string name="verse_profile_back">Atrás</string>
+    <string name="verse_profile_backup_storage">Copia de seguridad y almacenamiento</string>
+    <string name="verse_profile_copy_debug">Copiar información de depuración</string>
+    <string name="verse_profile_creating_list">Creando lista…</string>
+    <string name="verse_profile_deleting_account">Eliminando cuenta…</string>
+    <string name="verse_profile_downloads_subtitle">Capítulos y episodios guardados</string>
+    <string name="verse_profile_follow_failed">No se pudo actualizar el seguimiento. Inténtalo de nuevo.</string>
+    <string name="verse_profile_go_to_sign_in">Ir a iniciar sesión</string>
+    <string name="verse_profile_list_empty_sentence">Esta lista está vacía.</string>
+    <string name="verse_profile_list_error_sentence">Algo salió mal al cargar esta lista.</string>
+    <string name="verse_profile_load_error_sentence">Algo salió mal al cargar este lector.</string>
+    <string name="verse_profile_not_synced_yet">Aún no sincronizado</string>
+    <string name="verse_profile_open_profile">Abrir perfil</string>
+    <string name="verse_profile_open_reader">Abrir un lector por nombre de usuario</string>
+    <string name="verse_profile_saving">Guardando…</string>
+    <string name="verse_profile_sign_out_confirm">¿Cerrar sesión en Verse? Tu biblioteca en este dispositivo se conservará.</string>
+    <string name="verse_profile_signing_in">Iniciando sesión…</string>
+    <string name="verse_profile_unnamed_reader">Lector de Verse</string>
+    <string name="verse_profile_uploading_avatar">Subiendo foto…</string>
+
+    
+    <string name="verse_tier_lock_needed">Configura primero un bloqueo de pantalla del dispositivo para subir el nivel de contenido.</string>
+
+    
+    <string name="verse_home_hero_view">Ver</string>
+    <string name="verse_home_top_ten_trending">Top 10 en tendencia</string>
+    <string name="verse_home_search_hint">Buscar historias</string>
+    <string name="verse_home_offline_note">No tienes conexión. Se muestra tu biblioteca.</string>
+
+    
+    <string name="verse_discover_filters">Filtros</string>
+    <string name="verse_discover_more_genres">Más géneros</string>
+    <string name="verse_discover_genres">Géneros</string>
+    <string name="verse_discover_website">Sitio web</string>
+    <string name="verse_discover_languages">Idiomas</string>
+    <string name="verse_discover_search_partial">No se pudo acceder a algunas fuentes. Se muestran las que respondieron.</string>
+    <string name="verse_discover_search_partial_empty">No se pudo acceder a algunas fuentes y el resto no encontró nada para \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Tus fuentes</string>
+    <string name="verse_sources_see_stores">Mira las tiendas de abajo</string>
+    <string name="verse_sources_setup_needed">Tu ajuste de contenido oculta todas las fuentes. Cámbialo para obtener fuentes.</string>
+    <string name="verse_download_stopped">Detenido. %1$d fuentes instaladas.</string>
+    <string name="verse_source_queued">En cola</string>
+    <string name="verse_source_hidden_by_tier">Instalado — oculto por tu ajuste de contenido</string>
+    <string name="verse_language_no_match">Ningún idioma coincide con «%1$s».</string>
+    <string name="verse_tour_sources_hint">Este botón consigue tus fuentes. Después del recorrido, tócalo — o elige las tuyas abajo.</string>
+    <string name="verse_store_search_hint">Buscar extensiones</string>
+    <string name="verse_store_no_extension_match">Ninguna extensión coincide con «%1$s».</string>
+
+    
+    <string name="verse_theme_sentence">Elige cómo se ve Verse. Cambia al instante.</string>
+    <string name="verse_theme_system_subtitle">Seguir el teléfono</string>
+    <string name="verse_theme_light_subtitle">Fondo claro</string>
+    <string name="verse_theme_dark_subtitle">Fondo azul oscuro</string>
+    <string name="verse_downloads_used">usados por las descargas</string>
+    <string name="verse_downloads_see_titles">Ver títulos descargados</string>
+    <string name="verse_downloads_wifi_only">Descargar solo con Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Ahorrar datos móviles</string>
+    <string name="verse_downloads_location">Ubicación de descargas</string>
+    <string name="verse_downloads_delete_all">Eliminar todas las descargas</string>
+    <string name="verse_downloads_delete_all_subtitle">Liberar espacio en este teléfono</string>
+    <string name="verse_downloads_delete_confirm">Se eliminarán todos los capítulos y episodios descargados. Tu biblioteca se queda.</string>
+    <string name="verse_downloads_deleted">Descargas eliminadas</string>
+    <string name="verse_downloads_delete_failed">No se pudieron eliminar las descargas. Inténtalo de nuevo.</string>
+    <string name="verse_downloads_deleting">Eliminando descargas…</string>
+    <string name="verse_copied">Copiado</string>
+    <string name="verse_language_search_hint">Buscar idiomas</string>
+    <string name="verse_language_clear_search">Borrar búsqueda</string>
+    <string name="verse_language_no_results">Ningún idioma coincide con tu búsqueda.</string>
+    <string name="verse_library_filter">Filtro</string>
+    <string name="verse_library_select">Seleccionar</string>
+    <string name="verse_library_selected_hidden">%1$s seleccionados ocultos por el filtro</string>
+    <string name="verse_library_undo">Deshacer</string>
+    <string name="verse_library_action_failed">Eso no funcionó. Inténtalo de nuevo.</string>
+    <string name="verse_library_category_gone">Esta lista ya no está disponible.</string>
+    <string name="verse_library_identifying">Identificando…</string>
+    <string name="verse_library_identify_failed">Algunos títulos no pudieron identificarse.</string>
+    <string name="verse_library_lists_title">Listas</string>
+    <string name="verse_library_lists_showing">Mostrando %1$s de %2$s listas</string>
+    <string name="verse_library_list_hidden">Oculta</string>
+    <string name="verse_library_list_show">Mostrar</string>
+    <string name="verse_library_new_list_hint">Nombre de la nueva lista</string>
+    <string name="verse_library_create_list">Crear</string>
+    <string name="verse_library_unread_count">%1$s sin leer</string>
+    <string name="verse_list_add_titles">Añadir títulos</string>
+    <string name="verse_list_add_failed">No se pudo añadir ese título. Inténtalo de nuevo.</string>
+    <string name="verse_list_not_found">Esta lista ya no está disponible.</string>
+    <string name="verse_list_no_candidates">Los títulos que guardes en tu biblioteca aparecerán aquí.</string>
+    <string name="verse_list_already_added">Ya está en esta lista</string>
+    <string name="verse_profile_last_synced">Última sincronización %1$s</string>
+    <string name="verse_username_label">Nombre de usuario</string>
+    <string name="verse_advanced_appearance_subtitle">Todos los temas de color y opciones de visualización</string>
+    <string name="verse_advanced_downloads_subtitle">Velocidad, formatos y descargas automáticas</string>
+    <string name="verse_advanced_library_subtitle">Orden, categorías y actualizaciones</string>
+    <string name="verse_advanced_reader_subtitle">Páginas, dirección y comodidad de lectura</string>
+    <string name="verse_advanced_player_subtitle">Reproducción, subtítulos y gestos</string>
+    <string name="verse_advanced_tracking_subtitle">Conectar servicios de seguimiento</string>
+    <string name="verse_advanced_browse_subtitle">Comportamiento de fuentes y extensiones</string>
+    <string name="verse_advanced_security_subtitle">Bloquear la app y proteger el acceso</string>
+    <string name="verse_advanced_advanced_subtitle">Opciones técnicas para expertos</string>
+
+    
+    <string name="verse_work_airing_in">Se emite en %1$s</string>
+    <string name="verse_work_chapter_fallback">Capítulo</string>
+    <string name="verse_work_delete_chapters_count">¿Eliminar %1$d capítulos?</string>
+    <string name="verse_work_delete_episodes_count">¿Eliminar %1$d episodios?</string>
+    <string name="verse_work_episode_fallback">Episodio</string>
+    <string name="verse_work_filter_any">Cualquiera</string>
+    <string name="verse_work_filter_exclude">Excluir</string>
+    <string name="verse_work_filter_include">Incluir</string>
+    <string name="verse_work_no_extra_info">No hay información adicional sobre esta obra.</string>
+    <string name="verse_work_ratings_unavailable">Las valoraciones no están disponibles para este título.</string>
+    <string name="verse_work_scanlator_hidden">Oculto</string>
+    <string name="verse_work_scanlator_hidden_chapters">Tu filtro de scanlators oculta todos los capítulos.</string>
+    <string name="verse_work_scanlator_shown">Visible</string>
+    <string name="verse_work_selected_count">%1$d seleccionados</string>
+    <string name="verse_work_show_badges">Mostrar insignias</string>
+    <string name="verse_work_show_titles">Mostrar títulos</string>
+    <string name="verse_work_tap_again_remove">Toca tu valoración de nuevo para eliminarla.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 fuente está oculta por tu ajuste de contenido</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d fuentes están ocultas por tu ajuste de contenido</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Mostrar todo</string>
+    <string name="verse_work_scanlator_hide_all">Ocultar todo</string>
+
+    
+    <string name="verse_genre_dementia">Demencia</string>
+    <string name="verse_genre_demons">Demonios</string>
+    <string name="verse_genre_game">Juego</string>
+    <string name="verse_genre_harem">Harén</string>
+    <string name="verse_genre_historical">Histórico</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magia</string>
+    <string name="verse_genre_martial_arts">Artes marciales</string>
+    <string name="verse_genre_military">Militar</string>
+    <string name="verse_genre_parody">Parodia</string>
+    <string name="verse_genre_police">Policía</string>
+    <string name="verse_genre_samurai">Samurái</string>
+    <string name="verse_genre_school_life">Vida escolar</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Espacio</string>
+    <string name="verse_genre_super_power">Superpoder</string>
+    <string name="verse_genre_vampire">Vampiro</string>
+    <string name="verse_search_genre_by_name">Buscado por nombre</string>
+    <string name="verse_search_genre_chip">Género: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Guarda una copia de tu biblioteca y tus ajustes, o restaura una.</string>
+    <string name="verse_backup_now">Hacer copia ahora</string>
+    <string name="verse_backup_started">Copia de seguridad iniciada</string>
+    <string name="verse_backup_last">Última copia de seguridad: %1$s</string>
+    <string name="verse_backup_never">Aún no hay ninguna copia de seguridad en este teléfono.</string>
+    <string name="verse_advanced_data_subtitle">Programación de copias, caché y exportación de la biblioteca</string>
+    <string name="verse_downloads_delete_partial">Algunas descargas no se pudieron eliminar. %1$s sigue en tu teléfono.</string>
+    <string name="verse_downloads_location_app_folder">Carpeta de la aplicación Verse</string>
+    <string name="verse_library_identify_failed_soft">No se pudo identificar — toca para reintentar</string>
+    <string name="verse_profile_sign_in_unavailable">El inicio de sesión aún no está disponible en esta versión. Todo lo demás funciona sin una cuenta.</string>
+    <string name="verse_theme_colors_on">Los colores de Verse están activados</string>
+    <string name="verse_theme_colors_off">Hay otros colores activados. Elige Claro, Oscuro o Sistema para usar los colores de Verse.</string>
+    <string name="verse_list_candidates_loading">Cargando tus títulos…</string>
+    <string name="verse_list_candidates_failed">No se pudieron cargar tus títulos.</string>
+
+    
+    <string name="verse_sources_all_off">Tus fuentes están desactivadas. Puedes volver a activarlas en Extensions.</string>
+    <string name="verse_sources_manage_extensions">Gestionar Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Buscar este título</string>
+    <string name="verse_manual_match_explain">No pudimos emparejar este título automáticamente. Elige el correcto:</string>
+    <string name="verse_manual_match_none">Ninguno de estos</string>
+    <string name="verse_manual_match_no_results">No encontramos nada para este título.</string>
+    <string name="verse_manual_match_failed">No se pudieron cargar las coincidencias. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="verse_manual_match_searching">Buscando…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Escribe el título en inglés o romaji</string>
+    <string name="verse_manual_match_search_action">Buscar</string>
+
+    
+    <string name="verse_restore_sentence">Esto recupera tu biblioteca, tus listas y tus ajustes desde el archivo de copia que elegiste. Lo que hay ahora en este teléfono se reemplazará por el contenido del archivo.</string>
+    <string name="verse_restore_chosen_file">Archivo que elegiste: %1$s</string>
+    <string name="verse_restore_unnamed_file">Archivo de copia</string>
+    <string name="verse_restore_checking">Comprobando este archivo…</string>
+    <string name="verse_restore_working">Restaurando tu copia… Esto puede tardar un rato. Puedes salir de esta pantalla: Verse te avisará cuando termine.</string>
+    <string name="verse_restore_done">Tu biblioteca está de vuelta. Los ajustes coinciden con el archivo, excepto tu ajuste de contenido, que una restauración nunca sube.</string>
+    <string name="verse_restore_failed">La restauración no terminó. Revisa tu biblioteca e inténtalo de nuevo, o elige otro archivo de copia.</string>
+    <string name="verse_restore_invalid_file">Este archivo no se pudo leer como una copia de Verse. Elige un archivo de copia creado por Verse e inténtalo de nuevo.</string>
+    <string name="verse_restore_missing_note">Algunas cosas de esta copia necesitan fuentes o cuentas que aún no están listas en este teléfono. Aun así puedes restaurar; esas partes quizá no se abran hasta que las añadas.</string>
+    <string name="verse_restore_pick_other">Elegir otro archivo</string>
+    <string name="verse_downloads_location_loading">Comprobando…</string>
+    <string name="verse_library_list_will_show">Se mostrará cuando toques Listo</string>
+    <string name="verse_library_list_keep_hidden">Mantener oculta</string>
+    <string name="verse_library_removed_count">Se quitaron %1$d títulos de tu biblioteca</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Borrar género</string>
+    <string name="verse_discover_sources_tier_hidden">Tu ajuste de contenido está ocultando tus fuentes. Cámbialo para verlas aquí.</string>
+    <string name="verse_discover_change_content_setting">Cambiar ajuste de contenido</string>
+    <string name="verse_discover_sources_language_hidden">Tu ajuste de idioma está ocultando tus fuentes. Activa un idioma en Fuentes para verlas aquí.</string>
+
+    
+    <string name="verse_restore_waiting">Otra restauración está terminando primero. La tuya empezará sola. Puedes salir de esta pantalla: Verse la iniciará por ti.</string>
+    <string name="verse_restore_background">Sigue restaurando en segundo plano. Puedes salir — tu biblioteca se actualizará cuando termine.</string>
+    <string name="verse_library_selected_list_a11y">Lista %1$s seleccionada. Toca para mostrar tu lista principal.</string>
+    <string name="verse_library_titles_in_list">%1$s títulos en esta lista</string>
+    <string name="verse_library_titles_in_list_one">1 título en esta lista</string>
+    <string name="verse_library_titles_all_lists">%1$s títulos en todas las listas</string>
+    <string name="verse_library_titles_all_lists_one">1 título en todas las listas</string>
+
+    
+    <string name="verse_home_badge_unread">Capítulos y episodios no leídos en las fuentes que puedes ver: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Guardando…</string>
+    <string name="verse_manual_match_confirm_failed">No se pudo guardar esta coincidencia. Comprueba tu conexión e inténtalo de nuevo.</string>
+
+    
+    <string name="verse_download_nothing_new">No hay nada nuevo para descargar.</string>
+    <string name="verse_sources_extensions_off">Tus fuentes instaladas están desactivadas. Vuelve a activarlas en Extensions.</string>
+    <string name="verse_sources_only_local">Hasta ahora, solo tus archivos locales.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Tu configuración de contenido oculta esta fuente. Cámbiala para ver sus títulos aquí.</string>
+    <string name="verse_discover_trending_tier_hidden">Tu configuración de contenido oculta los títulos en tendencia. Cámbiala para verlos aquí.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Listo. %1$d fuentes instaladas. %2$d omitidas por tu ajuste de contenido.</string>
+    <string name="verse_download_done_skipped_failures">%2$d omitidas por tu ajuste de contenido. %1$d instaladas, %3$d no se pudieron instalar. Inténtalo de nuevo abajo.</string>
+    <string name="verse_download_stopped_skipped">Detenido. %1$d fuentes instaladas. %2$d omitidas por tu ajuste de contenido.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Ahora mismo no hay títulos %1$s en tendencia.</string>
+    <string name="verse_search_locals_only_tier_hidden">Ahora mismo solo se pueden buscar tus archivos locales. Tus otras fuentes están ocultas por tu ajuste de contenido.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Tu configuración de contenido oculta este título. Cámbiala para ver más sobre él aquí.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">La restauración se canceló antes de terminar.</string>
+    <string name="verse_restore_foreign_running">Ya hay una restauración en curso. Cuando termine, podrás restaurar este archivo.</string>
+    <string name="verse_library_tier_hidden_count">%1$d títulos están ocultos por tu ajuste de contenido</string>
+    <string name="verse_library_tier_hidden_one">1 título está oculto por tu ajuste de contenido</string>
+    <string name="verse_library_list_hidden_search">No hay coincidencias en esta lista. Tus coincidencias están en tus otras listas.</string>
+    <string name="verse_library_list_hidden_filter">Tu filtro de tipo está ocultando esta lista.</string>
+    <string name="verse_library_search_type_hidden">Tu filtro de tipo está ocultando tus coincidencias.</string>
+    <string name="verse_library_see_your_titles">Ver tus títulos</string>
+    <string name="verse_tier_auth_failed">Eso no funcionó. Tu ajuste de contenido no cambió.</string>
+    <string name="verse_profile_avatar_too_large">Esa imagen es demasiado grande. Elige una más pequeña.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Más opciones para %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">No hay coincidencias en tus listas visibles. Tus coincidencias están en tus listas ocultas.</string>
+    <string name="verse_library_type_hidden_lists">No hay títulos de este tipo en tus listas visibles. Los tuyos están en tus listas ocultas.</string>
+    <string name="verse_library_titles_hidden_lists">Tus títulos están en tus listas ocultas.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Título oculto</string>
+    <string name="verse_list_add_check_failed">No se pudo comprobar este título ahora. Inténtalo de nuevo en un momento.</string>
+    <string name="verse_downloads_delete_still_working">Aún se están eliminando las descargas. Esto puede tardar un rato.</string>
+    <string name="verse_downloads_deleting_hide">Ocultar</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Sin resultados para «%1$s» en tus archivos locales. Añade fuentes para buscar más.</string>
+    <string name="verse_work_tier_unchecked">Este título aún no se ha podido comprobar, así que de momento permanece oculto. Inténtalo de nuevo o cambia tu ajuste de contenido para verlo.</string>
+    <string name="verse_list_add_hidden_by_tier">Ese título está oculto por tu ajuste de contenido, así que no se añadió.</string>
+    <string name="verse_download_run_error">Algo salió mal, así que la descarga se detuvo antes de tiempo. Se instalaron %1$d fuentes. Inténtalo de nuevo abajo.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Ahora mismo solo se pueden buscar tus archivos locales. Tus fuentes están desactivadas.</string>
+    <string name="verse_search_locals_only_language_hidden">Ahora mismo solo se pueden buscar tus archivos locales. Tu ajuste de idioma está ocultando tus fuentes.</string>
+    <string name="verse_work_tier_checking">Comprobando este título…</string>
+    <string name="verse_work_tier_unchecked_no_match">Este título aún no se ha podido comprobar, así que de momento permanece oculto. Busca el título correcto para comprobarlo o cambia tu ajuste de contenido para verlo.</string>
+    <string name="verse_profile_list_more_title_one">1 título más</string>
+    <string name="verse_profile_list_more_titles">%1$d títulos más</string>
+    <string name="verse_language_results_count">Idiomas: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Tu ajuste de contenido no se pudo restaurar, así que se queda como estaba. Todo lo demás está de vuelta.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Comprobando 1 título…</string>
+    <string name="verse_profile_list_checking_count">Comprobando %1$d títulos…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">No se pudieron cargar las valoraciones. Comprueba tu conexión e inténtalo de nuevo.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Encontrado en %1$s — ábrelo desde los resultados de abajo</string>
 </resources>

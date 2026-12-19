@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="no_chapters_error">Ez dira kapitulurik aurkitu</string>
     <string name="picture_saved">Irudia gorde da</string>
@@ -603,21 +603,15 @@
     <string name="label_data_storage">Datu eta memoria</string>
     <string name="action_sort_last_manga_update">Azkenengo egunearatze egiaztapena</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Erakutsi NSFW anime iturriak</string>
-    <string name="pref_manga_content_tier">Manga eduki maila</string>
-    <string name="pref_manga_content_tier_safe_only">Segurua soilik</string>
-    <string name="pref_manga_content_tier_safe_mixed">Segurua + nahasia</string>
+    
+    <string name="pref_manga_content_tier">Eduki-maila</string>
+    <string name="pref_manga_content_tier_safe_only">Ezkutatu 18+</string>
     <string name="pref_manga_content_tier_all">Dena, NSFW barne (18+)</string>
     <string name="unified_search_title">Bilaketa bateratua</string>
     <string name="unified_search_hint">Bilatu zure iturri guztietan…</string>
     <string name="unified_search_tab_all">Dena</string>
-    <string name="unified_search_tab_arabic">Arabierazko iturriak</string>
-    <string name="unified_search_tab_english">Ingelesezko iturriak</string>
     <string name="unified_search_show_more">Erakutsi gehiago</string>
     <string name="unified_search_exact_match">Bat-etortze zehatza</string>
-    <string name="unified_search_source_error">Iturri honetan ezin izan da bilatu</string>
-    <string name="unified_search_no_sources">Oraindik ez da iturririk instalatu</string>
     <string name="work_type_anime">Animea</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -638,10 +632,7 @@
     <string name="work_relation_summary">Laburpena</string>
     <string name="work_relation_other">Erlazionatua</string>
     <string name="verse_profile">Profila</string>
-    <string name="verse_profile_signed_out_title">Zure Verse profila</string>
-    <string name="verse_profile_signed_out_summary">Hasi saioa zure liburutegia eta irakurketa aurrerapena gailuen artean sinkronizatzeko, lanak baloratzeko, zerrenda publikoak sortzeko eta beste irakurle batzuk jarraitzeko. Aplikazioa guztiz erabilgarria da konturik gabe ere.</string>
     <string name="verse_sign_in_google">Hasi saioa Google-rekin</string>
-    <string name="verse_sign_in_coming_soon">Saioa laster etorriko da</string>
     <string name="verse_sign_out">Amaitu saioa</string>
     <string name="verse_delete_account">Ezabatu kontua</string>
     <string name="verse_delete_account_confirm">Ezabatu zure Verse kontua eta sinkronizatutako datu guztiak? Hau ezin da desegin. Gailu honetako zure tokiko liburutegiak ukitu gabe jarraituko du.</string>
@@ -654,16 +645,10 @@
     <string name="verse_bio">Bioa</string>
     <string name="verse_edit_profile">Editatu profila</string>
     <string name="verse_change_avatar">Aldatu avatarra</string>
-    <string name="verse_privacy_note">Sinkronizazioak zure liburutegiko sarrerak eta irakurketa/ikustaldi aurrerapena, zure balorazioak eta zerrendak eta zure profila gordetzen ditu. Saioa hasi gabe zauden bitartean ez da ezer igotzen. Zure kontua ezabatzeak dena kentzen du zerbitzaritik.</string>
-    <string name="verse_stats_works">Lanak</string>
-    <string name="verse_stats_completed">Osatuta</string>
     <string name="verse_followers">Jarraitzaleak</string>
     <string name="verse_following">Jarraitzen</string>
     <string name="verse_follow">Jarraitu</string>
     <string name="verse_unfollow">Utzi jarraitzeari</string>
-    <string name="verse_find_people">Aurkitu jendea</string>
-    <string name="verse_username_search_hint">Bilatu erabiltzaile-izenaren arabera</string>
-    <string name="verse_user_not_found">Erabiltzailea ez da aurkitu</string>
     <string name="verse_my_lists">Nire zerrendak</string>
     <string name="verse_no_lists_yet">Oraindik ez dago zerrendarik</string>
     <string name="verse_create_list">Sortu zerrenda</string>
@@ -673,8 +658,6 @@
     <string name="verse_add_to_list">Gehitu zerrendara</string>
     <string name="verse_added_to_list">Zerrendara gehituta</string>
     <string name="verse_ratings">Balorazioak</string>
-    <string name="verse_rate_this">Baloratu lan hau</string>
-    <string name="verse_rating_average">%1$s batez bestekoa %2$d Verse baloraziotatik</string>
     <string name="verse_rating_anilist">AniList batez bestekoa: %s</string>
     <string name="verse_reaction_love">Maite dut</string>
     <string name="verse_reaction_like">Gustatzen zait</string>
@@ -688,37 +671,16 @@
     <string name="verse_sync_failed">Sinkronizazioak huts egin du, berriro saiatuko da</string>
     <string name="verse_generic_error">Zerbait gaizki atera da. Saiatu berriro, mesedez.</string>
     <string name="communityStores.title">Komunitate-dendak</string>
-    <string name="communityStores.settingsSubtitle">Zuk zeuk gaitzen dituzun hirugarrenen biltegi aukerakoak</string>
-    <string name="communityStores.intro">Verse denda seguru eta legalak bakarrik gaituta dator. Beheko komunitate-dendak hirugarrenen biltegiak dira: ez da ezer gehitzen Gaitu sakatu arte, eta Verse-k ez du haien edukia ostatzen edo babesten.</string>
     <string name="communityStores.sectionAnime">Animea</string>
     <string name="communityStores.sectionManga">Manga, manhwa eta manhua</string>
-    <string name="communityStores.enableAll">Gaitu denak</string>
-    <string name="communityStores.enable">Gaitu</string>
-    <string name="communityStores.enabled">Gaituta</string>
     <string name="communityStores.languages">Hizkuntzak: %1$s</string>
     <string name="communityStores.arabicVerified">Arabierazko iturriak ditu</string>
     <string name="communityStores.origin">Jatorria: %1$s</string>
     <string name="communityStores.fingerprint">Sinadura-giltza: %1$s</string>
-    <string name="communityStores.tierSafe">Segurua</string>
-    <string name="communityStores.tierMixed">Nahasia</string>
-    <string name="communityStores.tierMixed18">Nahasia +18</string>
     <string name="communityStores.thirdPartyWarning">Hirugarrenen biltegia, zure aukeraz gehitua. Verse-k ez du haren edukia ostatzen edo babesten.</string>
     <string name="communityStores.selfHostedNote">Norberak ostatua: hau zuk zeuk kudeatzen dituzun zerbitzari eta liburutegi batera konektatzen da. Ez dago katalogo publikorik.</string>
     <string name="communityStores.upgradeNote">Denda honek denda-formatu modernoa erabiltzen du. Haren luzapenak zuzenean instalatu eta exekutatzen dira.</string>
     <string name="communityStores.openMangaRepos">Ireki manga luzapen-dendak</string>
-    <string name="communityStores.enableAllDialogTitle">Gaitu komunitate-denda guztiak?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Honek beheko anime komunitate-denda bakoitza hirugarrenen biltegi gisa gehitzen du, zure aukeraz.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Honek beheko manga komunitate-denda bakoitza hirugarrenen biltegi gisa gehitzen du, zure aukeraz.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Helduentzako (+18) iturriak ezkutuan geratzen dira Arakatu ezarpenetan NSFW iturrien hobespena aktibatu ezean.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse ez da hirugarrenen edukiaren, erabilgarritasunaren edo segurtasunaren erantzule. Edozein denda edozein unetan ken dezakezu.</string>
-    <string name="communityStores.enableAllConfirm">Gaitu denak</string>
-    <string name="communityStores.summaryTitle">Komunitate-dendak</string>
-    <string name="communityStores.summarySuccess">%1$s — gaituta</string>
-    <string name="communityStores.summaryFailed">%1$s — ezin izan da gehitu</string>
-    <string name="communityStores.errorNetwork">Ezin izan da gehitu: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Ezin izan da gehitu: biltegia ezin izan da egiaztatu.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Ezin izan da gehitu: beste biltegi batek sinadura-giltza hau erabiltzen du dagoeneko.</string>
-    <string name="communityStores.errorNeedsUpgrade">Ezin izan da gehitu: denda hau ezin izan da egiaztatu.</string>
     <string name="communityStores.descGeneric">Hirugarrenen luzapen-biltegia.</string>
     <string name="communityStores.descYuzonoAnime">Anime katalogorik handiena, arabierazko iturrien estaldurarik sendoenarekin, ingelesezko eta mundu osoko iturriez gain.</string>
     <string name="communityStores.descSecozzi">Ikusi zure Jellyfin, Stremio edo Torbox liburutegitik. Lehenespenez gaituta dago, zuk zeuk ostatzen duzun media bakarrik zerbitzatzen duelako.</string>
@@ -737,91 +699,39 @@
     <string name="verse_update_now">Eguneratu orain</string>
     <string name="verse_update_later">Geroago</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse-ri buruz</string>
-    <string name="about_verse_disclaimer">Verse zuk gehitzen dituzun iturrietarako irakurle eta erreproduzitzaile bat da. Verse-k ez du eduki multimediarik ostatatzen, gordetzen edo banatzen — zure liburutegia, zure iturriak.</string>
     <string name="browse_clear_filters">Garbitu iragazkiak</string>
-    <string name="browse_empty_results_hint">Hemen ez dago zure iragazkiekin bat datorren ezer. Garbitu itzazu, edo bilatu zure iturri guztietan.</string>
-    <string name="browse_from_source">%1$s-(e)tik</string>
     <string name="browse_genre_all">Genero guztiak</string>
-    <string name="browse_listing_latest">Azkenak</string>
     <string name="browse_listing_popular">Ezagunak</string>
-    <string name="browse_no_sources_message">Verse-k zuk gehitzen dituzun iturrietatik irakurtzen du. Gehitu zure lehen iturria arakatzen hasteko.</string>
-    <string name="browse_no_sources_title">Oraindik iturririk ez</string>
-    <string name="browse_results_count">%1$s emaitza</string>
-    <string name="browse_search_all_sources">Bilatu iturri guztietan</string>
-    <string name="browse_source_error_title">Ezin izan da iturri hau kargatu</string>
     <string name="ext_add_store_and_trust">Gehitu denda eta fidatu</string>
     <string name="ext_add_store_named_and_trust">Gehitu %1$s eta fidatu</string>
     <string name="ext_counts_available">%1$s eskuragarri</string>
     <string name="ext_counts_hidden_content">%1$s eduki-iragazkiak ezkutatuta</string>
     <string name="ext_counts_hidden_language">%1$s hizkuntzagatik ezkutatuta</string>
     <string name="ext_no_stores_message">Oraindik ez da luzapen-dendarik gehitu, beraz ez dago ezer instalatzeko. Gehitu denda bat luzapenak ikusteko.</string>
-    <string name="home_because_section">Irakurri duzulako</string>
-    <string name="home_because_subtitle">AniList metadatuetako gomendioak, zure liburutegian oinarrituta</string>
     <string name="home_because_title">%1$s irakurri duzulako</string>
-    <string name="home_browse_all">Arakatu zure iturri guztiak</string>
     <string name="home_continue_title">Jarraitu</string>
-    <string name="home_customize">Pertsonalizatu Hasiera</string>
     <string name="home_empty_add_sources">Gehitu iturriak</string>
-    <string name="home_empty_browse">Arakatu</string>
-    <string name="home_empty_message">Verse-k zure liburutegia eta zure iturriak erakusten ditu hemen. Gehitu iturriak irakurtzen eta ikusten hasteko.</string>
     <string name="home_empty_title">Zure Verse hutsik dago</string>
     <string name="home_hero_continue">Jarraitu</string>
     <string name="home_hero_details">Xehetasunak</string>
-    <string name="home_hero_read">Irakurri</string>
-    <string name="home_new_chapters_subtitle">Zure liburutegitik, azken 7 egunetan</string>
     <string name="home_new_chapters_title">Kapitulu eta atal berriak</string>
     <string name="home_popular_on_source">Ezaguna %1$s-(e)n</string>
-    <string name="home_popular_section">Ezaguna zure iturrietan</string>
-    <string name="home_popular_source_note">Zuzenean zure iturritik — Verse-k ez du ezer ostatatzen</string>
-    <string name="home_search_hint">Bilatu zure iturrietan</string>
-    <string name="home_section_hidden">Ezkutatuta</string>
-    <string name="home_section_hide">Ezkutatu</string>
-    <string name="home_section_pin">Finkatu goian</string>
-    <string name="home_section_pinned">Finkatuta</string>
-    <string name="home_section_visible">Ikusgai</string>
     <string name="home_see_all">Ikusi dena</string>
-    <string name="home_setup_choose">Aukeratu dendak</string>
-    <string name="home_setup_enable_anime">Gaitu anime-denda guztiak</string>
-    <string name="home_setup_enable_manga">Gaitu manga-denda guztiak</string>
-    <string name="home_setup_message">Verse-k ez du ezer ostatatzen — zuk gehitzen dituzun iturrietatik irakurtzen eta erreproduzitzen du. Gaitu komunitate-dendak zure apalak betetzeko, edo aukeratu zureak.</string>
-    <string name="home_setup_title">Gehitu zure iturriak</string>
-    <string name="home_tier_chip">Edukia: %1$s</string>
-    <string name="home_tier_dialog_message">Verse-k zure eduki-mailarekin bat datozen luzapenak soilik erakusten ditu. Jaistea berehala aplikatzen da; igotzeak berrespena eskatzen du Arakatu ezarpenetan.</string>
-    <string name="home_top_ten_title">Gaurko 10 onenak</string>
-    <string name="home_trending_source_note">Joera-informazioa AniList metadatuetatik — sakatu zure iturrietan aurkitzeko</string>
     <string name="home_trending_title">Joeran orain</string>
     <string name="label_home">Hasiera</string>
-    <string name="library_category_empty">Kategoria honetan oraindik ez dago ezer. Gehitu tituluak Arakatu edo Hasieratik.</string>
-    <string name="library_empty_browse_sources">Gehitu iturriak</string>
-    <string name="library_empty_discover">Ezagutu</string>
-    <string name="library_empty_message">Zure iturrietan gordetzen dituzun tituluak hemen biziko dira — manga, manhwa eta anime elkarrekin.</string>
-    <string name="library_empty_title">Zure liburutegia hutsik dago</string>
     <string name="library_filter_all">Guztiak</string>
-    <string name="library_progress_count">%1$s / %2$s</string>
-    <string name="library_remove_confirmation">Kendu hautatutako tituluak zure liburutegitik? Zure irakurketa-historia gordeko da.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Gorakorra</string>
     <string name="sort_direction_descending">Beherakorra</string>
     <string name="sources_add_extensions">Gehitu luzapenak</string>
     <string name="sources_anime_extensions">Anime luzapenak</string>
-    <string name="sources_anime_stores">Anime luzapen-dendak</string>
-    <string name="sources_community_stores_subtitle">Zuk zeuk gaitzen dituzun hirugarrenen aukerako dendak</string>
     <string name="sources_disable_source">Desgaitu iturria</string>
-    <string name="sources_intro">Verse-k ez du ezer ostatatzen — hemen dagoen guztia zuk gehitzen dituzun iturrietan dator. Instalatu luzapenak, eta gero irakurri eta ikusi haietatik Arakatun.</string>
-    <string name="sources_manage_stores_subtitle">Zure luzapenak instalatzen diren biltegiak</string>
     <string name="sources_manga_extensions">Manga eta manhwa luzapenak</string>
-    <string name="sources_manga_stores">Manga luzapen-dendak</string>
-    <string name="sources_more_subtitle">Zure iturriak, luzapenak eta dendak</string>
-    <string name="sources_my_sources">Nire iturriak</string>
     <string name="sources_none_installed">Oraindik ez dago iturririk instalatuta. Gehitu luzapen bat behean eta haren iturriak berehala agertuko dira hemen.</string>
     <string name="sources_open_source">Ireki iturria</string>
     <string name="sources_search_hint">Bilatu zure iturrietan</string>
-    <string name="sources_stores">Dendak</string>
-    <string name="sources_tier_subtitle">Zein luzapen erakusten diren kontrolatzen du</string>
-    <string name="sources_title">Iturriak eta luzapenak</string>
-    <string name="sources_untrusted_count">%1$s fidagaitz</string>
     <string name="sources_updates_count">%1$s eguneratze</string>
     <string name="store_fetch_failed_title">Ezin izan da denda batzuekin harremanetan jarri</string>
     <string name="store_match_banner_message">Luzapen hauek oraindik gehitu ez duzun denda batek sinatu ditu. Gehitu denda eta fidagarri bihurtuko dira.</string>
@@ -834,6 +744,577 @@
     <string name="updates_filter_yesterday">Atzo</string>
     <string name="work_find_in_sources">Aurkitu zure iturrietan</string>
     <string name="work_franchise_order">Ikusteko / irakurtzeko ordena</string>
-    <string name="work_metadata_source_note">Xehetasunak eta irudi-informazioa AniList metadatuetatik. Verse-k ez du ezer ostatatzen — irakurketa eta ikustea zure iturrietan gertatzen dira.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Ezin izan da hasiera kargatu. Egiaztatu konexioa eta saiatu berriro.</string>
+    <string name="verse_home_featured_page">Nabarmendua %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">Aurkitu</string>
+    <string name="verse_discover_trending">Joera orain</string>
+    <string name="verse_discover_no_sources">Gehitu iturri bat irakurtzen eta ikusten hasteko.</string>
+    <string name="verse_discover_no_results">Ezer ez dator bat zure iragazkiekin.</string>
+    <string name="verse_discover_search_prompt">Bilatu animea, manga eta manhwa zure iturrietan.</string>
+    <string name="verse_discover_no_match">Ez dago emaitzarik \"%1$s\"-rentzat.</string>
+    <string name="verse_discover_search_no_sources">Gehitu lehenik iturri bat, gero bilatu hemen.</string>
+    <string name="verse_discover_clear_search">Garbitu bilaketa</string>
+    <string name="verse_discover_trending_error">Joerak ezin izan dira kargatu orain.</string>
+
+    
+    <string name="verse_work_about">Honi buruz</string>
+    <string name="verse_work_read_more">Gehiago irakurri</string>
+    <string name="verse_work_read_less">Gutxiago irakurri</string>
+    <string name="verse_work_no_description">Oraindik ez dago deskribapenik.</string>
+    <string name="verse_work_details">Xehetasunak</string>
+    <string name="verse_work_more">Gehiago</string>
+    <string name="verse_work_load_error">Ezin izan dira izenburu honen xehetasun gehiago kargatu.</string>
+    <string name="verse_work_start_reading">Irakurtzen hasi</string>
+    <string name="verse_work_continue_reading">Jarraitu · %1$s kapitulua</string>
+    <string name="verse_work_read_from_start">Hasieratik irakurri</string>
+    <string name="verse_work_start_watching">Ikusten hasi</string>
+    <string name="verse_work_continue_watching">Jarraitu · %1$s atala</string>
+    <string name="verse_work_continue_watching_plain">Ikusten jarraitu</string>
+    <string name="verse_work_watch_from_start">Hasieratik ikusi</string>
+    <string name="verse_work_tracking">Jarraipena</string>
+    <string name="verse_work_copy_link">Esteka kopiatu</string>
+    <string name="verse_work_source_settings">Iturriaren ezarpenak</string>
+    <string name="verse_work_sort_newest">Berrienak lehenik</string>
+    <string name="verse_work_sort_oldest">Zaharrenak lehenik</string>
+    <string name="verse_work_no_chapters">Oraindik ez dago kapitulurik.</string>
+    <string name="verse_work_no_episodes">Oraindik ez dago atalik.</string>
+    <string name="verse_work_no_seasons">Oraindik ez dago denboraldirik.</string>
+    <string name="verse_work_read_state">Irakurrita</string>
+    <string name="verse_work_watched_state">Ikusita</string>
+    <string name="verse_work_next">Hurrengoa</string>
+    <string name="verse_work_downloaded">Deskargatuta</string>
+    <string name="verse_work_downloading">Deskargatzen</string>
+    <string name="verse_work_sign_in">Hasi saioa</string>
+    <string name="verse_work_sign_in_prompt">Hasi saioa izenburu hau baloratzeko eta zure zerrendetan gordetzeko.</string>
+    <string name="verse_work_your_rating">Zure balorazioa</string>
+    <string name="verse_work_your_reaction">Zure erreakzioa</string>
+    <string name="verse_work_be_first">Izan zaitez izenburu hau baloratzen lehena.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d balorazio</string>
+    <string name="verse_work_average_rating">Batez besteko balorazioa</string>
+    <string name="verse_work_find_hint">Bilatu izenburu hau zure iturrietan.</string>
+    <string name="verse_work_also_known_as">Beste izen bat</string>
+    <string name="verse_work_format">Formatua</string>
+    <string name="verse_work_year">Urtea</string>
+    <string name="verse_work_next_update">Hurrengo eguneraketa</string>
+    <string name="verse_work_related_on_source">Iturri honetan erlazionatuak</string>
+    <string name="verse_work_type">Mota</string>
+    <string name="verse_work_source">Iturria</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Oraindik ez dago ezer zerrenda honetan.</string>
+    <string name="verse_library_category_main">Nagusia</string>
+    <string name="verse_library_clear_search">Garbitu bilaketa</string>
+    <string name="verse_library_discover_titles">Aurkitu izenburuak</string>
+    <string name="verse_library_done">Eginda</string>
+    <string name="verse_library_empty_sentence">Gordetzen dituzun izenburuak hemen biziko dira.</string>
+    <string name="verse_library_more_options">Aukera gehiago</string>
+    <string name="verse_library_no_results_sentence">Ezer ez dator bat zure bilaketarekin.</string>
+    <string name="verse_library_random_title">Ireki ausazko izenburu bat</string>
+    <string name="verse_library_remove">Kendu</string>
+    <string name="verse_library_search_hint">Bilatu zure liburutegian</string>
+    <string name="verse_library_selected_count">%1$s hautatuta</string>
+    <string name="verse_profile_about_anilist_credit">Izenburuen xehetasunak eta ilustrazioen informazioa AniList-etik datoz.</string>
+    <string name="verse_profile_account">Kontua</string>
+    <string name="verse_profile_following_empty">Irakurleak jarraitzen dituzunean, hemen agertuko dira.</string>
+    <string name="verse_profile_following_title">Jarraitzen dituzun pertsonak</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Zure datuak</string>
+    <string name="verse_profile_group_your_app">Zure aplikazioa</string>
+    <string name="verse_profile_no_followers_sentence">Oraindik ez dago jarraitzailerik.</string>
+    <string name="verse_profile_no_following_sentence">Oraindik ez duzu inor jarraitzen.</string>
+    <string name="verse_profile_no_lists_sentence">Oraindik ez duzu zerrendarik.</string>
+    <string name="verse_profile_replay_tour">Errepikatu bisita gidatua</string>
+    <string name="verse_profile_retry">Saiatu berriro</string>
+    <string name="verse_profile_sign_in_sentence">Hasi saioa zure liburutegia sinkronizatzeko eta irakurleak jarraitzeko.</string>
+    <string name="verse_profile_sources">Iturriak</string>
+    <string name="verse_profile_stats_chapters">Irakurritako kapituluak</string>
+    <string name="verse_profile_stats_episodes">Ikusitako atalak</string>
+    <string name="verse_profile_stats_titles">Jarraitutako izenburuak</string>
+    <string name="verse_profile_updates">Eguneraketak</string>
+    <string name="verse_profile_user_not_found_sentence">Ezin izan dugu irakurle hau aurkitu.</string>
+    <string name="verse_profile_group_help">Laguntza eta buruz</string>
+    <string name="verse_profile_advanced">Aurreratua</string>
+    <string name="verse_profile_advanced_subtitle">Irakurgailua, erreproduzitzailea eta gehiago</string>
+    <string name="verse_profile_content_tier_message">18+ ezkutatzeak 18+ tituluak eta helduentzako iturriak ezkutatzen ditu. Iturri mistoak ikusgai geratzen dira. Dena erakusteak gailuaren berrespena eskatzen du.</string>
+
+    
+    <string name="verse_first_run_title">Aukeratu zure hizkuntza</string>
+    <string name="verse_first_run_subtitle">Geroago alda dezakezu Ezarpenetan.</string>
+    <string name="verse_first_run_continue">Jarraitu</string>
+    <string name="verse_tour_home">Hau da zure hasiera. Izenburu berri eta ezagunak hemen agertzen dira.</string>
+    <string name="verse_tour_browse">Aurkitu animea, manga eta manhwa hemen.</string>
+    <string name="verse_tour_library">Jarraitzen duzun guztia hemen dago.</string>
+    <string name="verse_tour_done_title">Prest zaude!</string>
+    <string name="verse_tour_done">Gozatu Verse. Hasi zure iturriak deskargatzen.</string>
+    <string name="verse_tour_next">Hurrengoa</string>
+    <string name="verse_tour_skip">Saltatu bisita</string>
+    <string name="verse_tour_finish">Lortu iturriak</string>
+    <string name="verse_download_all_sources">Deskargatu iturri guztiak</string>
+    <string name="verse_download_all_subtitle">Iturriak ukitu batekin gehitzen ditu. Zureak behean ere aukera ditzakezu.</string>
+    <string name="verse_downloading_sources">Iturriak deskargatzen…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Egina. %1$d iturri instalatuta.</string>
+    <string name="verse_download_done_failures">%1$d instalatuta, %2$d ezin izan dira instalatu. Saiatu berriro behean.</string>
+    <string name="verse_source_install">Instalatu</string>
+    <string name="verse_source_installing">Instalatzen…</string>
+    <string name="verse_source_installed">Instalatuta</string>
+    <string name="verse_details">Xehetasunak</string>
+    <string name="verse_hide_details">Ezkutatu xehetasunak</string>
+    <string name="verse_stores_intro_short">Aukeratu denda bat haren iturriak gehitzeko.</string>
+    <string name="verse_store_short_yuzono">Animea arabieraz, ingelesez eta gehiago</string>
+    <string name="verse_store_short_secozzi">Zure Jellyfin edo Stremio liburutegia</string>
+    <string name="verse_store_short_salmanbappi">Anime iturriak hizkuntza askotan</string>
+    <string name="verse_store_short_project_nox">Anime iturri gehiago</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime-ren babeskopia</string>
+    <string name="verse_store_short_keiyoushi">Manga eta manhwa hizkuntza askotan</string>
+    <string name="verse_store_short_bilalmesk">Manga eta manhwa arabieraz eta ingelesez</string>
+    <string name="verse_store_short_kavita">Zure Kavita zerbitzaria</string>
+    <string name="verse_store_short_mhrepo">Manga iturriak hizkuntza askotan</string>
+    <string name="verse_store_short_nyora">Manga iturri gehiago</string>
+    <string name="verse_store_short_generic">Iturriak zure liburutegirako</string>
+    <string name="verse_sources_all_installed">Iturri guztiak instalatuta daude.</string>
+    <string name="verse_store_install_failed">Ezin izan da instalatu. Sakatu berriro saiatzeko.</string>
+    <string name="verse_sources_title">Iturriak</string>
+    <string name="verse_sources_preparing">Prestatzen…</string>
+    <string name="verse_sources_choose_extensions">Hautatu luzapenak</string>
+    <string name="verse_sources_installed_count">%2$d-tik %1$d instalatuta</string>
+    <string name="verse_sources_load_failed">Ezin izan dira iturriak kargatu. Egiaztatu konexioa eta saiatu berriro.</string>
+    <string name="verse_tour_start_reading">Hasi irakurtzen</string>
+    <string name="verse_tour_step_progress">%2$d-tik %1$d</string>
+    <string name="verse_guide_title">Hasiera</string>
+    <string name="verse_guide_subtitle">Aukerako urrats batzuk. Dena alda dezakezu geroago Ezarpenetan.</string>
+
+    
+    <string name="verse_home_empty_message">Gehitu iturri bat eta zure istorioak hemen agertuko dira.</string>
+    <string name="verse_home_progress_chapters">%1$s / %2$s kapitulu</string>
+    <string name="verse_home_progress_episodes">%1$s / %2$s atal</string>
+    <string name="verse_discover_sources">Iturriak</string>
+    <string name="verse_discover_no_genre_in_source">Oraindik ez dago %1$s titulurik %2$s(e)n.</string>
+    <string name="verse_discover_section_empty">Oraindik ez dago ezer hemen.</string>
+    <string name="verse_discover_nothing_loaded">Orain ezin izan da ezer kargatu.</string>
+    <string name="verse_discover_offline_banner">Ezer ez da kargatu. Egiaztatu konexioa eta saiatu berriro.</string>
+    <string name="verse_discover_see_all_trending">Ikusi joera guztiak</string>
+    <string name="verse_discover_show_less">Erakutsi gutxiago</string>
+    <string name="verse_discover_more_sources">Iturri gehiago</string>
+    <string name="verse_discover_sources_off">Zure iturriak itzalita daude. Piztu bat bere tituluak hemen ikusteko.</string>
+    <string name="verse_discover_open_sources">Ireki iturriak</string>
+    <string name="verse_discover_source_load_error">%1$s ezin izan da kargatu orain.</string>
+    <string name="verse_discover_search_unreachable">Bilaketak ezin izan ditu zure iturriak atzitu.</string>
+    <string name="verse_discover_search_empty_sources">Ez dago emaitzarik beste %1$d iturritan.</string>
+    <string name="verse_discover_found_in">%1$s(e)n aurkitu da — irekitzen…</string>
+    <string name="verse_discover_popular_searches">Bilaketa ezagunak</string>
+    <string name="verse_discover_catalogue_error">Iturri hau ezin izan da kargatu orain.</string>
+    <string name="verse_discover_catalogue_empty">Oraindik ez dago ezer hemen.</string>
+    <string name="verse_discover_in_library">Liburutegian</string>
+    <string name="verse_discover_search_sources_off">Zure iturriak itzalita daude. Piztu bat eta bilatu hemen.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Eskuratu zure iturriak</string>
+    <string name="verse_download_all_subtitle_count">%1$d iturri gehitzen ditu %2$d dendatatik. Zureak ere aukera ditzakezu behean.</string>
+    <string name="verse_sources_adding_stores">Dendak gehitzen… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Hemen ezer ez dator bat zure eduki-ezarpenarekin.</string>
+    <string name="verse_store_change_content_setting">Aldatu eduki-ezarpena</string>
+    <string name="verse_store_load_failed">Ezin izan da denda hau kargatu.</string>
+    <string name="verse_store_loading">Iturriak kargatzen…</string>
+    <string name="verse_store_set_up">Konfiguratu</string>
+    <string name="verse_store_self_hosted_hint">Ireki goiko Zure iturriak ataletik zure zerbitzariaren helbidea sartzeko.</string>
+    <string name="verse_stores_self_hosted_title">Zure zerbitzaria</string>
+    <string name="verse_stores_self_hosted_intro">Hauek zuk zeuk kudeatzen duzun zerbitzari batera konektatzen dira. Ez dira Deskargatu guztiak atalaren parte.</string>
+    <string name="verse_store_backup_copy">Babeskopia</string>
+    <string name="verse_tier_safe">Segurua</string>
+    <string name="verse_tier_mixed">Nahasia</string>
+    <string name="verse_tier_some_18plus">Batzuk 18+</string>
+    <string name="verse_store_error_plain">Ezin izan da denda honetara iritsi. Egiaztatu konexioa eta saiatu berriro.</string>
+    <string name="verse_store_error_detail">Errorearen xehetasuna: %1$s</string>
+    <string name="verse_sources_no_search_results">Iturririk ez dator bat «%1$s»-ekin.</string>
+    <string name="verse_sources_clear_search">Garbitu bilaketa</string>
+    <string name="verse_sources_untrusted_plain">%1$d zure baimenaren zain daude</string>
+
+    
+    <string name="verse_work_clear_filters">Garbitu iragazkiak</string>
+    <string name="verse_work_continue_reading_plain">Jarraitu irakurtzen</string>
+    <string name="verse_work_continue_season">Jarraitu · %1$s denboraldia</string>
+    <string name="verse_work_filtered_empty_chapters">Zure iragazkiek kapitulu guztiak ezkutatzen dituzte.</string>
+    <string name="verse_work_filtered_empty_episodes">Zure iragazkiek atal guztiak ezkutatzen dituzte.</string>
+    <string name="verse_work_filtered_empty_seasons">Zure iragazkiek denboraldi guztiak ezkutatzen dituzte.</string>
+    <string name="verse_work_find_other_sources">Bilatu beste iturri batzuetan</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Eleberri arina</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Filma</string>
+    <string name="verse_work_format_music">Musika</string>
+    <string name="verse_work_format_novel">Eleberria</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Istorio bakarra</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Berezia</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV laburra</string>
+    <string name="verse_work_list_failed">Ezin izan da hau zerrendara gehitu. Saiatu berriro.</string>
+    <string name="verse_work_list_visibility">Nork ikus dezake zerrenda hau?</string>
+    <string name="verse_work_migrate_plain">Mugitu beste iturri batera</string>
+    <string name="verse_work_missing_items">%1$d zenbaki falta dira zerrenda honetan.</string>
+    <string name="verse_work_open_anilist">Ireki AniListen</string>
+    <string name="verse_work_open_season">Ireki %1$s denboraldia</string>
+    <string name="verse_work_open_source_page">Ireki iturriaren orria</string>
+    <string name="verse_work_rating_failed">Ezin izan da zure balorazioa gorde. Saiatu berriro.</string>
+    <string name="verse_work_ratings_count">%1$d balorazio</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Kendu liburutegitik</string>
+    <string name="verse_work_role_background">Atzeko planoa</string>
+    <string name="verse_work_role_main">Nagusia</string>
+    <string name="verse_work_role_supporting">Bigarren mailakoa</string>
+    <string name="verse_work_select_hint">Sakatu luze elementu bat hautatzeko.</string>
+    <string name="verse_work_showing_of">%1$d / %2$d erakusten</string>
+    <string name="verse_work_sort_alpha">Alfabetikoki</string>
+    <string name="verse_work_sort_az">Atik Zra</string>
+    <string name="verse_work_sort_date">Dataren arabera</string>
+    <string name="verse_work_sort_number">Zenbakiaren arabera</string>
+    <string name="verse_work_sort_source">Iturriaren ordena</string>
+    <string name="verse_work_sort_za">Ztik Ara</string>
+    <string name="verse_work_update_interval_plain">Eguneraketak egiaztatzeko tartea</string>
+    <string name="verse_work_verse_average">Verse batez bestekoa</string>
+    <string name="verse_work_view_cover">Ikusi azala</string>
+    <string name="verse_work_you_are_here">Hemen zaude</string>
+    <string name="verse_library_action_move">Mugitu</string>
+    <string name="verse_library_action_read">Irakurrita</string>
+    <string name="verse_library_action_unread">Irakurri gabe</string>
+    <string name="verse_library_continue">Jarraitu</string>
+    <string name="verse_library_error_sentence">Zerbait gaizki joan da zure liburutegia kargatzean.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Kendu %1$s izenburu zure liburutegitik? Zure irakurketa-historia gordeko da.</string>
+    <string name="verse_library_remove_confirm_one">Kendu izenburu 1 zure liburutegitik? Zure irakurketa-historia gordeko da.</string>
+    <string name="verse_library_retry">Saiatu berriro</string>
+    <string name="verse_library_select_titles">Hautatu izenburuak</string>
+    <string name="verse_library_show_all">Erakutsi dena</string>
+    <string name="verse_library_type_empty_sentence">Oraindik ez dago mota honetako izenbururik.</string>
+    <string name="verse_profile_advanced_title">Ezarpen aurreratuak</string>
+    <string name="verse_profile_back">Atzera</string>
+    <string name="verse_profile_backup_storage">Babeskopia eta biltegiratzea</string>
+    <string name="verse_profile_copy_debug">Kopiatu arazketa-informazioa</string>
+    <string name="verse_profile_creating_list">Zerrenda sortzen…</string>
+    <string name="verse_profile_deleting_account">Kontua ezabatzen…</string>
+    <string name="verse_profile_downloads_subtitle">Gordetako kapituluak eta atalak</string>
+    <string name="verse_profile_follow_failed">Ezin izan da jarraipena eguneratu. Saiatu berriro.</string>
+    <string name="verse_profile_go_to_sign_in">Joan saioa hastera</string>
+    <string name="verse_profile_list_empty_sentence">Zerrenda hau hutsik dago.</string>
+    <string name="verse_profile_list_error_sentence">Zerbait gaizki joan da zerrenda hau kargatzean.</string>
+    <string name="verse_profile_load_error_sentence">Zerbait gaizki joan da irakurle hau kargatzean.</string>
+    <string name="verse_profile_not_synced_yet">Oraindik sinkronizatu gabe</string>
+    <string name="verse_profile_open_profile">Ireki profila</string>
+    <string name="verse_profile_open_reader">Ireki irakurle bat erabiltzaile-izenaren bidez</string>
+    <string name="verse_profile_saving">Gordetzen…</string>
+    <string name="verse_profile_sign_out_confirm">Verse-tik saioa itxi? Gailu honetako zure liburutegia gordeko da.</string>
+    <string name="verse_profile_signing_in">Saioa hasten…</string>
+    <string name="verse_profile_unnamed_reader">Verse irakurlea</string>
+    <string name="verse_profile_uploading_avatar">Argazkia igotzen…</string>
+
+    
+    <string name="verse_tier_lock_needed">Ezarri lehenik gailuaren pantaila-blokeoa edukiaren maila igotzeko.</string>
+
+    
+    <string name="verse_home_hero_view">Ikusi</string>
+    <string name="verse_home_top_ten_trending">Joerako top 10</string>
+    <string name="verse_home_search_hint">Bilatu istorioak</string>
+    <string name="verse_home_offline_note">Lineaz kanpo zaude. Zure liburutegia erakusten ari da.</string>
+
+    
+    <string name="verse_discover_filters">Iragazkiak</string>
+    <string name="verse_discover_more_genres">Genero gehiago</string>
+    <string name="verse_discover_genres">Generoak</string>
+    <string name="verse_discover_website">Webgunea</string>
+    <string name="verse_discover_languages">Hizkuntzak</string>
+    <string name="verse_discover_search_partial">Ezin izan da iturri batzuetara iritsi. Erantzun dutenak erakusten dira.</string>
+    <string name="verse_discover_search_partial_empty">Ezin izan da iturri batzuetara iritsi, eta gainerakoek ez dute ezer aurkitu \"%1$s\"rako.</string>
+
+    
+    <string name="verse_your_sources">Zure iturriak</string>
+    <string name="verse_sources_see_stores">Ikusi beheko dendak</string>
+    <string name="verse_sources_setup_needed">Zure edukiaren ezarpenak iturri guztiak ezkutatzen ditu. Aldatu iturriak lortzeko.</string>
+    <string name="verse_download_stopped">Geldituta. %1$d iturri instalatuta.</string>
+    <string name="verse_source_queued">Ilaran</string>
+    <string name="verse_source_hidden_by_tier">Instalatuta — zure edukiaren ezarpenak ezkutatuta</string>
+    <string name="verse_language_no_match">Hizkuntzarik ez dator bat «%1$s»-rekin.</string>
+    <string name="verse_tour_sources_hint">Botoi honek zure iturriak lortzen ditu. Bisitaren ondoren, sakatu — edo aukeratu zureak behean.</string>
+    <string name="verse_store_search_hint">Bilatu luzapenak</string>
+    <string name="verse_store_no_extension_match">Luzapenik ez dator bat «%1$s»-rekin.</string>
+
+    
+    <string name="verse_theme_sentence">Aukeratu Verse nola ikusiko den. Berehala aldatzen da.</string>
+    <string name="verse_theme_system_subtitle">Jarrai telefonoa</string>
+    <string name="verse_theme_light_subtitle">Atzeko plano argia</string>
+    <string name="verse_theme_dark_subtitle">Atzeko plano urdin iluna</string>
+    <string name="verse_downloads_used">deskargetan erabilia</string>
+    <string name="verse_downloads_see_titles">Ikusi deskargatutako tituluak</string>
+    <string name="verse_downloads_wifi_only">Deskargatu Wi-Fiarekin bakarrik</string>
+    <string name="verse_downloads_wifi_only_subtitle">Aurrez datu mugikorrak</string>
+    <string name="verse_downloads_location">Deskargen kokapena</string>
+    <string name="verse_downloads_delete_all">Ezabatu deskarga guztiak</string>
+    <string name="verse_downloads_delete_all_subtitle">Askatu lekua telefono honetan</string>
+    <string name="verse_downloads_delete_confirm">Deskargatutako kapitulu eta atal guztiak ezabatuko dira. Zure liburutegia geratuko da.</string>
+    <string name="verse_downloads_deleted">Deskargak ezabatuta</string>
+    <string name="verse_downloads_delete_failed">Ezin izan dira deskargak ezabatu. Saiatu berriro.</string>
+    <string name="verse_downloads_deleting">Deskargak ezabatzen…</string>
+    <string name="verse_copied">Kopiatuta</string>
+    <string name="verse_language_search_hint">Bilatu hizkuntzak</string>
+    <string name="verse_language_clear_search">Garbitu bilaketa</string>
+    <string name="verse_language_no_results">Ez dago zure bilaketarekin bat datorren hizkuntzarik.</string>
+    <string name="verse_library_filter">Iragazkia</string>
+    <string name="verse_library_select">Hautatu</string>
+    <string name="verse_library_selected_hidden">%1$s hautatuta eta iragazkiak ezkutatuta</string>
+    <string name="verse_library_undo">Desegin</string>
+    <string name="verse_library_action_failed">Ez du funtzionatu. Saiatu berriro.</string>
+    <string name="verse_library_category_gone">Zerrenda hau ez dago eskuragarri.</string>
+    <string name="verse_library_identifying">Identifikatzen…</string>
+    <string name="verse_library_identify_failed">Titulu batzuk ezin izan dira identifikatu.</string>
+    <string name="verse_library_lists_title">Zerrendak</string>
+    <string name="verse_library_lists_showing">%1$s erakusten %2$s zerrendatik</string>
+    <string name="verse_library_list_hidden">Ezkutatuta</string>
+    <string name="verse_library_list_show">Erakutsi</string>
+    <string name="verse_library_new_list_hint">Zerrenda berriaren izena</string>
+    <string name="verse_library_create_list">Sortu</string>
+    <string name="verse_library_unread_count">%1$s irakurri gabe</string>
+    <string name="verse_list_add_titles">Gehitu tituluak</string>
+    <string name="verse_list_add_failed">Ezin izan da titulu hori gehitu. Saiatu berriro.</string>
+    <string name="verse_list_not_found">Zerrenda hau ez dago eskuragarri.</string>
+    <string name="verse_list_no_candidates">Liburutegian gordetzen dituzun tituluak hemen agertuko dira.</string>
+    <string name="verse_list_already_added">Dagoeneko zerrenda honetan</string>
+    <string name="verse_profile_last_synced">Azken sinkronizazioa: %1$s</string>
+    <string name="verse_username_label">Erabiltzaile-izena</string>
+    <string name="verse_advanced_appearance_subtitle">Kolore-gai eta pantaila-aukera guztiak</string>
+    <string name="verse_advanced_downloads_subtitle">Abiadura, formatuak eta deskarga automatikoak</string>
+    <string name="verse_advanced_library_subtitle">Ordenatzea, kategoriak eta eguneratzeak</string>
+    <string name="verse_advanced_reader_subtitle">Orrialdeak, norabidea eta irakurketa-erosotasuna</string>
+    <string name="verse_advanced_player_subtitle">Erreprodukzioa, azpitituluak eta keinuak</string>
+    <string name="verse_advanced_tracking_subtitle">Konektatu jarraipen-zerbitzuak</string>
+    <string name="verse_advanced_browse_subtitle">Iturrien eta luzapenen portaera</string>
+    <string name="verse_advanced_security_subtitle">Blokeatu aplikazioa eta babestu sarbidea</string>
+    <string name="verse_advanced_advanced_subtitle">Aukera teknikoak adituentzat</string>
+
+    
+    <string name="verse_work_airing_in">%1$s barru emitituko da</string>
+    <string name="verse_work_chapter_fallback">Kapitulua</string>
+    <string name="verse_work_delete_chapters_count">%1$d kapitulu ezabatu?</string>
+    <string name="verse_work_delete_episodes_count">%1$d atal ezabatu?</string>
+    <string name="verse_work_episode_fallback">Atala</string>
+    <string name="verse_work_filter_any">Edozein</string>
+    <string name="verse_work_filter_exclude">Baztertu</string>
+    <string name="verse_work_filter_include">Sartu</string>
+    <string name="verse_work_no_extra_info">Ez dago informazio gehigarririk obra honetarako.</string>
+    <string name="verse_work_ratings_unavailable">Balorazioak ez daude eskuragarri izenburu honetarako.</string>
+    <string name="verse_work_scanlator_hidden">Ezkutatuta</string>
+    <string name="verse_work_scanlator_hidden_chapters">Zure scanlator iragazkiak kapitulu guztiak ezkutatzen ditu.</string>
+    <string name="verse_work_scanlator_shown">Ikusgai</string>
+    <string name="verse_work_selected_count">%1$d hautatuta</string>
+    <string name="verse_work_show_badges">Erakutsi bereizgarriak</string>
+    <string name="verse_work_show_titles">Erakutsi izenburuak</string>
+    <string name="verse_work_tap_again_remove">Sakatu berriro zure balorazioa kentzeko.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">Iturri 1 ezkutatuta dago zure edukiaren ezarpenagatik</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d iturri ezkutatuta daude zure edukiaren ezarpenagatik</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Erakutsi denak</string>
+    <string name="verse_work_scanlator_hide_all">Ezkutatu denak</string>
+
+    
+    <string name="verse_genre_dementia">Dementzia</string>
+    <string name="verse_genre_demons">Deabruak</string>
+    <string name="verse_genre_game">Jokoa</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Historikoa</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magia</string>
+    <string name="verse_genre_martial_arts">Arte martzialak</string>
+    <string name="verse_genre_military">Militarra</string>
+    <string name="verse_genre_parody">Parodia</string>
+    <string name="verse_genre_police">Polizia</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Eskola-bizitza</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Espazioa</string>
+    <string name="verse_genre_super_power">Superboterea</string>
+    <string name="verse_genre_vampire">Banpiroa</string>
+    <string name="verse_search_genre_by_name">Izenaren arabera bilatua</string>
+    <string name="verse_search_genre_chip">Generoa: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Gorde zure liburutegiaren eta ezarpenen kopia bat, edo berreskuratu bat.</string>
+    <string name="verse_backup_now">Egin babeskopia orain</string>
+    <string name="verse_backup_started">Babeskopia hasi da</string>
+    <string name="verse_backup_last">Azken babeskopia: %1$s</string>
+    <string name="verse_backup_never">Telefono honetan ez dago oraindik babeskopiarik.</string>
+    <string name="verse_advanced_data_subtitle">Babeskopia-egutegia, cachea eta liburutegiaren esportazioa</string>
+    <string name="verse_downloads_delete_partial">Deskarga batzuk ezin izan dira ezabatu. %1$s telefonoan dago oraindik.</string>
+    <string name="verse_downloads_location_app_folder">Verse aplikazioaren karpeta</string>
+    <string name="verse_library_identify_failed_soft">Ezin izan da identifikatu — ukitu berriro saiatzeko</string>
+    <string name="verse_profile_sign_in_unavailable">Saioa hastea ez dago oraindik eskuragarri bertsio honetan. Gainerako guztiak konturik gabe funtzionatzen du.</string>
+    <string name="verse_theme_colors_on">Verse koloreak aktibatuta daude</string>
+    <string name="verse_theme_colors_off">Beste kolore batzuk aktibatuta daude. Aukeratu Argia, Iluna edo Sistema Verse koloreak erabiltzeko.</string>
+    <string name="verse_list_candidates_loading">Zure izenburuak kargatzen…</string>
+    <string name="verse_list_candidates_failed">Ezin izan dira zure izenburuak kargatu.</string>
+
+    
+    <string name="verse_sources_all_off">Zure iturriak itzalita daude. Berriro piztu ditzakezu Extensions-en.</string>
+    <string name="verse_sources_manage_extensions">Kudeatu Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Bilatu izenburu hau</string>
+    <string name="verse_manual_match_explain">Ezin izan dugu izenburu hau automatikoki parekatu. Aukeratu zuzena:</string>
+    <string name="verse_manual_match_none">Horietako bat ere ez</string>
+    <string name="verse_manual_match_no_results">Ez dugu ezer aurkitu izenburu honetarako.</string>
+    <string name="verse_manual_match_failed">Ezin izan dira parekatzeak kargatu. Egiaztatu konexioa eta saiatu berriro.</string>
+    <string name="verse_manual_match_searching">Bilatzen…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Idatzi izenburua ingelesez edo romajiz</string>
+    <string name="verse_manual_match_search_action">Bilatu</string>
+
+    
+    <string name="verse_restore_sentence">Honek zure liburutegia, zerrendak eta ezarpenak berreskuratzen ditu aukeratu duzun babeskopia-fitxategitik. Telefono honetan orain dagoena fitxategiko edukiarekin ordezkatuko da.</string>
+    <string name="verse_restore_chosen_file">Aukeratu duzun fitxategia: %1$s</string>
+    <string name="verse_restore_unnamed_file">Babeskopia-fitxategia</string>
+    <string name="verse_restore_checking">Fitxategi hau egiaztatzen…</string>
+    <string name="verse_restore_working">Zure babeskopia berreskuratzen… Honek denbora har dezake. Pantaila honetatik irten zaitezke: Verse-k jakinaraziko dizu amaitzean.</string>
+    <string name="verse_restore_done">Zure liburutegia itzuli da. Ezarpenak fitxategiarekin bat datoz, zure edukien ezarpena izan ezik — leheneratze batek ez du inoiz igotzen.</string>
+    <string name="verse_restore_failed">Berreskuratzea ez da amaitu. Egiaztatu zure liburutegia eta saiatu berriro, edo aukeratu beste babeskopia-fitxategi bat.</string>
+    <string name="verse_restore_invalid_file">Fitxategi hau ezin izan da Verse babeskopia gisa irakurri. Aukeratu Verse-k sortutako babeskopia-fitxategi bat eta saiatu berriro.</string>
+    <string name="verse_restore_missing_note">Babeskopia honetako gauza batzuek telefono honetan oraindik prest ez dauden iturriak edo kontuak behar dituzte. Berreskura dezakezu hala ere; zati horiek baliteke ez irekitzea gehitu arte.</string>
+    <string name="verse_restore_pick_other">Aukeratu beste fitxategi bat</string>
+    <string name="verse_downloads_location_loading">Egiaztatzen…</string>
+    <string name="verse_library_list_will_show">Eginda sakatzean erakutsiko da</string>
+    <string name="verse_library_list_keep_hidden">Mantendu ezkutuan</string>
+    <string name="verse_library_removed_count">%1$d izenburu kendu dira zure liburutegitik</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Garbitu generoa</string>
+    <string name="verse_discover_sources_tier_hidden">Zure eduki-ezarpenak zure iturriak ezkutatzen ditu. Aldatu ezarpena hemen ikusteko.</string>
+    <string name="verse_discover_change_content_setting">Aldatu eduki-ezarpena</string>
+    <string name="verse_discover_sources_language_hidden">Zure hizkuntza-ezarpenak zure iturriak ezkutatzen ditu. Aktibatu hizkuntza bat Iturrietan hemen ikusteko.</string>
+
+    
+    <string name="verse_restore_waiting">Beste leheneratze bat amaitzen ari da lehenik. Zurea bere kabuz hasiko da. Pantaila honetatik irten zaitezke: Versek hasiko du zure ordez.</string>
+    <string name="verse_restore_background">Atzeko planoan leheneratzen ari da oraindik. Joan zaitezke — amaitzean zure liburutegia eguneratuko da.</string>
+    <string name="verse_library_selected_list_a11y">%1$s zerrenda hautatuta. Sakatu zerrenda nagusia erakusteko.</string>
+    <string name="verse_library_titles_in_list">%1$s titulu zerrenda honetan</string>
+    <string name="verse_library_titles_in_list_one">1 titulu zerrenda honetan</string>
+    <string name="verse_library_titles_all_lists">%1$s titulu zerrenda guztietan</string>
+    <string name="verse_library_titles_all_lists_one">1 titulu zerrenda guztietan</string>
+
+    
+    <string name="verse_home_badge_unread">Irakurri gabeko kapituluak eta atalak ikus ditzakezun iturrietan: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Gordetzen…</string>
+    <string name="verse_manual_match_confirm_failed">Ezin izan da bat-etortze hau gorde. Egiaztatu konexioa eta saiatu berriro.</string>
+
+    
+    <string name="verse_download_nothing_new">Ez dago ezer berririk deskargatzeko.</string>
+    <string name="verse_sources_extensions_off">Instalatutako iturriak itzalita daude. Piztu berriro Extensions atalean.</string>
+    <string name="verse_sources_only_local">Oraingoz, zure tokiko fitxategiak bakarrik.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Zure edukiaren ezarpenak iturri hau ezkutatzen du. Aldatu hemen haren izenburuak ikusteko.</string>
+    <string name="verse_discover_trending_tier_hidden">Zure edukiaren ezarpenak joerako izenburuak ezkutatzen ditu. Aldatu hemen ikusteko.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Egina. %1$d iturri instalatuta. %2$d zure edukiaren ezarpenagatik saltatu dira.</string>
+    <string name="verse_download_done_skipped_failures">%2$d zure edukiaren ezarpenagatik saltatu dira. %1$d instalatuta, %3$d ezin izan dira instalatu. Saiatu berriro behean.</string>
+    <string name="verse_download_stopped_skipped">Geldituta. %1$d iturri instalatuta. %2$d zure edukiaren ezarpenagatik saltatu dira.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Une honetan ez dago %1$s izenburu ezagunik.</string>
+    <string name="verse_search_locals_only_tier_hidden">Une honetan zure fitxategi lokalak bakarrik bila daitezke. Gainerako iturriak zure edukiaren ezarpenak ezkutatzen ditu.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Zure edukiaren ezarpenak izenburu hau ezkutatzen du. Aldatu hemen hari buruz gehiago ikusteko.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Leheneratzea bertan behera utzi zen amaitu aurretik.</string>
+    <string name="verse_restore_foreign_running">Leheneratze bat martxan dago jada. Amaitzen denean, fitxategi hau lehenera dezakezu.</string>
+    <string name="verse_library_tier_hidden_count">%1$d izenburu ezkutatuta daude zure eduki-ezarpenagatik</string>
+    <string name="verse_library_tier_hidden_one">Izenburu 1 ezkutatuta dago zure eduki-ezarpenagatik</string>
+    <string name="verse_library_list_hidden_search">Ez dago bat-etortzerik zerrenda honetan. Zure bat-etortzeak beste zerrendetan daude.</string>
+    <string name="verse_library_list_hidden_filter">Zure mota-iragazkiak zerrenda hau ezkutatzen du.</string>
+    <string name="verse_library_search_type_hidden">Zure mota-iragazkiak zure bat-etortzeak ezkutatzen ditu.</string>
+    <string name="verse_library_see_your_titles">Ikusi zure izenburuak</string>
+    <string name="verse_tier_auth_failed">Horrek ez du funtzionatu. Zure eduki-ezarpena ez da aldatu.</string>
+    <string name="verse_profile_avatar_too_large">Irudi hori handiegia da. Aukeratu txikiago bat.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Aukera gehiago %1$s-rentzat</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Ez dago bat-etortzerik ikusten diren zerrendetan. Zure bat-etortzeak ezkutuko zerrendetan daude.</string>
+    <string name="verse_library_type_hidden_lists">Ez dago mota honetako izenbururik ikusten diren zerrendetan. Zureak ezkutuko zerrendetan daude.</string>
+    <string name="verse_library_titles_hidden_lists">Zure izenburuak ezkutuko zerrendetan daude.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Ezkutatutako izenburua</string>
+    <string name="verse_list_add_check_failed">Ezin izan da izenburu hau orain egiaztatu. Saiatu berriro une batean.</string>
+    <string name="verse_downloads_delete_still_working">Deskargak ezabatzen ari da oraindik. Honek denbora pixka bat har dezake.</string>
+    <string name="verse_downloads_deleting_hide">Ezkutatu</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Ez dago emaitzarik \"%1$s\"-rako zure tokiko fitxategietan. Gehitu iturriak gehiago bilatzeko.</string>
+    <string name="verse_work_tier_unchecked">Izenburu hau oraindik ezin izan da egiaztatu, beraz oraingoz ezkutuan jarraitzen du. Saiatu berriro, edo aldatu zure edukiaren ezarpena ikusteko.</string>
+    <string name="verse_list_add_hidden_by_tier">Izenburu hori zure eduki-ezarpenak ezkutatuta dago, beraz ez da gehitu.</string>
+    <string name="verse_download_run_error">Zerbait gaizki atera da, eta deskarga goiz gelditu da. %1$d iturri instalatu dira. Saiatu berriro behean.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Une honetan zure fitxategi lokalak bakarrik bila daitezke. Zure iturriak itzalita daude.</string>
+    <string name="verse_search_locals_only_language_hidden">Une honetan zure fitxategi lokalak bakarrik bila daitezke. Zure hizkuntza-ezarpenak zure iturriak ezkutatzen ditu.</string>
+    <string name="verse_work_tier_checking">Izenburu hau egiaztatzen…</string>
+    <string name="verse_work_tier_unchecked_no_match">Izenburu hau oraindik ezin izan da egiaztatu, beraz oraingoz ezkutuan jarraitzen du. Bilatu izenburu zuzena egiaztatzeko, edo aldatu zure edukiaren ezarpena ikusteko.</string>
+    <string name="verse_profile_list_more_title_one">izenburu 1 gehiago</string>
+    <string name="verse_profile_list_more_titles">%1$d izenburu gehiago</string>
+    <string name="verse_language_results_count">Hizkuntzak: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Zure edukien ezarpena ezin izan da leheneratu, beraz zegoen bezala geratzen da. Gainerako guztia itzuli da.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Izenburu 1 egiaztatzen…</string>
+    <string name="verse_profile_list_checking_count">%1$d izenburu egiaztatzen…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Ezin izan dira balorazioak kargatu. Egiaztatu konexioa eta saiatu berriro.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s(e)n aurkitu da — ireki ezazu beheko emaitzetatik</string>
 </resources>
