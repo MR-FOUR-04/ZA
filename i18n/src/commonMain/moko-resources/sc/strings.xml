@@ -1555,4 +1555,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Agatadu in %1$s — aberilu dae sos resultados inoghe</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Manda report de problemas</string>
+    <string name="pref_problem_reports_summary">Manda in automàticu report anònimos de crash pro agiudare a resòlvere problemas. Si mandant sceti detàllios tècnicos (genia de errore, versione de app e dispositivu) — mai sa biblioteca, su contu o s\'atividade de letura tua</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Custa còpia de Verse podet no èssere autèntica</string>
+    <string name="verse_tamper_message">Verse s’est controlladu e at rilevadu chi custa còpia est istada modificada a pustis de sa creatzione sua. Calcunu podet àere copiadu o modificadu. Pro sa seguridade tua, iscàrriga Verse torra dae sa pàgina ufitziale de iscarrigamentu. Sas atualizatziones sunt disativadas in custa còpia.</string>
+    <string name="verse_tamper_get_official">Otenni su Verse ufitziale</string>
+    <string name="verse_update_blocked_tamper">Sas atualizatziones sunt disativadas ca custa còpia de Verse podet no èssere autèntica.</string>
+    <string name="verse_update_check_code">Còdighe de seguridade de s’atualizatzione: %1$s</string>
+    <string name="verse_update_copy_code">Copia su còdighe cumpletu</string>
+    <string name="verse_update_verify_failed_title">Atualizatzione firmada pro sa seguridade tua</string>
+    <string name="verse_update_verify_failed_message">S’atualizatzione iscarrigada no currispondet a su còdighe de seguridade de Verse, duncas est istada bogada e no at a èssere installada. Iscàrriga s’atualizatzione torra dae sa pàgina ufitziale.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">S\'archìviu est prenu</string>
+    <string name="verse_storage_full_body">Verse no at pòdidu abèrrere sa biblioteca sua ca custu dispositivu est chene ispàtziu de archìviu. Libera unu pagu de ispàtziu e torra a proare.</string>
+    <string name="verse_storage_full_open_settings">Aberi sas impostatziones de s\'archìviu</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Sa cartella de archiviazione tua no est disponìbile, duncas custa còpia de seguresa est istada sarvada in sa cartella de s\'aplicatzione.</string>
+    <string name="verse_storage_fallback_in_use">Cartella de archiviazione no disponìbile — pro como s\'impreat sa cartella de s\'aplicatzione</string>
 </resources>

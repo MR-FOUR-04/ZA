@@ -1131,4 +1131,27 @@
     <!-- Verse -->
     <string name="not_selected">Талыллыбатах</string>
     <string name="selected">Талыллыбыт</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Проблемалар туһунан отчуоттары ыыт</string>
+    <string name="pref_problem_reports_summary">Проблемалары көннөрөргө көмөлөһөргө аата биллибэт алдьатыы отчуоттарын бэйэтэ ыыт. Техника эрэ туһунан ыытыллар (алҕас көрүҥэ, приложение уонна тэрил версията) — библиотекаҥ, аккаунтуҥ эбэтэр ааҕыыҥ хаһан да ыытыллыбат</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse бу куопуйата дьиҥнээх буолбат буолуон сөп</string>
+    <string name="verse_tamper_message">Verse бэйэтин бэрэбиэркэлээн, бу куопуйа оҥоһуллубут кэннэ уларыйбытын булла. Ким эрэ кинини куопуйалаабыт эбэтэр уларыппыт буолуон сөп. Куттала суох буолууҥ туһугар Verse-и официалнай хачайдыыр сирэйтэн хат ыл. Бу куопуйаҕа саҥардыылар араарыллыбыттар.</string>
+    <string name="verse_tamper_get_official">Официалнай Verse-и ыл</string>
+    <string name="verse_update_blocked_tamper">Саҥардыылар араарыллыбыттар, тоҕо диэтэххэ Verse бу куопуйата дьиҥнээх буолбат буолуон сөп.</string>
+    <string name="verse_update_check_code">Саҥардыы куттала суох буолуу кода: %1$s</string>
+    <string name="verse_update_copy_code">Толору коду куопуйалаа</string>
+    <string name="verse_update_verify_failed_title">Саҥардыы куттала суох буолууҥ туһугар тохтотулунна</string>
+    <string name="verse_update_verify_failed_message">Хачайдаммыт саҥардыы Verse куттала суох буолуу кодугар сөп түбэспэт, онон кини сотулунна уонна туруоруллуо суоҕа. Саҥардыыны официалнай сирэйтэн хат хачайдаа.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Хааһыыр туолла</string>
+    <string name="verse_storage_full_body">Бу тэрилгэ миэстэ бүттэҕинэн Verse библиотекатын арыйбатах. Арыый миэстэни босхолоо уонна хат боруобалаа.</string>
+    <string name="verse_storage_full_open_settings">Хааһыыр настройкаларын арый</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Эн саппаас папкаҥ көстүбэт, онон бу резервнэй копия приложение папкатыгар хараллынна.</string>
+    <string name="verse_storage_fallback_in_use">Саппаас папка көстүбэт — билигин приложение папката туттуллар</string>
 </resources>

@@ -1288,4 +1288,27 @@
     <!-- Verse -->
     <string name="not_selected">न चितम्</string>
     <string name="selected">चितम्</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">समस्या-प्रतिवेदनानि प्रेषयतु</string>
+    <string name="pref_problem_reports_summary">समस्यानां समाधानाय साहाय्यं कर्तुं अज्ञातानि दुर्घटना-प्रतिवेदनानि स्वयमेव प्रेषयतु। केवलं तकनीकी-विवरणानि प्रेष्यन्ते (दोषस्य प्रकारः, अनुप्रयोगस्य यन्त्रस्य च संस्करणम्) — भवतः पुस्तकालयः, लेखा वा पठन-क्रिया कदापि न</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse इत्यस्य एषा प्रतिलिपिः यथार्था न भवेत्</string>
+    <string name="verse_tamper_message">Verse आत्मानं परीक्षितवान्, एषा प्रतिलिपिः निर्मितानन्तरं परिवर्तिता इति च ज्ञातवान्। कश्चित् तां प्रतिलिपितवान् परिवर्तितवान् वा भवेत्। भवतः सुरक्षायै आधिकारिक-अवतरण-पृष्ठात् Verse पुनः गृह्णातु। अस्यां प्रतिलिपौ अद्यतनीकरणानि निष्क्रियाणि सन्ति।</string>
+    <string name="verse_tamper_get_official">आधिकारिकं Verse गृह्णातु</string>
+    <string name="verse_update_blocked_tamper">अद्यतनीकरणानि निष्क्रियाणि सन्ति, यतः Verse इत्यस्य एषा प्रतिलिपिः यथार्था न भवेत्।</string>
+    <string name="verse_update_check_code">अद्यतनीकरण-सुरक्षा-सङ्केतः: %1$s</string>
+    <string name="verse_update_copy_code">सम्पूर्णं सङ्केतं प्रतिलिपतु</string>
+    <string name="verse_update_verify_failed_title">भवतः सुरक्षायै अद्यतनीकरणं स्थगितम्</string>
+    <string name="verse_update_verify_failed_message">अवतारितम् अद्यतनीकरणं Verse इत्यस्य सुरक्षा-सङ्केतेन न सङ्गच्छते, अतः तत् अपाकृतम्, न च स्थापयिष्यते। कृपया आधिकारिक-पृष्ठात् अद्यतनीकरणं पुनः अवतारयतु।</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">सञ्चयः पूर्णः अस्ति</string>
+    <string name="verse_storage_full_body">अस्मिन् उपकरणे सञ्चयस्थानं समाप्तम् इति Verse स्वपुस्तकालयं उद्घाटयितुं न अशक्नोत्। किञ्चित् स्थानं रिक्तं कृत्वा पुनः प्रयतध्वम्।</string>
+    <string name="verse_storage_full_open_settings">सञ्चयव्यवस्थाः उद्घाटयत</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">भवतः सञ्चयपुटं उपलब्धं नास्ति, अतः एषा प्रतिलिपिः अनुप्रयोगपुटे सञ्चिता।</string>
+    <string name="verse_storage_fallback_in_use">सञ्चयपुटं उपलब्धं नास्ति — सम्प्रति अनुप्रयोगपुटम् उपयुज्यते</string>
 </resources>
