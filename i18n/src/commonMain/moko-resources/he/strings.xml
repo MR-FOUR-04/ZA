@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="channel_ext_updates">עדכונים לתוסף</string>
     <string name="channel_new_chapters">עדכונים לפרק</string>
@@ -722,21 +722,15 @@
     <string name="label_used">בשימוש</string>
     <string name="minute_short">%d דקות</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">הצג מקורות אנימה NSFW</string>
-    <string name="pref_manga_content_tier">רמת תוכן מנגה</string>
-    <string name="pref_manga_content_tier_safe_only">בטוח בלבד</string>
-    <string name="pref_manga_content_tier_safe_mixed">בטוח + מעורב</string>
+    
+    <string name="pref_manga_content_tier">רמת תוכן</string>
+    <string name="pref_manga_content_tier_safe_only">הסתר 18+</string>
     <string name="pref_manga_content_tier_all">הכול, כולל NSFW (18+)</string>
     <string name="unified_search_title">חיפוש מאוחד</string>
     <string name="unified_search_hint">חפש בכל המקורות שלך…</string>
     <string name="unified_search_tab_all">הכול</string>
-    <string name="unified_search_tab_arabic">מקורות בערבית</string>
-    <string name="unified_search_tab_english">מקורות באנגלית</string>
     <string name="unified_search_show_more">הצג עוד</string>
     <string name="unified_search_exact_match">התאמה מדויקת</string>
-    <string name="unified_search_source_error">לא ניתן היה לחפש במקור הזה</string>
-    <string name="unified_search_no_sources">עדיין לא הותקנו מקורות</string>
     <string name="work_type_anime">אנימה</string>
     <string name="work_type_manga">מנגה</string>
     <string name="work_type_manhwa">מנהווה</string>
@@ -757,10 +751,7 @@
     <string name="work_relation_summary">תקציר</string>
     <string name="work_relation_other">קשור</string>
     <string name="verse_profile">פרופיל</string>
-    <string name="verse_profile_signed_out_title">פרופיל ה-Verse שלך</string>
-    <string name="verse_profile_signed_out_summary">היכנס כדי לסנכרן את הספרייה והתקדמות הקריאה בין מכשירים, לדרג יצירות, לבנות רשימות ציבוריות ולעקוב אחר קוראים אחרים. האפליקציה נשארת שימושית לחלוטין גם בלי חשבון.</string>
     <string name="verse_sign_in_google">התחברות עם Google</string>
-    <string name="verse_sign_in_coming_soon">התחברות בקרוב</string>
     <string name="verse_sign_out">התנתקות</string>
     <string name="verse_delete_account">מחיקת חשבון</string>
     <string name="verse_delete_account_confirm">למחוק את חשבון ה-Verse שלך ואת כל הנתונים המסונכרנים? לא ניתן לבטל זאת. הספרייה המקומית במכשיר הזה תישאר ללא שינוי.</string>
@@ -773,16 +764,10 @@
     <string name="verse_bio">אודות</string>
     <string name="verse_edit_profile">עריכת פרופיל</string>
     <string name="verse_change_avatar">החלפת תמונת פרופיל</string>
-    <string name="verse_privacy_note">הסנכרון שומר את רשומות הספרייה והתקדמות הקריאה/הצפייה שלך, את הדירוגים והרשימות שלך ואת הפרופיל שלך. שום דבר לא מועלה כשאתה מנותק. מחיקת החשבון מסירה את הכול מהשרת.</string>
-    <string name="verse_stats_works">יצירות</string>
-    <string name="verse_stats_completed">הושלמו</string>
     <string name="verse_followers">עוקבים</string>
     <string name="verse_following">נעקבים</string>
     <string name="verse_follow">מעקב</string>
     <string name="verse_unfollow">הפסקת מעקב</string>
-    <string name="verse_find_people">מציאת אנשים</string>
-    <string name="verse_username_search_hint">חיפוש לפי שם משתמש</string>
-    <string name="verse_user_not_found">המשתמש לא נמצא</string>
     <string name="verse_my_lists">הרשימות שלי</string>
     <string name="verse_no_lists_yet">אין עדיין רשימות</string>
     <string name="verse_create_list">יצירת רשימה</string>
@@ -792,8 +777,6 @@
     <string name="verse_add_to_list">הוספה לרשימה</string>
     <string name="verse_added_to_list">נוסף לרשימה</string>
     <string name="verse_ratings">דירוגים</string>
-    <string name="verse_rate_this">דרג את היצירה הזו</string>
-    <string name="verse_rating_average">ממוצע %1$s מתוך %2$d דירוגי Verse</string>
     <string name="verse_rating_anilist">ממוצע AniList: %s</string>
     <string name="verse_reaction_love">אוהב</string>
     <string name="verse_reaction_like">אהבתי</string>
@@ -807,37 +790,16 @@
     <string name="verse_sync_failed">הסנכרון נכשל, ינסה שוב</string>
     <string name="verse_generic_error">משהו השתבש. נסה שוב.</string>
     <string name="communityStores.title">חנויות קהילה</string>
-    <string name="communityStores.settingsSubtitle">מאגרי צד שלישי אופציונליים שאתה מפעיל בעצמך</string>
-    <string name="communityStores.intro">Verse מגיע רק עם חנויות בטוחות וחוקיות מופעלות. חנויות הקהילה שלהלן הן מאגרי צד שלישי: שום דבר לא נוסף עד שתלחץ על «הפעלה», ו-Verse לא מארח ולא מאשר את התוכן שלהן.</string>
     <string name="communityStores.sectionAnime">אנימה</string>
     <string name="communityStores.sectionManga">מנגה, מנהווה ומנהואה</string>
-    <string name="communityStores.enableAll">הפעלת הכול</string>
-    <string name="communityStores.enable">הפעלה</string>
-    <string name="communityStores.enabled">מופעל</string>
     <string name="communityStores.languages">שפות: %1$s</string>
     <string name="communityStores.arabicVerified">כולל מקורות בערבית</string>
     <string name="communityStores.origin">מקור: %1$s</string>
     <string name="communityStores.fingerprint">מפתח חתימה: %1$s</string>
-    <string name="communityStores.tierSafe">בטוח</string>
-    <string name="communityStores.tierMixed">מעורב</string>
-    <string name="communityStores.tierMixed18">מעורב +18</string>
     <string name="communityStores.thirdPartyWarning">מאגר צד שלישי, נוסף לפי בחירתך. Verse לא מארח ולא מאשר את התוכן שלו.</string>
     <string name="communityStores.selfHostedNote">אירוח עצמי: זה מתחבר לשרת ולספרייה שאתה מפעיל בעצמך. אין קטלוג ציבורי.</string>
     <string name="communityStores.upgradeNote">החנות הזו משתמשת בפורמט החנות המודרני. התוספים שלה מותקנים ופועלים ישירות.</string>
     <string name="communityStores.openMangaRepos">פתיחת חנויות תוספי מנגה</string>
-    <string name="communityStores.enableAllDialogTitle">להפעיל את כל חנויות הקהילה?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">זה מוסיף כל חנות קהילת אנימה שלהלן כמאגר צד שלישי, לפי בחירתך.</string>
-    <string name="communityStores.enableAllDialogBodyManga">זה מוסיף כל חנות קהילת מנגה שלהלן כמאגר צד שלישי, לפי בחירתך.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">מקורות למבוגרים (+18) נשארים מוסתרים אלא אם תפעיל את העדפת מקורות ה-NSFW בהגדרות העיון.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse אינו אחראי לתוכן של צד שלישי, לזמינותו או לבטיחותו. אפשר להסיר כל חנות בכל זמן.</string>
-    <string name="communityStores.enableAllConfirm">הפעלת הכול</string>
-    <string name="communityStores.summaryTitle">חנויות קהילה</string>
-    <string name="communityStores.summarySuccess">%1$s — הופעל</string>
-    <string name="communityStores.summaryFailed">%1$s — לא ניתן היה להוסיף</string>
-    <string name="communityStores.errorNetwork">לא ניתן היה להוסיף: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">לא ניתן היה להוסיף: לא ניתן היה לאמת את המאגר.</string>
-    <string name="communityStores.errorDuplicateFingerprint">לא ניתן היה להוסיף: מאגר אחר כבר משתמש במפתח החתימה הזה.</string>
-    <string name="communityStores.errorNeedsUpgrade">לא ניתן היה להוסיף: לא ניתן היה לאמת את החנות הזו.</string>
     <string name="communityStores.descGeneric">מאגר תוספים של צד שלישי.</string>
     <string name="communityStores.descYuzonoAnime">קטלוג האנימה הגדול ביותר, עם הכיסוי החזק ביותר של מקורות בערבית, בנוסף למקורות באנגלית וגלובליים.</string>
     <string name="communityStores.descSecozzi">צפה מהספרייה שלך ב-Jellyfin, Stremio או Torbox. מופעל כברירת מחדל כי הוא מגיש רק מדיה שאתה מארח בעצמך.</string>
@@ -856,91 +818,39 @@
     <string name="verse_update_now">עדכון עכשיו</string>
     <string name="verse_update_later">אחר כך</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">אודות Verse</string>
-    <string name="about_verse_disclaimer">Verse הוא קורא ונגן למקורות שאתם מוסיפים בעצמכם. Verse אינו מארח, מאחסן או מפיץ שום מדיה — הספרייה שלכם, המקורות שלכם.</string>
     <string name="browse_clear_filters">נקה מסננים</string>
-    <string name="browse_empty_results_hint">אין כאן דבר התואם את המסננים שלכם. נקו אותם, או חפשו בכל המקורות שלכם.</string>
-    <string name="browse_from_source">מתוך %1$s</string>
     <string name="browse_genre_all">כל הז\'אנרים</string>
-    <string name="browse_listing_latest">האחרונים</string>
     <string name="browse_listing_popular">פופולרי</string>
-    <string name="browse_no_sources_message">Verse קורא ממקורות שאתם מוסיפים. הוסיפו את המקור הראשון שלכם כדי להתחיל לגלוש.</string>
-    <string name="browse_no_sources_title">אין עדיין מקורות</string>
-    <string name="browse_results_count">%1$s תוצאות</string>
-    <string name="browse_search_all_sources">חיפוש בכל המקורות</string>
-    <string name="browse_source_error_title">לא ניתן היה לטעון מקור זה</string>
     <string name="ext_add_store_and_trust">הוסף חנות ובטח</string>
     <string name="ext_add_store_named_and_trust">הוסף את %1$s ובטח</string>
     <string name="ext_counts_available">%1$s זמינים</string>
     <string name="ext_counts_hidden_content">%1$s מוסתרים על ידי מסנן תוכן</string>
     <string name="ext_counts_hidden_language">%1$s מוסתרים לפי שפה</string>
     <string name="ext_no_stores_message">לא נוספו עדיין חנויות הרחבות, כך שאין מה להתקין ממנו. הוסיפו חנות כדי לראות הרחבות.</string>
-    <string name="home_because_section">כי קראתם</string>
-    <string name="home_because_subtitle">המלצות ממטא־נתוני AniList, בהתבסס על הספרייה שלכם</string>
     <string name="home_because_title">כי קראתם את %1$s</string>
-    <string name="home_browse_all">גלוש בכל המקורות שלכם</string>
     <string name="home_continue_title">המשך</string>
-    <string name="home_customize">התאמה אישית של דף הבית</string>
     <string name="home_empty_add_sources">הוסף מקורות</string>
-    <string name="home_empty_browse">גלוש</string>
-    <string name="home_empty_message">Verse מציג כאן את הספרייה והמקורות שלכם. הוסיפו מקורות כדי להתחיל לקרוא ולצפות.</string>
     <string name="home_empty_title">ה־Verse שלכם ריק</string>
     <string name="home_hero_continue">המשך</string>
     <string name="home_hero_details">פרטים</string>
-    <string name="home_hero_read">קרא</string>
-    <string name="home_new_chapters_subtitle">מהספרייה שלכם, ב־7 הימים האחרונים</string>
     <string name="home_new_chapters_title">פרקים וחלקים חדשים</string>
     <string name="home_popular_on_source">פופולרי ב־%1$s</string>
-    <string name="home_popular_section">פופולרי במקורות שלכם</string>
-    <string name="home_popular_source_note">בשידור חי מהמקור שלכם — Verse אינו מארח דבר</string>
-    <string name="home_search_hint">חפשו במקורות שלכם</string>
-    <string name="home_section_hidden">מוסתר</string>
-    <string name="home_section_hide">הסתר</string>
-    <string name="home_section_pin">הצמד למעלה</string>
-    <string name="home_section_pinned">מוצמד</string>
-    <string name="home_section_visible">מוצג</string>
     <string name="home_see_all">ראה הכול</string>
-    <string name="home_setup_choose">בחר חנויות</string>
-    <string name="home_setup_enable_anime">הפעל את כל חנויות האנימה</string>
-    <string name="home_setup_enable_manga">הפעל את כל חנויות המאנגה</string>
-    <string name="home_setup_message">Verse אינו מארח דבר — הוא קורא ומנגן ממקורות שאתם מוסיפים. הפעילו חנויות קהילה כדי למלא את המדפים שלכם, או בחרו את שלכם.</string>
-    <string name="home_setup_title">הוסיפו את המקורות שלכם</string>
-    <string name="home_tier_chip">תוכן: %1$s</string>
-    <string name="home_tier_dialog_message">Verse מציג רק הרחבות התואמות את רמת התוכן שלכם. הורדתה חלה מיד; העלאתה מבקשת אישור בהגדרות הגלישה.</string>
-    <string name="home_top_ten_title">הטופ 10 היום</string>
-    <string name="home_trending_source_note">מידע על מגמות ממטא־נתוני AniList — הקישו כדי למצוא אותו במקורות שלכם</string>
     <string name="home_trending_title">במגמה עכשיו</string>
     <string name="label_home">דף הבית</string>
-    <string name="library_category_empty">אין עדיין דבר בקטגוריה זו. הוסיפו כותרות מגלישה או מדף הבית.</string>
-    <string name="library_empty_browse_sources">הוסף מקורות</string>
-    <string name="library_empty_discover">גלה</string>
-    <string name="library_empty_message">כותרות שתשמרו מהמקורות שלכם יחיו כאן — מאנגה, מנהווה ואנימה יחד.</string>
-    <string name="library_empty_title">הספרייה שלכם ריקה</string>
     <string name="library_filter_all">הכול</string>
-    <string name="library_progress_count">%1$s מתוך %2$s</string>
-    <string name="library_remove_confirmation">להסיר את הכותרות הנבחרות מהספרייה שלכם? היסטוריית הקריאה שלכם תישאר.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">עולה</string>
     <string name="sort_direction_descending">יורד</string>
     <string name="sources_add_extensions">הוסף הרחבות</string>
     <string name="sources_anime_extensions">הרחבות אנימה</string>
-    <string name="sources_anime_stores">חנויות הרחבות אנימה</string>
-    <string name="sources_community_stores_subtitle">חנויות צד שלישי אופציונליות שאתם מפעילים בעצמכם</string>
     <string name="sources_disable_source">השבת מקור</string>
-    <string name="sources_intro">Verse אינו מארח דבר — הכול כאן מגיע ממקורות שאתם מוסיפים. התקינו הרחבות, ולאחר מכן קראו וצפו מהן בגלישה.</string>
-    <string name="sources_manage_stores_subtitle">מאגרים שמהם ההרחבות שלכם מתקינות</string>
     <string name="sources_manga_extensions">הרחבות מאנגה ומנהווה</string>
-    <string name="sources_manga_stores">חנויות הרחבות מאנגה</string>
-    <string name="sources_more_subtitle">המקורות, ההרחבות והחנויות שלכם</string>
-    <string name="sources_my_sources">המקורות שלי</string>
     <string name="sources_none_installed">לא הותקנו עדיין מקורות. הוסיפו הרחבה למטה והמקורות שלה יופיעו כאן מיד.</string>
     <string name="sources_open_source">פתח מקור</string>
     <string name="sources_search_hint">חפשו במקורות שלכם</string>
-    <string name="sources_stores">חנויות</string>
-    <string name="sources_tier_subtitle">שולט באילו הרחבות מוצגות</string>
-    <string name="sources_title">מקורות והרחבות</string>
-    <string name="sources_untrusted_count">%1$s לא מהימנים</string>
     <string name="sources_updates_count">%1$s עדכונים</string>
     <string name="store_fetch_failed_title">לא ניתן היה להגיע לחלק מהחנויות</string>
     <string name="store_match_banner_message">הרחבות אלה חתומות על ידי חנות שטרם הוספתם. הוסיפו את החנות והן יהפכו למהימנות.</string>
@@ -953,6 +863,581 @@
     <string name="updates_filter_yesterday">אתמול</string>
     <string name="work_find_in_sources">מצא במקורות שלכם</string>
     <string name="work_franchise_order">סדר צפייה / קריאה</string>
-    <string name="work_metadata_source_note">פרטים ומידע על אמנות ממטא־נתוני AniList. Verse אינו מארח דבר — הקריאה והצפייה מתרחשות במקורות שלכם.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">לא ניתן לטעון את דף הבית. בדוק את החיבור ונסה שוב.</string>
+    <string name="verse_home_featured_page">מומלץ %1$d מתוך %2$d</string>
+
+    
+    <string name="verse_discover_title">גלה</string>
+    <string name="verse_discover_trending">טרנדים עכשיו</string>
+    <string name="verse_discover_no_sources">הוסף מקור כדי להתחיל לקרוא ולצפות.</string>
+    <string name="verse_discover_no_results">שום דבר לא תואם את המסננים שלך.</string>
+    <string name="verse_discover_search_prompt">חפש אנימה, מנגה ומנהווה במקורות שלך.</string>
+    <string name="verse_discover_no_match">אין תוצאות עבור \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">הוסף קודם מקור, ואז חפש כאן.</string>
+    <string name="verse_discover_clear_search">נקה חיפוש</string>
+    <string name="verse_discover_trending_error">לא ניתן לטעון טרנדים כעת.</string>
+
+    
+    <string name="verse_work_about">אודות</string>
+    <string name="verse_work_read_more">קרא עוד</string>
+    <string name="verse_work_read_less">קרא פחות</string>
+    <string name="verse_work_no_description">עדיין אין תיאור.</string>
+    <string name="verse_work_details">פרטים</string>
+    <string name="verse_work_more">עוד</string>
+    <string name="verse_work_load_error">לא ניתן לטעון פרטים נוספים על כותרת זו.</string>
+    <string name="verse_work_start_reading">התחל לקרוא</string>
+    <string name="verse_work_continue_reading">המשך · פרק %1$s</string>
+    <string name="verse_work_read_from_start">קרא מההתחלה</string>
+    <string name="verse_work_start_watching">התחל לצפות</string>
+    <string name="verse_work_continue_watching">המשך · פרק %1$s</string>
+    <string name="verse_work_continue_watching_plain">המשך לצפות</string>
+    <string name="verse_work_watch_from_start">צפה מההתחלה</string>
+    <string name="verse_work_tracking">מעקב</string>
+    <string name="verse_work_copy_link">העתק קישור</string>
+    <string name="verse_work_source_settings">הגדרות מקור</string>
+    <string name="verse_work_sort_newest">החדשים קודם</string>
+    <string name="verse_work_sort_oldest">הישנים קודם</string>
+    <string name="verse_work_no_chapters">עדיין אין פרקים.</string>
+    <string name="verse_work_no_episodes">עדיין אין פרקים.</string>
+    <string name="verse_work_no_seasons">עדיין אין עונות.</string>
+    <string name="verse_work_read_state">נקרא</string>
+    <string name="verse_work_watched_state">נצפה</string>
+    <string name="verse_work_next">הבא</string>
+    <string name="verse_work_downloaded">הורד</string>
+    <string name="verse_work_downloading">מוריד</string>
+    <string name="verse_work_sign_in">כניסה</string>
+    <string name="verse_work_sign_in_prompt">היכנס כדי לדרג כותרת זו ולשמור אותה ברשימות שלך.</string>
+    <string name="verse_work_your_rating">הדירוג שלך</string>
+    <string name="verse_work_your_reaction">התגובה שלך</string>
+    <string name="verse_work_be_first">היה הראשון לדרג כותרת זו.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d דירוגים</string>
+    <string name="verse_work_average_rating">דירוג ממוצע</string>
+    <string name="verse_work_find_hint">חפש כותרת זו במקורות שלך.</string>
+    <string name="verse_work_also_known_as">ידוע גם כ</string>
+    <string name="verse_work_format">פורמט</string>
+    <string name="verse_work_year">שנה</string>
+    <string name="verse_work_next_update">העדכון הבא</string>
+    <string name="verse_work_related_on_source">קשורים במקור זה</string>
+    <string name="verse_work_type">סוג</string>
+    <string name="verse_work_source">מקור</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">אין עדיין כלום ברשימה זו.</string>
+    <string name="verse_library_category_main">ראשית</string>
+    <string name="verse_library_clear_search">נקה חיפוש</string>
+    <string name="verse_library_discover_titles">גלה כותרים</string>
+    <string name="verse_library_done">סיום</string>
+    <string name="verse_library_empty_sentence">הכותרים שתשמור יחיו כאן.</string>
+    <string name="verse_library_more_options">אפשרויות נוספות</string>
+    <string name="verse_library_no_results_sentence">שום דבר לא תואם את החיפוש שלך.</string>
+    <string name="verse_library_random_title">פתח כותר אקראי</string>
+    <string name="verse_library_remove">הסר</string>
+    <string name="verse_library_search_hint">חפש בספרייה שלך</string>
+    <string name="verse_library_selected_count">נבחרו %1$s</string>
+    <string name="verse_profile_about_anilist_credit">פרטי הכותרים ומידע האיורים מגיעים מ-AniList.</string>
+    <string name="verse_profile_account">חשבון</string>
+    <string name="verse_profile_following_empty">כשתעקוב אחר קוראים, הם יופיעו כאן.</string>
+    <string name="verse_profile_following_title">אנשים שאתה עוקב אחריהם</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">הנתונים שלך</string>
+    <string name="verse_profile_group_your_app">האפליקציה שלך</string>
+    <string name="verse_profile_no_followers_sentence">אין עדיין עוקבים.</string>
+    <string name="verse_profile_no_following_sentence">אתה עדיין לא עוקב אחרי אף אחד.</string>
+    <string name="verse_profile_no_lists_sentence">אין לך עדיין רשימות.</string>
+    <string name="verse_profile_replay_tour">הפעל שוב את הסיור</string>
+    <string name="verse_profile_retry">נסה שוב</string>
+    <string name="verse_profile_sign_in_sentence">התחבר כדי לסנכרן את הספרייה שלך ולעקוב אחר קוראים.</string>
+    <string name="verse_profile_sources">מקורות</string>
+    <string name="verse_profile_stats_chapters">פרקים שנקראו</string>
+    <string name="verse_profile_stats_episodes">פרקים שנצפו</string>
+    <string name="verse_profile_stats_titles">כותרים במעקב</string>
+    <string name="verse_profile_updates">עדכונים</string>
+    <string name="verse_profile_user_not_found_sentence">לא הצלחנו למצוא את הקורא הזה.</string>
+    <string name="verse_profile_group_help">עזרה ואודות</string>
+    <string name="verse_profile_advanced">מתקדם</string>
+    <string name="verse_profile_advanced_subtitle">קורא, נגן ועוד</string>
+    <string name="verse_profile_content_tier_message">הסתרת 18+ מסתירה כותרות 18+ ומקורות למבוגרים. מקורות מעורבים נשארים גלויים. הצגת הכול מבקשת אישור במכשיר שלך.</string>
+
+    
+    <string name="verse_first_run_title">בחר את השפה שלך</string>
+    <string name="verse_first_run_subtitle">תוכל לשנות אותה מאוחר יותר בהגדרות.</string>
+    <string name="verse_first_run_continue">המשך</string>
+    <string name="verse_tour_home">זהו דף הבית שלך. כותרים חדשים ופופולריים מופיעים כאן.</string>
+    <string name="verse_tour_browse">מצא כאן אנימה, מנגה ומנהווה.</string>
+    <string name="verse_tour_library">כל מה שאתה עוקב אחריו נמצא כאן.</string>
+    <string name="verse_tour_done_title">אתה מוכן!</string>
+    <string name="verse_tour_done">תהנה מ־Verse. התחל בהורדת המקורות שלך.</string>
+    <string name="verse_tour_next">הבא</string>
+    <string name="verse_tour_skip">דלג על הסיור</string>
+    <string name="verse_tour_finish">קבל מקורות</string>
+    <string name="verse_download_all_sources">הורד את כל המקורות</string>
+    <string name="verse_download_all_subtitle">מוסיף מקורות בהקשה אחת. אפשר גם לבחור את שלך למטה.</string>
+    <string name="verse_downloading_sources">מוריד מקורות…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">הסתיים. הותקנו %1$d מקורות.</string>
+    <string name="verse_download_done_failures">הותקנו %1$d, %2$d לא הותקנו. נסה שוב למטה.</string>
+    <string name="verse_source_install">התקן</string>
+    <string name="verse_source_installing">מתקין…</string>
+    <string name="verse_source_installed">הותקן</string>
+    <string name="verse_details">פרטים</string>
+    <string name="verse_hide_details">הסתר פרטים</string>
+    <string name="verse_stores_intro_short">בחר חנות כדי להוסיף את המקורות שלה.</string>
+    <string name="verse_store_short_yuzono">אנימה בערבית, באנגלית ועוד</string>
+    <string name="verse_store_short_secozzi">ספריית Jellyfin או Stremio שלך</string>
+    <string name="verse_store_short_salmanbappi">מקורות אנימה בשפות רבות</string>
+    <string name="verse_store_short_project_nox">מקורות אנימה נוספים</string>
+    <string name="verse_store_short_amrkmn">עותק גיבוי של Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">מנגה ומנהווה בשפות רבות</string>
+    <string name="verse_store_short_bilalmesk">מנגה ומנהווה בערבית ובאנגלית</string>
+    <string name="verse_store_short_kavita">שרת Kavita שלך</string>
+    <string name="verse_store_short_mhrepo">מקורות מנגה בשפות רבות</string>
+    <string name="verse_store_short_nyora">מקורות מנגה נוספים</string>
+    <string name="verse_store_short_generic">מקורות לספרייה שלך</string>
+    <string name="verse_sources_all_installed">כל המקורות הותקנו.</string>
+    <string name="verse_store_install_failed">לא ניתן להתקין. הקש כדי לנסות שוב.</string>
+    <string name="verse_sources_title">מקורות</string>
+    <string name="verse_sources_preparing">מכין…</string>
+    <string name="verse_sources_choose_extensions">בחרו תוספים</string>
+    <string name="verse_sources_installed_count">%1$d מתוך %2$d הותקנו</string>
+    <string name="verse_sources_load_failed">לא ניתן לטעון מקורות. בדקו את החיבור ונסו שוב.</string>
+    <string name="verse_tour_start_reading">התחילו לקרוא</string>
+    <string name="verse_tour_step_progress">%1$d מתוך %2$d</string>
+    <string name="verse_guide_title">מתחילים</string>
+    <string name="verse_guide_subtitle">כמה שלבים אופציונליים. אפשר לשנות הכול מאוחר יותר בהגדרות.</string>
+
+    
+    <string name="verse_home_empty_message">הוסיפו מקור והסיפורים שלכם יופיעו כאן.</string>
+    <string name="verse_home_progress_chapters">%1$s מתוך %2$s פרקים</string>
+    <string name="verse_home_progress_episodes">%1$s מתוך %2$s פרקים</string>
+    <string name="verse_discover_sources">מקורות</string>
+    <string name="verse_discover_no_genre_in_source">עדיין אין כותרים של %1$s ב־%2$s.</string>
+    <string name="verse_discover_section_empty">עדיין אין כאן כלום.</string>
+    <string name="verse_discover_nothing_loaded">לא ניתן היה לטעון דבר כרגע.</string>
+    <string name="verse_discover_offline_banner">שום דבר לא נטען. בדקו את החיבור ונסו שוב.</string>
+    <string name="verse_discover_see_all_trending">הצגת כל המגמות</string>
+    <string name="verse_discover_show_less">הצגת פחות</string>
+    <string name="verse_discover_more_sources">עוד מקורות</string>
+    <string name="verse_discover_sources_off">המקורות שלכם כבויים. הפעילו אחד כדי לראות כאן את הכותרים שלו.</string>
+    <string name="verse_discover_open_sources">פתיחת מקורות</string>
+    <string name="verse_discover_source_load_error">לא ניתן היה לטעון את %1$s כרגע.</string>
+    <string name="verse_discover_search_unreachable">החיפוש לא הצליח להגיע למקורות שלכם.</string>
+    <string name="verse_discover_search_empty_sources">אין תוצאות ב־%1$d מקורות נוספים.</string>
+    <string name="verse_discover_found_in">נמצא ב־%1$s — נפתח…</string>
+    <string name="verse_discover_popular_searches">חיפושים פופולריים</string>
+    <string name="verse_discover_catalogue_error">לא ניתן היה לטעון מקור זה כרגע.</string>
+    <string name="verse_discover_catalogue_empty">עדיין אין כאן כלום.</string>
+    <string name="verse_discover_in_library">בספרייה</string>
+    <string name="verse_discover_search_sources_off">המקורות שלכם כבויים. הפעילו אחד ואז חפשו כאן.</string>
+    <string name="verse_genre_action">פעולה</string>
+    <string name="verse_genre_adventure">הרפתקה</string>
+    <string name="verse_genre_comedy">קומדיה</string>
+    <string name="verse_genre_drama">דרמה</string>
+    <string name="verse_genre_ecchi">אצ\'י</string>
+    <string name="verse_genre_fantasy">פנטזיה</string>
+    <string name="verse_genre_horror">אימה</string>
+    <string name="verse_genre_mahou_shoujo">מהו שוג\'ו</string>
+    <string name="verse_genre_mecha">מכה</string>
+    <string name="verse_genre_music">מוזיקה</string>
+    <string name="verse_genre_mystery">מסתורין</string>
+    <string name="verse_genre_psychological">פסיכולוגי</string>
+    <string name="verse_genre_romance">רומנטיקה</string>
+    <string name="verse_genre_sci_fi">מדע בדיוני</string>
+    <string name="verse_genre_slice_of_life">חיי יום יום</string>
+    <string name="verse_genre_sports">ספורט</string>
+    <string name="verse_genre_supernatural">על טבעי</string>
+    <string name="verse_genre_thriller">מותחן</string>
+    <string name="verse_sources_hero_title">קבלו את המקורות שלכם</string>
+    <string name="verse_download_all_subtitle_count">מוסיף %1$d מקורות מ־%2$d חנויות. אפשר גם לבחור את שלכם למטה.</string>
+    <string name="verse_sources_adding_stores">מוסיף חנויות… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">שום דבר כאן לא מתאים להגדרת התוכן שלכם.</string>
+    <string name="verse_store_change_content_setting">שינוי הגדרת תוכן</string>
+    <string name="verse_store_load_failed">לא ניתן לטעון חנות זו.</string>
+    <string name="verse_store_loading">טוען מקורות…</string>
+    <string name="verse_store_set_up">הגדרה</string>
+    <string name="verse_store_self_hosted_hint">פתח אותו מהמקורות שלך למעלה כדי להזין את כתובת השרת שלך.</string>
+    <string name="verse_stores_self_hosted_title">השרת שלכם</string>
+    <string name="verse_stores_self_hosted_intro">אלו מתחברים לשרת שאתם מפעילים בעצמכם. הם אינם חלק מ״הורד הכול״.</string>
+    <string name="verse_store_backup_copy">עותק גיבוי</string>
+    <string name="verse_tier_safe">בטוח</string>
+    <string name="verse_tier_mixed">מעורב</string>
+    <string name="verse_tier_some_18plus">חלקם 18+</string>
+    <string name="verse_store_error_plain">לא ניתן להגיע לחנות זו. בדקו את החיבור ונסו שוב.</string>
+    <string name="verse_store_error_detail">פרטי שגיאה: %1$s</string>
+    <string name="verse_sources_no_search_results">אין מקורות התואמים ל״%1$s״.</string>
+    <string name="verse_sources_clear_search">ניקוי חיפוש</string>
+    <string name="verse_sources_untrusted_plain">%1$d ממתינים לאישור שלכם</string>
+
+    
+    <string name="verse_work_clear_filters">נקה מסננים</string>
+    <string name="verse_work_continue_reading_plain">המשך קריאה</string>
+    <string name="verse_work_continue_season">המשך · עונה %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">המסננים שלך מסתירים את כל הפרקים.</string>
+    <string name="verse_work_filtered_empty_episodes">המסננים שלך מסתירים את כל הפרקים.</string>
+    <string name="verse_work_filtered_empty_seasons">המסננים שלך מסתירים את כל העונות.</string>
+    <string name="verse_work_find_other_sources">חיפוש במקורות אחרים</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">רומן קל</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">סרט</string>
+    <string name="verse_work_format_music">מוזיקה</string>
+    <string name="verse_work_format_novel">רומן</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">סיפור בודד</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">מיוחד</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV קצר</string>
+    <string name="verse_work_list_failed">לא ניתן להוסיף זאת לרשימה. נסה שוב.</string>
+    <string name="verse_work_list_visibility">מי יכול לראות את הרשימה הזו?</string>
+    <string name="verse_work_migrate_plain">העבר למקור אחר</string>
+    <string name="verse_work_missing_items">%1$d מספרים חסרים ברשימה זו.</string>
+    <string name="verse_work_open_anilist">פתח ב־AniList</string>
+    <string name="verse_work_open_season">פתח עונה %1$s</string>
+    <string name="verse_work_open_source_page">פתח את דף המקור</string>
+    <string name="verse_work_rating_failed">לא ניתן לשמור את הדירוג שלך. נסה שוב.</string>
+    <string name="verse_work_ratings_count">%1$d דירוגים</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">הסר מהספרייה</string>
+    <string name="verse_work_role_background">רקע</string>
+    <string name="verse_work_role_main">ראשי</string>
+    <string name="verse_work_role_supporting">משני</string>
+    <string name="verse_work_select_hint">לחץ לחיצה ארוכה על פריט כדי לבחור אותו.</string>
+    <string name="verse_work_showing_of">מציג %1$d מתוך %2$d</string>
+    <string name="verse_work_sort_alpha">אלפביתי</string>
+    <string name="verse_work_sort_az">מ־A עד Z</string>
+    <string name="verse_work_sort_date">לפי תאריך</string>
+    <string name="verse_work_sort_number">לפי מספר</string>
+    <string name="verse_work_sort_source">סדר המקור</string>
+    <string name="verse_work_sort_za">מ־Z עד A</string>
+    <string name="verse_work_update_interval_plain">מרווח בדיקת עדכונים</string>
+    <string name="verse_work_verse_average">ממוצע Verse</string>
+    <string name="verse_work_view_cover">הצג כריכה</string>
+    <string name="verse_work_you_are_here">אתה כאן</string>
+    <string name="verse_library_action_move">העבר</string>
+    <string name="verse_library_action_read">נקרא</string>
+    <string name="verse_library_action_unread">לא נקרא</string>
+    <string name="verse_library_continue">המשך</string>
+    <string name="verse_library_error_sentence">משהו השתבש בטעינת הספרייה שלך.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">להסיר %1$s כותרים מהספרייה שלך? היסטוריית הקריאה שלך תישמר.</string>
+    <string name="verse_library_remove_confirm_one">להסיר כותר אחד מהספרייה שלך? היסטוריית הקריאה שלך תישמר.</string>
+    <string name="verse_library_retry">נסה שוב</string>
+    <string name="verse_library_select_titles">בחר כותרים</string>
+    <string name="verse_library_show_all">הצג הכל</string>
+    <string name="verse_library_type_empty_sentence">אין עדיין כותרים מסוג זה.</string>
+    <string name="verse_profile_advanced_title">הגדרות מתקדמות</string>
+    <string name="verse_profile_back">חזרה</string>
+    <string name="verse_profile_backup_storage">גיבוי ואחסון</string>
+    <string name="verse_profile_copy_debug">העתק מידע ניפוי</string>
+    <string name="verse_profile_creating_list">יוצר רשימה…</string>
+    <string name="verse_profile_deleting_account">מוחק חשבון…</string>
+    <string name="verse_profile_downloads_subtitle">פרקים ופרקים שנשמרו</string>
+    <string name="verse_profile_follow_failed">לא ניתן לעדכן את המעקב. נסה שוב.</string>
+    <string name="verse_profile_go_to_sign_in">עבור להתחברות</string>
+    <string name="verse_profile_list_empty_sentence">הרשימה הזו ריקה.</string>
+    <string name="verse_profile_list_error_sentence">משהו השתבש בטעינת הרשימה הזו.</string>
+    <string name="verse_profile_load_error_sentence">משהו השתבש בטעינת הקורא הזה.</string>
+    <string name="verse_profile_not_synced_yet">טרם סונכרן</string>
+    <string name="verse_profile_open_profile">פתח פרופיל</string>
+    <string name="verse_profile_open_reader">פתח קורא לפי שם משתמש</string>
+    <string name="verse_profile_saving">שומר…</string>
+    <string name="verse_profile_sign_out_confirm">להתנתק מ-Verse? הספרייה שלך במכשיר זה תישמר.</string>
+    <string name="verse_profile_signing_in">מתחבר…</string>
+    <string name="verse_profile_unnamed_reader">קורא Verse</string>
+    <string name="verse_profile_uploading_avatar">מעלה תמונה…</string>
+
+    
+    <string name="verse_tier_lock_needed">הגדר תחילה נעילת מסך במכשיר כדי להעלות את רמת התוכן.</string>
+
+    
+    <string name="verse_home_hero_view">צפייה</string>
+    <string name="verse_home_top_ten_trending">10 המובילים במגמה</string>
+    <string name="verse_home_search_hint">חיפוש סיפורים</string>
+    <string name="verse_home_offline_note">אתה לא מחובר. הספרייה שלך מוצגת.</string>
+
+    
+    <string name="verse_discover_filters">מסננים</string>
+    <string name="verse_discover_more_genres">עוד ז\'אנרים</string>
+    <string name="verse_discover_genres">ז\'אנרים</string>
+    <string name="verse_discover_website">אתר</string>
+    <string name="verse_discover_languages">שפות</string>
+    <string name="verse_discover_search_partial">לא ניתן היה להגיע לחלק מהמקורות. מוצגים אלה שהגיבו.</string>
+    <string name="verse_discover_search_partial_empty">לא ניתן היה להגיע לחלק מהמקורות, והשאר לא מצאו דבר עבור \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">המקורות שלך</string>
+    <string name="verse_sources_see_stores">ראה את החנויות למטה</string>
+    <string name="verse_sources_setup_needed">הגדרת התוכן שלך מסתירה את כל המקורות. שנה אותה כדי לקבל מקורות.</string>
+    <string name="verse_download_stopped">נעצר. הותקנו %1$d מקורות.</string>
+    <string name="verse_source_queued">בתור</string>
+    <string name="verse_source_hidden_by_tier">הותקן — מוסתר על ידי הגדרת התוכן שלך</string>
+    <string name="verse_language_no_match">שום שפה אינה תואמת את ”%1$s”.</string>
+    <string name="verse_tour_sources_hint">כפתור זה מביא את המקורות שלך. אחרי הסיור הקש עליו — או בחר את שלך למטה.</string>
+    <string name="verse_store_search_hint">חיפוש הרחבות</string>
+    <string name="verse_store_no_extension_match">שום הרחבה אינה תואמת את ”%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">בחרו איך Verse נראה. זה משתנה מיד.</string>
+    <string name="verse_theme_system_subtitle">לפי הטלפון</string>
+    <string name="verse_theme_light_subtitle">רקע בהיר</string>
+    <string name="verse_theme_dark_subtitle">רקע כחול כהה</string>
+    <string name="verse_downloads_used">בשימוש ההורדות</string>
+    <string name="verse_downloads_see_titles">הצגת כותרים שהורדו</string>
+    <string name="verse_downloads_wifi_only">הורדה רק ב-Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">חיסכון בנתוני סלולר</string>
+    <string name="verse_downloads_location">מיקום ההורדות</string>
+    <string name="verse_downloads_delete_all">מחיקת כל ההורדות</string>
+    <string name="verse_downloads_delete_all_subtitle">פינוי מקום בטלפון הזה</string>
+    <string name="verse_downloads_delete_confirm">כל הפרקים שהורדו יימחקו. הספרייה שלכם תישאר.</string>
+    <string name="verse_downloads_deleted">ההורדות נמחקו</string>
+    <string name="verse_downloads_delete_failed">לא ניתן למחוק הורדות. נסו שוב.</string>
+    <string name="verse_downloads_deleting">מוחק הורדות…</string>
+    <string name="verse_copied">הועתק</string>
+    <string name="verse_language_search_hint">חיפוש שפות</string>
+    <string name="verse_language_clear_search">ניקוי חיפוש</string>
+    <string name="verse_language_no_results">אין שפה שתואמת לחיפוש.</string>
+    <string name="verse_library_filter">מסנן</string>
+    <string name="verse_library_select">בחירה</string>
+    <string name="verse_library_selected_hidden">%1$s נבחרו ומוסתרים על ידי המסנן</string>
+    <string name="verse_library_undo">ביטול</string>
+    <string name="verse_library_action_failed">זה לא עבד. נסו שוב.</string>
+    <string name="verse_library_category_gone">הרשימה הזו אינה זמינה יותר.</string>
+    <string name="verse_library_identifying">מזהה…</string>
+    <string name="verse_library_identify_failed">לא ניתן היה לזהות חלק מהכותרים.</string>
+    <string name="verse_library_lists_title">רשימות</string>
+    <string name="verse_library_lists_showing">מציג %1$s מתוך %2$s רשימות</string>
+    <string name="verse_library_list_hidden">מוסתרת</string>
+    <string name="verse_library_list_show">הצגה</string>
+    <string name="verse_library_new_list_hint">שם רשימה חדשה</string>
+    <string name="verse_library_create_list">יצירה</string>
+    <string name="verse_library_unread_count">%1$s שלא נקראו</string>
+    <string name="verse_list_add_titles">הוספת כותרים</string>
+    <string name="verse_list_add_failed">לא ניתן להוסיף את הכותר הזה. נסו שוב.</string>
+    <string name="verse_list_not_found">הרשימה הזו אינה זמינה יותר.</string>
+    <string name="verse_list_no_candidates">כותרים שתשמרו בספרייה יופיעו כאן.</string>
+    <string name="verse_list_already_added">כבר ברשימה הזו</string>
+    <string name="verse_profile_last_synced">סונכרן לאחרונה %1$s</string>
+    <string name="verse_username_label">שם משתמש</string>
+    <string name="verse_advanced_appearance_subtitle">כל ערכות הצבעים ואפשרויות התצוגה</string>
+    <string name="verse_advanced_downloads_subtitle">מהירות, פורמטים והורדות אוטומטיות</string>
+    <string name="verse_advanced_library_subtitle">מיון, קטגוריות ועדכונים</string>
+    <string name="verse_advanced_reader_subtitle">דפים, כיוון ונוחות קריאה</string>
+    <string name="verse_advanced_player_subtitle">הפעלה, כתוביות ומחוות</string>
+    <string name="verse_advanced_tracking_subtitle">חיבור שירותי מעקב</string>
+    <string name="verse_advanced_browse_subtitle">התנהגות מקורות והרחבות</string>
+    <string name="verse_advanced_security_subtitle">נעילת האפליקציה והגנת גישה</string>
+    <string name="verse_advanced_advanced_subtitle">אפשרויות טכניות למומחים</string>
+
+    
+    <string name="verse_work_airing_in">ישודר בעוד %1$s</string>
+    <string name="verse_work_chapter_fallback">פרק</string>
+    <string name="verse_work_delete_chapters_count">למחוק %1$d פרקים?</string>
+    <string name="verse_work_delete_episodes_count">למחוק %1$d פרקים?</string>
+    <string name="verse_work_episode_fallback">פרק</string>
+    <string name="verse_work_filter_any">הכל</string>
+    <string name="verse_work_filter_exclude">החרג</string>
+    <string name="verse_work_filter_include">כלול</string>
+    <string name="verse_work_no_extra_info">אין מידע נוסף על יצירה זו.</string>
+    <string name="verse_work_ratings_unavailable">הדירוגים אינם זמינים לכותרת זו.</string>
+    <string name="verse_work_scanlator_hidden">מוסתר</string>
+    <string name="verse_work_scanlator_hidden_chapters">מסנן הסקנלטורים מסתיר את כל הפרקים.</string>
+    <string name="verse_work_scanlator_shown">מוצג</string>
+    <string name="verse_work_selected_count">נבחרו %1$d</string>
+    <string name="verse_work_show_badges">הצג תגים</string>
+    <string name="verse_work_show_titles">הצג כותרות</string>
+    <string name="verse_work_tap_again_remove">הקש שוב על הדירוג שלך כדי להסירו.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">מקור אחד מוסתר על ידי הגדרת התוכן שלך</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d מקורות מוסתרים על ידי הגדרת התוכן שלך</string>
+
+    
+    <string name="verse_work_scanlator_show_all">הצג הכל</string>
+    <string name="verse_work_scanlator_hide_all">הסתר הכל</string>
+
+    
+    <string name="verse_genre_dementia">דמנציה</string>
+    <string name="verse_genre_demons">שדים</string>
+    <string name="verse_genre_game">משחק</string>
+    <string name="verse_genre_harem">הרמון</string>
+    <string name="verse_genre_historical">היסטורי</string>
+    <string name="verse_genre_isekai">איסקאי</string>
+    <string name="verse_genre_josei">ג\'וסיי</string>
+    <string name="verse_genre_magic">קסם</string>
+    <string name="verse_genre_martial_arts">אמנויות לחימה</string>
+    <string name="verse_genre_military">צבאי</string>
+    <string name="verse_genre_parody">פרודיה</string>
+    <string name="verse_genre_police">משטרה</string>
+    <string name="verse_genre_samurai">סמוראי</string>
+    <string name="verse_genre_school_life">חיי בית ספר</string>
+    <string name="verse_genre_seinen">סיינן</string>
+    <string name="verse_genre_shoujo">שוג\'ו</string>
+    <string name="verse_genre_shounen">שונן</string>
+    <string name="verse_genre_space">חלל</string>
+    <string name="verse_genre_super_power">כוח על</string>
+    <string name="verse_genre_vampire">ערפד</string>
+    <string name="verse_search_genre_by_name">חיפוש לפי שם</string>
+    <string name="verse_search_genre_chip">ז\'אנר: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">שמרו עותק של הספרייה וההגדרות שלכם, או שחזרו עותק.</string>
+    <string name="verse_backup_now">גבה עכשיו</string>
+    <string name="verse_backup_started">הגיבוי התחיל</string>
+    <string name="verse_backup_last">גיבוי אחרון: %1$s</string>
+    <string name="verse_backup_never">עדיין אין גיבוי בטלפון הזה.</string>
+    <string name="verse_advanced_data_subtitle">לוח זמנים לגיבוי, מטמון וייצוא ספרייה</string>
+    <string name="verse_downloads_delete_partial">לא ניתן היה למחוק חלק מההורדות. %1$s עדיין בטלפון שלכם.</string>
+    <string name="verse_downloads_location_app_folder">תיקיית אפליקציית Verse</string>
+    <string name="verse_library_identify_failed_soft">לא ניתן לזהות — הקישו כדי לנסות שוב</string>
+    <string name="verse_profile_sign_in_unavailable">הכניסה עדיין לא זמינה בגרסה הזו. כל השאר עובד בלי חשבון.</string>
+    <string name="verse_theme_colors_on">צבעי Verse פעילים</string>
+    <string name="verse_theme_colors_off">צבעים אחרים פעילים. בחרו בהיר, כהה או מערכת כדי להשתמש בצבעי Verse.</string>
+    <string name="verse_list_candidates_loading">טוען את הכותרות שלכם…</string>
+    <string name="verse_list_candidates_failed">לא ניתן היה לטעון את הכותרות שלכם.</string>
+
+    
+    <string name="verse_sources_all_off">המקורות שלך כבויים. אפשר להדליק אותם מחדש ב-Extensions.</string>
+    <string name="verse_sources_manage_extensions">ניהול Extensions</string>
+
+    
+    <string name="verse_manual_match_action">מצא את הכותרת הזו</string>
+    <string name="verse_manual_match_explain">לא הצלחנו להתאים את הכותרת הזו באופן אוטומטי. בחר את הנכונה:</string>
+    <string name="verse_manual_match_none">אף אחד מאלה</string>
+    <string name="verse_manual_match_no_results">לא מצאנו דבר עבור הכותרת הזו.</string>
+    <string name="verse_manual_match_failed">לא ניתן לטעון התאמות. בדוק את החיבור ונסה שוב.</string>
+    <string name="verse_manual_match_searching">מחפש…</string>
+    <string name="verse_work_scanlators_title">סורקים</string>
+
+    
+    <string name="verse_manual_match_search_hint">הקלידו את הכותרת באנגלית או ברומאג\'י</string>
+    <string name="verse_manual_match_search_action">חיפוש</string>
+
+    
+    <string name="verse_restore_sentence">זה מחזיר את הספרייה, הרשימות וההגדרות שלך מקובץ הגיבוי שבחרת. מה שיש עכשיו בטלפון הזה יוחלף בתוכן הקובץ.</string>
+    <string name="verse_restore_chosen_file">הקובץ שבחרת: %1$s</string>
+    <string name="verse_restore_unnamed_file">קובץ גיבוי</string>
+    <string name="verse_restore_checking">בודק את הקובץ הזה…</string>
+    <string name="verse_restore_working">משחזר את הגיבוי שלך… זה יכול לקחת זמן. אפשר לצאת מהמסך הזה — Verse יודיע לך כשזה יסתיים.</string>
+    <string name="verse_restore_done">הספרייה שלך חזרה. ההגדרות תואמות לקובץ, חוץ מהגדרת התוכן שלך, ששחזור לעולם לא מעלה.</string>
+    <string name="verse_restore_failed">השחזור לא הסתיים. בדוק את הספרייה שלך, ואז נסה שוב — או בחר קובץ גיבוי אחר.</string>
+    <string name="verse_restore_invalid_file">לא ניתן היה לקרוא את הקובץ הזה כגיבוי של Verse. בחר קובץ גיבוי שנוצר על ידי Verse ונסה שוב.</string>
+    <string name="verse_restore_missing_note">חלק מהדברים בגיבוי הזה צריכים מקורות או חשבונות שעדיין לא מוכנים בטלפון הזה. עדיין אפשר לשחזר; החלקים האלה עלולים לא להיפתח עד שתוסיף אותם.</string>
+    <string name="verse_restore_pick_other">בחר קובץ אחר</string>
+    <string name="verse_downloads_location_loading">בודק…</string>
+    <string name="verse_library_list_will_show">יוצג כשתלחץ על סיום</string>
+    <string name="verse_library_list_keep_hidden">השאר מוסתר</string>
+    <string name="verse_library_removed_count">הוסרו %1$d כותרות מהספרייה שלך</string>
+
+    
+    <string name="verse_genre_yaoi">יאוי</string>
+    <string name="verse_genre_yuri">יורי</string>
+    <string name="verse_genre_shounen_ai">שונן איי</string>
+    <string name="verse_genre_shoujo_ai">שוג\'ו איי</string>
+    <string name="verse_search_clear_genre">נקה ז\'אנר</string>
+    <string name="verse_discover_sources_tier_hidden">הגדרת התוכן שלך מסתירה את המקורות שלך. שנה אותה כדי לראות אותם כאן.</string>
+    <string name="verse_discover_change_content_setting">שנה הגדרת תוכן</string>
+    <string name="verse_discover_sources_language_hidden">הגדרת השפה שלך מסתירה את המקורות שלך. הפעל שפה במקורות כדי לראות אותם כאן.</string>
+
+    
+    <string name="verse_restore_waiting">שחזור אחר מסתיים קודם. השחזור שלך יתחיל מעצמו. אפשר לעזוב את המסך הזה — Verse יתחיל אותו בשבילך.</string>
+    <string name="verse_restore_background">השחזור עדיין פועל ברקע. אפשר לצאת — הספרייה שלך תתעדכן כשהוא יסתיים.</string>
+    <string name="verse_library_selected_list_a11y">הרשימה %1$s נבחרה. הקש כדי להציג את הרשימה הראשית שלך.</string>
+    <string name="verse_library_titles_in_list">%1$s כותרות ברשימה זו</string>
+    <string name="verse_library_titles_in_list_one">כותרת אחת ברשימה זו</string>
+    <string name="verse_library_titles_all_lists">%1$s כותרות בכל הרשימות</string>
+    <string name="verse_library_titles_all_lists_one">כותרת אחת בכל הרשימות</string>
+
+    
+    <string name="verse_home_badge_unread">פרקים וחלקים שלא נקראו במקורות שאתה יכול לראות: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">שומר…</string>
+    <string name="verse_manual_match_confirm_failed">לא ניתן היה לשמור את ההתאמה הזו. בדוק את החיבור ונסה שוב.</string>
+
+    
+    <string name="verse_download_nothing_new">אין שום דבר חדש להוריד.</string>
+    <string name="verse_sources_extensions_off">המקורות המותקנים שלך כבויים. הפעל אותם מחדש ב-Extensions.</string>
+    <string name="verse_sources_only_local">עד כה רק הקבצים המקומיים שלך.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">הגדרת התוכן שלך מסתירה את המקור הזה. שנה אותה כדי לראות את הכותרות שלו כאן.</string>
+    <string name="verse_discover_trending_tier_hidden">הגדרת התוכן שלך מסתירה כותרות פופולריות. שנה אותה כדי לראות אותן כאן.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">הסתיים. הותקנו %1$d מקורות. %2$d דולגו בגלל הגדרת התוכן שלך.</string>
+    <string name="verse_download_done_skipped_failures">%2$d דולגו בגלל הגדרת התוכן שלך. הותקנו %1$d, %3$d לא הותקנו. נסה שוב למטה.</string>
+    <string name="verse_download_stopped_skipped">נעצר. הותקנו %1$d מקורות. %2$d דולגו בגלל הגדרת התוכן שלך.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">אין כרגע כותרים פופולריים של %1$s.</string>
+    <string name="verse_search_locals_only_tier_hidden">כרגע ניתן לחפש רק בקבצים המקומיים שלך. המקורות האחרים שלך מוסתרים על ידי הגדרת התוכן שלך.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">הגדרת התוכן שלך מסתירה את הכותרת הזו. שנה אותה כדי לראות עליה יותר כאן.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">השחזור בוטל לפני שהסתיים.</string>
+    <string name="verse_restore_foreign_running">שחזור כבר פועל. כשיסתיים, תוכל לשחזר קובץ זה.</string>
+    <string name="verse_library_tier_hidden_count">%1$d כותרות מוסתרות על ידי הגדרת התוכן שלך</string>
+    <string name="verse_library_tier_hidden_one">כותרת אחת מוסתרת על ידי הגדרת התוכן שלך</string>
+    <string name="verse_library_list_hidden_search">אין התאמות ברשימה זו. ההתאמות שלך נמצאות ברשימות האחרות שלך.</string>
+    <string name="verse_library_list_hidden_filter">מסנן הסוג שלך מסתיר רשימה זו.</string>
+    <string name="verse_library_search_type_hidden">מסנן הסוג שלך מסתיר את ההתאמות שלך.</string>
+    <string name="verse_library_see_your_titles">הצג את הכותרות שלך</string>
+    <string name="verse_tier_auth_failed">זה לא עבר. הגדרת התוכן שלך לא השתנתה.</string>
+    <string name="verse_profile_avatar_too_large">התמונה הזו גדולה מדי. בחר תמונה קטנה יותר.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">אפשרויות נוספות עבור %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">אין התאמות ברשימות המוצגות שלך. ההתאמות שלך נמצאות ברשימות המוסתרות שלך.</string>
+    <string name="verse_library_type_hidden_lists">אין כותרות מסוג זה ברשימות המוצגות שלך. הכותרות שלך נמצאות ברשימות המוסתרות שלך.</string>
+    <string name="verse_library_titles_hidden_lists">הכותרות שלך נמצאות ברשימות המוסתרות שלך.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">כותרת מוסתרת</string>
+    <string name="verse_list_add_check_failed">לא ניתן לבדוק את הכותרת הזו כעת. נסה שוב בעוד רגע.</string>
+    <string name="verse_downloads_delete_still_working">מחיקת ההורדות עדיין נמשכת. זה עשוי לקחת זמן מה.</string>
+    <string name="verse_downloads_deleting_hide">הסתר</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">אין תוצאות עבור \"%1$s\" בקבצים המקומיים שלך. הוסף מקורות כדי לחפש עוד.</string>
+    <string name="verse_work_tier_unchecked">הכותרת הזו עדיין לא נבדקה, ולכן היא נשארת מוסתרת בינתיים. נסו שוב, או שנו את הגדרת התוכן כדי לראות אותה.</string>
+    <string name="verse_list_add_hidden_by_tier">הכותרת הזו מוסתרת על ידי הגדרת התוכן שלך, ולכן לא נוספה.</string>
+    <string name="verse_download_run_error">משהו השתבש, ולכן ההורדה נעצרה מוקדם. הותקנו %1$d מקורות. נסה שוב למטה.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">כרגע ניתן לחפש רק בקבצים המקומיים שלך. המקורות שלכם כבויים.</string>
+    <string name="verse_search_locals_only_language_hidden">כרגע ניתן לחפש רק בקבצים המקומיים שלך. הגדרת השפה שלך מסתירה את המקורות שלך.</string>
+    <string name="verse_work_tier_checking">בודקים את הכותרת הזו…</string>
+    <string name="verse_work_tier_unchecked_no_match">הכותרת הזו עדיין לא נבדקה, ולכן היא נשארת מוסתרת בינתיים. מצאו את הכותרת הנכונה כדי לבדוק אותה, או שנו את הגדרת התוכן כדי לראות אותה.</string>
+    <string name="verse_profile_list_more_title_one">כותרת אחת נוספת</string>
+    <string name="verse_profile_list_more_titles">עוד %1$d כותרות</string>
+    <string name="verse_language_results_count">שפות: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">לא ניתן היה לשחזר את הגדרת התוכן שלך, אז היא נשארת כפי שהייתה. כל השאר חזר.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">בודק כותרת אחת…</string>
+    <string name="verse_profile_list_checking_count">בודק %1$d כותרות…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">לא ניתן לטעון את הדירוגים. בדוק את החיבור ונסה שוב.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">נמצא ב־%1$s — פתח אותו מהתוצאות שלמטה</string>
+
+    <!-- Verse -->
+    <string name="not_selected">לא נבחר</string>
+    <string name="selected">נבחר</string>
 </resources>
