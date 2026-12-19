@@ -178,16 +178,12 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
                 // The service is being destroyed: abandon the
                 // session so nothing lands, settle the entry,
                 // then let the cancellation propagate.
-                if (sessionId != null) {
-                    abandonSessionQuietly(sessionId)
-                }
+                sessionId?.let { abandonSessionQuietly(it) }
                 continueQueue(InstallStep.Error, entry)
                 throw e
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e) { "Failed to install extension ${entry.downloadId} ${entry.uri}" }
-                if (sessionId != null) {
-                    abandonSessionQuietly(sessionId)
-                }
+                sessionId?.let { abandonSessionQuietly(it) }
                 continueQueue(InstallStep.Error, entry)
             } finally {
                 cancelledDownloads.remove(entry.downloadId)

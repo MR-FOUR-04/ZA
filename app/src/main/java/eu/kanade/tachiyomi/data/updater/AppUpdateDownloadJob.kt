@@ -185,6 +185,21 @@ class AppUpdateDownloadJob(private val context: Context, workerParams: WorkerPar
         }
     }
 
+    /** Outcome of an install attempt, ready for the UI to render. */
+    enum class InstallResult {
+        /** The system installer was launched. */
+        STARTED,
+
+        /** This copy is re-signed; updates are refused. */
+        BLOCKED_TAMPERED,
+
+        /** The file failed verification and was deleted. */
+        VERIFICATION_FAILED,
+
+        /** The installer could not be started. */
+        FAILED,
+    }
+
     companion object {
         private const val TAG = "AppUpdateDownload"
         private const val UPDATE_APK_NAME = "update.apk"
@@ -267,21 +282,6 @@ class AppUpdateDownloadJob(private val context: Context, workerParams: WorkerPar
                 .getWorkInfosFlow(WorkQuery.Builder.fromTags(listOf(TAG)).build())
                 .map { withIOContext { downloadedUpdate(context) } }
                 .distinctUntilChanged()
-        }
-
-        /** Outcome of an install attempt, ready for the UI to render. */
-        enum class InstallResult {
-            /** The system installer was launched. */
-            STARTED,
-
-            /** This copy is re-signed; updates are refused. */
-            BLOCKED_TAMPERED,
-
-            /** The file failed verification and was deleted. */
-            VERIFICATION_FAILED,
-
-            /** The installer could not be started. */
-            FAILED,
         }
 
         /**
