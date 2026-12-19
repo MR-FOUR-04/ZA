@@ -1555,4 +1555,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Znaleziono w %1$s — otwórz go z wyników poniżej</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Wysyłaj raporty o problemach</string>
+    <string name="pref_problem_reports_summary">Automatycznie wysyłaj anonimowe raporty o awariach, aby pomóc naprawiać problemy. Wysyłane są tylko dane techniczne (typ błędu, wersja aplikacji i urządzenia) — nigdy Twoja biblioteka, konto ani aktywność czytania</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Ta kopia Verse może nie być oryginalna</string>
+    <string name="verse_tamper_message">Verse sprawdził się i wykrył, że ta kopia została zmieniona po jej utworzeniu. Ktoś mógł ją skopiować lub zmodyfikować. Dla swojego bezpieczeństwa pobierz Verse ponownie z oficjalnej strony pobierania. Aktualizacje są wyłączone w tej kopii.</string>
+    <string name="verse_tamper_get_official">Pobierz oficjalny Verse</string>
+    <string name="verse_update_blocked_tamper">Aktualizacje są wyłączone, ponieważ ta kopia Verse może nie być oryginalna.</string>
+    <string name="verse_update_check_code">Kod bezpieczeństwa aktualizacji: %1$s</string>
+    <string name="verse_update_copy_code">Kopiuj cały kod</string>
+    <string name="verse_update_verify_failed_title">Aktualizacja zatrzymana dla Twojego bezpieczeństwa</string>
+    <string name="verse_update_verify_failed_message">Pobrana aktualizacja nie odpowiada kodowi bezpieczeństwa Verse, więc została usunięta i nie zostanie zainstalowana. Pobierz aktualizację ponownie z oficjalnej strony.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Pamięć jest pełna</string>
+    <string name="verse_storage_full_body">Verse nie mógł otworzyć swojej biblioteki, ponieważ na tym urządzeniu skończyło się miejsce w pamięci. Zwolnij trochę miejsca i spróbuj ponownie.</string>
+    <string name="verse_storage_full_open_settings">Otwórz ustawienia pamięci</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Twój folder pamięci jest niedostępny, więc ta kopia zapasowa została zapisana w folderze aplikacji.</string>
+    <string name="verse_storage_fallback_in_use">Folder pamięci niedostępny — na razie używany jest folder aplikacji</string>
 </resources>

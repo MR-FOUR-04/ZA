@@ -1541,4 +1541,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Encontrado em %1$s — abra-o a partir dos resultados abaixo</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Enviar relatórios de problemas</string>
+    <string name="pref_problem_reports_summary">Enviar automaticamente relatórios anônimos de falhas para ajudar a corrigir problemas. Só são enviados detalhes técnicos (tipo de erro, versão do aplicativo e do dispositivo) — nunca sua biblioteca, conta ou atividade de leitura</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Esta cópia do Verse pode não ser genuína</string>
+    <string name="verse_tamper_message">O Verse verificou a si mesmo e descobriu que esta cópia foi alterada depois de ser criada. Alguém pode tê-la copiado ou modificado. Para a sua segurança, baixe o Verse novamente da página oficial de download. As atualizações estão desativadas nesta cópia.</string>
+    <string name="verse_tamper_get_official">Baixar o Verse oficial</string>
+    <string name="verse_update_blocked_tamper">As atualizações estão desativadas porque esta cópia do Verse pode não ser genuína.</string>
+    <string name="verse_update_check_code">Código de segurança da atualização: %1$s</string>
+    <string name="verse_update_copy_code">Copiar o código completo</string>
+    <string name="verse_update_verify_failed_title">Atualização interrompida para a sua segurança</string>
+    <string name="verse_update_verify_failed_message">A atualização baixada não corresponde ao código de segurança do Verse, por isso foi excluída e não será instalada. Baixe a atualização novamente da página oficial.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">O armazenamento está cheio</string>
+    <string name="verse_storage_full_body">O Verse não conseguiu abrir sua biblioteca porque este dispositivo ficou sem espaço de armazenamento. Libere algum espaço e tente novamente.</string>
+    <string name="verse_storage_full_open_settings">Abrir configurações de armazenamento</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Sua pasta de armazenamento não está disponível, então este backup foi salvo na pasta do aplicativo.</string>
+    <string name="verse_storage_fallback_in_use">Pasta de armazenamento indisponível — usando a pasta do aplicativo por enquanto</string>
 </resources>

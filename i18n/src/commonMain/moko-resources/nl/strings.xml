@@ -1530,4 +1530,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Gevonden in %1$s — open het vanuit de resultaten hieronder</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Probleemrapporten verzenden</string>
+    <string name="pref_problem_reports_summary">Automatisch anonieme crashrapporten verzenden om problemen te helpen oplossen. Alleen technische gegevens worden verzonden (type fout, app- en apparaatversie) — nooit je bibliotheek, account of leesactiviteit</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Deze kopie van Verse is mogelijk niet echt</string>
+    <string name="verse_tamper_message">Verse heeft zichzelf gecontroleerd en ontdekt dat deze kopie is gewijzigd nadat deze was gemaakt. Iemand heeft deze mogelijk gekopieerd of aangepast. Download Verse voor uw veiligheid opnieuw vanaf de officiële downloadpagina. Updates zijn uitgeschakeld in deze kopie.</string>
+    <string name="verse_tamper_get_official">Haal de officiële Verse</string>
+    <string name="verse_update_blocked_tamper">Updates zijn uitgeschakeld omdat deze kopie van Verse mogelijk niet echt is.</string>
+    <string name="verse_update_check_code">Veiligheidscode van update: %1$s</string>
+    <string name="verse_update_copy_code">Volledige code kopiëren</string>
+    <string name="verse_update_verify_failed_title">Update gestopt voor uw veiligheid</string>
+    <string name="verse_update_verify_failed_message">De gedownloade update komt niet overeen met de veiligheidscode van Verse, dus deze is verwijderd en wordt niet geïnstalleerd. Download de update opnieuw vanaf de officiële pagina.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Opslag is vol</string>
+    <string name="verse_storage_full_body">Verse kon de bibliotheek niet openen omdat dit apparaat geen opslagruimte meer heeft. Maak wat ruimte vrij en probeer het opnieuw.</string>
+    <string name="verse_storage_full_open_settings">Opslaginstellingen openen</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Je opslagmap is niet beschikbaar, dus deze back-up is opgeslagen in de app-map.</string>
+    <string name="verse_storage_fallback_in_use">Opslagmap niet beschikbaar — voorlopig wordt de app-map gebruikt</string>
 </resources>

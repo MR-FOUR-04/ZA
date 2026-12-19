@@ -985,4 +985,27 @@
     <!-- Verse -->
     <string name="not_selected">Ikkje vald</string>
     <string name="selected">Vald</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Send problemrapportar</string>
+    <string name="pref_problem_reports_summary">Send automatisk anonyme krasjrapportar for å hjelpe med å løyse problem. Berre tekniske detaljar blir sende (feiltype, app- og einingsversjon) — aldri biblioteket, kontoen eller leseaktiviteten din</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Denne kopien av Verse er kanskje ikkje ekte</string>
+    <string name="verse_tamper_message">Verse har kontrollert seg sjølv og funne at denne kopien vart endra etter at han vart laga. Nokre kan ha kopiert eller endra han. For tryggleiken din bør du lasta ned Verse på nytt frå den offisielle nedlastingssida. Oppdateringar er slått av i denne kopien.</string>
+    <string name="verse_tamper_get_official">Hent den offisielle Verse</string>
+    <string name="verse_update_blocked_tamper">Oppdateringar er slått av fordi denne kopien av Verse kanskje ikkje er ekte.</string>
+    <string name="verse_update_check_code">Tryggleikskode for oppdatering: %1$s</string>
+    <string name="verse_update_copy_code">Kopier heile koden</string>
+    <string name="verse_update_verify_failed_title">Oppdateringa vart stoppa for tryggleiken din</string>
+    <string name="verse_update_verify_failed_message">Den nedlasta oppdateringa samsvarar ikkje med tryggleikskoden frå Verse, så ho vart sletta og vil ikkje bli installert. Last ned oppdateringa på nytt frå den offisielle sida.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Lagringa er full</string>
+    <string name="verse_storage_full_body">Verse kunne ikkje opne biblioteket sitt fordi denne eininga er tom for lagringsplass. Frigjer litt plass, og prøv igjen.</string>
+    <string name="verse_storage_full_open_settings">Opne lagringsinnstillingar</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Lagringsmappa di er ikkje tilgjengeleg, så denne tryggleikskopien vart lagra i app-mappa i staden.</string>
+    <string name="verse_storage_fallback_in_use">Lagringsmappa er ikkje tilgjengeleg — brukar app-mappa inntil vidare</string>
 </resources>
