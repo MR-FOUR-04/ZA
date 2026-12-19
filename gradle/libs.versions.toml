@@ -30,7 +30,7 @@ okhttp-brotli = { module = "com.squareup.okhttp3:okhttp-brotli", version.ref = "
 okhttp-dnsoverhttps = { module = "com.squareup.okhttp3:okhttp-dnsoverhttps", version.ref = "okhttp_version" }
 okio = "com.squareup.okio:okio:3.10.2"
 
-conscrypt-android = "org.conscrypt:conscrypt-android:2.5.3"
+conscrypt-android = "org.conscrypt:conscrypt-android:2.10.0"
 
 # app.cash.quickjs 0.9.2 (latest, 2021) ships 4KB-aligned libquickjs; zhanghai fork is
 # API-identical (app.cash.quickjs package) with 16KB-aligned .so, as used by mihon upstream.

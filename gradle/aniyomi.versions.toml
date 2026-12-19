@@ -2,7 +2,7 @@
 aniyomi-mpv-lib = "1.18.n"
 arthenica-smartexceptions = "0.2.1"
 constraint-layout = "1.1.0"
-ffmpeg-kit = "8.1.9"
+ffmpeg-kit = "7.1.7"
 media = "1.7.0"
 nanohttpd = "2.3.1"
 seeker = "1.2.2"
