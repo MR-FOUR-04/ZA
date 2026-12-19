@@ -1553,4 +1553,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Găsit în %1$s — deschideți-l din rezultatele de mai jos</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Trimite rapoarte de probleme</string>
+    <string name="pref_problem_reports_summary">Trimite automat rapoarte anonime de blocare pentru a ajuta la rezolvarea problemelor. Se trimit doar detalii tehnice (tipul erorii, versiunea aplicației și a dispozitivului) — niciodată biblioteca, contul sau activitatea ta de lectură</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Este posibil ca această copie Verse să nu fie autentică</string>
+    <string name="verse_tamper_message">Verse s-a verificat și a constatat că această copie a fost modificată după ce a fost creată. Cineva ar fi putut-o copia sau modifica. Pentru siguranța dvs., descărcați din nou Verse de pe pagina oficială de descărcare. Actualizările sunt dezactivate în această copie.</string>
+    <string name="verse_tamper_get_official">Obțineți Verse oficial</string>
+    <string name="verse_update_blocked_tamper">Actualizările sunt dezactivate deoarece este posibil ca această copie Verse să nu fie autentică.</string>
+    <string name="verse_update_check_code">Cod de siguranță al actualizării: %1$s</string>
+    <string name="verse_update_copy_code">Copiați codul complet</string>
+    <string name="verse_update_verify_failed_title">Actualizarea a fost oprită pentru siguranța dvs.</string>
+    <string name="verse_update_verify_failed_message">Actualizarea descărcată nu corespunde codului de siguranță de la Verse, așa că a fost ștearsă și nu va fi instalată. Descărcați din nou actualizarea de pe pagina oficială.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Stocarea este plină</string>
+    <string name="verse_storage_full_body">Verse nu și-a putut deschide biblioteca deoarece acest dispozitiv a rămas fără spațiu de stocare. Eliberați puțin spațiu și încercați din nou.</string>
+    <string name="verse_storage_full_open_settings">Deschide setările de stocare</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Folderul de stocare nu este disponibil, așa că această copie de rezervă a fost salvată în folderul aplicației.</string>
+    <string name="verse_storage_fallback_in_use">Folderul de stocare nu este disponibil — deocamdată se folosește folderul aplicației</string>
 </resources>

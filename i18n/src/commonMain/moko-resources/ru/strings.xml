@@ -1568,4 +1568,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Найдено в %1$s — откройте его из результатов ниже</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Отправлять отчёты о проблемах</string>
+    <string name="pref_problem_reports_summary">Автоматически отправлять анонимные отчёты о сбоях, чтобы помогать исправлять проблемы. Отправляются только технические данные (тип ошибки, версия приложения и устройства) — никогда ваша библиотека, аккаунт или история чтения</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Эта копия Verse может быть неподлинной</string>
+    <string name="verse_tamper_message">Verse проверил себя и обнаружил, что эта копия была изменена после создания. Кто-то мог скопировать или изменить её. Ради вашей безопасности скачайте Verse снова с официальной страницы загрузки. Обновления в этой копии отключены.</string>
+    <string name="verse_tamper_get_official">Получить официальный Verse</string>
+    <string name="verse_update_blocked_tamper">Обновления отключены, потому что эта копия Verse может быть неподлинной.</string>
+    <string name="verse_update_check_code">Код безопасности обновления: %1$s</string>
+    <string name="verse_update_copy_code">Копировать полный код</string>
+    <string name="verse_update_verify_failed_title">Обновление остановлено ради вашей безопасности</string>
+    <string name="verse_update_verify_failed_message">Скачанное обновление не соответствует коду безопасности Verse, поэтому оно было удалено и не будет установлено. Пожалуйста, скачайте обновление снова с официальной страницы.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Хранилище переполнено</string>
+    <string name="verse_storage_full_body">Verse не смог открыть свою библиотеку, потому что на этом устройстве закончилось место. Освободите немного места и попробуйте снова.</string>
+    <string name="verse_storage_full_open_settings">Открыть настройки хранилища</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Ваша папка хранилища недоступна, поэтому эта резервная копия была сохранена в папке приложения.</string>
+    <string name="verse_storage_fallback_in_use">Папка хранилища недоступна — пока используется папка приложения</string>
 </resources>
