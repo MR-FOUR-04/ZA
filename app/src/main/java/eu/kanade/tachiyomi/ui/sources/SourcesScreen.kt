@@ -1,5 +1,9 @@
 package eu.kanade.tachiyomi.ui.sources
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -53,10 +57,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.PermissionChecker
 import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
@@ -83,6 +89,7 @@ import eu.kanade.tachiyomi.ui.browse.manga.migration.sources.migrateMangaSourceT
 import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
 import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
 import eu.kanade.tachiyomi.ui.firstrun.tourTarget
+import eu.kanade.tachiyomi.util.system.launchRequestPackageInstallsPermission
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import mihon.domain.communitystore.CommunityStoreCatalog
@@ -124,6 +131,39 @@ data class SourcesScreen(
         val storesModel = rememberScreenModel { CommunityStoresScreenModel() }
         val storesState by storesModel.state.collectAsState()
         val storesSuccess = storesState as? CommunityStoresState.Success
+
+        val context = LocalContext.current
+
+        // With the LEGACY installer, an install prompt that lands
+        // while the app is backgrounded is surfaced through a
+        // notification; without POST_NOTIFICATIONS that prompt is
+        // silently dropped and the entry stalls. Ask for the
+        // permission at the moment Download All is tapped (the
+        // same contextual pattern as the app-update download).
+        // The run starts either way: in the foreground the prompt
+        // launches directly and needs no notification. The
+        // request lives here because only the composition has an
+        // Activity context to launch it from; the screen model
+        // stays permission-free.
+        val notificationPermissionLauncher = rememberLauncherForActivityResult(
+            ActivityResultContracts.RequestPermission(),
+        ) {
+            storesModel.downloadAll()
+        }
+        val onDownloadAll: () -> Unit = {
+            val needsNotificationPermission =
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                    DownloadAllManager.legacyInstallerSelected() &&
+                    PermissionChecker.checkSelfPermission(
+                        context,
+                        Manifest.permission.POST_NOTIFICATIONS,
+                    ) != PermissionChecker.PERMISSION_GRANTED
+            if (needsNotificationPermission) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                storesModel.downloadAll()
+            }
+        }
 
         var optionsSource by remember { mutableStateOf<SourcesScreenModel.SourceItem?>(null) }
         var showTierDialog by remember { mutableStateOf(false) }
@@ -276,7 +316,7 @@ data class SourcesScreen(
                                 planCount = success.downloadAllCount,
                                 planStoreCount = success.downloadAllStoreCount,
                                 planComplete = success.downloadAllCountComplete,
-                                onDownloadAll = storesModel::downloadAll,
+                                onDownloadAll = onDownloadAll,
                                 onOpenTierSettings = { showTierDialog = true },
                                 onOpenExtensions = openExtensions,
                                 onDismissSummary = storesModel::dismissDownloadSummary,
@@ -732,6 +772,38 @@ data class SourcesScreen(
 
         if (showTierDialog) {
             ContentTierDialog(onDismiss = { showTierDialog = false })
+        }
+
+        // Install-permission pre-flight: a bulk run tapped
+        // without the install-unknown-apps grant waits here
+        // for the one up-front grant instead of prompting
+        // per extension mid-run.
+        if (storesSuccess?.installPermissionNeeded == true) {
+            AlertDialog(
+                onDismissRequest = storesModel::dismissInstallPermissionNeeded,
+                text = {
+                    Text(
+                        text = stringResource(
+                            MR.strings.ext_permission_install_apps_warning,
+                        ),
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            storesModel.dismissInstallPermissionNeeded()
+                            context.launchRequestPackageInstallsPermission()
+                        },
+                    ) {
+                        Text(text = stringResource(MR.strings.action_settings))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = storesModel::dismissInstallPermissionNeeded) {
+                        Text(text = stringResource(MR.strings.action_cancel))
+                    }
+                },
+            )
         }
 
         optionsSource?.let { source ->

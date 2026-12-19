@@ -18,6 +18,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.domain.work.model.UnifiedSearchRules
 import tachiyomi.domain.work.model.WorkType
@@ -117,14 +118,36 @@ class SourcesScreenModel(
                     // Unknown warnings fail closed (hidden below the
                     // ALL tier) until the extension's warning lands;
                     // only the local sources are whitelisted.
+                    // Per-source id guards: an id-throwing
+                    // source drops out of the warnings map
+                    // instead of killing this derivation. The
+                    // browsable filter below already fails
+                    // closed on a missing warning; the failure
+                    // propagates into the hidden count so the
+                    // hiding stays explained while a broken
+                    // source is installed.
+                    var mangaIdFailure = false
                     val mangaWarnings = (mangaExtensions.installed + mangaExtensions.updates)
                         .flatMap { extension ->
-                            extension.sources.map { it.id to extension.contentWarning }
+                            extension.sources.mapNotNull { source ->
+                                val id = runCatching { source.id }.getOrNull()
+                                if (id == null) {
+                                    mangaIdFailure = true
+                                }
+                                id?.let { it to extension.contentWarning }
+                            }
                         }
                         .toMap()
+                    var animeIdFailure = false
                     val animeWarnings = (animeExtensions.installed + animeExtensions.updates)
                         .flatMap { extension ->
-                            extension.sources.map { it.id to extension.contentWarning }
+                            extension.sources.mapNotNull { source ->
+                                val id = runCatching { source.id }.getOrNull()
+                                if (id == null) {
+                                    animeIdFailure = true
+                                }
+                                id?.let { it to extension.contentWarning }
+                            }
                         }
                         .toMap()
                     val allSources = (
@@ -171,14 +194,22 @@ class SourcesScreenModel(
                     // yet is fail-closed out of the list, but the
                     // content setting is never blamed for it. Local
                     // sources carry no warning and never count.
+                    // While an installed source's id read fails,
+                    // a missing warning is no longer transient:
+                    // it resolves NSFW (the same fail-closed
+                    // reading the filter applies), so the count
+                    // explains the hiding instead of dropping
+                    // it silently.
                     val hiddenByTierCount = allSources.count { item ->
                         if (item.isLocal) {
                             false
                         } else if (item.isAnime) {
                             val warning = animeWarnings[item.id]
+                                ?: MangaContentWarning.NSFW.takeIf { animeIdFailure }
                             warning != null && warning !in tier.enabledWarnings()
                         } else {
                             val warning = mangaWarnings[item.id]
+                                ?: MangaContentWarning.NSFW.takeIf { mangaIdFailure }
                             warning != null && warning !in tier.enabledWarnings()
                         }
                     }

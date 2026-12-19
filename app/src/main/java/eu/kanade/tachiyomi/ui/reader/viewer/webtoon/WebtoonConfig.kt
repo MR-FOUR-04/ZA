@@ -44,6 +44,11 @@ class WebtoonConfig(
 
     val theme = readerPreferences.readerTheme().get()
 
+    override var navigator: ViewerNavigation = defaultNavigation()
+        set(value) {
+            field = value.also { it.invertMode = tappingInverted }
+        }
+
     init {
         readerPreferences.cropBordersWebtoon()
             .register({ imageCropBorders = it }, { imagePropertyChangedListener?.invoke() })
@@ -97,11 +102,6 @@ class WebtoonConfig(
             .onEach { themeChangedListener?.invoke() }
             .launchIn(scope)
     }
-
-    override var navigator: ViewerNavigation = defaultNavigation()
-        set(value) {
-            field = value.also { it.invertMode = tappingInverted }
-        }
 
     override fun defaultNavigation(): ViewerNavigation {
         return LNavigation()

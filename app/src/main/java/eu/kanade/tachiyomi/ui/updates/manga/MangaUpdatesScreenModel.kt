@@ -220,11 +220,23 @@ class MangaUpdatesScreenModel(
                 },
             ) { updates, tierData ->
                 val (tier, extensions, extensionsReady) = tierData
+                // An id-throwing source drops out of the map;
+                // the failure holds readiness down so its
+                // updates fail closed instead of reading as
+                // uninstalled (visible).
+                var anyIdFailure = false
                 val warnings = extensions
                     .flatMap { extension ->
-                        extension.sources.map { it.id to extension.contentWarning }
+                        extension.sources.mapNotNull { source ->
+                            val id = runCatching { source.id }.getOrNull()
+                            if (id == null) {
+                                anyIdFailure = true
+                            }
+                            id?.let { it to extension.contentWarning }
+                        }
                     }
                     .toMap()
+                val effectiveReady = extensionsReady && !anyIdFailure
                 // Seed persisted verdicts and detect
                 // identity changes before anything
                 // publishes, so a known-adult title never
@@ -235,7 +247,7 @@ class MangaUpdatesScreenModel(
                     val warning = when {
                         update.sourceId == LocalMangaSource.ID -> MangaContentWarning.SAFE
                         warnings.containsKey(update.sourceId) -> warnings[update.sourceId]
-                        !extensionsReady -> MangaContentWarning.NSFW
+                        !effectiveReady -> MangaContentWarning.NSFW
                         else -> null
                     }
                     UnifiedLibraryLogic.mangaHiddenByTier(
@@ -250,7 +262,7 @@ class MangaUpdatesScreenModel(
                 // notice count can scope itself to the day
                 // filter actually on screen.
                 val hiddenTitleDates = hiddenUpdates.map { it.mangaId to it.dateFetch }
-                UpdatesTierResult(updates, visible, hiddenTitleDates, extensionsReady)
+                UpdatesTierResult(updates, visible, hiddenTitleDates, effectiveReady)
             }
                 .catch {
                     logcat(LogPriority.ERROR, it)

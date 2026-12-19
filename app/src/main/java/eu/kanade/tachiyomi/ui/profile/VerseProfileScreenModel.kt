@@ -28,11 +28,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import logcat.LogPriority
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.backend.model.CreateListRequest
 import tachiyomi.domain.backend.model.SyncLibraryEntry
 import tachiyomi.domain.backend.model.UpdateProfileRequest
@@ -213,105 +216,80 @@ class VerseProfileScreenModel(
 
     init {
         screenModelScope.launch {
-            authManager.state.collect { auth ->
-                when (auth) {
-                    is VerseAuthState.SignedIn -> {
-                        _state.update {
-                            it.copy(
-                                isLoading = false,
-                                user = auth.user,
-                                needsUsername = auth.needsUsername,
-                            )
-                        }
-                        refreshSignedInData()
-                    }
-                    VerseAuthState.SignedOut -> {
-                        // In-flight refreshes and preview
-                        // computes belong to the signed-in
-                        // session: cancel them and claim a
-                        // fresh generation so none of them
-                        // can publish over the cleared state.
-                        previewGeneration.incrementAndGet()
-                        refreshGeneration.incrementAndGet()
-                        // Cancel under the install lock so
-                        // it reaches the newest installed
-                        // refresh: an install racing this
-                        // sign-out either lands first (and
-                        // is cancelled here) or after (its
-                        // generation predates the increment
-                        // above, so its publish stays
-                        // gated). Reading the variable
-                        // outside the lock could cancel a
-                        // job an install had just displaced
-                        // and miss its replacement.
-                        synchronized(refreshJobLock) {
-                            refreshJob?.cancel()
-                        }
-                        previewJob?.cancel()
-                        previewRetryJob?.cancel()
-                        libraryPreviewJob?.cancel()
-                        // Working ops belong to the signed-in
-                        // session too: claim a fresh working
-                        // generation and cancel the running
-                        // one, so an op past its last
-                        // suspension cannot publish over the
-                        // cleared state, and free its dialog.
-                        workingGeneration.incrementAndGet()
-                        workingJob?.cancel()
-                        workingJob = null
-                        _state.update {
-                            it.copy(
-                                isLoading = false,
-                                isWorking = false,
-                                workingOp = null,
-                                // Signed-in errors and dialogs
-                                // die with the session: no
-                                // error dialog with signed-in
-                                // retry actions may sit on the
-                                // signed-out screen. A sign-in
-                                // failure after this update
-                                // publishes its own error
-                                // under its own generation.
-                                error = null,
-                                showDeleteConfirm = false,
-                                showEditProfile = false,
-                                showCreateList = false,
-                                user = null,
-                                needsUsername = false,
-                                lists = emptyList(),
-                                listPreviews = emptyMap(),
-                                listsError = false,
-                                following = emptyList(),
-                                followingError = false,
-                            )
-                        }
+            authManager.state
+                .catch { e ->
+                    logcat(LogPriority.ERROR, e) { "Profile auth collector failed" }
+                    // Never wedge on the loading spinner: an
+                    // auth-stream failure settles as an error
+                    // the screen can show and retry from.
+                    _state.update { it.copy(isLoading = false, error = "profile_load_failed") }
+                }
+                .collect { auth ->
+                    try {
+                        onAuthEmission(auth)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Profile auth emission handling failed" }
+                        _state.update { it.copy(isLoading = false, error = "profile_load_failed") }
                     }
                 }
-            }
         }
         screenModelScope.launch {
-            syncManager.state.collect { sync ->
-                _state.update { it.copy(syncState = sync) }
-            }
+            syncManager.state
+                .catch { e -> logcat(LogPriority.ERROR, e) { "Profile sync collector failed" } }
+                .collect { sync ->
+                    try {
+                        _state.update { it.copy(syncState = sync) }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Profile sync emission handling failed" }
+                    }
+                }
         }
         // List previews follow the tier live: lowering the
         // tier (or an extension warning flipping) clears the
         // previews at once — fail-closed, no stale titles —
         // then republishes them filtered under the new tier.
         screenModelScope.launchIO {
-            sourcePreferences.mangaContentTierChanges().drop(1).collect {
-                recomputeListPreviews()
-            }
+            sourcePreferences.mangaContentTierChanges().drop(1)
+                .catch { e -> logcat(LogPriority.ERROR, e) { "Profile tier collector failed" } }
+                .collect {
+                    try {
+                        recomputeListPreviews()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Profile tier emission handling failed" }
+                    }
+                }
         }
         screenModelScope.launchIO {
-            mangaExtensionManager.installedExtensionsFlow.drop(1).collect {
-                recomputeListPreviews()
-            }
+            mangaExtensionManager.installedExtensionsFlow.drop(1)
+                .catch { e -> logcat(LogPriority.ERROR, e) { "Profile manga-extensions collector failed" } }
+                .collect {
+                    try {
+                        recomputeListPreviews()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Profile manga-extensions emission handling failed" }
+                    }
+                }
         }
         screenModelScope.launchIO {
-            animeExtensionManager.installedExtensionsFlow.drop(1).collect {
-                recomputeListPreviews()
-            }
+            animeExtensionManager.installedExtensionsFlow.drop(1)
+                .catch { e -> logcat(LogPriority.ERROR, e) { "Profile anime-extensions collector failed" } }
+                .collect {
+                    try {
+                        recomputeListPreviews()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Profile anime-extensions emission handling failed" }
+                    }
+                }
         }
         screenModelScope.launchIO {
             combine(
@@ -362,21 +340,15 @@ class VerseProfileScreenModel(
                     }
                 }
                 stats to fingerprint
+            }.catch { e ->
+                logcat(LogPriority.ERROR, e) { "Profile library collector failed" }
             }.collect { (localStats, fingerprint) ->
-                _state.update { it.copy(localStats = localStats) }
-                if (fingerprint != lastLibraryFingerprint) {
-                    lastLibraryFingerprint = fingerprint
-                    // Invalidate synchronously, before the
-                    // debounce: the fingerprint moved, so a
-                    // preview computed against the old
-                    // library rows can name a title the
-                    // library already hides (an identity
-                    // flip with no proof change is invisible
-                    // to the compute's own drift check). The
-                    // debounced recompute below refills the
-                    // cleared previews.
-                    invalidatePreviewsForLibraryChange()
-                    scheduleLibraryPreviewRecompute()
+                try {
+                    onLibraryEmission(localStats, fingerprint)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Profile library emission handling failed" }
                 }
             }
         }
@@ -385,19 +357,133 @@ class VerseProfileScreenModel(
         // reconnecting alone emits no library change.
         screenModelScope.launchIO {
             var wasOnline = application.activeNetworkState().isOnline
-            application.networkStateFlow().collect { networkState ->
-                val online = networkState.isOnline
-                if (online &&
-                    !wasOnline &&
-                    _state.value.listPreviews.values.any { it.hasUnresolved }
-                ) {
-                    recomputeListPreviews()
+            application.networkStateFlow()
+                .catch { e -> logcat(LogPriority.ERROR, e) { "Profile network collector failed" } }
+                .collect { networkState ->
+                    try {
+                        val online = networkState.isOnline
+                        if (online &&
+                            !wasOnline &&
+                            _state.value.listPreviews.values.any { it.hasUnresolved }
+                        ) {
+                            recomputeListPreviews()
+                        }
+                        wasOnline = online
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Profile network emission handling failed" }
+                    }
                 }
-                wasOnline = online
-            }
         }
         if (authManager.isSignedIn) {
-            screenModelScope.launchIO { authManager.refreshProfile() }
+            screenModelScope.launchIO {
+                try {
+                    authManager.refreshProfile()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Profile refresh failed" }
+                }
+            }
+        }
+    }
+
+    private fun onLibraryEmission(localStats: VerseLocalStats, fingerprint: String) {
+        _state.update { it.copy(localStats = localStats) }
+        if (fingerprint != lastLibraryFingerprint) {
+            // Invalidate synchronously, before the
+            // debounce: the fingerprint moved, so a
+            // preview computed against the old
+            // library rows can name a title the
+            // library already hides (an identity
+            // flip with no proof change is invisible
+            // to the compute's own drift check). The
+            // debounced recompute below refills the
+            // cleared previews.
+            invalidatePreviewsForLibraryChange()
+            scheduleLibraryPreviewRecompute()
+            // Claim the fingerprint only after the
+            // invalidation succeeds: a throw above
+            // must not dedupe away the retry on the
+            // next emission.
+            lastLibraryFingerprint = fingerprint
+        }
+    }
+
+    private fun onAuthEmission(auth: VerseAuthState) {
+        when (auth) {
+            is VerseAuthState.SignedIn -> {
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        user = auth.user,
+                        needsUsername = auth.needsUsername,
+                    )
+                }
+                refreshSignedInData()
+            }
+            VerseAuthState.SignedOut -> {
+                // In-flight refreshes and preview
+                // computes belong to the signed-in
+                // session: cancel them and claim a
+                // fresh generation so none of them
+                // can publish over the cleared state.
+                previewGeneration.incrementAndGet()
+                refreshGeneration.incrementAndGet()
+                // Cancel under the install lock so
+                // it reaches the newest installed
+                // refresh: an install racing this
+                // sign-out either lands first (and
+                // is cancelled here) or after (its
+                // generation predates the increment
+                // above, so its publish stays
+                // gated). Reading the variable
+                // outside the lock could cancel a
+                // job an install had just displaced
+                // and miss its replacement.
+                synchronized(refreshJobLock) {
+                    refreshJob?.cancel()
+                }
+                previewJob?.cancel()
+                previewRetryJob?.cancel()
+                libraryPreviewJob?.cancel()
+                // Working ops belong to the signed-in
+                // session too: claim a fresh working
+                // generation and cancel the running
+                // one, so an op past its last
+                // suspension cannot publish over the
+                // cleared state, and free its dialog.
+                workingGeneration.incrementAndGet()
+                workingJob?.cancel()
+                workingJob = null
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        isWorking = false,
+                        workingOp = null,
+                        // Signed-in errors and dialogs
+                        // die with the session: no
+                        // error dialog with signed-in
+                        // retry actions may sit on the
+                        // signed-out screen. A sign-in
+                        // failure after this update
+                        // publishes its own error
+                        // under its own generation.
+                        error = null,
+                        showDeleteConfirm = false,
+                        showEditProfile = false,
+                        showCreateList = false,
+                        user = null,
+                        needsUsername = false,
+                        lists = emptyList(),
+                        listPreviews = emptyMap(),
+                        listsError = false,
+                        following = emptyList(),
+                        followingError = false,
+                    )
+                }
+            }
         }
     }
 
@@ -421,49 +507,12 @@ class VerseProfileScreenModel(
         // newest job for a later cancel to reach.
         val generation = refreshGeneration.incrementAndGet()
         val newRefreshJob = screenModelScope.launchIO {
-            val user = authManager.currentUser ?: return@launchIO
-            val listsResult = socialRepository.myListsResult()
-            val followingResult = socialRepository.followingResult(user.id)
-            // Lists publish with previews cleared in the
-            // same update, then a fresh recompute settles
-            // them under the current tier. Preview rows
-            // render only from previews — never raw item
-            // titles — so cleared previews fail closed
-            // (rows name no titles while resolving), and a
-            // tier lowered mid-fetch can never meet a
-            // stale preview publish: the publish itself
-            // carries no previews to go stale. The
-            // generation and identity checks run inside
-            // the update, so check and publish are atomic
-            // against a newer refresh publishing first, a
-            // sign-out that cleared the state mid-fetch —
-            // and against a sign-out/sign-in completing
-            // mid-fetch, which must never receive the
-            // previous account's lists.
-            var published = false
-            _state.update { state ->
-                if (refreshGeneration.get() != generation ||
-                    state.user?.id != user.id
-                ) {
-                    published = false
-                    state
-                } else {
-                    published = true
-                    state.copy(
-                        lists = listsResult.getOrDefault(state.lists),
-                        listPreviews = if (listsResult.isSuccess) {
-                            emptyMap()
-                        } else {
-                            state.listPreviews
-                        },
-                        listsError = listsResult.isFailure,
-                        following = followingResult.getOrDefault(state.following),
-                        followingError = followingResult.isFailure,
-                    )
-                }
-            }
-            if (published && listsResult.isSuccess) {
-                recomputeListPreviews()
+            try {
+                refreshSignedInDataInternal(generation)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Profile signed-in refresh failed" }
             }
         }
         // Compare-and-cancel install: only a generation
@@ -486,6 +535,53 @@ class VerseProfileScreenModel(
             } else {
                 newRefreshJob.cancel()
             }
+        }
+    }
+
+    private suspend fun refreshSignedInDataInternal(generation: Int) {
+        val user = authManager.currentUser ?: return
+        val listsResult = socialRepository.myListsResult()
+        val followingResult = socialRepository.followingResult(user.id)
+        // Lists publish with previews cleared in the
+        // same update, then a fresh recompute settles
+        // them under the current tier. Preview rows
+        // render only from previews — never raw item
+        // titles — so cleared previews fail closed
+        // (rows name no titles while resolving), and a
+        // tier lowered mid-fetch can never meet a
+        // stale preview publish: the publish itself
+        // carries no previews to go stale. The
+        // generation and identity checks run inside
+        // the update, so check and publish are atomic
+        // against a newer refresh publishing first, a
+        // sign-out that cleared the state mid-fetch —
+        // and against a sign-out/sign-in completing
+        // mid-fetch, which must never receive the
+        // previous account's lists.
+        var published = false
+        _state.update { state ->
+            if (refreshGeneration.get() != generation ||
+                state.user?.id != user.id
+            ) {
+                published = false
+                state
+            } else {
+                published = true
+                state.copy(
+                    lists = listsResult.getOrDefault(state.lists),
+                    listPreviews = if (listsResult.isSuccess) {
+                        emptyMap()
+                    } else {
+                        state.listPreviews
+                    },
+                    listsError = listsResult.isFailure,
+                    following = followingResult.getOrDefault(state.following),
+                    followingError = followingResult.isFailure,
+                )
+            }
+        }
+        if (published && listsResult.isSuccess) {
+            recomputeListPreviews()
         }
     }
 
@@ -531,8 +627,14 @@ class VerseProfileScreenModel(
         if (_state.value.lists.isEmpty()) return
         libraryPreviewJob?.cancel()
         libraryPreviewJob = screenModelScope.launchIO {
-            delay(LIBRARY_PREVIEW_DEBOUNCE_MS)
-            recomputeListPreviews()
+            try {
+                delay(LIBRARY_PREVIEW_DEBOUNCE_MS)
+                recomputeListPreviews()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Profile library preview recompute failed" }
+            }
         }
     }
 
@@ -576,26 +678,93 @@ class VerseProfileScreenModel(
         }
         if (!claimed) return
         previewJob = screenModelScope.launchIO {
-            val previews = computeListPreviews(lists, generation)
-            // The generation check runs inside the update so
-            // check and publish are atomic: a tier change
-            // that claimed a newer generation between a
-            // check and its publish can no longer be
-            // overwritten by this pass's stale previews.
-            // The retry chain spawns only when this publish
-            // landed.
+            try {
+                computeAndPublishPreviews(lists, generation)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Profile preview compute failed" }
+            }
+        }
+    }
+
+    private suspend fun computeAndPublishPreviews(
+        lists: List<VerseListResponse>,
+        generation: Int,
+    ) {
+        val previews = computeListPreviews(lists, generation)
+        // The generation check runs inside the update so
+        // check and publish are atomic: a tier change
+        // that claimed a newer generation between a
+        // check and its publish can no longer be
+        // overwritten by this pass's stale previews.
+        // The retry chain spawns only when this publish
+        // landed.
+        var published = false
+        _state.update { state ->
+            if (previewGeneration.get() == generation) {
+                published = true
+                state.copy(listPreviews = previews)
+            } else {
+                published = false
+                state
+            }
+        }
+        if (published) {
+            schedulePreviewRetryIfNeeded(generation, previews)
+        }
+    }
+
+    private suspend fun runPreviewRetry(generation: Int) {
+        var attempt = 0
+        var stillUnresolved = true
+        while (attempt < MAX_PREVIEW_RETRIES) {
+            // Spacing grows (15s, 30s, 45s) so the retries
+            // span a 60s rate-limit cooldown instead of
+            // exhausting inside it.
+            delay(PREVIEW_RETRY_DELAY_MS * (attempt + 1))
+            if (previewGeneration.get() != generation) return
+            attempt++
+            val lists = _state.value.lists
+            if (lists.isEmpty()) return
+            val retried = computeListPreviews(lists, generation)
+            // Atomic publish, mirroring ListDetail: the
+            // generation check inside the update is the
+            // only guard a tier change racing this retry
+            // cannot slip between.
             var published = false
             _state.update { state ->
                 if (previewGeneration.get() == generation) {
                     published = true
-                    state.copy(listPreviews = previews)
+                    state.copy(listPreviews = retried)
                 } else {
                     published = false
                     state
                 }
             }
-            if (published) {
-                schedulePreviewRetryIfNeeded(generation, previews)
+            if (!published) return
+            stillUnresolved = retried.values.any { it.hasUnresolved }
+            if (!stillUnresolved) return
+        }
+        if (!stillUnresolved) return
+        // One final retry after five quiet minutes: a
+        // double rate-limit can exhaust the chain on a
+        // profile that never emits again. A fresh
+        // recompute cancels this job and supersedes it;
+        // if the final retry still fails, the next
+        // trigger owns the heal.
+        delay(FINAL_PREVIEW_RETRY_DELAY_MS)
+        if (previewGeneration.get() != generation) return
+        val lists = _state.value.lists
+        if (lists.isEmpty()) return
+        val retried = computeListPreviews(lists, generation)
+        // Same atomic publish as the bounded retries
+        // above: check and publish in one update.
+        _state.update { state ->
+            if (previewGeneration.get() == generation) {
+                state.copy(listPreviews = retried)
+            } else {
+                state
             }
         }
     }
@@ -621,56 +790,12 @@ class VerseProfileScreenModel(
         // still exits on its generation check.
         val staleRetryJob = previewRetryJob
         val retryJob = screenModelScope.launchIO {
-            var attempt = 0
-            var stillUnresolved = true
-            while (attempt < MAX_PREVIEW_RETRIES) {
-                // Spacing grows (15s, 30s, 45s) so the retries
-                // span a 60s rate-limit cooldown instead of
-                // exhausting inside it.
-                delay(PREVIEW_RETRY_DELAY_MS * (attempt + 1))
-                if (previewGeneration.get() != generation) return@launchIO
-                attempt++
-                val lists = _state.value.lists
-                if (lists.isEmpty()) return@launchIO
-                val retried = computeListPreviews(lists, generation)
-                // Atomic publish, mirroring ListDetail: the
-                // generation check inside the update is the
-                // only guard a tier change racing this retry
-                // cannot slip between.
-                var published = false
-                _state.update { state ->
-                    if (previewGeneration.get() == generation) {
-                        published = true
-                        state.copy(listPreviews = retried)
-                    } else {
-                        published = false
-                        state
-                    }
-                }
-                if (!published) return@launchIO
-                stillUnresolved = retried.values.any { it.hasUnresolved }
-                if (!stillUnresolved) return@launchIO
-            }
-            if (!stillUnresolved) return@launchIO
-            // One final retry after five quiet minutes: a
-            // double rate-limit can exhaust the chain on a
-            // profile that never emits again. A fresh
-            // recompute cancels this job and supersedes it;
-            // if the final retry still fails, the next
-            // trigger owns the heal.
-            delay(FINAL_PREVIEW_RETRY_DELAY_MS)
-            if (previewGeneration.get() != generation) return@launchIO
-            val lists = _state.value.lists
-            if (lists.isEmpty()) return@launchIO
-            val retried = computeListPreviews(lists, generation)
-            // Same atomic publish as the bounded retries
-            // above: check and publish in one update.
-            _state.update { state ->
-                if (previewGeneration.get() == generation) {
-                    state.copy(listPreviews = retried)
-                } else {
-                    state
-                }
+            try {
+                runPreviewRetry(generation)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Profile preview retry failed" }
             }
         }
         previewRetryJob = retryJob

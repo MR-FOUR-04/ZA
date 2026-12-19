@@ -48,6 +48,11 @@ class PagerConfig(
     var landscapeZoom = false
         private set
 
+    override var navigator: ViewerNavigation = defaultNavigation()
+        set(value) {
+            field = value.also { it.invertMode = this.tappingInverted }
+        }
+
     init {
         readerPreferences.readerTheme()
             .register(
@@ -124,11 +129,6 @@ class PagerConfig(
             else -> ReaderPageImageView.ZoomStartPosition.CENTER
         }
     }
-
-    override var navigator: ViewerNavigation = defaultNavigation()
-        set(value) {
-            field = value.also { it.invertMode = this.tappingInverted }
-        }
 
     override fun defaultNavigation(): ViewerNavigation {
         return when (viewer) {
