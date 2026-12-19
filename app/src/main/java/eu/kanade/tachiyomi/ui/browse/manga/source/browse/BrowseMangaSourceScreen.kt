@@ -120,6 +120,29 @@ import tachiyomi.domain.entries.manga.model.asMangaCover
 import tachiyomi.domain.source.manga.model.StubMangaSource
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.browse_genre_all
+import tachiyomi.i18n.latest
+import tachiyomi.i18n.loading
+import tachiyomi.i18n.local_source_help_guide
+import tachiyomi.i18n.popular
+import tachiyomi.i18n.unified_search_hint
+import tachiyomi.i18n.verse_catalogue_tier_hidden
+import tachiyomi.i18n.verse_discover_catalogue_empty
+import tachiyomi.i18n.verse_discover_catalogue_error
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_discover_clear_search
+import tachiyomi.i18n.verse_discover_filters
+import tachiyomi.i18n.verse_discover_genres
+import tachiyomi.i18n.verse_discover_in_library
+import tachiyomi.i18n.verse_discover_more_genres
+import tachiyomi.i18n.verse_discover_website
+import tachiyomi.i18n.work_type_anime
+import tachiyomi.i18n.work_type_manga
+import tachiyomi.i18n.work_type_manhua
+import tachiyomi.i18n.work_type_manhwa
+import tachiyomi.i18n.work_type_novel
+import tachiyomi.i18n.work_type_other
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
@@ -1108,9 +1131,11 @@ private fun CatalogueGrid(
                     )
                 }
             }
+
             mangaList.itemCount == 0 && refreshState is LoadState.Loading -> {
                 SkeletonGrid(modifier = Modifier.padding(top = VerseSpacing.lg))
             }
+
             mangaList.itemCount == 0 -> {
                 // Already on Popular, a "Popular" action would
                 // change nothing; the honest action is Retry,
@@ -1134,6 +1159,7 @@ private fun CatalogueGrid(
                     )
                 }
             }
+
             else -> {
                 // Scroll position survives rotation; a listing
                 // change (Popular/Latest/genre/search) starts
@@ -1233,6 +1259,7 @@ private fun CatalogueGrid(
                                 }
                             }
                         }
+
                         is LoadState.Error -> {
                             item(span = { GridItemSpan(maxLineSpan) }, key = "append-error") {
                                 CompactErrorRow(
@@ -1243,6 +1270,7 @@ private fun CatalogueGrid(
                                 )
                             }
                         }
+
                         else -> Unit
                     }
                 }

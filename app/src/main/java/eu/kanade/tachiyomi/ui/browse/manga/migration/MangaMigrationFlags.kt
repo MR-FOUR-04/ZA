@@ -6,6 +6,10 @@ import eu.kanade.tachiyomi.data.cache.MangaCoverCache
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadCache
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.categories
+import tachiyomi.i18n.chapters
+import tachiyomi.i18n.custom_cover
+import tachiyomi.i18n.delete_downloaded
 import uy.kohesive.injekt.injectLazy
 
 data class MangaMigrationFlag(

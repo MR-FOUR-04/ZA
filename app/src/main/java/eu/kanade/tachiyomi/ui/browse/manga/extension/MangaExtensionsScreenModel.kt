@@ -37,6 +37,8 @@ import mihon.domain.extension.manga.interactor.AddMangaExtensionStore
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.ext_installed
+import tachiyomi.i18n.ext_updates_pending
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import kotlin.time.Duration.Companion.seconds
@@ -106,6 +108,7 @@ class MangaExtensionsScreenModel(
                             } ||
                                 extension.name.contains(input, ignoreCase = true)
                         }
+
                         is MangaExtension.Installed -> {
                             extension.sources.any { source ->
                                 sourceMatches(
@@ -116,6 +119,7 @@ class MangaExtensionsScreenModel(
                             } ||
                                 extension.name.contains(input, ignoreCase = true)
                         }
+
                         is MangaExtension.Untrusted -> extension.name.contains(
                             input,
                             ignoreCase = true,

@@ -101,12 +101,15 @@ class UnifiedSearchScreenModel(
         /** Manga covers manga, manhua and novels; badges still show the true type. */
         fun matches(type: WorkType): Boolean = when (this) {
             ALL -> true
+
             ANIME -> type == WorkType.ANIME
+
             MANGA ->
                 type == WorkType.MANGA ||
                     type == WorkType.MANHUA ||
                     type == WorkType.NOVEL ||
                     type == WorkType.OTHER
+
             MANHWA -> type == WorkType.MANHWA
         }
     }
@@ -316,13 +319,13 @@ class UnifiedSearchScreenModel(
         )
     }
 
-    /** Both extension managers finished loading installed extensions. */
+    /* Both extension managers finished loading installed extensions. */
     private fun extensionsReady(): Boolean {
         return mangaExtensionManager.isInitialized.value &&
             animeExtensionManager.isInitialized.value
     }
 
-    /**
+    /*
      * An extension source is installed, on, and speaks an enabled
      * language, so only the content setting can be keeping it
      * out. Locals never count: they are not extensions, so
@@ -895,7 +898,9 @@ class UnifiedSearchScreenModel(
         updateSection(source) { section ->
             when {
                 sourceResult == null -> section.copy(status = SectionStatus.ERROR)
+
                 dedupedItems.isEmpty() -> section.copy(status = SectionStatus.EMPTY)
+
                 else -> section.copy(
                     status = SectionStatus.RESULTS,
                     items = dedupedItems,
@@ -932,7 +937,9 @@ class UnifiedSearchScreenModel(
         val byFilter = genreFilters?.second == true
         val searchQuery = when {
             genre == null -> query
+
             byFilter -> ""
+
             // No filter speaks this genre: search its name in
             // the source's own language, not in English.
             else -> VerseGenres.textQueryFor(genre, source.lang)
@@ -972,7 +979,9 @@ class UnifiedSearchScreenModel(
         val byFilter = genreFilters?.second == true
         val searchQuery = when {
             genre == null -> query
+
             byFilter -> ""
+
             // No filter speaks this genre: search its name in
             // the source's own language, not in English.
             else -> VerseGenres.textQueryFor(genre, source.lang)
@@ -1071,6 +1080,7 @@ class UnifiedSearchScreenModel(
                                 child.state = Filter.TriState.STATE_IGNORE
                             }
                         }
+
                         is Filter.CheckBox -> {
                             if (child === matched) {
                                 child.state = true
@@ -1082,10 +1092,12 @@ class UnifiedSearchScreenModel(
                                 child.state = false
                             }
                         }
+
                         else -> Unit
                     }
                 }
             }
+
             is Filter.Select<*> -> {
                 val index = VerseGenres.matchedOptionIndex(
                     target.values.map { it.toString() },
@@ -1096,6 +1108,7 @@ class UnifiedSearchScreenModel(
                     applied = true
                 }
             }
+
             else -> Unit
         }
         return filters to applied
@@ -1141,6 +1154,7 @@ class UnifiedSearchScreenModel(
                                 child.state = AnimeFilter.TriState.STATE_IGNORE
                             }
                         }
+
                         is AnimeFilter.CheckBox -> {
                             if (child === matched) {
                                 child.state = true
@@ -1152,10 +1166,12 @@ class UnifiedSearchScreenModel(
                                 child.state = false
                             }
                         }
+
                         else -> Unit
                     }
                 }
             }
+
             is AnimeFilter.Select<*> -> {
                 val index = VerseGenres.matchedOptionIndex(
                     target.values.map { it.toString() },
@@ -1166,6 +1182,7 @@ class UnifiedSearchScreenModel(
                     applied = true
                 }
             }
+
             else -> Unit
         }
         return filters to applied
@@ -1186,7 +1203,9 @@ class UnifiedSearchScreenModel(
                         else -> null
                     }
                 }
+
                 is Filter.Select<*> -> filter.values.map { it.toString() }
+
                 else -> emptyList()
             },
         )
@@ -1204,7 +1223,9 @@ class UnifiedSearchScreenModel(
                         else -> null
                     }
                 }
+
                 is AnimeFilter.Select<*> -> filter.values.map { it.toString() }
+
                 else -> emptyList()
             },
         )
@@ -1492,6 +1513,7 @@ class UnifiedSearchScreenModel(
                         when (section.status) {
                             SectionStatus.LOADING, SectionStatus.ERROR ->
                                 !section.isAnime || typeFilter.matches(WorkType.ANIME)
+
                             SectionStatus.RESULTS, SectionStatus.EMPTY -> true
                         }
                     }
@@ -1505,6 +1527,7 @@ class UnifiedSearchScreenModel(
                                     section.copy(items = items)
                                 }
                             }
+
                             SectionStatus.LOADING, SectionStatus.ERROR, SectionStatus.EMPTY ->
                                 section
                         }
@@ -1612,8 +1635,11 @@ class UnifiedSearchScreenModel(
             return when (section.status) {
                 SectionStatus.RESULTS ->
                     if (section.items.any { it.isExactMatch }) 0 else 1
+
                 SectionStatus.LOADING -> 2
+
                 SectionStatus.ERROR -> 3
+
                 SectionStatus.EMPTY -> 4
             }
         }

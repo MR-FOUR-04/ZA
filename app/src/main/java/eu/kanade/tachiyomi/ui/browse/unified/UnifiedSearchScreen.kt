@@ -128,6 +128,50 @@ import tachiyomi.domain.work.model.TrendingWork
 import tachiyomi.domain.work.model.UnifiedSearchSection
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_search
+import tachiyomi.i18n.browse_clear_filters
+import tachiyomi.i18n.home_empty_add_sources
+import tachiyomi.i18n.library_filter_all
+import tachiyomi.i18n.unified_search_exact_match
+import tachiyomi.i18n.unified_search_hint
+import tachiyomi.i18n.unified_search_show_more
+import tachiyomi.i18n.unified_search_tab_all
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_discover_clear_search
+import tachiyomi.i18n.verse_discover_found_in
+import tachiyomi.i18n.verse_discover_found_in_explore
+import tachiyomi.i18n.verse_discover_languages
+import tachiyomi.i18n.verse_discover_no_match
+import tachiyomi.i18n.verse_discover_no_results
+import tachiyomi.i18n.verse_discover_open_sources
+import tachiyomi.i18n.verse_discover_popular_searches
+import tachiyomi.i18n.verse_discover_search_empty_sources
+import tachiyomi.i18n.verse_discover_search_no_match_no_sources
+import tachiyomi.i18n.verse_discover_search_no_sources
+import tachiyomi.i18n.verse_discover_search_partial
+import tachiyomi.i18n.verse_discover_search_partial_empty
+import tachiyomi.i18n.verse_discover_search_prompt
+import tachiyomi.i18n.verse_discover_search_sources_off
+import tachiyomi.i18n.verse_discover_search_unreachable
+import tachiyomi.i18n.verse_discover_source_load_error
+import tachiyomi.i18n.verse_discover_sources_language_hidden
+import tachiyomi.i18n.verse_discover_sources_tier_hidden
+import tachiyomi.i18n.verse_discover_trending
+import tachiyomi.i18n.verse_discover_trending_error
+import tachiyomi.i18n.verse_discover_trending_tier_hidden
+import tachiyomi.i18n.verse_search_clear_genre
+import tachiyomi.i18n.verse_search_genre_by_name
+import tachiyomi.i18n.verse_search_genre_chip
+import tachiyomi.i18n.verse_search_locals_only_language_hidden
+import tachiyomi.i18n.verse_search_locals_only_sources_off
+import tachiyomi.i18n.verse_search_locals_only_tier_hidden
+import tachiyomi.i18n.work_type_anime
+import tachiyomi.i18n.work_type_manga
+import tachiyomi.i18n.work_type_manhua
+import tachiyomi.i18n.work_type_manhwa
+import tachiyomi.i18n.work_type_novel
+import tachiyomi.i18n.work_type_other
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -180,14 +224,19 @@ data class UnifiedSearchScreen(
         // stale, the state un-lands) never fights the user.
         val terminalShown = when {
             !state.hasSources -> !state.sourcesDiagnosisPending
+
             !state.hasSearched || state.isSearching || state.isQueryStale -> false
+
             // A retry in flight renders the list's skeletons,
             // never a terminal verdict, so the keyboard stays
             // as the user left it until the flight lands; the
             // landing flips this true again and hides it then.
             state.isRetrying -> false
+
             state.totalFailure -> true
+
             !state.hasAnyResults -> !state.sourcesDiagnosisPending
+
             else -> false
         }
         LaunchedEffect(terminalShown, state.isSearching, state.searchedKey) {
@@ -438,6 +487,7 @@ data class UnifiedSearchScreen(
                             // Change-setting action.
                             actionIcon = Icons.Outlined.Tune,
                         )
+
                         state.languageHiddenBehindLocals &&
                             !terminalDiagnosisShown -> BehindLocalsBanner(
                             message = stringResource(
@@ -455,6 +505,7 @@ data class UnifiedSearchScreen(
                             },
                             actionIcon = Icons.Filled.Add,
                         )
+
                         state.turnedOffBehindLocals &&
                             !terminalDiagnosisShown -> BehindLocalsBanner(
                             message = stringResource(
@@ -1358,6 +1409,7 @@ private fun ColumnScope.ResultsList(
                         SkeletonRow(announce = false)
                     }
                 }
+
                 state.sourcesHiddenByTier -> TerminalState(header = header) {
                     EmptyState(
                         message = stringResource(MR.strings.verse_discover_sources_tier_hidden),
@@ -1371,6 +1423,7 @@ private fun ColumnScope.ResultsList(
                         actionIcon = Icons.Outlined.Tune,
                     )
                 }
+
                 state.sourcesHiddenByLanguage -> TerminalState(header = header) {
                     EmptyState(
                         message = stringResource(MR.strings.verse_discover_sources_language_hidden),
@@ -1378,6 +1431,7 @@ private fun ColumnScope.ResultsList(
                         onAction = onAddSources,
                     )
                 }
+
                 else -> TerminalState(header = header) {
                     EmptyState(
                         message = stringResource(
@@ -1400,6 +1454,7 @@ private fun ColumnScope.ResultsList(
             }
             return
         }
+
         !state.hasSearched -> {
             // The header scrolls with the prompt: a behind-locals
             // banner can stand over the prompt before any search
@@ -1427,6 +1482,7 @@ private fun ColumnScope.ResultsList(
             }
             return
         }
+
         // Terminal states wait for the search to finish, for
         // any retry flight to land, and for the typed query to
         // be the searched one: while any is pending the list
@@ -1445,6 +1501,7 @@ private fun ColumnScope.ResultsList(
             }
             return
         }
+
         !state.isSearching &&
             !state.isRetrying &&
             !state.isQueryStale &&
@@ -1466,6 +1523,7 @@ private fun ColumnScope.ResultsList(
                         SkeletonRow(announce = false)
                     }
                 }
+
                 // Some sources answered empty, others failed: a
                 // partial result, said plainly, with one retry.
                 // It outranks the no-sources diagnosis below: a
@@ -1480,6 +1538,7 @@ private fun ColumnScope.ResultsList(
                         onRetry = onRetryAll,
                     )
                 }
+
                 // The content setting hides every extension
                 // source, so only the locals searched: the
                 // state names that blocker and its one fix —
@@ -1501,6 +1560,7 @@ private fun ColumnScope.ResultsList(
                         actionIcon = Icons.Outlined.Tune,
                     )
                 }
+
                 // Extension sources are installed but the
                 // language setting hides every one, so only the
                 // locals searched: the state names that blocker
@@ -1519,6 +1579,7 @@ private fun ColumnScope.ResultsList(
                         actionIcon = Icons.Filled.Add,
                     )
                 }
+
                 // Extension sources are installed but every one
                 // is turned off, so only the locals searched:
                 // same treatment, last of the three.
@@ -1534,6 +1595,7 @@ private fun ColumnScope.ResultsList(
                         actionIcon = Icons.Filled.Add,
                     )
                 }
+
                 // No extension source is installed, so only the
                 // local files were searched (the locals always
                 // enter the source list, which is why this state
@@ -1550,6 +1612,7 @@ private fun ColumnScope.ResultsList(
                         onAction = onAddSources,
                     )
                 }
+
                 state.hasActiveFilters -> TerminalState(header = header) {
                     EmptyState(
                         message = stringResource(MR.strings.verse_discover_no_results),
@@ -1557,6 +1620,7 @@ private fun ColumnScope.ResultsList(
                         onAction = onClearFilters,
                     )
                 }
+
                 else -> TerminalState(header = header) {
                     EmptyState(
                         message = stringResource(
@@ -1837,6 +1901,7 @@ private fun SearchPrompt(
         )
         when {
             isLoading -> SkeletonRow()
+
             hasError -> CompactErrorRow(
                 message = stringResource(MR.strings.verse_discover_trending_error),
                 onRetry = onRetry,
@@ -1844,6 +1909,7 @@ private fun SearchPrompt(
                 // The prompt's only recovery action: its one gold retry.
                 goldRetry = true,
             )
+
             trending.isEmpty() -> {
                 // Nothing to show is said plainly, with the way
                 // back: the content setting is hiding every
@@ -1874,6 +1940,7 @@ private fun SearchPrompt(
                     )
                 }
             }
+
             trending.isNotEmpty() -> {
                 SectionHeader(title = stringResource(MR.strings.verse_discover_trending))
                 LazyRow(
@@ -1950,7 +2017,9 @@ private fun SourceSection(
                 showTitle = false,
                 announce = announceLoading,
             )
+
             SectionStatus.EMPTY -> Unit
+
             SectionStatus.ERROR -> CompactErrorRow(
                 message = stringResource(
                     MR.strings.verse_discover_source_load_error,
@@ -1959,6 +2028,7 @@ private fun SourceSection(
                 onRetry = onRetry,
                 modifier = Modifier.padding(horizontal = VerseSpacing.screen),
             )
+
             SectionStatus.RESULTS -> LazyRow(
                 state = rowState,
                 contentPadding = PaddingValues(horizontal = VerseSpacing.screen),

@@ -217,7 +217,7 @@ class BrowseAnimeSourceScreenModel(
         }
     }
 
-    /**
+    /*
      * True when the content setting hides this catalogue's
      * source at [tier], judged by the same fail-closed rules as
      * discovery: the extension's NSFW flag decides (18+ anime
@@ -349,12 +349,12 @@ class BrowseAnimeSourceScreenModel(
         }
     }
 
-    /**
+    /*
      * Option names of the source's genre filter, for the simplified
      * genre chips: the filter named as a genre filter in its own
      * language, falling back to any filter offering a known genre.
      */
-    /**
+    /*
      * The source's genre filter itself: the filter named as a
      * genre filter in its own language, falling back to any
      * filter offering a known genre. Chip options and the
@@ -431,7 +431,9 @@ class BrowseAnimeSourceScreenModel(
                     else -> null
                 }
             }
+
             is AnimeFilter.Select<*> -> filter.values.map { it.toString() }
+
             else -> emptyList()
         }
     }
@@ -589,6 +591,7 @@ class BrowseAnimeSourceScreenModel(
         return when (filter) {
             is AnimeFilter.Group<*> ->
                 checkedOptionNames(filter).filterNot { isAllGenreOption(it) }
+
             is AnimeFilter.Select<*> -> {
                 // A state outside the options list names no
                 // option at all: not a selection.
@@ -599,6 +602,7 @@ class BrowseAnimeSourceScreenModel(
                 if (isAllGenreOption(value)) return emptyList()
                 listOf(value)
             }
+
             else -> emptyList()
         }
     }
@@ -609,7 +613,9 @@ class BrowseAnimeSourceScreenModel(
             when (child) {
                 is AnimeFilter.TriState ->
                     child.name.takeIf { child.state == AnimeFilter.TriState.STATE_INCLUDE }
+
                 is AnimeFilter.CheckBox -> child.name.takeIf { child.state }
+
                 else -> null
             }
         }
@@ -656,6 +662,7 @@ class BrowseAnimeSourceScreenModel(
                 // of pretending none is on. Sentinels ("All",
                 // placeholders) claim nothing at any index.
                 filters != null -> genreSelectionOf(filters)
+
                 // A text search keeps the listing's filters
                 // enforced, so the chip follows them too:
                 // typing over a genre listing is an honest
@@ -675,6 +682,7 @@ class BrowseAnimeSourceScreenModel(
                 // plain Popular/Latest listings, never
                 // over a Search listing.
                 query != null -> genreSelectionOf(input.filters)
+
                 else -> it.selectedGenre
             }
             it.copy(
@@ -737,10 +745,12 @@ class BrowseAnimeSourceScreenModel(
                             matched.state = AnimeFilter.TriState.STATE_INCLUDE
                             matchedOption = matched.name
                         }
+
                         is AnimeFilter.CheckBox -> {
                             matched.state = true
                             matchedOption = matched.name
                         }
+
                         else -> {}
                     }
                     // A chip tap means THIS genre: genre-
@@ -767,17 +777,20 @@ class BrowseAnimeSourceScreenModel(
                             ) {
                                 child.state = AnimeFilter.TriState.STATE_IGNORE
                             }
+
                             is AnimeFilter.CheckBox -> if (
                                 child.state &&
                                 isGenreSpeakingOption(child.name, primaryOrNamed)
                             ) {
                                 child.state = false
                             }
+
                             else -> Unit
                         }
                     }
                 }
             }
+
             is AnimeFilter.Select<*> -> {
                 // Select values are not always Strings; the
                 // option's own text is what names the genre, and
@@ -793,6 +806,7 @@ class BrowseAnimeSourceScreenModel(
                     matchedOption = target.values[index].toString()
                 }
             }
+
             else -> Unit
         }
 
@@ -896,6 +910,7 @@ class BrowseAnimeSourceScreenModel(
 
                 changeAnimeFavorite(anime)
             }
+
             // Automatic 'Default' or no categories
             defaultCategoryId == 0 || categories.isEmpty() -> {
                 moveAnimeToCategories(anime)
@@ -1002,15 +1017,18 @@ class BrowseAnimeSourceScreenModel(
                         ) {
                             child.state = AnimeFilter.TriState.STATE_IGNORE
                         }
+
                         is AnimeFilter.CheckBox -> if (
                             child.state &&
                             isGenreSpeakingOption(child.name, primaryOrNamed)
                         ) {
                             child.state = false
                         }
+
                         else -> Unit
                     }
                 }
+
                 is AnimeFilter.Select<*> -> {
                     val speaksGenre = filter.values.any {
                         isGenreSpeakingOption(it.toString(), primaryOrNamed)
@@ -1022,6 +1040,7 @@ class BrowseAnimeSourceScreenModel(
                         if (sentinel >= 0) filter.state = sentinel
                     }
                 }
+
                 else -> Unit
             }
         }
@@ -1071,8 +1090,11 @@ class BrowseAnimeSourceScreenModel(
         if (from.name != to.name) return
         when (to) {
             is AnimeFilter.CheckBox -> if (from is AnimeFilter.CheckBox) to.state = from.state
+
             is AnimeFilter.TriState -> if (from is AnimeFilter.TriState) to.state = from.state
+
             is AnimeFilter.Text -> if (from is AnimeFilter.Text) to.state = from.state
+
             // Indices clamp to the fresh list's bounds: a source
             // whose filter values shrank between the applied list
             // and the sheet list must not carry an out-of-range
@@ -1080,6 +1102,7 @@ class BrowseAnimeSourceScreenModel(
             is AnimeFilter.Select<*> -> if (from is AnimeFilter.Select<*>) {
                 to.state = if (to.values.isEmpty()) 0 else from.state.coerceIn(to.values.indices)
             }
+
             is AnimeFilter.Sort -> if (from is AnimeFilter.Sort) {
                 to.state = from.state?.let { selection ->
                     if (to.values.isEmpty()) {
@@ -1089,6 +1112,7 @@ class BrowseAnimeSourceScreenModel(
                     }
                 }
             }
+
             is AnimeFilter.Group<*> -> if (from is AnimeFilter.Group<*>) {
                 val fromChildren = from.state.filterIsInstance<AnimeFilter<*>>()
                 val toChildren = to.state.filterIsInstance<AnimeFilter<*>>()
@@ -1096,6 +1120,7 @@ class BrowseAnimeSourceScreenModel(
                     copyFilterState(source, target)
                 }
             }
+
             else -> Unit
         }
     }
@@ -1141,8 +1166,11 @@ class BrowseAnimeSourceScreenModel(
                     // query: they mean the Popular catalogue, not
                     // a blank search with no chip selected.
                     query.isNullOrBlank() -> Popular
+
                     query == GetRemoteAnime.QUERY_POPULAR -> Popular
+
                     query == GetRemoteAnime.QUERY_LATEST -> Latest
+
                     else -> Search(query = query, filters = AnimeFilterList()) // filters are filled in later
                 }
             }

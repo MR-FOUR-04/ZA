@@ -218,7 +218,7 @@ class BrowseMangaSourceScreenModel(
         }
     }
 
-    /**
+    /*
      * True when the content setting hides this catalogue's
      * source at [tier], judged by the same fail-closed rules as
      * discovery: the extension's content warning decides, an
@@ -352,12 +352,12 @@ class BrowseMangaSourceScreenModel(
         }
     }
 
-    /**
+    /*
      * Option names of the source's genre filter, for the simplified
      * genre chips: the filter named as a genre filter in its own
      * language, falling back to any filter offering a known genre.
      */
-    /**
+    /*
      * The source's genre filter itself: the filter named as a
      * genre filter in its own language, falling back to any
      * filter offering a known genre. Chip options and the
@@ -434,7 +434,9 @@ class BrowseMangaSourceScreenModel(
                     else -> null
                 }
             }
+
             is Filter.Select<*> -> filter.values.map { it.toString() }
+
             else -> emptyList()
         }
     }
@@ -592,6 +594,7 @@ class BrowseMangaSourceScreenModel(
         return when (filter) {
             is Filter.Group<*> ->
                 checkedOptionNames(filter).filterNot { isAllGenreOption(it) }
+
             is Filter.Select<*> -> {
                 // A state outside the options list names no
                 // option at all: not a selection.
@@ -602,6 +605,7 @@ class BrowseMangaSourceScreenModel(
                 if (isAllGenreOption(value)) return emptyList()
                 listOf(value)
             }
+
             else -> emptyList()
         }
     }
@@ -612,7 +616,9 @@ class BrowseMangaSourceScreenModel(
             when (child) {
                 is Filter.TriState ->
                     child.name.takeIf { child.state == Filter.TriState.STATE_INCLUDE }
+
                 is Filter.CheckBox -> child.name.takeIf { child.state }
+
                 else -> null
             }
         }
@@ -663,6 +669,7 @@ class BrowseMangaSourceScreenModel(
                 // of pretending none is on. Sentinels ("All",
                 // placeholders) claim nothing at any index.
                 filters != null -> genreSelectionOf(filters)
+
                 // A text search keeps the listing's filters
                 // enforced, so the chip follows them too:
                 // typing over a genre listing is an honest
@@ -682,6 +689,7 @@ class BrowseMangaSourceScreenModel(
                 // plain Popular/Latest listings, never
                 // over a Search listing.
                 query != null -> genreSelectionOf(input.filters)
+
                 else -> it.selectedGenre
             }
             it.copy(
@@ -746,10 +754,12 @@ class BrowseMangaSourceScreenModel(
                             matched.state = Filter.TriState.STATE_INCLUDE
                             matchedOption = matched.name
                         }
+
                         is Filter.CheckBox -> {
                             matched.state = true
                             matchedOption = matched.name
                         }
+
                         else -> {}
                     }
                     // A chip tap means THIS genre: genre-
@@ -776,17 +786,20 @@ class BrowseMangaSourceScreenModel(
                             ) {
                                 child.state = Filter.TriState.STATE_IGNORE
                             }
+
                             is Filter.CheckBox -> if (
                                 child.state &&
                                 isGenreSpeakingOption(child.name, primaryOrNamed)
                             ) {
                                 child.state = false
                             }
+
                             else -> Unit
                         }
                     }
                 }
             }
+
             is Filter.Select<*> -> {
                 // Select values are not always Strings; the
                 // option's own text is what names the genre, and
@@ -802,6 +815,7 @@ class BrowseMangaSourceScreenModel(
                     matchedOption = target.values[index].toString()
                 }
             }
+
             else -> Unit
         }
 
@@ -1012,15 +1026,18 @@ class BrowseMangaSourceScreenModel(
                         ) {
                             child.state = Filter.TriState.STATE_IGNORE
                         }
+
                         is Filter.CheckBox -> if (
                             child.state &&
                             isGenreSpeakingOption(child.name, primaryOrNamed)
                         ) {
                             child.state = false
                         }
+
                         else -> Unit
                     }
                 }
+
                 is Filter.Select<*> -> {
                     val speaksGenre = filter.values.any {
                         isGenreSpeakingOption(it.toString(), primaryOrNamed)
@@ -1032,6 +1049,7 @@ class BrowseMangaSourceScreenModel(
                         if (sentinel >= 0) filter.state = sentinel
                     }
                 }
+
                 else -> Unit
             }
         }
@@ -1082,8 +1100,11 @@ class BrowseMangaSourceScreenModel(
         if (from.name != to.name) return
         when (to) {
             is Filter.CheckBox -> if (from is Filter.CheckBox) to.state = from.state
+
             is Filter.TriState -> if (from is Filter.TriState) to.state = from.state
+
             is Filter.Text -> if (from is Filter.Text) to.state = from.state
+
             // Indices clamp to the fresh list's bounds: a source
             // whose filter values shrank between the applied list
             // and the sheet list must not carry an out-of-range
@@ -1091,6 +1112,7 @@ class BrowseMangaSourceScreenModel(
             is Filter.Select<*> -> if (from is Filter.Select<*>) {
                 to.state = if (to.values.isEmpty()) 0 else from.state.coerceIn(to.values.indices)
             }
+
             is Filter.Sort -> if (from is Filter.Sort) {
                 to.state = from.state?.let { selection ->
                     if (to.values.isEmpty()) {
@@ -1100,6 +1122,7 @@ class BrowseMangaSourceScreenModel(
                     }
                 }
             }
+
             is Filter.Group<*> -> if (from is Filter.Group<*>) {
                 val fromChildren = from.state.filterIsInstance<Filter<*>>()
                 val toChildren = to.state.filterIsInstance<Filter<*>>()
@@ -1107,6 +1130,7 @@ class BrowseMangaSourceScreenModel(
                     copyFilterState(source, target)
                 }
             }
+
             else -> Unit
         }
     }
@@ -1146,8 +1170,11 @@ class BrowseMangaSourceScreenModel(
                     // query: they mean the Popular catalogue, not
                     // a blank search with no chip selected.
                     query.isNullOrBlank() -> Popular
+
                     query == GetRemoteManga.QUERY_POPULAR -> Popular
+
                     query == GetRemoteManga.QUERY_LATEST -> Latest
+
                     else -> Search(query = query, filters = FilterList()) // filters are filled in later
                 }
             }
