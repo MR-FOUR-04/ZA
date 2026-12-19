@@ -353,3 +353,38 @@ buildscript {
         classpath(kotlinx.gradle)
     }
 }
+
+// Init-order crash gate (Verse prevention program, 2026-12-19): fails the
+// build if any class touches a property before its declaration point in
+// construction-reachable code — the defect class that crashed v1142.
+// Runs as part of assembleRelease so CI enforces it without workflow edits.
+val checkInitOrder = tasks.register<Exec>("checkInitOrder") {
+    group = "verification"
+    description = "Fails on init-order crash patterns (property used before declaration)."
+    val root = rootProject.projectDir
+    workingDir = root
+    commandLine(
+        "python3",
+        "tools/check-init-order.py",
+        "app/src/main/java",
+        "domain/src/main/java",
+        "data/src/main/java",
+        "core/common/src/main/java",
+        "presentation-core/src/main/java",
+        "presentation-widget/src/main/java",
+        "core-metadata/src/main/java",
+        "source-api/src/commonMain/kotlin",
+        "source-api/src/androidMain/kotlin",
+        "source-local/src/commonMain/kotlin",
+        "source-local/src/androidMain/kotlin",
+        "i18n/src/commonMain",
+        "i18n-aniyomi/src/commonMain",
+        "core/archive/src/main/kotlin",
+        "macrobenchmark/src/main/java",
+    )
+    inputs.dir(file("$root/tools"))
+}
+
+tasks.matching { it.name == "assembleRelease" }.configureEach {
+    dependsOn(checkInitOrder)
+}
