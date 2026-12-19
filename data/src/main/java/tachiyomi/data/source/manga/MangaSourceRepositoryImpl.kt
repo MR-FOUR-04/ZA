@@ -22,10 +22,15 @@ class MangaSourceRepositoryImpl(
 
     override fun getMangaSources(): Flow<List<DomainSource>> {
         return sourceManager.catalogueSources.map { sources ->
-            sources.map {
-                mapSourceToDomainSource(it).copy(
-                    supportsLatest = it.supportsLatest,
-                )
+            // Identity reads are extension code: a source whose
+            // id/lang/name/supportsLatest throws is skipped
+            // instead of failing the whole catalogue flow.
+            sources.mapNotNull { source ->
+                runCatching {
+                    mapSourceToDomainSource(source).copy(
+                        supportsLatest = source.supportsLatest,
+                    )
+                }.getOrNull()
             }
         }
     }
@@ -34,7 +39,7 @@ class MangaSourceRepositoryImpl(
         return sourceManager.catalogueSources.map { sources ->
             sources
                 .filterIsInstance<HttpSource>()
-                .map(::mapSourceToDomainSource)
+                .mapNotNull { runCatching { mapSourceToDomainSource(it) }.getOrNull() }
         }
     }
 

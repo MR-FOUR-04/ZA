@@ -26,10 +26,39 @@ class MangaExtensionStoreService(
     private val protoBuf: ProtoBuf,
 ) {
     suspend fun fetch(indexUrl: String): Result<MangaExtensionStore> {
+        // indexV2 redirects are followed in a bounded loop, never
+        // by unbounded recursion: a self-referencing or cyclic
+        // store index fails fast instead of hanging the add-store
+        // flow through thousands of nested fetches.
+        val visitedUrls = mutableSetOf<String>()
+        var currentIndexUrl = indexUrl
+        var hops = 0
+        while (true) {
+            if (hops > MAX_INDEX_V2_HOPS || !visitedUrls.add(currentIndexUrl)) {
+                val error = IllegalStateException(
+                    "Extension store indexV2 redirect loop at '$currentIndexUrl'",
+                )
+                logcat(LogPriority.ERROR, error) { "Failed to add extension store '$currentIndexUrl'" }
+                return Result.failure(error)
+            }
+            hops++
+            when (val step = fetchOnce(currentIndexUrl)) {
+                is FetchStep.Done -> return step.result
+                is FetchStep.Redirect -> currentIndexUrl = step.url
+            }
+        }
+    }
+
+    private sealed interface FetchStep {
+        data class Done(val result: Result<MangaExtensionStore>) : FetchStep
+        data class Redirect(val url: String) : FetchStep
+    }
+
+    private suspend fun fetchOnce(indexUrl: String): FetchStep {
         var updatedIndexUrl: String = indexUrl
         return try {
             val response = network.client.newCall(GET(updatedIndexUrl)).awaitSuccess()
-            val store = response.body.source().decompressIfGzipped().use { source ->
+            response.body.source().decompressIfGzipped().use { source ->
                 val networkStore = when (source.peek().readByte()) {
                     // "[..."
                     0x5B.toByte() -> run {
@@ -50,20 +79,23 @@ class MangaExtensionStoreService(
                     else -> protoBuf.decodeFromByteArray<NetworkMangaExtensionStore>(source.readByteArray())
                 }
 
-                if (networkStore is NetworkLegacyMangaExtensionRepo && networkStore.indexV2 != null) {
-                    return fetch(networkStore.indexV2)
+                // A redirect returns before conversion, exactly
+                // as the recursive original did: the legacy repo
+                // is never converted when its indexV2 is followed.
+                val redirectUrl = (networkStore as? NetworkLegacyMangaExtensionRepo)?.indexV2
+                if (redirectUrl != null) {
+                    FetchStep.Redirect(redirectUrl)
+                } else {
+                    FetchStep.Done(Result.success(networkStore.toExtensionStore(updatedIndexUrl)))
                 }
-
-                networkStore.toExtensionStore(updatedIndexUrl)
             }
-            Result.success(store)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e) {
                 "Failed to add extension store '$updatedIndexUrl'"
             }
-            Result.failure(e)
+            FetchStep.Done(Result.failure(e))
         }
     }
 
@@ -118,5 +150,9 @@ class MangaExtensionStoreService(
         }
 
         return if (isGzip) gzip().buffer() else this
+    }
+
+    private companion object {
+        const val MAX_INDEX_V2_HOPS = 3
     }
 }

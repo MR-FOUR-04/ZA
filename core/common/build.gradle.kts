@@ -6,6 +6,10 @@ plugins {
 
 android {
     namespace = "eu.kanade.tachiyomi.core.common"
+
+    defaultConfig {
+        consumerProguardFiles("consumer-rules.pro")
+    }
 }
 
 kotlin {

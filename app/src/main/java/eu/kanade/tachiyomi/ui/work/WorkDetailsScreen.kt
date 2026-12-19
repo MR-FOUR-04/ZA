@@ -52,7 +52,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isFinite
-import androidx.core.net.toUri
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.components.AppBar
@@ -91,6 +90,7 @@ import eu.kanade.tachiyomi.data.metadata.WorkMetadataService.MetadataResult
 import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import eu.kanade.tachiyomi.ui.profile.VerseProfileScreen
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
+import eu.kanade.tachiyomi.util.system.openInBrowser
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -748,7 +748,9 @@ data class WorkDetailsScreen(
         val openInBrowser: () -> Unit = {
             val kind = if (isAnime) "anime" else "manga"
             val url = "https://anilist.co/$kind/$confidentAnilistId"
-            context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+            // Guarded wrapper: a raw ACTION_VIEW crashes with
+            // ActivityNotFoundException when no browser resolves it.
+            context.openInBrowser(url)
         }
         val shareWork: () -> Unit = {
             // The link rides along only for exact identity; otherwise
@@ -763,7 +765,11 @@ data class WorkDetailsScreen(
                 this.type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)
             }
-            context.startActivity(Intent.createChooser(intent, displayTitle))
+            try {
+                context.startActivity(Intent.createChooser(intent, displayTitle))
+            } catch (e: Exception) {
+                context.toast(e.message)
+            }
         }
 
         Scaffold(

@@ -1,11 +1,14 @@
 package mihon.core.migration
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.runBlocking
+import logcat.LogPriority
+import tachiyomi.core.common.util.system.logcat
 
 object Migrator {
 
@@ -45,6 +48,18 @@ object Migrator {
     }
 
     fun awaitAndRelease(): Boolean = runBlocking {
-        await().also { release() }
+        // Belt-and-braces: per-migration isolation in
+        // MigrationJobFactory should keep the chain total, but a
+        // migration failure must never take down onCreate.
+        try {
+            await()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            logcat(LogPriority.ERROR, e) { "Migration chain failed" }
+            false
+        } finally {
+            release()
+        }
     }
 }

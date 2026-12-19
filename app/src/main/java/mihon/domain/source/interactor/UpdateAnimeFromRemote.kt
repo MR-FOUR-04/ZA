@@ -23,6 +23,7 @@ import tachiyomi.domain.items.episode.repository.EpisodeRepository
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.source.local.entries.anime.isLocal
 import java.time.Instant
+import kotlin.coroutines.cancellation.CancellationException
 
 class UpdateAnimeFromRemote(
     private val sourceManager: AnimeSourceManager,
@@ -80,6 +81,8 @@ class UpdateAnimeFromRemote(
             )
             val updatedAnime = animeRepository.getAnimeById(anime.id)
             Result.success(RemoteAnimeEpisodeUpdate(anime = updatedAnime, newEpisodes = newEpisodes))
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
             Result.failure(e)
@@ -133,6 +136,8 @@ class UpdateAnimeFromRemote(
             )
             val updatedAnime = animeRepository.getAnimeById(anime.id)
             Result.success(RemoteAnimeSeasonUpdate(anime = updatedAnime, newSeasons = newSeasons))
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
             Result.failure(e)

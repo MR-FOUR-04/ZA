@@ -994,4 +994,27 @@
     <!-- Verse -->
     <string name="not_selected">አልተመረጠም</string>
     <string name="selected">ተመርጧል</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">የችግር ሪፖርቶችን ላክ</string>
+    <string name="pref_problem_reports_summary">ችግሮችን ለመፍታት የሚረዱ ስም-አልባ የብልሽት ሪፖርቶችን በራስ-ሰር ላክ። የሚላኩት የቴክኒክ ዝርዝሮች ብቻ ናቸው (የስህተት አይነት፣ የመተግበሪያ እና የመሣሪያ ስሪት) — ቤተ-መጽሐፍትዎ፣ መለያዎ ወይም የንባብ እንቅስቃሴዎ በፍጹም አይላክም</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">ይህ የ Verse ቅጂ እውነተኛ ላይሆን ይችላል</string>
+    <string name="verse_tamper_message">Verse ራሱን መርምሮ ይህ ቅጂ ከተሠራ በኋላ እንደተለወጠ አግኝቷል። አንድ ሰው ሊገለብጠው ወይም ሊቀይረው ይችላል። ለደህንነትዎ Verseን እንደገና ከኦፊሴላዊ የማውረጃ ገጽ ያግኙ። በዚህ ቅጂ ውስጥ ዝማኔዎች ተቋርጠዋል።</string>
+    <string name="verse_tamper_get_official">ኦፊሴላዊውን Verse ያግኙ</string>
+    <string name="verse_update_blocked_tamper">ይህ የ Verse ቅጂ እውነተኛ ላይሆን ስለሚችል ዝማኔዎች ተቋርጠዋል።</string>
+    <string name="verse_update_check_code">የዝማኔ ደህንነት ኮድ: %1$s</string>
+    <string name="verse_update_copy_code">ሙሉ ኮዱን ቅዳ</string>
+    <string name="verse_update_verify_failed_title">ዝማኔው ለደህንነትዎ ቆሟል</string>
+    <string name="verse_update_verify_failed_message">የወረደው ዝማኔ ከ Verse የደህንነት ኮድ ጋር ስለማይዛመድ ተሰርዟል እና አይጫንም። እባክዎ ዝማኔውን እንደገና ከኦፊሴላዊ ገጹ ያውርዱ።</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">ማከማቻው ሞልቷል</string>
+    <string name="verse_storage_full_body">ይህ መሣሪያ የማከማቻ ቦታ ስላልቀረ Verse ቤተ-መጻሕፍቱን መክፈት አልቻለም። የተወሰነ ቦታ አስለቅቀው እንደገና ይሞክሩ።</string>
+    <string name="verse_storage_full_open_settings">የማከማቻ ቅንብሮችን ክፈት</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">የማከማቻ አቃፊዎ አይገኝም፣ ስለዚህ ይህ ምትኬ በምትኩ በመተግበሪያው አቃፊ ውስጥ ተቀምጧል።</string>
+    <string name="verse_storage_fallback_in_use">የማከማቻ አቃፊ አይገኝም — ለጊዜው የመተግበሪያውን አቃፊ እየተጠቀምን ነው</string>
 </resources>

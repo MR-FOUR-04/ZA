@@ -7,6 +7,7 @@ import eu.kanade.tachiyomi.network.GET
 import eu.kanade.tachiyomi.network.POST
 import eu.kanade.tachiyomi.network.jsonMime
 import eu.kanade.tachiyomi.ui.entries.anime.track.AnimeTrackItem
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import okhttp3.OkHttpClient
@@ -28,23 +29,32 @@ class AniChartApi {
         if (anime.status == SAnime.COMPLETED.toLong() && !manualFetch) return airingEpisodeData
 
         return withIOContext {
-            val matchingTrackItem = trackItems.firstOrNull {
-                (it.tracker is Anilist && it.track != null) ||
-                    (it.tracker is MyAnimeList && it.track != null) ||
-                    (it.tracker is Simkl && it.track != null)
-            } ?: return@withIOContext Pair(1, 0L)
+            // Airing data is best-effort decoration: any network or
+            // parse failure keeps the stored values instead of
+            // escaping into the caller's launch and crashing.
+            try {
+                val matchingTrackItem = trackItems.firstOrNull {
+                    (it.tracker is Anilist && it.track != null) ||
+                        (it.tracker is MyAnimeList && it.track != null) ||
+                        (it.tracker is Simkl && it.track != null)
+                } ?: return@withIOContext Pair(1, 0L)
 
-            matchingTrackItem.let { item ->
-                item.track!!.let {
-                    airingEpisodeData = when (item.tracker) {
-                        is Anilist -> getAnilistAiringEpisodeData(it.remoteId)
-                        is MyAnimeList -> getAnilistAiringEpisodeData(getAlIdFromMal(it.remoteId))
-                        is Simkl -> getSimklAiringEpisodeData(it.remoteId)
-                        else -> Pair(1, 0L)
+                matchingTrackItem.let { item ->
+                    item.track!!.let {
+                        airingEpisodeData = when (item.tracker) {
+                            is Anilist -> getAnilistAiringEpisodeData(it.remoteId)
+                            is MyAnimeList -> getAnilistAiringEpisodeData(getAlIdFromMal(it.remoteId))
+                            is Simkl -> getSimklAiringEpisodeData(it.remoteId)
+                            else -> Pair(1, 0L)
+                        }
                     }
                 }
+                airingEpisodeData
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                airingEpisodeData
             }
-            return@withIOContext airingEpisodeData
         }
     }
 
@@ -58,18 +68,22 @@ class AniChartApi {
                 }
             """.trimMargin()
 
-            val response = try {
+            // Read the body inside the try: a mid-body reset throws
+            // from string(), not from execute().
+            val body = try {
                 client.newCall(
                     POST(
                         "https://graphql.anilist.co",
                         body = buildJsonObject { put("query", query) }.toString()
                             .toRequestBody(jsonMime),
                     ),
-                ).execute()
+                ).execute().use { it.body.string() }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 return@withIOContext 0L
             }
-            return@withIOContext response.body.string().substringAfter("id\":")
+            return@withIOContext body.substringAfter("id\":")
                 .substringBefore("}")
                 .toLongOrNull() ?: 0L
         }
@@ -87,18 +101,19 @@ class AniChartApi {
                     }
                 }
             """.trimMargin()
-            val response = try {
+            val data = try {
                 client.newCall(
                     POST(
                         "https://graphql.anilist.co",
                         body = buildJsonObject { put("query", query) }.toString()
                             .toRequestBody(jsonMime),
                     ),
-                ).execute()
+                ).execute().use { it.body.string() }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 return@withIOContext Pair(1, 0L)
             }
-            val data = response.body.string()
             val episodeNumber = data.substringAfter("episode\":").substringBefore(",").toIntOrNull() ?: 1
             val airingAt = data.substringAfter("airingAt\":").substringBefore("}").toLongOrNull() ?: 0L
 
@@ -112,13 +127,14 @@ class AniChartApi {
         return withIOContext {
             val calendarTypes = listOf("anime", "tv", "movie_release")
             calendarTypes.forEach {
-                val response = try {
+                val body = try {
                     client.newCall(GET("https://data.simkl.in/calendar/$it.json")).execute()
+                        .use { response -> response.body.string() }
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     return@withIOContext Pair(1, 0L)
                 }
-
-                val body = response.body.string()
 
                 val data = removeAiredSimkl(body)
 
@@ -158,8 +174,9 @@ class AniChartApi {
     }
 
     private fun toUnixTimestamp(dateFormat: String): Long {
-        val offsetDateTime = OffsetDateTime.parse(dateFormat)
-        val instant = offsetDateTime.toInstant()
-        return instant.epochSecond
+        // A single non-ISO-offset date anywhere in the Simkl
+        // calendar must not abort the whole lookup.
+        return runCatching { OffsetDateTime.parse(dateFormat).toInstant().epochSecond }
+            .getOrDefault(0L)
     }
 }

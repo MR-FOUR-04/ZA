@@ -21,13 +21,14 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.get
 import androidx.core.graphics.green
 import androidx.core.graphics.red
+import ca.mpreg.imagedecoder.ImageDecoder
 import com.hippo.unifile.UniFile
 import eu.kanade.tachiyomi.util.system.GLUtil
 import logcat.LogPriority
 import okio.Buffer
 import okio.BufferedSource
 import tachiyomi.decoder.Format
-import tachiyomi.decoder.ImageDecoder
+import tachiyomi.decoder.sniffImageType
 import java.io.InputStream
 import java.util.Locale
 import kotlin.math.abs
@@ -87,20 +88,30 @@ object ImageUtil {
     }
 
     private fun getImageType(stream: InputStream): tachiyomi.decoder.ImageType? {
-        val bytes = ByteArray(32)
+        val bytes = ByteArray(SNIFF_BUFFER_SIZE)
 
         val length = if (stream.markSupported()) {
             stream.mark(bytes.size)
-            stream.read(bytes, 0, bytes.size).also { stream.reset() }
+            readFully(stream, bytes).also { stream.reset() }
         } else {
-            stream.read(bytes, 0, bytes.size)
+            readFully(stream, bytes)
         }
 
-        if (length == -1) {
+        if (length <= 0) {
             return null
         }
 
-        return ImageDecoder.findType(bytes)
+        return sniffImageType(bytes, length)
+    }
+
+    private fun readFully(stream: InputStream, bytes: ByteArray): Int {
+        var total = 0
+        while (total < bytes.size) {
+            val read = stream.read(bytes, total, bytes.size - total)
+            if (read <= 0) break
+            total += read
+        }
+        return total
     }
 
     enum class ImageType(val mime: String, val extension: String) {
@@ -333,12 +344,114 @@ object ImageUtil {
     }
 
     /**
+     * Finds the content rectangle of [bitmap] after trimming uniform-colour borders from
+     * each side, mirroring the old native border cropper (top/bottom are scanned across
+     * the full width first, then left/right within the remaining rows). Returns the full
+     * rectangle when no border is found or the image is a single solid colour.
+     *
+     * Pixels are read one row/column strip at a time (in bounded chunks) so the scan
+     * never allocates a full `width * height` array, which OOMs on very large pages.
+     */
+    fun findCropRect(bitmap: Bitmap): Rect {
+        val width = bitmap.width
+        val height = bitmap.height
+        if (width < 2 || height < 2) return Rect(0, 0, width, height)
+
+        fun isCloseTo(a: Int, b: Int): Boolean =
+            abs(a.red - b.red) <= BORDER_TOLERANCE &&
+                abs(a.green - b.green) <= BORDER_TOLERANCE &&
+                abs(a.blue - b.blue) <= BORDER_TOLERANCE &&
+                abs(a.alpha - b.alpha) <= BORDER_TOLERANCE
+
+        // Reused strip buffer: at most BORDER_STRIP_CHUNK pixels are ever held at once.
+        val strip = IntArray(BORDER_STRIP_CHUNK)
+
+        fun pixel(x: Int, y: Int): Int {
+            bitmap.getPixels(strip, 0, 1, x, y, 1, 1)
+            return strip[0]
+        }
+
+        fun rowIsUniform(y: Int, reference: Int): Boolean {
+            var x = 0
+            while (x < width) {
+                val chunk = min(BORDER_STRIP_CHUNK, width - x)
+                bitmap.getPixels(strip, 0, chunk, x, y, chunk, 1)
+                for (i in 0 until chunk) {
+                    if (!isCloseTo(strip[i], reference)) return false
+                }
+                x += chunk
+            }
+            return true
+        }
+
+        fun columnIsUniform(x: Int, top: Int, bottom: Int, reference: Int): Boolean {
+            var y = top
+            while (y <= bottom) {
+                val chunk = min(BORDER_STRIP_CHUNK, bottom - y + 1)
+                bitmap.getPixels(strip, 0, 1, x, y, 1, chunk)
+                for (i in 0 until chunk) {
+                    if (!isCloseTo(strip[i], reference)) return false
+                }
+                y += chunk
+            }
+            return true
+        }
+
+        val topReference = pixel(0, 0)
+        var top = 0
+        while (top < height && rowIsUniform(top, topReference)) {
+            top++
+        }
+        if (top >= height) return Rect(0, 0, width, height)
+
+        val bottomReference = pixel(0, height - 1)
+        var bottom = height - 1
+        while (bottom > top && rowIsUniform(bottom, bottomReference)) {
+            bottom--
+        }
+
+        val leftReference = pixel(0, top)
+        var left = 0
+        while (left < width && columnIsUniform(left, top, bottom, leftReference)) {
+            left++
+        }
+        if (left >= width) return Rect(0, 0, width, height)
+
+        val rightReference = pixel(width - 1, top)
+        var right = width - 1
+        while (right > left && columnIsUniform(right, top, bottom, rightReference)) {
+            right--
+        }
+
+        return Rect(left, top, right + 1, bottom + 1)
+    }
+
+    /**
+     * Returns [bitmap] with uniform-colour borders trimmed. When a border is actually
+     * cropped, the input bitmap is recycled and a new bitmap is returned; otherwise the
+     * input bitmap is returned as-is.
+     */
+    fun cropBorders(bitmap: Bitmap): Bitmap {
+        val rect = findCropRect(bitmap)
+        if (rect.left == 0 && rect.top == 0 && rect.right == bitmap.width && rect.bottom == bitmap.height) {
+            return bitmap
+        }
+        val cropped = Bitmap.createBitmap(bitmap, rect.left, rect.top, rect.width(), rect.height())
+        bitmap.recycle()
+        return cropped
+    }
+
+    /**
      * Algorithm for determining what background to accompany a comic/manga page
      */
     fun chooseBackground(context: Context, imageStream: InputStream): Drawable {
-        val decoder = ImageDecoder.newInstance(imageStream)
-        val image = decoder?.decode()
-        decoder?.recycle()
+        val image = try {
+            imageStream.use { stream ->
+                ImageDecoder.open(stream, complete = true).use { it.decodeToBitmap() }
+            }
+        } catch (e: Exception) {
+            null
+        }
 
         val whiteColor = Color.WHITE
         if (image == null) return ColorDrawable(whiteColor)
@@ -607,6 +720,15 @@ object ImageUtil {
     }
 
     private val optimalImageHeight = getDisplayMaxHeightInPx * 2
+
+    // Large enough to hold a full ISOBMFF ftyp box and PNG/WebP animation markers.
+    private const val SNIFF_BUFFER_SIZE = 4096
+
+    // Per-channel tolerance when deciding whether a row/column is a uniform border.
+    private const val BORDER_TOLERANCE = 16
+
+    // Max pixels read per strip chunk while scanning for borders (bounds scan memory).
+    private const val BORDER_STRIP_CHUNK = 8192
 
     /**
      * Taken from Coil

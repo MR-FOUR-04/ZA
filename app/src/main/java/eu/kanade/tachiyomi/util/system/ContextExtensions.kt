@@ -1,5 +1,7 @@
 package eu.kanade.tachiyomi.util.system
 
+import android.app.ActivityManager
+import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -9,6 +11,7 @@ import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
+import android.os.Process
 import android.provider.Settings
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.content.PermissionChecker
@@ -174,6 +177,31 @@ val Context.isShizukuInstalled get() = isPackageInstalled("moe.shizuku.privilege
 fun Context.launchRequestPackageInstallsPermission() {
     Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
         data = "package:$packageName".toUri()
-        startActivity(this)
+        runCatching { startActivity(this) }
+            .onFailure { logcat(LogPriority.ERROR, it) { "Failed to launch install permission settings" } }
     }
+}
+
+/**
+ * True only in the app's main process. `Application.onCreate`
+ * also runs in secondary processes (e.g. `:error_handler`),
+ * so app-start resumers that must run exactly once gate on
+ * this. On API 28+ the own process name comes from
+ * [Application.getProcessName]; on API 26–27 it is resolved
+ * from [ActivityManager.runningAppProcesses] matched on
+ * [Process.myPid]. Anything that is not exactly the
+ * package name — a secondary process, or an unresolvable
+ * lookup — is not the main process.
+ */
+fun Context.isMainProcess(): Boolean {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        return runCatching { Application.getProcessName() }.getOrNull() == packageName
+    }
+    val activityManager = getSystemService<ActivityManager>() ?: return false
+    val processName = runCatching {
+        activityManager.runningAppProcesses
+            ?.firstOrNull { it.pid == Process.myPid() }
+            ?.processName
+    }.getOrNull()
+    return processName == packageName
 }

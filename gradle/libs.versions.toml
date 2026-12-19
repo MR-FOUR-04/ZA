@@ -32,17 +32,19 @@ okio = "com.squareup.okio:okio:3.10.2"
 
 conscrypt-android = "org.conscrypt:conscrypt-android:2.5.3"
 
-quickjs-android = "app.cash.quickjs:quickjs-android:0.9.2"
+# app.cash.quickjs 0.9.2 (latest, 2021) ships 4KB-aligned libquickjs; zhanghai fork is
+# API-identical (app.cash.quickjs package) with 16KB-aligned .so, as used by mihon upstream.
+quickjs-android = "com.github.zhanghai.quickjs-java:quickjs-android:547f5b1597e7f18984b1bdbee1ca5984b2175fa4"
 
 jsoup = "org.jsoup:jsoup:1.22.2"
 
 disklrucache = "com.jakewharton:disklrucache:2.0.2"
 unifile = "com.github.tachiyomiorg:unifile:e0def6b3dc"
-libarchive = "me.zhanghai.android.libarchive:library:1.1.4"
+libarchive = "me.zhanghai.android.libarchive:library:1.1.7"
 
 sqlite-framework = { module = "androidx.sqlite:sqlite-framework", version.ref = "sqlite" }
 sqlite-ktx = { module = "androidx.sqlite:sqlite-ktx", version.ref = "sqlite" }
-sqlite-android = "com.github.requery:sqlite-android:3.45.0"
+sqlite-android = "com.github.requery:sqlite-android:3.49.0"
 
 preferencektx = "androidx.preference:preference-ktx:1.2.1"
 
@@ -55,7 +57,12 @@ coil-compose = { module = "io.coil-kt.coil3:coil-compose" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp" }
 
 subsamplingscaleimageview = "com.github.tachiyomiorg:subsampling-scale-image-view:66e0db195d"
-image-decoder = "com.github.tachiyomiorg:image-decoder:41c059e540"
+# ca.mpreg:imagedecoder replaces com.github.tachiyomiorg:image-decoder, whose
+# libimagedecoder.so is only 4KB-aligned (p_align 0x1000) and fails on 16KB-page
+# devices. The mpreg build is 16KB-aligned (p_align 0x4000 on arm64-v8a/x86_64).
+# Note: its AAR metadata requires compileSdk 37. The tachiyomi.decoder API that
+# subsampling-scale-image-view links against is provided by a shim in core/common.
+image-decoder = "ca.mpreg:imagedecoder:18"
 
 natural-comparator = "com.github.gpanther:java-nat-sort:natural-comparator-1.1"
 

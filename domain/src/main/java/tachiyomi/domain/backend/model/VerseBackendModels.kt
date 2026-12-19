@@ -277,4 +277,11 @@ data class VerseRemoteConfig(
     val minSupportedVersionCode: Int = 0,
     val downloadUrl: String = "",
     val updateMessage: String = "",
+    /**
+     * SHA-256 (hex) of the published update APK, used to verify a
+     * downloaded update before it is offered for install. Empty means
+     * the backend has not published one yet; the update then proceeds
+     * unverified rather than being blocked on a missing server value.
+     */
+    val apkSha256: String = "",
 )
