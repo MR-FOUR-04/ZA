@@ -86,6 +86,12 @@ import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.core.common.preference.toggle
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.not_selected
+import tachiyomi.i18n.selected
+import tachiyomi.i18n.sort_direction_ascending
+import tachiyomi.i18n.sort_direction_descending
+import tachiyomi.i18n.verse_work_filter_exclude
+import tachiyomi.i18n.verse_work_filter_include
 import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
 import tachiyomi.presentation.core.components.material.Slider
 import tachiyomi.presentation.core.components.material.padding
@@ -733,7 +739,6 @@ fun RepeatingIconButton(
         modifier = modifier.pointerInteropFilter {
             pressed = when (it.action) {
                 MotionEvent.ACTION_DOWN -> true
-
                 else -> false
             }
 
