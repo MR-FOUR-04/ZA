@@ -70,12 +70,14 @@ class AnimeExtensionStoreService(
                             json.decodeFromBufferedSource<NetworkLegacyAnimeExtensionRepo>(it)
                         }
                     }
+
                     // "{..."
                     0x7B.toByte() -> try {
                         json.decodeFromBufferedSource<NetworkLegacyAnimeExtensionRepo>(source.peek())
                     } catch (_: IllegalArgumentException) {
                         json.decodeFromBufferedSource<NetworkAnimeExtensionStore>(source)
                     }
+
                     else -> protoBuf.decodeFromByteArray<NetworkAnimeExtensionStore>(source.readByteArray())
                 }
 
@@ -107,6 +109,7 @@ class AnimeExtensionStoreService(
                     when (source.peek().readByte()) {
                         // "{..."
                         0x7B.toByte() -> json.decodeFromBufferedSource<NetworkAnimeExtensionStore.ExtensionList>(source)
+
                         else -> protoBuf.decodeFromByteArray<NetworkAnimeExtensionStore.ExtensionList>(
                             source.readByteArray(),
                         )
@@ -119,6 +122,7 @@ class AnimeExtensionStoreService(
                     when (source.peek().readByte()) {
                         // "{..."
                         0x7B.toByte() -> json.decodeFromBufferedSource<NetworkAnimeExtensionStore>(source)
+
                         else -> protoBuf.decodeFromByteArray<NetworkAnimeExtensionStore>(source.readByteArray())
                     }
                         .extensionList!!

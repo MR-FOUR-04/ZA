@@ -572,8 +572,10 @@ class StorageManager(
                 val documentId = when {
                     DocumentsContract.isDocumentUri(context, uri) ->
                         DocumentsContract.getDocumentId(uri)
+
                     DocumentsContract.isTreeUri(uri) ->
                         DocumentsContract.getTreeDocumentId(uri)
+
                     else -> null
                 }
                 if (documentId != null) {
@@ -582,6 +584,7 @@ class StorageManager(
                     normalizedUriString(uri)
                 }
             }
+
             "file" -> {
                 val path = uri.path
                 if (path != null) {
@@ -596,6 +599,7 @@ class StorageManager(
                     normalizedUriString(uri)
                 }
             }
+
             else -> normalizedUriString(uri)
         }
     }

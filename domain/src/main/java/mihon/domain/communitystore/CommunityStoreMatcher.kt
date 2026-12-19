@@ -24,6 +24,7 @@ object CommunityStoreMatcher {
                     canonicalBase(store.indexUrl) == canonicalBase(entry.storeUrl) ||
                     store.extensionListUrl?.let { canonicalBase(it) == canonicalBase(entry.storeUrl) } == true
             }
+
             CommunityStore.Side.MANGA -> mangaStores.any { store ->
                 fingerprintMatches(entry.signingKeyFingerprint, store.signingKey) ||
                     canonicalBase(store.indexUrl) == canonicalBase(entry.storeUrl) ||

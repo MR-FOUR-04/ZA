@@ -25,6 +25,7 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.information_webview_required
 import uy.kohesive.injekt.injectLazy
 
 class WebViewActivity : BaseActivity() {

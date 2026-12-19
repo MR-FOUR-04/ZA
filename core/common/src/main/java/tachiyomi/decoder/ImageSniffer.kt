@@ -111,11 +111,13 @@ private fun sniffIsoBmff(bytes: ByteArray, length: Int): ImageType? {
     val isAnimated = brands.any { it in SEQUENCE_BRANDS }
     return when {
         brands.any { it in AVIF_BRANDS } -> ImageType(Format.Avif, isAnimated)
+
         // Parity with the old native sniffer: HEIF is never reported as animated, even
         // for sequence brands (msf1/heim/heis/hevm/hevs). Routing animated HEIF to the
         // platform animated path is unproven, so HEIF stays on the static decode path
         // exactly as before the migration.
         brands.any { it in HEIF_BRANDS } -> ImageType(Format.Heif, isAnimated = false)
+
         else -> null
     }
 }

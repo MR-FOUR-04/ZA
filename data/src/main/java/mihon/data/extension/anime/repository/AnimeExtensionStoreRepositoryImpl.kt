@@ -167,7 +167,7 @@ class AnimeExtensionStoreRepositoryImpl(
     }
 
     override suspend fun remove(indexUrl: String) {
-        return handler.await { extension_storeQueries.delete(indexUrl) }
+        handler.await { extension_storeQueries.delete(indexUrl) }
     }
 
     private fun extensionStoreMapper(

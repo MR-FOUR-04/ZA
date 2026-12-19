@@ -29,6 +29,7 @@ data class VerseSession(
 data class GoogleAuthRequest(
     val idToken: String,
     val consentEmail: Boolean = false,
+    val nonce: String? = null,
 )
 
 @Serializable
@@ -146,13 +147,24 @@ data class SyncPushRequest(
 data class SyncPushResponse(
     val applied: List<String> = emptyList(),
     val skipped: List<String> = emptyList(),
+    /**
+     * Effective (post-clamp) stored updatedAt per applied entry key.
+     * Empty against older backends; the client then falls back to
+     * capping merged stamps at serverTime + skew.
+     */
+    val appliedStamps: Map<String, Long> = emptyMap(),
     val serverTime: Long = 0,
 )
 
 @Serializable
 data class SyncPullResponse(
     val entries: List<SyncLibraryEntry> = emptyList(),
+    /** Legacy timestamp cursor; in seq mode the server mirrors [seqCursor] here. */
     val cursor: Long = 0,
+    /** Server-assigned monotonic sequence cursor (seq pull mode). */
+    val seqCursor: Long = 0,
+    /** Server wall clock at response time, for client clock correction. */
+    val serverTime: Long = 0,
 )
 
 @Serializable

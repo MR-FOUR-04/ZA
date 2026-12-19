@@ -205,8 +205,11 @@ object UnifiedLibraryLogic {
         val unresolvedManga = !entry.isAnime && !entry.typeResolved
         return when (filter) {
             TypeFilter.ALL -> true
+
             TypeFilter.ANIME -> entry.type == WorkType.ANIME
+
             TypeFilter.MANHWA -> entry.type == WorkType.MANHWA || unresolvedManga
+
             TypeFilter.MANGA ->
                 entry.type != WorkType.ANIME &&
                     (entry.type != WorkType.MANHWA || unresolvedManga)
@@ -266,14 +269,21 @@ object UnifiedLibraryLogic {
             MangaLibrarySort.Type.Alphabetical,
             MangaLibrarySort.Type.TrackerMean,
             -> compareBy(String.CASE_INSENSITIVE_ORDER) { it.title }
+
             MangaLibrarySort.Type.LastRead -> compareBy { it.lastActivity }
+
             MangaLibrarySort.Type.LastUpdate,
             MangaLibrarySort.Type.LatestChapter,
             -> compareBy { it.latestUpload }
+
             MangaLibrarySort.Type.UnreadCount -> compareBy { it.unreadCount }
+
             MangaLibrarySort.Type.TotalChapters -> compareBy { it.totalCount }
+
             MangaLibrarySort.Type.ChapterFetchDate -> compareBy { it.fetchedAt }
+
             MangaLibrarySort.Type.DateAdded -> compareBy { it.dateAdded }
+
             MangaLibrarySort.Type.Random -> return entries.shuffled(kotlin.random.Random(randomSeed))
         }
         val sorted = entries.sortedWith(comparator.thenBy(String.CASE_INSENSITIVE_ORDER) { it.title })

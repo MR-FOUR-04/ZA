@@ -49,7 +49,7 @@ class CustomButtonRepositoryImpl(
     }
 
     override suspend fun deleteCustomButton(customButtonId: Long) {
-        return handler.await { custom_buttonsQueries.delete(customButtonId) }
+        handler.await { custom_buttonsQueries.delete(customButtonId) }
     }
 
     private fun AnimeDatabase.updatePartialBlocking(update: CustomButtonUpdate) {

@@ -100,6 +100,25 @@ import tachiyomi.domain.work.model.WorkMatchCandidate
 import tachiyomi.domain.work.model.WorkMetadata
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_share
+import tachiyomi.i18n.status
+import tachiyomi.i18n.title
+import tachiyomi.i18n.verse_added_to_list
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_work_also_known_as
+import tachiyomi.i18n.verse_work_find_hint
+import tachiyomi.i18n.verse_work_format
+import tachiyomi.i18n.verse_work_hidden_title
+import tachiyomi.i18n.verse_work_list_failed
+import tachiyomi.i18n.verse_work_open_anilist
+import tachiyomi.i18n.verse_work_rating_failed
+import tachiyomi.i18n.verse_work_tier_checking
+import tachiyomi.i18n.verse_work_tier_hidden
+import tachiyomi.i18n.verse_work_tier_unchecked
+import tachiyomi.i18n.verse_work_tier_unchecked_no_match
+import tachiyomi.i18n.verse_work_type
+import tachiyomi.i18n.verse_work_year
+import tachiyomi.i18n.work_find_in_sources
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
@@ -266,10 +285,12 @@ data class WorkDetailsScreen(
                 )
             ) {
                 is MetadataResult.Success -> metadata = result.metadata
+
                 is MetadataResult.NoMatch -> {
                     metadata = null
                     noMatch = true
                 }
+
                 is MetadataResult.Failure -> {
                     metadata = null
                     loadFailed = true
@@ -968,6 +989,7 @@ data class WorkDetailsScreen(
                             // states.
                             when {
                                 provenAdultHidden -> Unit
+
                                 loading -> {
                                     // Flag-only gate, check still
                                     // running: progress stands in for
@@ -1000,6 +1022,7 @@ data class WorkDetailsScreen(
                                         WorkSectionSkeleton()
                                     }
                                 }
+
                                 else -> {
                                     // Settled flag-only: the recovery
                                     // above leads (gold Retry after a
@@ -1396,10 +1419,12 @@ data class WorkDetailsScreen(
                                             myScore = landedForAccount.score,
                                             myReaction = landedForAccount.reaction,
                                         )
+
                                         accountChanged -> ratingState?.copy(
                                             myScore = null,
                                             myReaction = null,
                                         )
+
                                         else -> ratingState
                                     }
                                     ratingBaselineTap = tapSequence - 1
@@ -1593,6 +1618,7 @@ data class WorkDetailsScreen(
                                                 launchRereadIfSkeletonWedged(tapIdentity)
                                             }
                                         }
+
                                         is VerseRateResult.Superseded -> {
                                             // Silent: the newer tap
                                             // owns the UI and its
@@ -1696,8 +1722,10 @@ data class WorkDetailsScreen(
                                                                 myReaction =
                                                                 landedForCurrent.reaction,
                                                             )
+
                                                         tapAccountId == currentAccountId ->
                                                             previousState
+
                                                         else -> previousState?.copy(
                                                             myScore = null,
                                                             myReaction = null,
@@ -1708,6 +1736,7 @@ data class WorkDetailsScreen(
                                                 replayPendingFailureToast(tapIdentity)
                                             }
                                         }
+
                                         is VerseRateResult.Failed -> {
                                             // The landed snapshot
                                             // applies to the
@@ -2039,8 +2068,10 @@ data class WorkDetailsScreen(
                                                             myReaction =
                                                             landedForCurrent.reaction,
                                                         )
+
                                                     tapAccountId == currentAccountId ->
                                                         previousState
+
                                                     else -> previousState?.copy(
                                                         myScore = null,
                                                         myReaction = null,

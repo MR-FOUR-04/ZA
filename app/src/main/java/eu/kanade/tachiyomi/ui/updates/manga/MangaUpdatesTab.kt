@@ -43,7 +43,18 @@ import kotlinx.coroutines.launch
 import mihon.feature.upcoming.manga.UpcomingMangaScreen
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_select_all
+import tachiyomi.i18n.action_select_inverse
+import tachiyomi.i18n.action_update_library
+import tachiyomi.i18n.action_view_upcoming
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_updates
+import tachiyomi.i18n.internal_error
+import tachiyomi.i18n.update_already_running
+import tachiyomi.i18n.updating_library
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_library_tier_hidden_count
+import tachiyomi.i18n.verse_library_tier_hidden_one
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
 
@@ -177,6 +188,7 @@ fun Screen.mangaUpdatesTab(
                         isManga = true,
                     )
                 }
+
                 null -> {}
             }
 
@@ -188,6 +200,7 @@ fun Screen.mangaUpdatesTab(
                                 MR.strings.internal_error,
                             ),
                         )
+
                         is MangaUpdatesScreenModel.Event.LibraryUpdateTriggered -> {
                             val msg = if (event.started) {
                                 MR.strings.updating_library

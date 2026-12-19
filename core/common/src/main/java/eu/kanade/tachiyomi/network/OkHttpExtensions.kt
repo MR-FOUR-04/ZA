@@ -63,10 +63,29 @@ fun Call.asObservable(): Observable<Response> {
 fun Call.asObservableSuccess(): Observable<Response> {
     return asObservable().doOnNext { response ->
         if (!response.isSuccessful) {
+            val retryAfterSeconds = response.retryAfterSeconds()
             response.close()
-            throw HttpException(response.code)
+            throw HttpException(response.code, retryAfterSeconds)
         }
     }
+}
+
+/**
+ * The wait a failed response asks for, in seconds: the
+ * `Retry-After` header when it carries the delta-seconds form,
+ * else — on a 429 — the `X-RateLimit-Reset` instant converted
+ * to a wait. The HTTP-date form of `Retry-After` is not parsed;
+ * rate-limited APIs Verse calls (AniList) send delta-seconds.
+ * Null when the response asked for no specific wait.
+ */
+private fun Response.retryAfterSeconds(): Long? {
+    header("Retry-After")?.toLongOrNull()?.let { return it.coerceAtLeast(0L) }
+    if (code == 429) {
+        header("X-RateLimit-Reset")?.toLongOrNull()?.let { resetEpochSeconds ->
+            return (resetEpochSeconds - System.currentTimeMillis() / 1000).coerceAtLeast(0L)
+        }
+    }
+    return null
 }
 
 // Based on https://github.com/square/okhttp/blob/master/okhttp-coroutines/src/main/kotlin/okhttp3/coroutines/ExecuteAsync.kt
@@ -110,8 +129,9 @@ suspend fun Call.awaitSuccess(): Response {
     val callStack = Exception().stackTrace.run { copyOfRange(1, size) }
     val response = await(callStack)
     if (!response.isSuccessful) {
+        val retryAfterSeconds = response.retryAfterSeconds()
         response.close()
-        throw HttpException(response.code).apply { stackTrace = callStack }
+        throw HttpException(response.code, retryAfterSeconds).apply { stackTrace = callStack }
     }
     return response
 }
@@ -145,11 +165,13 @@ fun OkHttpClient.newCachelessCallWithProgress(
     return progressClient.newCall(request)
 }
 
-context(json: Json) inline fun <reified T> Response.parseAs(): T {
+context(json: Json)
+inline fun <reified T> Response.parseAs(): T {
     return decodeFromJsonResponse(serializer(), this)
 }
 
-context(json: Json) fun <T> decodeFromJsonResponse(
+context(json: Json)
+fun <T> decodeFromJsonResponse(
     deserializer: DeserializationStrategy<T>,
     response: Response,
 ): T {

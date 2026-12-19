@@ -8,6 +8,7 @@ import android.os.Build
 import androidx.core.content.IntentCompat
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_share
 import java.io.Serializable
 
 fun Uri.toShareIntent(context: Context, type: String = "image/*", message: String? = null): Intent {
@@ -18,6 +19,7 @@ fun Uri.toShareIntent(context: Context, type: String = "image/*", message: Strin
             "http", "https" -> {
                 putExtra(Intent.EXTRA_TEXT, uri.toString())
             }
+
             "content" -> {
                 message?.let { putExtra(Intent.EXTRA_TEXT, it) }
                 putExtra(Intent.EXTRA_STREAM, uri)

@@ -31,6 +31,12 @@ class NetworkHelper(
             )
             .addInterceptor(UncaughtExceptionInterceptor())
             .addInterceptor(UserAgentInterceptor(::defaultUserAgentProvider))
+            // Paces graphql.anilist.co through the one app-wide
+            // AniList budget. On the shared client so every
+            // derived client — tracker, metadata, player, and
+            // user-added extension sources — inherits it exactly
+            // once; derived clients must not re-add it.
+            .addInterceptor(AniListRateLimitInterceptor())
 
         if (preferences.verboseLogging().get()) {
             val httpLoggingInterceptor = HttpLoggingInterceptor().apply {
