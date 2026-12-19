@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MultiChoiceSegmentedButtonRow
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -63,15 +64,19 @@ internal fun AppThemeModePreferenceWidget(
                 if (stacked) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         options.onEach { (mode, _) ->
-                            SegmentedButton(
-                                checked = mode == value,
-                                onCheckedChange = { onItemClick(mode) },
-                                shape = RoundedCornerShape(50),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 48.dp),
+                            SingleChoiceSegmentedButtonRow(
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Text(labels.getValue(mode))
+                                SegmentedButton(
+                                    selected = mode == value,
+                                    onClick = { onItemClick(mode) },
+                                    shape = RoundedCornerShape(50),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp),
+                                ) {
+                                    Text(labels.getValue(mode))
+                                }
                             }
                         }
                     }

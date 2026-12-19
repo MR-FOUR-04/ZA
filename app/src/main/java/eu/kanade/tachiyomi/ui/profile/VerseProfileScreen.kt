@@ -303,7 +303,7 @@ internal fun VerseProfileContent(
     Scaffold(
         topBar = { scrollBehavior ->
             AppBar(
-                navigateUp = if (showBackButton) navigator::pop else null,
+                navigateUp = if (showBackButton) ({ navigator.pop() }) else null,
                 title = stringResource(MR.strings.verse_profile),
                 scrollBehavior = scrollBehavior,
             )
