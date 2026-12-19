@@ -1629,34 +1629,7 @@ class AnimeScreenModel(
             )
         }
         screenModelScope.launchIO {
-            val anime = getAnimeAndEpisodesAndSeasons.awaitAnime(animeId)
-            val result = workMetadataService.confirmManualMatch(
-                title = anime.title,
-                isAnime = true,
-                anilistId = candidate.anilistId,
-                entrySourceId = anime.source,
-                entryUrl = anime.url,
-            )
-            if (result is eu.kanade.tachiyomi.data.metadata.WorkMetadataService
-                    .MetadataResult.Success
-            ) {
-                // Serialized against a metadata load's publish/
-                // persist phases: the user's pick lands either
-                // before a load's guarded write (whose re-read
-                // then sees the new id and discards) or after it
-                // (and this confirm's reload then outranks it) —
-                // never underneath it.
-                workMetadataMutex.withLock {
-                    updateAnime.await(
-                        tachiyomi.domain.entries.anime.model.AnimeUpdate(
-                            id = anime.id,
-                            anilistId = candidate.anilistId,
-                        ),
-                    )
-                }
-                dismissDialog()
-                loadWorkMetadata()
-            } else {
+            fun showConfirmFailed() {
                 // The candidate list stays up: only the save failed,
                 // so the dialog says so and offers to retry the tap.
                 updateSuccessState { state ->
@@ -1670,6 +1643,46 @@ class AnimeScreenModel(
                         ),
                     )
                 }
+            }
+            // A throwing DB read/write (full storage, missing row)
+            // lands in the same retry state as a failed save
+            // instead of escaping the launch and crashing.
+            try {
+                val anime = getAnimeAndEpisodesAndSeasons.awaitAnime(animeId)
+                val result = workMetadataService.confirmManualMatch(
+                    title = anime.title,
+                    isAnime = true,
+                    anilistId = candidate.anilistId,
+                    entrySourceId = anime.source,
+                    entryUrl = anime.url,
+                )
+                if (result is eu.kanade.tachiyomi.data.metadata.WorkMetadataService
+                        .MetadataResult.Success
+                ) {
+                    // Serialized against a metadata load's publish/
+                    // persist phases: the user's pick lands either
+                    // before a load's guarded write (whose re-read
+                    // then sees the new id and discards) or after it
+                    // (and this confirm's reload then outranks it) —
+                    // never underneath it.
+                    workMetadataMutex.withLock {
+                        updateAnime.await(
+                            tachiyomi.domain.entries.anime.model.AnimeUpdate(
+                                id = anime.id,
+                                anilistId = candidate.anilistId,
+                            ),
+                        )
+                    }
+                    dismissDialog()
+                    loadWorkMetadata()
+                } else {
+                    showConfirmFailed()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Failed to confirm manual match animeId=$animeId" }
+                showConfirmFailed()
             }
         }
     }
@@ -2814,42 +2827,75 @@ class AnimeScreenModel(
         toggleAllSelection(false)
         if (episodes.isEmpty()) return
         screenModelScope.launchIO {
-            setSeenStatus.await(
-                seen = seen,
-                episodes = episodes.toTypedArray(),
-            )
+            // A failed DB write (full storage) surfaces as a
+            // snackbar instead of escaping the launch and crashing.
+            try {
+                setSeenStatus.await(
+                    seen = seen,
+                    episodes = episodes.toTypedArray(),
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Failed to mark episodes seen animeId=$animeId" }
+                snackbarHostState.showSnackbar(message = with(context) { e.formattedMessage })
+                return@launchIO
+            }
 
             if (!seen || successState?.hasLoggedInTrackers == false || autoTrackState == AutoTrackState.NEVER) {
                 return@launchIO
             }
 
-            refreshTrackers()
+            // Tracker tail: the seen write above already succeeded,
+            // so a DB read failure here (getTracks, or the unguarded
+            // getTracks inside TrackEpisode) must not escape the
+            // launch and crash. Surface it like the write failure
+            // above (log + snackbar) rather than silently, since
+            // the user opted into tracking and would otherwise
+            // assume the tracker was updated; per-service refresh
+            // errors already toast separately and do not reach here.
+            try {
+                refreshTrackers()
 
-            val tracks = getTracks.await(animeId)
-            val maxEpisodeNumber = episodes.maxOf { it.episodeNumber }
-            val shouldPromptTrackingUpdate = tracks.any { track -> maxEpisodeNumber > track.lastEpisodeSeen }
+                val tracks = getTracks.await(animeId)
+                val maxEpisodeNumber = episodes.maxOf { it.episodeNumber }
+                val shouldPromptTrackingUpdate = tracks.any { track -> maxEpisodeNumber > track.lastEpisodeSeen }
 
-            if (!shouldPromptTrackingUpdate) return@launchIO
+                if (!shouldPromptTrackingUpdate) return@launchIO
 
-            if (autoTrackState == AutoTrackState.ALWAYS) {
-                trackEpisode.await(context, animeId, maxEpisodeNumber)
-                withUIContext {
-                    context.toast(
-                        context.stringResource(AYMR.strings.trackers_updated_summary_anime, maxEpisodeNumber.toInt()),
-                    )
+                if (autoTrackState == AutoTrackState.ALWAYS) {
+                    trackEpisode.await(context, animeId, maxEpisodeNumber)
+                    withUIContext {
+                        context.toast(
+                            context.stringResource(
+                                AYMR.strings.trackers_updated_summary_anime,
+                                maxEpisodeNumber.toInt(),
+                            ),
+                        )
+                    }
+                    return@launchIO
                 }
-                return@launchIO
-            }
 
-            val result = snackbarHostState.showSnackbar(
-                message = context.stringResource(AYMR.strings.confirm_tracker_update_anime, maxEpisodeNumber.toInt()),
-                actionLabel = context.stringResource(MR.strings.action_ok),
-                duration = SnackbarDuration.Short,
-                withDismissAction = true,
-            )
+                val result = snackbarHostState.showSnackbar(
+                    message = context.stringResource(
+                        AYMR.strings.confirm_tracker_update_anime,
+                        maxEpisodeNumber.toInt(),
+                    ),
+                    actionLabel = context.stringResource(MR.strings.action_ok),
+                    duration = SnackbarDuration.Short,
+                    withDismissAction = true,
+                )
 
-            if (result == SnackbarResult.ActionPerformed) {
-                trackEpisode.await(context, animeId, maxEpisodeNumber)
+                if (result == SnackbarResult.ActionPerformed) {
+                    trackEpisode.await(context, animeId, maxEpisodeNumber)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) {
+                    "Failed to update trackers after marking episodes seen animeId=$animeId"
+                }
+                snackbarHostState.showSnackbar(message = with(context) { e.formattedMessage })
             }
         }
     }
@@ -3482,9 +3528,18 @@ class AnimeScreenModel(
         trackItems: List<AnimeTrackItem>,
         manualFetch: Boolean,
     ) {
-        val airingEpisodeData = AniChartApi().loadAiringTime(anime, trackItems, manualFetch)
-        setAnimeViewerFlags.awaitSetNextEpisodeAiring(anime.id, airingEpisodeData)
-        updateSuccessState { it.copy(nextAiringEpisode = airingEpisodeData) }
+        // Runs on every tracked-anime page open: a network, parse
+        // or DB-write failure keeps the stored airing data instead
+        // of escaping the collector launch and crashing.
+        try {
+            val airingEpisodeData = AniChartApi().loadAiringTime(anime, trackItems, manualFetch)
+            setAnimeViewerFlags.awaitSetNextEpisodeAiring(anime.id, airingEpisodeData)
+            updateSuccessState { it.copy(nextAiringEpisode = airingEpisodeData) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to update airing time animeId=${anime.id}" }
+        }
     }
 
     // Track sheet - end

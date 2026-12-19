@@ -10,8 +10,10 @@ import eu.kanade.tachiyomi.animesource.model.SEpisode
 import eu.kanade.tachiyomi.animesource.online.ResolvableAnimeSource
 import eu.kanade.tachiyomi.animesource.online.UriType
 import kotlinx.coroutines.flow.update
+import logcat.LogPriority
 import mihon.domain.source.interactor.UpdateAnimeFromRemote
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.anime.interactor.GetAnimeByUrlAndSourceId
 import tachiyomi.domain.entries.anime.interactor.NetworkToLocalAnime
 import tachiyomi.domain.entries.anime.model.Anime
@@ -20,6 +22,7 @@ import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
+import kotlin.coroutines.cancellation.CancellationException
 
 class DeepLinkAnimeScreenModel(
     query: String = "",
@@ -32,30 +35,43 @@ class DeepLinkAnimeScreenModel(
 
     init {
         screenModelScope.launchIO {
-            val source = sourceManager.getAll()
-                .filterIsInstance<ResolvableAnimeSource>()
-                .firstOrNull { it.getUriType(query) != UriType.Unknown }
+            try {
+                val source = sourceManager.getAll()
+                    .filterIsInstance<ResolvableAnimeSource>()
+                    .firstOrNull {
+                        runCatching { it.getUriType(query) }.getOrDefault(UriType.Unknown) != UriType.Unknown
+                    }
 
-            val anime = source?.getAnime(query)?.let {
-                getAnimeFromSAnime(it, source.id)
-            }
+                val anime = source?.getAnime(query)?.let {
+                    getAnimeFromSAnime(it, source.id)
+                }
 
-            val episode = if (source?.getUriType(query) == UriType.Episode && anime != null) {
-                source.getEpisode(query)?.let { getEpisodeFromSEpisode(it, anime, source) }
-            } else {
-                null
-            }
-
-            mutableState.update {
-                if (anime == null) {
-                    State.NoResults
+                val episode = if (
+                    source != null &&
+                    runCatching { source.getUriType(query) }.getOrDefault(UriType.Unknown) == UriType.Episode &&
+                    anime != null
+                ) {
+                    source.getEpisode(query)?.let { getEpisodeFromSEpisode(it, anime, source) }
                 } else {
-                    if (episode == null) {
-                        State.Result(anime)
+                    null
+                }
+
+                mutableState.update {
+                    if (anime == null) {
+                        State.NoResults
                     } else {
-                        State.Result(anime, episode.id)
+                        if (episode == null) {
+                            State.Result(anime)
+                        } else {
+                            State.Result(anime, episode.id)
+                        }
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                logcat(LogPriority.ERROR, e) { "Deep link resolution failed" }
+                mutableState.update { State.NoResults }
             }
         }
     }

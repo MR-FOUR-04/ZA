@@ -26,7 +26,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withTimeoutOrNull
+import logcat.LogPriority
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.anime.interactor.NetworkToLocalAnime
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.entries.manga.interactor.NetworkToLocalManga
@@ -152,14 +154,17 @@ class BrowseScreenModel(
     // Every "More sources" batch runs to completion: a new batch
     // never cancels the one before it, so no section is stranded
     // in LOADING. Only a full section reload cancels them.
-    private val loadMoreJobs = mutableSetOf<Job>()
+    // Concurrent registries: the IO source collector cancels
+    // and clears these while Main-thread UI actions add to and
+    // iterate them, and completion handlers remove off-Main.
+    private val loadMoreJobs = ConcurrentHashMap.newKeySet<Job>()
 
     // Unfiltered trending, retained so a tier change re-filters
     // immediately instead of waiting for the next refresh.
     private var rawTrending: List<tachiyomi.domain.work.model.TrendingWork> = emptyList()
 
     private var trendingJob: Job? = null
-    private val retryJobs = mutableMapOf<String, Job>()
+    private val retryJobs = ConcurrentHashMap<String, Job>()
 
     // A pull-to-refresh keeps the loaded covers on screen and
     // swaps each section as its reload lands, so the refresh
@@ -197,261 +202,293 @@ class BrowseScreenModel(
         // Adult-filtered-to-empty is not an error: only a raw
         // empty fetch is.
         screenModelScope.launchIO {
-            sourcePreferences.animeNsfwVisibleChanges().collect { showAdult ->
-                if (rawTrending.isEmpty()) return@collect
-                val trending = rawTrending.filter { showAdult || !it.isAdult }
-                mutableState.update {
-                    it.copy(
-                        trending = trending,
-                        trendingError = false,
-                        // The fetch succeeded and the tier alone
-                        // emptied it: said plainly, never silent.
-                        trendingHiddenByTier = trending.isEmpty(),
-                    )
+            try {
+                sourcePreferences.animeNsfwVisibleChanges().collect { showAdult ->
+                    if (rawTrending.isEmpty()) return@collect
+                    val trending = rawTrending.filter { showAdult || !it.isAdult }
+                    mutableState.update {
+                        it.copy(
+                            trending = trending,
+                            trendingError = false,
+                            // The fetch succeeded and the tier alone
+                            // emptied it: said plainly, never silent.
+                            trendingHiddenByTier = trending.isEmpty(),
+                        )
+                    }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Trending tier collector failed" }
             }
         }
         loadTrending()
         screenModelScope.launchIO {
-            // Until both extension managers finish their first
-            // load, warning lookups can miss sources that are
-            // already registered. The diagnosis below is held
-            // while that is the case, so the banner never flashes
-            // a guessed blocker on incomplete data.
-            val extensionsReady = combine(
-                mangaExtensionManager.isInitialized,
-                animeExtensionManager.isInitialized,
-            ) { mangaReady, animeReady -> mangaReady && animeReady }
-            val derivedSources = combine(
-                getEnabledMangaSources.subscribe(),
-                getEnabledAnimeSources.subscribe(),
-                // Tier changes re-filter the source list at once:
-                // installed NSFW sources stay hidden below ALL.
-                sourcePreferences.mangaContentTierChanges(),
-                // Warnings come from the flows, not a snapshot: a
-                // source registers a beat before its extension lands
-                // in the installed map, and fail-closed filtering
-                // must re-run when the warning arrives instead of
-                // leaving a safe source missing.
-                mangaExtensionManager.installedExtensionsFlow,
-                animeExtensionManager.installedExtensionsFlow,
-            ) { mangaSources, animeSources, tier, mangaExtensions, animeExtensions ->
-                // The enabled-sources interactors list the
-                // last-used source twice (the source itself plus
-                // an isUsedLast copy for the sources list's
-                // "last used" row). Discover keys its grid by
-                // source, so the duplicate must die here, at the
-                // derivation every consumer reads: first
-                // occurrence wins, and the interleaved list, the
-                // batch counts and the retry keys all stay
-                // single-entry per source.
-                val enabledMangaSources = mangaSources.distinctBy { it.id }
-                val enabledAnimeSources = animeSources.distinctBy { it.id }
-                val mangaWarnings = mangaExtensions
-                    .flatMap { extension ->
-                        extension.sources.map { it.id to extension.contentWarning }
-                    }
-                    .toMap()
-                val animeWarnings = animeExtensions
-                    .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
-                    .toMap()
-                val manga = enabledMangaSources
-                    .filter { source ->
-                        UnifiedSearchRules.isMangaSourceVisible(
-                            warning = mangaWarnings[source.id],
-                            tier = tier,
-                            isLocalSource = source.id == LocalMangaSource.ID,
-                        )
-                    }
-                    .map { source ->
-                        // Language codes are trimmed once, at
-                        // storage: a padded code ("ko ") must
-                        // proxy, classify and render as the
-                        // language it names, not fall through
-                        // as an unknown one.
-                        val lang = source.lang.trim()
-                        DiscoverSource(
-                            id = source.id,
-                            name = source.name,
-                            lang = lang,
-                            isAnime = false,
-                            proxyType = WorkType.fromSourceLanguage(lang),
-                        )
-                    }
-                val anime = enabledAnimeSources
-                    .filter { source ->
-                        UnifiedSearchRules.isAnimeSourceVisible(
-                            warning = animeWarnings[source.id],
-                            tier = tier,
-                            isLocalSource = source.id == LocalAnimeSource.ID,
-                        )
-                    }
-                    .map { source ->
-                        DiscoverSource(
-                            id = source.id,
-                            name = source.name,
-                            lang = source.lang.trim(),
-                            isAnime = true,
-                            proxyType = WorkType.ANIME,
-                        )
-                    }
-                // Why no extension source can browse matters for
-                // the banner's honesty: sources the content
-                // setting hides are not "turned off", and sources
-                // a language setting hides are not either. The
-                // built-in local sources are always present and
-                // always visible, so every diagnosis keys on
-                // extension sources alone — locals stay sectioned
-                // in the results, but they never mask a stranded
-                // user. The tier is blamed only when every
-                // enabled extension source is known
-                // tier-hidden: a just-registered source whose
-                // warning has not landed yet is fail-closed out
-                // of the list, but one unknown warning keeps
-                // the diagnosis pending instead of flashing the
-                // tier banner for a source that may be safe
-                // (Unified search's all-known rule, mirrored).
-                val hasExtensionSources = manga.any { it.id != LocalMangaSource.ID } ||
-                    anime.any { it.id != LocalAnimeSource.ID }
-                val hasEnabledExtensionSources =
-                    enabledMangaSources.any { it.id != LocalMangaSource.ID } ||
-                        enabledAnimeSources.any { it.id != LocalAnimeSource.ID }
-                val mangaExtensionSources = enabledMangaSources
-                    .filter { it.id != LocalMangaSource.ID }
-                val animeExtensionSources = enabledAnimeSources
-                    .filter { it.id != LocalAnimeSource.ID }
-                val allKnownTierHidden = hasEnabledExtensionSources &&
-                    mangaExtensionSources.all { source ->
-                        val warning = mangaWarnings[source.id]
-                        warning != null && warning !in tier.enabledWarnings()
-                    } &&
-                    animeExtensionSources.all { source ->
-                        val warning = animeWarnings[source.id]
-                        warning != null && warning !in tier.enabledWarnings()
-                    }
-                val hiddenByTier = !hasExtensionSources && allKnownTierHidden
-                val hiddenByLanguage = !hiddenByTier &&
-                    !hasExtensionSources &&
-                    !hasEnabledExtensionSources &&
-                    hasLanguageHiddenSources()
-                // Enabled extension sources exist but none can
-                // browse and the tier is not known to be the
-                // cause: their warnings are still landing. The
-                // diagnosis waits (bounded by the managers'
-                // first load) instead of guessing a blocker.
-                val diagnosisPending = hasEnabledExtensionSources &&
-                    !hasExtensionSources &&
-                    !hiddenByTier
-                DerivedSources(
-                    sources = interleave(manga, anime),
-                    hasExtensionSources = hasExtensionSources,
-                    hasEnabledExtensionSources = hasEnabledExtensionSources,
-                    hiddenByTier = hiddenByTier,
-                    hiddenByLanguage = hiddenByLanguage,
-                    diagnosisPending = diagnosisPending,
-                    // Package + version of every installed
-                    // extension: any install, update or removal
-                    // changes it and retires cached genre options.
-                    extensionFingerprint = (
-                        mangaExtensions.map {
-                            "${it.pkgName}:${it.versionCode}"
-                        } +
-                            animeExtensions.map {
-                                "${it.pkgName}:${it.versionCode}"
+            try {
+                // Until both extension managers finish their first
+                // load, warning lookups can miss sources that are
+                // already registered. The diagnosis below is held
+                // while that is the case, so the banner never flashes
+                // a guessed blocker on incomplete data.
+                val extensionsReady = combine(
+                    mangaExtensionManager.isInitialized,
+                    animeExtensionManager.isInitialized,
+                ) { mangaReady, animeReady -> mangaReady && animeReady }
+                val derivedSources = combine(
+                    getEnabledMangaSources.subscribe(),
+                    getEnabledAnimeSources.subscribe(),
+                    // Tier changes re-filter the source list at once:
+                    // installed NSFW sources stay hidden below ALL.
+                    sourcePreferences.mangaContentTierChanges(),
+                    // Warnings come from the flows, not a snapshot: a
+                    // source registers a beat before its extension lands
+                    // in the installed map, and fail-closed filtering
+                    // must re-run when the warning arrives instead of
+                    // leaving a safe source missing.
+                    mangaExtensionManager.installedExtensionsFlow,
+                    animeExtensionManager.installedExtensionsFlow,
+                ) { mangaSources, animeSources, tier, mangaExtensions, animeExtensions ->
+                    // The enabled-sources interactors list the
+                    // last-used source twice (the source itself plus
+                    // an isUsedLast copy for the sources list's
+                    // "last used" row). Discover keys its grid by
+                    // source, so the duplicate must die here, at the
+                    // derivation every consumer reads: first
+                    // occurrence wins, and the interleaved list, the
+                    // batch counts and the retry keys all stay
+                    // single-entry per source.
+                    val enabledMangaSources = mangaSources.distinctBy { it.id }
+                    val enabledAnimeSources = animeSources.distinctBy { it.id }
+                    val mangaWarnings = mangaExtensions
+                        .flatMap { extension ->
+                            extension.sources.mapNotNull { source ->
+                                runCatching { source.id to extension.contentWarning }.getOrNull()
                             }
-                        ).sorted().joinToString(","),
-                )
-            }
-            // Sources count as loaded only once the whole
-            // registration pipeline has landed: both extension
-            // managers finished their first load, both source
-            // managers report initialized, and their catalogues
-            // match the installed extensions. The catalogues
-            // rebuild a beat after each extension emission, so
-            // the first derived emission can carry an empty
-            // enabled list while sources are still landing;
-            // gating on the match (Unified search's
-            // catalogueStale rule, mirrored) keeps the
-            // add-sources banner from flashing on that beat.
-            // Collecting the catalogue flows makes the landing
-            // itself re-derive the gate.
-            val sourcesReadyFlow = combine(
-                extensionsReady,
-                mangaSourceManager.catalogueSources,
-                animeSourceManager.sources,
-                mangaSourceManager.isInitialized,
-                animeSourceManager.isInitialized,
-            ) { ready, _, _, mangaCatalogueReady, animeCatalogueReady ->
-                ready && mangaCatalogueReady && animeCatalogueReady && !catalogueStale()
-            }
-            combine(derivedSources, sourcesReadyFlow) { derived, sourcesReady ->
-                derived.copy(
-                    diagnosisPending = derived.diagnosisPending && !sourcesReady,
-                    sourcesReady = sourcesReady,
-                )
-            }.collect { derived ->
-                val sources = derived.sources
-                val previous = state.value
-                val changed = sources != previous.sources
-                val fingerprintChanged =
-                    derived.extensionFingerprint != extensionFingerprint
-                if (fingerprintChanged) {
-                    extensionFingerprint = derived.extensionFingerprint
-                    genreOptionsCache.clear()
-                    // Loads in flight are answering with the old
-                    // extension set's genre options: stop them
-                    // here, and let the reconcile below restart
-                    // every section still loading. A load that
-                    // slips past cancellation is dropped by its
-                    // fingerprint stamp when it lands.
-                    sectionsJob?.cancel()
-                    sectionsJob = null
-                    loadMoreJobs.forEach { it.cancel() }
-                    loadMoreJobs.clear()
-                    retryJobs.values.forEach { it.cancel() }
-                    retryJobs.clear()
-                    // The cancelled loads will never land: their
-                    // refresh-pending entries die with them, and
-                    // the reconcile below restarts what still
-                    // needs loading.
-                    refreshPendingSections.clear()
-                }
-                // The user's expansion intent survives a source-set
-                // change: the shown count is the intent capped by
-                // what exists, so a shrink caps the display
-                // without forgetting the expansion, and a regrow
-                // restores it instead of collapsing Discover back
-                // to the shrunk count.
-                val nextDesiredCount = if (previous.desiredShownCount == 0) {
-                    SECTION_BATCH_SIZE
-                } else {
-                    previous.desiredShownCount
-                }
-                val nextShownCount = minOf(nextDesiredCount, sources.size)
-                mutableState.update {
-                    it.copy(
-                        sources = sources,
-                        // Loaded is monotonic: once the pipeline
-                        // has landed, a later catalogue rebuild
-                        // (an install landing) never unloads the
-                        // screen back into its pending state.
-                        sourcesLoaded = it.sourcesLoaded || derived.sourcesReady,
-                        hasInstalledSources = hasInstalledSources(),
-                        hasExtensionSources = derived.hasExtensionSources,
-                        hasEnabledExtensionSources = derived.hasEnabledExtensionSources,
-                        hiddenByTier = derived.hiddenByTier,
-                        hiddenByLanguage = derived.hiddenByLanguage,
-                        sourcesDiagnosisPending = derived.diagnosisPending,
-                        shownSourceCount = nextShownCount,
-                        desiredShownCount = nextDesiredCount,
+                        }
+                        .toMap()
+                    val animeWarnings = animeExtensions
+                        .flatMap { extension ->
+                            extension.sources.mapNotNull { source ->
+                                runCatching { source.id to extension.contentWarning }.getOrNull()
+                            }
+                        }
+                        .toMap()
+                    val manga = enabledMangaSources
+                        .filter { source ->
+                            UnifiedSearchRules.isMangaSourceVisible(
+                                warning = mangaWarnings[source.id],
+                                tier = tier,
+                                isLocalSource = source.id == LocalMangaSource.ID,
+                            )
+                        }
+                        .mapNotNull { source ->
+                            // Language codes are trimmed once, at
+                            // storage: a padded code ("ko ") must
+                            // proxy, classify and render as the
+                            // language it names, not fall through
+                            // as an unknown one. Identity reads are
+                            // guarded per source: an unreadable
+                            // source is skipped, never a crash.
+                            runCatching {
+                                val lang = source.lang.trim()
+                                DiscoverSource(
+                                    id = source.id,
+                                    name = source.name,
+                                    lang = lang,
+                                    isAnime = false,
+                                    proxyType = WorkType.fromSourceLanguage(lang),
+                                )
+                            }.getOrElse { e ->
+                                if (e is CancellationException) throw e
+                                logcat(LogPriority.ERROR, e) { "Skipping source with unreadable identity" }
+                                null
+                            }
+                        }
+                    val anime = enabledAnimeSources
+                        .filter { source ->
+                            UnifiedSearchRules.isAnimeSourceVisible(
+                                warning = animeWarnings[source.id],
+                                tier = tier,
+                                isLocalSource = source.id == LocalAnimeSource.ID,
+                            )
+                        }
+                        .mapNotNull { source ->
+                            runCatching {
+                                DiscoverSource(
+                                    id = source.id,
+                                    name = source.name,
+                                    lang = source.lang.trim(),
+                                    isAnime = true,
+                                    proxyType = WorkType.ANIME,
+                                )
+                            }.getOrElse { e ->
+                                if (e is CancellationException) throw e
+                                logcat(LogPriority.ERROR, e) { "Skipping source with unreadable identity" }
+                                null
+                            }
+                        }
+                    // Why no extension source can browse matters for
+                    // the banner's honesty: sources the content
+                    // setting hides are not "turned off", and sources
+                    // a language setting hides are not either. The
+                    // built-in local sources are always present and
+                    // always visible, so every diagnosis keys on
+                    // extension sources alone — locals stay sectioned
+                    // in the results, but they never mask a stranded
+                    // user. The tier is blamed only when every
+                    // enabled extension source is known
+                    // tier-hidden: a just-registered source whose
+                    // warning has not landed yet is fail-closed out
+                    // of the list, but one unknown warning keeps
+                    // the diagnosis pending instead of flashing the
+                    // tier banner for a source that may be safe
+                    // (Unified search's all-known rule, mirrored).
+                    val hasExtensionSources = manga.any { it.id != LocalMangaSource.ID } ||
+                        anime.any { it.id != LocalAnimeSource.ID }
+                    val hasEnabledExtensionSources =
+                        enabledMangaSources.any { it.id != LocalMangaSource.ID } ||
+                            enabledAnimeSources.any { it.id != LocalAnimeSource.ID }
+                    val mangaExtensionSources = enabledMangaSources
+                        .filter { it.id != LocalMangaSource.ID }
+                    val animeExtensionSources = enabledAnimeSources
+                        .filter { it.id != LocalAnimeSource.ID }
+                    val allKnownTierHidden = hasEnabledExtensionSources &&
+                        mangaExtensionSources.all { source ->
+                            val warning = mangaWarnings[source.id]
+                            warning != null && warning !in tier.enabledWarnings()
+                        } &&
+                        animeExtensionSources.all { source ->
+                            val warning = animeWarnings[source.id]
+                            warning != null && warning !in tier.enabledWarnings()
+                        }
+                    val hiddenByTier = !hasExtensionSources && allKnownTierHidden
+                    val hiddenByLanguage = !hiddenByTier &&
+                        !hasExtensionSources &&
+                        !hasEnabledExtensionSources &&
+                        hasLanguageHiddenSources()
+                    // Enabled extension sources exist but none can
+                    // browse and the tier is not known to be the
+                    // cause: their warnings are still landing. The
+                    // diagnosis waits (bounded by the managers'
+                    // first load) instead of guessing a blocker.
+                    val diagnosisPending = hasEnabledExtensionSources &&
+                        !hasExtensionSources &&
+                        !hiddenByTier
+                    DerivedSources(
+                        sources = interleave(manga, anime),
+                        hasExtensionSources = hasExtensionSources,
+                        hasEnabledExtensionSources = hasEnabledExtensionSources,
+                        hiddenByTier = hiddenByTier,
+                        hiddenByLanguage = hiddenByLanguage,
+                        diagnosisPending = diagnosisPending,
+                        // Package + version of every installed
+                        // extension: any install, update or removal
+                        // changes it and retires cached genre options.
+                        extensionFingerprint = (
+                            mangaExtensions.map {
+                                "${it.pkgName}:${it.versionCode}"
+                            } +
+                                animeExtensions.map {
+                                    "${it.pkgName}:${it.versionCode}"
+                                }
+                            ).sorted().joinToString(","),
                     )
                 }
-                if (changed || fingerprintChanged) {
-                    reconcileSections(
-                        sources.take(nextShownCount),
-                        reloadLoading = fingerprintChanged,
-                    )
+                // Sources count as loaded only once the whole
+                // registration pipeline has landed: both extension
+                // managers finished their first load, both source
+                // managers report initialized, and their catalogues
+                // match the installed extensions. The catalogues
+                // rebuild a beat after each extension emission, so
+                // the first derived emission can carry an empty
+                // enabled list while sources are still landing;
+                // gating on the match (Unified search's
+                // catalogueStale rule, mirrored) keeps the
+                // add-sources banner from flashing on that beat.
+                // Collecting the catalogue flows makes the landing
+                // itself re-derive the gate.
+                val sourcesReadyFlow = combine(
+                    extensionsReady,
+                    mangaSourceManager.catalogueSources,
+                    animeSourceManager.sources,
+                    mangaSourceManager.isInitialized,
+                    animeSourceManager.isInitialized,
+                ) { ready, _, _, mangaCatalogueReady, animeCatalogueReady ->
+                    ready && mangaCatalogueReady && animeCatalogueReady && !catalogueStale()
                 }
+                combine(derivedSources, sourcesReadyFlow) { derived, sourcesReady ->
+                    derived.copy(
+                        diagnosisPending = derived.diagnosisPending && !sourcesReady,
+                        sourcesReady = sourcesReady,
+                    )
+                }.collect { derived ->
+                    val sources = derived.sources
+                    val previous = state.value
+                    val changed = sources != previous.sources
+                    val fingerprintChanged =
+                        derived.extensionFingerprint != extensionFingerprint
+                    if (fingerprintChanged) {
+                        extensionFingerprint = derived.extensionFingerprint
+                        genreOptionsCache.clear()
+                        // Loads in flight are answering with the old
+                        // extension set's genre options: stop them
+                        // here, and let the reconcile below restart
+                        // every section still loading. A load that
+                        // slips past cancellation is dropped by its
+                        // fingerprint stamp when it lands.
+                        sectionsJob?.cancel()
+                        sectionsJob = null
+                        loadMoreJobs.forEach { it.cancel() }
+                        loadMoreJobs.clear()
+                        retryJobs.values.forEach { it.cancel() }
+                        retryJobs.clear()
+                        // The cancelled loads will never land: their
+                        // refresh-pending entries die with them, and
+                        // the reconcile below restarts what still
+                        // needs loading.
+                        refreshPendingSections.clear()
+                    }
+                    // The user's expansion intent survives a source-set
+                    // change: the shown count is the intent capped by
+                    // what exists, so a shrink caps the display
+                    // without forgetting the expansion, and a regrow
+                    // restores it instead of collapsing Discover back
+                    // to the shrunk count.
+                    val nextDesiredCount = if (previous.desiredShownCount == 0) {
+                        SECTION_BATCH_SIZE
+                    } else {
+                        previous.desiredShownCount
+                    }
+                    val nextShownCount = minOf(nextDesiredCount, sources.size)
+                    mutableState.update {
+                        it.copy(
+                            sources = sources,
+                            // Loaded is monotonic: once the pipeline
+                            // has landed, a later catalogue rebuild
+                            // (an install landing) never unloads the
+                            // screen back into its pending state.
+                            sourcesLoaded = it.sourcesLoaded || derived.sourcesReady,
+                            hasInstalledSources = hasInstalledSources(),
+                            hasExtensionSources = derived.hasExtensionSources,
+                            hasEnabledExtensionSources = derived.hasEnabledExtensionSources,
+                            hiddenByTier = derived.hiddenByTier,
+                            hiddenByLanguage = derived.hiddenByLanguage,
+                            sourcesDiagnosisPending = derived.diagnosisPending,
+                            shownSourceCount = nextShownCount,
+                            desiredShownCount = nextDesiredCount,
+                        )
+                    }
+                    if (changed || fingerprintChanged) {
+                        reconcileSections(
+                            sources.take(nextShownCount),
+                            reloadLoading = fingerprintChanged,
+                        )
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Discover source collector failed" }
             }
         }
     }
@@ -461,11 +498,14 @@ class BrowseScreenModel(
      * always in the catalogues, so they never count here.
      */
     private fun hasInstalledSources(): Boolean {
+        // Identity reads are guarded per source: an unreadable
+        // source counts for nothing instead of crashing the
+        // derivation that reads it.
         return mangaSourceManager.getCatalogueSources()
-            .any { it.id != LocalMangaSource.ID } ||
+            .any { runCatching { it.id != LocalMangaSource.ID }.getOrDefault(false) } ||
             animeSourceManager.getAll()
                 .filterIsInstance<AnimeCatalogueSource>()
-                .any { it.id != LocalAnimeSource.ID }
+                .any { runCatching { it.id != LocalAnimeSource.ID }.getOrDefault(false) }
     }
 
     /** Installed sources exist that only the language setting keeps out. */
@@ -479,17 +519,24 @@ class BrowseScreenModel(
             .toSet()
         val disabledManga = sourcePreferences.disabledMangaSources().get()
         val disabledAnime = sourcePreferences.disabledAnimeSources().get()
+        // A source whose language cannot be read is not blamed
+        // on the language setting: the diagnosis stays honest
+        // and the read never crashes the derivation.
         val mangaHidden = mangaSourceManager.getCatalogueSources().any { source ->
-            source.id != LocalMangaSource.ID &&
-                "${source.id}" !in disabledManga &&
-                source.lang.trim().lowercase() !in enabledLanguages
+            runCatching {
+                source.id != LocalMangaSource.ID &&
+                    "${source.id}" !in disabledManga &&
+                    source.lang.trim().lowercase() !in enabledLanguages
+            }.getOrDefault(false)
         }
         val animeHidden = animeSourceManager.getAll()
             .filterIsInstance<AnimeCatalogueSource>()
             .any { source ->
-                source.id != LocalAnimeSource.ID &&
-                    "${source.id}" !in disabledAnime &&
-                    source.lang.trim().lowercase() !in enabledLanguages
+                runCatching {
+                    source.id != LocalAnimeSource.ID &&
+                        "${source.id}" !in disabledAnime &&
+                        source.lang.trim().lowercase() !in enabledLanguages
+                }.getOrDefault(false)
             }
         return mangaHidden || animeHidden
     }
@@ -515,23 +562,35 @@ class BrowseScreenModel(
      * rule, mirrored).
      */
     private fun catalogueStale(): Boolean {
-        val mangaCatalogueIds = mangaSourceManager.getCatalogueSources()
-            .map { it.id }.toSet() -
-            LocalMangaSource.ID
-        val mangaExtensionIds = mangaExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension -> extension.sources }
-            .filterIsInstance<CatalogueSource>()
-            .map { it.id }.toSet()
-        if (mangaCatalogueIds != mangaExtensionIds) return true
-        val animeCatalogueIds = animeSourceManager.getAll()
-            .filterIsInstance<AnimeCatalogueSource>()
-            .map { it.id }.toSet() -
-            LocalAnimeSource.ID
-        val animeExtensionIds = animeExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension -> extension.sources }
-            .filterIsInstance<AnimeCatalogueSource>()
-            .map { it.id }.toSet()
-        return animeCatalogueIds != animeExtensionIds
+        // An unreadable identity reads as stale: the diagnosis
+        // stays pending instead of guessing a blocker, and the
+        // read never crashes the gate that calls it.
+        return runCatching {
+            // Per-source id reads: an id-throwing source is
+            // excluded on both sides instead of wedging the
+            // diagnosis as stale forever.
+            val mangaCatalogueIds = mangaSourceManager.getCatalogueSources()
+                .mapNotNull { runCatching { it.id }.getOrNull() }.toSet() -
+                LocalMangaSource.ID
+            val mangaExtensionIds = mangaExtensionManager.installedExtensionsFlow.value
+                .flatMap { extension -> extension.sources }
+                .filterIsInstance<CatalogueSource>()
+                .mapNotNull { runCatching { it.id }.getOrNull() }.toSet()
+            if (mangaCatalogueIds != mangaExtensionIds) return@runCatching true
+            val animeCatalogueIds = animeSourceManager.getAll()
+                .filterIsInstance<AnimeCatalogueSource>()
+                .mapNotNull { runCatching { it.id }.getOrNull() }.toSet() -
+                LocalAnimeSource.ID
+            val animeExtensionIds = animeExtensionManager.installedExtensionsFlow.value
+                .flatMap { extension -> extension.sources }
+                .filterIsInstance<AnimeCatalogueSource>()
+                .mapNotNull { runCatching { it.id }.getOrNull() }.toSet()
+            animeCatalogueIds != animeExtensionIds
+        }.getOrElse { e ->
+            if (e is CancellationException) throw e
+            logcat(LogPriority.ERROR, e) { "Catalogue staleness check failed" }
+            true
+        }
     }
 
     fun refresh() {
@@ -833,7 +892,10 @@ class BrowseScreenModel(
                 // A cancelled load is not a failed source: it
                 // must never land as a transient ERROR section.
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
+                // Source code can throw Errors too: any failure
+                // settles this section as ERROR, never a crash.
+                logcat(LogPriority.ERROR, e) { "Discover section load failed for source ${source.id}" }
                 null
             }
         }
@@ -865,7 +927,7 @@ class BrowseScreenModel(
                         catalogue.getPopularManga(2).mangas.toLocalManga(source.id)
                     } catch (e: CancellationException) {
                         throw e
-                    } catch (e: Exception) {
+                    } catch (e: Throwable) {
                         emptyList()
                     }
                     secondPage.filter { VerseGenres.matchesAny(it.genre, genre) }
@@ -908,7 +970,7 @@ class BrowseScreenModel(
                         catalogue.getPopularAnime(2).animes.toLocalAnime(source.id)
                     } catch (e: CancellationException) {
                         throw e
-                    } catch (e: Exception) {
+                    } catch (e: Throwable) {
                         emptyList()
                     }
                     secondPage.filter { VerseGenres.matchesAny(it.genre, genre) }

@@ -12,7 +12,9 @@ import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.online.ResolvableSource
 import eu.kanade.tachiyomi.source.online.UriType
 import kotlinx.coroutines.flow.update
+import logcat.LogPriority
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.manga.interactor.GetMangaByUrlAndSourceId
 import tachiyomi.domain.entries.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.entries.manga.model.Manga
@@ -21,6 +23,7 @@ import tachiyomi.domain.items.chapter.model.Chapter
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
+import kotlin.coroutines.cancellation.CancellationException
 
 class DeepLinkMangaScreenModel(
     query: String = "",
@@ -33,30 +36,43 @@ class DeepLinkMangaScreenModel(
 
     init {
         screenModelScope.launchIO {
-            val source = sourceManager.getCatalogueSources()
-                .filterIsInstance<ResolvableSource>()
-                .firstOrNull { it.getUriType(query) != UriType.Unknown }
+            try {
+                val source = sourceManager.getCatalogueSources()
+                    .filterIsInstance<ResolvableSource>()
+                    .firstOrNull {
+                        runCatching { it.getUriType(query) }.getOrDefault(UriType.Unknown) != UriType.Unknown
+                    }
 
-            val manga = source?.getManga(query)?.let {
-                getMangaFromSManga(it, source.id)
-            }
+                val manga = source?.getManga(query)?.let {
+                    getMangaFromSManga(it, source.id)
+                }
 
-            val chapter = if (source?.getUriType(query) == UriType.Chapter && manga != null) {
-                source.getChapter(query)?.let { getChapterFromSChapter(it, manga, source) }
-            } else {
-                null
-            }
-
-            mutableState.update {
-                if (manga == null) {
-                    State.NoResults
+                val chapter = if (
+                    source != null &&
+                    runCatching { source.getUriType(query) }.getOrDefault(UriType.Unknown) == UriType.Chapter &&
+                    manga != null
+                ) {
+                    source.getChapter(query)?.let { getChapterFromSChapter(it, manga, source) }
                 } else {
-                    if (chapter == null) {
-                        State.Result(manga)
+                    null
+                }
+
+                mutableState.update {
+                    if (manga == null) {
+                        State.NoResults
                     } else {
-                        State.Result(manga, chapter.id)
+                        if (chapter == null) {
+                            State.Result(manga)
+                        } else {
+                            State.Result(manga, chapter.id)
+                        }
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                logcat(LogPriority.ERROR, e) { "Deep link resolution failed" }
+                mutableState.update { State.NoResults }
             }
         }
     }

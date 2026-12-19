@@ -17,6 +17,7 @@ import eu.kanade.tachiyomi.source.model.Filter
 import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
 import eu.kanade.tachiyomi.ui.browse.verse.VerseWorkClassifier
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -28,8 +29,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
+import logcat.LogPriority
 import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.util.lang.withIOContext
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.anime.interactor.NetworkToLocalAnime
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.entries.manga.interactor.NetworkToLocalManga
@@ -119,37 +122,54 @@ class UnifiedSearchScreenModel(
     private var rawPromptTrending: List<tachiyomi.domain.work.model.TrendingWork> = emptyList()
 
     init {
-        val snapshot = catalogueSnapshot()
-        val sources = collectSources(snapshot)
-        lastSources = sources
-        val diagnosis = diagnoseSources(sources, snapshot)
-        mutableState.update {
-            it.copy(
-                hasSources = sources.isNotEmpty(),
-                hasInstalledSources = hasInstalledSources(snapshot),
-                sourcesHiddenByTier = diagnosis.sourcesHiddenByTier,
-                sourcesHiddenByLanguage = diagnosis.sourcesHiddenByLanguage,
-                tierHiddenBehindLocals = diagnosis.tierHiddenBehindLocals,
-                languageHiddenBehindLocals = diagnosis.languageHiddenBehindLocals,
-                turnedOffBehindLocals = diagnosis.turnedOffBehindLocals,
-                sourcesDiagnosisPending = diagnosis.diagnosisPending,
-                availableLanguages = availableLanguagesOf(sources),
-            )
+        // Construction-time derivation is total: a catalogue read
+        // failure degrades to the pending diagnosis (the live
+        // collectors below re-derive on the next emission)
+        // instead of crashing ScreenModel construction.
+        try {
+            val snapshot = catalogueSnapshot()
+            val sources = collectSources(snapshot)
+            lastSources = sources
+            val diagnosis = diagnoseSources(sources, snapshot)
+            mutableState.update {
+                it.copy(
+                    hasSources = sources.isNotEmpty(),
+                    hasInstalledSources = hasInstalledSources(snapshot),
+                    sourcesHiddenByTier = diagnosis.sourcesHiddenByTier,
+                    sourcesHiddenByLanguage = diagnosis.sourcesHiddenByLanguage,
+                    tierHiddenBehindLocals = diagnosis.tierHiddenBehindLocals,
+                    languageHiddenBehindLocals = diagnosis.languageHiddenBehindLocals,
+                    turnedOffBehindLocals = diagnosis.turnedOffBehindLocals,
+                    sourcesDiagnosisPending = diagnosis.diagnosisPending,
+                    availableLanguages = availableLanguagesOf(sources),
+                )
+            }
+            resetStaleLanguageFilter(sources)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Initial source derivation failed" }
+            mutableState.update { it.copy(sourcesDiagnosisPending = true) }
         }
-        resetStaleLanguageFilter(sources)
         // Tier changes re-filter retained prompt trending immediately.
         // The full tier-filtered list is kept: the type chip narrows
         // it for display, and truncating first would starve a chip
         // whose works sit past the cut.
         screenModelScope.launch {
-            sourcePreferences.animeNsfwVisibleChanges().collect { showAdult ->
-                if (rawPromptTrending.isEmpty()) return@collect
-                mutableState.update {
-                    it.copy(
-                        promptTrending = rawPromptTrending
-                            .filter { work -> showAdult || !work.isAdult },
-                    )
+            try {
+                sourcePreferences.animeNsfwVisibleChanges().collect { showAdult ->
+                    if (rawPromptTrending.isEmpty()) return@collect
+                    mutableState.update {
+                        it.copy(
+                            promptTrending = rawPromptTrending
+                                .filter { work -> showAdult || !work.isAdult },
+                        )
+                    }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Prompt trending tier collector failed" }
             }
         }
         // Source visibility stays live for the screen's whole
@@ -323,9 +343,23 @@ class UnifiedSearchScreenModel(
             .toSet()
     }
 
+    /**
+     * An extension identity read that cannot crash its caller:
+     * getters are third-party code and a Java source can return
+     * null where Kotlin promises a value. Null means unreadable;
+     * every gate treats unreadable as not-enabled / skipped.
+     */
+    private fun <T> safeValue(block: () -> T): T? {
+        return runCatching(block).getOrElse { e ->
+            if (e is CancellationException) throw e
+            logcat(LogPriority.ERROR, e) { "Unreadable source identity" }
+            null
+        }
+    }
+
     /** True when [lang] is enabled, compared trimmed and case-insensitively. */
-    private fun isLanguageEnabled(lang: String, enabledKeys: Set<String>): Boolean {
-        return lang.trim().lowercase() in enabledKeys
+    private fun isLanguageEnabled(lang: String?, enabledKeys: Set<String>): Boolean {
+        return lang != null && lang.trim().lowercase() in enabledKeys
     }
 
     private fun hasPreTierExtensionSource(snapshot: CatalogueSnapshot): Boolean {
@@ -333,10 +367,12 @@ class UnifiedSearchScreenModel(
         val disabledManga = sourcePreferences.disabledMangaSources().get()
         val disabledAnime = sourcePreferences.disabledAnimeSources().get()
         return snapshot.installedMangaSources.any { source ->
-            isLanguageEnabled(source.lang, enabledLanguages) && "${source.id}" !in disabledManga
+            isLanguageEnabled(safeValue { source.lang }, enabledLanguages) &&
+                safeValue { source.id }?.let { "$it" !in disabledManga } == true
         } ||
             snapshot.installedAnimeSources.any { source ->
-                isLanguageEnabled(source.lang, enabledLanguages) && "${source.id}" !in disabledAnime
+                isLanguageEnabled(safeValue { source.lang }, enabledLanguages) &&
+                    safeValue { source.id }?.let { "$it" !in disabledAnime } == true
             }
     }
 
@@ -356,18 +392,20 @@ class UnifiedSearchScreenModel(
         val mangaWarnings = mangaWarningsBySourceId()
         val animeWarnings = animeWarningsBySourceId()
         val mangaPreTier = snapshot.installedMangaSources.filter { source ->
-            isLanguageEnabled(source.lang, enabledLanguages) && "${source.id}" !in disabledManga
+            isLanguageEnabled(safeValue { source.lang }, enabledLanguages) &&
+                safeValue { source.id }?.let { "$it" !in disabledManga } == true
         }
         val animePreTier = snapshot.installedAnimeSources.filter { source ->
-            isLanguageEnabled(source.lang, enabledLanguages) && "${source.id}" !in disabledAnime
+            isLanguageEnabled(safeValue { source.lang }, enabledLanguages) &&
+                safeValue { source.id }?.let { "$it" !in disabledAnime } == true
         }
         if (mangaPreTier.isEmpty() && animePreTier.isEmpty()) return false
         return mangaPreTier.all { source ->
-            val warning = mangaWarnings[source.id]
+            val warning = safeValue { source.id }?.let { mangaWarnings[it] }
             warning != null && warning !in tier.enabledWarnings()
         } &&
             animePreTier.all { source ->
-                val warning = animeWarnings[source.id]
+                val warning = safeValue { source.id }?.let { animeWarnings[it] }
                 warning != null && warning !in tier.enabledWarnings()
             }
     }
@@ -378,26 +416,34 @@ class UnifiedSearchScreenModel(
         val disabledManga = sourcePreferences.disabledMangaSources().get()
         val disabledAnime = sourcePreferences.disabledAnimeSources().get()
         return snapshot.installedMangaSources.any { source ->
-            "${source.id}" !in disabledManga &&
-                !isLanguageEnabled(source.lang, enabledLanguages)
+            safeValue { source.id }?.let { "$it" !in disabledManga } == true &&
+                !isLanguageEnabled(safeValue { source.lang }, enabledLanguages)
         } ||
             snapshot.installedAnimeSources.any { source ->
-                "${source.id}" !in disabledAnime &&
-                    !isLanguageEnabled(source.lang, enabledLanguages)
+                safeValue { source.id }?.let { "$it" !in disabledAnime } == true &&
+                    !isLanguageEnabled(safeValue { source.lang }, enabledLanguages)
             }
     }
 
     /** Known manga content warnings by source id; absent means not landed yet. */
     private fun mangaWarningsBySourceId(): Map<Long, MangaContentWarning> {
         return mangaExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
+            .flatMap { extension ->
+                extension.sources.mapNotNull { source ->
+                    safeValue { source.id }?.let { it to extension.contentWarning }
+                }
+            }
             .toMap()
     }
 
     /** Known anime content warnings by source id; absent means not landed yet. */
     private fun animeWarningsBySourceId(): Map<Long, MangaContentWarning> {
         return animeExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
+            .flatMap { extension ->
+                extension.sources.mapNotNull { source ->
+                    safeValue { source.id }?.let { it to extension.contentWarning }
+                }
+            }
             .toMap()
     }
 
@@ -413,6 +459,7 @@ class UnifiedSearchScreenModel(
         return mangaExtensionManager.installedExtensionsFlow.value
             .flatMap { extension -> extension.sources }
             .filterIsInstance<CatalogueSource>()
+            .filter { safeValue { it.id } != null }
             .distinctBy { it.id }
     }
 
@@ -420,6 +467,7 @@ class UnifiedSearchScreenModel(
         return animeExtensionManager.installedExtensionsFlow.value
             .flatMap { extension -> extension.sources }
             .filterIsInstance<AnimeCatalogueSource>()
+            .filter { safeValue { it.id } != null }
             .distinctBy { it.id }
     }
 
@@ -458,22 +506,45 @@ class UnifiedSearchScreenModel(
      * still disagree with the installed ones.
      */
     private fun catalogueStale(snapshot: CatalogueSnapshot): Boolean {
-        val mangaCatalogueIds = snapshot.mangaCatalogueSources
-            .map { it.id }.toSet() -
-            LocalMangaSource.ID
-        val mangaExtensionIds = snapshot.installedMangaSources
-            .map { it.id }.toSet()
-        if (mangaCatalogueIds != mangaExtensionIds) return true
-        val animeCatalogueIds = snapshot.animeCatalogueSources
-            .map { it.id }.toSet() -
-            LocalAnimeSource.ID
-        val animeExtensionIds = snapshot.installedAnimeSources
-            .map { it.id }.toSet()
-        return animeCatalogueIds != animeExtensionIds
+        // An unreadable identity reads as stale: the diagnosis
+        // stays pending instead of guessing a blocker.
+        return runCatching {
+            // Per-source id reads: an id-throwing source is
+            // excluded on both sides instead of wedging the
+            // diagnosis as stale forever.
+            val mangaCatalogueIds = snapshot.mangaCatalogueSources
+                .mapNotNull { runCatching { it.id }.getOrNull() }.toSet() -
+                LocalMangaSource.ID
+            val mangaExtensionIds = snapshot.installedMangaSources
+                .mapNotNull { runCatching { it.id }.getOrNull() }.toSet()
+            if (mangaCatalogueIds != mangaExtensionIds) return@runCatching true
+            val animeCatalogueIds = snapshot.animeCatalogueSources
+                .mapNotNull { runCatching { it.id }.getOrNull() }.toSet() -
+                LocalAnimeSource.ID
+            val animeExtensionIds = snapshot.installedAnimeSources
+                .mapNotNull { runCatching { it.id }.getOrNull() }.toSet()
+            animeCatalogueIds != animeExtensionIds
+        }.getOrElse { e ->
+            if (e is CancellationException) throw e
+            logcat(LogPriority.ERROR, e) { "Catalogue staleness check failed" }
+            true
+        }
     }
 
     /** Re-derives source visibility after any tier/source change. */
     private fun onSourceVisibilityChanged() {
+        // Total per emission: a derivation failure is logged and
+        // the collectors stay alive for the next emission.
+        try {
+            onSourceVisibilityChangedInternal()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Source visibility re-derivation failed" }
+        }
+    }
+
+    private fun onSourceVisibilityChangedInternal() {
         // One catalogue snapshot feeds the visible list, the
         // staleness verdict and the diagnosis, so the three
         // can never disagree across a landing beat.
@@ -529,7 +600,11 @@ class UnifiedSearchScreenModel(
         screenModelScope.launch {
             mutableState.update { it.copy(promptLoading = true, promptError = false) }
             rawPromptTrending = runCatching { workMetadataService.getTrending() }
-                .getOrDefault(emptyList())
+                .getOrElse { e ->
+                    if (e is CancellationException) throw e
+                    emptyList()
+                }
+            if (!isActive) return@launch
             // The tier is read at update time, not before the
             // fetch: a tier lowered mid-fetch must win over this
             // completion, never be overwritten by a stale read.
@@ -676,6 +751,7 @@ class UnifiedSearchScreenModel(
         retryJobs[key] = screenModelScope.launch {
             val result = withTimeoutOrNull(SOURCE_TIMEOUT_MS) {
                 runCatching { searchSource(source, query, genre) }
+                    .onFailure { e -> if (e is CancellationException) throw e }
             }
             if (!isActive) return@launch
             applySourceResult(source, result)
@@ -773,6 +849,7 @@ class UnifiedSearchScreenModel(
                     semaphore.withPermit {
                         val result = withTimeoutOrNull(SOURCE_TIMEOUT_MS) {
                             runCatching { searchSource(source, query, genre) }
+                                .onFailure { e -> if (e is CancellationException) throw e }
                         }
                         if (!isActive) return@withPermit
                         applySourceResult(source, result)
@@ -1174,57 +1251,83 @@ class UnifiedSearchScreenModel(
         // entry to search state: a source reporting a
         // padded code ("en ") must render, match and
         // reset under the same "en" its chip shows.
+        // Per-source derivation is total: identity reads are
+        // extension code, so a source whose id/lang/name throws
+        // is skipped instead of crashing search construction or
+        // a visibility re-derivation.
         val mangaSources = snapshot.mangaCatalogueSources
-            .filter { source ->
-                // The local-files source speaks "other", which
-                // the default enabled languages do not carry:
-                // like Discover's enabled-sources list, locals
-                // bypass the language gate (the on/off switch
-                // still applies), so local files stay searchable
-                // without enabling "Other".
-                (isLanguageEnabled(source.lang, enabledLanguages) || source.id == LocalMangaSource.ID) &&
-                    "${source.id}" !in disabledManga &&
-                    UnifiedSearchRules.isMangaSourceVisible(
-                        warning = mangaWarnings[source.id],
-                        tier = tier,
-                        isLocalSource = source.id == LocalMangaSource.ID,
-                    )
-            }
-            .map { source ->
-                SearchSource(
-                    id = source.id,
-                    name = source.name,
-                    lang = source.lang.trim(),
-                    isAnime = false,
-                    isLocal = source.id == LocalMangaSource.ID,
-                    pinned = "${source.id}" in pinnedManga,
-                    mangaSource = source,
-                    animeSource = null,
-                )
+            .mapNotNull { source ->
+                runCatching {
+                    // The local-files source speaks "other", which
+                    // the default enabled languages do not carry:
+                    // like Discover's enabled-sources list, locals
+                    // bypass the language gate (the on/off switch
+                    // still applies), so local files stay searchable
+                    // without enabling "Other".
+                    val visible = (
+                        isLanguageEnabled(source.lang, enabledLanguages) ||
+                            source.id == LocalMangaSource.ID
+                        ) &&
+                        "${source.id}" !in disabledManga &&
+                        UnifiedSearchRules.isMangaSourceVisible(
+                            warning = mangaWarnings[source.id],
+                            tier = tier,
+                            isLocalSource = source.id == LocalMangaSource.ID,
+                        )
+                    if (!visible) {
+                        null
+                    } else {
+                        SearchSource(
+                            id = source.id,
+                            name = source.name,
+                            lang = source.lang.trim(),
+                            isAnime = false,
+                            isLocal = source.id == LocalMangaSource.ID,
+                            pinned = "${source.id}" in pinnedManga,
+                            mangaSource = source,
+                            animeSource = null,
+                        )
+                    }
+                }.getOrElse { e ->
+                    if (e is CancellationException) throw e
+                    logcat(LogPriority.ERROR, e) { "Skipping source with unreadable identity" }
+                    null
+                }
             }
 
         val animeSources = snapshot.animeCatalogueSources
-            .filter { source ->
-                // Same local-files language bypass as manga.
-                (isLanguageEnabled(source.lang, enabledLanguages) || source.id == LocalAnimeSource.ID) &&
-                    "${source.id}" !in disabledAnime &&
-                    UnifiedSearchRules.isAnimeSourceVisible(
-                        warning = animeWarnings[source.id],
-                        tier = tier,
-                        isLocalSource = source.id == LocalAnimeSource.ID,
-                    )
-            }
-            .map { source ->
-                SearchSource(
-                    id = source.id,
-                    name = source.name,
-                    lang = source.lang.trim(),
-                    isAnime = true,
-                    isLocal = source.id == LocalAnimeSource.ID,
-                    pinned = "${source.id}" in pinnedAnime,
-                    mangaSource = null,
-                    animeSource = source,
-                )
+            .mapNotNull { source ->
+                runCatching {
+                    // Same local-files language bypass as manga.
+                    val visible = (
+                        isLanguageEnabled(source.lang, enabledLanguages) ||
+                            source.id == LocalAnimeSource.ID
+                        ) &&
+                        "${source.id}" !in disabledAnime &&
+                        UnifiedSearchRules.isAnimeSourceVisible(
+                            warning = animeWarnings[source.id],
+                            tier = tier,
+                            isLocalSource = source.id == LocalAnimeSource.ID,
+                        )
+                    if (!visible) {
+                        null
+                    } else {
+                        SearchSource(
+                            id = source.id,
+                            name = source.name,
+                            lang = source.lang.trim(),
+                            isAnime = true,
+                            isLocal = source.id == LocalAnimeSource.ID,
+                            pinned = "${source.id}" in pinnedAnime,
+                            mangaSource = null,
+                            animeSource = source,
+                        )
+                    }
+                }.getOrElse { e ->
+                    if (e is CancellationException) throw e
+                    logcat(LogPriority.ERROR, e) { "Skipping source with unreadable identity" }
+                    null
+                }
             }
 
         // One section per source: a catalogue listing the
