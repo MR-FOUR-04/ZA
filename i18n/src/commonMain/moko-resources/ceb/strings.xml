@@ -1162,4 +1162,27 @@
     <!-- Verse -->
     <string name="not_selected">Wala napili</string>
     <string name="selected">Napili</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Ipadala ang mga report sa problema</string>
+    <string name="pref_problem_reports_summary">Awtomatikong ipadala ang anonymous nga mga report sa pag-crash aron makatabang sa pag-ayo sa mga problema. Mga teknikal nga detalye lang ang ipadala (matang sa sayop, bersyon sa app ug device) — dili gyud ang imong library, account, o kalihokan sa pagbasa</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Kini nga kopya sa Verse mahimong dili tinuod</string>
+    <string name="verse_tamper_message">Gisusi sa Verse ang kaugalingon ug nakit-an nga kini nga kopya giusab human kini gihimo. Mahimong gikopya o giusab kini sa usa ka tawo. Alang sa imong kaluwasan, kuhaa pag-usab ang Verse gikan sa opisyal nga panid sa pag-download. Ang mga update gipalong niini nga kopya.</string>
+    <string name="verse_tamper_get_official">Kuhaa ang opisyal nga Verse</string>
+    <string name="verse_update_blocked_tamper">Ang mga update gipalong tungod kay kini nga kopya sa Verse mahimong dili tinuod.</string>
+    <string name="verse_update_check_code">Safety code sa update: %1$s</string>
+    <string name="verse_update_copy_code">Kopyaha ang tibuok code</string>
+    <string name="verse_update_verify_failed_title">Gihunong ang update alang sa imong kaluwasan</string>
+    <string name="verse_update_verify_failed_message">Ang na-download nga update dili motakdo sa safety code gikan sa Verse, busa kini gitangtang ug dili i-install. Palihug i-download pag-usab ang update gikan sa opisyal nga panid.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Puno na ang storage</string>
+    <string name="verse_storage_full_body">Dili maablihan sa Verse ang library niini tungod kay nahurot na ang storage space sa device. Pagbakante og gamay nga space, dayon sulayi pag-usab.</string>
+    <string name="verse_storage_full_open_settings">Ablihi ang storage settings</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Dili magamit ang imong folder sa storage, busa kini nga backup gitipigan sa folder sa app hinuon.</string>
+    <string name="verse_storage_fallback_in_use">Dili magamit ang folder sa storage — ang folder sa app ang gigamit sa pagkakaron</string>
 </resources>

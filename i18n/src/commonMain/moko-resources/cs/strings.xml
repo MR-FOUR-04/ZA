@@ -1563,4 +1563,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Nalezeno v %1$s — otevřete jej z výsledků níže</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Odesílat hlášení problémů</string>
+    <string name="pref_problem_reports_summary">Automaticky odesílat anonymní hlášení pádů, která pomáhají opravovat problémy. Odesílají se pouze technické údaje (typ chyby, verze aplikace a zařízení) — nikdy vaše knihovna, účet ani aktivita čtení</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Tato kopie Verse nemusí být pravá</string>
+    <string name="verse_tamper_message">Verse se zkontroloval a zjistil, že tato kopie byla po svém vytvoření změněna. Někdo ji mohl zkopírovat nebo upravit. Pro vaši bezpečnost si Verse stáhněte znovu z oficiální stránky pro stažení. Aktualizace jsou v této kopii vypnuté.</string>
+    <string name="verse_tamper_get_official">Získat oficiální Verse</string>
+    <string name="verse_update_blocked_tamper">Aktualizace jsou vypnuté, protože tato kopie Verse nemusí být pravá.</string>
+    <string name="verse_update_check_code">Bezpečnostní kód aktualizace: %1$s</string>
+    <string name="verse_update_copy_code">Kopírovat celý kód</string>
+    <string name="verse_update_verify_failed_title">Aktualizace zastavena pro vaši bezpečnost</string>
+    <string name="verse_update_verify_failed_message">Stažená aktualizace neodpovídá bezpečnostnímu kódu od Verse, takže byla smazána a nebude nainstalována. Stáhněte si prosím aktualizaci znovu z oficiální stránky.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Úložiště je plné</string>
+    <string name="verse_storage_full_body">Verse nemohlo otevřít svou knihovnu, protože tomuto zařízení došlo místo v úložišti. Uvolněte nějaké místo a zkuste to znovu.</string>
+    <string name="verse_storage_full_open_settings">Otevřít nastavení úložiště</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Vaše složka úložiště není dostupná, takže tato záloha byla uložena do složky aplikace.</string>
+    <string name="verse_storage_fallback_in_use">Složka úložiště není dostupná — prozatím se používá složka aplikace</string>
 </resources>

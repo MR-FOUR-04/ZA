@@ -1551,4 +1551,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Trobat a %1$s — obre\'l des dels resultats de sota</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Envia informes de problemes</string>
+    <string name="pref_problem_reports_summary">Envia automàticament informes d\'errors anònims per ajudar a solucionar problemes. Només s\'envien detalls tècnics (tipus d\'error, versió de l\'aplicació i del dispositiu), mai la teva biblioteca, el compte ni l\'activitat de lectura</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">És possible que aquesta còpia de Verse no sigui autèntica</string>
+    <string name="verse_tamper_message">Verse s’ha comprovat i ha detectat que aquesta còpia es va modificar després de crear-se. Algú pot haver-la copiat o alterat. Per la teva seguretat, torna a obtenir Verse des de la pàgina oficial de descàrrega. Les actualitzacions estan desactivades en aquesta còpia.</string>
+    <string name="verse_tamper_get_official">Obté el Verse oficial</string>
+    <string name="verse_update_blocked_tamper">Les actualitzacions estan desactivades perquè és possible que aquesta còpia de Verse no sigui autèntica.</string>
+    <string name="verse_update_check_code">Codi de seguretat de l’actualització: %1$s</string>
+    <string name="verse_update_copy_code">Copia el codi complet</string>
+    <string name="verse_update_verify_failed_title">Actualització aturada per la teva seguretat</string>
+    <string name="verse_update_verify_failed_message">L’actualització descarregada no coincideix amb el codi de seguretat de Verse, així que s’ha esborrat i no s’instal·larà. Torna a descarregar l’actualització des de la pàgina oficial.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">L\'emmagatzematge és ple</string>
+    <string name="verse_storage_full_body">Verse no ha pogut obrir la seva biblioteca perquè aquest dispositiu s\'ha quedat sense espai. Allibereu espai i torneu-ho a provar.</string>
+    <string name="verse_storage_full_open_settings">Obre els paràmetres d\'emmagatzematge</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">La teva carpeta d\'emmagatzematge no està disponible, així que aquesta còpia de seguretat s\'ha desat a la carpeta de l\'aplicació.</string>
+    <string name="verse_storage_fallback_in_use">Carpeta d\'emmagatzematge no disponible — de moment s\'utilitza la carpeta de l\'aplicació</string>
 </resources>
