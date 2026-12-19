@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">नाव</string>
     <string name="chapters">अध्याय</string>
@@ -214,21 +214,15 @@
     <string name="action_filter_tracked">ट्रॅक केले</string>
     <string name="action_filter_interval_custom">कस्टमाईज्ड फेच इंटरवल</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW ॲनिमे स्रोत दाखवा</string>
-    <string name="pref_manga_content_tier">मांगा सामग्रीची पातळी</string>
-    <string name="pref_manga_content_tier_safe_only">फक्त सुरक्षित</string>
-    <string name="pref_manga_content_tier_safe_mixed">सुरक्षित + मिश्र</string>
+    
+    <string name="pref_manga_content_tier">सामग्री पातळी</string>
+    <string name="pref_manga_content_tier_safe_only">18+ लपवा</string>
     <string name="pref_manga_content_tier_all">NSFW (18+) सह सर्व</string>
     <string name="unified_search_title">एकत्रित शोध</string>
     <string name="unified_search_hint">तुमच्या सर्व स्रोतांमध्ये शोधा…</string>
     <string name="unified_search_tab_all">सर्व</string>
-    <string name="unified_search_tab_arabic">अरबी स्रोत</string>
-    <string name="unified_search_tab_english">इंग्रजी स्रोत</string>
     <string name="unified_search_show_more">आणखी दाखवा</string>
     <string name="unified_search_exact_match">अचूक जुळणी</string>
-    <string name="unified_search_source_error">या स्रोतामध्ये शोध घेता आला नाही</string>
-    <string name="unified_search_no_sources">अजून कोणतेही स्रोत स्थापित नाहीत</string>
     <string name="work_type_anime">ॲनिमे</string>
     <string name="work_type_manga">मांगा</string>
     <string name="work_type_manhwa">मॅन्ह्वा</string>
@@ -249,10 +243,7 @@
     <string name="work_relation_summary">सारांश</string>
     <string name="work_relation_other">संबंधित</string>
     <string name="verse_profile">प्रोफाइल</string>
-    <string name="verse_profile_signed_out_title">तुमचे Verse प्रोफाइल</string>
-    <string name="verse_profile_signed_out_summary">तुमचा संग्रहालय आणि वाचन प्रगती उपकरणांमध्ये सिंक करण्यासाठी, कृतींना रेटिंग देण्यासाठी, सार्वजनिक याद्या बनवण्यासाठी आणि इतर वाचकांना फॉलो करण्यासाठी साइन इन करा. खाते नसतानाही ॲप पूर्णपणे वापरता येते.</string>
     <string name="verse_sign_in_google">Google ने साइन इन करा</string>
-    <string name="verse_sign_in_coming_soon">साइन-इन लवकरच येत आहे</string>
     <string name="verse_sign_out">साइन आउट करा</string>
     <string name="verse_delete_account">खाते हटवा</string>
     <string name="verse_delete_account_confirm">तुमचे Verse खाते आणि सिंक केलेला सर्व डेटा हटवायचा का? हे पूर्ववत करता येणार नाही. या उपकरणावरील तुमचा स्थानिक संग्रहालय तसाच राहील.</string>
@@ -265,16 +256,10 @@
     <string name="verse_bio">ओळख</string>
     <string name="verse_edit_profile">प्रोफाइल बदला</string>
     <string name="verse_change_avatar">अवतार बदला</string>
-    <string name="verse_privacy_note">सिंक तुमच्या संग्रहालयातील नोंदी आणि वाचन/पाहण्याची प्रगती, तुमची रेटिंग्ज व याद्या आणि तुमचे प्रोफाइल साठवते. तुम्ही साइन आउट असताना काहीही अपलोड होत नाही. खाते हटवल्याने सर्व्हरवरून हे सर्व मिटते.</string>
-    <string name="verse_stats_works">कृती</string>
-    <string name="verse_stats_completed">पूर्ण</string>
     <string name="verse_followers">फॉलोअर्स</string>
     <string name="verse_following">फॉलो करत आहात</string>
     <string name="verse_follow">फॉलो करा</string>
     <string name="verse_unfollow">फॉलो थांबवा</string>
-    <string name="verse_find_people">लोक शोधा</string>
-    <string name="verse_username_search_hint">वापरकर्तानावाने शोधा</string>
-    <string name="verse_user_not_found">वापरकर्ता सापडला नाही</string>
     <string name="verse_my_lists">माझ्या याद्या</string>
     <string name="verse_no_lists_yet">अजून याद्या नाहीत</string>
     <string name="verse_create_list">यादी बनवा</string>
@@ -284,8 +269,6 @@
     <string name="verse_add_to_list">यादीत जोडा</string>
     <string name="verse_added_to_list">यादीत जोडले</string>
     <string name="verse_ratings">रेटिंग्ज</string>
-    <string name="verse_rate_this">या कृतीला रेटिंग द्या</string>
-    <string name="verse_rating_average">%2$d Verse रेटिंग्जमधून %1$s सरासरी</string>
     <string name="verse_rating_anilist">AniList सरासरी %s</string>
     <string name="verse_reaction_love">प्रेम</string>
     <string name="verse_reaction_like">आवड</string>
@@ -299,37 +282,16 @@
     <string name="verse_sync_failed">सिंक अयशस्वी, पुन्हा प्रयत्न होईल</string>
     <string name="verse_generic_error">काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.</string>
     <string name="communityStores.title">समुदाय स्टोअर्स</string>
-    <string name="communityStores.settingsSubtitle">तुम्ही स्वतः चालू करणारे ऐच्छिक तृतीय-पक्ष रिपॉझिटरी</string>
-    <string name="communityStores.intro">Verse मध्ये फक्त सुरक्षित व कायदेशीर स्टोअर्स चालू येतात. खालील समुदाय स्टोअर्स तृतीय-पक्ष रिपॉझिटरी आहेत: तुम्ही चालू करा वर टॅप करत नाही तोपर्यंत काहीही जोडले जात नाही, आणि Verse त्यांच्या सामग्रीला होस्ट करत नाही वा पाठिंबा देत नाही.</string>
     <string name="communityStores.sectionAnime">ॲनिमे</string>
     <string name="communityStores.sectionManga">मांगा, मॅन्ह्वा आणि मॅन्हुआ</string>
-    <string name="communityStores.enableAll">सर्व चालू करा</string>
-    <string name="communityStores.enable">चालू करा</string>
-    <string name="communityStores.enabled">चालू आहे</string>
     <string name="communityStores.languages">भाषा: %1$s</string>
     <string name="communityStores.arabicVerified">अरबी स्रोत समाविष्ट</string>
     <string name="communityStores.origin">मूळ: %1$s</string>
     <string name="communityStores.fingerprint">स्वाक्षरी किल्ली: %1$s</string>
-    <string name="communityStores.tierSafe">सुरक्षित</string>
-    <string name="communityStores.tierMixed">मिश्र</string>
-    <string name="communityStores.tierMixed18">मिश्र +18</string>
     <string name="communityStores.thirdPartyWarning">तृतीय-पक्ष रिपॉझिटरी, तुमच्या निवडीने जोडली. Verse तिच्या सामग्रीला होस्ट करत नाही वा पाठिंबा देत नाही.</string>
     <string name="communityStores.selfHostedNote">स्वयं-होस्ट केलेली: ही तुम्ही स्वतः चालवत असलेल्या सर्व्हर व संग्रहालयाशी जोडते. सार्वजनिक कॅटलॉग नाही.</string>
     <string name="communityStores.upgradeNote">हे स्टोअर आधुनिक स्टोअर स्वरूप वापरते. त्याची एक्स्टेन्शन्स थेट स्थापित होऊन चालतात.</string>
     <string name="communityStores.openMangaRepos">मांगा एक्स्टेन्शन स्टोअर्स उघडा</string>
-    <string name="communityStores.enableAllDialogTitle">सर्व समुदाय स्टोअर्स चालू करायची का?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">यामुळे खालील प्रत्येक ॲनिमे समुदाय स्टोअर तुमच्या स्वतःच्या निवडीने तृतीय-पक्ष रिपॉझिटरी म्हणून जोडले जाईल.</string>
-    <string name="communityStores.enableAllDialogBodyManga">यामुळे खालील प्रत्येक मांगा समुदाय स्टोअर तुमच्या स्वतःच्या निवडीने तृतीय-पक्ष रिपॉझिटरी म्हणून जोडले जाईल.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">ब्राउझ सेटिंग्जमध्ये NSFW स्रोत पसंती चालू करत नाही तोपर्यंत प्रौढ (+18) स्रोत लपलेले राहतात.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">तृतीय-पक्ष सामग्री, उपलब्धता किंवा सुरक्षिततेसाठी Verse जबाबदार नाही. कोणतेही स्टोअर कधीही काढता येते.</string>
-    <string name="communityStores.enableAllConfirm">सर्व चालू करा</string>
-    <string name="communityStores.summaryTitle">समुदाय स्टोअर्स</string>
-    <string name="communityStores.summarySuccess">%1$s — चालू झाले</string>
-    <string name="communityStores.summaryFailed">%1$s — जोडता आले नाही</string>
-    <string name="communityStores.errorNetwork">जोडता आले नाही: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">जोडता आले नाही: रिपॉझिटरी पडताळता आली नाही.</string>
-    <string name="communityStores.errorDuplicateFingerprint">जोडता आले नाही: दुसरी रिपॉझिटरी आधीच ही स्वाक्षरी किल्ली वापरत आहे.</string>
-    <string name="communityStores.errorNeedsUpgrade">जोडता आले नाही: हे स्टोअर पडताळता आले नाही.</string>
     <string name="communityStores.descGeneric">तृतीय-पक्ष एक्स्टेन्शन रिपॉझिटरी.</string>
     <string name="communityStores.descYuzonoAnime">सर्वात मोठा ॲनिमे कॅटलॉग, सर्वात भक्कम अरबी स्रोत व्याप्तीसह इंग्रजी व जागतिक स्रोतही.</string>
     <string name="communityStores.descSecozzi">तुमच्या स्वतःच्या Jellyfin, Stremio किंवा Torbox संग्रहालयातून पहा. तुम्ही स्वतः होस्ट केलेला मीडियाच देते म्हणून पूर्वनिर्धारितपणे चालू आहे.</string>
@@ -348,91 +310,39 @@
     <string name="verse_update_now">आता अपडेट करा</string>
     <string name="verse_update_later">नंतर</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse बद्दल</string>
-    <string name="about_verse_disclaimer">Verse हे तुम्ही स्वतः जोडलेल्या स्रोतांसाठी रीडर आणि प्लेअर आहे. Verse कोणतेही मीडिया होस्ट, साठवण किंवा वितरित करत नाही — तुमची लायब्ररी, तुमचे स्रोत.</string>
     <string name="browse_clear_filters">फिल्टर्स साफ करा</string>
-    <string name="browse_empty_results_hint">इथे तुमच्या फिल्टर्सशी काहीही जुळत नाही. ते साफ करा, किंवा तुमच्या सर्व स्रोतांमध्ये शोधा.</string>
-    <string name="browse_from_source">%1$s मधून</string>
     <string name="browse_genre_all">सर्व प्रकार</string>
-    <string name="browse_listing_latest">नवीनतम</string>
     <string name="browse_listing_popular">लोकप्रिय</string>
-    <string name="browse_no_sources_message">Verse तुम्ही जोडलेल्या स्रोतांमधून वाचते. ब्राउझ सुरू करण्यासाठी तुमचा पहिला स्रोत जोडा.</string>
-    <string name="browse_no_sources_title">अद्याप कोणतेही स्रोत नाहीत</string>
-    <string name="browse_results_count">%1$s निकाल</string>
-    <string name="browse_search_all_sources">सर्व स्रोत शोधा</string>
-    <string name="browse_source_error_title">हा स्रोत लोड करता आला नाही</string>
     <string name="ext_add_store_and_trust">स्टोअर जोडा आणि विश्वास ठेवा</string>
     <string name="ext_add_store_named_and_trust">%1$s जोडा आणि विश्वास ठेवा</string>
     <string name="ext_counts_available">%1$s उपलब्ध</string>
     <string name="ext_counts_hidden_content">%1$s सामग्री फिल्टरने लपवलेले</string>
     <string name="ext_counts_hidden_language">%1$s भाषेने लपवलेले</string>
     <string name="ext_no_stores_message">अद्याप कोणतेही एक्स्टेंशन स्टोअर जोडलेले नाहीत, त्यामुळे इंस्टॉल करण्यासाठी काहीही नाही. एक्स्टेंशन्स पाहण्यासाठी स्टोअर जोडा.</string>
-    <string name="home_because_section">तुम्ही वाचले म्हणून</string>
-    <string name="home_because_subtitle">AniList मेटाडेटावरून शिफारसी, तुमच्या लायब्ररीवर आधारित</string>
     <string name="home_because_title">तुम्ही %1$s वाचले म्हणून</string>
-    <string name="home_browse_all">तुमचे सर्व स्रोत ब्राउझ करा</string>
     <string name="home_continue_title">सुरू ठेवा</string>
-    <string name="home_customize">होम सानुकूलित करा</string>
     <string name="home_empty_add_sources">स्रोत जोडा</string>
-    <string name="home_empty_browse">ब्राउझ करा</string>
-    <string name="home_empty_message">Verse तुमची लायब्ररी आणि स्रोत इथे दाखवते. वाचणे आणि पाहणे सुरू करण्यासाठी स्रोत जोडा.</string>
     <string name="home_empty_title">तुमचे Verse रिकामे आहे</string>
     <string name="home_hero_continue">सुरू ठेवा</string>
     <string name="home_hero_details">तपशील</string>
-    <string name="home_hero_read">वाचा</string>
-    <string name="home_new_chapters_subtitle">तुमच्या लायब्ररीमधून, गेल्या 7 दिवसांत</string>
     <string name="home_new_chapters_title">नवीन अध्याय आणि भाग</string>
     <string name="home_popular_on_source">%1$s वर लोकप्रिय</string>
-    <string name="home_popular_section">तुमच्या स्रोतांवर लोकप्रिय</string>
-    <string name="home_popular_source_note">तुमच्या स्रोतावरून थेट — Verse काहीही होस्ट करत नाही</string>
-    <string name="home_search_hint">तुमचे स्रोत शोधा</string>
-    <string name="home_section_hidden">लपवलेले</string>
-    <string name="home_section_hide">लपवा</string>
-    <string name="home_section_pin">वर पिन करा</string>
-    <string name="home_section_pinned">पिन केलेले</string>
-    <string name="home_section_visible">दाखवलेले</string>
     <string name="home_see_all">सर्व पहा</string>
-    <string name="home_setup_choose">स्टोअर्स निवडा</string>
-    <string name="home_setup_enable_anime">सर्व अॅनिमे स्टोअर्स सक्षम करा</string>
-    <string name="home_setup_enable_manga">सर्व मंगा स्टोअर्स सक्षम करा</string>
-    <string name="home_setup_message">Verse काहीही होस्ट करत नाही — ते तुम्ही जोडलेल्या स्रोतांमधून वाचते आणि चालवते. तुमचे शेल्फ भरण्यासाठी समुदाय स्टोअर्स सक्षम करा, किंवा तुमचे स्वतःचे निवडा.</string>
-    <string name="home_setup_title">तुमचे स्रोत जोडा</string>
-    <string name="home_tier_chip">सामग्री: %1$s</string>
-    <string name="home_tier_dialog_message">Verse फक्त तुमच्या सामग्री पातळीशी जुळणारी एक्स्टेंशन्स दाखवते. ती कमी केल्यास लगेच लागू होते; वाढवल्यास ब्राउझ सेटिंग्जमध्ये पुष्टी मागितली जाते.</string>
-    <string name="home_top_ten_title">आजचे शीर्ष 10</string>
-    <string name="home_trending_source_note">AniList मेटाडेटावरून ट्रेंडिंग माहिती — तुमच्या स्रोतांमध्ये शोधण्यासाठी टॅप करा</string>
     <string name="home_trending_title">आता ट्रेंडिंग</string>
     <string name="label_home">होम</string>
-    <string name="library_category_empty">या श्रेणीत अद्याप काहीही नाही. ब्राउझ किंवा होममधून शीर्षके जोडा.</string>
-    <string name="library_empty_browse_sources">स्रोत जोडा</string>
-    <string name="library_empty_discover">शोधा</string>
-    <string name="library_empty_message">तुमच्या स्रोतांमधून जतन केलेली शीर्षके इथे राहतील — मंगा, manhwa आणि अॅनिमे एकत्र.</string>
-    <string name="library_empty_title">तुमची लायब्ररी रिकामी आहे</string>
     <string name="library_filter_all">सर्व</string>
-    <string name="library_progress_count">%2$s पैकी %1$s</string>
-    <string name="library_remove_confirmation">निवडलेली शीर्षके तुमच्या लायब्ररीमधून काढायची? तुमचा वाचन इतिहास राहील.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">चढता</string>
     <string name="sort_direction_descending">उतरता</string>
     <string name="sources_add_extensions">एक्स्टेंशन्स जोडा</string>
     <string name="sources_anime_extensions">अॅनिमे एक्स्टेंशन्स</string>
-    <string name="sources_anime_stores">अॅनिमे एक्स्टेंशन स्टोअर्स</string>
-    <string name="sources_community_stores_subtitle">तुम्ही स्वतः सक्षम करता असे ऐच्छिक तृतीय-पक्ष स्टोअर्स</string>
     <string name="sources_disable_source">स्रोत अक्षम करा</string>
-    <string name="sources_intro">Verse काहीही होस्ट करत नाही — इथे सर्व काही तुम्ही जोडलेल्या स्रोतांमधून येते. एक्स्टेंशन्स इंस्टॉल करा, मग ब्राउझमध्ये त्यांच्यामधून वाचा आणि पहा.</string>
-    <string name="sources_manage_stores_subtitle">तुमची एक्स्टेंशन्स जिथून इंस्टॉल होतात त्या रिपॉझिटरी</string>
     <string name="sources_manga_extensions">मंगा आणि manhwa एक्स्टेंशन्स</string>
-    <string name="sources_manga_stores">मंगा एक्स्टेंशन स्टोअर्स</string>
-    <string name="sources_more_subtitle">तुमचे स्रोत, एक्स्टेंशन्स आणि स्टोअर्स</string>
-    <string name="sources_my_sources">माझे स्रोत</string>
     <string name="sources_none_installed">अद्याप कोणतेही स्रोत इंस्टॉल केलेले नाहीत. खाली एक्स्टेंशन जोडा आणि त्याचे स्रोत लगेच इथे दिसतील.</string>
     <string name="sources_open_source">स्रोत उघडा</string>
     <string name="sources_search_hint">तुमचे स्रोत शोधा</string>
-    <string name="sources_stores">स्टोअर्स</string>
-    <string name="sources_tier_subtitle">कोणती एक्स्टेंशन्स दाखवायची ते नियंत्रित करते</string>
-    <string name="sources_title">स्रोत आणि एक्स्टेंशन्स</string>
-    <string name="sources_untrusted_count">%1$s अविश्वसनीय</string>
     <string name="sources_updates_count">%1$s अपडेट्स</string>
     <string name="store_fetch_failed_title">काही स्टोअर्सपर्यंत पोहोचता आले नाही</string>
     <string name="store_match_banner_message">ही एक्स्टेंशन्स तुम्ही अद्याप न जोडलेल्या स्टोअरने स्वाक्षरी केलेली आहेत. स्टोअर जोडा आणि ती विश्वासार्ह होतील.</string>
@@ -445,6 +355,581 @@
     <string name="updates_filter_yesterday">काल</string>
     <string name="work_find_in_sources">तुमच्या स्रोतांमध्ये शोधा</string>
     <string name="work_franchise_order">पाहण्याचा / वाचण्याचा क्रम</string>
-    <string name="work_metadata_source_note">AniList मेटाडेटावरून तपशील आणि कलाकृती माहिती. Verse काहीही होस्ट करत नाही — वाचणे आणि पाहणे तुमच्या स्रोतांमध्ये होते.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">होम लोड करता आले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="verse_home_featured_page">वैशिष्ट्यीकृत %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">शोधा</string>
+    <string name="verse_discover_trending">आता ट्रेंडिंग</string>
+    <string name="verse_discover_no_sources">वाचन आणि पाहणे सुरू करण्यासाठी स्रोत जोडा.</string>
+    <string name="verse_discover_no_results">तुमच्या फिल्टरशी काहीही जुळले नाही.</string>
+    <string name="verse_discover_search_prompt">तुमच्या स्रोतांमध्ये ॲनिमे, मंगा आणि मन्हवा शोधा.</string>
+    <string name="verse_discover_no_match">\"%1$s\" साठी कोणतेही निकाल नाहीत.</string>
+    <string name="verse_discover_search_no_sources">आधी स्रोत जोडा, मग येथे शोधा.</string>
+    <string name="verse_discover_clear_search">शोध साफ करा</string>
+    <string name="verse_discover_trending_error">ट्रेंडिंग आता लोड होऊ शकले नाही.</string>
+
+    
+    <string name="verse_work_about">विषयी</string>
+    <string name="verse_work_read_more">अधिक वाचा</string>
+    <string name="verse_work_read_less">कमी वाचा</string>
+    <string name="verse_work_no_description">अद्याप वर्णन नाही.</string>
+    <string name="verse_work_details">तपशील</string>
+    <string name="verse_work_more">अधिक</string>
+    <string name="verse_work_load_error">या शीर्षकासाठी अतिरिक्त तपशील लोड करता आला नाही.</string>
+    <string name="verse_work_start_reading">वाचायला सुरुवात करा</string>
+    <string name="verse_work_continue_reading">सुरू ठेवा · अध्याय %1$s</string>
+    <string name="verse_work_read_from_start">सुरुवातीपासून वाचा</string>
+    <string name="verse_work_start_watching">पाहायला सुरुवात करा</string>
+    <string name="verse_work_continue_watching">सुरू ठेवा · एपिसोड %1$s</string>
+    <string name="verse_work_continue_watching_plain">पाहणे सुरू ठेवा</string>
+    <string name="verse_work_watch_from_start">सुरुवातीपासून पहा</string>
+    <string name="verse_work_tracking">ट्रॅकिंग</string>
+    <string name="verse_work_copy_link">लिंक कॉपी करा</string>
+    <string name="verse_work_source_settings">स्रोत सेटिंग्ज</string>
+    <string name="verse_work_sort_newest">सर्वात नवीन प्रथम</string>
+    <string name="verse_work_sort_oldest">सर्वात जुने प्रथम</string>
+    <string name="verse_work_no_chapters">अद्याप अध्याय नाहीत.</string>
+    <string name="verse_work_no_episodes">अद्याप एपिसोड नाहीत.</string>
+    <string name="verse_work_no_seasons">अद्याप सीझन नाहीत.</string>
+    <string name="verse_work_read_state">वाचले</string>
+    <string name="verse_work_watched_state">पाहिले</string>
+    <string name="verse_work_next">पुढील</string>
+    <string name="verse_work_downloaded">डाउनलोड झाले</string>
+    <string name="verse_work_downloading">डाउनलोड होत आहे</string>
+    <string name="verse_work_sign_in">साइन इन करा</string>
+    <string name="verse_work_sign_in_prompt">या शीर्षकाला रेट करण्यासाठी आणि तुमच्या यादीत जतन करण्यासाठी साइन इन करा.</string>
+    <string name="verse_work_your_rating">तुमचे रेटिंग</string>
+    <string name="verse_work_your_reaction">तुमची प्रतिक्रिया</string>
+    <string name="verse_work_be_first">या शीर्षकाला सर्वप्रथम रेट करा.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d रेटिंग्ज</string>
+    <string name="verse_work_average_rating">सरासरी रेटिंग</string>
+    <string name="verse_work_find_hint">तुमच्या स्रोतांमध्ये हे शीर्षक शोधा.</string>
+    <string name="verse_work_also_known_as">याला असेही म्हणतात</string>
+    <string name="verse_work_format">स्वरूप</string>
+    <string name="verse_work_year">वर्ष</string>
+    <string name="verse_work_next_update">पुढील अपडेट</string>
+    <string name="verse_work_related_on_source">या स्रोतामध्ये संबंधित</string>
+    <string name="verse_work_type">प्रकार</string>
+    <string name="verse_work_source">स्रोत</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">या यादीत अद्याप काहीही नाही.</string>
+    <string name="verse_library_category_main">मुख्य</string>
+    <string name="verse_library_clear_search">शोध साफ करा</string>
+    <string name="verse_library_discover_titles">शीर्षके शोधा</string>
+    <string name="verse_library_done">झाले</string>
+    <string name="verse_library_empty_sentence">तुम्ही जतन केलेली शीर्षके येथे राहतील.</string>
+    <string name="verse_library_more_options">अधिक पर्याय</string>
+    <string name="verse_library_no_results_sentence">तुमच्या शोधाशी काहीही जुळत नाही.</string>
+    <string name="verse_library_random_title">यादृच्छिक शीर्षक उघडा</string>
+    <string name="verse_library_remove">काढा</string>
+    <string name="verse_library_search_hint">तुमच्या लायब्ररीत शोधा</string>
+    <string name="verse_library_selected_count">%1$s निवडले</string>
+    <string name="verse_profile_about_anilist_credit">शीर्षक तपशील आणि कलाकृती माहिती AniList कडून येते.</string>
+    <string name="verse_profile_account">खाते</string>
+    <string name="verse_profile_following_empty">तुम्ही वाचकांना फॉलो केल्यावर ते येथे दिसतील.</string>
+    <string name="verse_profile_following_title">तुम्ही फॉलो करत असलेले लोक</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">तुमचा डेटा</string>
+    <string name="verse_profile_group_your_app">तुमचे अॅप</string>
+    <string name="verse_profile_no_followers_sentence">अद्याप फॉलोअर्स नाहीत.</string>
+    <string name="verse_profile_no_following_sentence">तुम्ही अद्याप कोणालाही फॉलो करत नाही.</string>
+    <string name="verse_profile_no_lists_sentence">तुमच्याकडे अद्याप याद्या नाहीत.</string>
+    <string name="verse_profile_replay_tour">टूर पुन्हा चालवा</string>
+    <string name="verse_profile_retry">पुन्हा प्रयत्न करा</string>
+    <string name="verse_profile_sign_in_sentence">तुमची लायब्ररी सिंक करण्यासाठी आणि वाचकांना फॉलो करण्यासाठी साइन इन करा.</string>
+    <string name="verse_profile_sources">स्रोत</string>
+    <string name="verse_profile_stats_chapters">वाचलेले अध्याय</string>
+    <string name="verse_profile_stats_episodes">पाहिलेले भाग</string>
+    <string name="verse_profile_stats_titles">फॉलो केलेली शीर्षके</string>
+    <string name="verse_profile_updates">अपडेट्स</string>
+    <string name="verse_profile_user_not_found_sentence">आम्हाला हा वाचक सापडला नाही.</string>
+    <string name="verse_profile_group_help">मदत आणि माहिती</string>
+    <string name="verse_profile_advanced">प्रगत</string>
+    <string name="verse_profile_advanced_subtitle">रीडर, प्लेयर आणि अधिक</string>
+    <string name="verse_profile_content_tier_message">18+ लपवणे 18+ शीर्षके आणि प्रौढ स्रोत लपवते. मिश्र स्रोत दिसत राहतात. सर्व काही दाखवण्यासाठी तुमच्या डिव्हाइसची पुष्टी लागते.</string>
+
+    
+    <string name="verse_first_run_title">तुमची भाषा निवडा</string>
+    <string name="verse_first_run_subtitle">तुम्ही ती नंतर सेटिंग्जमध्ये बदलू शकता.</string>
+    <string name="verse_first_run_continue">सुरू ठेवा</string>
+    <string name="verse_tour_home">हे तुमचे होम आहे. नवीन आणि लोकप्रिय शीर्षके येथे दिसतात.</string>
+    <string name="verse_tour_browse">येथे anime, manga आणि manhwa शोधा.</string>
+    <string name="verse_tour_library">तुम्ही फॉलो करत असलेले सर्व येथे आहे.</string>
+    <string name="verse_tour_done_title">तुम्ही तयार आहात!</string>
+    <string name="verse_tour_done">Verse चा आनंद घ्या. तुमचे स्रोत डाउनलोड करून सुरुवात करा.</string>
+    <string name="verse_tour_next">पुढे</string>
+    <string name="verse_tour_skip">टूर वगळा</string>
+    <string name="verse_tour_finish">स्रोत मिळवा</string>
+    <string name="verse_download_all_sources">सर्व स्रोत डाउनलोड करा</string>
+    <string name="verse_download_all_subtitle">एक टॅपमध्ये स्रोत जोडते. खाली तुमचे स्वतःचेही निवडू शकता.</string>
+    <string name="verse_downloading_sources">स्रोत डाउनलोड होत आहेत…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">झाले. %1$d स्रोत स्थापित झाले.</string>
+    <string name="verse_download_done_failures">%1$d स्थापित झाले, %2$d स्थापित झाले नाहीत. खाली पुन्हा प्रयत्न करा.</string>
+    <string name="verse_source_install">स्थापित करा</string>
+    <string name="verse_source_installing">स्थापित होत आहे…</string>
+    <string name="verse_source_installed">स्थापित झाले</string>
+    <string name="verse_details">तपशील</string>
+    <string name="verse_hide_details">तपशील लपवा</string>
+    <string name="verse_stores_intro_short">त्याचे स्रोत जोडण्यासाठी स्टोअर निवडा.</string>
+    <string name="verse_store_short_yuzono">अरबी, इंग्रजी आणि इतर भाषांमध्ये anime</string>
+    <string name="verse_store_short_secozzi">तुमची स्वतःची Jellyfin किंवा Stremio लायब्ररी</string>
+    <string name="verse_store_short_salmanbappi">अनेक भाषांमध्ये anime स्रोत</string>
+    <string name="verse_store_short_project_nox">अधिक anime स्रोत</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime ची बॅकअप प्रत</string>
+    <string name="verse_store_short_keiyoushi">अनेक भाषांमध्ये मांगा आणि मन्ह्वा</string>
+    <string name="verse_store_short_bilalmesk">अरबी आणि इंग्रजीमध्ये manga आणि manhwa</string>
+    <string name="verse_store_short_kavita">तुमचा स्वतःचा Kavita सर्व्हर</string>
+    <string name="verse_store_short_mhrepo">अनेक भाषांमध्ये manga स्रोत</string>
+    <string name="verse_store_short_nyora">अधिक manga स्रोत</string>
+    <string name="verse_store_short_generic">तुमच्या लायब्ररीसाठी स्रोत</string>
+    <string name="verse_sources_all_installed">सर्व स्रोत स्थापित आहेत.</string>
+    <string name="verse_store_install_failed">स्थापित करता आले नाही. पुन्हा प्रयत्न करण्यासाठी टॅप करा.</string>
+    <string name="verse_sources_title">स्रोत</string>
+    <string name="verse_sources_preparing">तयार होत आहे…</string>
+    <string name="verse_sources_choose_extensions">विस्तार निवडा</string>
+    <string name="verse_sources_installed_count">%2$d पैकी %1$d स्थापित</string>
+    <string name="verse_sources_load_failed">स्रोत लोड करता आले नाहीत. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="verse_tour_start_reading">वाचन सुरू करा</string>
+    <string name="verse_tour_step_progress">%2$d पैकी %1$d</string>
+    <string name="verse_guide_title">सुरुवात</string>
+    <string name="verse_guide_subtitle">काही पर्यायी पायऱ्या. तुम्ही नंतर सेटिंग्जमध्ये सर्व काही बदलू शकता.</string>
+
+    
+    <string name="verse_home_empty_message">एक स्रोत जोडा आणि तुमच्या कथा येथे दिसतील.</string>
+    <string name="verse_home_progress_chapters">%2$s प्रकरणांपैकी %1$s</string>
+    <string name="verse_home_progress_episodes">%2$s भागांपैकी %1$s</string>
+    <string name="verse_discover_sources">स्रोत</string>
+    <string name="verse_discover_no_genre_in_source">%2$s मध्ये अद्याप %1$s शीर्षके नाहीत.</string>
+    <string name="verse_discover_section_empty">इथे अद्याप काहीही नाही.</string>
+    <string name="verse_discover_nothing_loaded">आत्ता काहीही लोड होऊ शकले नाही.</string>
+    <string name="verse_discover_offline_banner">काहीही लोड झाले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="verse_discover_see_all_trending">सर्व ट्रेंडिंग पहा</string>
+    <string name="verse_discover_show_less">कमी दाखवा</string>
+    <string name="verse_discover_more_sources">आणखी स्रोत</string>
+    <string name="verse_discover_sources_off">तुमचे स्रोत बंद आहेत. त्याची शीर्षके इथे पाहण्यासाठी एक सुरू करा.</string>
+    <string name="verse_discover_open_sources">स्रोत उघडा</string>
+    <string name="verse_discover_source_load_error">%1$s आत्ता लोड होऊ शकले नाही.</string>
+    <string name="verse_discover_search_unreachable">शोध तुमच्या स्रोतांपर्यंत पोहोचू शकला नाही.</string>
+    <string name="verse_discover_search_empty_sources">आणखी %1$d स्रोतांमध्ये निकाल नाहीत.</string>
+    <string name="verse_discover_found_in">%1$s मध्ये सापडले — उघडत आहे…</string>
+    <string name="verse_discover_popular_searches">लोकप्रिय शोध</string>
+    <string name="verse_discover_catalogue_error">हा स्रोत आत्ता लोड होऊ शकले नाही.</string>
+    <string name="verse_discover_catalogue_empty">इथे अद्याप काहीही नाही.</string>
+    <string name="verse_discover_in_library">लायब्ररीत</string>
+    <string name="verse_discover_search_sources_off">तुमचे स्रोत बंद आहेत. एक सुरू करा, मग इथे शोधा.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">तुमचे स्रोत मिळवा</string>
+    <string name="verse_download_all_subtitle_count">%2$d स्टोअरमधून %1$d स्रोत जोडतो. खाली तुम्ही स्वतःचेही निवडू शकता.</string>
+    <string name="verse_sources_adding_stores">स्टोअर जोडले जात आहेत… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">येथे काहीही तुमच्या कंटेंट सेटिंगशी जुळत नाही.</string>
+    <string name="verse_store_change_content_setting">कंटेंट सेटिंग बदला</string>
+    <string name="verse_store_load_failed">हे स्टोअर लोड होऊ शकले नाही.</string>
+    <string name="verse_store_loading">स्रोत लोड होत आहेत…</string>
+    <string name="verse_store_set_up">सेट अप करा</string>
+    <string name="verse_store_self_hosted_hint">तुमच्या सर्व्हरचा पत्ता टाकण्यासाठी वरच्या तुमचे स्रोत मधून उघडा.</string>
+    <string name="verse_stores_self_hosted_title">तुमचा स्वतःचा सर्व्हर</string>
+    <string name="verse_stores_self_hosted_intro">हे तुम्ही स्वतः चालवत असलेल्या सर्व्हरशी जोडले जातात. ते सर्व डाउनलोड करा चा भाग नाहीत.</string>
+    <string name="verse_store_backup_copy">बॅकअप प्रत</string>
+    <string name="verse_tier_safe">सुरक्षित</string>
+    <string name="verse_tier_mixed">मिश्र</string>
+    <string name="verse_tier_some_18plus">काही 18+</string>
+    <string name="verse_store_error_plain">या स्टोअरपर्यंत पोहोचता आले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="verse_store_error_detail">त्रुटी तपशील: %1$s</string>
+    <string name="verse_sources_no_search_results">कोणताही स्रोत “%1$s” शी जुळत नाही.</string>
+    <string name="verse_sources_clear_search">शोध साफ करा</string>
+    <string name="verse_sources_untrusted_plain">%1$d तुमच्या परवानगीच्या प्रतीक्षेत आहेत</string>
+
+    
+    <string name="verse_work_clear_filters">फिल्टर साफ करा</string>
+    <string name="verse_work_continue_reading_plain">वाचन सुरू ठेवा</string>
+    <string name="verse_work_continue_season">सुरू ठेवा · सीझन %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">तुमचे फिल्टर सर्व प्रकरणे लपवत आहेत.</string>
+    <string name="verse_work_filtered_empty_episodes">तुमचे फिल्टर सर्व भाग लपवत आहेत.</string>
+    <string name="verse_work_filtered_empty_seasons">तुमचे फिल्टर सर्व सीझन लपवत आहेत.</string>
+    <string name="verse_work_find_other_sources">इतर स्रोतांमध्ये शोधा</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">हलकी कादंबरी</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">चित्रपट</string>
+    <string name="verse_work_format_music">संगीत</string>
+    <string name="verse_work_format_novel">कादंबरी</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">एकल कथा</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">विशेष</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">लहान TV</string>
+    <string name="verse_work_list_failed">हे यादीत जोडता आले नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="verse_work_list_visibility">ही यादी कोण पाहू शकते?</string>
+    <string name="verse_work_migrate_plain">दुसऱ्या स्रोताकडे हलवा</string>
+    <string name="verse_work_missing_items">या यादीत %1$d क्रमांक नाहीत.</string>
+    <string name="verse_work_open_anilist">AniList वर उघडा</string>
+    <string name="verse_work_open_season">सीझन %1$s उघडा</string>
+    <string name="verse_work_open_source_page">स्रोत पृष्ठ उघडा</string>
+    <string name="verse_work_rating_failed">तुमचे रेटिंग जतन करता आले नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="verse_work_ratings_count">%1$d रेटिंग्ज</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">लायब्ररीमधून काढा</string>
+    <string name="verse_work_role_background">पार्श्वभूमी</string>
+    <string name="verse_work_role_main">मुख्य</string>
+    <string name="verse_work_role_supporting">सहायक</string>
+    <string name="verse_work_select_hint">निवडण्यासाठी आयटम दीर्घकाळ दाबा.</string>
+    <string name="verse_work_showing_of">%2$d पैकी %1$d दाखवत आहे</string>
+    <string name="verse_work_sort_alpha">वर्णक्रमानुसार</string>
+    <string name="verse_work_sort_az">A ते Z</string>
+    <string name="verse_work_sort_date">तारखेनुसार</string>
+    <string name="verse_work_sort_number">क्रमांकानुसार</string>
+    <string name="verse_work_sort_source">स्रोताचा क्रम</string>
+    <string name="verse_work_sort_za">Z ते A</string>
+    <string name="verse_work_update_interval_plain">अपडेट तपासणी मध्यांतर</string>
+    <string name="verse_work_verse_average">Verse सरासरी</string>
+    <string name="verse_work_view_cover">कव्हर पहा</string>
+    <string name="verse_work_you_are_here">तुम्ही येथे आहात</string>
+    <string name="verse_library_action_move">हलवा</string>
+    <string name="verse_library_action_read">वाचले</string>
+    <string name="verse_library_action_unread">न वाचलेले</string>
+    <string name="verse_library_continue">सुरू ठेवा</string>
+    <string name="verse_library_error_sentence">तुमची लायब्ररी लोड करताना काहीतरी चूक झाली.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">तुमच्या लायब्ररीमधून %1$s शीर्षके काढायची? तुमचा वाचन इतिहास राहील.</string>
+    <string name="verse_library_remove_confirm_one">तुमच्या लायब्ररीमधून 1 शीर्षक काढायचे? तुमचा वाचन इतिहास राहील.</string>
+    <string name="verse_library_retry">पुन्हा प्रयत्न करा</string>
+    <string name="verse_library_select_titles">शीर्षके निवडा</string>
+    <string name="verse_library_show_all">सर्व दाखवा</string>
+    <string name="verse_library_type_empty_sentence">या प्रकारची शीर्षके अद्याप नाहीत.</string>
+    <string name="verse_profile_advanced_title">प्रगत सेटिंग्ज</string>
+    <string name="verse_profile_back">मागे</string>
+    <string name="verse_profile_backup_storage">बॅकअप व स्टोरेज</string>
+    <string name="verse_profile_copy_debug">डीबग माहिती कॉपी करा</string>
+    <string name="verse_profile_creating_list">यादी तयार होत आहे…</string>
+    <string name="verse_profile_deleting_account">खाते हटवले जात आहे…</string>
+    <string name="verse_profile_downloads_subtitle">जतन केलेले अध्याय व भाग</string>
+    <string name="verse_profile_follow_failed">फॉलो अपडेट करता आले नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="verse_profile_go_to_sign_in">साइन इनकडे जा</string>
+    <string name="verse_profile_list_empty_sentence">ही यादी रिकामी आहे.</string>
+    <string name="verse_profile_list_error_sentence">ही यादी लोड करताना काहीतरी चूक झाली.</string>
+    <string name="verse_profile_load_error_sentence">या वाचकाला लोड करताना काहीतरी चूक झाली.</string>
+    <string name="verse_profile_not_synced_yet">अद्याप सिंक झाले नाही</string>
+    <string name="verse_profile_open_profile">प्रोफाइल उघडा</string>
+    <string name="verse_profile_open_reader">वापरकर्तानावाने वाचक उघडा</string>
+    <string name="verse_profile_saving">जतन होत आहे…</string>
+    <string name="verse_profile_sign_out_confirm">Verse मधून साइन आउट करायचे? या डिव्हाइसवरील तुमची लायब्ररी राहील.</string>
+    <string name="verse_profile_signing_in">साइन इन होत आहे…</string>
+    <string name="verse_profile_unnamed_reader">Verse वाचक</string>
+    <string name="verse_profile_uploading_avatar">फोटो अपलोड होत आहे…</string>
+
+    
+    <string name="verse_tier_lock_needed">सामग्री पातळी वाढवण्यासाठी आधी डिव्हाइस स्क्रीन लॉक सेट करा.</string>
+
+    
+    <string name="verse_home_hero_view">पहा</string>
+    <string name="verse_home_top_ten_trending">टॉप 10 ट्रेंडिंग</string>
+    <string name="verse_home_search_hint">कथा शोधा</string>
+    <string name="verse_home_offline_note">तुम्ही ऑफलाइन आहात. तुमची लायब्ररी दाखवली जात आहे.</string>
+
+    
+    <string name="verse_discover_filters">फिल्टर</string>
+    <string name="verse_discover_more_genres">आणखी प्रकार</string>
+    <string name="verse_discover_genres">प्रकार</string>
+    <string name="verse_discover_website">वेबसाइट</string>
+    <string name="verse_discover_languages">भाषा</string>
+    <string name="verse_discover_search_partial">काही स्त्रोतांपर्यंत पोहोचता आले नाही. प्रतिसाद देणारे दाखवत आहे.</string>
+    <string name="verse_discover_search_partial_empty">काही स्त्रोतांपर्यंत पोहोचता आले नाही, आणि बाकीच्यांना \"%1$s\" साठी काहीही सापडले नाही.</string>
+
+    
+    <string name="verse_your_sources">तुमचे स्रोत</string>
+    <string name="verse_sources_see_stores">खालील स्टोअर्स पहा</string>
+    <string name="verse_sources_setup_needed">तुमची सामग्री सेटिंग सर्व स्रोत लपवत आहे. स्रोत मिळवण्यासाठी ती बदला.</string>
+    <string name="verse_download_stopped">थांबले. %1$d स्रोत स्थापित झाले.</string>
+    <string name="verse_source_queued">रांगेत</string>
+    <string name="verse_source_hidden_by_tier">स्थापित — तुमच्या सामग्री सेटिंगने लपवले आहे</string>
+    <string name="verse_language_no_match">कोणतीही भाषा “%1$s” शी जुळत नाही.</string>
+    <string name="verse_tour_sources_hint">हे बटण तुमचे स्रोत आणते. टूरनंतर त्यावर टॅप करा — किंवा खाली तुमचे स्वतःचे निवडा.</string>
+    <string name="verse_store_search_hint">विस्तार शोधा</string>
+    <string name="verse_store_no_extension_match">कोणताही विस्तार “%1$s” शी जुळत नाही.</string>
+
+    
+    <string name="verse_theme_sentence">Verse कसे दिसावे ते निवडा. ते लगेच बदलते.</string>
+    <string name="verse_theme_system_subtitle">फोनचे अनुसरण करा</string>
+    <string name="verse_theme_light_subtitle">प्रकाशमान पार्श्वभूमी</string>
+    <string name="verse_theme_dark_subtitle">गडद निळी पार्श्वभूमी</string>
+    <string name="verse_downloads_used">डाउनलोड वापरलेले</string>
+    <string name="verse_downloads_see_titles">डाउनलोड केलेली शीर्षके पहा</string>
+    <string name="verse_downloads_wifi_only">फक्त Wi-Fi वर डाउनलोड करा</string>
+    <string name="verse_downloads_wifi_only_subtitle">मोबाइल डेटा वाचवा</string>
+    <string name="verse_downloads_location">डाउनलोडचे स्थान</string>
+    <string name="verse_downloads_delete_all">सर्व डाउनलोड हटवा</string>
+    <string name="verse_downloads_delete_all_subtitle">या फोनवर जागा मोकळी करा</string>
+    <string name="verse_downloads_delete_confirm">सर्व डाउनलोड केलेले अध्याय आणि भाग हटवले जातील. तुमची लायब्ररी राहील.</string>
+    <string name="verse_downloads_deleted">डाउनलोड हटवले</string>
+    <string name="verse_downloads_delete_failed">डाउनलोड हटवता आले नाहीत. पुन्हा प्रयत्न करा.</string>
+    <string name="verse_downloads_deleting">डाउनलोड हटवत आहे…</string>
+    <string name="verse_copied">कॉपी केले</string>
+    <string name="verse_language_search_hint">भाषा शोधा</string>
+    <string name="verse_language_clear_search">शोध साफ करा</string>
+    <string name="verse_language_no_results">तुमच्या शोधाशी कोणतीही भाषा जुळत नाही.</string>
+    <string name="verse_library_filter">फिल्टर</string>
+    <string name="verse_library_select">निवडा</string>
+    <string name="verse_library_selected_hidden">%1$s निवडले आणि फिल्टरने लपवले</string>
+    <string name="verse_library_undo">पूर्ववत करा</string>
+    <string name="verse_library_action_failed">ते काम झाले नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="verse_library_category_gone">ती यादी आता उपलब्ध नाही.</string>
+    <string name="verse_library_identifying">ओळखत आहे…</string>
+    <string name="verse_library_identify_failed">काही शीर्षके ओळखता आली नाहीत.</string>
+    <string name="verse_library_lists_title">याद्या</string>
+    <string name="verse_library_lists_showing">%2$s याद्यांपैकी %1$s दाखवत आहे</string>
+    <string name="verse_library_list_hidden">लपवलेले</string>
+    <string name="verse_library_list_show">दाखवा</string>
+    <string name="verse_library_new_list_hint">नवीन यादीचे नाव</string>
+    <string name="verse_library_create_list">तयार करा</string>
+    <string name="verse_library_unread_count">%1$s न वाचलेले</string>
+    <string name="verse_list_add_titles">शीर्षके जोडा</string>
+    <string name="verse_list_add_failed">ते शीर्षक जोडता आले नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="verse_list_not_found">ही यादी आता उपलब्ध नाही.</string>
+    <string name="verse_list_no_candidates">तुम्ही लायब्ररीत जतन केलेली शीर्षके येथे दिसतील.</string>
+    <string name="verse_list_already_added">या यादीत आधीच आहे</string>
+    <string name="verse_profile_last_synced">शेवटचे सिंक: %1$s</string>
+    <string name="verse_username_label">वापरकर्ता नाव</string>
+    <string name="verse_advanced_appearance_subtitle">सर्व रंग थीम आणि प्रदर्शन पर्याय</string>
+    <string name="verse_advanced_downloads_subtitle">वेग, स्वरूपे आणि स्वयंचलित डाउनलोड</string>
+    <string name="verse_advanced_library_subtitle">क्रमवारी, श्रेणी आणि अद्यतने</string>
+    <string name="verse_advanced_reader_subtitle">पाने, दिशा आणि वाचन सोय</string>
+    <string name="verse_advanced_player_subtitle">प्लेबॅक, उपशीर्षके आणि हावभाव</string>
+    <string name="verse_advanced_tracking_subtitle">ट्रॅकिंग सेवा जोडा</string>
+    <string name="verse_advanced_browse_subtitle">स्रोत आणि विस्तारांचे वर्तन</string>
+    <string name="verse_advanced_security_subtitle">अॅप लॉक करा आणि प्रवेश संरक्षित करा</string>
+    <string name="verse_advanced_advanced_subtitle">तज्ञांसाठी तांत्रिक पर्याय</string>
+
+    
+    <string name="verse_work_airing_in">%1$s मध्ये प्रसारित होईल</string>
+    <string name="verse_work_chapter_fallback">अध्याय</string>
+    <string name="verse_work_delete_chapters_count">%1$d अध्याय हटवायचे?</string>
+    <string name="verse_work_delete_episodes_count">%1$d भाग हटवायचे?</string>
+    <string name="verse_work_episode_fallback">भाग</string>
+    <string name="verse_work_filter_any">कोणतेही</string>
+    <string name="verse_work_filter_exclude">वगळा</string>
+    <string name="verse_work_filter_include">समाविष्ट करा</string>
+    <string name="verse_work_no_extra_info">या कामासाठी अतिरिक्त माहिती नाही.</string>
+    <string name="verse_work_ratings_unavailable">या शीर्षकासाठी रेटिंग उपलब्ध नाहीत.</string>
+    <string name="verse_work_scanlator_hidden">लपवलेले</string>
+    <string name="verse_work_scanlator_hidden_chapters">तुमचा स्कॅनलेटर फिल्टर सर्व अध्याय लपवत आहे.</string>
+    <string name="verse_work_scanlator_shown">दाखवलेले</string>
+    <string name="verse_work_selected_count">%1$d निवडले</string>
+    <string name="verse_work_show_badges">बॅज दाखवा</string>
+    <string name="verse_work_show_titles">शीर्षके दाखवा</string>
+    <string name="verse_work_tap_again_remove">काढण्यासाठी तुमच्या रेटिंगवर पुन्हा टॅप करा.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 स्त्रोत तुमच्या सामग्री सेटिंगमुळे लपलेला आहे</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d स्त्रोत तुमच्या सामग्री सेटिंगमुळे लपलेले आहेत</string>
+
+    
+    <string name="verse_work_scanlator_show_all">सर्व दाखवा</string>
+    <string name="verse_work_scanlator_hide_all">सर्व लपवा</string>
+
+    
+    <string name="verse_genre_dementia">डिमेंशिया</string>
+    <string name="verse_genre_demons">राक्षस</string>
+    <string name="verse_genre_game">खेळ</string>
+    <string name="verse_genre_harem">हरम</string>
+    <string name="verse_genre_historical">ऐतिहासिक</string>
+    <string name="verse_genre_isekai">इसेकाई</string>
+    <string name="verse_genre_josei">जोसेई</string>
+    <string name="verse_genre_magic">जादू</string>
+    <string name="verse_genre_martial_arts">मार्शल आर्ट</string>
+    <string name="verse_genre_military">सैन्य</string>
+    <string name="verse_genre_parody">पॅरोडी</string>
+    <string name="verse_genre_police">पोलीस</string>
+    <string name="verse_genre_samurai">समुराई</string>
+    <string name="verse_genre_school_life">शालेय जीवन</string>
+    <string name="verse_genre_seinen">सेनेन</string>
+    <string name="verse_genre_shoujo">शोजो</string>
+    <string name="verse_genre_shounen">शोनेन</string>
+    <string name="verse_genre_space">अंतराळ</string>
+    <string name="verse_genre_super_power">सुपर पॉवर</string>
+    <string name="verse_genre_vampire">व्हॅम्पायर</string>
+    <string name="verse_search_genre_by_name">नावाने शोधले</string>
+    <string name="verse_search_genre_chip">शैली: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">तुमच्या लायब्ररीची आणि सेटिंग्जची प्रत जतन करा, किंवा एक परत आणा.</string>
+    <string name="verse_backup_now">आता बॅकअप घ्या</string>
+    <string name="verse_backup_started">बॅकअप सुरू झाला</string>
+    <string name="verse_backup_last">शेवटचा बॅकअप: %1$s</string>
+    <string name="verse_backup_never">या फोनवर अद्याप बॅकअप नाही.</string>
+    <string name="verse_advanced_data_subtitle">बॅकअप वेळापत्रक, कॅशे आणि लायब्ररी निर्यात</string>
+    <string name="verse_downloads_delete_partial">काही डाउनलोड हटवता आले नाहीत. %1$s अजूनही तुमच्या फोनवर आहे.</string>
+    <string name="verse_downloads_location_app_folder">Verse अ‍ॅप फोल्डर</string>
+    <string name="verse_library_identify_failed_soft">ओळखता आले नाही — पुन्हा प्रयत्न करण्यासाठी टॅप करा</string>
+    <string name="verse_profile_sign_in_unavailable">या बिल्डमध्ये साइन-इन अद्याप उपलब्ध नाही. बाकी सर्व खात्याशिवाय काम करते.</string>
+    <string name="verse_theme_colors_on">Verse रंग सुरू आहेत</string>
+    <string name="verse_theme_colors_off">इतर रंग सुरू आहेत. Verse रंग वापरण्यासाठी हलका, गडद किंवा सिस्टम निवडा.</string>
+    <string name="verse_list_candidates_loading">तुमची शीर्षके लोड होत आहेत…</string>
+    <string name="verse_list_candidates_failed">तुमची शीर्षके लोड करता आली नाहीत.</string>
+
+    
+    <string name="verse_sources_all_off">तुमचे स्रोत बंद आहेत. तुम्ही ते Extensions मध्ये पुन्हा चालू करू शकता.</string>
+    <string name="verse_sources_manage_extensions">Extensions व्यवस्थापित करा</string>
+
+    
+    <string name="verse_manual_match_action">हे शीर्षक शोधा</string>
+    <string name="verse_manual_match_explain">आम्ही हे शीर्षक स्वयंचलितपणे जुळवू शकलो नाही. योग्य ते निवडा:</string>
+    <string name="verse_manual_match_none">यापैकी एकही नाही</string>
+    <string name="verse_manual_match_no_results">या शीर्षकासाठी आम्हाला काहीही सापडले नाही.</string>
+    <string name="verse_manual_match_failed">जुळण्या लोड करता आल्या नाहीत. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="verse_manual_match_searching">शोधत आहे…</string>
+    <string name="verse_work_scanlators_title">स्कॅनलेटर</string>
+
+    
+    <string name="verse_manual_match_search_hint">शीर्षक इंग्रजी किंवा रोमाजीमध्ये लिहा</string>
+    <string name="verse_manual_match_search_action">शोधा</string>
+
+    
+    <string name="verse_restore_sentence">तुम्ही निवडलेल्या बॅकअप फाइलमधून हे तुमची लायब्ररी, याद्या आणि सेटिंग्ज परत आणेल. या फोनवर आता जे आहे ते फाइलमधील मजकुराने बदलले जाईल.</string>
+    <string name="verse_restore_chosen_file">तुम्ही निवडलेली फाइल: %1$s</string>
+    <string name="verse_restore_unnamed_file">बॅकअप फाइल</string>
+    <string name="verse_restore_checking">ही फाइल तपासत आहे…</string>
+    <string name="verse_restore_working">तुमचा बॅकअप पुनर्संचयित करत आहे… यास काही वेळ लागू शकतो. तुम्ही ही स्क्रीन सोडू शकता — पूर्ण झाल्यावर Verse तुम्हाला कळवेल.</string>
+    <string name="verse_restore_done">तुमची लायब्ररी परत आली आहे. सेटिंग्ज फाइलशी जुळतात, तुमच्या सामग्री सेटिंगशिवाय — रिस्टोअर ती कधीही वाढवत नाही.</string>
+    <string name="verse_restore_failed">पुनर्संचयन पूर्ण झाले नाही. तुमची लायब्ररी तपासा, मग पुन्हा प्रयत्न करा — किंवा दुसरी बॅकअप फाइल निवडा.</string>
+    <string name="verse_restore_invalid_file">ही फाइल Verse बॅकअप म्हणून वाचता आली नाही. Verse ने बनवलेली बॅकअप फाइल निवडा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="verse_restore_missing_note">या बॅकअपमधील काही गोष्टींना अशा स्रोतांची किंवा खात्यांची गरज आहे जी या फोनवर अद्याप तयार नाहीत. तरीही तुम्ही पुनर्संचयित करू शकता; ते भाग तुम्ही जोडेपर्यंत उघडणार नाहीत.</string>
+    <string name="verse_restore_pick_other">दुसरी फाइल निवडा</string>
+    <string name="verse_downloads_location_loading">तपासत आहे…</string>
+    <string name="verse_library_list_will_show">Done दाबल्यावर दिसेल</string>
+    <string name="verse_library_list_keep_hidden">लपवून ठेवा</string>
+    <string name="verse_library_removed_count">तुमच्या लायब्ररीतून %1$d शीर्षके काढली</string>
+
+    
+    <string name="verse_genre_yaoi">याओई</string>
+    <string name="verse_genre_yuri">यूरी</string>
+    <string name="verse_genre_shounen_ai">शोनेन आई</string>
+    <string name="verse_genre_shoujo_ai">शोजो आई</string>
+    <string name="verse_search_clear_genre">शैली साफ करा</string>
+    <string name="verse_discover_sources_tier_hidden">तुमची सामग्री सेटिंग तुमचे स्रोत लपवत आहे. ते येथे पाहण्यासाठी ती बदला.</string>
+    <string name="verse_discover_change_content_setting">सामग्री सेटिंग बदला</string>
+    <string name="verse_discover_sources_language_hidden">तुमची भाषा सेटिंग तुमचे स्रोत लपवत आहे. ते येथे पाहण्यासाठी स्रोतांमध्ये भाषा चालू करा.</string>
+
+    
+    <string name="verse_restore_waiting">दुसरे पुनर्संचयन आधी पूर्ण होत आहे. तुमचे आपोआप सुरू होईल. तुम्ही ही स्क्रीन सोडू शकता — Verse तुमच्यासाठी ते सुरू करेल.</string>
+    <string name="verse_restore_background">पार्श्वभूमीत अजूनही पुनर्संचयन सुरू आहे. तुम्ही जाऊ शकता — पूर्ण झाल्यावर तुमची लायब्ररी अपडेट होईल.</string>
+    <string name="verse_library_selected_list_a11y">%1$s यादी निवडली आहे. तुमची मुख्य यादी दाखवण्यासाठी टॅप करा.</string>
+    <string name="verse_library_titles_in_list">या यादीत %1$s शीर्षके</string>
+    <string name="verse_library_titles_in_list_one">या यादीत 1 शीर्षक</string>
+    <string name="verse_library_titles_all_lists">सर्व याद्यांमध्ये %1$s शीर्षके</string>
+    <string name="verse_library_titles_all_lists_one">सर्व याद्यांमध्ये 1 शीर्षक</string>
+
+    
+    <string name="verse_home_badge_unread">तुम्हाला दिसणाऱ्या स्रोतांमधील न वाचलेले अध्याय आणि भाग: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">जतन करत आहे…</string>
+    <string name="verse_manual_match_confirm_failed">हा सामना जतन करता आला नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+
+    
+    <string name="verse_download_nothing_new">डाउनलोड करण्यासाठी काही नवीन नाही.</string>
+    <string name="verse_sources_extensions_off">तुमचे इंस्टॉल केलेले स्रोत बंद आहेत. ते Extensions मध्ये पुन्हा चालू करा.</string>
+    <string name="verse_sources_only_local">आतापर्यंत फक्त तुमच्या स्थानिक फाइल्स आहेत.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">तुमची सामग्री सेटिंग हा स्रोत लपवत आहे. त्याची शीर्षके येथे पाहण्यासाठी ती बदला.</string>
+    <string name="verse_discover_trending_tier_hidden">तुमची सामग्री सेटिंग ट्रेंडिंग शीर्षके लपवत आहे. ती येथे पाहण्यासाठी ती बदला.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">झाले. %1$d स्रोत स्थापित झाले. %2$d तुमच्या कंटेंट सेटिंगमुळे वगळले.</string>
+    <string name="verse_download_done_skipped_failures">%2$d तुमच्या कंटेंट सेटिंगमुळे वगळले. %1$d स्थापित झाले, %3$d स्थापित झाले नाहीत. खाली पुन्हा प्रयत्न करा.</string>
+    <string name="verse_download_stopped_skipped">थांबले. %1$d स्रोत स्थापित झाले. %2$d तुमच्या कंटेंट सेटिंगमुळे वगळले.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">सध्या कोणतेही ट्रेंडिंग %1$s शीर्षक नाही.</string>
+    <string name="verse_search_locals_only_tier_hidden">सध्या फक्त तुमच्या स्थानिक फाइल्समध्ये शोधता येईल. तुमचे इतर स्रोत तुमच्या सामग्री सेटिंगद्वारे लपवलेले आहेत.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">तुमची सामग्री सेटिंग हे शीर्षक लपवत आहे. येथे त्याबद्दल अधिक पाहण्यासाठी ती बदला.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">पुनर्संचयन पूर्ण होण्यापूर्वी रद्द करण्यात आले.</string>
+    <string name="verse_restore_foreign_running">पुनर्संचयन आधीच सुरू आहे. ते पूर्ण झाल्यावर तुम्ही ही फाइल पुनर्संचयित करू शकता.</string>
+    <string name="verse_library_tier_hidden_count">%1$d शीर्षके तुमच्या सामग्री सेटिंगद्वारे लपवलेली आहेत</string>
+    <string name="verse_library_tier_hidden_one">1 शीर्षक तुमच्या सामग्री सेटिंगद्वारे लपवलेले आहे</string>
+    <string name="verse_library_list_hidden_search">या यादीत कोणतेही जुळणारे नाहीत. तुमचे जुळणारे इतर याद्यांमध्ये आहेत.</string>
+    <string name="verse_library_list_hidden_filter">तुमचा प्रकार फिल्टर ही यादी लपवत आहे.</string>
+    <string name="verse_library_search_type_hidden">तुमचा प्रकार फिल्टर तुमचे जुळणारे लपवत आहे.</string>
+    <string name="verse_library_see_your_titles">तुमची शीर्षके पहा</string>
+    <string name="verse_tier_auth_failed">ते यशस्वी झाले नाही. तुमची सामग्री सेटिंग बदललेली नाही.</string>
+    <string name="verse_profile_avatar_too_large">ते चित्र खूप मोठे आहे. लहान चित्र निवडा.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s साठी अधिक पर्याय</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">तुमच्या दाखवलेल्या याद्यांमध्ये जुळण्या नाहीत. तुमच्या जुळण्या तुमच्या लपवलेल्या याद्यांमध्ये आहेत.</string>
+    <string name="verse_library_type_hidden_lists">तुमच्या दाखवलेल्या याद्यांमध्ये या प्रकारची शीर्षके नाहीत. तुमची शीर्षके तुमच्या लपवलेल्या याद्यांमध्ये आहेत.</string>
+    <string name="verse_library_titles_hidden_lists">तुमची शीर्षके तुमच्या लपवलेल्या याद्यांमध्ये आहेत.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">लपवलेले शीर्षक</string>
+    <string name="verse_list_add_check_failed">हे शीर्षक आता तपासता आले नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+    <string name="verse_downloads_delete_still_working">डाउनलोड अजूनही हटवले जात आहेत. यास काही वेळ लागू शकतो.</string>
+    <string name="verse_downloads_deleting_hide">लपवा</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">तुमच्या स्थानिक फायलींमध्ये \"%1$s\" साठी कोणतेही निकाल नाहीत. अधिक शोधण्यासाठी स्रोत जोडा.</string>
+    <string name="verse_work_tier_unchecked">हे शीर्षक अद्याप तपासले जाऊ शकले नाही, त्यामुळे ते सध्या लपलेले आहे. पुन्हा प्रयत्न करा, किंवा ते पाहण्यासाठी तुमची सामग्री सेटिंग बदला.</string>
+    <string name="verse_list_add_hidden_by_tier">ते शीर्षक तुमच्या सामग्री सेटिंगद्वारे लपवले आहे, त्यामुळे ते जोडले गेले नाही.</string>
+    <string name="verse_download_run_error">काहीतरी चुकलं, त्यामुळे डाउनलोड लवकर थांबलं. %1$d स्रोत इंस्टॉल झाले. खाली पुन्हा प्रयत्न करा.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">सध्या फक्त तुमच्या स्थानिक फाइल्समध्ये शोधता येईल. तुमचे स्रोत बंद आहेत.</string>
+    <string name="verse_search_locals_only_language_hidden">सध्या फक्त तुमच्या स्थानिक फाइल्समध्ये शोधता येईल. तुमची भाषा सेटिंग तुमचे स्रोत लपवत आहे.</string>
+    <string name="verse_work_tier_checking">हे शीर्षक तपासत आहे…</string>
+    <string name="verse_work_tier_unchecked_no_match">हे शीर्षक अद्याप तपासले जाऊ शकले नाही, त्यामुळे ते सध्या लपलेले आहे. तपासण्यासाठी योग्य शीर्षक शोधा, किंवा ते पाहण्यासाठी तुमची सामग्री सेटिंग बदला.</string>
+    <string name="verse_profile_list_more_title_one">आणखी 1 शीर्षक</string>
+    <string name="verse_profile_list_more_titles">आणखी %1$d शीर्षके</string>
+    <string name="verse_language_results_count">भाषा: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">तुमची सामग्री सेटिंग रिस्टोअर करता आली नाही, त्यामुळे ती होती तशीच राहील. बाकी सर्व परत आले आहे.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 शीर्षक तपासत आहे…</string>
+    <string name="verse_profile_list_checking_count">%1$d शीर्षके तपासत आहे…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">रेटिंग लोड करता आले नाहीत. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s मध्ये सापडले — खालील निकालांमधून उघडा</string>
+
+    <!-- Verse -->
+    <string name="not_selected">निवडलेले नाही</string>
+    <string name="selected">निवडलेले</string>
 </resources>

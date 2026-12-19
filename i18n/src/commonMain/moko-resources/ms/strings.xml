@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Nama</string>
     <string name="categories">Kategori</string>
@@ -791,21 +791,15 @@
     <string name="notification_updating_progress">Mengemaskini pustaka… (%s)</string>
     <string name="action_replace_repo">Ganti</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Tunjuk sumber anime NSFW</string>
-    <string name="pref_manga_content_tier">Tahap kandungan manga</string>
-    <string name="pref_manga_content_tier_safe_only">Selamat sahaja</string>
-    <string name="pref_manga_content_tier_safe_mixed">Selamat + bercampur</string>
+    
+    <string name="pref_manga_content_tier">Tahap kandungan</string>
+    <string name="pref_manga_content_tier_safe_only">Sembunyikan 18+</string>
     <string name="pref_manga_content_tier_all">Semua, termasuk NSFW (18+)</string>
     <string name="unified_search_title">Carian bersepadu</string>
     <string name="unified_search_hint">Cari semua sumber anda…</string>
     <string name="unified_search_tab_all">Semua</string>
-    <string name="unified_search_tab_arabic">Sumber Arab</string>
-    <string name="unified_search_tab_english">Sumber Inggeris</string>
     <string name="unified_search_show_more">Tunjuk lagi</string>
     <string name="unified_search_exact_match">Padanan tepat</string>
-    <string name="unified_search_source_error">Sumber ini tidak dapat dicari</string>
-    <string name="unified_search_no_sources">Belum ada sumber dipasang</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -826,10 +820,7 @@
     <string name="work_relation_summary">Ringkasan</string>
     <string name="work_relation_other">Berkaitan</string>
     <string name="verse_profile">Profil</string>
-    <string name="verse_profile_signed_out_title">Profil Verse anda</string>
-    <string name="verse_profile_signed_out_summary">Log masuk untuk menyegerakkan pustaka dan kemajuan bacaan anda merentas peranti, menilai karya, membina senarai awam dan mengikuti pembaca lain. Aplikasi ini kekal boleh digunakan sepenuhnya tanpa akaun.</string>
     <string name="verse_sign_in_google">Log masuk dengan Google</string>
-    <string name="verse_sign_in_coming_soon">Log masuk akan datang</string>
     <string name="verse_sign_out">Log keluar</string>
     <string name="verse_delete_account">Padam akaun</string>
     <string name="verse_delete_account_confirm">Padam akaun Verse anda dan semua data yang disegerakkan? Ini tidak boleh dibatalkan. Pustaka tempatan anda pada peranti ini kekal tidak disentuh.</string>
@@ -842,16 +833,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Sunting profil</string>
     <string name="verse_change_avatar">Tukar avatar</string>
-    <string name="verse_privacy_note">Penyegerakan menyimpan entri pustaka dan kemajuan membaca/menonton anda, penilaian dan senarai anda, serta profil anda. Tiada apa-apa dimuat naik semasa anda log keluar. Memadam akaun anda membuang semuanya dari pelayan.</string>
-    <string name="verse_stats_works">Karya</string>
-    <string name="verse_stats_completed">Selesai</string>
     <string name="verse_followers">Pengikut</string>
     <string name="verse_following">Mengikuti</string>
     <string name="verse_follow">Ikut</string>
     <string name="verse_unfollow">Berhenti ikut</string>
-    <string name="verse_find_people">Cari orang</string>
-    <string name="verse_username_search_hint">Cari mengikut nama pengguna</string>
-    <string name="verse_user_not_found">Pengguna tidak ditemui</string>
     <string name="verse_my_lists">Senarai saya</string>
     <string name="verse_no_lists_yet">Belum ada senarai</string>
     <string name="verse_create_list">Cipta senarai</string>
@@ -861,8 +846,6 @@
     <string name="verse_add_to_list">Tambah ke senarai</string>
     <string name="verse_added_to_list">Ditambah ke senarai</string>
     <string name="verse_ratings">Penilaian</string>
-    <string name="verse_rate_this">Nilai karya ini</string>
-    <string name="verse_rating_average">Purata %1$s daripada %2$d penilaian Verse</string>
     <string name="verse_rating_anilist">Purata AniList %s</string>
     <string name="verse_reaction_love">Suka sangat</string>
     <string name="verse_reaction_like">Suka</string>
@@ -876,37 +859,16 @@
     <string name="verse_sync_failed">Penyegerakan gagal, akan cuba lagi</string>
     <string name="verse_generic_error">Sesuatu tidak kena. Sila cuba lagi.</string>
     <string name="communityStores.title">Kedai komuniti</string>
-    <string name="communityStores.settingsSubtitle">Repositori pihak ketiga pilihan yang anda dayakan sendiri</string>
-    <string name="communityStores.intro">Verse hanya disertakan dengan kedai yang selamat dan sah didayakan. Kedai komuniti di bawah ialah repositori pihak ketiga: tiada apa-apa ditambah sehingga anda ketik Dayakan, dan Verse tidak mengehos atau menyokong kandungan mereka.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
-    <string name="communityStores.enableAll">Dayakan semua</string>
-    <string name="communityStores.enable">Dayakan</string>
-    <string name="communityStores.enabled">Didayakan</string>
     <string name="communityStores.languages">Bahasa: %1$s</string>
     <string name="communityStores.arabicVerified">Sumber Arab disertakan</string>
     <string name="communityStores.origin">Asal: %1$s</string>
     <string name="communityStores.fingerprint">Kunci tandatangan: %1$s</string>
-    <string name="communityStores.tierSafe">Selamat</string>
-    <string name="communityStores.tierMixed">Bercampur</string>
-    <string name="communityStores.tierMixed18">Bercampur +18</string>
     <string name="communityStores.thirdPartyWarning">Repositori pihak ketiga, ditambah atas pilihan anda. Verse tidak mengehos atau menyokong kandungannya.</string>
     <string name="communityStores.selfHostedNote">Dihos sendiri: ini bersambung ke pelayan dan pustaka yang anda jalankan sendiri. Tiada katalog awam.</string>
     <string name="communityStores.upgradeNote">Kedai ini menggunakan format kedai moden. Sambungannya dipasang dan berjalan secara langsung.</string>
     <string name="communityStores.openMangaRepos">Buka kedai sambungan manga</string>
-    <string name="communityStores.enableAllDialogTitle">Dayakan semua kedai komuniti?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Ini menambah setiap kedai komuniti anime di bawah sebagai repositori pihak ketiga, atas pilihan anda sendiri.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Ini menambah setiap kedai komuniti manga di bawah sebagai repositori pihak ketiga, atas pilihan anda sendiri.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Sumber dewasa (+18) kekal tersembunyi melainkan anda menghidupkan keutamaan sumber NSFW dalam tetapan Semak imbas.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse tidak bertanggungjawab atas kandungan, ketersediaan atau keselamatan pihak ketiga. Anda boleh membuang mana-mana kedai pada bila-bila masa.</string>
-    <string name="communityStores.enableAllConfirm">Dayakan semua</string>
-    <string name="communityStores.summaryTitle">Kedai komuniti</string>
-    <string name="communityStores.summarySuccess">%1$s — didayakan</string>
-    <string name="communityStores.summaryFailed">%1$s — tidak dapat ditambah</string>
-    <string name="communityStores.errorNetwork">Tidak dapat ditambah: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Tidak dapat ditambah: repositori tidak dapat disahkan.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Tidak dapat ditambah: repositori lain sudah menggunakan kunci tandatangan ini.</string>
-    <string name="communityStores.errorNeedsUpgrade">Tidak dapat ditambah: kedai ini tidak dapat disahkan.</string>
     <string name="communityStores.descGeneric">Repositori sambungan pihak ketiga.</string>
     <string name="communityStores.descYuzonoAnime">Katalog anime terbesar, dengan liputan sumber Arab paling kukuh serta sumber Inggeris dan global.</string>
     <string name="communityStores.descSecozzi">Tonton dari pustaka Jellyfin, Stremio atau Torbox anda sendiri. Didayakan secara lalai kerana ia hanya menyediakan media yang anda hos sendiri.</string>
@@ -925,91 +887,39 @@
     <string name="verse_update_now">Kemas kini sekarang</string>
     <string name="verse_update_later">Kemudian</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Perihal Verse</string>
-    <string name="about_verse_disclaimer">Verse ialah pembaca dan pemain untuk sumber yang anda tambah sendiri. Verse tidak mengehos, menyimpan atau mengedarkan sebarang media — perpustakaan anda, sumber anda.</string>
     <string name="browse_clear_filters">Kosongkan penapis</string>
-    <string name="browse_empty_results_hint">Tiada apa yang sepadan dengan penapis anda. Kosongkannya, atau cari merentas semua sumber anda.</string>
-    <string name="browse_from_source">daripada %1$s</string>
     <string name="browse_genre_all">Semua genre</string>
-    <string name="browse_listing_latest">Terkini</string>
     <string name="browse_listing_popular">Popular</string>
-    <string name="browse_no_sources_message">Verse membaca daripada sumber yang anda tambah. Tambah sumber pertama anda untuk mula melayari.</string>
-    <string name="browse_no_sources_title">Belum ada sumber</string>
-    <string name="browse_results_count">%1$s hasil</string>
-    <string name="browse_search_all_sources">Cari semua sumber</string>
-    <string name="browse_source_error_title">Sumber ini tidak dapat dimuatkan</string>
     <string name="ext_add_store_and_trust">Tambah kedai &amp; percayai</string>
     <string name="ext_add_store_named_and_trust">Tambah %1$s &amp; percayai</string>
     <string name="ext_counts_available">%1$s tersedia</string>
     <string name="ext_counts_hidden_content">%1$s disembunyikan oleh penapis kandungan</string>
     <string name="ext_counts_hidden_language">%1$s disembunyikan oleh bahasa</string>
     <string name="ext_no_stores_message">Belum ada kedai sambungan ditambah, jadi tiada apa untuk dipasang. Tambah kedai untuk melihat sambungan.</string>
-    <string name="home_because_section">Kerana anda membaca</string>
-    <string name="home_because_subtitle">Cadangan daripada metadata AniList, berdasarkan perpustakaan anda</string>
     <string name="home_because_title">Kerana anda membaca %1$s</string>
-    <string name="home_browse_all">Layari semua sumber anda</string>
     <string name="home_continue_title">Teruskan</string>
-    <string name="home_customize">Sesuaikan Laman Utama</string>
     <string name="home_empty_add_sources">Tambah sumber</string>
-    <string name="home_empty_browse">Layari</string>
-    <string name="home_empty_message">Verse menunjukkan perpustakaan dan sumber anda di sini. Tambah sumber untuk mula membaca dan menonton.</string>
     <string name="home_empty_title">Verse anda kosong</string>
     <string name="home_hero_continue">Teruskan</string>
     <string name="home_hero_details">Butiran</string>
-    <string name="home_hero_read">Baca</string>
-    <string name="home_new_chapters_subtitle">Daripada perpustakaan anda, dalam 7 hari lepas</string>
     <string name="home_new_chapters_title">Bab &amp; episod baharu</string>
     <string name="home_popular_on_source">Popular di %1$s</string>
-    <string name="home_popular_section">Popular di sumber anda</string>
-    <string name="home_popular_source_note">Secara langsung daripada sumber anda — Verse tidak mengehos apa-apa</string>
-    <string name="home_search_hint">Cari sumber anda</string>
-    <string name="home_section_hidden">Disembunyikan</string>
-    <string name="home_section_hide">Sembunyikan</string>
-    <string name="home_section_pin">Sematkan ke atas</string>
-    <string name="home_section_pinned">Disematkan</string>
-    <string name="home_section_visible">Ditunjukkan</string>
     <string name="home_see_all">Lihat semua</string>
-    <string name="home_setup_choose">Pilih kedai</string>
-    <string name="home_setup_enable_anime">Dayakan semua kedai anime</string>
-    <string name="home_setup_enable_manga">Dayakan semua kedai manga</string>
-    <string name="home_setup_message">Verse tidak mengehos apa-apa — ia membaca dan memainkan daripada sumber yang anda tambah. Dayakan kedai komuniti untuk mengisi rak anda, atau pilih sendiri.</string>
-    <string name="home_setup_title">Tambah sumber anda</string>
-    <string name="home_tier_chip">Kandungan: %1$s</string>
-    <string name="home_tier_dialog_message">Verse hanya menunjukkan sambungan yang sepadan dengan tahap kandungan anda. Menurunkannya akan berkuat kuasa serta-merta; menaikkannya meminta pengesahan dalam tetapan Layari.</string>
-    <string name="home_top_ten_title">10 Teratas hari ini</string>
-    <string name="home_trending_source_note">Maklumat trending daripada metadata AniList — ketik untuk mencarinya dalam sumber anda</string>
     <string name="home_trending_title">Sedang trending</string>
     <string name="label_home">Laman Utama</string>
-    <string name="library_category_empty">Belum ada apa-apa dalam kategori ini. Tambah tajuk daripada Layari atau Laman Utama.</string>
-    <string name="library_empty_browse_sources">Tambah sumber</string>
-    <string name="library_empty_discover">Terokai</string>
-    <string name="library_empty_message">Tajuk yang anda simpan daripada sumber anda akan berada di sini — manga, manhwa dan anime bersama-sama.</string>
-    <string name="library_empty_title">Perpustakaan anda kosong</string>
     <string name="library_filter_all">Semua</string>
-    <string name="library_progress_count">%1$s daripada %2$s</string>
-    <string name="library_remove_confirmation">Alih keluar tajuk terpilih daripada perpustakaan anda? Sejarah bacaan anda kekal.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Menaik</string>
     <string name="sort_direction_descending">Menurun</string>
     <string name="sources_add_extensions">Tambah sambungan</string>
     <string name="sources_anime_extensions">Sambungan anime</string>
-    <string name="sources_anime_stores">Kedai sambungan anime</string>
-    <string name="sources_community_stores_subtitle">Kedai pihak ketiga pilihan yang anda dayakan sendiri</string>
     <string name="sources_disable_source">Lumpuhkan sumber</string>
-    <string name="sources_intro">Verse tidak mengehos apa-apa — segala-galanya di sini datang daripada sumber yang anda tambah. Pasang sambungan, kemudian baca dan tonton daripadanya dalam Layari.</string>
-    <string name="sources_manage_stores_subtitle">Repositori tempat sambungan anda dipasang</string>
     <string name="sources_manga_extensions">Sambungan manga &amp; manhwa</string>
-    <string name="sources_manga_stores">Kedai sambungan manga</string>
-    <string name="sources_more_subtitle">Sumber, sambungan dan kedai anda</string>
-    <string name="sources_my_sources">Sumber saya</string>
     <string name="sources_none_installed">Belum ada sumber dipasang. Tambah sambungan di bawah dan sumbernya akan muncul di sini serta-merta.</string>
     <string name="sources_open_source">Buka sumber</string>
     <string name="sources_search_hint">Cari sumber anda</string>
-    <string name="sources_stores">Kedai</string>
-    <string name="sources_tier_subtitle">Mengawal sambungan yang ditunjukkan</string>
-    <string name="sources_title">Sumber &amp; sambungan</string>
-    <string name="sources_untrusted_count">%1$s tidak dipercayai</string>
     <string name="sources_updates_count">%1$s kemas kini</string>
     <string name="store_fetch_failed_title">Sesetengah kedai tidak dapat dicapai</string>
     <string name="store_match_banner_message">Sambungan ini ditandatangani oleh kedai yang belum anda tambah. Tambah kedai itu dan ia menjadi dipercayai.</string>
@@ -1022,6 +932,577 @@
     <string name="updates_filter_yesterday">Semalam</string>
     <string name="work_find_in_sources">Cari dalam sumber anda</string>
     <string name="work_franchise_order">Susunan tonton / baca</string>
-    <string name="work_metadata_source_note">Butiran dan maklumat karya seni daripada metadata AniList. Verse tidak mengehos apa-apa — pembacaan dan penontonan berlaku dalam sumber anda.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Tidak dapat memuatkan Laman Utama. Semak sambungan anda dan cuba lagi.</string>
+    <string name="verse_home_featured_page">Pilihan %1$d daripada %2$d</string>
+
+    
+    <string name="verse_discover_title">Terokai</string>
+    <string name="verse_discover_trending">Trending sekarang</string>
+    <string name="verse_discover_no_sources">Tambah sumber untuk mula membaca dan menonton.</string>
+    <string name="verse_discover_no_results">Tiada yang sepadan dengan penapis anda.</string>
+    <string name="verse_discover_search_prompt">Cari anime, manga dan manhwa dalam sumber anda.</string>
+    <string name="verse_discover_no_match">Tiada hasil untuk \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Tambah sumber dahulu, kemudian cari di sini.</string>
+    <string name="verse_discover_clear_search">Kosongkan carian</string>
+    <string name="verse_discover_trending_error">Trending tidak dapat dimuatkan sekarang.</string>
+
+    
+    <string name="verse_work_about">Perihal</string>
+    <string name="verse_work_read_more">Baca lagi</string>
+    <string name="verse_work_read_less">Baca kurang</string>
+    <string name="verse_work_no_description">Belum ada perihalan.</string>
+    <string name="verse_work_details">Butiran</string>
+    <string name="verse_work_more">Lagi</string>
+    <string name="verse_work_load_error">Butiran tambahan untuk tajuk ini tidak dapat dimuatkan.</string>
+    <string name="verse_work_start_reading">Mula membaca</string>
+    <string name="verse_work_continue_reading">Teruskan · Bab %1$s</string>
+    <string name="verse_work_read_from_start">Baca dari awal</string>
+    <string name="verse_work_start_watching">Mula menonton</string>
+    <string name="verse_work_continue_watching">Teruskan · Episod %1$s</string>
+    <string name="verse_work_continue_watching_plain">Teruskan menonton</string>
+    <string name="verse_work_watch_from_start">Tonton dari awal</string>
+    <string name="verse_work_tracking">Penjejakan</string>
+    <string name="verse_work_copy_link">Salin pautan</string>
+    <string name="verse_work_source_settings">Tetapan sumber</string>
+    <string name="verse_work_sort_newest">Terbaru dahulu</string>
+    <string name="verse_work_sort_oldest">Terlama dahulu</string>
+    <string name="verse_work_no_chapters">Belum ada bab.</string>
+    <string name="verse_work_no_episodes">Belum ada episod.</string>
+    <string name="verse_work_no_seasons">Belum ada musim.</string>
+    <string name="verse_work_read_state">Telah dibaca</string>
+    <string name="verse_work_watched_state">Telah ditonton</string>
+    <string name="verse_work_next">Seterusnya</string>
+    <string name="verse_work_downloaded">Telah dimuat turun</string>
+    <string name="verse_work_downloading">Memuat turun</string>
+    <string name="verse_work_sign_in">Log masuk</string>
+    <string name="verse_work_sign_in_prompt">Log masuk untuk menilai tajuk ini dan menyimpannya ke senarai anda.</string>
+    <string name="verse_work_your_rating">Penilaian anda</string>
+    <string name="verse_work_your_reaction">Reaksi anda</string>
+    <string name="verse_work_be_first">Jadilah orang pertama menilai tajuk ini.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d penilaian</string>
+    <string name="verse_work_average_rating">Penilaian purata</string>
+    <string name="verse_work_find_hint">Cari tajuk ini dalam sumber anda.</string>
+    <string name="verse_work_also_known_as">Juga dikenali sebagai</string>
+    <string name="verse_work_format">Format</string>
+    <string name="verse_work_year">Tahun</string>
+    <string name="verse_work_next_update">Kemas kini seterusnya</string>
+    <string name="verse_work_related_on_source">Berkaitan dalam sumber ini</string>
+    <string name="verse_work_type">Jenis</string>
+    <string name="verse_work_source">Sumber</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Belum ada apa-apa dalam senarai ini.</string>
+    <string name="verse_library_category_main">Utama</string>
+    <string name="verse_library_clear_search">Kosongkan carian</string>
+    <string name="verse_library_discover_titles">Temui tajuk</string>
+    <string name="verse_library_done">Selesai</string>
+    <string name="verse_library_empty_sentence">Tajuk yang anda simpan akan tinggal di sini.</string>
+    <string name="verse_library_more_options">Lagi pilihan</string>
+    <string name="verse_library_no_results_sentence">Tiada yang sepadan dengan carian anda.</string>
+    <string name="verse_library_random_title">Buka tajuk rawak</string>
+    <string name="verse_library_remove">Alih keluar</string>
+    <string name="verse_library_search_hint">Cari dalam perpustakaan anda</string>
+    <string name="verse_library_selected_count">%1$s dipilih</string>
+    <string name="verse_profile_about_anilist_credit">Butiran tajuk dan maklumat karya seni datang daripada AniList.</string>
+    <string name="verse_profile_account">Akaun</string>
+    <string name="verse_profile_following_empty">Apabila anda mengikuti pembaca, mereka akan muncul di sini.</string>
+    <string name="verse_profile_following_title">Orang yang anda ikuti</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Data anda</string>
+    <string name="verse_profile_group_your_app">Aplikasi anda</string>
+    <string name="verse_profile_no_followers_sentence">Belum ada pengikut.</string>
+    <string name="verse_profile_no_following_sentence">Anda belum mengikuti sesiapa.</string>
+    <string name="verse_profile_no_lists_sentence">Anda belum mempunyai senarai.</string>
+    <string name="verse_profile_replay_tour">Main semula lawatan</string>
+    <string name="verse_profile_retry">Cuba lagi</string>
+    <string name="verse_profile_sign_in_sentence">Log masuk untuk menyegerakkan perpustakaan anda dan mengikuti pembaca.</string>
+    <string name="verse_profile_sources">Sumber</string>
+    <string name="verse_profile_stats_chapters">Bab yang dibaca</string>
+    <string name="verse_profile_stats_episodes">Episod yang ditonton</string>
+    <string name="verse_profile_stats_titles">Tajuk yang diikuti</string>
+    <string name="verse_profile_updates">Kemas kini</string>
+    <string name="verse_profile_user_not_found_sentence">Kami tidak dapat menemui pembaca ini.</string>
+    <string name="verse_profile_group_help">Bantuan dan perihal</string>
+    <string name="verse_profile_advanced">Lanjutan</string>
+    <string name="verse_profile_advanced_subtitle">Pembaca, pemain dan lagi</string>
+    <string name="verse_profile_content_tier_message">Menyembunyikan 18+ menyembunyikan tajuk 18+ dan sumber dewasa. Sumber campuran kekal kelihatan. Menunjukkan semuanya meminta pengesahan peranti anda.</string>
+
+    
+    <string name="verse_first_run_title">Pilih bahasa anda</string>
+    <string name="verse_first_run_subtitle">Anda boleh menukarnya kemudian dalam Tetapan.</string>
+    <string name="verse_first_run_continue">Teruskan</string>
+    <string name="verse_tour_home">Ini halaman utama anda. Tajuk baharu dan popular muncul di sini.</string>
+    <string name="verse_tour_browse">Cari anime, manga dan manhwa di sini.</string>
+    <string name="verse_tour_library">Semua yang anda ikuti ada di sini.</string>
+    <string name="verse_tour_done_title">Anda sudah bersedia!</string>
+    <string name="verse_tour_done">Selamat menikmati Verse. Mulakan dengan memuat turun sumber anda.</string>
+    <string name="verse_tour_next">Seterusnya</string>
+    <string name="verse_tour_skip">Langkau lawatan</string>
+    <string name="verse_tour_finish">Dapatkan sumber</string>
+    <string name="verse_download_all_sources">Muat turun semua sumber</string>
+    <string name="verse_download_all_subtitle">Menambah sumber dengan satu ketikan. Anda juga boleh memilih sumber sendiri di bawah.</string>
+    <string name="verse_downloading_sources">Memuat turun sumber…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Selesai. %1$d sumber dipasang.</string>
+    <string name="verse_download_done_failures">%1$d dipasang, %2$d tidak dapat dipasang. Cuba lagi di bawah.</string>
+    <string name="verse_source_install">Pasang</string>
+    <string name="verse_source_installing">Memasang…</string>
+    <string name="verse_source_installed">Dipasang</string>
+    <string name="verse_details">Butiran</string>
+    <string name="verse_hide_details">Sembunyikan butiran</string>
+    <string name="verse_stores_intro_short">Pilih kedai untuk menambah sumbernya.</string>
+    <string name="verse_store_short_yuzono">Anime dalam bahasa Arab, Inggeris dan lain-lain</string>
+    <string name="verse_store_short_secozzi">Perpustakaan Jellyfin atau Stremio anda sendiri</string>
+    <string name="verse_store_short_salmanbappi">Sumber anime dalam banyak bahasa</string>
+    <string name="verse_store_short_project_nox">Lebih banyak sumber anime</string>
+    <string name="verse_store_short_amrkmn">Salinan sandaran Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga dan manhwa dalam banyak bahasa</string>
+    <string name="verse_store_short_bilalmesk">Manga dan manhwa dalam bahasa Arab dan Inggeris</string>
+    <string name="verse_store_short_kavita">Pelayan Kavita anda sendiri</string>
+    <string name="verse_store_short_mhrepo">Sumber manga dalam banyak bahasa</string>
+    <string name="verse_store_short_nyora">Lebih banyak sumber manga</string>
+    <string name="verse_store_short_generic">Sumber untuk perpustakaan anda</string>
+    <string name="verse_sources_all_installed">Semua sumber telah dipasang.</string>
+    <string name="verse_store_install_failed">Tidak dapat memasang. Ketik untuk cuba lagi.</string>
+    <string name="verse_sources_title">Sumber</string>
+    <string name="verse_sources_preparing">Menyediakan…</string>
+    <string name="verse_sources_choose_extensions">Pilih sambungan</string>
+    <string name="verse_sources_installed_count">%1$d daripada %2$d dipasang</string>
+    <string name="verse_sources_load_failed">Sumber tidak dapat dimuatkan. Semak sambungan anda dan cuba lagi.</string>
+    <string name="verse_tour_start_reading">Mula membaca</string>
+    <string name="verse_tour_step_progress">%1$d daripada %2$d</string>
+    <string name="verse_guide_title">Bermula</string>
+    <string name="verse_guide_subtitle">Beberapa langkah pilihan. Anda boleh menukar semuanya kemudian dalam Tetapan.</string>
+
+    
+    <string name="verse_home_empty_message">Tambah sumber dan cerita anda akan muncul di sini.</string>
+    <string name="verse_home_progress_chapters">%1$s daripada %2$s bab</string>
+    <string name="verse_home_progress_episodes">%1$s daripada %2$s episod</string>
+    <string name="verse_discover_sources">Sumber</string>
+    <string name="verse_discover_no_genre_in_source">Belum ada tajuk %1$s dalam %2$s.</string>
+    <string name="verse_discover_section_empty">Belum ada apa-apa di sini.</string>
+    <string name="verse_discover_nothing_loaded">Tiada apa-apa dapat dimuatkan sekarang.</string>
+    <string name="verse_discover_offline_banner">Tiada apa-apa dimuatkan. Semak sambungan anda dan cuba lagi.</string>
+    <string name="verse_discover_see_all_trending">Lihat semua yang trending</string>
+    <string name="verse_discover_show_less">Tunjukkan kurang</string>
+    <string name="verse_discover_more_sources">Sumber lain</string>
+    <string name="verse_discover_sources_off">Sumber anda dimatikan. Hidupkan satu untuk melihat tajuknya di sini.</string>
+    <string name="verse_discover_open_sources">Buka sumber</string>
+    <string name="verse_discover_source_load_error">%1$s tidak dapat dimuatkan sekarang.</string>
+    <string name="verse_discover_search_unreachable">Carian tidak dapat mencapai sumber anda.</string>
+    <string name="verse_discover_search_empty_sources">Tiada hasil dalam %1$d sumber lain.</string>
+    <string name="verse_discover_found_in">Dijumpai dalam %1$s — membuka…</string>
+    <string name="verse_discover_popular_searches">Carian popular</string>
+    <string name="verse_discover_catalogue_error">Sumber ini tidak dapat dimuatkan sekarang.</string>
+    <string name="verse_discover_catalogue_empty">Belum ada apa-apa di sini.</string>
+    <string name="verse_discover_in_library">Dalam perpustakaan</string>
+    <string name="verse_discover_search_sources_off">Sumber anda dimatikan. Hidupkan satu, kemudian cari di sini.</string>
+    <string name="verse_genre_action">Aksi</string>
+    <string name="verse_genre_adventure">Pengembaraan</string>
+    <string name="verse_genre_comedy">Komedi</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasi</string>
+    <string name="verse_genre_horror">Seram</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Muzik</string>
+    <string name="verse_genre_mystery">Misteri</string>
+    <string name="verse_genre_psychological">Psikologi</string>
+    <string name="verse_genre_romance">Romantik</string>
+    <string name="verse_genre_sci_fi">Fiksyen Sains</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sukan</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Dapatkan sumber anda</string>
+    <string name="verse_download_all_subtitle_count">Menambah %1$d sumber daripada %2$d kedai. Anda juga boleh memilih sumber anda di bawah.</string>
+    <string name="verse_sources_adding_stores">Menambah kedai… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Tiada apa-apa di sini yang sepadan dengan tetapan kandungan anda.</string>
+    <string name="verse_store_change_content_setting">Tukar tetapan kandungan</string>
+    <string name="verse_store_load_failed">Tidak dapat memuatkan kedai ini.</string>
+    <string name="verse_store_loading">Memuatkan sumber…</string>
+    <string name="verse_store_set_up">Sediakan</string>
+    <string name="verse_store_self_hosted_hint">Bukanya dari Sumber anda di atas untuk memasukkan alamat pelayan anda.</string>
+    <string name="verse_stores_self_hosted_title">Pelayan anda sendiri</string>
+    <string name="verse_stores_self_hosted_intro">Ini menyambung ke pelayan yang anda jalankan sendiri. Ia bukan sebahagian daripada Muat turun semua.</string>
+    <string name="verse_store_backup_copy">Salinan sandaran</string>
+    <string name="verse_tier_safe">Selamat</string>
+    <string name="verse_tier_mixed">Bercampur</string>
+    <string name="verse_tier_some_18plus">Sebahagian 18+</string>
+    <string name="verse_store_error_plain">Tidak dapat mencapai kedai ini. Semak sambungan anda dan cuba lagi.</string>
+    <string name="verse_store_error_detail">Butiran ralat: %1$s</string>
+    <string name="verse_sources_no_search_results">Tiada sumber sepadan dengan “%1$s”.</string>
+    <string name="verse_sources_clear_search">Kosongkan carian</string>
+    <string name="verse_sources_untrusted_plain">%1$d menunggu kelulusan anda</string>
+
+    
+    <string name="verse_work_clear_filters">Kosongkan penapis</string>
+    <string name="verse_work_continue_reading_plain">Teruskan membaca</string>
+    <string name="verse_work_continue_season">Teruskan · Musim %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Penapis anda menyembunyikan semua bab.</string>
+    <string name="verse_work_filtered_empty_episodes">Penapis anda menyembunyikan semua episod.</string>
+    <string name="verse_work_filtered_empty_seasons">Penapis anda menyembunyikan semua musim.</string>
+    <string name="verse_work_find_other_sources">Cari dalam sumber lain</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Novel ringan</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Filem</string>
+    <string name="verse_work_format_music">Muzik</string>
+    <string name="verse_work_format_novel">Novel</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Cerita tunggal</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Istimewa</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV pendek</string>
+    <string name="verse_work_list_failed">Ini tidak dapat ditambah pada senarai. Cuba lagi.</string>
+    <string name="verse_work_list_visibility">Siapa boleh melihat senarai ini?</string>
+    <string name="verse_work_migrate_plain">Pindah ke sumber lain</string>
+    <string name="verse_work_missing_items">%1$d nombor hilang dalam senarai ini.</string>
+    <string name="verse_work_open_anilist">Buka di AniList</string>
+    <string name="verse_work_open_season">Buka Musim %1$s</string>
+    <string name="verse_work_open_source_page">Buka halaman sumber</string>
+    <string name="verse_work_rating_failed">Penilaian anda tidak dapat disimpan. Cuba lagi.</string>
+    <string name="verse_work_ratings_count">%1$d penilaian</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Alih keluar dari perpustakaan</string>
+    <string name="verse_work_role_background">Latar</string>
+    <string name="verse_work_role_main">Utama</string>
+    <string name="verse_work_role_supporting">Sokongan</string>
+    <string name="verse_work_select_hint">Tekan lama item untuk memilihnya.</string>
+    <string name="verse_work_showing_of">Menunjukkan %1$d daripada %2$d</string>
+    <string name="verse_work_sort_alpha">Abjad</string>
+    <string name="verse_work_sort_az">A hingga Z</string>
+    <string name="verse_work_sort_date">Mengikut tarikh</string>
+    <string name="verse_work_sort_number">Mengikut nombor</string>
+    <string name="verse_work_sort_source">Susunan sumber</string>
+    <string name="verse_work_sort_za">Z hingga A</string>
+    <string name="verse_work_update_interval_plain">Selang semakan kemas kini</string>
+    <string name="verse_work_verse_average">Purata Verse</string>
+    <string name="verse_work_view_cover">Lihat kulit</string>
+    <string name="verse_work_you_are_here">Anda di sini</string>
+    <string name="verse_library_action_move">Alih</string>
+    <string name="verse_library_action_read">Dibaca</string>
+    <string name="verse_library_action_unread">Belum dibaca</string>
+    <string name="verse_library_continue">Teruskan</string>
+    <string name="verse_library_error_sentence">Sesuatu tidak kena semasa memuatkan perpustakaan anda.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Alih keluar %1$s tajuk dari perpustakaan anda? Sejarah pembacaan anda akan kekal.</string>
+    <string name="verse_library_remove_confirm_one">Alih keluar 1 tajuk dari perpustakaan anda? Sejarah pembacaan anda akan kekal.</string>
+    <string name="verse_library_retry">Cuba lagi</string>
+    <string name="verse_library_select_titles">Pilih tajuk</string>
+    <string name="verse_library_show_all">Tunjukkan semua</string>
+    <string name="verse_library_type_empty_sentence">Belum ada tajuk jenis ini.</string>
+    <string name="verse_profile_advanced_title">Tetapan lanjutan</string>
+    <string name="verse_profile_back">Kembali</string>
+    <string name="verse_profile_backup_storage">Sandaran dan storan</string>
+    <string name="verse_profile_copy_debug">Salin maklumat nyahpepijat</string>
+    <string name="verse_profile_creating_list">Sedang membuat senarai…</string>
+    <string name="verse_profile_deleting_account">Sedang memadam akaun…</string>
+    <string name="verse_profile_downloads_subtitle">Bab dan episod yang disimpan</string>
+    <string name="verse_profile_follow_failed">Tidak dapat mengemas kini ikutan. Cuba lagi.</string>
+    <string name="verse_profile_go_to_sign_in">Pergi ke log masuk</string>
+    <string name="verse_profile_list_empty_sentence">Senarai ini kosong.</string>
+    <string name="verse_profile_list_error_sentence">Sesuatu tidak kena semasa memuatkan senarai ini.</string>
+    <string name="verse_profile_load_error_sentence">Sesuatu tidak kena semasa memuatkan pembaca ini.</string>
+    <string name="verse_profile_not_synced_yet">Belum disegerakkan</string>
+    <string name="verse_profile_open_profile">Buka profil</string>
+    <string name="verse_profile_open_reader">Buka pembaca melalui nama pengguna</string>
+    <string name="verse_profile_saving">Sedang menyimpan…</string>
+    <string name="verse_profile_sign_out_confirm">Log keluar dari Verse? Perpustakaan anda pada peranti ini akan kekal.</string>
+    <string name="verse_profile_signing_in">Sedang log masuk…</string>
+    <string name="verse_profile_unnamed_reader">Pembaca Verse</string>
+    <string name="verse_profile_uploading_avatar">Sedang memuat naik foto…</string>
+
+    
+    <string name="verse_tier_lock_needed">Tetapkan kunci skrin peranti dahulu untuk menaikkan tahap kandungan.</string>
+
+    
+    <string name="verse_home_hero_view">Lihat</string>
+    <string name="verse_home_top_ten_trending">10 Teratas yang Trending</string>
+    <string name="verse_home_search_hint">Cari cerita</string>
+    <string name="verse_home_offline_note">Anda luar talian. Memaparkan perpustakaan anda.</string>
+
+    
+    <string name="verse_discover_filters">Penapis</string>
+    <string name="verse_discover_more_genres">Genre lain</string>
+    <string name="verse_discover_genres">Genre</string>
+    <string name="verse_discover_website">Laman web</string>
+    <string name="verse_discover_languages">Bahasa</string>
+    <string name="verse_discover_search_partial">Sesetengah sumber tidak dapat dicapai. Memaparkan yang bertindak balas.</string>
+    <string name="verse_discover_search_partial_empty">Sesetengah sumber tidak dapat dicapai, dan yang lain tidak menemui apa-apa untuk \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Sumber anda</string>
+    <string name="verse_sources_see_stores">Lihat kedai di bawah</string>
+    <string name="verse_sources_setup_needed">Tetapan kandungan anda menyembunyikan semua sumber. Ubahnya untuk mendapatkan sumber.</string>
+    <string name="verse_download_stopped">Berhenti. %1$d sumber dipasang.</string>
+    <string name="verse_source_queued">Dalam barisan</string>
+    <string name="verse_source_hidden_by_tier">Dipasang — disembunyikan oleh tetapan kandungan anda</string>
+    <string name="verse_language_no_match">Tiada bahasa sepadan dengan “%1$s”.</string>
+    <string name="verse_tour_sources_hint">Butang ini mendapatkan sumber anda. Selepas lawatan, ketik butang ini — atau pilih sumber anda sendiri di bawah.</string>
+    <string name="verse_store_search_hint">Cari sambungan</string>
+    <string name="verse_store_no_extension_match">Tiada sambungan sepadan dengan “%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">Pilih rupa Verse. Ia berubah serta-merta.</string>
+    <string name="verse_theme_system_subtitle">Ikut telefon</string>
+    <string name="verse_theme_light_subtitle">Latar terang</string>
+    <string name="verse_theme_dark_subtitle">Latar biru tua</string>
+    <string name="verse_downloads_used">digunakan muat turun</string>
+    <string name="verse_downloads_see_titles">Lihat tajuk yang dimuat turun</string>
+    <string name="verse_downloads_wifi_only">Muat turun hanya melalui Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Jimat data mudah alih</string>
+    <string name="verse_downloads_location">Lokasi muat turun</string>
+    <string name="verse_downloads_delete_all">Padam semua muat turun</string>
+    <string name="verse_downloads_delete_all_subtitle">Kosongkan ruang pada telefon ini</string>
+    <string name="verse_downloads_delete_confirm">Semua bab dan episod yang dimuat turun akan dipadam. Perpustakaan anda kekal.</string>
+    <string name="verse_downloads_deleted">Muat turun dipadam</string>
+    <string name="verse_downloads_delete_failed">Tidak dapat memadam muat turun. Cuba lagi.</string>
+    <string name="verse_downloads_deleting">Memadam muat turun…</string>
+    <string name="verse_copied">Disalin</string>
+    <string name="verse_language_search_hint">Cari bahasa</string>
+    <string name="verse_language_clear_search">Kosongkan carian</string>
+    <string name="verse_language_no_results">Tiada bahasa sepadan dengan carian anda.</string>
+    <string name="verse_library_filter">Penapis</string>
+    <string name="verse_library_select">Pilih</string>
+    <string name="verse_library_selected_hidden">%1$s dipilih disembunyikan penapis</string>
+    <string name="verse_library_undo">Buat asal</string>
+    <string name="verse_library_action_failed">Itu tidak berjaya. Cuba lagi.</string>
+    <string name="verse_library_category_gone">Senarai ini tidak lagi tersedia.</string>
+    <string name="verse_library_identifying">Mengenal pasti…</string>
+    <string name="verse_library_identify_failed">Sesetengah tajuk tidak dapat dikenal pasti.</string>
+    <string name="verse_library_lists_title">Senarai</string>
+    <string name="verse_library_lists_showing">Menunjukkan %1$s daripada %2$s senarai</string>
+    <string name="verse_library_list_hidden">Disembunyikan</string>
+    <string name="verse_library_list_show">Tunjuk</string>
+    <string name="verse_library_new_list_hint">Nama senarai baharu</string>
+    <string name="verse_library_create_list">Cipta</string>
+    <string name="verse_library_unread_count">%1$s belum dibaca</string>
+    <string name="verse_list_add_titles">Tambah tajuk</string>
+    <string name="verse_list_add_failed">Tajuk itu tidak dapat ditambah. Cuba lagi.</string>
+    <string name="verse_list_not_found">Senarai ini tidak lagi tersedia.</string>
+    <string name="verse_list_no_candidates">Tajuk yang anda simpan ke perpustakaan akan muncul di sini.</string>
+    <string name="verse_list_already_added">Sudah dalam senarai ini</string>
+    <string name="verse_profile_last_synced">Terakhir disegerakkan %1$s</string>
+    <string name="verse_username_label">Nama pengguna</string>
+    <string name="verse_advanced_appearance_subtitle">Semua tema warna dan pilihan paparan</string>
+    <string name="verse_advanced_downloads_subtitle">Kelajuan, format dan muat turun automatik</string>
+    <string name="verse_advanced_library_subtitle">Isihan, kategori dan kemas kini</string>
+    <string name="verse_advanced_reader_subtitle">Halaman, arah dan keselesaan membaca</string>
+    <string name="verse_advanced_player_subtitle">Main balik, sari kata dan gerak isyarat</string>
+    <string name="verse_advanced_tracking_subtitle">Sambungkan perkhidmatan penjejakan</string>
+    <string name="verse_advanced_browse_subtitle">Tingkah laku sumber dan sambungan</string>
+    <string name="verse_advanced_security_subtitle">Kunci aplikasi dan lindungi akses</string>
+    <string name="verse_advanced_advanced_subtitle">Pilihan teknikal untuk pakar</string>
+
+    
+    <string name="verse_work_airing_in">Bersiaran dalam %1$s</string>
+    <string name="verse_work_chapter_fallback">Bab</string>
+    <string name="verse_work_delete_chapters_count">Padam %1$d bab?</string>
+    <string name="verse_work_delete_episodes_count">Padam %1$d episod?</string>
+    <string name="verse_work_episode_fallback">Episod</string>
+    <string name="verse_work_filter_any">Semua</string>
+    <string name="verse_work_filter_exclude">Kecualikan</string>
+    <string name="verse_work_filter_include">Sertakan</string>
+    <string name="verse_work_no_extra_info">Tiada maklumat tambahan untuk karya ini.</string>
+    <string name="verse_work_ratings_unavailable">Penilaian tidak tersedia untuk tajuk ini.</string>
+    <string name="verse_work_scanlator_hidden">Tersembunyi</string>
+    <string name="verse_work_scanlator_hidden_chapters">Penapis scanlator anda menyembunyikan semua bab.</string>
+    <string name="verse_work_scanlator_shown">Dipaparkan</string>
+    <string name="verse_work_selected_count">%1$d dipilih</string>
+    <string name="verse_work_show_badges">Tunjukkan lencana</string>
+    <string name="verse_work_show_titles">Tunjukkan tajuk</string>
+    <string name="verse_work_tap_again_remove">Ketik penilaian anda sekali lagi untuk mengalih keluarnya.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 sumber disembunyikan oleh tetapan kandungan anda</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d sumber disembunyikan oleh tetapan kandungan anda</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Tunjukkan semua</string>
+    <string name="verse_work_scanlator_hide_all">Sembunyikan semua</string>
+
+    
+    <string name="verse_genre_dementia">Demensia</string>
+    <string name="verse_genre_demons">Iblis</string>
+    <string name="verse_genre_game">Permainan</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Sejarah</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Sihir</string>
+    <string name="verse_genre_martial_arts">Seni bela diri</string>
+    <string name="verse_genre_military">Tentera</string>
+    <string name="verse_genre_parody">Parodi</string>
+    <string name="verse_genre_police">Polis</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Kehidupan sekolah</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Angkasa</string>
+    <string name="verse_genre_super_power">Kuasa super</string>
+    <string name="verse_genre_vampire">Vampir</string>
+    <string name="verse_search_genre_by_name">Dicari mengikut nama</string>
+    <string name="verse_search_genre_chip">Genre: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Simpan salinan pustaka dan tetapan anda, atau pulihkan satu.</string>
+    <string name="verse_backup_now">Sandarkan sekarang</string>
+    <string name="verse_backup_started">Sandaran bermula</string>
+    <string name="verse_backup_last">Sandaran terakhir: %1$s</string>
+    <string name="verse_backup_never">Belum ada sandaran pada telefon ini.</string>
+    <string name="verse_advanced_data_subtitle">Jadual sandaran, cache dan eksport pustaka</string>
+    <string name="verse_downloads_delete_partial">Sesetengah muat turun tidak dapat dipadam. %1$s masih ada pada telefon anda.</string>
+    <string name="verse_downloads_location_app_folder">Folder aplikasi Verse</string>
+    <string name="verse_library_identify_failed_soft">Tidak dapat dikenal pasti — ketik untuk cuba lagi</string>
+    <string name="verse_profile_sign_in_unavailable">Log masuk belum tersedia dalam binaan ini. Semua yang lain berfungsi tanpa akaun.</string>
+    <string name="verse_theme_colors_on">Warna Verse dihidupkan</string>
+    <string name="verse_theme_colors_off">Warna lain dihidupkan. Pilih Cerah, Gelap atau Sistem untuk menggunakan warna Verse.</string>
+    <string name="verse_list_candidates_loading">Memuatkan tajuk anda…</string>
+    <string name="verse_list_candidates_failed">Tajuk anda tidak dapat dimuatkan.</string>
+
+    
+    <string name="verse_sources_all_off">Sumber anda dimatikan. Anda boleh menghidupkannya semula dalam Extensions.</string>
+    <string name="verse_sources_manage_extensions">Urus Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Cari tajuk ini</string>
+    <string name="verse_manual_match_explain">Kami tidak dapat memadankan tajuk ini secara automatik. Pilih yang betul:</string>
+    <string name="verse_manual_match_none">Tiada satu pun</string>
+    <string name="verse_manual_match_no_results">Kami tidak menemui apa-apa untuk tajuk ini.</string>
+    <string name="verse_manual_match_failed">Tidak dapat memuatkan padanan. Semak sambungan anda dan cuba lagi.</string>
+    <string name="verse_manual_match_searching">Mencari…</string>
+    <string name="verse_work_scanlators_title">Scanlator</string>
+
+    
+    <string name="verse_manual_match_search_hint">Taip tajuk dalam bahasa Inggeris atau romaji</string>
+    <string name="verse_manual_match_search_action">Cari</string>
+
+    
+    <string name="verse_restore_sentence">Ini mengembalikan pustaka, senarai dan tetapan anda daripada fail sandaran yang anda pilih. Apa yang ada pada telefon ini sekarang akan digantikan dengan kandungan fail tersebut.</string>
+    <string name="verse_restore_chosen_file">Fail yang anda pilih: %1$s</string>
+    <string name="verse_restore_unnamed_file">Fail sandaran</string>
+    <string name="verse_restore_checking">Menyemak fail ini…</string>
+    <string name="verse_restore_working">Memulihkan sandaran anda… Ini mungkin mengambil masa. Anda boleh meninggalkan skrin ini — Verse akan memberitahu anda apabila selesai.</string>
+    <string name="verse_restore_done">Perpustakaan anda kembali. Tetapan sepadan dengan fail, kecuali tetapan kandungan anda, yang tidak pernah dinaikkan oleh pemulihan.</string>
+    <string name="verse_restore_failed">Pemulihan tidak selesai. Semak pustaka anda, kemudian cuba lagi — atau pilih fail sandaran lain.</string>
+    <string name="verse_restore_invalid_file">Fail ini tidak dapat dibaca sebagai sandaran Verse. Pilih fail sandaran yang dibuat oleh Verse dan cuba lagi.</string>
+    <string name="verse_restore_missing_note">Sesetengah perkara dalam sandaran ini memerlukan sumber atau akaun yang belum bersedia pada telefon ini. Anda masih boleh memulihkan; bahagian tersebut mungkin tidak dapat dibuka sehingga anda menambahnya.</string>
+    <string name="verse_restore_pick_other">Pilih fail lain</string>
+    <string name="verse_downloads_location_loading">Menyemak…</string>
+    <string name="verse_library_list_will_show">Akan ditunjukkan apabila anda mengetik Selesai</string>
+    <string name="verse_library_list_keep_hidden">Kekalkan tersembunyi</string>
+    <string name="verse_library_removed_count">%1$d tajuk dialih keluar daripada pustaka anda</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Kosongkan genre</string>
+    <string name="verse_discover_sources_tier_hidden">Tetapan kandungan anda menyembunyikan sumber anda. Ubahnya untuk melihatnya di sini.</string>
+    <string name="verse_discover_change_content_setting">Ubah tetapan kandungan</string>
+    <string name="verse_discover_sources_language_hidden">Tetapan bahasa anda menyembunyikan sumber anda. Hidupkan bahasa dalam Sumber untuk melihatnya di sini.</string>
+
+    
+    <string name="verse_restore_waiting">Pemulihan lain selesai dahulu. Pemulihan anda akan bermula sendiri. Anda boleh meninggalkan skrin ini — Verse akan memulakannya untuk anda.</string>
+    <string name="verse_restore_background">Masih memulihkan di latar belakang. Anda boleh pergi — pustaka anda akan dikemas kini apabila selesai.</string>
+    <string name="verse_library_selected_list_a11y">Senarai %1$s dipilih. Ketik untuk menunjukkan senarai utama anda.</string>
+    <string name="verse_library_titles_in_list">%1$s tajuk dalam senarai ini</string>
+    <string name="verse_library_titles_in_list_one">1 tajuk dalam senarai ini</string>
+    <string name="verse_library_titles_all_lists">%1$s tajuk dalam semua senarai</string>
+    <string name="verse_library_titles_all_lists_one">1 tajuk dalam semua senarai</string>
+
+    
+    <string name="verse_home_badge_unread">Bab dan episod belum dibaca pada sumber yang boleh anda lihat: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Menyimpan…</string>
+    <string name="verse_manual_match_confirm_failed">Tidak dapat menyimpan padanan ini. Semak sambungan anda dan cuba lagi.</string>
+
+    
+    <string name="verse_download_nothing_new">Tiada apa-apa yang baharu untuk dimuat turun.</string>
+    <string name="verse_sources_extensions_off">Sumber yang anda pasang dimatikan. Hidupkannya semula dalam Extensions.</string>
+    <string name="verse_sources_only_local">Setakat ini hanya fail tempatan anda.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Tetapan kandungan anda menyembunyikan sumber ini. Ubahnya untuk melihat tajuk-tajuknya di sini.</string>
+    <string name="verse_discover_trending_tier_hidden">Tetapan kandungan anda menyembunyikan tajuk yang sedang trending. Ubahnya untuk melihatnya di sini.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Selesai. %1$d sumber dipasang. %2$d dilangkau kerana tetapan kandungan anda.</string>
+    <string name="verse_download_done_skipped_failures">%2$d dilangkau kerana tetapan kandungan anda. %1$d dipasang, %3$d tidak dapat dipasang. Cuba lagi di bawah.</string>
+    <string name="verse_download_stopped_skipped">Berhenti. %1$d sumber dipasang. %2$d dilangkau kerana tetapan kandungan anda.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Tiada tajuk %1$s yang sedang trending sekarang.</string>
+    <string name="verse_search_locals_only_tier_hidden">Hanya fail setempat anda yang boleh dicari sekarang. Sumber lain anda disembunyikan oleh tetapan kandungan anda.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Tetapan kandungan anda menyembunyikan tajuk ini. Ubahnya untuk melihat lebih lanjut tentangnya di sini.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Pemulihan dibatalkan sebelum selesai.</string>
+    <string name="verse_restore_foreign_running">Pemulihan sudah berjalan. Apabila selesai, anda boleh memulihkan fail ini.</string>
+    <string name="verse_library_tier_hidden_count">%1$d tajuk disembunyikan oleh tetapan kandungan anda</string>
+    <string name="verse_library_tier_hidden_one">1 tajuk disembunyikan oleh tetapan kandungan anda</string>
+    <string name="verse_library_list_hidden_search">Tiada padanan dalam senarai ini. Padanan anda ada dalam senarai lain anda.</string>
+    <string name="verse_library_list_hidden_filter">Penapis jenis anda menyembunyikan senarai ini.</string>
+    <string name="verse_library_search_type_hidden">Penapis jenis anda menyembunyikan padanan anda.</string>
+    <string name="verse_library_see_your_titles">Lihat tajuk anda</string>
+    <string name="verse_tier_auth_failed">Itu tidak berjaya. Tetapan kandungan anda tidak berubah.</string>
+    <string name="verse_profile_avatar_too_large">Gambar itu terlalu besar. Pilih yang lebih kecil.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Lagi pilihan untuk %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Tiada padanan dalam senarai anda yang dipaparkan. Padanan anda berada dalam senarai tersembunyi anda.</string>
+    <string name="verse_library_type_hidden_lists">Tiada tajuk jenis ini dalam senarai anda yang dipaparkan. Tajuk anda berada dalam senarai tersembunyi anda.</string>
+    <string name="verse_library_titles_hidden_lists">Tajuk anda berada dalam senarai tersembunyi anda.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Tajuk tersembunyi</string>
+    <string name="verse_list_add_check_failed">Tajuk ini tidak dapat disemak sekarang. Cuba lagi sebentar lagi.</string>
+    <string name="verse_downloads_delete_still_working">Masih memadam muat turun. Ini mungkin mengambil masa.</string>
+    <string name="verse_downloads_deleting_hide">Sembunyikan</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Tiada hasil untuk \"%1$s\" dalam fail tempatan anda. Tambah sumber untuk mencari lebih banyak.</string>
+    <string name="verse_work_tier_unchecked">Tajuk ini belum dapat disemak, jadi ia kekal tersembunyi buat masa ini. Cuba lagi, atau tukar tetapan kandungan anda untuk melihatnya.</string>
+    <string name="verse_list_add_hidden_by_tier">Tajuk itu disembunyikan oleh tetapan kandungan anda, jadi ia tidak ditambah.</string>
+    <string name="verse_download_run_error">Sesuatu telah berlaku, jadi muat turun berhenti awal. %1$d sumber dipasang. Cuba lagi di bawah.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Hanya fail setempat anda yang boleh dicari sekarang. Sumber anda dimatikan.</string>
+    <string name="verse_search_locals_only_language_hidden">Hanya fail setempat anda yang boleh dicari sekarang. Tetapan bahasa anda menyembunyikan sumber anda.</string>
+    <string name="verse_work_tier_checking">Menyemak tajuk ini…</string>
+    <string name="verse_work_tier_unchecked_no_match">Tajuk ini belum dapat disemak, jadi ia kekal tersembunyi buat masa ini. Cari tajuk yang betul untuk menyemaknya, atau tukar tetapan kandungan anda untuk melihatnya.</string>
+    <string name="verse_profile_list_more_title_one">1 tajuk lagi</string>
+    <string name="verse_profile_list_more_titles">%1$d tajuk lagi</string>
+    <string name="verse_language_results_count">Bahasa: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Tetapan kandungan anda tidak dapat dipulihkan, jadi ia kekal seperti sebelumnya. Semuanya yang lain sudah kembali.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Menyemak 1 tajuk…</string>
+    <string name="verse_profile_list_checking_count">Menyemak %1$d tajuk…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Penilaian tidak dapat dimuatkan. Semak sambungan anda dan cuba lagi.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Dijumpai dalam %1$s — buka daripada hasil di bawah</string>
 </resources>
