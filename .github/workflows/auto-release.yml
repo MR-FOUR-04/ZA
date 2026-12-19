@@ -57,11 +57,12 @@ jobs:
 
       - name: Diagnose i18n generation
         run: |
-            ./gradlew :i18n:assembleRelease --no-build-cache || true
-            echo "commonMain vals:"; grep -c "public val" i18n/build/generated/moko-resources/commonMain/src/tachiyomi/i18n/MR.kt
-            echo "androidMain vals:"; grep -c "public val" i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt
-            grep -n "lock_always\|lock_never\|pref_incognito_mode\|information_cloudflare_bypass_failure\|information_webview_outdated\|information_webview_required" i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt || echo "NONE of the 6 in androidMain MR.kt"
-            grep -n "lock_always\|lock_never\|pref_incognito_mode\|information_cloudflare_bypass_failure\|information_webview_outdated\|information_webview_required" i18n/build/generated/moko-resources/androidMain/res/values/multiplatform_strings.xml || echo "NONE of the 6 in base res"
+          ./gradlew :i18n:assembleRelease --no-build-cache || true
+          wc -l i18n/build/generated/moko-resources/commonMain/src/tachiyomi/i18n/MR.kt i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt
+          grep -c "lock_always" i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt || echo "lock_always absent in androidMain MR.kt"
+          grep -n "lock_never\|pref_incognito_mode\|information_cloudflare_bypass_failure\|information_webview_outdated\|information_webview_required" i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt || echo "other 5 absent in androidMain MR.kt"
+          sed -n '930,945p' i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt
+          grep -c "lock_always" i18n/build/generated/moko-resources/androidMain/res/values/multiplatform_strings.xml || echo "lock_always absent in base res"
 
       - name: Check code format
         run: ./gradlew spotlessCheck
