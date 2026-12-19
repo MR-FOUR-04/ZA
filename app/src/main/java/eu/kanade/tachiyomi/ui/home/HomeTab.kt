@@ -138,6 +138,30 @@ import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.domain.work.model.TrendingWork
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.app_name
+import tachiyomi.i18n.home_because_title
+import tachiyomi.i18n.home_continue_title
+import tachiyomi.i18n.home_empty_add_sources
+import tachiyomi.i18n.home_empty_title
+import tachiyomi.i18n.home_hero_continue
+import tachiyomi.i18n.home_hero_details
+import tachiyomi.i18n.home_new_chapters_title
+import tachiyomi.i18n.home_popular_on_source
+import tachiyomi.i18n.home_trending_title
+import tachiyomi.i18n.label_home
+import tachiyomi.i18n.label_library
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_home_empty_message
+import tachiyomi.i18n.verse_home_error_message
+import tachiyomi.i18n.verse_home_featured_page
+import tachiyomi.i18n.verse_home_hero_view
+import tachiyomi.i18n.verse_home_offline_note
+import tachiyomi.i18n.verse_home_progress_chapters
+import tachiyomi.i18n.verse_home_progress_episodes
+import tachiyomi.i18n.verse_home_search_hint
+import tachiyomi.i18n.verse_home_top_ten_trending
+import tachiyomi.i18n.verse_library_tier_hidden_count
+import tachiyomi.i18n.verse_library_tier_hidden_one
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
@@ -1097,9 +1121,11 @@ private fun HomeHeroCarousel(
                         dragSinceSettle -> {
                             lastDragSettleMs = System.currentTimeMillis()
                         }
+
                         pagerHasFocus -> {
                             lastKeyboardSettleMs = System.currentTimeMillis()
                         }
+
                         else -> {
                             if (accessibilityRotationBlocked(context)) {
                                 accessibilityStopped = true

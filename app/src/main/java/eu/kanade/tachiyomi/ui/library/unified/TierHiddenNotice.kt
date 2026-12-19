@@ -17,6 +17,9 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_library_tier_hidden_count
+import tachiyomi.i18n.verse_library_tier_hidden_one
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**

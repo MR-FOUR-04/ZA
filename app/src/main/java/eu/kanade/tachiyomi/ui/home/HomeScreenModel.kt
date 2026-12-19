@@ -430,7 +430,7 @@ class HomeScreenModel(
         return "$entryKey#$fingerprint"
     }
 
-    /**
+    /*
      * Re-derives every Home row from the retained raw rows at
      * the visibility in force right now. Shared by the tier
      * collector, the extension collector, and adult-flag
@@ -649,9 +649,12 @@ class HomeScreenModel(
             val sourceId = entry.anime!!.anime.source
             val warning = when {
                 sourceId == LocalAnimeSource.ID -> MangaContentWarning.SAFE
+
                 visibility.animeWarnings.containsKey(sourceId) ->
                     visibility.animeWarnings[sourceId]
+
                 !visibility.animeReady -> MangaContentWarning.NSFW
+
                 else -> null
             }
             !UnifiedLibraryLogic.animeHiddenByTier(warning, visibility.tier, metadataAdult)
@@ -1428,6 +1431,7 @@ class HomeScreenModel(
                                             )
                                         }
                                     }
+
                                     is WorkMetadataService.MetadataResult.NoMatch -> {
                                         synchronized(adultLock) {
                                             attemptedAdultFingerprints[entry.key] = claimedFingerprint
@@ -1452,6 +1456,7 @@ class HomeScreenModel(
                                             isAdult = null,
                                         )
                                     }
+
                                     is WorkMetadataService.MetadataResult.Failure -> {
                                         // Lookup failed: retain any landed
                                         // verdict (fail closed) and cool
@@ -1769,6 +1774,7 @@ class HomeScreenModel(
                 val seedIdentity = becauseSeedIdentity(seeds)
                 when {
                     seedIdentity == becauseSeedIdentityLoaded -> null
+
                     seedIdentity == becauseInFlightIdentity -> {
                         // A forced retry (connectivity recovery,
                         // pull-refresh) arriving during an
@@ -1781,6 +1787,7 @@ class HomeScreenModel(
                         if (forceRetry) becausePendingForceRetry = true
                         null
                     }
+
                     seeds.isEmpty() -> {
                         becauseSeedIdentityLoaded = seedIdentity
                         becauseFailedSeedIdentity = null
@@ -1789,6 +1796,7 @@ class HomeScreenModel(
                         mutableState.update { it.copy(becauseRows = emptyList()) }
                         null
                     }
+
                     // The same seed set failed recently and this
                     // is a passive trigger (library emission):
                     // wait out the cooldown instead of hammering
@@ -1798,6 +1806,7 @@ class HomeScreenModel(
                     !forceRetry &&
                         seedIdentity == becauseFailedSeedIdentity &&
                         System.currentTimeMillis() < becauseRetryCooldownUntilMs -> null
+
                     else -> {
                         becauseInFlightIdentity = seedIdentity
                         BecauseClaim(seeds, seedIdentity, ++becauseGeneration)
@@ -1888,7 +1897,9 @@ class HomeScreenModel(
                                 it.seedKey == seed.key &&
                                     it.seedFingerprint == adultFingerprint(seed)
                             }
+
                         recommendations.isEmpty() -> null
+
                         else -> BecauseRow(
                             seedKey = seed.key,
                             seedTitle = seed.title,
@@ -2393,6 +2404,7 @@ class HomeScreenModel(
                     // Sub-conf-3: attempt settles, retained
                     // adult key stays (fail closed).
                 }
+
                 is WorkMetadataService.MetadataResult.NoMatch -> {
                     fingerprints[ref.key] = ref.fingerprint
                     unresolvedKeys.remove(ref.key)
@@ -2405,6 +2417,7 @@ class HomeScreenModel(
                         null,
                     )
                 }
+
                 is WorkMetadataService.MetadataResult.Failure -> {
                     fingerprints[ref.key] = ref.fingerprint
                     unresolvedKeys.add(ref.key)

@@ -58,6 +58,13 @@ import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.domain.library.anime.LibraryAnime
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_anime_library
+import tachiyomi.i18n.getting_started_guide
+import tachiyomi.i18n.information_empty_library
+import tachiyomi.i18n.information_no_entries_found
+import tachiyomi.i18n.label_default
+import tachiyomi.i18n.update_already_running
+import tachiyomi.i18n.updating_category
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
@@ -178,6 +185,7 @@ data object AnimeLibraryTab : Tab {
         ) { contentPadding ->
             when {
                 state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
+
                 state.searchQuery.isNullOrEmpty() && !state.hasActiveFilters && state.isLibraryEmpty -> {
                     val handler = LocalUriHandler.current
                     EmptyScreen(
@@ -192,6 +200,7 @@ data object AnimeLibraryTab : Tab {
                         ),
                     )
                 }
+
                 else -> {
                     AnimeLibraryContent(
                         categories = state.categories,
@@ -247,6 +256,7 @@ data object AnimeLibraryTab : Tab {
                     category = category,
                 )
             }
+
             is AnimeLibraryScreenModel.Dialog.ChangeCategory -> {
                 ChangeCategoryDialog(
                     initialSelection = dialog.initialSelection,
@@ -261,6 +271,7 @@ data object AnimeLibraryTab : Tab {
                     },
                 )
             }
+
             is AnimeLibraryScreenModel.Dialog.DeleteAnime -> {
                 DeleteLibraryEntryDialog(
                     containsLocalEntry = dialog.anime.any(Anime::isLocal),
@@ -272,6 +283,7 @@ data object AnimeLibraryTab : Tab {
                     isManga = false,
                 )
             }
+
             null -> {}
         }
 

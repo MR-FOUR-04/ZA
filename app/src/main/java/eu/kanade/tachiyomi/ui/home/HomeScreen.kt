@@ -104,6 +104,8 @@ import tachiyomi.domain.library.manga.LibraryManga
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.update_check_notification_ext_updates
+import tachiyomi.i18n.verse_home_badge_unread
 import tachiyomi.presentation.core.components.material.NavigationBar
 import tachiyomi.presentation.core.components.material.NavigationRail
 import tachiyomi.presentation.core.components.material.Scaffold
@@ -276,18 +278,23 @@ object HomeScreen : Screen() {
                     openTabEvent.receiveAsFlow().collectLatest {
                         when (it) {
                             is Tab.Home -> tabNavigator.current = HomeTab
+
                             is Tab.AnimeLib -> {
                                 tabNavigator.current = UnifiedLibraryTab
                                 it.animeIdToOpen?.let { id -> navigator.push(AnimeScreen(id)) }
                             }
+
                             is Tab.Library -> {
                                 tabNavigator.current = UnifiedLibraryTab
                                 it.mangaIdToOpen?.let { id -> navigator.push(MangaScreen(id)) }
                             }
+
                             // No longer tabs: pushed as screens so every
                             // legacy shortcut keeps working.
                             is Tab.Updates -> VerseDestinations.openUpdates(navigator)
+
                             is Tab.History -> VerseDestinations.openHistory(navigator)
+
                             is Tab.Browse -> {
                                 tabNavigator.current = BrowseTab
                                 if (it.toExtensions) {
@@ -302,6 +309,7 @@ object HomeScreen : Screen() {
                                     )
                                 }
                             }
+
                             is Tab.More -> {
                                 tabNavigator.current = VerseProfileTab
                                 if (it.toDownloads) {
@@ -958,6 +966,7 @@ object HomeScreen : Screen() {
                                                         // adult key (fail
                                                         // closed).
                                                     }
+
                                                     is WorkMetadataService.MetadataResult.NoMatch -> {
                                                         synchronized(badgeLock) {
                                                             attemptedAdultFingerprints[item.key] =
@@ -987,6 +996,7 @@ object HomeScreen : Screen() {
                                                             // Best-effort seed.
                                                         }
                                                     }
+
                                                     is WorkMetadataService.MetadataResult.Failure -> {
                                                         synchronized(badgeLock) {
                                                             adultFailureCooldownUntilMs[item.fingerprint] =
@@ -1096,11 +1106,14 @@ object HomeScreen : Screen() {
                                             val warning = when {
                                                 entry.manga.source == LocalMangaSource.ID ->
                                                     MangaContentWarning.SAFE
+
                                                 visibility.warnings
                                                     .containsKey(entry.manga.source) ->
                                                     visibility.warnings[entry.manga.source]
+
                                                 !visibility.mangaReady ->
                                                     MangaContentWarning.NSFW
+
                                                 else -> null
                                             }
                                             !UnifiedLibraryLogic.mangaHiddenByTier(
@@ -1119,10 +1132,13 @@ object HomeScreen : Screen() {
                                             val warning = when {
                                                 entry.anime.source == LocalAnimeSource.ID ->
                                                     MangaContentWarning.SAFE
+
                                                 visibility.animeWarnings
                                                     .containsKey(entry.anime.source) ->
                                                     visibility.animeWarnings[entry.anime.source]
+
                                                 !visibility.animeReady -> MangaContentWarning.NSFW
+
                                                 else -> null
                                             }
                                             !UnifiedLibraryLogic.animeHiddenByTier(
@@ -1160,6 +1176,7 @@ object HomeScreen : Screen() {
                             }
                         }
                     }
+
                     BrowseTab::class.isInstance(tab) -> {
                         val count by produceState(initialValue = 0) {
                             val pref = Injekt.get<SourcePreferences>()
@@ -1222,11 +1239,15 @@ object HomeScreen : Screen() {
     ): ImageVector? {
         return when {
             HomeTab::class.isInstance(tab) -> if (selected) Icons.Filled.Home else Icons.Outlined.Home
+
             BrowseTab::class.isInstance(tab) -> if (selected) Icons.Filled.Explore else Icons.Outlined.Explore
+
             UnifiedLibraryTab::class.isInstance(tab) -> {
                 if (selected) Icons.Filled.CollectionsBookmark else Icons.Outlined.CollectionsBookmark
             }
+
             VerseProfileTab::class.isInstance(tab) -> if (selected) Icons.Filled.Person else Icons.Outlined.Person
+
             else -> null
         }
     }

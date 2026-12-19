@@ -58,6 +58,14 @@ import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.library.manga.LibraryManga
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_manga_library
+import tachiyomi.i18n.getting_started_guide
+import tachiyomi.i18n.information_empty_library
+import tachiyomi.i18n.information_no_entries_found
+import tachiyomi.i18n.label_default
+import tachiyomi.i18n.no_next_chapter
+import tachiyomi.i18n.update_already_running
+import tachiyomi.i18n.updating_category
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
@@ -186,6 +194,7 @@ data object MangaLibraryTab : Tab {
         ) { contentPadding ->
             when {
                 state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
+
                 state.searchQuery.isNullOrEmpty() && !state.hasActiveFilters && state.isLibraryEmpty -> {
                     val handler = LocalUriHandler.current
                     EmptyScreen(
@@ -200,6 +209,7 @@ data object MangaLibraryTab : Tab {
                         ),
                     )
                 }
+
                 else -> {
                     MangaLibraryContent(
                         categories = state.categories,
@@ -267,6 +277,7 @@ data object MangaLibraryTab : Tab {
                     category = category,
                 )
             }
+
             is MangaLibraryScreenModel.Dialog.ChangeCategory -> {
                 ChangeCategoryDialog(
                     initialSelection = dialog.initialSelection,
@@ -282,6 +293,7 @@ data object MangaLibraryTab : Tab {
                     },
                 )
             }
+
             is MangaLibraryScreenModel.Dialog.DeleteManga -> {
                 DeleteLibraryEntryDialog(
                     containsLocalEntry = dialog.manga.any(Manga::isLocal),
@@ -293,6 +305,7 @@ data object MangaLibraryTab : Tab {
                     isManga = true,
                 )
             }
+
             null -> {}
         }
 
