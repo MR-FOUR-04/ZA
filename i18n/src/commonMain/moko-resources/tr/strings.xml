@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Ad</string>
     <string name="categories">Kategoriler</string>
@@ -854,21 +854,15 @@
     <string name="pref_mark_duplicate_read_chapter_read_existing">Bölümü okuduktan sonra</string>
     <string name="pref_mark_duplicate_read_chapter_read_new">Yeni bir bölüm geldiğinde</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW anime kaynaklarını göster</string>
-    <string name="pref_manga_content_tier">Manga içerik düzeyi</string>
-    <string name="pref_manga_content_tier_safe_only">Yalnızca güvenli</string>
-    <string name="pref_manga_content_tier_safe_mixed">Güvenli + karışık</string>
+    
+    <string name="pref_manga_content_tier">İçerik düzeyi</string>
+    <string name="pref_manga_content_tier_safe_only">18+ gizle</string>
     <string name="pref_manga_content_tier_all">Tümü, NSFW dahil (18+)</string>
     <string name="unified_search_title">Birleşik arama</string>
     <string name="unified_search_hint">Tüm kaynaklarında ara…</string>
     <string name="unified_search_tab_all">Tümü</string>
-    <string name="unified_search_tab_arabic">Arapça kaynaklar</string>
-    <string name="unified_search_tab_english">İngilizce kaynaklar</string>
     <string name="unified_search_show_more">Daha fazla göster</string>
     <string name="unified_search_exact_match">Tam eşleşme</string>
-    <string name="unified_search_source_error">Bu kaynakta arama yapılamadı</string>
-    <string name="unified_search_no_sources">Henüz kaynak yüklenmedi</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -889,10 +883,7 @@
     <string name="work_relation_summary">Özet</string>
     <string name="work_relation_other">İlgili</string>
     <string name="verse_profile">Profil</string>
-    <string name="verse_profile_signed_out_title">Verse profilin</string>
-    <string name="verse_profile_signed_out_summary">Kitaplığını ve okuma ilerlemeni cihazlar arasında eşitlemek, eserleri puanlamak, herkese açık listeler oluşturmak ve diğer okurları takip etmek için giriş yap. Uygulama hesap olmadan da tamamen kullanılabilir.</string>
     <string name="verse_sign_in_google">Google ile giriş yap</string>
-    <string name="verse_sign_in_coming_soon">Giriş yakında geliyor</string>
     <string name="verse_sign_out">Çıkış yap</string>
     <string name="verse_delete_account">Hesabı sil</string>
     <string name="verse_delete_account_confirm">Verse hesabın ve eşitlenen tüm verilerin silinsin mi? Bu geri alınamaz. Bu cihazdaki yerel kitaplığın etkilenmez.</string>
@@ -905,16 +896,10 @@
     <string name="verse_bio">Hakkında</string>
     <string name="verse_edit_profile">Profili düzenle</string>
     <string name="verse_change_avatar">Avatarı değiştir</string>
-    <string name="verse_privacy_note">Eşitleme; kitaplık kayıtlarını ve okuma/izleme ilerlemeni, puanlarını ve listelerini ve profilini saklar. Giriş yapmadığın sürece hiçbir şey yüklenmez. Hesabını silmek hepsini sunucudan kaldırır.</string>
-    <string name="verse_stats_works">Eserler</string>
-    <string name="verse_stats_completed">Tamamlanan</string>
     <string name="verse_followers">Takipçiler</string>
     <string name="verse_following">Takip edilenler</string>
     <string name="verse_follow">Takip et</string>
     <string name="verse_unfollow">Takibi bırak</string>
-    <string name="verse_find_people">Kişileri bul</string>
-    <string name="verse_username_search_hint">Kullanıcı adına göre ara</string>
-    <string name="verse_user_not_found">Kullanıcı bulunamadı</string>
     <string name="verse_my_lists">Listelerim</string>
     <string name="verse_no_lists_yet">Henüz liste yok</string>
     <string name="verse_create_list">Liste oluştur</string>
@@ -924,8 +909,6 @@
     <string name="verse_add_to_list">Listeye ekle</string>
     <string name="verse_added_to_list">Listeye eklendi</string>
     <string name="verse_ratings">Puanlar</string>
-    <string name="verse_rate_this">Bu eseri puanla</string>
-    <string name="verse_rating_average">%2$d Verse puanından %1$s ortalama</string>
     <string name="verse_rating_anilist">AniList ortalaması: %s</string>
     <string name="verse_reaction_love">Bayıldım</string>
     <string name="verse_reaction_like">Beğendim</string>
@@ -939,37 +922,16 @@
     <string name="verse_sync_failed">Eşitleme başarısız, tekrar denenecek</string>
     <string name="verse_generic_error">Bir şeyler ters gitti. Lütfen tekrar dene.</string>
     <string name="communityStores.title">Topluluk mağazaları</string>
-    <string name="communityStores.settingsSubtitle">Kendin etkinleştirdiğin isteğe bağlı üçüncü taraf depoları</string>
-    <string name="communityStores.intro">Verse yalnızca güvenli ve yasal mağazalar etkin olarak gelir. Aşağıdaki topluluk mağazaları üçüncü taraf depolarıdır: Etkinleştir\'e dokunana kadar hiçbir şey eklenmez ve Verse içeriklerini barındırmaz veya onaylamaz.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa ve manhua</string>
-    <string name="communityStores.enableAll">Tümünü etkinleştir</string>
-    <string name="communityStores.enable">Etkinleştir</string>
-    <string name="communityStores.enabled">Etkin</string>
     <string name="communityStores.languages">Diller: %1$s</string>
     <string name="communityStores.arabicVerified">Arapça kaynaklar dahil</string>
     <string name="communityStores.origin">Köken: %1$s</string>
     <string name="communityStores.fingerprint">İmza anahtarı: %1$s</string>
-    <string name="communityStores.tierSafe">Güvenli</string>
-    <string name="communityStores.tierMixed">Karışık</string>
-    <string name="communityStores.tierMixed18">Karışık +18</string>
     <string name="communityStores.thirdPartyWarning">Üçüncü taraf deposu, kendi seçiminle eklendi. Verse içeriğini barındırmaz veya onaylamaz.</string>
     <string name="communityStores.selfHostedNote">Kendi sunucunda barındırma: Bu, kendin çalıştırdığın bir sunucuya ve kitaplığa bağlanır. Herkese açık katalog yoktur.</string>
     <string name="communityStores.upgradeNote">Bu mağaza modern mağaza biçimini kullanır. Uzantıları doğrudan yüklenir ve çalışır.</string>
     <string name="communityStores.openMangaRepos">Manga uzantı mağazalarını aç</string>
-    <string name="communityStores.enableAllDialogTitle">Tüm topluluk mağazaları etkinleştirilsin mi?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Bu, aşağıdaki her anime topluluk mağazasını kendi seçiminle üçüncü taraf deposu olarak ekler.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Bu, aşağıdaki her manga topluluk mağazasını kendi seçiminle üçüncü taraf deposu olarak ekler.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Yetişkin (+18) kaynakları, Gözat ayarlarındaki NSFW kaynakları tercihini açmadıkça gizli kalır.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse, üçüncü taraf içeriğinden, erişilebilirliğinden veya güvenliğinden sorumlu değildir. Herhangi bir mağazayı istediğin zaman kaldırabilirsin.</string>
-    <string name="communityStores.enableAllConfirm">Tümünü etkinleştir</string>
-    <string name="communityStores.summaryTitle">Topluluk mağazaları</string>
-    <string name="communityStores.summarySuccess">%1$s — etkinleştirildi</string>
-    <string name="communityStores.summaryFailed">%1$s — eklenemedi</string>
-    <string name="communityStores.errorNetwork">Eklenemedi: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Eklenemedi: depo doğrulanamadı.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Eklenemedi: başka bir depo zaten bu imza anahtarını kullanıyor.</string>
-    <string name="communityStores.errorNeedsUpgrade">Eklenemedi: bu mağaza doğrulanamadı.</string>
     <string name="communityStores.descGeneric">Üçüncü taraf uzantı deposu.</string>
     <string name="communityStores.descYuzonoAnime">En güçlü Arapça kaynak kapsamına ek olarak İngilizce ve küresel kaynaklarla en büyük anime kataloğu.</string>
     <string name="communityStores.descSecozzi">Kendi Jellyfin, Stremio veya Torbox kitaplığından izle. Yalnızca kendin barındırdığın medyayı sunduğu için varsayılan olarak etkindir.</string>
@@ -988,91 +950,39 @@
     <string name="verse_update_now">Şimdi güncelle</string>
     <string name="verse_update_later">Sonra</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse Hakkında</string>
-    <string name="about_verse_disclaimer">Verse, kendinizin eklediği kaynaklar için bir okuyucu ve oynatıcıdır. Verse hiçbir medyayı barındırmaz, saklamaz veya dağıtmaz — kütüphaneniz, kaynaklarınız.</string>
     <string name="browse_clear_filters">Filtreleri temizle</string>
-    <string name="browse_empty_results_hint">Burada filtrelerinizle eşleşen bir şey yok. Onları temizleyin veya tüm kaynaklarınızda arayın.</string>
-    <string name="browse_from_source">%1$s kaynağından</string>
     <string name="browse_genre_all">Tüm türler</string>
-    <string name="browse_listing_latest">En yeni</string>
     <string name="browse_listing_popular">Popüler</string>
-    <string name="browse_no_sources_message">Verse, eklediğiniz kaynaklardan okur. Göz atmaya başlamak için ilk kaynağınızı ekleyin.</string>
-    <string name="browse_no_sources_title">Henüz kaynak yok</string>
-    <string name="browse_results_count">%1$s sonuç</string>
-    <string name="browse_search_all_sources">Tüm kaynaklarda ara</string>
-    <string name="browse_source_error_title">Bu kaynak yüklenemedi</string>
     <string name="ext_add_store_and_trust">Mağazayı ekle ve güven</string>
     <string name="ext_add_store_named_and_trust">%1$s ekle ve güven</string>
     <string name="ext_counts_available">%1$s mevcut</string>
     <string name="ext_counts_hidden_content">%1$s içerik filtresiyle gizlendi</string>
     <string name="ext_counts_hidden_language">%1$s dil nedeniyle gizlendi</string>
     <string name="ext_no_stores_message">Henüz eklenti mağazası eklenmedi, bu yüzden yüklenecek bir şey yok. Eklentileri görmek için bir mağaza ekleyin.</string>
-    <string name="home_because_section">Okuduğunuz için</string>
-    <string name="home_because_subtitle">Kütüphanenize göre AniList meta verilerinden öneriler</string>
     <string name="home_because_title">%1$s okuduğunuz için</string>
-    <string name="home_browse_all">Tüm kaynaklarınıza göz atın</string>
     <string name="home_continue_title">Devam et</string>
-    <string name="home_customize">Ana Sayfayı Özelleştir</string>
     <string name="home_empty_add_sources">Kaynak ekle</string>
-    <string name="home_empty_browse">Göz at</string>
-    <string name="home_empty_message">Verse burada kütüphanenizi ve kaynaklarınızı gösterir. Okumaya ve izlemeye başlamak için kaynak ekleyin.</string>
     <string name="home_empty_title">Verse\'iniz boş</string>
     <string name="home_hero_continue">Devam et</string>
     <string name="home_hero_details">Ayrıntılar</string>
-    <string name="home_hero_read">Oku</string>
-    <string name="home_new_chapters_subtitle">Kütüphanenizden, son 7 gün içinde</string>
     <string name="home_new_chapters_title">Yeni bölümler ve kısımlar</string>
     <string name="home_popular_on_source">%1$s üzerinde popüler</string>
-    <string name="home_popular_section">Kaynaklarınızda popüler</string>
-    <string name="home_popular_source_note">Kaynağınızdan canlı — Verse hiçbir şey barındırmaz</string>
-    <string name="home_search_hint">Kaynaklarınızda arayın</string>
-    <string name="home_section_hidden">Gizli</string>
-    <string name="home_section_hide">Gizle</string>
-    <string name="home_section_pin">Üste sabitle</string>
-    <string name="home_section_pinned">Sabitlendi</string>
-    <string name="home_section_visible">Gösteriliyor</string>
     <string name="home_see_all">Tümünü gör</string>
-    <string name="home_setup_choose">Mağazaları seç</string>
-    <string name="home_setup_enable_anime">Tüm anime mağazalarını etkinleştir</string>
-    <string name="home_setup_enable_manga">Tüm manga mağazalarını etkinleştir</string>
-    <string name="home_setup_message">Verse hiçbir şey barındırmaz — eklediğiniz kaynaklardan okur ve oynatır. Raflarınızı doldurmak için topluluk mağazalarını etkinleştirin veya kendi mağazalarınızı seçin.</string>
-    <string name="home_setup_title">Kaynaklarınızı ekleyin</string>
-    <string name="home_tier_chip">İçerik: %1$s</string>
-    <string name="home_tier_dialog_message">Verse yalnızca içerik seviyenizle eşleşen eklentileri gösterir. Seviyeyi düşürmek hemen uygulanır; yükseltmek Göz at ayarlarında onay ister.</string>
-    <string name="home_top_ten_title">Bugün ilk 10</string>
-    <string name="home_trending_source_note">AniList meta verilerinden trend bilgisi — kaynaklarınızda bulmak için dokunun</string>
     <string name="home_trending_title">Şimdi trend olanlar</string>
     <string name="label_home">Ana Sayfa</string>
-    <string name="library_category_empty">Bu kategoride henüz bir şey yok. Göz at veya Ana Sayfa\'dan başlık ekleyin.</string>
-    <string name="library_empty_browse_sources">Kaynak ekle</string>
-    <string name="library_empty_discover">Keşfet</string>
-    <string name="library_empty_message">Kaynaklarınızdan kaydettiğiniz başlıklar burada olacak — manga, manhwa ve anime bir arada.</string>
-    <string name="library_empty_title">Kütüphaneniz boş</string>
     <string name="library_filter_all">Tümü</string>
-    <string name="library_progress_count">%2$s içinden %1$s</string>
-    <string name="library_remove_confirmation">Seçili başlıklar kütüphanenizden kaldırılsın mı? Okuma geçmişiniz kalır.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Artan</string>
     <string name="sort_direction_descending">Azalan</string>
     <string name="sources_add_extensions">Eklenti ekle</string>
     <string name="sources_anime_extensions">Anime eklentileri</string>
-    <string name="sources_anime_stores">Anime eklenti mağazaları</string>
-    <string name="sources_community_stores_subtitle">Kendinizin etkinleştirdiği isteğe bağlı üçüncü taraf mağazalar</string>
     <string name="sources_disable_source">Kaynağı devre dışı bırak</string>
-    <string name="sources_intro">Verse hiçbir şey barındırmaz — buradaki her şey eklediğiniz kaynaklardan gelir. Eklentileri yükleyin, ardından Göz at\'ta onlardan okuyun ve izleyin.</string>
-    <string name="sources_manage_stores_subtitle">Eklentilerinizin yüklendiği depolar</string>
     <string name="sources_manga_extensions">Manga ve manhwa eklentileri</string>
-    <string name="sources_manga_stores">Manga eklenti mağazaları</string>
-    <string name="sources_more_subtitle">Kaynaklarınız, eklentileriniz ve mağazalarınız</string>
-    <string name="sources_my_sources">Kaynaklarım</string>
     <string name="sources_none_installed">Henüz kaynak yüklenmedi. Aşağıdan bir eklenti ekleyin, kaynakları hemen burada görünsün.</string>
     <string name="sources_open_source">Kaynağı aç</string>
     <string name="sources_search_hint">Kaynaklarınızda arayın</string>
-    <string name="sources_stores">Mağazalar</string>
-    <string name="sources_tier_subtitle">Hangi eklentilerin gösterileceğini kontrol eder</string>
-    <string name="sources_title">Kaynaklar ve eklentiler</string>
-    <string name="sources_untrusted_count">%1$s güvenilmeyen</string>
     <string name="sources_updates_count">%1$s güncelleme</string>
     <string name="store_fetch_failed_title">Bazı mağazalara ulaşılamadı</string>
     <string name="store_match_banner_message">Bu eklentiler henüz eklemediğiniz bir mağaza tarafından imzalanmıştır. Mağazayı ekleyin, güvenilir olsunlar.</string>
@@ -1085,6 +995,577 @@
     <string name="updates_filter_yesterday">Dün</string>
     <string name="work_find_in_sources">Kaynaklarınızda bul</string>
     <string name="work_franchise_order">İzleme / okuma sırası</string>
-    <string name="work_metadata_source_note">Ayrıntılar ve kapak bilgileri AniList meta verilerinden. Verse hiçbir şey barındırmaz — okuma ve izleme kaynaklarınızda gerçekleşir.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Ana sayfa yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="verse_home_featured_page">Öne çıkan %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">Keşfet</string>
+    <string name="verse_discover_trending">Şimdi trend</string>
+    <string name="verse_discover_no_sources">Okumaya ve izlemeye başlamak için bir kaynak ekle.</string>
+    <string name="verse_discover_no_results">Filtrelerinle eşleşen bir şey yok.</string>
+    <string name="verse_discover_search_prompt">Kaynaklarında anime, manga ve manhwa ara.</string>
+    <string name="verse_discover_no_match">\"%1$s\" için sonuç yok.</string>
+    <string name="verse_discover_search_no_sources">Önce bir kaynak ekle, sonra burada ara.</string>
+    <string name="verse_discover_clear_search">Aramayı temizle</string>
+    <string name="verse_discover_trending_error">Trendler şu an yüklenemedi.</string>
+
+    
+    <string name="verse_work_about">Hakkında</string>
+    <string name="verse_work_read_more">Daha fazla oku</string>
+    <string name="verse_work_read_less">Daha az oku</string>
+    <string name="verse_work_no_description">Henüz açıklama yok.</string>
+    <string name="verse_work_details">Ayrıntılar</string>
+    <string name="verse_work_more">Diğer</string>
+    <string name="verse_work_load_error">Bu başlık için ek ayrıntılar yüklenemedi.</string>
+    <string name="verse_work_start_reading">Okumaya başla</string>
+    <string name="verse_work_continue_reading">Devam et · Bölüm %1$s</string>
+    <string name="verse_work_read_from_start">Baştan oku</string>
+    <string name="verse_work_start_watching">İzlemeye başla</string>
+    <string name="verse_work_continue_watching">Devam et · Bölüm %1$s</string>
+    <string name="verse_work_continue_watching_plain">İzlemeye devam et</string>
+    <string name="verse_work_watch_from_start">Baştan izle</string>
+    <string name="verse_work_tracking">Takip</string>
+    <string name="verse_work_copy_link">Bağlantıyı kopyala</string>
+    <string name="verse_work_source_settings">Kaynak ayarları</string>
+    <string name="verse_work_sort_newest">Önce en yeni</string>
+    <string name="verse_work_sort_oldest">Önce en eski</string>
+    <string name="verse_work_no_chapters">Henüz bölüm yok.</string>
+    <string name="verse_work_no_episodes">Henüz bölüm yok.</string>
+    <string name="verse_work_no_seasons">Henüz sezon yok.</string>
+    <string name="verse_work_read_state">Okundu</string>
+    <string name="verse_work_watched_state">İzlendi</string>
+    <string name="verse_work_next">Sonraki</string>
+    <string name="verse_work_downloaded">İndirildi</string>
+    <string name="verse_work_downloading">İndiriliyor</string>
+    <string name="verse_work_sign_in">Giriş yap</string>
+    <string name="verse_work_sign_in_prompt">Bu başlığı puanlamak ve listelerinize kaydetmek için giriş yapın.</string>
+    <string name="verse_work_your_rating">Puanınız</string>
+    <string name="verse_work_your_reaction">Tepkiniz</string>
+    <string name="verse_work_be_first">Bu başlığı ilk puanlayan siz olun.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d puan</string>
+    <string name="verse_work_average_rating">Ortalama puan</string>
+    <string name="verse_work_find_hint">Bu başlığı kaynaklarınızda arayın.</string>
+    <string name="verse_work_also_known_as">Diğer adı</string>
+    <string name="verse_work_format">Biçim</string>
+    <string name="verse_work_year">Yıl</string>
+    <string name="verse_work_next_update">Sonraki güncelleme</string>
+    <string name="verse_work_related_on_source">Bu kaynakta ilgili</string>
+    <string name="verse_work_type">Tür</string>
+    <string name="verse_work_source">Kaynak</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Bu listede henüz hiçbir şey yok.</string>
+    <string name="verse_library_category_main">Ana</string>
+    <string name="verse_library_clear_search">Aramayı temizle</string>
+    <string name="verse_library_discover_titles">Başlıkları keşfet</string>
+    <string name="verse_library_done">Bitti</string>
+    <string name="verse_library_empty_sentence">Kaydettiğiniz başlıklar burada yaşayacak.</string>
+    <string name="verse_library_more_options">Diğer seçenekler</string>
+    <string name="verse_library_no_results_sentence">Aramanızla eşleşen bir şey yok.</string>
+    <string name="verse_library_random_title">Rastgele bir başlık aç</string>
+    <string name="verse_library_remove">Kaldır</string>
+    <string name="verse_library_search_hint">Kitaplığınızda arayın</string>
+    <string name="verse_library_selected_count">%1$s seçildi</string>
+    <string name="verse_profile_about_anilist_credit">Başlık ayrıntıları ve çizim bilgileri AniList\'ten gelir.</string>
+    <string name="verse_profile_account">Hesap</string>
+    <string name="verse_profile_following_empty">Okuyucuları takip ettiğinizde burada görünürler.</string>
+    <string name="verse_profile_following_title">Takip ettiğiniz kişiler</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Verileriniz</string>
+    <string name="verse_profile_group_your_app">Uygulamanız</string>
+    <string name="verse_profile_no_followers_sentence">Henüz takipçi yok.</string>
+    <string name="verse_profile_no_following_sentence">Henüz kimseyi takip etmiyorsunuz.</string>
+    <string name="verse_profile_no_lists_sentence">Henüz listeniz yok.</string>
+    <string name="verse_profile_replay_tour">Turu tekrar oynat</string>
+    <string name="verse_profile_retry">Tekrar dene</string>
+    <string name="verse_profile_sign_in_sentence">Kitaplığınızı senkronize etmek ve okuyucuları takip etmek için giriş yapın.</string>
+    <string name="verse_profile_sources">Kaynaklar</string>
+    <string name="verse_profile_stats_chapters">Okunan bölümler</string>
+    <string name="verse_profile_stats_episodes">İzlenen bölümler</string>
+    <string name="verse_profile_stats_titles">Takip edilen başlıklar</string>
+    <string name="verse_profile_updates">Güncellemeler</string>
+    <string name="verse_profile_user_not_found_sentence">Bu okuyucuyu bulamadık.</string>
+    <string name="verse_profile_group_help">Yardım ve hakkında</string>
+    <string name="verse_profile_advanced">Gelişmiş</string>
+    <string name="verse_profile_advanced_subtitle">Okuyucu, oynatıcı ve daha fazlası</string>
+    <string name="verse_profile_content_tier_message">18+ gizlemek, 18+ başlıkları ve yetişkin kaynaklarını gizler. Karma kaynaklar görünür kalır. Her şeyi göstermek cihaz onayı ister.</string>
+
+    
+    <string name="verse_first_run_title">Dilinizi seçin</string>
+    <string name="verse_first_run_subtitle">Daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
+    <string name="verse_first_run_continue">Devam et</string>
+    <string name="verse_tour_home">Burası ana sayfanız. Yeni ve popüler başlıklar burada görünür.</string>
+    <string name="verse_tour_browse">Burada anime, manga ve manhwa bulun.</string>
+    <string name="verse_tour_library">Takip ettiğiniz her şey burada bulunur.</string>
+    <string name="verse_tour_done_title">Hazırsınız!</string>
+    <string name="verse_tour_done">Verse\'ün keyfini çıkarın. Kaynaklarınızı indirerek başlayın.</string>
+    <string name="verse_tour_next">İleri</string>
+    <string name="verse_tour_skip">Turu atla</string>
+    <string name="verse_tour_finish">Kaynakları al</string>
+    <string name="verse_download_all_sources">Tüm kaynakları indir</string>
+    <string name="verse_download_all_subtitle">Tek dokunuşla kaynak ekler. Aşağıdan kendinizinkileri de seçebilirsiniz.</string>
+    <string name="verse_downloading_sources">Kaynaklar indiriliyor…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Bitti. %1$d kaynak kuruldu.</string>
+    <string name="verse_download_done_failures">%1$d kuruldu, %2$d kurulamadı. Aşağıdan tekrar deneyin.</string>
+    <string name="verse_source_install">Yükle</string>
+    <string name="verse_source_installing">Yükleniyor…</string>
+    <string name="verse_source_installed">Yüklendi</string>
+    <string name="verse_details">Ayrıntılar</string>
+    <string name="verse_hide_details">Ayrıntıları gizle</string>
+    <string name="verse_stores_intro_short">Kaynaklarını eklemek için bir mağaza seçin.</string>
+    <string name="verse_store_short_yuzono">Arapça, İngilizce ve daha fazlasında anime</string>
+    <string name="verse_store_short_secozzi">Kendi Jellyfin veya Stremio kitaplığınız</string>
+    <string name="verse_store_short_salmanbappi">Birçok dilde anime kaynakları</string>
+    <string name="verse_store_short_project_nox">Daha fazla anime kaynağı</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime yedek kopyası</string>
+    <string name="verse_store_short_keiyoushi">Birçok dilde manga ve manhwa</string>
+    <string name="verse_store_short_bilalmesk">Arapça ve İngilizce manga ve manhwa</string>
+    <string name="verse_store_short_kavita">Kendi Kavita sunucunuz</string>
+    <string name="verse_store_short_mhrepo">Birçok dilde manga kaynakları</string>
+    <string name="verse_store_short_nyora">Daha fazla manga kaynağı</string>
+    <string name="verse_store_short_generic">Kitaplığınız için kaynaklar</string>
+    <string name="verse_sources_all_installed">Tüm kaynaklar yüklendi.</string>
+    <string name="verse_store_install_failed">Yüklenemedi. Tekrar denemek için dokunun.</string>
+    <string name="verse_sources_title">Kaynaklar</string>
+    <string name="verse_sources_preparing">Hazırlanıyor…</string>
+    <string name="verse_sources_choose_extensions">Uzantıları seç</string>
+    <string name="verse_sources_installed_count">%2$d uzantıdan %1$d tanesi yüklendi</string>
+    <string name="verse_sources_load_failed">Kaynaklar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="verse_tour_start_reading">Okumaya başla</string>
+    <string name="verse_tour_step_progress">%2$d içinde %1$d</string>
+    <string name="verse_guide_title">Başlarken</string>
+    <string name="verse_guide_subtitle">Birkaç isteğe bağlı adım. Her şeyi daha sonra Ayarlar\'da değiştirebilirsiniz.</string>
+
+    
+    <string name="verse_home_empty_message">Bir kaynak ekleyin, hikayeleriniz burada görünsün.</string>
+    <string name="verse_home_progress_chapters">%2$s bölümden %1$s</string>
+    <string name="verse_home_progress_episodes">%2$s bölümden %1$s</string>
+    <string name="verse_discover_sources">Kaynaklar</string>
+    <string name="verse_discover_no_genre_in_source">%2$s içinde henüz %1$s başlığı yok.</string>
+    <string name="verse_discover_section_empty">Burada henüz bir şey yok.</string>
+    <string name="verse_discover_nothing_loaded">Şu anda hiçbir şey yüklenemedi.</string>
+    <string name="verse_discover_offline_banner">Hiçbir şey yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="verse_discover_see_all_trending">Tüm trendleri gör</string>
+    <string name="verse_discover_show_less">Daha az göster</string>
+    <string name="verse_discover_more_sources">Daha fazla kaynak</string>
+    <string name="verse_discover_sources_off">Kaynaklarınız kapalı. Başlıklarını burada görmek için birini açın.</string>
+    <string name="verse_discover_open_sources">Kaynakları aç</string>
+    <string name="verse_discover_source_load_error">%1$s şu anda yüklenemedi.</string>
+    <string name="verse_discover_search_unreachable">Arama kaynaklarınıza ulaşamadı.</string>
+    <string name="verse_discover_search_empty_sources">%1$d kaynakta daha eşleşme yok.</string>
+    <string name="verse_discover_found_in">%1$s içinde bulundu — açılıyor…</string>
+    <string name="verse_discover_popular_searches">Popüler aramalar</string>
+    <string name="verse_discover_catalogue_error">Bu kaynak şu anda yüklenemedi.</string>
+    <string name="verse_discover_catalogue_empty">Burada henüz bir şey yok.</string>
+    <string name="verse_discover_in_library">Kütüphanede</string>
+    <string name="verse_discover_search_sources_off">Kaynaklarınız kapalı. Birini açın, sonra burada arayın.</string>
+    <string name="verse_genre_action">Aksiyon</string>
+    <string name="verse_genre_adventure">Macera</string>
+    <string name="verse_genre_comedy">Komedi</string>
+    <string name="verse_genre_drama">Dram</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantezi</string>
+    <string name="verse_genre_horror">Korku</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Müzik</string>
+    <string name="verse_genre_mystery">Gizem</string>
+    <string name="verse_genre_psychological">Psikolojik</string>
+    <string name="verse_genre_romance">Romantik</string>
+    <string name="verse_genre_sci_fi">Bilim Kurgu</string>
+    <string name="verse_genre_slice_of_life">Günlük Yaşam</string>
+    <string name="verse_genre_sports">Spor</string>
+    <string name="verse_genre_supernatural">Doğaüstü</string>
+    <string name="verse_genre_thriller">Gerilim</string>
+    <string name="verse_sources_hero_title">Kaynaklarınızı alın</string>
+    <string name="verse_download_all_subtitle_count">%2$d mağazadan %1$d kaynak ekler. Aşağıdan kendi kaynaklarınızı da seçebilirsiniz.</string>
+    <string name="verse_sources_adding_stores">Mağazalar ekleniyor… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Burada hiçbir şey içerik ayarınıza uymuyor.</string>
+    <string name="verse_store_change_content_setting">İçerik ayarını değiştir</string>
+    <string name="verse_store_load_failed">Bu mağaza yüklenemedi.</string>
+    <string name="verse_store_loading">Kaynaklar yükleniyor…</string>
+    <string name="verse_store_set_up">Kur</string>
+    <string name="verse_store_self_hosted_hint">Sunucu adresinizi girmek için yukarıdaki Kaynaklarınız bölümünden açın.</string>
+    <string name="verse_stores_self_hosted_title">Kendi sunucunuz</string>
+    <string name="verse_stores_self_hosted_intro">Bunlar kendinizin çalıştırdığı bir sunucuya bağlanır. Tümünü indir\'in parçası değildir.</string>
+    <string name="verse_store_backup_copy">Yedek kopya</string>
+    <string name="verse_tier_safe">Güvenli</string>
+    <string name="verse_tier_mixed">Karışık</string>
+    <string name="verse_tier_some_18plus">Bazıları 18+</string>
+    <string name="verse_store_error_plain">Bu mağazaya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="verse_store_error_detail">Hata ayrıntısı: %1$s</string>
+    <string name="verse_sources_no_search_results">Hiçbir kaynak “%1$s” ile eşleşmiyor.</string>
+    <string name="verse_sources_clear_search">Aramayı temizle</string>
+    <string name="verse_sources_untrusted_plain">%1$d onayınızı bekliyor</string>
+
+    
+    <string name="verse_work_clear_filters">Filtreleri temizle</string>
+    <string name="verse_work_continue_reading_plain">Okumaya devam et</string>
+    <string name="verse_work_continue_season">Devam et · %1$s. sezon</string>
+    <string name="verse_work_filtered_empty_chapters">Filtrelerin tüm bölümleri gizliyor.</string>
+    <string name="verse_work_filtered_empty_episodes">Filtrelerin tüm bölümleri gizliyor.</string>
+    <string name="verse_work_filtered_empty_seasons">Filtrelerin tüm sezonları gizliyor.</string>
+    <string name="verse_work_find_other_sources">Diğer kaynaklarda bul</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Hafif roman</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Müzik</string>
+    <string name="verse_work_format_novel">Roman</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Tek hikâye</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Özel</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Kısa TV</string>
+    <string name="verse_work_list_failed">Bu, listeye eklenemedi. Lütfen tekrar dene.</string>
+    <string name="verse_work_list_visibility">Bu listeyi kimler görebilir?</string>
+    <string name="verse_work_migrate_plain">Başka bir kaynağa taşı</string>
+    <string name="verse_work_missing_items">Bu listede %1$d numara eksik.</string>
+    <string name="verse_work_open_anilist">AniList\'te aç</string>
+    <string name="verse_work_open_season">%1$s. sezonu aç</string>
+    <string name="verse_work_open_source_page">Kaynak sayfasını aç</string>
+    <string name="verse_work_rating_failed">Puanın kaydedilemedi. Lütfen tekrar dene.</string>
+    <string name="verse_work_ratings_count">%1$d puan</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Kitaplıktan kaldır</string>
+    <string name="verse_work_role_background">Arka plan</string>
+    <string name="verse_work_role_main">Ana</string>
+    <string name="verse_work_role_supporting">Yardımcı</string>
+    <string name="verse_work_select_hint">Seçmek için bir öğeye uzun bas.</string>
+    <string name="verse_work_showing_of">%2$d öğeden %1$d tanesi gösteriliyor</string>
+    <string name="verse_work_sort_alpha">Alfabetik</string>
+    <string name="verse_work_sort_az">A\'dan Z\'ye</string>
+    <string name="verse_work_sort_date">Tarihe göre</string>
+    <string name="verse_work_sort_number">Numaraya göre</string>
+    <string name="verse_work_sort_source">Kaynak sırası</string>
+    <string name="verse_work_sort_za">Z\'den A\'ya</string>
+    <string name="verse_work_update_interval_plain">Güncelleme kontrol aralığı</string>
+    <string name="verse_work_verse_average">Verse ortalaması</string>
+    <string name="verse_work_view_cover">Kapağı görüntüle</string>
+    <string name="verse_work_you_are_here">Buradasın</string>
+    <string name="verse_library_action_move">Taşı</string>
+    <string name="verse_library_action_read">Okundu</string>
+    <string name="verse_library_action_unread">Okunmadı</string>
+    <string name="verse_library_continue">Devam et</string>
+    <string name="verse_library_error_sentence">Kitaplığın yüklenirken bir şeyler ters gitti.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Kitaplığından %1$s başlığı kaldır? Okuma geçmişin korunacak.</string>
+    <string name="verse_library_remove_confirm_one">Kitaplığından 1 başlığı kaldır? Okuma geçmişin korunacak.</string>
+    <string name="verse_library_retry">Tekrar dene</string>
+    <string name="verse_library_select_titles">Başlık seç</string>
+    <string name="verse_library_show_all">Tümünü göster</string>
+    <string name="verse_library_type_empty_sentence">Bu türde henüz başlık yok.</string>
+    <string name="verse_profile_advanced_title">Gelişmiş ayarlar</string>
+    <string name="verse_profile_back">Geri</string>
+    <string name="verse_profile_backup_storage">Yedekleme ve depolama</string>
+    <string name="verse_profile_copy_debug">Hata ayıklama bilgisini kopyala</string>
+    <string name="verse_profile_creating_list">Liste oluşturuluyor…</string>
+    <string name="verse_profile_deleting_account">Hesap siliniyor…</string>
+    <string name="verse_profile_downloads_subtitle">Kaydedilen bölümler ve kısımlar</string>
+    <string name="verse_profile_follow_failed">Takip güncellenemedi. Tekrar dene.</string>
+    <string name="verse_profile_go_to_sign_in">Girişe git</string>
+    <string name="verse_profile_list_empty_sentence">Bu liste boş.</string>
+    <string name="verse_profile_list_error_sentence">Bu liste yüklenirken bir şeyler ters gitti.</string>
+    <string name="verse_profile_load_error_sentence">Bu okuyucu yüklenirken bir şeyler ters gitti.</string>
+    <string name="verse_profile_not_synced_yet">Henüz senkronize edilmedi</string>
+    <string name="verse_profile_open_profile">Profili aç</string>
+    <string name="verse_profile_open_reader">Kullanıcı adıyla okuyucu aç</string>
+    <string name="verse_profile_saving">Kaydediliyor…</string>
+    <string name="verse_profile_sign_out_confirm">Verse\'den çıkış yap? Bu cihazdaki kitaplığın korunacak.</string>
+    <string name="verse_profile_signing_in">Giriş yapılıyor…</string>
+    <string name="verse_profile_unnamed_reader">Verse okuyucusu</string>
+    <string name="verse_profile_uploading_avatar">Fotoğraf yükleniyor…</string>
+
+    
+    <string name="verse_tier_lock_needed">İçerik düzeyini yükseltmek için önce bir cihaz ekran kilidi ayarlayın.</string>
+
+    
+    <string name="verse_home_hero_view">Görüntüle</string>
+    <string name="verse_home_top_ten_trending">Trend Top 10</string>
+    <string name="verse_home_search_hint">Hikaye ara</string>
+    <string name="verse_home_offline_note">Çevrimdışısın. Kitaplığın gösteriliyor.</string>
+
+    
+    <string name="verse_discover_filters">Filtreler</string>
+    <string name="verse_discover_more_genres">Daha fazla tür</string>
+    <string name="verse_discover_genres">Türler</string>
+    <string name="verse_discover_website">Web sitesi</string>
+    <string name="verse_discover_languages">Diller</string>
+    <string name="verse_discover_search_partial">Bazı kaynaklara ulaşılamadı. Yanıt verenler gösteriliyor.</string>
+    <string name="verse_discover_search_partial_empty">Bazı kaynaklara ulaşılamadı ve diğerleri \"%1$s\" için bir şey bulamadı.</string>
+
+    
+    <string name="verse_your_sources">Kaynaklarınız</string>
+    <string name="verse_sources_see_stores">Aşağıdaki mağazalara bakın</string>
+    <string name="verse_sources_setup_needed">İçerik ayarınız tüm kaynakları gizliyor. Kaynak almak için değiştirin.</string>
+    <string name="verse_download_stopped">Durduruldu. %1$d kaynak kuruldu.</string>
+    <string name="verse_source_queued">Sırada</string>
+    <string name="verse_source_hidden_by_tier">Kuruldu — içerik ayarınız tarafından gizleniyor</string>
+    <string name="verse_language_no_match">Hiçbir dil “%1$s” ile eşleşmiyor.</string>
+    <string name="verse_tour_sources_hint">Bu düğme kaynaklarınızı getirir. Turdan sonra dokunun — veya aşağıdan kendinizinkileri seçin.</string>
+    <string name="verse_store_search_hint">Uzantıları ara</string>
+    <string name="verse_store_no_extension_match">Hiçbir uzantı “%1$s” ile eşleşmiyor.</string>
+
+    
+    <string name="verse_theme_sentence">Verse\'in görünümünü seçin. Hemen değişir.</string>
+    <string name="verse_theme_system_subtitle">Telefonu takip et</string>
+    <string name="verse_theme_light_subtitle">Açık arka plan</string>
+    <string name="verse_theme_dark_subtitle">Koyu lacivert arka plan</string>
+    <string name="verse_downloads_used">indirmeler tarafından kullanılıyor</string>
+    <string name="verse_downloads_see_titles">İndirilen başlıkları gör</string>
+    <string name="verse_downloads_wifi_only">Yalnızca Wi-Fi ile indir</string>
+    <string name="verse_downloads_wifi_only_subtitle">Mobil veriyi koru</string>
+    <string name="verse_downloads_location">İndirme konumu</string>
+    <string name="verse_downloads_delete_all">Tüm indirmeleri sil</string>
+    <string name="verse_downloads_delete_all_subtitle">Bu telefonda yer aç</string>
+    <string name="verse_downloads_delete_confirm">İndirilen tüm bölümler ve bölümler silinecek. Kitaplığınız kalır.</string>
+    <string name="verse_downloads_deleted">İndirmeler silindi</string>
+    <string name="verse_downloads_delete_failed">İndirmeler silinemedi. Tekrar deneyin.</string>
+    <string name="verse_downloads_deleting">İndirmeler siliniyor…</string>
+    <string name="verse_copied">Kopyalandı</string>
+    <string name="verse_language_search_hint">Dil ara</string>
+    <string name="verse_language_clear_search">Aramayı temizle</string>
+    <string name="verse_language_no_results">Aramanızla eşleşen dil yok.</string>
+    <string name="verse_library_filter">Filtre</string>
+    <string name="verse_library_select">Seç</string>
+    <string name="verse_library_selected_hidden">%1$s seçili filtreyle gizli</string>
+    <string name="verse_library_undo">Geri al</string>
+    <string name="verse_library_action_failed">Bu işe yaramadı. Tekrar deneyin.</string>
+    <string name="verse_library_category_gone">Bu liste artık kullanılamıyor.</string>
+    <string name="verse_library_identifying">Tanımlanıyor…</string>
+    <string name="verse_library_identify_failed">Bazı başlıklar tanımlanamadı.</string>
+    <string name="verse_library_lists_title">Listeler</string>
+    <string name="verse_library_lists_showing">%2$s listeden %1$s gösteriliyor</string>
+    <string name="verse_library_list_hidden">Gizli</string>
+    <string name="verse_library_list_show">Göster</string>
+    <string name="verse_library_new_list_hint">Yeni liste adı</string>
+    <string name="verse_library_create_list">Oluştur</string>
+    <string name="verse_library_unread_count">%1$s okunmadı</string>
+    <string name="verse_list_add_titles">Başlık ekle</string>
+    <string name="verse_list_add_failed">Bu başlık eklenemedi. Tekrar deneyin.</string>
+    <string name="verse_list_not_found">Bu liste artık kullanılamıyor.</string>
+    <string name="verse_list_no_candidates">Kitaplığınıza kaydettiğiniz başlıklar burada görünür.</string>
+    <string name="verse_list_already_added">Zaten bu listede</string>
+    <string name="verse_profile_last_synced">Son eşitleme %1$s</string>
+    <string name="verse_username_label">Kullanıcı adı</string>
+    <string name="verse_advanced_appearance_subtitle">Tüm renk temaları ve görüntü seçenekleri</string>
+    <string name="verse_advanced_downloads_subtitle">Hız, biçimler ve otomatik indirmeler</string>
+    <string name="verse_advanced_library_subtitle">Sıralama, kategoriler ve güncellemeler</string>
+    <string name="verse_advanced_reader_subtitle">Sayfalar, yön ve okuma rahatlığı</string>
+    <string name="verse_advanced_player_subtitle">Oynatma, altyazı ve hareketler</string>
+    <string name="verse_advanced_tracking_subtitle">İzleme hizmetlerini bağla</string>
+    <string name="verse_advanced_browse_subtitle">Kaynak ve uzantı davranışı</string>
+    <string name="verse_advanced_security_subtitle">Uygulamayı kilitle ve erişimi koru</string>
+    <string name="verse_advanced_advanced_subtitle">Uzmanlar için teknik seçenekler</string>
+
+    
+    <string name="verse_work_airing_in">%1$s içinde yayınlanacak</string>
+    <string name="verse_work_chapter_fallback">Bölüm</string>
+    <string name="verse_work_delete_chapters_count">%1$d bölüm silinsin mi?</string>
+    <string name="verse_work_delete_episodes_count">%1$d bölüm silinsin mi?</string>
+    <string name="verse_work_episode_fallback">Bölüm</string>
+    <string name="verse_work_filter_any">Tümü</string>
+    <string name="verse_work_filter_exclude">Hariç tut</string>
+    <string name="verse_work_filter_include">Dahil et</string>
+    <string name="verse_work_no_extra_info">Bu eser için ek bilgi yok.</string>
+    <string name="verse_work_ratings_unavailable">Bu başlık için puanlar kullanılamıyor.</string>
+    <string name="verse_work_scanlator_hidden">Gizli</string>
+    <string name="verse_work_scanlator_hidden_chapters">Scanlator filtreniz tüm bölümleri gizliyor.</string>
+    <string name="verse_work_scanlator_shown">Gösteriliyor</string>
+    <string name="verse_work_selected_count">%1$d seçildi</string>
+    <string name="verse_work_show_badges">Rozetleri göster</string>
+    <string name="verse_work_show_titles">Başlıkları göster</string>
+    <string name="verse_work_tap_again_remove">Kaldırmak için puanınıza tekrar dokunun.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 kaynak içerik ayarınız tarafından gizleniyor</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d kaynak içerik ayarınız tarafından gizleniyor</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Tümünü göster</string>
+    <string name="verse_work_scanlator_hide_all">Tümünü gizle</string>
+
+    
+    <string name="verse_genre_dementia">Demans</string>
+    <string name="verse_genre_demons">İblisler</string>
+    <string name="verse_genre_game">Oyun</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Tarihi</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Büyü</string>
+    <string name="verse_genre_martial_arts">Dövüş sanatları</string>
+    <string name="verse_genre_military">Askeri</string>
+    <string name="verse_genre_parody">Parodi</string>
+    <string name="verse_genre_police">Polis</string>
+    <string name="verse_genre_samurai">Samuray</string>
+    <string name="verse_genre_school_life">Okul hayatı</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Uzay</string>
+    <string name="verse_genre_super_power">Süper güç</string>
+    <string name="verse_genre_vampire">Vampir</string>
+    <string name="verse_search_genre_by_name">Ada göre arandı</string>
+    <string name="verse_search_genre_chip">Tür: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Kitaplığınızın ve ayarlarınızın bir kopyasını kaydedin veya birini geri yükleyin.</string>
+    <string name="verse_backup_now">Şimdi yedekle</string>
+    <string name="verse_backup_started">Yedekleme başladı</string>
+    <string name="verse_backup_last">Son yedek: %1$s</string>
+    <string name="verse_backup_never">Bu telefonda henüz yedek yok.</string>
+    <string name="verse_advanced_data_subtitle">Yedekleme programı, önbellek ve kitaplık dışa aktarma</string>
+    <string name="verse_downloads_delete_partial">Bazı indirmeler silinemedi. %1$s hâlâ telefonunuzda.</string>
+    <string name="verse_downloads_location_app_folder">Verse uygulama klasörü</string>
+    <string name="verse_library_identify_failed_soft">Tanımlanamadı — yeniden denemek için dokunun</string>
+    <string name="verse_profile_sign_in_unavailable">Oturum açma bu sürümde henüz kullanılamıyor. Diğer her şey hesapsız çalışır.</string>
+    <string name="verse_theme_colors_on">Verse renkleri açık</string>
+    <string name="verse_theme_colors_off">Diğer renkler açık. Verse renklerini kullanmak için Açık, Koyu veya Sistem\'i seçin.</string>
+    <string name="verse_list_candidates_loading">Başlıklarınız yükleniyor…</string>
+    <string name="verse_list_candidates_failed">Başlıklarınız yüklenemedi.</string>
+
+    
+    <string name="verse_sources_all_off">Kaynaklarınız kapalı. Extensions bölümünden tekrar açabilirsiniz.</string>
+    <string name="verse_sources_manage_extensions">Extensions\'ı yönet</string>
+
+    
+    <string name="verse_manual_match_action">Bu başlığı bul</string>
+    <string name="verse_manual_match_explain">Bu başlığı otomatik olarak eşleştiremedik. Doğru olanı seç:</string>
+    <string name="verse_manual_match_none">Bunların hiçbiri</string>
+    <string name="verse_manual_match_no_results">Bu başlık için bir şey bulamadık.</string>
+    <string name="verse_manual_match_failed">Eşleşmeler yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="verse_manual_match_searching">Aranıyor…</string>
+    <string name="verse_work_scanlators_title">Scanlatorlar</string>
+
+    
+    <string name="verse_manual_match_search_hint">Başlığı İngilizce veya romaji yazın</string>
+    <string name="verse_manual_match_search_action">Ara</string>
+
+    
+    <string name="verse_restore_sentence">Bu, seçtiğiniz yedek dosyasından kitaplığınızı, listelerinizi ve ayarlarınızı geri getirir. Bu telefonda şu an olanlar, dosyadakilerle değiştirilecektir.</string>
+    <string name="verse_restore_chosen_file">Seçtiğiniz dosya: %1$s</string>
+    <string name="verse_restore_unnamed_file">Yedek dosyası</string>
+    <string name="verse_restore_checking">Bu dosya denetleniyor…</string>
+    <string name="verse_restore_working">Yedeğiniz geri yükleniyor… Bu biraz sürebilir. Bu ekrandan ayrılabilirsiniz — bittiğinde Verse size haber verir.</string>
+    <string name="verse_restore_done">Kütüphaneniz geri döndü. Ayarlar dosyayla eşleşiyor; içerik ayarınız hariç — geri yükleme onu asla yükseltmez.</string>
+    <string name="verse_restore_failed">Geri yükleme tamamlanmadı. Kitaplığınızı kontrol edin ve tekrar deneyin — veya başka bir yedek dosyası seçin.</string>
+    <string name="verse_restore_invalid_file">Bu dosya Verse yedeği olarak okunamadı. Verse tarafından oluşturulmuş bir yedek dosyası seçip tekrar deneyin.</string>
+    <string name="verse_restore_missing_note">Bu yedekteki bazı şeyler, bu telefonda henüz hazır olmayan kaynaklara veya hesaplara ihtiyaç duyuyor. Yine de geri yükleyebilirsiniz; o bölümler, siz ekleyene kadar açılmayabilir.</string>
+    <string name="verse_restore_pick_other">Farklı bir dosya seçin</string>
+    <string name="verse_downloads_location_loading">Denetleniyor…</string>
+    <string name="verse_library_list_will_show">Bitti\'ye dokunduğunuzda gösterilecek</string>
+    <string name="verse_library_list_keep_hidden">Gizli kalsın</string>
+    <string name="verse_library_removed_count">Kitaplığınızdan %1$d başlık kaldırıldı</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Türü temizle</string>
+    <string name="verse_discover_sources_tier_hidden">İçerik ayarınız kaynaklarınızı gizliyor. Onları burada görmek için ayarı değiştirin.</string>
+    <string name="verse_discover_change_content_setting">İçerik ayarını değiştir</string>
+    <string name="verse_discover_sources_language_hidden">Dil ayarınız kaynaklarınızı gizliyor. Onları burada görmek için Kaynaklar\'da bir dili açın.</string>
+
+    
+    <string name="verse_restore_waiting">Başka bir geri yükleme önce tamamlanıyor. Sizinki kendiliğinden başlayacak. Bu ekrandan ayrılabilirsiniz — Verse sizin için başlatacak.</string>
+    <string name="verse_restore_background">Geri yükleme arka planda hâlâ sürüyor. Ayrılabilirsiniz — bittiğinde kitaplığınız güncellenecek.</string>
+    <string name="verse_library_selected_list_a11y">%1$s listesi seçildi. Ana listenizi göstermek için dokunun.</string>
+    <string name="verse_library_titles_in_list">bu listede %1$s başlık</string>
+    <string name="verse_library_titles_in_list_one">bu listede 1 başlık</string>
+    <string name="verse_library_titles_all_lists">tüm listelerde %1$s başlık</string>
+    <string name="verse_library_titles_all_lists_one">tüm listelerde 1 başlık</string>
+
+    
+    <string name="verse_home_badge_unread">Görebildiğiniz kaynaklarda okunmamış bölümler ve epizotlar: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Kaydediliyor…</string>
+    <string name="verse_manual_match_confirm_failed">Bu eşleşme kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+
+    
+    <string name="verse_download_nothing_new">İndirilecek yeni bir şey yok.</string>
+    <string name="verse_sources_extensions_off">Yüklü kaynaklarınız kapalı. Onları Extensions bölümünden tekrar açın.</string>
+    <string name="verse_sources_only_local">Şimdilik yalnızca yerel dosyalarınız var.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">İçerik ayarınız bu kaynağı gizliyor. Başlıklarını burada görmek için değiştirin.</string>
+    <string name="verse_discover_trending_tier_hidden">İçerik ayarınız popüler başlıkları gizliyor. Onları burada görmek için değiştirin.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Bitti. %1$d kaynak kuruldu. %2$d içerik ayarınız nedeniyle atlandı.</string>
+    <string name="verse_download_done_skipped_failures">%2$d içerik ayarınız nedeniyle atlandı. %1$d kuruldu, %3$d kurulamadı. Aşağıdan tekrar deneyin.</string>
+    <string name="verse_download_stopped_skipped">Durduruldu. %1$d kaynak kuruldu. %2$d içerik ayarınız nedeniyle atlandı.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Şu anda trend olan %1$s başlığı yok.</string>
+    <string name="verse_search_locals_only_tier_hidden">Şu anda yalnızca yerel dosyalarınızda arama yapılabilir. Diğer kaynaklarınız içerik ayarınız tarafından gizleniyor.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">İçerik ayarın bu başlığı gizliyor. Burada hakkında daha fazlasını görmek için ayarı değiştir.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Geri yükleme bitmeden iptal edildi.</string>
+    <string name="verse_restore_foreign_running">Zaten bir geri yükleme çalışıyor. Bittiğinde bu dosyayı geri yükleyebilirsiniz.</string>
+    <string name="verse_library_tier_hidden_count">%1$d başlık içerik ayarınız tarafından gizleniyor</string>
+    <string name="verse_library_tier_hidden_one">1 başlık içerik ayarınız tarafından gizleniyor</string>
+    <string name="verse_library_list_hidden_search">Bu listede eşleşme yok. Eşleşmeleriniz diğer listelerinizde.</string>
+    <string name="verse_library_list_hidden_filter">Tür filtreniz bu listeyi gizliyor.</string>
+    <string name="verse_library_search_type_hidden">Tür filtreniz eşleşmelerinizi gizliyor.</string>
+    <string name="verse_library_see_your_titles">Başlıklarınızı görün</string>
+    <string name="verse_tier_auth_failed">Bu gerçekleşmedi. İçerik ayarınız değişmedi.</string>
+    <string name="verse_profile_avatar_too_large">Bu resim çok büyük. Daha küçük bir resim seçin.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s için daha fazla seçenek</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Gösterilen listelerinizde eşleşme yok. Eşleşmeleriniz gizli listelerinizde.</string>
+    <string name="verse_library_type_hidden_lists">Gösterilen listelerinizde bu türden başlık yok. Başlıklarınız gizli listelerinizde.</string>
+    <string name="verse_library_titles_hidden_lists">Başlıklarınız gizli listelerinizde.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Gizli başlık</string>
+    <string name="verse_list_add_check_failed">Bu başlık şu anda kontrol edilemedi. Bir süre sonra tekrar deneyin.</string>
+    <string name="verse_downloads_delete_still_working">İndirilenler hâlâ siliniyor. Bu biraz zaman alabilir.</string>
+    <string name="verse_downloads_deleting_hide">Gizle</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Yerel dosyalarınızda \"%1$s\" için sonuç yok. Daha fazla aramak için kaynak ekleyin.</string>
+    <string name="verse_work_tier_unchecked">Bu başlık henüz kontrol edilemedi, bu yüzden şimdilik gizli kalıyor. Tekrar deneyin veya görmek için içerik ayarınızı değiştirin.</string>
+    <string name="verse_list_add_hidden_by_tier">Bu başlık içerik ayarınız tarafından gizleniyor, bu yüzden eklenmedi.</string>
+    <string name="verse_download_run_error">Bir şeyler ters gitti, bu yüzden indirme erken durdu. %1$d kaynak kuruldu. Aşağıdan tekrar deneyin.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Şu anda yalnızca yerel dosyalarınızda arama yapılabilir. Kaynaklarınız kapalı.</string>
+    <string name="verse_search_locals_only_language_hidden">Şu anda yalnızca yerel dosyalarınızda arama yapılabilir. Dil ayarınız kaynaklarınızı gizliyor.</string>
+    <string name="verse_work_tier_checking">Bu başlık kontrol ediliyor…</string>
+    <string name="verse_work_tier_unchecked_no_match">Bu başlık henüz kontrol edilemedi, bu yüzden şimdilik gizli kalıyor. Kontrol etmek için doğru başlığı bulun veya görmek için içerik ayarınızı değiştirin.</string>
+    <string name="verse_profile_list_more_title_one">1 başlık daha</string>
+    <string name="verse_profile_list_more_titles">%1$d başlık daha</string>
+    <string name="verse_language_results_count">Diller: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">İçerik ayarınız geri yüklenemedi, bu yüzden olduğu gibi kalıyor. Geri kalan her şey döndü.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 başlık kontrol ediliyor…</string>
+    <string name="verse_profile_list_checking_count">%1$d başlık kontrol ediliyor…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Puanlar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s içinde bulundu — aşağıdaki sonuçlardan açın</string>
 </resources>
