@@ -208,10 +208,8 @@ class VerseListDetailScreenModel(
     private val getAnime: GetAnime = Injekt.get(),
     private val sourcePreferences: eu.kanade.domain.source.service.SourcePreferences =
         Injekt.get(),
-    private val mangaExtensionManager:
-        eu.kanade.tachiyomi.extension.manga.MangaExtensionManager = Injekt.get(),
-    private val animeExtensionManager:
-        eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager = Injekt.get(),
+    private val mangaExtensionManager: eu.kanade.tachiyomi.extension.manga.MangaExtensionManager = Injekt.get(),
+    private val animeExtensionManager: eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager = Injekt.get(),
     private val application: Application = Injekt.get(),
 ) : ScreenModel {
 
@@ -413,15 +411,19 @@ class VerseListDetailScreenModel(
         generationCurrent: () -> Boolean,
         failClosedOnDrift: Boolean = true,
     ): Triple<Boolean?, Boolean, Boolean> {
-        val exactMetadata = (result as?
-            WorkMetadataService.MetadataResult.Success)
+        val exactMetadata = (
+            result as?
+                WorkMetadataService.MetadataResult.Success
+            )
             ?.metadata
             ?.takeIf { it.matchConfidence == 3 }
         val settled = exactMetadata != null ||
             result is WorkMetadataService.MetadataResult.NoMatch
         val drifted = fingerprintAfter != fingerprintBefore
-        if (settled && !drifted &&
-            entrySourceId != null && entryUrl != null &&
+        if (settled &&
+            !drifted &&
+            entrySourceId != null &&
+            entryUrl != null &&
             generationCurrent()
         ) {
             workMetadataService.recordSettledAdultVerdict(
@@ -437,7 +439,8 @@ class VerseListDetailScreenModel(
         // so a corrupt store over-hides until each
         // title's verdict settles again.
         val persistedAdult = if (
-            entrySourceId != null && entryUrl != null &&
+            entrySourceId != null &&
+            entryUrl != null &&
             workMetadataService.persistedAdultVerdict(
                 isAnime = isAnime,
                 entrySourceId = entrySourceId,
@@ -661,8 +664,10 @@ class VerseListDetailScreenModel(
                         // Only exact identity may dress a list item: a
                         // guarded match keeps the honest placeholder
                         // instead of a neighboring work's cover.
-                        val exactMetadata = (result as?
-                            WorkMetadataService.MetadataResult.Success)
+                        val exactMetadata = (
+                            result as?
+                                WorkMetadataService.MetadataResult.Success
+                            )
                             ?.metadata
                             ?.takeIf { it.matchConfidence == 3 }
                         val hidden = if (isAnime) {
@@ -893,8 +898,10 @@ class VerseListDetailScreenModel(
                         // Only exact identity may label a candidate:
                         // a guarded match keeps the plain Manga word
                         // instead of a neighboring work's type.
-                        val exactMetadata = (result as?
-                            WorkMetadataService.MetadataResult.Success)
+                        val exactMetadata = (
+                            result as?
+                                WorkMetadataService.MetadataResult.Success
+                            )
                             ?.metadata
                             ?.takeIf { it.matchConfidence == 3 }
                         val exactType = exactMetadata?.type
@@ -911,7 +918,8 @@ class VerseListDetailScreenModel(
                                         snapshot,
                                         entry.manga.source,
                                         null,
-                                    ) || settledAdultProof
+                                    ) ||
+                                        settledAdultProof
                                     )
                         val candidate = if (
                             verseListMangaHidden(snapshot, entry.manga.source, metadataAdult)
@@ -1001,7 +1009,8 @@ class VerseListDetailScreenModel(
                                         snapshot,
                                         entry.anime.source,
                                         null,
-                                    ) || settledAdultProof
+                                    ) ||
+                                        settledAdultProof
                                     )
                         val candidate = if (
                             verseListAnimeHidden(snapshot, entry.anime.source, metadataAdult)
@@ -1196,6 +1205,7 @@ class VerseListDetailScreenModel(
             var metadataResult: WorkMetadataService.MetadataResult
             var fingerprintBefore: String
             var fingerprintAfter: String
+
             // The entry left the library or cannot be
             // read: uncheckable. No lookup runs on the
             // stale snapshot; the refusal below names
@@ -1242,8 +1252,10 @@ class VerseListDetailScreenModel(
                 }
             }
             val drifted = fingerprintAfter != fingerprintBefore
-            val exactMetadata = (metadataResult as?
-                WorkMetadataService.MetadataResult.Success)
+            val exactMetadata = (
+                metadataResult as?
+                    WorkMetadataService.MetadataResult.Success
+                )
                 ?.metadata
                 ?.takeIf { it.matchConfidence == 3 }
             val confidentAnilistId = if (drifted) null else exactMetadata?.anilistId
@@ -1423,7 +1435,9 @@ class VerseListDetailScreen(
                 // The empty state carries its own Add action; the
                 // bottom bar stays away so the screen keeps exactly
                 // one primary.
-                if (!state.isLoading && !state.hasError && !state.notFound &&
+                if (!state.isLoading &&
+                    !state.hasError &&
+                    !state.notFound &&
                     (state.items.isNotEmpty() || state.checkingCount > 0)
                 ) {
                     Box(
@@ -1448,8 +1462,11 @@ class VerseListDetailScreen(
         ) { paddingValues ->
             when {
                 state.isLoading ||
-                    (state.items.isEmpty() && state.hiddenAdultCount > 0 &&
-                        !state.extensionsReady) -> {
+                    (
+                        state.items.isEmpty() &&
+                            state.hiddenAdultCount > 0 &&
+                            !state.extensionsReady
+                        ) -> {
                     // Pre-init the hidden count spikes against
                     // fail-closed warnings: skeleton, not a
                     // wrong count or a false "list empty".
@@ -2053,9 +2070,11 @@ private fun AddToListDialog(
                         key = { index ->
                             val candidate = candidates[index]
                             "candidate:${candidate.isAnime}:" +
-                                (candidate.entryId?.toString()
-                                    ?: candidate.entryUrl
-                                    ?: candidate.title)
+                                (
+                                    candidate.entryId?.toString()
+                                        ?: candidate.entryUrl
+                                        ?: candidate.title
+                                    )
                         },
                     ) { index ->
                         val candidate = candidates[index]

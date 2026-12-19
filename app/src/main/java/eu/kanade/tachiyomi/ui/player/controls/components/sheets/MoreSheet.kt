@@ -125,7 +125,8 @@ fun MoreSheet(
                     var isSleepTimerDialogShown by remember { mutableStateOf(false) }
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = { isSleepTimerDialogShown = true }) {
+                        onClick = { isSleepTimerDialogShown = true },
+                    ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
@@ -153,7 +154,8 @@ fun MoreSheet(
                     }
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = onEnterFiltersPanel) {
+                        onClick = onEnterFiltersPanel,
+                    ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
@@ -339,9 +341,10 @@ fun TimePickerDialog(
                             TextButton(
                                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                                 onClick = {
-                                onTimeSelect(0)
-                                onDismissRequest()
-                            }) {
+                                    onTimeSelect(0)
+                                    onDismissRequest()
+                                },
+                            ) {
                                 Text(stringResource(AYMR.strings.timer_cancel_timer))
                             }
                         }

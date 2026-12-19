@@ -61,7 +61,8 @@ fun AudioTracksSheet(
                 actions = {
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = onOpenDelayPanel) {
+                        onClick = onOpenDelayPanel,
+                    ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),

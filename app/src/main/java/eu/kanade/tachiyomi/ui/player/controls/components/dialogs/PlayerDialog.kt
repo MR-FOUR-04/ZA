@@ -63,13 +63,15 @@ fun PlayerDialog(
                     ) {
                         TextButton(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = onDismissRequest) {
+                            onClick = onDismissRequest,
+                        ) {
                             Text(stringResource(MR.strings.action_cancel))
                         }
 
                         TextButton(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = onConfirm) {
+                            onClick = onConfirm,
+                        ) {
                             Text(stringResource(MR.strings.action_ok))
                         }
                     }

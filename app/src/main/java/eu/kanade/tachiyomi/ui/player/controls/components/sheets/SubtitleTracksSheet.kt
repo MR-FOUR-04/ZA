@@ -66,7 +66,8 @@ fun SubtitlesSheet(
                 actions = {
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = onOpenSubtitleSettings) {
+                        onClick = onOpenSubtitleSettings,
+                    ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
@@ -77,7 +78,8 @@ fun SubtitlesSheet(
                     }
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = onOpenSubtitleDelay) {
+                        onClick = onOpenSubtitleDelay,
+                    ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),

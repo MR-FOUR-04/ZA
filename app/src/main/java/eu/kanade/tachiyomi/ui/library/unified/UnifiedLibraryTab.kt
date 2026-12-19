@@ -250,7 +250,8 @@ data object UnifiedLibraryTab : Tab {
         val categoryGoneText = stringResource(MR.strings.verse_library_category_gone)
         LaunchedEffect(state.allPages, selectedCategoryKey) {
             val key = selectedCategoryKey
-            if (key != null && state.allPages.isNotEmpty() &&
+            if (key != null &&
+                state.allPages.isNotEmpty() &&
                 state.allPages.none { it.category.key == key }
             ) {
                 selectedCategoryKey = state.allPages.first().category.key
@@ -457,8 +458,11 @@ data object UnifiedLibraryTab : Tab {
                 } else {
                     0
                 }
-                with(headerDensity) { 16.dp.roundToPx() } + fieldPx +
-                    filterRowHeightPx + preStatusHeightPx + chipHeightPx +
+                with(headerDensity) { 16.dp.roundToPx() } +
+                    fieldPx +
+                    filterRowHeightPx +
+                    preStatusHeightPx +
+                    chipHeightPx +
                     failedFloorPx
             } else {
                 0
@@ -738,9 +742,11 @@ data object UnifiedLibraryTab : Tab {
                                 // hoisted above the Scaffold, where
                                 // the selection chrome plan budgets
                                 // against the header's minimum.
-                                val hasStatusRows = (state.hiddenAdultCount > 0 &&
+                                val hasStatusRows = (
+                                    state.hiddenAdultCount > 0 &&
                                         !state.isAllHiddenByTier &&
-                                        state.extensionsReady) ||
+                                        state.extensionsReady
+                                    ) ||
                                     state.identifyingIds.isNotEmpty() ||
                                     state.failedTypeIds.isNotEmpty() ||
                                     state.softFailedTypeIds.isNotEmpty() ||
@@ -1180,8 +1186,10 @@ data object UnifiedLibraryTab : Tab {
                                         // the matching way back.
                                         val pickedKey = selectedCategoryKey
                                         val typeHidPickedList = !searchActive ||
-                                            (pickedKey != null &&
-                                                pickedKey in state.pagesWithSearchMatches)
+                                            (
+                                                pickedKey != null &&
+                                                    pickedKey in state.pagesWithSearchMatches
+                                                )
                                         LibraryTerminalState {
                                             if (typeHidPickedList) {
                                                 LibraryEmptyState(
@@ -1980,7 +1988,8 @@ private fun selectionTopActionsHeightsPx(
     val rowPx = maxOf(
         buttonHeightPx(selectAllText, rowTextAvailPx),
         buttonHeightPx(doneText, rowTextAvailPx),
-    ) + with(density) { 16.dp.roundToPx() }
+    ) +
+        with(density) { 16.dp.roundToPx() }
     val stackedTextAvailPx = with(density) { (barWidth - 56.dp).roundToPx() }
     val stackedPx = buttonHeightPx(selectAllText, stackedTextAvailPx) +
         with(density) { VerseSpacing.sm.roundToPx() } +
@@ -2051,7 +2060,8 @@ private fun selectionBottomHeightsPx(
     val rowColPx = (barPx - padPx * 2) / 4
     val rowPx = padPx * 2 + labels.maxOf { actionHeightPx(it, rowColPx) }
     val gridColPx = (barPx - padPx * 2 - padPx) / 2
-    val gridPx = padPx * 2 +
+    val gridPx = padPx *
+        2 +
         maxOf(actionHeightPx(labels[0], gridColPx), actionHeightPx(labels[1], gridColPx)) +
         padPx +
         maxOf(actionHeightPx(labels[2], gridColPx), actionHeightPx(labels[3], gridColPx))
@@ -2102,7 +2112,8 @@ private fun selectionTopBarSideBySide(
         maxOf(intrinsic(doneText, actionStyle) + chromePx, minButtonPx) +
         with(density) { 4.dp.roundToPx() }
     val availPx = with(density) { barWidth.roundToPx() } -
-        with(density) { 16.dp.roundToPx() } - actionsPx
+        with(density) { 16.dp.roundToPx() } -
+        actionsPx
     val marginPx = with(density) { 8.dp.roundToPx() }
     if (intrinsic(countText, titleStyle) + marginPx > availPx) return false
     if (hiddenText != null && intrinsic(hiddenText, hiddenStyle) + marginPx > availPx) {
@@ -2309,32 +2320,33 @@ private fun LibrarySearchField(
         val density = LocalDensity.current
         val layoutDirection = LocalLayoutDirection.current
         val measurer = rememberTextMeasurer()
-        val showHint = headerMeasured && remember(
-            searchHint,
-            statusReserve,
-            statusFloor,
-            filterHeight,
-            maxWidth,
-            maxHeight,
-            measurer,
-            density.density,
-            density.fontScale,
-            layoutDirection,
-            hintStyle,
-        ) {
-            librarySearchHintVisible(
-                measurer = measurer,
-                density = density,
-                layoutDirection = layoutDirection,
-                hintText = searchHint,
-                hintStyle = hintStyle,
-                statusReserve = statusReserve,
-                statusFloor = statusFloor,
-                filterHeight = filterHeight,
-                width = maxWidth,
-                height = maxHeight,
-            )
-        }
+        val showHint = headerMeasured &&
+            remember(
+                searchHint,
+                statusReserve,
+                statusFloor,
+                filterHeight,
+                maxWidth,
+                maxHeight,
+                measurer,
+                density.density,
+                density.fontScale,
+                layoutDirection,
+                hintStyle,
+            ) {
+                librarySearchHintVisible(
+                    measurer = measurer,
+                    density = density,
+                    layoutDirection = layoutDirection,
+                    hintText = searchHint,
+                    hintStyle = hintStyle,
+                    statusReserve = statusReserve,
+                    statusFloor = statusFloor,
+                    filterHeight = filterHeight,
+                    width = maxWidth,
+                    height = maxHeight,
+                )
+            }
         OutlinedTextField(
             value = query,
             onValueChange = onQueryChange,
@@ -2435,8 +2447,10 @@ private fun librarySearchHintVisible(
     ).size.height
     val fs = density.fontScale
     val fieldPx = with(density) { maxOf(56.dp, (21 * fs + 32).dp).roundToPx() }
-    val searchPx = with(density) { 16.dp.roundToPx() } + fieldPx +
-        with(density) { 4.dp.roundToPx() } + hintHeightPx
+    val searchPx = with(density) { 16.dp.roundToPx() } +
+        fieldPx +
+        with(density) { 4.dp.roundToPx() } +
+        hintHeightPx
     val filterPx = with(density) { filterHeight.roundToPx() }
     val floorPx = with(density) { 48.dp.roundToPx() }
     val heightPx = with(density) { height.roundToPx() }
@@ -3748,7 +3762,7 @@ private fun LibraryFilterSheet(
                     if (sideBySide) {
                         Row(
                             horizontalArrangement =
-                                Arrangement.spacedBy(VerseSpacing.sm),
+                            Arrangement.spacedBy(VerseSpacing.sm),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             VerseSecondaryButton(
@@ -3765,7 +3779,7 @@ private fun LibraryFilterSheet(
                     } else {
                         Column(
                             verticalArrangement =
-                                Arrangement.spacedBy(VerseSpacing.sm),
+                            Arrangement.spacedBy(VerseSpacing.sm),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             VersePrimaryButton(
@@ -3811,10 +3825,21 @@ private fun librarySheetSideBySide(
     val chromePx = with(density) { 48.dp.roundToPx() }
     val availPx = (rowPx - gapPx) / 2 - chromePx
     return librarySheetLabelFits(
-        measurer, density, layoutDirection, cancelText, labelStyle, availPx,
-    ) && librarySheetLabelFits(
-        measurer, density, layoutDirection, doneText, labelStyle, availPx,
-    )
+        measurer,
+        density,
+        layoutDirection,
+        cancelText,
+        labelStyle,
+        availPx,
+    ) &&
+        librarySheetLabelFits(
+            measurer,
+            density,
+            layoutDirection,
+            doneText,
+            labelStyle,
+            availPx,
+        )
 }
 
 /**
@@ -3844,13 +3869,14 @@ private fun librarySheetLabelFits(
     if (layout.lineCount > 3) return false
     return text.split(LIBRARY_SHEET_SEGMENT_REGEX).all { segment ->
         val word = segment.trimEnd()
-        word.isEmpty() || measurer.measure(
-            text = AnnotatedString(word),
-            style = style,
-            softWrap = false,
-            layoutDirection = layoutDirection,
-            density = density,
-        ).size.width <= maxWidthPx
+        word.isEmpty() ||
+            measurer.measure(
+                text = AnnotatedString(word),
+                style = style,
+                softWrap = false,
+                layoutDirection = layoutDirection,
+                density = density,
+            ).size.width <= maxWidthPx
     }
 }
 

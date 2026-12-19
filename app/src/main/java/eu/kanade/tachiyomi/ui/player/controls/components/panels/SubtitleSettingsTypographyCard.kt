@@ -218,18 +218,22 @@ fun SubtitleSettingsTypographyCard(
                 TextButton(
                     colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                     onClick = {
-                    resetTypography(preferences)
-                    isBold = MPVLib.getPropertyBoolean("sub-bold")
-                    isItalic = MPVLib.getPropertyBoolean("sub-italic")
-                    justify =
-                        SubtitleJustification.entries.first { it.value == MPVLib.getPropertyString("sub-justify") }
-                    font = MPVLib.getPropertyString("sub-font")
-                    fontSize = MPVLib.getPropertyInt("sub-font-size")
-                    borderStyle =
-                        SubtitlesBorderStyle.entries.first { it.value == MPVLib.getPropertyString("sub-border-style") }
-                    borderSize = MPVLib.getPropertyInt("sub-border-size")
-                    shadowOffset = MPVLib.getPropertyInt("sub-shadow-offset")
-                }) {
+                        resetTypography(preferences)
+                        isBold = MPVLib.getPropertyBoolean("sub-bold")
+                        isItalic = MPVLib.getPropertyBoolean("sub-italic")
+                        justify =
+                            SubtitleJustification.entries.first { it.value == MPVLib.getPropertyString("sub-justify") }
+                        font = MPVLib.getPropertyString("sub-font")
+                        fontSize = MPVLib.getPropertyInt("sub-font-size")
+                        borderStyle =
+                            SubtitlesBorderStyle.entries.first {
+                                it.value ==
+                                    MPVLib.getPropertyString("sub-border-style")
+                            }
+                        borderSize = MPVLib.getPropertyInt("sub-border-size")
+                        shadowOffset = MPVLib.getPropertyInt("sub-shadow-offset")
+                    },
+                ) {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
                         verticalAlignment = Alignment.CenterVertically,

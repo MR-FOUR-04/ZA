@@ -337,14 +337,16 @@ class MainActivity : BaseActivity() {
                     dismissButton = {
                         TextButton(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = { openInBrowser(RELEASE_URL) }) {
+                            onClick = { openInBrowser(RELEASE_URL) },
+                        ) {
                             Text(text = stringResource(MR.strings.whats_new))
                         }
                     },
                     confirmButton = {
                         TextButton(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = { showChangelog = false }) {
+                            onClick = { showChangelog = false },
+                        ) {
                             Text(text = stringResource(MR.strings.action_ok))
                         }
                     },
@@ -487,7 +489,8 @@ class MainActivity : BaseActivity() {
                     confirmButton = {
                         TextButton(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = { context.openInBrowser(downloadUrl) }) {
+                            onClick = { context.openInBrowser(downloadUrl) },
+                        ) {
                             Text(text = stringResource(MR.strings.verse_update_now))
                         }
                     },
@@ -522,7 +525,8 @@ class MainActivity : BaseActivity() {
                         confirmButton = {
                             TextButton(
                                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                                onClick = { context.openInBrowser(downloadUrl) }) {
+                                onClick = { context.openInBrowser(downloadUrl) },
+                            ) {
                                 Text(text = stringResource(MR.strings.verse_update_now))
                             }
                         },

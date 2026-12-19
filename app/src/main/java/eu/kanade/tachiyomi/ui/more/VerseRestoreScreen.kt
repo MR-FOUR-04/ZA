@@ -482,19 +482,28 @@ private class VerseRestoreScreenModel(
                     // exists, Invalid is the actionable
                     // truth and stops a doomed Retry.
                     phase = when {
-                        results == null && ours == null &&
-                            (state.phase == Phase.Checking ||
-                                state.phase == Phase.Ready ||
-                                (state.phase == Phase.Waiting &&
-                                    !state.queued) ||
-                                (state.phase == Phase.Failed &&
-                                    state.failedWithoutVerdict)) -> Phase.Invalid
+                        results == null &&
+                            ours == null &&
+                            (
+                                state.phase == Phase.Checking ||
+                                    state.phase == Phase.Ready ||
+                                    (
+                                        state.phase == Phase.Waiting &&
+                                            !state.queued
+                                        ) ||
+                                    (
+                                        state.phase == Phase.Failed &&
+                                            state.failedWithoutVerdict
+                                        )
+                                ) -> Phase.Invalid
                         results != null && state.phase == Phase.Checking -> Phase.Ready
                         else -> state.phase
                     },
                     missingNote = results != null &&
-                        (results.missingSources.isNotEmpty() ||
-                            results.missingTrackers.isNotEmpty()),
+                        (
+                            results.missingSources.isNotEmpty() ||
+                                results.missingTrackers.isNotEmpty()
+                            ),
                 )
             }
         }
@@ -510,9 +519,12 @@ private class VerseRestoreScreenModel(
     fun startRestore() {
         val current = state.value
         val phase = current.phase
-        if (phase == Phase.Waiting || phase == Phase.Restoring ||
-            phase == Phase.Background || phase == Phase.Done ||
-            phase == Phase.Checking || phase == Phase.Invalid
+        if (phase == Phase.Waiting ||
+            phase == Phase.Restoring ||
+            phase == Phase.Background ||
+            phase == Phase.Done ||
+            phase == Phase.Checking ||
+            phase == Phase.Invalid
         ) {
             return
         }
@@ -524,7 +536,8 @@ private class VerseRestoreScreenModel(
         // Retry and says the file is being checked until
         // it lands Invalid over this Failed, or valid
         // and the next tap proceeds.
-        if (phase == Phase.Failed && current.failedWithoutVerdict &&
+        if (phase == Phase.Failed &&
+            current.failedWithoutVerdict &&
             !current.checkCompleted
         ) {
             return
