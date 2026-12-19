@@ -1,0 +1,7 @@
+# Critic-cleared init-order sites (Verse crash audit 2026-12-19, critic-E).
+# Format: relative/path/File.kt:LINE propertyName  # justification
+# Matching is by path suffix + property name; LINE is for reviewers.
+# A site may only be added here with an independent critic clearance recorded
+# in the audit papers — never to silence a real flag.
+app/src/main/java/eu/kanade/tachiyomi/data/download/manga/MangaDownloadCache.kt:476 updateDiskCacheJob  # Cleared critic-E: StorageManager.changes is shareIn(Lazily, replay=1) over an UNLIMITED channel with drop(1) upstream; a buffered emission could theoretically land in the construction window, but safety rests on the only post-init field being the nullable Job? updateDiskCacheJob, touched via ?.cancel() (null no-op) — worst case orphans one cache write, no crash.
+app/src/main/java/eu/kanade/tachiyomi/data/download/anime/AnimeDownloadCache.kt:477 updateDiskCacheJob  # Cleared critic-E: anime twin of MangaDownloadCache — same trace: StorageManager.changes is shareIn(Lazily, replay=1) over an UNLIMITED channel with drop(1) upstream; a buffered emission could theoretically land in the construction window, but the only post-init field touched is the nullable Job? via ?.cancel() (null no-op) — worst case orphans one cache write, no crash.
