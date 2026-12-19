@@ -713,6 +713,8 @@
     <string name="pref_reset_viewer_flags_error">Couldn\'t reset reader settings</string>
     <string name="pref_dump_crash_logs">Share crash logs</string>
     <string name="pref_dump_crash_logs_summary">Saves error logs to a file for sharing with the developers</string>
+    <string name="pref_problem_reports">Send problem reports</string>
+    <string name="pref_problem_reports_summary">Automatically send anonymous crash reports to help fix problems. Only technical details are sent (error type, app and device version) — never your library, account, or reading activity</string>
     <string name="label_background_activity">Background activity</string>
     <string name="pref_disable_battery_optimization">Disable battery optimization</string>
     <string name="pref_disable_battery_optimization_summary">Helps with background library updates and backups</string>
@@ -1093,6 +1095,14 @@
     <string name="verse_update_available_message">A new version of Verse is available. Update now to get the latest improvements.</string>
     <string name="verse_update_now">Update now</string>
     <string name="verse_update_later">Later</string>
+    <string name="verse_tamper_title">This copy of Verse may not be genuine</string>
+    <string name="verse_tamper_message">Verse checked itself and found that this copy was changed after it was made. Someone may have copied or modified it. For your safety, get Verse again from the official download page. Updates are turned off in this copy.</string>
+    <string name="verse_tamper_get_official">Get the official Verse</string>
+    <string name="verse_update_blocked_tamper">Updates are turned off because this copy of Verse may not be genuine.</string>
+    <string name="verse_update_check_code">Update safety code: %1$s</string>
+    <string name="verse_update_copy_code">Copy full code</string>
+    <string name="verse_update_verify_failed_title">Update stopped for your safety</string>
+    <string name="verse_update_verify_failed_message">The downloaded update does not match the safety code from Verse, so it was deleted and will not be installed. Please download the update again from the official page.</string>
     <string name="about_verse_title">About Verse</string>
     <string name="browse_clear_filters">Clear filters</string>
     <string name="browse_genre_all">All genres</string>
@@ -1630,4 +1640,9 @@
     <string name="verse_profile_list_checking_count">Checking %1$d titles…</string>
     <string name="verse_work_ratings_load_failed">Ratings could not be loaded. Check your connection and try again.</string>
     <string name="verse_discover_found_in_explore">Found in %1$s — open it from the results below</string>
+    <string name="verse_storage_full_title">Storage is full</string>
+    <string name="verse_storage_full_body">Verse could not open its library because this device is out of storage space. Free up some space, then try again.</string>
+    <string name="verse_storage_full_open_settings">Open storage settings</string>
+    <string name="verse_backup_saved_fallback">Your storage folder is unavailable, so this backup was saved in the app folder instead.</string>
+    <string name="verse_storage_fallback_in_use">Storage folder unavailable — using the app folder for now</string>
 </resources>

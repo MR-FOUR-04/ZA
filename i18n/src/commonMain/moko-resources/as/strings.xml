@@ -1554,4 +1554,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s ত পোৱা গ\'ল — তলৰ ফলাফলৰ পৰা খোলক</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">সমস্যাৰ প্ৰতিবেদন পঠিয়াওক</string>
+    <string name="pref_problem_reports_summary">সমস্যা সমাধানত সহায় কৰিবলৈ বেনামী ক্ৰেছ প্ৰতিবেদন স্বয়ংক্ৰিয়ভাৱে পঠিয়াওক। কেৱল কাৰিকৰী বিৱৰণহে পঠিওৱা হয় (ভুলৰ ধৰণ, এপ আৰু ডিভাইচৰ সংস্কৰণ) — আপোনাৰ লাইব্ৰেৰী, একাউণ্ট বা পঢ়াৰ কাৰ্যকলাপ কেতিয়াও নহয়</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse-ৰ এই প্ৰতিলিপিটো প্ৰকৃত নহ’বও পাৰে</string>
+    <string name="verse_tamper_message">Verse-এ নিজকে পৰীক্ষা কৰি পাইছে যে এই প্ৰতিলিপিটো তৈয়াৰ কৰাৰ পিছত সলনি কৰা হৈছিল। কোনোবাই ইয়াক নকল বা পৰিৱৰ্তন কৰিব পাৰে। আপোনাৰ সুৰক্ষাৰ বাবে, Verse আকৌ চৰকাৰী ডাউনলোড পৃষ্ঠাৰ পৰা লওক। এই প্ৰতিলিপিত আপডেট বন্ধ আছে।</string>
+    <string name="verse_tamper_get_official">চৰকাৰী Verse লওক</string>
+    <string name="verse_update_blocked_tamper">Verse-ৰ এই প্ৰতিলিপিটো প্ৰকৃত নহ’বও পাৰে বাবে আপডেট বন্ধ আছে।</string>
+    <string name="verse_update_check_code">আপডেট সুৰক্ষা ক’ড: %1$s</string>
+    <string name="verse_update_copy_code">সম্পূৰ্ণ ক’ড কপি কৰক</string>
+    <string name="verse_update_verify_failed_title">আপোনাৰ সুৰক্ষাৰ বাবে আপডেট বন্ধ কৰা হ’ল</string>
+    <string name="verse_update_verify_failed_message">ডাউনলোড কৰা আপডেটটো Verse-ৰ সুৰক্ষা ক’ডৰ সৈতে নিমিলে, সেয়েহে ইয়াক মচি পেলোৱা হ’ল আৰু ইনষ্টল কৰা নহ’ব। অনুগ্ৰহ কৰি আপডেটটো চৰকাৰী পৃষ্ঠাৰ পৰা আকৌ ডাউনলোড কৰক।</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">সংৰক্ষণ পূৰ্ণ হৈছে</string>
+    <string name="verse_storage_full_body">এই ডিভাইচত সংৰক্ষণ স্থান শেষ হোৱাৰ বাবে Verse-এ ইয়াৰ পুথিভঁৰাল খুলিব নোৱাৰিলে। কিছু স্থান মুক্ত কৰি পুনৰ চেষ্টা কৰক।</string>
+    <string name="verse_storage_full_open_settings">সংৰক্ষণ ছেটিংছ খোলক</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">আপোনাৰ সংৰক্ষণ ফোল্ডাৰ উপলব্ধ নহয়, সেয়েহে এই বেকআপটো তাৰ পৰিৱৰ্তে এপ ফোল্ডাৰত সংৰক্ষণ কৰা হৈছে।</string>
+    <string name="verse_storage_fallback_in_use">সংৰক্ষণ ফোল্ডাৰ উপলব্ধ নহয় — এতিয়াৰ বাবে এপ ফোল্ডাৰ ব্যৱহাৰ কৰা হৈছে</string>
 </resources>

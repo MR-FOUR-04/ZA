@@ -1532,4 +1532,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">وُجد في %1$s — افتحه من النتائج بالأسفل</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">إرسال تقارير المشاكل</string>
+    <string name="pref_problem_reports_summary">إرسال تقارير أعطال مجهولة الهوية تلقائياً للمساعدة في إصلاح المشاكل. تُرسل التفاصيل التقنية فقط (نوع الخطأ وإصدار التطبيق والجهاز) — لا تُرسل مكتبتك أو حسابك أو نشاط القراءة أبداً</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">قد لا تكون هذه النسخة من Verse أصلية</string>
+    <string name="verse_tamper_message">فحص Verse نفسه ووجد أن هذه النسخة غُيّرت بعد صنعها. ربما نسخها أحدهم أو عدّلها. لسلامتك، احصل على Verse من جديد من صفحة التحميل الرسمية. التحديثات متوقفة في هذه النسخة.</string>
+    <string name="verse_tamper_get_official">احصل على Verse الرسمي</string>
+    <string name="verse_update_blocked_tamper">التحديثات متوقفة لأن هذه النسخة من Verse قد لا تكون أصلية.</string>
+    <string name="verse_update_check_code">رمز أمان التحديث: %1$s</string>
+    <string name="verse_update_copy_code">نسخ الرمز كاملاً</string>
+    <string name="verse_update_verify_failed_title">أُوقف التحديث لسلامتك</string>
+    <string name="verse_update_verify_failed_message">التحديث الذي تم تنزيله لا يطابق رمز الأمان من Verse، لذا حُذف ولن يُثبَّت. يرجى تنزيل التحديث من جديد من الصفحة الرسمية.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">التخزين ممتلئ</string>
+    <string name="verse_storage_full_body">تعذّر على Verse فتح مكتبته لأن مساحة التخزين في هذا الجهاز نفدت. حرّر بعض المساحة ثم حاول مرة أخرى.</string>
+    <string name="verse_storage_full_open_settings">فتح إعدادات التخزين</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">مجلد التخزين غير متاح، لذا حُفظت هذه النسخة الاحتياطية في مجلد التطبيق بدلاً من ذلك.</string>
+    <string name="verse_storage_fallback_in_use">مجلد التخزين غير متاح — يتم استخدام مجلد التطبيق حاليًا</string>
 </resources>
