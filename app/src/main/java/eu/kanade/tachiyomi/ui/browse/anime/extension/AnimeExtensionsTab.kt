@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.ui.browse.anime.extension
 
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -16,6 +17,7 @@ import eu.kanade.presentation.browse.anime.AnimeExtensionScreen
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabContent
 import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import eu.kanade.tachiyomi.ui.browse.anime.extension.details.AnimeExtensionDetailsScreen
 import eu.kanade.tachiyomi.ui.webview.WebViewScreen
@@ -123,6 +125,7 @@ private fun AnimeExtensionUninstallConfirmation(
         },
         confirmButton = {
             TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
                     onClickConfirm()
                     onDismissRequest()
@@ -132,7 +135,9 @@ private fun AnimeExtensionUninstallConfirmation(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },

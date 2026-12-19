@@ -9,25 +9,26 @@ import eu.kanade.domain.base.BasePreferences
 import eu.kanade.domain.extension.anime.interactor.GetAnimeExtensionsByType
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.components.SEARCH_DEBOUNCE_MILLIS
+import eu.kanade.presentation.more.settings.screen.browse.DownloadAllManager
 import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
 import eu.kanade.tachiyomi.extension.InstallStep
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import eu.kanade.tachiyomi.util.system.LocaleHelper
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import mihon.domain.communitystore.StoreTrustMatcher
 import mihon.domain.communitystore.model.CommunityStore
 import mihon.domain.extension.StoreFetchFailure
@@ -47,6 +48,30 @@ class AnimeExtensionsScreenModel(
 ) : StateScreenModel<AnimeExtensionsScreenModel.State>(State()) {
 
     private val currentDownloads = MutableStateFlow<Map<String, InstallStep>>(hashMapOf())
+
+    // Which claim wrote each package's download state, so a
+    // non-owner finishing its wait can never wipe the state
+    // the owner is still driving (and vice versa): removal
+    // only happens for the claim that last wrote the entry.
+    private val downloadStateLock = Any()
+    private val downloadStateClaims = mutableMapOf<String, DownloadAllManager.InstallClaim>()
+
+    // Owner claims taken by this screen, so a user Cancel can
+    // settle the claim directly instead of depending on the
+    // install flow ever emitting again.
+    private val ownerClaims = mutableMapOf<String, DownloadAllManager.InstallClaim>()
+
+    // The owner claim's last emitted step per package. A user
+    // Cancel can settle the claim before the installed-
+    // extensions flow reflects an Installed step that already
+    // emitted; the cancel path consults this so a landed
+    // package is never settled as not installed.
+    private val lastOwnerSteps = mutableMapOf<String, InstallStep>()
+
+    // Packages the user cancelled from this screen whose owner
+    // collect has not settled yet: their settle records no
+    // failure, whichever path releases the claim first.
+    private val userCancelledPkgs = mutableSetOf<String>()
 
     init {
         val context = Injekt.get<Application>()
@@ -125,7 +150,9 @@ class AnimeExtensionsScreenModel(
 
                 val languagesWithExtensions = _available
                     .filter(queryFilter(searchQuery))
-                    .groupBy { it.lang }
+                    // Group by the normalized code so "en " and "en"
+                    // share one section instead of two "English" rows.
+                    .groupBy { it.lang.trim().lowercase() }
                     .toSortedMap(LocaleHelper.comparator)
                     .map { (lang, exts) ->
                         AnimeExtensionUiModel.Header.Text(
@@ -184,34 +211,313 @@ class AnimeExtensionsScreenModel(
     }
 
     fun installExtension(extension: AnimeExtension.Available) {
-        screenModelScope.launchIO {
-            extensionManager.installExtension(extension).collectToInstallUpdate(extension)
-        }
+        installClaimed(extension) { extensionManager.installExtension(extension) }
     }
 
     fun updateExtension(extension: AnimeExtension.Installed) {
+        installClaimed(extension) { extensionManager.updateExtension(extension) }
+    }
+
+    /**
+     * Runs one install or update through the sources room's claim
+     * mechanism, so a management-screen install can never run in
+     * parallel with a download-all (or store) install of the same
+     * package. The claim is taken synchronously; a non-owner shows
+     * the in-flight state and awaits the owner's real outcome.
+     */
+    private fun installClaimed(
+        extension: AnimeExtension,
+        install: () -> Flow<InstallStep>,
+    ) {
+        val claim = DownloadAllManager.claimManagementInstall(extension.pkgName)
+        if (claim.owner) {
+            synchronized(downloadStateLock) {
+                ownerClaims[extension.pkgName] = claim
+                lastOwnerSteps.remove(extension.pkgName)
+                // A fresh install starts clean: a cancel mark
+                // left by an earlier settle must not mute this
+                // install's failure recording.
+                userCancelledPkgs.remove(extension.pkgName)
+            }
+            // Show Installing (with its Cancel) from the
+            // claim instant, before the baseline await:
+            // the owner otherwise writes state only on the
+            // install flow's first step, leaving the row on
+            // Install through the whole baseline window.
+            // Every exit clears or replaces this state as
+            // before — the owner finally and the cancel
+            // settle remove it under the claim identity
+            // guard, and the first collected step replaces
+            // it — so no state leaks past a settle.
+            addDownloadState(extension, InstallStep.Installing, claim)
+        }
         screenModelScope.launchIO {
-            extensionManager.updateExtension(extension).collectToInstallUpdate(extension)
+            if (!claim.owner) {
+                addDownloadState(extension, InstallStep.Installing, claim)
+                try {
+                    // Bounded wait: an owner that never settles
+                    // must not leave this row installing forever.
+                    withTimeoutOrNull(DownloadAllManager.INSTALL_TIMEOUT_MS) {
+                        claim.deferred.await()
+                    }
+                } finally {
+                    synchronized(downloadStateLock) {
+                        userCancelledPkgs.remove(extension.pkgName)
+                    }
+                    removeDownloadState(extension, claim)
+                }
+                return@launchIO
+            }
+            var success = false
+            var cancelled = false
+            try {
+                // The claim's witness baseline is read on IO
+                // at claim time (never on the tap's main
+                // thread); dispatch only after it lands, so
+                // it always predates any landing. A failed
+                // (or hung, bounded as failed) read
+                // dispatches nothing: its witnesses prove
+                // nothing, so the finally settles Error and
+                // releases the claim. A Cancel tapped in the
+                // baseline window is re-checked after the
+                // await: every Cancel path notes it
+                // synchronously (this screen's set, and the
+                // manager's note for a sources-room row
+                // Cancel), while the installer's own cancel
+                // has nothing to reach before dispatch —
+                // without the re-check the install would
+                // dispatch and land against the explicit
+                // Cancel. A claim the cancel path already
+                // settled (its deferred completed) likewise
+                // dispatches nothing. An explicit cancel
+                // outranks a failed baseline: the finally
+                // settles Cancelled with no failure mark.
+                var dispatch = !isClaimCancelled(extension.pkgName, claim)
+                if (dispatch) {
+                    val baseline = claim.awaitBaseline()
+                    dispatch = baseline !is DownloadAllManager.BaselineRead.Failed &&
+                        !isClaimCancelled(extension.pkgName, claim)
+                }
+                if (dispatch) {
+                    // Bounded collect, mirroring the bulk runner: a
+                    // silent installer (or a cancel that emits no
+                    // terminal step) settles as failed within the
+                    // timeout instead of wedging the claim forever.
+                    val finished = withTimeoutOrNull(DownloadAllManager.INSTALL_TIMEOUT_MS) {
+                        install().collect { installStep ->
+                            addDownloadState(extension, installStep, claim)
+                            if (installStep == InstallStep.Installed) success = true
+                        }
+                        true
+                    }
+                    // A timed-out collect may still have landed
+                    // (a LEGACY prompt tapped late, a watchdog
+                    // settle landing the package at the same
+                    // bound): poll the version-aware landed
+                    // witness briefly before settling as failed
+                    // — witnessing only at the timeout instant
+                    // would count a package landing a moment
+                    // later as failed, and a failed update's old
+                    // version is still installed and must not
+                    // count as landed.
+                    if (finished == null) {
+                        success = DownloadAllManager.awaitLandedSinceClaim(
+                            extension.pkgName,
+                            claim,
+                        )
+                    }
+                }
+            } catch (e: CancellationException) {
+                cancelled = true
+                throw e
+            } catch (_: Exception) {
+                success = false
+            } finally {
+                val userCancelled = synchronized(downloadStateLock) {
+                    if (ownerClaims[extension.pkgName] === claim) {
+                        ownerClaims.remove(extension.pkgName)
+                        lastOwnerSteps.remove(extension.pkgName)
+                        userCancelledPkgs.remove(extension.pkgName)
+                    } else {
+                        // Superseded by a newer claim: this
+                        // claim was already settled (the
+                        // cancel path released it), so leave
+                        // the newer claim's registration,
+                        // last step, and cancel mark
+                        // untouched; this finally's release
+                        // below is a no-op either way.
+                        true
+                    }
+                }
+                removeDownloadState(extension, claim)
+                // Idempotent in the manager: if the cancel path
+                // already settled this claim, this is a no-op.
+                DownloadAllManager.releaseManagementInstall(
+                    extension.pkgName,
+                    claim,
+                    success = success,
+                    recordFailure = !cancelled && !userCancelled,
+                )
+            }
         }
     }
 
     fun cancelInstallUpdateExtension(extension: AnimeExtension) {
+        val ownerClaim = synchronized(downloadStateLock) {
+            userCancelledPkgs += extension.pkgName
+            ownerClaims[extension.pkgName]
+        }
+        // A bulk run may own this install instead: note the
+        // cancel there too, so its settle records no failure
+        // and its summary counts the package neither
+        // installed nor failed.
+        DownloadAllManager.noteInstallCancelled(extension.pkgName)
         extensionManager.cancelInstallUpdateExtension(extension)
+        // A claim still in its baseline window cannot have
+        // dispatched (every owner awaits the baseline and
+        // re-checks the note above), so settle it at once
+        // instead of holding the row Installing for a hung
+        // read's full bound — for a bulk/store/manual owner
+        // exactly as for this screen's own claim below. The
+        // installer cancel above already issued while the
+        // claim held the package, so it cannot reach a
+        // fresher claim this release lets start.
+        DownloadAllManager.releaseClaimIfBaselinePending(extension.pkgName)
+        // Settle our own claim right away: cancelling removes
+        // the download but the install flow may never emit
+        // again, and the claim must not wait on it. Awaiters
+        // (a bulk run on the same package) wake with the real
+        // outcome — installed only if it actually landed.
+        // The witness reads parse private extension archives,
+        // so the settle runs on IO, never on this tap's main
+        // thread; the cancel marks above are already noted
+        // synchronously, and release is first-release-wins,
+        // so the owner's own finally racing this settle
+        // records the same no-failure outcome.
+        if (ownerClaim != null) {
+            screenModelScope.launchIO {
+                settleCancelledClaim(extension, ownerClaim)
+            }
+        }
     }
 
-    private fun addDownloadState(extension: AnimeExtension, installStep: InstallStep) {
-        currentDownloads.update { it + Pair(extension.pkgName, installStep) }
+    /**
+     * Whether [claim]'s install was cancelled before
+     * dispatch: this screen's Cancel set, the manager's
+     * note (a sources-room row Cancel reaches the claim
+     * only there), or the cancel path having already
+     * settled the claim.
+     */
+    private fun isClaimCancelled(
+        pkgName: String,
+        claim: DownloadAllManager.InstallClaim,
+    ): Boolean {
+        val local = synchronized(downloadStateLock) { pkgName in userCancelledPkgs }
+        return local ||
+            DownloadAllManager.isInstallUserCancelled(pkgName) ||
+            claim.deferred.isCompleted
     }
 
-    private fun removeDownloadState(extension: AnimeExtension) {
-        currentDownloads.update { it - extension.pkgName }
+    private suspend fun settleCancelledClaim(
+        extension: AnimeExtension,
+        ownerClaim: DownloadAllManager.InstallClaim,
+    ) {
+        // A baseline still pending proves the owner never
+        // dispatched: it collects the install only after
+        // the baseline lands, and the cancel notes were
+        // recorded synchronously before this settle
+        // launched, so its post-baseline re-check (this
+        // screen's cancel set, the manager's note, the
+        // completed deferred) bars dispatch even if the
+        // read lands now. Nothing can have landed from
+        // this claim and every witness below would answer
+        // false against the pending read, so release at
+        // once instead of holding the row "Installing"
+        // for a hung read's full bound. A ready baseline
+        // keeps the witnessed settle: dispatch may have
+        // happened, and only the witnesses can tell.
+        if (!ownerClaim.baselineReady) {
+            DownloadAllManager.releaseManagementInstall(
+                extension.pkgName,
+                ownerClaim,
+                success = false,
+                recordFailure = false,
+            )
+            removeDownloadState(extension, ownerClaim)
+            return
+        }
+        // The baseline predates dispatch (the owner awaited
+        // it before collecting); awaiting orders a cancel
+        // tapped in the claim's first instants, when
+        // nothing can have landed yet. The read is ready
+        // here, so the await returns at once; a failed
+        // read proves nothing: the witnesses below all
+        // answer false against it.
+        ownerClaim.awaitBaseline()
+        // First release wins, so this settle must see the
+        // owner's last emitted step as well as the installed
+        // flow: a cancel tapped in the Installed instant
+        // settles as installed even while the flow lags.
+        val lastStep = synchronized(downloadStateLock) {
+            lastOwnerSteps[extension.pkgName]
+        }
+        // Synchronous witnesses too: an Installed step may
+        // have emitted without this screen collecting it
+        // yet, and the installed flow can lag the package
+        // actually landing. Presence witnesses are
+        // version-aware against the claim baseline: a
+        // cancelled update's old version never proves the
+        // update landed.
+        val installed = lastStep == InstallStep.Installed ||
+            extensionManager.installedExtensionsFlow.value
+                .any {
+                    it.pkgName == extension.pkgName &&
+                        ownerClaim.landedVersionProves(it.versionCode)
+                } ||
+            DownloadAllManager.landedSinceClaim(extension.pkgName, ownerClaim)
+        DownloadAllManager.releaseManagementInstall(
+            extension.pkgName,
+            ownerClaim,
+            success = installed,
+            recordFailure = false,
+        )
+        removeDownloadState(extension, ownerClaim)
     }
 
-    private suspend fun Flow<InstallStep>.collectToInstallUpdate(extension: AnimeExtension) =
-        this
-            .onEach { installStep -> addDownloadState(extension, installStep) }
-            .onCompletion { removeDownloadState(extension) }
-            .collect()
+    private fun addDownloadState(
+        extension: AnimeExtension,
+        installStep: InstallStep,
+        claim: DownloadAllManager.InstallClaim,
+    ) {
+        synchronized(downloadStateLock) {
+            // Token-aware: a non-owner's generic Installing
+            // never overwrites the owner's live step (e.g.
+            // Downloading) for the same package. When no owner
+            // state is present on this screen — the owner is a
+            // bulk run elsewhere — the non-owner's Installing
+            // is the row's only state and is written as before.
+            val existing = downloadStateClaims[extension.pkgName]
+            if (!claim.owner && existing != null && existing !== claim && existing.owner) {
+                return@synchronized
+            }
+            downloadStateClaims[extension.pkgName] = claim
+            if (claim.owner) lastOwnerSteps[extension.pkgName] = installStep
+            currentDownloads.update { it + Pair(extension.pkgName, installStep) }
+        }
+    }
+
+    /** Removes the state only if [claim] is the one that wrote it. */
+    private fun removeDownloadState(
+        extension: AnimeExtension,
+        claim: DownloadAllManager.InstallClaim,
+    ) {
+        synchronized(downloadStateLock) {
+            if (downloadStateClaims[extension.pkgName] === claim) {
+                downloadStateClaims.remove(extension.pkgName)
+                currentDownloads.update { it - extension.pkgName }
+            }
+        }
+    }
 
     fun uninstallExtension(extension: AnimeExtension) {
         extensionManager.uninstallExtension(extension)

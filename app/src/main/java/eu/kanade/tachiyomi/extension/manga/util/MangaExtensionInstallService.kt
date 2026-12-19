@@ -8,6 +8,9 @@ import android.os.IBinder
 import eu.kanade.domain.base.BasePreferences
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.notification.Notifications
+import eu.kanade.tachiyomi.extension.InstallStep
+import eu.kanade.tachiyomi.extension.InstallTierGate
+import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.extension.manga.installer.InstallerManga
 import eu.kanade.tachiyomi.extension.manga.installer.PackageInstallerInstallerManga
 import eu.kanade.tachiyomi.extension.manga.installer.ShizukuInstallerManga
@@ -18,6 +21,8 @@ import logcat.LogPriority
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
+import uy.kohesive.injekt.Injekt
+import uy.kohesive.injekt.api.get
 
 class MangaExtensionInstallService : Service() {
 
@@ -42,6 +47,10 @@ class MangaExtensionInstallService : Service() {
             EXTRA_INSTALLER,
         )
         if (uri == null || id == null || installerUsed == null) {
+            // No entry will ever settle this install: settle
+            // the flow (and with it the tier gate entry marked
+            // at dispatch) instead of leaving both hanging.
+            settleDeadStart(intent, id)
             stopSelf()
             return START_NOT_STICKY
         }
@@ -54,12 +63,13 @@ class MangaExtensionInstallService : Service() {
                 BasePreferences.ExtensionInstaller.SHIZUKU -> ShizukuInstallerManga(this)
                 else -> {
                     logcat(LogPriority.ERROR) { "Not implemented for installer $installerUsed" }
+                    settleDeadStart(intent, id)
                     stopSelf()
                     return START_NOT_STICKY
                 }
             }
         }
-        installer!!.addToQueue(id, uri)
+        installer!!.addToQueue(id, uri, intent?.getStringExtra(EXTRA_PKG_NAME))
         return START_NOT_STICKY
     }
 
@@ -70,19 +80,32 @@ class MangaExtensionInstallService : Service() {
 
     override fun onBind(i: Intent?): IBinder? = null
 
+    private fun settleDeadStart(intent: Intent?, id: Long?) {
+        if (id != null) {
+            Injekt.get<MangaExtensionManager>().updateInstallStep(id, InstallStep.Error)
+        } else {
+            intent?.getStringExtra(EXTRA_PKG_NAME)?.let {
+                InstallTierGate.onInstallerEntrySettled(it)
+            }
+        }
+    }
+
     companion object {
         private const val EXTRA_INSTALLER = "EXTRA_INSTALLER"
+        private const val EXTRA_PKG_NAME = "EXTRA_PKG_NAME"
 
         fun getIntent(
             context: Context,
             downloadId: Long,
             uri: Uri,
             installer: BasePreferences.ExtensionInstaller,
+            pkgName: String? = null,
         ): Intent {
             return Intent(context, MangaExtensionInstallService::class.java)
                 .setDataAndType(uri, MangaExtensionInstaller.APK_MIME)
                 .putExtra(EXTRA_DOWNLOAD_ID, downloadId)
                 .putExtra(EXTRA_INSTALLER, installer)
+                .putExtra(EXTRA_PKG_NAME, pkgName)
         }
     }
 }

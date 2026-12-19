@@ -15,7 +15,6 @@ import eu.kanade.tachiyomi.source.MangaSource
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.SourceFactory
 import eu.kanade.tachiyomi.util.lang.Hash
-import eu.kanade.tachiyomi.util.storage.copyAndSetReadOnlyTo
 import eu.kanade.tachiyomi.util.system.ChildFirstPathClassLoader
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -71,7 +70,11 @@ internal object MangaExtensionLoader {
 
     private fun getPrivateExtensionDir(context: Context) = File(context.filesDir, "exts")
 
-    fun installPrivateExtensionFile(context: Context, file: File): Boolean {
+    fun installPrivateExtensionFile(
+        context: Context,
+        file: File,
+        isCancelled: () -> Boolean = { false },
+    ): Boolean {
         val extension = context.packageManager.getPackageArchiveInfo(
             file.absolutePath,
             PACKAGE_FLAGS,
@@ -96,7 +99,16 @@ internal object MangaExtensionLoader {
                 return false
             }
 
-            if (!extensionSignatures.containsAll(getSignatures(currentExtension)!!)) {
+            // Fail closed: an installed extension whose
+            // signatures cannot be read can never verify a
+            // match, so the update is refused, never crashed on.
+            val currentSignatures = getSignatures(currentExtension)
+            if (currentSignatures.isNullOrEmpty()) {
+                logcat(LogPriority.ERROR) { "Installed extension signatures are unreadable." }
+                return false
+            }
+
+            if (!extensionSignatures.containsAll(currentSignatures)) {
                 logcat(LogPriority.ERROR) { "Installed extension signature is not matched." }
                 return false
             }
@@ -107,8 +119,41 @@ internal object MangaExtensionLoader {
             "${extension.packageName}.$PRIVATE_EXTENSION_EXTENSION",
         )
         return try {
+            // Cancel checks bracket the final move: before
+            // it starts, between copy chunks, and before
+            // the added/replaced notification — a cancelled
+            // install leaves no partial target behind.
+            if (isCancelled()) return false
             target.delete()
-            file.copyAndSetReadOnlyTo(target, overwrite = true)
+            target.parentFile?.mkdirs()
+            val copied = file.inputStream().use { input ->
+                target.outputStream().use { output ->
+                    // Same read-only marking as
+                    // copyAndSetReadOnlyTo: after the
+                    // stream opens, before the bytes land.
+                    target.setReadOnly()
+                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                    var cancelled = false
+                    while (true) {
+                        if (isCancelled()) {
+                            cancelled = true
+                            break
+                        }
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        output.write(buffer, 0, read)
+                    }
+                    !cancelled
+                }
+            }
+            if (!copied || isCancelled()) {
+                target.delete()
+                return false
+            }
+            // Accepted residual: a cancel landing after
+            // this final check (the file fully copied)
+            // still installs — honest accounting, the same
+            // accepted class as the commit-exec residual.
             if (currentExtension != null) {
                 MangaExtensionInstallReceiver.notifyReplaced(context, extension.packageName)
             } else {
@@ -159,7 +204,7 @@ internal object MangaExtensionLoader {
 
                 val path = it.absolutePath
                 pkgManager.getPackageArchiveInfo(path, PACKAGE_FLAGS)
-                    ?.apply { applicationInfo!!.fixBasePaths(path) }
+                    ?.apply { applicationInfo?.fixBasePaths(path) }
             }
             ?.filter { isPackageAnExtension(it) }
             ?.map { MangaExtensionInfo(packageInfo = it, isShared = false) }
@@ -216,7 +261,7 @@ internal object MangaExtensionLoader {
             )
                 ?.takeIf { isPackageAnExtension(it) }
                 ?.let {
-                    it.applicationInfo!!.fixBasePaths(privateExtensionFile.absolutePath)
+                    it.applicationInfo?.fixBasePaths(privateExtensionFile.absolutePath)
                     MangaExtensionInfo(
                         packageInfo = it,
                         isShared = false,
@@ -251,10 +296,28 @@ internal object MangaExtensionLoader {
     private suspend fun loadMangaExtension(context: Context, extensionInfo: MangaExtensionInfo): MangaLoadResult {
         val pkgManager = context.packageManager
         val pkgInfo = extensionInfo.packageInfo
-        val appInfo = pkgInfo.applicationInfo!!
         val pkgName = pkgInfo.packageName
+        val appInfo = pkgInfo.applicationInfo ?: run {
+            logcat(LogPriority.WARN) { "Extension $pkgName has no application info" }
+            return MangaLoadResult.Error
+        }
 
-        val extName = appInfo.metaData?.getString(METADATA_NAME)
+        // A package without metadata, or without a declared source
+        // class, can never load. Reject it here, before any
+        // metadata dereference, so one malformed extension fails
+        // as a load error instead of crashing the whole load.
+        val metaData = appInfo.metaData
+        if (metaData == null) {
+            logcat(LogPriority.WARN) { "Extension $pkgName has no metadata" }
+            return MangaLoadResult.Error
+        }
+        val sourceClasses = metaData.getString(METADATA_SOURCE_CLASS)
+        if (sourceClasses.isNullOrBlank()) {
+            logcat(LogPriority.WARN) { "Extension $pkgName declares no source class" }
+            return MangaLoadResult.Error
+        }
+
+        val extName = metaData.getString(METADATA_NAME)
             ?: pkgManager.getApplicationLabel(appInfo).toString().substringAfter(
                 "Tachiyomi: ",
             )
@@ -268,7 +331,7 @@ internal object MangaExtensionLoader {
 
         // Validate lib version: tachiyomix metadata (lib 1.6+) first, then
         // the legacy versionName-derived value for 1.4/1.5 extensions.
-        val libVersion = appInfo.metaData?.getFloat(METADATA_EXTENSION_LIB)
+        val libVersion = metaData.getFloat(METADATA_EXTENSION_LIB)
             ?.takeUnless { it == 0.0f }
             ?.toString()
             ?.toDouble()
@@ -311,7 +374,7 @@ internal object MangaExtensionLoader {
             return MangaLoadResult.Error
         }
 
-        val sources = appInfo.metaData.getString(METADATA_SOURCE_CLASS)!!
+        val sources = sourceClasses
             .split(";")
             .map {
                 val sourceClass = it.trim()
@@ -356,8 +419,13 @@ internal object MangaExtensionLoader {
                 }
             }
 
+        // Trimmed and lowercased before the legacy mapping
+        // and the distinct count: sources shipping "en"
+        // and "en " are one language, not two — counting
+        // them raw labelled the extension "all". A
+        // genuinely multi-language set still reads "all".
         val langs = sources
-            .map { legacyLangOf(it.language) }
+            .map { legacyLangOf(it.language.trim().lowercase()) }
             .toSet()
         val lang = when (langs.size) {
             0 -> ""
@@ -374,7 +442,7 @@ internal object MangaExtensionLoader {
             lang = lang,
             contentWarning = contentWarning,
             sources = sources,
-            pkgFactory = appInfo.metaData.getString(METADATA_SOURCE_FACTORY),
+            pkgFactory = metaData.getString(METADATA_SOURCE_FACTORY),
             icon = appInfo.loadIcon(pkgManager),
             isShared = extensionInfo.isShared,
             store = store,
@@ -384,17 +452,30 @@ internal object MangaExtensionLoader {
 
     /**
      * Content warning from APK metadata: `tachiyomix.contentWarning`
-     * (1 MIXED / 2 NSFW) when present, else the legacy
-     * `tachiyomi.extension.nsfw` flag (1 NSFW). The two mappings differ;
-     * see [MangaContentWarning].
+     * (1 MIXED / 2 NSFW) and the legacy `tachiyomi.extension.nsfw`
+     * flag (1 NSFW). The two mappings differ; see
+     * [MangaContentWarning]. When both keys are present the more
+     * severe signal wins — the same fail-closed OR the anime
+     * loader applies — so a legacy NSFW flag is never talked down
+     * by a milder content-warning value.
      */
     private fun contentWarning(appInfo: ApplicationInfo): MangaContentWarning {
-        val metaData = appInfo.metaData ?: return MangaContentWarning.SAFE
-        return if (metaData.containsKey(METADATA_CONTENT_WARNING)) {
+        // Fail closed: an APK that declares no content warning at
+        // all is treated as NSFW, never assumed safe.
+        val metaData = appInfo.metaData ?: return MangaContentWarning.NSFW
+        val fromContentWarning = if (metaData.containsKey(METADATA_CONTENT_WARNING)) {
             MangaContentWarning.fromApkMetadata(metaData.getInt(METADATA_CONTENT_WARNING))
         } else {
-            MangaContentWarning.fromLegacyNsfw(metaData.getInt(METADATA_NSFW))
+            null
         }
+        val fromLegacyNsfw = if (metaData.containsKey(METADATA_NSFW)) {
+            MangaContentWarning.fromLegacyNsfw(metaData.getInt(METADATA_NSFW))
+        } else {
+            null
+        }
+        // Enum order is severity order (SAFE < MIXED < NSFW).
+        return listOfNotNull(fromContentWarning, fromLegacyNsfw)
+            .maxByOrNull { it.ordinal } ?: MangaContentWarning.NSFW
     }
 
     /**
@@ -404,14 +485,11 @@ internal object MangaExtensionLoader {
      * @param private extension installed to data directory
      */
     private fun selectExtensionPackage(shared: MangaExtensionInfo?, private: MangaExtensionInfo?): MangaExtensionInfo? {
-        when {
-            private == null && shared != null -> return shared
-            shared == null && private != null -> return private
-            shared == null && private == null -> return null
-        }
+        if (shared == null) return private
+        if (private == null) return shared
 
-        return if (PackageInfoCompat.getLongVersionCode(shared!!.packageInfo) >=
-            PackageInfoCompat.getLongVersionCode(private!!.packageInfo)
+        return if (PackageInfoCompat.getLongVersionCode(shared.packageInfo) >=
+            PackageInfoCompat.getLongVersionCode(private.packageInfo)
         ) {
             shared
         } else {
@@ -436,7 +514,10 @@ internal object MangaExtensionLoader {
      */
     private fun getSignatures(pkgInfo: PackageInfo): List<String>? {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            val signingInfo = pkgInfo.signingInfo!!
+            // A package whose signing info is absent reads as
+            // unsigned: callers fail closed on null (load error,
+            // refused update) instead of crashing here.
+            val signingInfo = pkgInfo.signingInfo ?: return null
             if (signingInfo.hasMultipleSigners()) {
                 signingInfo.apkContentsSigners
             } else {

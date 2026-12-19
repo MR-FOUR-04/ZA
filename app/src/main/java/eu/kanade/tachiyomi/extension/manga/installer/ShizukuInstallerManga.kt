@@ -6,10 +6,12 @@ import android.os.Process
 import eu.kanade.tachiyomi.extension.InstallStep
 import eu.kanade.tachiyomi.util.system.getUriSize
 import eu.kanade.tachiyomi.util.system.toast
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import logcat.LogPriority
 import rikka.shizuku.Shizuku
@@ -17,10 +19,26 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
 import java.io.BufferedReader
 import java.io.InputStream
+import java.util.Collections
 
 class ShizukuInstallerManga(private val service: Service) : InstallerManga(service) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    // Active entries the user (or a tier lowering) cancelled:
+    // the shell session cannot be recalled mid-exec, so the
+    // entry checks this flag after each exec and abandons
+    // its session before the commit instead of landing.
+    private val cancelledDownloads = Collections.synchronizedSet(mutableSetOf<Long>())
+
+    // The active entry's shell session, for the watchdog:
+    // processEntry's session id is a coroutine local, so the
+    // watchdog needs it here to abandon a wedged session.
+    // Keyed by entry identity: a stale entry's late create
+    // return or finally must never overwrite or clear the
+    // next entry's session.
+    @Volatile
+    private var activeSession: Pair<Entry, String>? = null
 
     private val shizukuDeadListener = Shizuku.OnBinderDeadListener {
         logcat { "Shizuku was killed prematurely" }
@@ -48,17 +66,105 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
         scope.launch {
             var sessionId: String? = null
             try {
+                // Active-entry re-check first: a cancel (or
+                // the watchdog) may have settled this entry
+                // after checkQueue activated it but before
+                // this coroutine ran — its terminal step is
+                // already emitted, so install nothing and
+                // settle nothing again.
+                if (getActiveEntry() != entry) {
+                    return@launch
+                }
+                // The watchdog baseline is read on IO at
+                // queue time; await it before any step
+                // that could land the package, keeping it
+                // strictly pre-install. A failed or wedged
+                // read settles Error without installing, so
+                // the queue never wedges on it.
+                if (!awaitBaseline(entry)) {
+                    continueQueue(InstallStep.Error, entry)
+                    return@launch
+                }
+                // The watchdog may have settled this entry
+                // while the baseline read ran: install
+                // nothing for an entry no longer active.
+                if (getActiveEntry() != entry) {
+                    return@launch
+                }
+                // Tier gate before any session exists: a lowering
+                // that landed while this entry waited (or while
+                // its download ran) aborts it before a byte is
+                // written, since queue cancellation cannot stop
+                // an active Shizuku install.
+                if (!tierPermitted(entry) || entry.downloadId in cancelledDownloads) {
+                    continueQueue(InstallStep.Idle, entry)
+                    return@launch
+                }
                 val size = service.getUriSize(entry.uri) ?: throw IllegalStateException()
                 service.contentResolver.openInputStream(entry.uri)!!.use {
                     val userId = Process.myUserHandle().hashCode()
                     val createCommand = "pm install-create --user $userId -r -i ${service.packageName} -S $size"
                     val createResult = exec(createCommand)
+                    // exec blocks in waitFor, which coroutine
+                    // cancellation cannot interrupt: re-check
+                    // after each exec so a destroyed service
+                    // abandons its session instead of committing.
+                    ensureActive()
                     sessionId = SESSION_ID_REGEX.find(createResult.out)?.value
                         ?: throw RuntimeException("Failed to create install session")
+                    // Publish the session only while this entry
+                    // is still the active one: a create exec
+                    // that wedged past the watchdog returns
+                    // after the entry settled and the next entry
+                    // started, and must not overwrite its
+                    // session. The cancelled flag (set by the
+                    // watchdog before it looks for a session)
+                    // abandons this session here, before any
+                    // write or commit can land it.
+                    if (getActiveEntry() == entry) {
+                        activeSession = entry to sessionId
+                    }
+                    // Before the write: a cancel that settled
+                    // this entry during the create exec
+                    // abandons the fresh session here — the
+                    // entry is already settled, so nothing is
+                    // emitted again.
+                    if (getActiveEntry() != entry) {
+                        exec("pm install-abandon $sessionId")
+                        return@launch
+                    }
+                    if (!tierPermitted(entry) || entry.downloadId in cancelledDownloads) {
+                        exec("pm install-abandon $sessionId")
+                        continueQueue(InstallStep.Idle, entry)
+                        return@launch
+                    }
 
                     val writeResult = exec("pm install-write -S $size $sessionId base -", it)
+                    ensureActive()
                     if (writeResult.resultCode != 0) {
                         throw RuntimeException("Failed to write APK to session $sessionId")
+                    }
+
+                    // Immediately before the commit — the step
+                    // that actually lands the package — the
+                    // entry must still be the active one: a
+                    // cancel that settled it during the write
+                    // abandons the session here without
+                    // committing (and without re-settling).
+                    if (getActiveEntry() != entry) {
+                        exec("pm install-abandon $sessionId")
+                        return@launch
+                    }
+                    // Tier gate again immediately before the
+                    // commit. A lowering (or a cancel) during
+                    // the session write aborts here: abandon
+                    // the session so nothing lands, and settle
+                    // as Idle so the bulk run counts it skipped
+                    // by the setting or stopped, never failed.
+                    if (!tierPermitted(entry) || entry.downloadId in cancelledDownloads) {
+                        exec("pm install-abandon $sessionId")
+                        continueQueue(InstallStep.Idle, entry)
+                        return@launch
                     }
 
                     val commitResult = exec("pm install-commit $sessionId")
@@ -66,20 +172,72 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
                         throw RuntimeException("Failed to commit install session $sessionId")
                     }
 
-                    continueQueue(InstallStep.Installed)
+                    continueQueue(InstallStep.Installed, entry)
                 }
+            } catch (e: CancellationException) {
+                // The service is being destroyed: abandon the
+                // session so nothing lands, settle the entry,
+                // then let the cancellation propagate.
+                if (sessionId != null) {
+                    exec("pm install-abandon $sessionId")
+                }
+                continueQueue(InstallStep.Error, entry)
+                throw e
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e) { "Failed to install extension ${entry.downloadId} ${entry.uri}" }
                 if (sessionId != null) {
                     exec("pm install-abandon $sessionId")
                 }
-                continueQueue(InstallStep.Error)
+                continueQueue(InstallStep.Error, entry)
+            } finally {
+                cancelledDownloads.remove(entry.downloadId)
+                // Clear only this entry's own session: a stale
+                // entry finishing late must not null the next
+                // entry's session and blind its watchdog.
+                if (activeSession?.first == entry) {
+                    activeSession = null
+                }
             }
         }
     }
 
-    // Don't cancel if entry is already started installing
-    override fun cancelEntry(entry: Entry): Boolean = getActiveEntry() != entry
+    override fun onWatchdogTimeout(entry: Entry) {
+        // No result within the install bound: flag the entry
+        // FIRST, before looking for a session — a wedged
+        // create exec has no session yet, and its late
+        // return must still see the flag and abandon instead
+        // of committing after the Error settle. Then abandon
+        // this entry's own session if one exists. The base
+        // watchdog then settles the entry (Installed if the
+        // commit landed despite the wedge); the entry
+        // coroutine's own later settle is entry-aware and
+        // no-ops.
+        cancelledDownloads += entry.downloadId
+        val session = activeSession ?: return
+        if (session.first != entry) return
+        exec("pm install-abandon ${session.second}")
+    }
+
+    // An active entry cannot be cancelled through the queue —
+    // its shell session is already running — so cancelling it
+    // flags it here and processEntry abandons the session at
+    // its next post-exec check, before the commit. Queued
+    // entries cancel immediately through the queue.
+    override fun cancelEntry(entry: Entry): Boolean {
+        if (getActiveEntry() == entry) {
+            cancelledDownloads += entry.downloadId
+            return false
+        }
+        return true
+    }
+
+    // cancelQueue settled an entry that had activated:
+    // flag it too, so a processEntry already past its
+    // entry re-check still abandons at its pre-write /
+    // pre-commit checks instead of committing.
+    override fun onEntryCancelledAfterActivation(entry: Entry) {
+        cancelledDownloads += entry.downloadId
+    }
 
     override fun onDestroy() {
         Shizuku.removeBinderDeadListener(shizukuDeadListener)

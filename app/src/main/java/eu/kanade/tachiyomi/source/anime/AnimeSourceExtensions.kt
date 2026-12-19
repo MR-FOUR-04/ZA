@@ -17,10 +17,14 @@ fun AnimeSource.toStubSource(): StubAnimeSource = StubAnimeSource(id = id, lang 
 
 fun AnimeSource.getNameForAnimeInfo(): String {
     val preferences = Injekt.get<SourcePreferences>()
+    // Distinct normalized codes: "en" beside a legacy
+    // padded "en " is one active language, not two.
     val enabledLanguages = preferences.enabledLanguages().get()
+        .map { it.trim().lowercase() }
         .filterNot { it in listOf("all", "other") }
+        .toSet()
     val hasOneActiveLanguages = enabledLanguages.size == 1
-    val isInEnabledLanguages = lang in enabledLanguages
+    val isInEnabledLanguages = lang.trim().lowercase() in enabledLanguages
     return when {
         // For edge cases where user disables a source they got manga of in their library.
         hasOneActiveLanguages && !isInEnabledLanguages -> toString()

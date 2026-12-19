@@ -14,12 +14,12 @@ import eu.kanade.tachiyomi.animesource.AnimeSourceFactory
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import eu.kanade.tachiyomi.extension.anime.model.AnimeLoadResult
 import eu.kanade.tachiyomi.util.lang.Hash
-import eu.kanade.tachiyomi.util.storage.copyAndSetReadOnlyTo
 import eu.kanade.tachiyomi.util.system.ChildFirstPathClassLoader
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import logcat.LogPriority
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.util.system.logcat
 import uy.kohesive.injekt.injectLazy
 import java.io.File
@@ -57,7 +57,11 @@ internal object AnimeExtensionLoader {
 
     private fun getPrivateExtensionDir(context: Context) = File(context.filesDir, "exts")
 
-    fun installPrivateExtensionFile(context: Context, file: File): Boolean {
+    fun installPrivateExtensionFile(
+        context: Context,
+        file: File,
+        isCancelled: () -> Boolean = { false },
+    ): Boolean {
         val extension = context.packageManager.getPackageArchiveInfo(
             file.absolutePath,
             PACKAGE_FLAGS,
@@ -82,7 +86,16 @@ internal object AnimeExtensionLoader {
                 return false
             }
 
-            if (!extensionSignatures.containsAll(getSignatures(currentExtension)!!)) {
+            // Fail closed: an installed extension whose
+            // signatures cannot be read can never verify a
+            // match, so the update is refused, never crashed on.
+            val currentSignatures = getSignatures(currentExtension)
+            if (currentSignatures.isNullOrEmpty()) {
+                logcat(LogPriority.ERROR) { "Installed extension signatures are unreadable." }
+                return false
+            }
+
+            if (!extensionSignatures.containsAll(currentSignatures)) {
                 logcat(LogPriority.ERROR) { "Installed extension signature is not matched." }
                 return false
             }
@@ -93,8 +106,41 @@ internal object AnimeExtensionLoader {
             "${extension.packageName}.$PRIVATE_EXTENSION_EXTENSION",
         )
         return try {
+            // Cancel checks bracket the final move: before
+            // it starts, between copy chunks, and before
+            // the added/replaced notification — a cancelled
+            // install leaves no partial target behind.
+            if (isCancelled()) return false
             target.delete()
-            file.copyAndSetReadOnlyTo(target, overwrite = true)
+            target.parentFile?.mkdirs()
+            val copied = file.inputStream().use { input ->
+                target.outputStream().use { output ->
+                    // Same read-only marking as
+                    // copyAndSetReadOnlyTo: after the
+                    // stream opens, before the bytes land.
+                    target.setReadOnly()
+                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                    var cancelled = false
+                    while (true) {
+                        if (isCancelled()) {
+                            cancelled = true
+                            break
+                        }
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        output.write(buffer, 0, read)
+                    }
+                    !cancelled
+                }
+            }
+            if (!copied || isCancelled()) {
+                target.delete()
+                return false
+            }
+            // Accepted residual: a cancel landing after
+            // this final check (the file fully copied)
+            // still installs — honest accounting, the same
+            // accepted class as the commit-exec residual.
             if (currentExtension != null) {
                 AnimeExtensionInstallReceiver.notifyReplaced(context, extension.packageName)
             } else {
@@ -145,7 +191,7 @@ internal object AnimeExtensionLoader {
 
                 val path = it.absolutePath
                 pkgManager.getPackageArchiveInfo(path, PACKAGE_FLAGS)
-                    ?.apply { applicationInfo!!.fixBasePaths(path) }
+                    ?.apply { applicationInfo?.fixBasePaths(path) }
             }
             ?.filter { isPackageAnExtension(it) }
             ?.map { AnimeExtensionInfo(packageInfo = it, isShared = false) }
@@ -202,7 +248,7 @@ internal object AnimeExtensionLoader {
             )
                 ?.takeIf { isPackageAnExtension(it) }
                 ?.let {
-                    it.applicationInfo!!.fixBasePaths(privateExtensionFile.absolutePath)
+                    it.applicationInfo?.fixBasePaths(privateExtensionFile.absolutePath)
                     AnimeExtensionInfo(
                         packageInfo = it,
                         isShared = false,
@@ -238,10 +284,28 @@ internal object AnimeExtensionLoader {
         val pkgManager = context.packageManager
 
         val pkgInfo = extensionInfo.packageInfo
-        val appInfo = pkgInfo.applicationInfo!!
         val pkgName = pkgInfo.packageName
+        val appInfo = pkgInfo.applicationInfo ?: run {
+            logcat(LogPriority.WARN) { "Extension $pkgName has no application info" }
+            return AnimeLoadResult.Error
+        }
 
-        val extName = appInfo.metaData.getString(METADATA_NAME)
+        // A package without metadata, or without a declared source
+        // class, can never load. Reject it here, before any
+        // metadata dereference, so one malformed extension fails
+        // as a load error instead of crashing the whole load.
+        val metaData = appInfo.metaData
+        if (metaData == null) {
+            logcat(LogPriority.WARN) { "Extension $pkgName has no metadata" }
+            return AnimeLoadResult.Error
+        }
+        val sourceClasses = metaData.getString(METADATA_SOURCE_CLASS)
+        if (sourceClasses.isNullOrBlank()) {
+            logcat(LogPriority.WARN) { "Extension $pkgName declares no source class" }
+            return AnimeLoadResult.Error
+        }
+
+        val extName = metaData.getString(METADATA_NAME)
             ?: pkgManager.getApplicationLabel(appInfo).toString().substringAfter("Aniyomi: ")
         val versionName = pkgInfo.versionName
         val versionCode = PackageInfoCompat.getLongVersionCode(pkgInfo)
@@ -252,14 +316,15 @@ internal object AnimeExtensionLoader {
         }
 
         // Validate lib version
-        val libVersion = appInfo.metaData.getInt(METADATA_EXTENSION_LIB)
+        val libVersion = metaData.getInt(METADATA_EXTENSION_LIB)
             .takeUnless { it == 0 }
             ?.toString()
             ?.toDouble()
             ?: versionName.substringBeforeLast('.').toDoubleOrNull()
         if (libVersion == null || libVersion !in SUPPORTED_LIB_VERSIONS) {
             logcat(LogPriority.WARN) {
-                "Lib version is $libVersion, while only version(s) ${SUPPORTED_LIB_VERSIONS.joinToString()} are supported"
+                "Lib version is $libVersion, while only version(s) " +
+                    "${SUPPORTED_LIB_VERSIONS.joinToString()} are supported"
             }
             return AnimeLoadResult.Error
         }
@@ -276,18 +341,20 @@ internal object AnimeExtensionLoader {
                 versionCode,
                 libVersion,
                 signatures.last(),
+                contentWarning = contentWarning(appInfo),
             )
             logcat(LogPriority.WARN, message = { "Extension $pkgName isn't trusted" })
             return AnimeLoadResult.Untrusted(extension)
         }
 
         // No NSFW block here: an installed extension is the user's own choice.
-        // Discovery lists stay clean by default via the showNsfwSource preference.
-        val isNsfw = appInfo.metaData.getInt(METADATA_CONTENT_WARNING) > 0 ||
-            appInfo.metaData.getInt(METADATA_NSFW) == 1
+        // Discovery and title visibility read the declared warning
+        // through the content tier; a declared MIXED stays visible
+        // below ALL, NSFW hides below ALL.
+        val contentWarning = contentWarning(appInfo)
 
-        val isTorrent = appInfo.metaData.getBoolean(METADATA_IS_TORRENT) ||
-            appInfo.metaData.getInt(METADATA_TORRENT) == 1
+        val isTorrent = metaData.getBoolean(METADATA_IS_TORRENT) ||
+            metaData.getInt(METADATA_TORRENT) == 1
         val classLoader = try {
             ChildFirstPathClassLoader(appInfo.sourceDir, null, context.classLoader)
         } catch (e: Exception) {
@@ -295,7 +362,7 @@ internal object AnimeExtensionLoader {
             return AnimeLoadResult.Error
         }
 
-        val sources = appInfo.metaData.getString(METADATA_SOURCE_CLASS)!!
+        val sources = sourceClasses
             .split(";")
             .map {
                 val sourceClass = it.trim()
@@ -338,7 +405,12 @@ internal object AnimeExtensionLoader {
                 }
             }
 
-        val langs = sources.map { it.lang }.toSet()
+        // Trimmed and lowercased before the distinct
+        // count: sources shipping "en" and "en " are one
+        // language, not two — counting them raw labelled
+        // the extension "all". A genuinely
+        // multi-language set still reads "all".
+        val langs = sources.map { it.lang.trim().lowercase() }.toSet()
         val lang = when (langs.size) {
             0 -> ""
             1 -> langs.first()
@@ -352,14 +424,44 @@ internal object AnimeExtensionLoader {
             versionCode = versionCode,
             libVersion = libVersion,
             lang = lang,
-            isNsfw = isNsfw,
+            contentWarning = contentWarning,
             isTorrent = isTorrent,
             sources = sources,
-            pkgFactory = appInfo.metaData.getString(METADATA_SOURCE_FACTORY),
+            pkgFactory = metaData.getString(METADATA_SOURCE_FACTORY),
             icon = appInfo.loadIcon(pkgManager),
             isShared = extensionInfo.isShared,
         )
         return AnimeLoadResult.Success(extension)
+    }
+
+    /**
+     * Content warning from APK metadata: `aniyomix.contentWarning`
+     * (0 SAFE / 1 MIXED / else NSFW, see
+     * [MangaContentWarning.fromAnimeApkMetadata]) and the legacy
+     * `tachiyomi.animeextension.nsfw` flag (1 NSFW). When both
+     * keys are present the more severe signal wins — the same
+     * fail-closed rule the manga loader applies — so a legacy
+     * NSFW flag is never talked down by a milder
+     * content-warning value, and a declared MIXED is never
+     * collapsed into NSFW.
+     */
+    private fun contentWarning(appInfo: ApplicationInfo): MangaContentWarning {
+        // Fail closed: an APK that declares no content warning at
+        // all is treated as NSFW, never assumed safe.
+        val metaData = appInfo.metaData ?: return MangaContentWarning.NSFW
+        val fromContentWarning = if (metaData.containsKey(METADATA_CONTENT_WARNING)) {
+            MangaContentWarning.fromAnimeApkMetadata(metaData.getInt(METADATA_CONTENT_WARNING))
+        } else {
+            null
+        }
+        val fromLegacyNsfw = if (metaData.containsKey(METADATA_NSFW)) {
+            MangaContentWarning.fromLegacyNsfw(metaData.getInt(METADATA_NSFW))
+        } else {
+            null
+        }
+        // Enum order is severity order (SAFE < MIXED < NSFW).
+        return listOfNotNull(fromContentWarning, fromLegacyNsfw)
+            .maxByOrNull { it.ordinal } ?: MangaContentWarning.NSFW
     }
 
     /**
@@ -369,14 +471,11 @@ internal object AnimeExtensionLoader {
      * @param private extension installed to data directory
      */
     private fun selectExtensionPackage(shared: AnimeExtensionInfo?, private: AnimeExtensionInfo?): AnimeExtensionInfo? {
-        when {
-            private == null && shared != null -> return shared
-            shared == null && private != null -> return private
-            shared == null && private == null -> return null
-        }
+        if (shared == null) return private
+        if (private == null) return shared
 
-        return if (PackageInfoCompat.getLongVersionCode(shared!!.packageInfo) >=
-            PackageInfoCompat.getLongVersionCode(private!!.packageInfo)
+        return if (PackageInfoCompat.getLongVersionCode(shared.packageInfo) >=
+            PackageInfoCompat.getLongVersionCode(private.packageInfo)
         ) {
             shared
         } else {
@@ -401,7 +500,10 @@ internal object AnimeExtensionLoader {
      */
     private fun getSignatures(pkgInfo: PackageInfo): List<String>? {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            val signingInfo = pkgInfo.signingInfo!!
+            // A package whose signing info is absent reads as
+            // unsigned: callers fail closed on null (load error,
+            // refused update) instead of crashing here.
+            val signingInfo = pkgInfo.signingInfo ?: return null
             if (signingInfo.hasMultipleSigners()) {
                 signingInfo.apkContentsSigners
             } else {

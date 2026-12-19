@@ -183,6 +183,18 @@ class MangaDownloader(
     }
 
     /**
+     * Stops the downloader and waits until its job has fully
+     * finished, so no in-flight write can land after the caller
+     * starts deleting download files. Queue entries left in ERROR
+     * state stay resumable by the user.
+     */
+    suspend fun stopAndJoin(reason: String? = null) {
+        val job = downloaderJob
+        stop(reason)
+        job?.join()
+    }
+
+    /**
      * Pauses the downloader
      */
     fun pause() {
