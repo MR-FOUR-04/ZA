@@ -43,6 +43,10 @@ import eu.kanade.presentation.player.components.PlayerSheet
 import eu.kanade.tachiyomi.animesource.model.Hoster
 import eu.kanade.tachiyomi.animesource.model.Video
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.hoster_video_count
+import tachiyomi.i18n.aniyomi.player_hoster_failed
+import tachiyomi.i18n.aniyomi.player_hoster_tap_to_load
+import tachiyomi.i18n.aniyomi.player_sheets_qualities_title
 import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.pluralStringResource
@@ -309,6 +313,7 @@ fun HosterTrack(
                     modifier = Modifier.alpha(DISABLED_ALPHA),
                 )
             }
+
             is HosterState.Error -> {
                 Text(
                     text = stringResource(AYMR.strings.player_hoster_failed),
@@ -317,6 +322,7 @@ fun HosterTrack(
                 Spacer(modifier = Modifier.weight(1f))
                 Icon(Icons.Default.ErrorOutline, null, tint = MaterialTheme.colorScheme.error)
             }
+
             is HosterState.Loading -> {
                 Spacer(modifier = Modifier.weight(1f))
                 CircularProgressIndicator(
@@ -324,6 +330,7 @@ fun HosterTrack(
                     strokeWidth = 2.dp,
                 )
             }
+
             is HosterState.Ready -> {
                 Text(
                     text = pluralStringResource(
@@ -397,12 +404,14 @@ private fun VideoIcon(
     ) {
         when (videoState) {
             Video.State.QUEUE, Video.State.READY -> {}
+
             Video.State.LOAD_VIDEO -> {
                 CircularProgressIndicator(
                     modifier = Modifier.fillMaxSize(),
                     strokeWidth = 2.dp,
                 )
             }
+
             Video.State.ERROR -> {
                 Icon(
                     Icons.Default.ErrorOutline,

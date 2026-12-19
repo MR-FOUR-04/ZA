@@ -8,6 +8,7 @@ import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import eu.kanade.presentation.util.Tab
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_profile
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**

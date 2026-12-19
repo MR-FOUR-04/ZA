@@ -50,6 +50,11 @@ import eu.kanade.tachiyomi.ui.player.settings.AudioPreferences
 import eu.kanade.tachiyomi.ui.player.settings.PlayerPreferences
 import `is`.xyz.mpv.MPVLib
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.player_sheets_speed_make_default
+import tachiyomi.i18n.aniyomi.player_sheets_speed_slider_label
+import tachiyomi.i18n.aniyomi.player_speed
+import tachiyomi.i18n.aniyomi.pref_audio_pitch_correction_summary
+import tachiyomi.i18n.aniyomi.pref_audio_pitch_correction_title
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState

@@ -72,6 +72,21 @@ import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.domain.backend.model.PublicProfileResponse
 import tachiyomi.domain.backend.model.VerseUser
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_edit_profile
+import tachiyomi.i18n.verse_follow
+import tachiyomi.i18n.verse_followers
+import tachiyomi.i18n.verse_following
+import tachiyomi.i18n.verse_profile_back
+import tachiyomi.i18n.verse_profile_follow_failed
+import tachiyomi.i18n.verse_profile_go_to_sign_in
+import tachiyomi.i18n.verse_profile_load_error_sentence
+import tachiyomi.i18n.verse_profile_no_followers_sentence
+import tachiyomi.i18n.verse_profile_no_following_sentence
+import tachiyomi.i18n.verse_profile_retry
+import tachiyomi.i18n.verse_profile_sign_in_sentence
+import tachiyomi.i18n.verse_profile_unnamed_reader
+import tachiyomi.i18n.verse_profile_user_not_found_sentence
+import tachiyomi.i18n.verse_unfollow
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
@@ -255,6 +270,7 @@ class VersePublicProfileScreen(
                     PublicProfileSkeleton(modifier = Modifier.padding(paddingValues))
                     return@Scaffold
                 }
+
                 state.notFound -> {
                     Box(
                         modifier = Modifier
@@ -273,6 +289,7 @@ class VersePublicProfileScreen(
                     }
                     return@Scaffold
                 }
+
                 state.loadError || state.profile == null -> {
                     Box(
                         modifier = Modifier
@@ -385,6 +402,7 @@ class VersePublicProfileScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
+
                         state.canFollow && state.isFollowing -> {
                             VerseSecondaryButton(
                                 text = stringResource(MR.strings.verse_unfollow),
@@ -393,6 +411,7 @@ class VersePublicProfileScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
+
                         state.canFollow -> {
                             VersePrimaryButton(
                                 text = stringResource(MR.strings.verse_follow),
@@ -401,6 +420,7 @@ class VersePublicProfileScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
+
                         else -> {
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,

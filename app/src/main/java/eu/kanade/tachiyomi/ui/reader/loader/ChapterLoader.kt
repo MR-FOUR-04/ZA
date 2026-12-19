@@ -15,6 +15,9 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.source.manga.model.StubMangaSource
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.loader_not_implemented_error
+import tachiyomi.i18n.page_list_empty_error
+import tachiyomi.i18n.source_not_installed
 import tachiyomi.source.local.entries.manga.LocalMangaSource
 import tachiyomi.source.local.io.Format
 import uy.kohesive.injekt.injectLazy
@@ -95,6 +98,7 @@ class ChapterLoader(
                 downloadManager,
                 downloadProvider,
             )
+
             source is LocalMangaSource -> source.getFormat(chapter.chapter).let { format ->
                 when (format) {
                     is Format.Directory -> DirectoryPageLoader(format.file)
@@ -102,10 +106,13 @@ class ChapterLoader(
                     is Format.Epub -> EpubPageLoader(format.file.epubReader(context))
                 }
             }
+
             source is HttpSource -> HttpPageLoader(chapter, source)
+
             source is StubMangaSource -> error(
                 context.stringResource(MR.strings.source_not_installed, source.toString()),
             )
+
             else -> error(context.stringResource(MR.strings.loader_not_implemented_error))
         }
     }

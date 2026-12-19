@@ -103,6 +103,69 @@ import kotlinx.coroutines.launch
 import tachiyomi.domain.backend.model.VerseUser
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_ok
+import tachiyomi.i18n.file_picker_error
+import tachiyomi.i18n.history
+import tachiyomi.i18n.label_settings
+import tachiyomi.i18n.verse_bio
+import tachiyomi.i18n.verse_cancel
+import tachiyomi.i18n.verse_change_avatar
+import tachiyomi.i18n.verse_choose_username
+import tachiyomi.i18n.verse_create_list
+import tachiyomi.i18n.verse_delete
+import tachiyomi.i18n.verse_delete_account
+import tachiyomi.i18n.verse_delete_account_confirm
+import tachiyomi.i18n.verse_display_name
+import tachiyomi.i18n.verse_downloads_see_titles
+import tachiyomi.i18n.verse_edit_profile
+import tachiyomi.i18n.verse_generic_error
+import tachiyomi.i18n.verse_library_create_list
+import tachiyomi.i18n.verse_library_discover_titles
+import tachiyomi.i18n.verse_library_tier_hidden_count
+import tachiyomi.i18n.verse_library_tier_hidden_one
+import tachiyomi.i18n.verse_list_private
+import tachiyomi.i18n.verse_list_public
+import tachiyomi.i18n.verse_list_title_hint
+import tachiyomi.i18n.verse_my_lists
+import tachiyomi.i18n.verse_profile
+import tachiyomi.i18n.verse_profile_account
+import tachiyomi.i18n.verse_profile_avatar_too_large
+import tachiyomi.i18n.verse_profile_creating_list
+import tachiyomi.i18n.verse_profile_deleting_account
+import tachiyomi.i18n.verse_profile_following_empty
+import tachiyomi.i18n.verse_profile_following_title
+import tachiyomi.i18n.verse_profile_last_synced
+import tachiyomi.i18n.verse_profile_list_checking_count
+import tachiyomi.i18n.verse_profile_list_checking_one
+import tachiyomi.i18n.verse_profile_list_more_title_one
+import tachiyomi.i18n.verse_profile_list_more_titles
+import tachiyomi.i18n.verse_profile_load_error_sentence
+import tachiyomi.i18n.verse_profile_no_lists_sentence
+import tachiyomi.i18n.verse_profile_not_synced_yet
+import tachiyomi.i18n.verse_profile_open_profile
+import tachiyomi.i18n.verse_profile_open_reader
+import tachiyomi.i18n.verse_profile_retry
+import tachiyomi.i18n.verse_profile_saving
+import tachiyomi.i18n.verse_profile_sign_in_sentence
+import tachiyomi.i18n.verse_profile_sign_in_unavailable
+import tachiyomi.i18n.verse_profile_sign_out_confirm
+import tachiyomi.i18n.verse_profile_signing_in
+import tachiyomi.i18n.verse_profile_sources
+import tachiyomi.i18n.verse_profile_stats_chapters
+import tachiyomi.i18n.verse_profile_stats_episodes
+import tachiyomi.i18n.verse_profile_stats_titles
+import tachiyomi.i18n.verse_profile_unnamed_reader
+import tachiyomi.i18n.verse_profile_updates
+import tachiyomi.i18n.verse_profile_uploading_avatar
+import tachiyomi.i18n.verse_save
+import tachiyomi.i18n.verse_sign_in_google
+import tachiyomi.i18n.verse_sign_out
+import tachiyomi.i18n.verse_sync_failed
+import tachiyomi.i18n.verse_sync_now
+import tachiyomi.i18n.verse_synced
+import tachiyomi.i18n.verse_syncing
+import tachiyomi.i18n.verse_username_hint
+import tachiyomi.i18n.verse_username_label
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import java.text.DateFormat
@@ -545,24 +608,28 @@ internal fun VerseProfileContent(
                     openEditProfileDialog()
                 }
             }
+
             "avatar_upload_failed", "avatar_too_large" -> {
                 {
                     screenModel.dismissError()
                     launchAvatarPicker()
                 }
             }
+
             "list_create_failed" -> {
                 {
                     screenModel.dismissError()
                     openCreateListDialog()
                 }
             }
+
             "delete_failed" -> {
                 {
                     screenModel.dismissError()
                     screenModel.setShowDeleteConfirm(true)
                 }
             }
+
             else -> if (state.user == null) {
                 {
                     screenModel.dismissError()
@@ -1169,16 +1236,20 @@ private fun MyListsSection(
                 val listPreview = state.listPreviews[listResponse.list.id]
                 val tierHiddenText = when {
                     listPreview == null -> null
+
                     // Pre-init counts spike against fail-closed
                     // warnings: show no count until ready.
                     !listPreview.extensionsReady -> null
+
                     listPreview.hiddenCount == 1 -> stringResource(
                         MR.strings.verse_library_tier_hidden_one,
                     )
+
                     listPreview.hiddenCount > 1 -> stringResource(
                         MR.strings.verse_library_tier_hidden_count,
                         listPreview.hiddenCount,
                     )
+
                     else -> null
                 }
                 // Titles hidden only while their identity is
@@ -1187,31 +1258,39 @@ private fun MyListsSection(
                 // tier has not proven adult.
                 val checkingText = when {
                     listPreview == null -> null
+
                     !listPreview.extensionsReady -> null
+
                     listPreview.checkingCount == 1 -> stringResource(
                         MR.strings.verse_profile_list_checking_one,
                     )
+
                     listPreview.checkingCount > 1 -> stringResource(
                         MR.strings.verse_profile_list_checking_count,
                         listPreview.checkingCount,
                     )
+
                     else -> null
                 }
                 // Cap the spoken titles at three plus a count:
                 // a long list must not read every title aloud.
                 val moreTitlesText = when {
                     listPreview == null -> null
+
                     listPreview.visibleTitles.size == 4 -> stringResource(
                         MR.strings.verse_profile_list_more_title_one,
                     )
+
                     listPreview.visibleTitles.size > 4 -> stringResource(
                         MR.strings.verse_profile_list_more_titles,
                         listPreview.visibleTitles.size - 3,
                     )
+
                     else -> null
                 }
                 val preview = when {
                     listPreview == null -> ""
+
                     listPreview.visibleTitles.isNotEmpty() -> listOfNotNull(
                         (
                             listPreview.visibleTitles.take(3) +
@@ -1219,10 +1298,12 @@ private fun MyListsSection(
                             ).joinToString(),
                         checkingText,
                     ).joinToString(" · ")
+
                     listPreview.totalCount > 0 -> listOfNotNull(
                         tierHiddenText,
                         checkingText,
                     ).joinToString(" · ")
+
                     else -> listResponse.list.description
                 }
                 Row(
@@ -1455,8 +1536,11 @@ private fun SyncStatusColumn(
         Text(
             text = when (syncState) {
                 VerseSyncState.Syncing -> stringResource(MR.strings.verse_syncing)
+
                 is VerseSyncState.Synced -> stringResource(MR.strings.verse_synced)
+
                 VerseSyncState.Failed -> stringResource(MR.strings.verse_sync_failed)
+
                 VerseSyncState.Idle -> stringResource(
                     MR.strings.verse_profile_not_synced_yet,
                 )

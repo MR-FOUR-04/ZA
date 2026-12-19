@@ -423,6 +423,7 @@ class VerseProfileScreenModel(
                 }
                 refreshSignedInData()
             }
+
             VerseAuthState.SignedOut -> {
                 // In-flight refreshes and preview
                 // computes belong to the signed-in
@@ -1134,11 +1135,13 @@ class VerseProfileScreenModel(
                         it.copy(isWorking = false, workingOp = null)
                     }
                 }
+
                 VerseSignInResult.Cancelled -> {
                     publishWorking(generation) {
                         it.copy(isWorking = false, workingOp = null)
                     }
                 }
+
                 is VerseSignInResult.Failure -> {
                     publishWorking(generation) {
                         it.copy(
@@ -1242,6 +1245,7 @@ class VerseProfileScreenModel(
                             error = "avatar_upload_failed",
                         )
                     }
+
                     bytes.isEmpty() -> publishWorking(generation) {
                         it.copy(
                             isWorking = false,
@@ -1249,6 +1253,7 @@ class VerseProfileScreenModel(
                             error = "avatar_too_large",
                         )
                     }
+
                     else -> {
                         authManager.uploadAvatar(bytes, contentType)
                         publishWorking(generation) {

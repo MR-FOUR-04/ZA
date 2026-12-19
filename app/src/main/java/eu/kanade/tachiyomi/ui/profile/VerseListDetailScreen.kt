@@ -111,6 +111,24 @@ import tachiyomi.domain.entries.manga.interactor.GetLibraryManga
 import tachiyomi.domain.entries.manga.interactor.GetManga
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_cancel
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_library_identifying
+import tachiyomi.i18n.verse_library_tier_hidden_count
+import tachiyomi.i18n.verse_library_tier_hidden_one
+import tachiyomi.i18n.verse_list_add_check_failed
+import tachiyomi.i18n.verse_list_add_failed
+import tachiyomi.i18n.verse_list_add_hidden_by_tier
+import tachiyomi.i18n.verse_list_add_titles
+import tachiyomi.i18n.verse_list_already_added
+import tachiyomi.i18n.verse_list_candidates_failed
+import tachiyomi.i18n.verse_list_candidates_loading
+import tachiyomi.i18n.verse_list_no_candidates
+import tachiyomi.i18n.verse_list_not_found
+import tachiyomi.i18n.verse_profile_back
+import tachiyomi.i18n.verse_profile_list_empty_sentence
+import tachiyomi.i18n.verse_profile_list_error_sentence
+import tachiyomi.i18n.verse_profile_retry
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
@@ -1186,6 +1204,7 @@ class VerseListDetailScreenModel(
                             loadCandidates(_state.value.items, attempt + 1)
                         }
                     }
+
                     attempt == MAX_UNRESOLVED_RETRIES -> {
                         // One final retry after five quiet
                         // minutes, like the items chain.
@@ -1606,6 +1625,7 @@ class VerseListDetailScreen(
                         }
                     }
                 }
+
                 state.notFound -> {
                     Box(
                         modifier = Modifier
@@ -1621,6 +1641,7 @@ class VerseListDetailScreen(
                         )
                     }
                 }
+
                 state.hasError -> {
                     Box(
                         modifier = Modifier
@@ -1637,6 +1658,7 @@ class VerseListDetailScreen(
                         )
                     }
                 }
+
                 state.items.isEmpty() && state.checkingCount == 0 -> {
                     Column(
                         modifier = Modifier
@@ -1673,6 +1695,7 @@ class VerseListDetailScreen(
                         }
                     }
                 }
+
                 else -> {
                     Column(
                         modifier = Modifier
@@ -1721,10 +1744,12 @@ class VerseListDetailScreen(
                                                         navigator.push(
                                                             MangaScreen(libraryMangaId),
                                                         )
+
                                                     libraryAnimeId != null ->
                                                         navigator.push(
                                                             AnimeScreen(libraryAnimeId),
                                                         )
+
                                                     anilistId != null && anilistId > 0 ->
                                                         navigator.push(
                                                             WorkDetailsScreen(
@@ -1735,6 +1760,7 @@ class VerseListDetailScreen(
                                                                 navIsAdult = detailItem.isAdult,
                                                             ),
                                                         )
+
                                                     else -> navigator.push(
                                                         UnifiedSearchScreen(
                                                             initialQuery = detailItem.item.title,

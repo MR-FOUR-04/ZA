@@ -12,7 +12,7 @@ import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.source.local.entries.anime.LocalAnimeSource
 import tachiyomi.source.local.entries.manga.LocalMangaSource
 
-/**
+/*
  * The known-adult rule for list items, shared by the list
  * detail screen and the profile "My lists" previews so both
  * surfaces hide exactly the same titles: a title leaves below
