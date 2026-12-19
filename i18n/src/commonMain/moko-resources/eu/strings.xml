@@ -1317,4 +1317,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s(e)n aurkitu da — ireki ezazu beheko emaitzetatik</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Bidali arazoen txostenak</string>
+    <string name="pref_problem_reports_summary">Bidali automatikoki huts egiteen txosten anonimoak arazoak konpontzen laguntzeko. Xehetasun teknikoak baino ez dira bidaltzen (errore mota, aplikazioaren eta gailuaren bertsioa), inoiz ez zure liburutegia, kontua edo irakurketa-jarduera</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Baliteke Verse-ren kopia hau benetakoa ez izatea</string>
+    <string name="verse_tamper_message">Verse-k bere burua egiaztatu du eta kopia hau sortu ondoren aldatu zutela ikusi du. Norbaitek kopiatu edo aldatu ahal izan du. Zure segurtasunerako, lortu Verse berriro deskarga-orri ofizialetik. Eguneratzeak desaktibatuta daude kopia honetan.</string>
+    <string name="verse_tamper_get_official">Lortu Verse ofiziala</string>
+    <string name="verse_update_blocked_tamper">Eguneratzeak desaktibatuta daude, balitekeelako Verse-ren kopia hau benetakoa ez izatea.</string>
+    <string name="verse_update_check_code">Eguneratzearen segurtasun-kodea: %1$s</string>
+    <string name="verse_update_copy_code">Kopiatu kode osoa</string>
+    <string name="verse_update_verify_failed_title">Eguneratzea gelditu da zure segurtasunerako</string>
+    <string name="verse_update_verify_failed_message">Deskargatutako eguneratzea ez dator bat Verse-ren segurtasun-kodearekin, beraz ezabatu da eta ez da instalatuko. Deskargatu eguneratzea berriro orri ofizialetik.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Biltegia beteta dago</string>
+    <string name="verse_storage_full_body">Verse-k ezin izan du bere liburutegia ireki gailu honek biltegiratze-lekurik ez duelako. Askatu lekua eta saiatu berriro.</string>
+    <string name="verse_storage_full_open_settings">Ireki biltegiratze-ezarpenak</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Zure biltegiratze-karpeta ez dago erabilgarri, beraz babeskopia hau aplikazioaren karpetan gorde da.</string>
+    <string name="verse_storage_fallback_in_use">Biltegiratze-karpeta ez dago erabilgarri — oraingoz aplikazioaren karpeta erabiltzen da</string>
 </resources>

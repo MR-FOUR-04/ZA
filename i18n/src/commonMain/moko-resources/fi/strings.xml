@@ -1387,4 +1387,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Löytyi lähteestä %1$s — avaa se alla olevista tuloksista</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Lähetä ongelmaraportteja</string>
+    <string name="pref_problem_reports_summary">Lähetä automaattisesti nimettömiä kaatumisraportteja ongelmien korjaamisen avuksi. Vain teknisiä tietoja lähetetään (virhetyyppi, sovelluksen ja laitteen versio) — ei koskaan kirjastoasi, tiliäsi tai lukutoimintaasi</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Tämä Verse-kopio ei ehkä ole aito</string>
+    <string name="verse_tamper_message">Verse tarkisti itsensä ja havaitsi, että tätä kopiota muutettiin sen valmistamisen jälkeen. Joku on voinut kopioida tai muokata sitä. Turvallisuutesi vuoksi lataa Verse uudelleen viralliselta lataussivulta. Päivitykset on poistettu käytöstä tässä kopiossa.</string>
+    <string name="verse_tamper_get_official">Hanki virallinen Verse</string>
+    <string name="verse_update_blocked_tamper">Päivitykset on poistettu käytöstä, koska tämä Verse-kopio ei ehkä ole aito.</string>
+    <string name="verse_update_check_code">Päivityksen turvakoodi: %1$s</string>
+    <string name="verse_update_copy_code">Kopioi koko koodi</string>
+    <string name="verse_update_verify_failed_title">Päivitys pysäytettiin turvallisuutesi vuoksi</string>
+    <string name="verse_update_verify_failed_message">Ladattu päivitys ei vastaa Versen turvakoodia, joten se poistettiin eikä sitä asenneta. Lataa päivitys uudelleen viralliselta sivulta.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Tallennustila on täynnä</string>
+    <string name="verse_storage_full_body">Verse ei voinut avata kirjastoaan, koska tämän laitteen tallennustila on lopussa. Vapauta tilaa ja yritä uudelleen.</string>
+    <string name="verse_storage_full_open_settings">Avaa tallennustilan asetukset</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Tallennuskansiosi ei ole käytettävissä, joten tämä varmuuskopio tallennettiin sovelluksen kansioon.</string>
+    <string name="verse_storage_fallback_in_use">Tallennuskansio ei ole käytettävissä — käytetään toistaiseksi sovelluksen kansiota</string>
 </resources>

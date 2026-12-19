@@ -1381,4 +1381,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">در %1$s پیدا شد — آن را از نتایج زیر باز کنید</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">ارسال گزارش مشکلات</string>
+    <string name="pref_problem_reports_summary">ارسال خودکار گزارش‌های خرابی ناشناس برای کمک به رفع مشکلات. فقط جزئیات فنی ارسال می‌شود (نوع خطا، نسخه برنامه و دستگاه) — هرگز کتابخانه، حساب کاربری یا فعالیت خواندن شما ارسال نمی‌شود</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">این نسخه از Verse ممکن است اصل نباشد</string>
+    <string name="verse_tamper_message">Verse خودش را بررسی کرد و متوجه شد که این نسخه پس از ساخته‌شدن تغییر کرده است. ممکن است کسی آن را کپی یا دستکاری کرده باشد. برای ایمنی شما، Verse را دوباره از صفحهٔ رسمی دانلود بگیرید. به‌روزرسانی‌ها در این نسخه خاموش هستند.</string>
+    <string name="verse_tamper_get_official">دریافت Verse رسمی</string>
+    <string name="verse_update_blocked_tamper">به‌روزرسانی‌ها خاموش هستند چون این نسخه از Verse ممکن است اصل نباشد.</string>
+    <string name="verse_update_check_code">کد ایمنی به‌روزرسانی: %1$s</string>
+    <string name="verse_update_copy_code">کپی کد کامل</string>
+    <string name="verse_update_verify_failed_title">به‌روزرسانی برای ایمنی شما متوقف شد</string>
+    <string name="verse_update_verify_failed_message">به‌روزرسانی دانلودشده با کد ایمنی Verse مطابقت ندارد، بنابراین حذف شد و نصب نخواهد شد. لطفاً به‌روزرسانی را دوباره از صفحهٔ رسمی دانلود کنید.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">حافظه پر است</string>
+    <string name="verse_storage_full_body">Verse نتوانست کتابخانه‌اش را باز کند چون فضای ذخیره‌سازی این دستگاه تمام شده است. مقداری فضا آزاد کنید و دوباره تلاش کنید.</string>
+    <string name="verse_storage_full_open_settings">باز کردن تنظیمات حافظه</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">پوشه ذخیره‌سازی شما در دسترس نیست، بنابراین این نسخه پشتیبان در پوشه برنامه ذخیره شد.</string>
+    <string name="verse_storage_fallback_in_use">پوشه ذخیره‌سازی در دسترس نیست — فعلاً از پوشه برنامه استفاده می‌شود</string>
 </resources>
