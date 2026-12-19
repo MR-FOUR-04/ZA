@@ -1463,4 +1463,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Atrasts: %1$s — atveriet to no tālāk norādītajiem rezultātiem</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Sūtīt problēmu ziņojumus</string>
+    <string name="pref_problem_reports_summary">Automātiski sūtīt anonīmus avāriju ziņojumus, lai palīdzētu novērst problēmas. Tiek sūtīta tikai tehniskā informācija (kļūdas veids, lietotnes un ierīces versija) — nekad jūsu bibliotēka, konts vai lasīšanas aktivitāte</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Šī Verse kopija var nebūt īsta</string>
+    <string name="verse_tamper_message">Verse pārbaudīja sevi un atklāja, ka šī kopija tika mainīta pēc tās izveides. Kāds to varēja nokopēt vai mainīt. Jūsu drošībai lejupielādējiet Verse vēlreiz no oficiālās lejupielādes lapas. Šajā kopijā atjauninājumi ir izslēgti.</string>
+    <string name="verse_tamper_get_official">Iegūt oficiālo Verse</string>
+    <string name="verse_update_blocked_tamper">Atjauninājumi ir izslēgti, jo šī Verse kopija var nebūt īsta.</string>
+    <string name="verse_update_check_code">Atjauninājuma drošības kods: %1$s</string>
+    <string name="verse_update_copy_code">Kopēt pilno kodu</string>
+    <string name="verse_update_verify_failed_title">Atjauninājums apturēts jūsu drošībai</string>
+    <string name="verse_update_verify_failed_message">Lejupielādētais atjauninājums neatbilst Verse drošības kodam, tāpēc tas tika izdzēsts un netiks instalēts. Lūdzu, lejupielādējiet atjauninājumu vēlreiz no oficiālās lapas.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Krātuve ir pilna</string>
+    <string name="verse_storage_full_body">Verse nevarēja atvērt savu bibliotēku, jo šajā ierīcē beidzās krātuves vieta. Atbrīvojiet nedaudz vietas un mēģiniet vēlreiz.</string>
+    <string name="verse_storage_full_open_settings">Atvērt krātuves iestatījumus</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Jūsu krātuves mape nav pieejama, tāpēc šī rezerves kopija tika saglabāta lietotnes mapē.</string>
+    <string name="verse_storage_fallback_in_use">Krātuves mape nav pieejama — pagaidām tiek izmantota lietotnes mape</string>
 </resources>

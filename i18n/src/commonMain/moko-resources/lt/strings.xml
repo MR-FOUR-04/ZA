@@ -1404,4 +1404,27 @@
     <!-- Verse -->
     <string name="not_selected">Nepasirinkta</string>
     <string name="selected">Pasirinkta</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Siųsti problemų ataskaitas</string>
+    <string name="pref_problem_reports_summary">Automatiškai siųsti anonimines gedimų ataskaitas, kad padėtų ištaisyti problemas. Siunčiami tik techniniai duomenys (klaidos tipas, programos ir įrenginio versija) — niekada jūsų biblioteka, paskyra ar skaitymo veikla</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Ši „Verse“ kopija gali būti neautentiška</string>
+    <string name="verse_tamper_message">„Verse“ patikrino save ir nustatė, kad ši kopija buvo pakeista po jos sukūrimo. Kažkas galėjo ją nukopijuoti arba pakeisti. Dėl jūsų saugumo atsisiųskite „Verse“ iš naujo iš oficialaus atsisiuntimo puslapio. Šioje kopijoje naujinimai išjungti.</string>
+    <string name="verse_tamper_get_official">Gauti oficialų „Verse“</string>
+    <string name="verse_update_blocked_tamper">Naujinimai išjungti, nes ši „Verse“ kopija gali būti neautentiška.</string>
+    <string name="verse_update_check_code">Naujinimo saugos kodas: %1$s</string>
+    <string name="verse_update_copy_code">Kopijuoti visą kodą</string>
+    <string name="verse_update_verify_failed_title">Naujinimas sustabdytas dėl jūsų saugumo</string>
+    <string name="verse_update_verify_failed_message">Atsisiųstas naujinimas neatitinka „Verse“ saugos kodo, todėl buvo ištrintas ir nebus įdiegtas. Atsisiųskite naujinimą iš naujo iš oficialaus puslapio.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Saugykla pilna</string>
+    <string name="verse_storage_full_body">Verse negalėjo atidaryti savo bibliotekos, nes šiame įrenginyje baigėsi saugyklos vieta. Atlaisvinkite šiek tiek vietos ir bandykite dar kartą.</string>
+    <string name="verse_storage_full_open_settings">Atidaryti saugyklos nustatymus</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Jūsų saugyklos aplankas nepasiekiamas, todėl ši atsarginė kopija išsaugota programos aplanke.</string>
+    <string name="verse_storage_fallback_in_use">Saugyklos aplankas nepasiekiamas — kol kas naudojamas programos aplankas</string>
 </resources>
