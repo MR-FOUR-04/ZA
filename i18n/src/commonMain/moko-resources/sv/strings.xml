@@ -1560,4 +1560,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Hittades i %1$s — öppna det från resultaten nedan</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Skicka problemrapporter</string>
+    <string name="pref_problem_reports_summary">Skicka automatiskt anonyma kraschrapporter för att hjälpa till att åtgärda problem. Endast tekniska detaljer skickas (feltyp, app- och enhetsversion) — aldrig ditt bibliotek, konto eller läsaktivitet</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Den här kopian av Verse kanske inte är äkta</string>
+    <string name="verse_tamper_message">Verse har kontrollerat sig själv och upptäckt att den här kopian ändrades efter att den skapades. Någon kan ha kopierat eller ändrat den. För din säkerhet bör du hämta Verse igen från den officiella nedladdningssidan. Uppdateringar är avstängda i den här kopian.</string>
+    <string name="verse_tamper_get_official">Hämta den officiella Verse</string>
+    <string name="verse_update_blocked_tamper">Uppdateringar är avstängda eftersom den här kopian av Verse kanske inte är äkta.</string>
+    <string name="verse_update_check_code">Säkerhetskod för uppdatering: %1$s</string>
+    <string name="verse_update_copy_code">Kopiera hela koden</string>
+    <string name="verse_update_verify_failed_title">Uppdateringen stoppades för din säkerhet</string>
+    <string name="verse_update_verify_failed_message">Den nedladdade uppdateringen matchar inte säkerhetskoden från Verse, så den togs bort och kommer inte att installeras. Ladda ned uppdateringen igen från den officiella sidan.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Lagringen är full</string>
+    <string name="verse_storage_full_body">Verse kunde inte öppna sitt bibliotek eftersom den här enheten har slut på lagringsutrymme. Frigör lite utrymme och försök igen.</string>
+    <string name="verse_storage_full_open_settings">Öppna lagringsinställningar</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Din lagringsmapp är inte tillgänglig, så den här säkerhetskopian sparades i appmappen istället.</string>
+    <string name="verse_storage_fallback_in_use">Lagringsmappen är inte tillgänglig — använder appmappen tills vidare</string>
 </resources>

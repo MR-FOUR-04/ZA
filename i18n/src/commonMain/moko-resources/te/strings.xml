@@ -911,4 +911,27 @@
     <!-- Verse -->
     <string name="not_selected">ఎంచుకోబడలేదు</string>
     <string name="selected">ఎంచుకోబడింది</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">సమస్య నివేదికలను పంపండి</string>
+    <string name="pref_problem_reports_summary">సమస్యలను పరిష్కరించడంలో సహాయపడటానికి అనామక క్రాష్ నివేదికలను స్వయంచాలకంగా పంపండి. సాంకేతిక వివరాలు మాత్రమే పంపబడతాయి (లోపం రకం, యాప్ మరియు పరికర సంస్కరణ) — మీ లైబ్రరీ, ఖాతా లేదా చదవడం కార్యాచరణ ఎప్పుడూ కాదు</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse యొక్క ఈ కాపీ నిజమైనది కాకపోవచ్చు</string>
+    <string name="verse_tamper_message">Verse తనను తాను తనిఖీ చేసుకుని, ఈ కాపీ సృష్టించబడిన తర్వాత మార్చబడిందని కనుగొంది. ఎవరైనా దీన్ని కాపీ చేసి ఉండవచ్చు లేదా మార్చి ఉండవచ్చు. మీ భద్రత కోసం, అధికారిక డౌన్‌లోడ్ పేజీ నుండి Verse ను మళ్ళీ పొందండి. ఈ కాపీలో నవీకరణలు ఆఫ్ చేయబడ్డాయి.</string>
+    <string name="verse_tamper_get_official">అధికారిక Verse పొందండి</string>
+    <string name="verse_update_blocked_tamper">Verse యొక్క ఈ కాపీ నిజమైనది కాకపోవచ్చు కాబట్టి నవీకరణలు ఆఫ్ చేయబడ్డాయి.</string>
+    <string name="verse_update_check_code">నవీకరణ భద్రతా కోడ్: %1$s</string>
+    <string name="verse_update_copy_code">పూర్తి కోడ్‌ను కాపీ చేయండి</string>
+    <string name="verse_update_verify_failed_title">మీ భద్రత కోసం నవీకరణ నిలిపివేయబడింది</string>
+    <string name="verse_update_verify_failed_message">డౌన్‌లోడ్ చేసిన నవీకరణ Verse యొక్క భద్రతా కోడ్‌తో సరిపోలలేదు, కాబట్టి అది తొలగించబడింది మరియు ఇన్‌స్టాల్ చేయబడదు. దయచేసి అధికారిక పేజీ నుండి నవీకరణను మళ్ళీ డౌన్‌లోడ్ చేయండి.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">నిల్వ నిండిపోయింది</string>
+    <string name="verse_storage_full_body">ఈ పరికరంలో నిల్వ స్థలం అయిపోయినందున Verse తన లైబ్రరీని తెరవలేకపోయింది. కొంత స్థలాన్ని ఖాళీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="verse_storage_full_open_settings">నిల్వ సెట్టింగ్‌లను తెరవండి</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">మీ నిల్వ ఫోల్డర్ అందుబాటులో లేదు, కాబట్టి ఈ బ్యాకప్ యాప్ ఫోల్డర్‌లో సేవ్ చేయబడింది.</string>
+    <string name="verse_storage_fallback_in_use">నిల్వ ఫోల్డర్ అందుబాటులో లేదు — ప్రస్తుతం యాప్ ఫోల్డర్ వాడుతోంది</string>
 </resources>
