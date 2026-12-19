@@ -202,8 +202,10 @@ class UnifiedLibraryScreenModel(
 
     /** An identity change asked the running pass to restart. */
     private var resolveRestartRequested = false
+
     @Volatile
     private var lastLibraryManga: List<tachiyomi.domain.library.manga.LibraryManga> = emptyList()
+
     @Volatile
     private var lastLibraryAnime: List<tachiyomi.domain.library.anime.LibraryAnime> = emptyList()
 
@@ -220,6 +222,7 @@ class UnifiedLibraryScreenModel(
     private val attemptedAnimeFingerprints = mutableMapOf<Long, String>()
     private val typeResolutionVersion = MutableStateFlow(0)
     private var collectJob: Job? = null
+
     @Volatile
     private var resolveJob: Job? = null
 
@@ -707,7 +710,8 @@ class UnifiedLibraryScreenModel(
             // It joins the priority set and expedites the
             // pass instead of waiting out its tail.
             val runningFingerprint = runningMangaFingerprints[manga.id]
-            if (runningFingerprint != null && runningFingerprint != fingerprint &&
+            if (runningFingerprint != null &&
+                runningFingerprint != fingerprint &&
                 attemptedTypeFingerprints[manga.id] != fingerprint
             ) {
                 priorityMangaIds += manga.id
@@ -755,7 +759,8 @@ class UnifiedLibraryScreenModel(
             // Same running-snapshot drift rule as the manga
             // side above.
             val runningFingerprint = runningAnimeFingerprints[anime.id]
-            if (runningFingerprint != null && runningFingerprint != fingerprint &&
+            if (runningFingerprint != null &&
+                runningFingerprint != fingerprint &&
                 attemptedAnimeFingerprints[anime.id] != fingerprint
             ) {
                 priorityAnimeIds += anime.id
@@ -847,7 +852,8 @@ class UnifiedLibraryScreenModel(
         fallbackFingerprint: String,
     ): Nothing {
         val knownFingerprint = knownRow?.let { mangaFingerprint(it) }
-        val persistedNow = knownRow != null && knownFingerprint != null &&
+        val persistedNow = knownRow != null &&
+            knownFingerprint != null &&
             workMetadataService.persistedAdultVerdict(
                 isAnime = false,
                 entrySourceId = knownRow.source,
@@ -880,7 +886,8 @@ class UnifiedLibraryScreenModel(
         fallbackFingerprint: String,
     ): Nothing {
         val knownFingerprint = knownRow?.let { animeFingerprint(it) }
-        val persistedNow = knownRow != null && knownFingerprint != null &&
+        val persistedNow = knownRow != null &&
+            knownFingerprint != null &&
             workMetadataService.persistedAdultVerdict(
                 isAnime = true,
                 entrySourceId = knownRow.source,
@@ -1057,8 +1064,13 @@ class UnifiedLibraryScreenModel(
                 // their identifying mark with their card, and
                 // tier-hidden titles carry no identifying mark
                 // the user could act on.
-                identifyingIds = ((state.identifyingIds intersect
-                    libraryManga.map { it.manga.id }.toSet()) + pendingMangaIds)
+                identifyingIds = (
+                    (
+                        state.identifyingIds intersect
+                            libraryManga.map { it.manga.id }.toSet()
+                        ) +
+                        pendingMangaIds
+                    )
                     .filter { it in lastVisibleMangaIds }.toSet(),
                 failedTypeIds = failedSnapshots.first,
                 softFailedTypeIds = failedSnapshots.second,
@@ -1161,8 +1173,10 @@ class UnifiedLibraryScreenModel(
                         entryUrl = current.url,
                         identityFingerprint = fingerprint,
                     )
-                    val settledMetadata = (result as?
-                        WorkMetadataService.MetadataResult.Success)
+                    val settledMetadata = (
+                        result as?
+                            WorkMetadataService.MetadataResult.Success
+                        )
                         ?.metadata?.takeIf { it.matchConfidence == 3 }
                     val settled = settledMetadata != null ||
                         result is WorkMetadataService.MetadataResult.NoMatch
@@ -1211,7 +1225,8 @@ class UnifiedLibraryScreenModel(
                                 }
                                 resolvedTypes.remove(manga.id)
                                 resolvedScores.remove("manga-${manga.id}")
-                                if (retainedBefore || persistedBefore ||
+                                if (retainedBefore ||
+                                    persistedBefore ||
                                     settledMetadata?.isAdult == true
                                 ) {
                                     resolvedAdult["manga-${manga.id}"] = true
@@ -1262,8 +1277,10 @@ class UnifiedLibraryScreenModel(
                             // nothing either; both are terminal
                             // answers, so the identity is attempted.
                             val contradictory = metadata.matchConfidence == 3 &&
-                                (metadata.type == WorkType.ANIME ||
-                                    metadata.type == WorkType.OTHER)
+                                (
+                                    metadata.type == WorkType.ANIME ||
+                                        metadata.type == WorkType.OTHER
+                                    )
                             // The settled verdict was recorded
                             // and re-verified above; guarded
                             // matches record nothing.
@@ -1274,7 +1291,8 @@ class UnifiedLibraryScreenModel(
                                         driftedKnownManga = knownMangaRows[manga.id]
                                         resolvedTypes.remove(manga.id)
                                         resolvedScores.remove("manga-${manga.id}")
-                                        if (retainedBefore || persistedBefore ||
+                                        if (retainedBefore ||
+                                            persistedBefore ||
                                             metadata.isAdult
                                         ) {
                                             resolvedAdult["manga-${manga.id}"] = true
@@ -1321,7 +1339,8 @@ class UnifiedLibraryScreenModel(
                                         driftedKnownManga = knownMangaRows[manga.id]
                                         resolvedTypes.remove(manga.id)
                                         resolvedScores.remove("manga-${manga.id}")
-                                        if (retainedBefore || persistedBefore ||
+                                        if (retainedBefore ||
+                                            persistedBefore ||
                                             (contradictory && metadata.isAdult)
                                         ) {
                                             resolvedAdult["manga-${manga.id}"] = true
@@ -1479,8 +1498,10 @@ class UnifiedLibraryScreenModel(
                         entryUrl = current.url,
                         identityFingerprint = fingerprint,
                     )
-                    val settledMetadata = (result as?
-                        WorkMetadataService.MetadataResult.Success)
+                    val settledMetadata = (
+                        result as?
+                            WorkMetadataService.MetadataResult.Success
+                        )
                         ?.metadata?.takeIf { it.matchConfidence == 3 }
                     val settled = settledMetadata != null ||
                         result is WorkMetadataService.MetadataResult.NoMatch
@@ -1513,7 +1534,8 @@ class UnifiedLibraryScreenModel(
                                     knownAnimeRows[anime.id] = verified
                                 }
                                 resolvedScores.remove("anime-${anime.id}")
-                                if (retainedBefore || persistedBefore ||
+                                if (retainedBefore ||
+                                    persistedBefore ||
                                     settledMetadata?.isAdult == true
                                 ) {
                                     resolvedAdult["anime-${anime.id}"] = true
@@ -1553,7 +1575,8 @@ class UnifiedLibraryScreenModel(
                                     driftedAtMutation = true
                                     driftedKnownAnime = knownAnimeRows[anime.id]
                                     resolvedScores.remove("anime-${anime.id}")
-                                    if (retainedBefore || persistedBefore ||
+                                    if (retainedBefore ||
+                                        persistedBefore ||
                                         exact?.isAdult == true
                                     ) {
                                         resolvedAdult["anime-${anime.id}"] = true

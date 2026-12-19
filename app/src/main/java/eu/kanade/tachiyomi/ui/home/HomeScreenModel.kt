@@ -349,6 +349,7 @@ class HomeScreenModel(
      * [State.loadFailed] on after a successful load. Deriving
      * at write time makes the last writer correct either way.
      */
+
     /**
      * [restartPopular] is true only for tier/extension changes,
      * which change which sources the popular fallback may ask.
@@ -382,9 +383,11 @@ class HomeScreenModel(
             // publish the error state instead of spinning.
             val generation = PopularVisibilityGeneration(tier, warnings, animeWarnings)
             val willFetchPopular = fetchPopular &&
-                (restartPopular ||
-                    lastCompletedPopularGeneration == null ||
-                    lastCompletedPopularGeneration != generation)
+                (
+                    restartPopular ||
+                        lastCompletedPopularGeneration == null ||
+                        lastCompletedPopularGeneration != generation
+                    )
             val popularPending = willFetchPopular || popularJob?.isActive == true
             state.copy(
                 trending = trending,
@@ -1136,10 +1139,14 @@ class HomeScreenModel(
                         val fingerprint = adultFingerprint(entry)
                         entry.key !in attemptedAdultFingerprints &&
                             entry.key !in inFlightAdultFingerprints &&
-                            (forceRetry ||
-                                (adultFailureCooldownUntilMs[
-                                    adultCooldownKey(entry.key, fingerprint),
-                                ] ?: 0L) <= nowMs)
+                            (
+                                forceRetry ||
+                                    (
+                                        adultFailureCooldownUntilMs[
+                                            adultCooldownKey(entry.key, fingerprint),
+                                        ] ?: 0L
+                                        ) <= nowMs
+                                )
                     }
                     .also { fresh ->
                         fresh.forEach { inFlightAdultFingerprints[it.key] = adultFingerprint(it) }
@@ -1867,8 +1874,12 @@ class HomeScreenModel(
             schemeSeparator > 0 &&
             (url[0] in 'a'..'z' || url[0] in 'A'..'Z') &&
             url.substring(0, schemeSeparator).all {
-                it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' ||
-                    it == '+' || it == '-' || it == '.'
+                it in 'a'..'z' ||
+                    it in 'A'..'Z' ||
+                    it in '0'..'9' ||
+                    it == '+' ||
+                    it == '-' ||
+                    it == '.'
             }
         ) {
             schemeSeparator
@@ -1926,7 +1937,8 @@ class HomeScreenModel(
         val normalizedAuthority = authority.substring(0, userinfoEnd) +
             normalizedHost +
             hostPort.substring(hostEnd)
-        return scheme + normalizedAuthority +
+        return scheme +
+            normalizedAuthority +
             trimPathTrailingSlashes(url.substring(authorityEnd), 0)
     }
 
@@ -2147,23 +2159,24 @@ class HomeScreenModel(
                 sourceId = manga.source,
                 url = manga.url,
             )
-        } + row.animeEntries.map { anime ->
-            PopularEntryRef(
-                key = "anime-${anime.id}",
-                fingerprint = identityFingerprint(
-                    anime.anilistId,
-                    anime.title,
-                    true,
-                    anime.source,
-                    anime.url,
-                ),
-                isAnime = true,
-                title = anime.title,
-                anilistId = anime.anilistId,
-                sourceId = anime.source,
-                url = anime.url,
-            )
-        }
+        } +
+            row.animeEntries.map { anime ->
+                PopularEntryRef(
+                    key = "anime-${anime.id}",
+                    fingerprint = identityFingerprint(
+                        anime.anilistId,
+                        anime.title,
+                        true,
+                        anime.source,
+                        anime.url,
+                    ),
+                    isAnime = true,
+                    title = anime.title,
+                    anilistId = anime.anilistId,
+                    sourceId = anime.source,
+                    url = anime.url,
+                )
+            }
     }
 
     private suspend fun resolvePopularRowVerdicts(

@@ -533,11 +533,13 @@ data object HomeTab : Tab {
                             // network rows are exactly what the note
                             // explains.
                             if (isOffline &&
-                                (state.continueEntries.isNotEmpty() ||
-                                    state.newChapters.isNotEmpty() ||
-                                    state.trending.isNotEmpty() ||
-                                    state.becauseRows.isNotEmpty() ||
-                                    state.popularRows.isNotEmpty())
+                                (
+                                    state.continueEntries.isNotEmpty() ||
+                                        state.newChapters.isNotEmpty() ||
+                                        state.trending.isNotEmpty() ||
+                                        state.becauseRows.isNotEmpty() ||
+                                        state.popularRows.isNotEmpty()
+                                    )
                             ) {
                                 item(key = "offline-note") {
                                     OfflineNoteRow()
@@ -628,7 +630,7 @@ data object HomeTab : Tab {
                             }
 
                             state.becauseRows.forEach { row ->
-                                    item(key = "because-${row.seedKey}") {
+                                item(key = "because-${row.seedKey}") {
                                     SectionHeader(
                                         title = stringResource(
                                             MR.strings.home_because_title,
@@ -808,16 +810,18 @@ private fun searchHintStyle(hint: String, availableWidth: Dp): TextStyle {
                 layoutDirection = layoutDirection,
                 density = density,
             )
-            return layout.lineCount <= 2 && hint.split(SEARCH_HINT_SEGMENT_REGEX).all { segment ->
-                val word = segment.trimEnd()
-                word.isEmpty() || measurer.measure(
-                    text = AnnotatedString(word),
-                    style = style,
-                    softWrap = false,
-                    layoutDirection = layoutDirection,
-                    density = density,
-                ).size.width <= availPx
-            }
+            return layout.lineCount <= 2 &&
+                hint.split(SEARCH_HINT_SEGMENT_REGEX).all { segment ->
+                    val word = segment.trimEnd()
+                    word.isEmpty() ||
+                        measurer.measure(
+                            text = AnnotatedString(word),
+                            style = style,
+                            softWrap = false,
+                            layoutDirection = layoutDirection,
+                            density = density,
+                        ).size.width <= availPx
+                }
         }
         // The floor is an effective 10sp on screen: the
         // base size before the user's font scale applies.
@@ -999,8 +1003,11 @@ private fun HomeHeroCarousel(
             // sits in the future) would otherwise stretch the
             // remaining delay without bound and wedge rotation
             // off. The pause never exceeds its own length.
-            val remainingMs = (settleMs + HERO_RESUME_AFTER_DRAG_MS -
-                System.currentTimeMillis()).coerceAtMost(HERO_RESUME_AFTER_DRAG_MS)
+            val remainingMs = (
+                settleMs +
+                    HERO_RESUME_AFTER_DRAG_MS -
+                    System.currentTimeMillis()
+                ).coerceAtMost(HERO_RESUME_AFTER_DRAG_MS)
             if (remainingMs > 0L) delay(remainingMs)
             lastDragSettleMs = 0L
         }
@@ -1017,8 +1024,11 @@ private fun HomeHeroCarousel(
         if (settleMs != 0L) {
             // Same backward-clock clamp as the drag resume:
             // the pause never exceeds its own length.
-            val remainingMs = (settleMs + HERO_RESUME_AFTER_KEYBOARD_MS -
-                System.currentTimeMillis()).coerceAtMost(HERO_RESUME_AFTER_KEYBOARD_MS)
+            val remainingMs = (
+                settleMs +
+                    HERO_RESUME_AFTER_KEYBOARD_MS -
+                    System.currentTimeMillis()
+                ).coerceAtMost(HERO_RESUME_AFTER_KEYBOARD_MS)
             if (remainingMs > 0L) delay(remainingMs)
             lastKeyboardSettleMs = 0L
         }
@@ -1362,195 +1372,195 @@ private fun HeroScaffold(
                 .heightIn(min = heroHeight)
                 .clip(RoundedCornerShape(VerseRadius.hero)),
         ) {
-        if (coverData == null) {
-            // No artwork at all: static error art, never an
-            // endless shimmer.
-            Image(
-                painter = rememberResourceBitmapPainter(id = R.drawable.cover_error),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize(),
-            )
-        } else {
-            // Shimmer behind the image (visible while the artwork
-            // loads); the image itself carries no placeholder,
-            // only error art if the load fails.
-            Box(modifier = Modifier.matchParentSize().verseShimmer())
-            AsyncImage(
-                model = coverData,
-                // The title text below already names the hero; a
-                // second description here would make TalkBack
-                // repeat it.
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                // No opaque placeholder: the shimmer behind stays
-                // visible until the artwork arrives.
-                error = rememberResourceBitmapPainter(id = R.drawable.cover_error),
-                modifier = Modifier.matchParentSize(),
-            )
-        }
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .background(
-                    // Legibility scrim, not decoration: the stops
-                    // keep black at 0.75+ behind the whole text
-                    // block (chip, title, meta, buttons) in both
-                    // themes, so white text stays readable over
-                    // bright artwork, while the top of the banner
-                    // still shows through.
-                    Brush.verticalGradient(
-                        colorStops = arrayOf(
-                            0f to Color.Black.copy(alpha = 0.35f),
-                            0.20f to Color.Black.copy(alpha = 0.60f),
-                            0.40f to Color.Black.copy(alpha = 0.82f),
-                            0.65f to Color.Black.copy(alpha = 0.92f),
-                            1f to Color.Black.copy(alpha = 0.96f),
+            if (coverData == null) {
+                // No artwork at all: static error art, never an
+                // endless shimmer.
+                Image(
+                    painter = rememberResourceBitmapPainter(id = R.drawable.cover_error),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize(),
+                )
+            } else {
+                // Shimmer behind the image (visible while the artwork
+                // loads); the image itself carries no placeholder,
+                // only error art if the load fails.
+                Box(modifier = Modifier.matchParentSize().verseShimmer())
+                AsyncImage(
+                    model = coverData,
+                    // The title text below already names the hero; a
+                    // second description here would make TalkBack
+                    // repeat it.
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    // No opaque placeholder: the shimmer behind stays
+                    // visible until the artwork arrives.
+                    error = rememberResourceBitmapPainter(id = R.drawable.cover_error),
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(
+                        // Legibility scrim, not decoration: the stops
+                        // keep black at 0.75+ behind the whole text
+                        // block (chip, title, meta, buttons) in both
+                        // themes, so white text stays readable over
+                        // bright artwork, while the top of the banner
+                        // still shows through.
+                        Brush.verticalGradient(
+                            colorStops = arrayOf(
+                                0f to Color.Black.copy(alpha = 0.35f),
+                                0.20f to Color.Black.copy(alpha = 0.60f),
+                                0.40f to Color.Black.copy(alpha = 0.82f),
+                                0.65f to Color.Black.copy(alpha = 0.92f),
+                                1f to Color.Black.copy(alpha = 0.96f),
+                            ),
                         ),
                     ),
-                ),
-        )
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .fillMaxWidth()
-                .padding(VerseSpacing.lg),
-        ) {
-            if (type != null) {
-                HeroTypeChip(type = type)
-                Spacer(modifier = Modifier.height(VerseSpacing.sm))
-            } else {
-                // Reserve the chip's height so the hero stays
-                // the same size whether the chip shows or not.
-                Spacer(
-                    modifier = Modifier.height(heroChipHeight(maxWidth) + VerseSpacing.sm),
-                )
-            }
-            Text(
-                text = title,
-                style = MaterialTheme.typography.displaySmall,
-                color = Color.White,
-                // Always reserve two lines: a one-line title must
-                // not shrink the hero and shift the rows below
-                // when the carousel rotates to a two-line title.
-                minLines = 2,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
             )
-            if (metaText.isNotEmpty()) {
-                Row(
-                    modifier = Modifier.padding(top = VerseSpacing.xs),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
-                ) {
-                    // The star marks a score; progress text (Continue
-                    // hero) is not a score and gets no star.
-                    if (showStar) {
-                        Icon(
-                            imageVector = Icons.Filled.Star,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(16.dp),
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .padding(VerseSpacing.lg),
+            ) {
+                if (type != null) {
+                    HeroTypeChip(type = type)
+                    Spacer(modifier = Modifier.height(VerseSpacing.sm))
+                } else {
+                    // Reserve the chip's height so the hero stays
+                    // the same size whether the chip shows or not.
+                    Spacer(
+                        modifier = Modifier.height(heroChipHeight(maxWidth) + VerseSpacing.sm),
+                    )
+                }
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.displaySmall,
+                    color = Color.White,
+                    // Always reserve two lines: a one-line title must
+                    // not shrink the hero and shift the rows below
+                    // when the carousel rotates to a two-line title.
+                    minLines = 2,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (metaText.isNotEmpty()) {
+                    Row(
+                        modifier = Modifier.padding(top = VerseSpacing.xs),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
+                    ) {
+                        // The star marks a score; progress text (Continue
+                        // hero) is not a score and gets no star.
+                        if (showStar) {
+                            Icon(
+                                imageVector = Icons.Filled.Star,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                        Text(
+                            text = metaText,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.9f),
+                            minLines = 1,
+                            // Unbounded, budgeted in heroMetaHeight:
+                            // progress counts reach four digits in
+                            // real libraries, and the one-line cap
+                            // ellipsized the count in 87 locale
+                            // cells at 320dp/fontScale 2.0; even a
+                            // two-line cap ellipsizes the Malayalam
+                            // and Tamil progress strings, which
+                            // need three lines there.
+                            maxLines = Int.MAX_VALUE,
                         )
                     }
-                    Text(
-                        text = metaText,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.9f),
-                        minLines = 1,
-                        // Unbounded, budgeted in heroMetaHeight:
-                        // progress counts reach four digits in
-                        // real libraries, and the one-line cap
-                        // ellipsized the count in 87 locale
-                        // cells at 320dp/fontScale 2.0; even a
-                        // two-line cap ellipsizes the Malayalam
-                        // and Tamil progress strings, which
-                        // need three lines there.
-                        maxLines = Int.MAX_VALUE,
+                } else {
+                    // Reserve the meta line even when there is no
+                    // meta text, keeping the hero height constant
+                    // across pages.
+                    Spacer(
+                        modifier = Modifier
+                            .padding(top = VerseSpacing.xs)
+                            .height(heroMetaHeight(maxWidth)),
                     )
                 }
-            } else {
-                // Reserve the meta line even when there is no
-                // meta text, keeping the hero height constant
-                // across pages.
-                Spacer(
-                    modifier = Modifier
-                        .padding(top = VerseSpacing.xs)
-                        .height(heroMetaHeight(maxWidth)),
-                )
-            }
-            if (progress <= 0f) {
-                // Reserve the progress bar's space so the
-                // featured hero, the Continue hero, and the
-                // skeleton share one height (see heroMinHeight).
-                Spacer(modifier = Modifier.height(VerseSpacing.md + 4.dp))
-            }
-            if (progress > 0f) {
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = VerseSpacing.md)
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp)),
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = Color.White.copy(alpha = 0.3f),
-                )
-            }
-            // Stacked, the gold primary keeps the full row on
-            // top — it is the hero's one primary action — and
-            // the secondary sits below it at full width, so
-            // both labels get every dp the hero offers and
-            // wrap whole instead of breaking mid-word (Arabic
-            // joined letters split under the old squeeze).
-            // Side by side survives only where the ported
-            // text-fit arithmetic shows both labels intact on
-            // one line. Labels wrap without a cap in both
-            // shapes (shared buttons), the
-            // primary keeps its 52dp floor and the secondary
-            // its 48dp floor, and TalkBack order is primary,
-            // then secondary, either way. A hero with no
-            // secondary (featured) keeps the single
-            // full-width row in both shapes.
-            if (stackedButtons && secondaryLabel != null && onSecondary != null) {
-                Column(
-                    modifier = Modifier.padding(top = VerseSpacing.lg),
-                    verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
-                ) {
-                    VersePrimaryButton(
-                        text = primaryLabel,
-                        onClick = onPrimary,
-                        icon = primaryIcon,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    VerseSecondaryButton(
-                        text = secondaryLabel,
-                        onClick = onSecondary,
-                        modifier = Modifier.fillMaxWidth(),
+                if (progress <= 0f) {
+                    // Reserve the progress bar's space so the
+                    // featured hero, the Continue hero, and the
+                    // skeleton share one height (see heroMinHeight).
+                    Spacer(modifier = Modifier.height(VerseSpacing.md + 4.dp))
+                }
+                if (progress > 0f) {
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = VerseSpacing.md)
+                            .height(4.dp)
+                            .clip(RoundedCornerShape(2.dp)),
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = Color.White.copy(alpha = 0.3f),
                     )
                 }
-            } else {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(VerseSpacing.md),
-                    modifier = Modifier.padding(top = VerseSpacing.lg),
-                ) {
-                    // Primary takes the remaining width beside
-                    // the secondary's intrinsic width.
-                    VersePrimaryButton(
-                        text = primaryLabel,
-                        onClick = onPrimary,
-                        icon = primaryIcon,
-                        modifier = Modifier.weight(1f),
-                    )
-                    if (secondaryLabel != null && onSecondary != null) {
+                // Stacked, the gold primary keeps the full row on
+                // top — it is the hero's one primary action — and
+                // the secondary sits below it at full width, so
+                // both labels get every dp the hero offers and
+                // wrap whole instead of breaking mid-word (Arabic
+                // joined letters split under the old squeeze).
+                // Side by side survives only where the ported
+                // text-fit arithmetic shows both labels intact on
+                // one line. Labels wrap without a cap in both
+                // shapes (shared buttons), the
+                // primary keeps its 52dp floor and the secondary
+                // its 48dp floor, and TalkBack order is primary,
+                // then secondary, either way. A hero with no
+                // secondary (featured) keeps the single
+                // full-width row in both shapes.
+                if (stackedButtons && secondaryLabel != null && onSecondary != null) {
+                    Column(
+                        modifier = Modifier.padding(top = VerseSpacing.lg),
+                        verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
+                    ) {
+                        VersePrimaryButton(
+                            text = primaryLabel,
+                            onClick = onPrimary,
+                            icon = primaryIcon,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                         VerseSecondaryButton(
                             text = secondaryLabel,
                             onClick = onSecondary,
+                            modifier = Modifier.fillMaxWidth(),
                         )
+                    }
+                } else {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.md),
+                        modifier = Modifier.padding(top = VerseSpacing.lg),
+                    ) {
+                        // Primary takes the remaining width beside
+                        // the secondary's intrinsic width.
+                        VersePrimaryButton(
+                            text = primaryLabel,
+                            onClick = onPrimary,
+                            icon = primaryIcon,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (secondaryLabel != null && onSecondary != null) {
+                            VerseSecondaryButton(
+                                text = secondaryLabel,
+                                onClick = onSecondary,
+                            )
+                        }
                     }
                 }
             }
-        }
         }
     }
 }
@@ -1847,7 +1857,8 @@ private fun heroMinHeight(heroWidth: Dp): Dp {
     val textHeight = heroChipHeight(heroWidth) +
         heroTitleHeight(heroWidth) +
         heroMetaHeight(heroWidth)
-    val fixedHeight = VerseSpacing.lg * 2 +
+    val fixedHeight = VerseSpacing.lg *
+        2 +
         VerseSpacing.sm +
         VerseSpacing.xs +
         VerseSpacing.md +
