@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Nume</string>
     <string name="categories">Categorii</string>
@@ -839,21 +839,15 @@
     <string name="label_auto">Automatic</string>
     <string name="pref_incognito_mode_extension_summary">Întrerupeți istoricul de lectură pentru extensie</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Afișează sursele anime NSFW</string>
-    <string name="pref_manga_content_tier">Nivelul de conținut manga</string>
-    <string name="pref_manga_content_tier_safe_only">Doar sigur</string>
-    <string name="pref_manga_content_tier_safe_mixed">Sigur + mixt</string>
+    
+    <string name="pref_manga_content_tier">Nivel de conținut</string>
+    <string name="pref_manga_content_tier_safe_only">Ascunde 18+</string>
     <string name="pref_manga_content_tier_all">Tot, inclusiv NSFW (18+)</string>
     <string name="unified_search_title">Căutare unificată</string>
     <string name="unified_search_hint">Caută în toate sursele tale…</string>
     <string name="unified_search_tab_all">Toate</string>
-    <string name="unified_search_tab_arabic">Surse arabe</string>
-    <string name="unified_search_tab_english">Surse engleze</string>
     <string name="unified_search_show_more">Afișează mai mult</string>
     <string name="unified_search_exact_match">Potrivire exactă</string>
-    <string name="unified_search_source_error">Această sursă nu a putut fi căutată</string>
-    <string name="unified_search_no_sources">Nu sunt instalate încă surse</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -874,10 +868,7 @@
     <string name="work_relation_summary">Rezumat</string>
     <string name="work_relation_other">Conexe</string>
     <string name="verse_profile">Profil</string>
-    <string name="verse_profile_signed_out_title">Profilul tău Verse</string>
-    <string name="verse_profile_signed_out_summary">Conectează-te pentru a sincroniza biblioteca și progresul de citire între dispozitive, a evalua lucrări, a crea liste publice și a urmări alți cititori. Aplicația rămâne complet utilizabilă și fără cont.</string>
     <string name="verse_sign_in_google">Conectare cu Google</string>
-    <string name="verse_sign_in_coming_soon">Conectarea vine în curând</string>
     <string name="verse_sign_out">Deconectare</string>
     <string name="verse_delete_account">Șterge contul</string>
     <string name="verse_delete_account_confirm">Ștergi contul Verse și toate datele sincronizate? Această acțiune nu poate fi anulată. Biblioteca locală de pe acest dispozitiv rămâne neatinsă.</string>
@@ -890,16 +881,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Editează profilul</string>
     <string name="verse_change_avatar">Schimbă avatarul</string>
-    <string name="verse_privacy_note">Sincronizarea stochează intrările din bibliotecă și progresul de citire și vizionare, evaluările și listele tale, precum și profilul tău. Cât timp ești deconectat, nu se încarcă nimic. Ștergerea contului elimină toate acestea de pe server.</string>
-    <string name="verse_stats_works">Lucrări</string>
-    <string name="verse_stats_completed">Finalizate</string>
     <string name="verse_followers">Urmăritori</string>
     <string name="verse_following">Urmăriți</string>
     <string name="verse_follow">Urmărește</string>
     <string name="verse_unfollow">Nu mai urmări</string>
-    <string name="verse_find_people">Găsește persoane</string>
-    <string name="verse_username_search_hint">Caută după numele de utilizator</string>
-    <string name="verse_user_not_found">Utilizator negăsit</string>
     <string name="verse_my_lists">Listele mele</string>
     <string name="verse_no_lists_yet">Nicio listă încă</string>
     <string name="verse_create_list">Creează listă</string>
@@ -909,8 +894,6 @@
     <string name="verse_add_to_list">Adaugă la listă</string>
     <string name="verse_added_to_list">Adăugat la listă</string>
     <string name="verse_ratings">Evaluări</string>
-    <string name="verse_rate_this">Evaluează această lucrare</string>
-    <string name="verse_rating_average">%1$s în medie din %2$d evaluări Verse</string>
     <string name="verse_rating_anilist">Media AniList: %s</string>
     <string name="verse_reaction_love">Ador</string>
     <string name="verse_reaction_like">Îmi place</string>
@@ -924,37 +907,16 @@
     <string name="verse_sync_failed">Sincronizarea a eșuat, se va reîncerca</string>
     <string name="verse_generic_error">Ceva nu a mers bine. Te rugăm să încerci din nou.</string>
     <string name="communityStores.title">Magazine comunitare</string>
-    <string name="communityStores.settingsSubtitle">Depozite opționale ale terților pe care le activezi tu însuți</string>
-    <string name="communityStores.intro">Verse este livrat doar cu magazine sigure și legale activate. Magazinele comunitare de mai jos sunt depozite ale terților: nu se adaugă nimic până nu apeși „Activează”, iar Verse nu găzduiește și nu aprobă conținutul lor.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa și manhua</string>
-    <string name="communityStores.enableAll">Activează toate</string>
-    <string name="communityStores.enable">Activează</string>
-    <string name="communityStores.enabled">Activat</string>
     <string name="communityStores.languages">Limbi: %1$s</string>
     <string name="communityStores.arabicVerified">Include surse arabe</string>
     <string name="communityStores.origin">Origine: %1$s</string>
     <string name="communityStores.fingerprint">Cheie de semnare: %1$s</string>
-    <string name="communityStores.tierSafe">Sigur</string>
-    <string name="communityStores.tierMixed">Mixt</string>
-    <string name="communityStores.tierMixed18">Mixt +18</string>
     <string name="communityStores.thirdPartyWarning">Depozit al unui terț, adăugat la alegerea ta. Verse nu găzduiește și nu aprobă conținutul acestuia.</string>
     <string name="communityStores.selfHostedNote">Autogăzduit: se conectează la un server și o bibliotecă pe care le rulezi tu însuți. Nu există un catalog public.</string>
     <string name="communityStores.upgradeNote">Acest magazin folosește formatul modern de magazine. Extensiile sale se instalează și rulează direct.</string>
     <string name="communityStores.openMangaRepos">Deschide magazinele de extensii manga</string>
-    <string name="communityStores.enableAllDialogTitle">Activezi toate magazinele comunitare?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Aceasta adaugă toate magazinele comunitare anime de mai jos ca depozite ale terților, la alegerea ta.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Aceasta adaugă toate magazinele comunitare manga de mai jos ca depozite ale terților, la alegerea ta.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Sursele pentru adulți (+18) rămân ascunse până nu activezi opțiunea de surse NSFW în setările de navigare.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse nu este responsabil pentru conținutul, disponibilitatea sau siguranța terților. Poți elimina orice magazin în orice moment.</string>
-    <string name="communityStores.enableAllConfirm">Activează toate</string>
-    <string name="communityStores.summaryTitle">Magazine comunitare</string>
-    <string name="communityStores.summarySuccess">%1$s — activat</string>
-    <string name="communityStores.summaryFailed">%1$s — nu a putut fi adăugat</string>
-    <string name="communityStores.errorNetwork">Nu a putut fi adăugat: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Nu a putut fi adăugat: depozitul nu a putut fi verificat.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Nu a putut fi adăugat: un alt depozit folosește deja această cheie de semnare.</string>
-    <string name="communityStores.errorNeedsUpgrade">Nu a putut fi adăugat: acest magazin nu a putut fi verificat.</string>
     <string name="communityStores.descGeneric">Depozit de extensii al unui terț.</string>
     <string name="communityStores.descYuzonoAnime">Cel mai mare catalog anime, cu cea mai bună acoperire a surselor arabe, plus surse engleze și globale.</string>
     <string name="communityStores.descSecozzi">Vizionează din propria bibliotecă Jellyfin, Stremio sau Torbox. Activat implicit deoarece oferă doar conținut media găzduit de tine însuți.</string>
@@ -973,91 +935,39 @@
     <string name="verse_update_now">Actualizează acum</string>
     <string name="verse_update_later">Mai târziu</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Despre Verse</string>
-    <string name="about_verse_disclaimer">Verse este un cititor și un player pentru sursele pe care le adaugi tu. Verse nu găzduiește, nu stochează și nu distribuie niciun conținut media — biblioteca ta, sursele tale.</string>
     <string name="browse_clear_filters">Șterge filtrele</string>
-    <string name="browse_empty_results_hint">Nimic de aici nu corespunde filtrelor tale. Șterge-le sau caută în toate sursele tale.</string>
-    <string name="browse_from_source">din %1$s</string>
     <string name="browse_genre_all">Toate genurile</string>
-    <string name="browse_listing_latest">Cele mai noi</string>
     <string name="browse_listing_popular">Populare</string>
-    <string name="browse_no_sources_message">Verse citește din sursele pe care le adaugi. Adaugă prima ta sursă pentru a începe să explorezi.</string>
-    <string name="browse_no_sources_title">Încă nu există surse</string>
-    <string name="browse_results_count">%1$s rezultate</string>
-    <string name="browse_search_all_sources">Caută în toate sursele</string>
-    <string name="browse_source_error_title">Această sursă nu a putut fi încărcată</string>
     <string name="ext_add_store_and_trust">Adaugă magazinul și ai încredere</string>
     <string name="ext_add_store_named_and_trust">Adaugă %1$s și ai încredere</string>
     <string name="ext_counts_available">%1$s disponibile</string>
     <string name="ext_counts_hidden_content">%1$s ascunse de filtrul de conținut</string>
     <string name="ext_counts_hidden_language">%1$s ascunse după limbă</string>
     <string name="ext_no_stores_message">Încă nu a fost adăugat niciun magazin de extensii, așa că nu există nimic de instalat. Adaugă un magazin pentru a vedea extensii.</string>
-    <string name="home_because_section">Pentru că ai citit</string>
-    <string name="home_because_subtitle">Recomandări din metadatele AniList, pe baza bibliotecii tale</string>
     <string name="home_because_title">Pentru că ai citit %1$s</string>
-    <string name="home_browse_all">Explorează toate sursele tale</string>
     <string name="home_continue_title">Continuă</string>
-    <string name="home_customize">Personalizează Acasă</string>
     <string name="home_empty_add_sources">Adaugă surse</string>
-    <string name="home_empty_browse">Explorează</string>
-    <string name="home_empty_message">Verse îți arată aici biblioteca și sursele tale. Adaugă surse pentru a începe să citești și să vizionezi.</string>
     <string name="home_empty_title">Verse-ul tău este gol</string>
     <string name="home_hero_continue">Continuă</string>
     <string name="home_hero_details">Detalii</string>
-    <string name="home_hero_read">Citește</string>
-    <string name="home_new_chapters_subtitle">Din biblioteca ta, în ultimele 7 zile</string>
     <string name="home_new_chapters_title">Capitole și episoade noi</string>
     <string name="home_popular_on_source">Popular pe %1$s</string>
-    <string name="home_popular_section">Popular pe sursele tale</string>
-    <string name="home_popular_source_note">Direct din sursa ta — Verse nu găzduiește nimic</string>
-    <string name="home_search_hint">Caută în sursele tale</string>
-    <string name="home_section_hidden">Ascunsă</string>
-    <string name="home_section_hide">Ascunde</string>
-    <string name="home_section_pin">Fixează sus</string>
-    <string name="home_section_pinned">Fixată</string>
-    <string name="home_section_visible">Afișată</string>
     <string name="home_see_all">Vezi tot</string>
-    <string name="home_setup_choose">Alege magazine</string>
-    <string name="home_setup_enable_anime">Activează toate magazinele de anime</string>
-    <string name="home_setup_enable_manga">Activează toate magazinele de manga</string>
-    <string name="home_setup_message">Verse nu găzduiește nimic — citește și redă din sursele pe care le adaugi. Activează magazinele comunității pentru a-ți umple rafturile sau alege-le pe ale tale.</string>
-    <string name="home_setup_title">Adaugă sursele tale</string>
-    <string name="home_tier_chip">Conținut: %1$s</string>
-    <string name="home_tier_dialog_message">Verse arată doar extensiile care corespund nivelului tău de conținut. Coborârea lui se aplică imediat; ridicarea lui cere confirmare în setările Explorează.</string>
-    <string name="home_top_ten_title">Top 10 azi</string>
-    <string name="home_trending_source_note">Informații despre tendințe din metadatele AniList — atinge pentru a o găsi în sursele tale</string>
     <string name="home_trending_title">În tendințe acum</string>
     <string name="label_home">Acasă</string>
-    <string name="library_category_empty">Încă nimic în această categorie. Adaugă titluri din Explorează sau Acasă.</string>
-    <string name="library_empty_browse_sources">Adaugă surse</string>
-    <string name="library_empty_discover">Descoperă</string>
-    <string name="library_empty_message">Titlurile pe care le salvezi din sursele tale vor locui aici — manga, manhwa și anime împreună.</string>
-    <string name="library_empty_title">Biblioteca ta este goală</string>
     <string name="library_filter_all">Toate</string>
-    <string name="library_progress_count">%1$s din %2$s</string>
-    <string name="library_remove_confirmation">Elimini titlurile selectate din biblioteca ta? Istoricul tău de lectură rămâne.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Crescător</string>
     <string name="sort_direction_descending">Descrescător</string>
     <string name="sources_add_extensions">Adaugă extensii</string>
     <string name="sources_anime_extensions">Extensii de anime</string>
-    <string name="sources_anime_stores">Magazine de extensii de anime</string>
-    <string name="sources_community_stores_subtitle">Magazine terțe opționale pe care le activezi tu</string>
     <string name="sources_disable_source">Dezactivează sursa</string>
-    <string name="sources_intro">Verse nu găzduiește nimic — tot ce este aici vine din sursele pe care le adaugi. Instalează extensii, apoi citește și vizionează din ele în Explorează.</string>
-    <string name="sources_manage_stores_subtitle">Depozitele din care se instalează extensiile tale</string>
     <string name="sources_manga_extensions">Extensii de manga și manhwa</string>
-    <string name="sources_manga_stores">Magazine de extensii de manga</string>
-    <string name="sources_more_subtitle">Sursele, extensiile și magazinele tale</string>
-    <string name="sources_my_sources">Sursele mele</string>
     <string name="sources_none_installed">Încă nu este instalată nicio sursă. Adaugă o extensie mai jos și sursele ei apar aici imediat.</string>
     <string name="sources_open_source">Deschide sursa</string>
     <string name="sources_search_hint">Caută în sursele tale</string>
-    <string name="sources_stores">Magazine</string>
-    <string name="sources_tier_subtitle">Controlează ce extensii sunt afișate</string>
-    <string name="sources_title">Surse și extensii</string>
-    <string name="sources_untrusted_count">%1$s de neîncredere</string>
     <string name="sources_updates_count">%1$s actualizări</string>
     <string name="store_fetch_failed_title">Unele magazine nu au putut fi contactate</string>
     <string name="store_match_banner_message">Aceste extensii sunt semnate de un magazin pe care nu l-ai adăugat încă. Adaugă magazinul și vor deveni de încredere.</string>
@@ -1070,6 +980,577 @@
     <string name="updates_filter_yesterday">Ieri</string>
     <string name="work_find_in_sources">Găsește în sursele tale</string>
     <string name="work_franchise_order">Ordine de vizionare / citire</string>
-    <string name="work_metadata_source_note">Detalii și informații despre imagini din metadatele AniList. Verse nu găzduiește nimic — citirea și vizionarea au loc în sursele tale.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Pagina principală nu a putut fi încărcată. Verifică conexiunea și încearcă din nou.</string>
+    <string name="verse_home_featured_page">Recomandat %1$d din %2$d</string>
+
+    
+    <string name="verse_discover_title">Descoperă</string>
+    <string name="verse_discover_trending">În tendințe acum</string>
+    <string name="verse_discover_no_sources">Adaugă o sursă pentru a începe să citești și să privești.</string>
+    <string name="verse_discover_no_results">Nimic nu corespunde filtrelor tale.</string>
+    <string name="verse_discover_search_prompt">Caută anime, manga și manhwa în sursele tale.</string>
+    <string name="verse_discover_no_match">Niciun rezultat pentru „%1$s”.</string>
+    <string name="verse_discover_search_no_sources">Adaugă mai întâi o sursă, apoi caută aici.</string>
+    <string name="verse_discover_clear_search">Șterge căutarea</string>
+    <string name="verse_discover_trending_error">Tendințele nu s-au putut încărca acum.</string>
+
+    
+    <string name="verse_work_about">Despre</string>
+    <string name="verse_work_read_more">Citește mai mult</string>
+    <string name="verse_work_read_less">Citește mai puțin</string>
+    <string name="verse_work_no_description">Încă nu există o descriere.</string>
+    <string name="verse_work_details">Detalii</string>
+    <string name="verse_work_more">Mai mult</string>
+    <string name="verse_work_load_error">Nu s-au putut încărca detalii suplimentare despre acest titlu.</string>
+    <string name="verse_work_start_reading">Începe să citești</string>
+    <string name="verse_work_continue_reading">Continuă · Capitolul %1$s</string>
+    <string name="verse_work_read_from_start">Citește de la început</string>
+    <string name="verse_work_start_watching">Începe să vizionezi</string>
+    <string name="verse_work_continue_watching">Continuă · Episodul %1$s</string>
+    <string name="verse_work_continue_watching_plain">Continuă să vizionezi</string>
+    <string name="verse_work_watch_from_start">Vizionează de la început</string>
+    <string name="verse_work_tracking">Urmărire</string>
+    <string name="verse_work_copy_link">Copiază linkul</string>
+    <string name="verse_work_source_settings">Setările sursei</string>
+    <string name="verse_work_sort_newest">Cele mai noi primele</string>
+    <string name="verse_work_sort_oldest">Cele mai vechi primele</string>
+    <string name="verse_work_no_chapters">Încă nu există capitole.</string>
+    <string name="verse_work_no_episodes">Încă nu există episoade.</string>
+    <string name="verse_work_no_seasons">Încă nu există sezoane.</string>
+    <string name="verse_work_read_state">Citit</string>
+    <string name="verse_work_watched_state">Vizionat</string>
+    <string name="verse_work_next">Următorul</string>
+    <string name="verse_work_downloaded">Descărcat</string>
+    <string name="verse_work_downloading">Se descarcă</string>
+    <string name="verse_work_sign_in">Conectare</string>
+    <string name="verse_work_sign_in_prompt">Conectează-te pentru a evalua acest titlu și a-l salva în listele tale.</string>
+    <string name="verse_work_your_rating">Evaluarea ta</string>
+    <string name="verse_work_your_reaction">Reacția ta</string>
+    <string name="verse_work_be_first">Fii prima persoană care evaluează acest titlu.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d evaluări</string>
+    <string name="verse_work_average_rating">Evaluare medie</string>
+    <string name="verse_work_find_hint">Caută acest titlu în sursele tale.</string>
+    <string name="verse_work_also_known_as">Cunoscut și ca</string>
+    <string name="verse_work_format">Format</string>
+    <string name="verse_work_year">An</string>
+    <string name="verse_work_next_update">Următoarea actualizare</string>
+    <string name="verse_work_related_on_source">Înrudite în această sursă</string>
+    <string name="verse_work_type">Tip</string>
+    <string name="verse_work_source">Sursă</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Încă nu este nimic în această listă.</string>
+    <string name="verse_library_category_main">Principală</string>
+    <string name="verse_library_clear_search">Șterge căutarea</string>
+    <string name="verse_library_discover_titles">Descoperă titluri</string>
+    <string name="verse_library_done">Gata</string>
+    <string name="verse_library_empty_sentence">Titlurile pe care le salvezi vor locui aici.</string>
+    <string name="verse_library_more_options">Mai multe opțiuni</string>
+    <string name="verse_library_no_results_sentence">Nimic nu corespunde căutării tale.</string>
+    <string name="verse_library_random_title">Deschide un titlu aleatoriu</string>
+    <string name="verse_library_remove">Elimină</string>
+    <string name="verse_library_search_hint">Caută în biblioteca ta</string>
+    <string name="verse_library_selected_count">%1$s selectate</string>
+    <string name="verse_profile_about_anilist_credit">Detaliile titlurilor și informațiile despre ilustrații provin de la AniList.</string>
+    <string name="verse_profile_account">Cont</string>
+    <string name="verse_profile_following_empty">Când vei urmări cititori, aceștia vor apărea aici.</string>
+    <string name="verse_profile_following_title">Persoane pe care le urmărești</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Datele tale</string>
+    <string name="verse_profile_group_your_app">Aplicația ta</string>
+    <string name="verse_profile_no_followers_sentence">Încă nu ai urmăritori.</string>
+    <string name="verse_profile_no_following_sentence">Încă nu urmărești pe nimeni.</string>
+    <string name="verse_profile_no_lists_sentence">Încă nu ai liste.</string>
+    <string name="verse_profile_replay_tour">Reia turul</string>
+    <string name="verse_profile_retry">Încearcă din nou</string>
+    <string name="verse_profile_sign_in_sentence">Conectează-te pentru a-ți sincroniza biblioteca și a urmări cititori.</string>
+    <string name="verse_profile_sources">Surse</string>
+    <string name="verse_profile_stats_chapters">Capitole citite</string>
+    <string name="verse_profile_stats_episodes">Episoade vizionate</string>
+    <string name="verse_profile_stats_titles">Titluri urmărite</string>
+    <string name="verse_profile_updates">Actualizări</string>
+    <string name="verse_profile_user_not_found_sentence">Nu am putut găsi acest cititor.</string>
+    <string name="verse_profile_group_help">Ajutor și despre</string>
+    <string name="verse_profile_advanced">Avansat</string>
+    <string name="verse_profile_advanced_subtitle">Cititor, player și altele</string>
+    <string name="verse_profile_content_tier_message">Ascunderea 18+ ascunde titlurile 18+ și sursele pentru adulți. Sursele mixte rămân vizibile. Afișarea tuturor cere confirmarea dispozitivului.</string>
+
+    
+    <string name="verse_first_run_title">Alegeți limba</string>
+    <string name="verse_first_run_subtitle">O puteți schimba mai târziu în Setări.</string>
+    <string name="verse_first_run_continue">Continuați</string>
+    <string name="verse_tour_home">Aceasta este pagina dvs. principală. Titlurile noi și populare apar aici.</string>
+    <string name="verse_tour_browse">Găsiți aici anime, manga și manhwa.</string>
+    <string name="verse_tour_library">Tot ce urmăriți se află aici.</string>
+    <string name="verse_tour_done_title">Sunteți gata!</string>
+    <string name="verse_tour_done">Bucurați-vă de Verse. Începeți prin descărcarea surselor.</string>
+    <string name="verse_tour_next">Următorul</string>
+    <string name="verse_tour_skip">Omite turul</string>
+    <string name="verse_tour_finish">Obține surse</string>
+    <string name="verse_download_all_sources">Descărcați toate sursele</string>
+    <string name="verse_download_all_subtitle">Adaugă surse cu o atingere. Poți alege și sursele tale mai jos.</string>
+    <string name="verse_downloading_sources">Se descarcă sursele…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Gata. %1$d surse instalate.</string>
+    <string name="verse_download_done_failures">%1$d instalate, %2$d nu au putut fi instalate. Încearcă din nou mai jos.</string>
+    <string name="verse_source_install">Instalați</string>
+    <string name="verse_source_installing">Se instalează…</string>
+    <string name="verse_source_installed">Instalat</string>
+    <string name="verse_details">Detalii</string>
+    <string name="verse_hide_details">Ascunde detaliile</string>
+    <string name="verse_stores_intro_short">Alegeți un magazin pentru a-i adăuga sursele.</string>
+    <string name="verse_store_short_yuzono">Anime în arabă, engleză și altele</string>
+    <string name="verse_store_short_secozzi">Propria bibliotecă Jellyfin sau Stremio</string>
+    <string name="verse_store_short_salmanbappi">Surse de anime în multe limbi</string>
+    <string name="verse_store_short_project_nox">Mai multe surse de anime</string>
+    <string name="verse_store_short_amrkmn">Copie de rezervă a Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga și manhwa în multe limbi</string>
+    <string name="verse_store_short_bilalmesk">Manga și manhwa în arabă și engleză</string>
+    <string name="verse_store_short_kavita">Propriul server Kavita</string>
+    <string name="verse_store_short_mhrepo">Surse de manga în multe limbi</string>
+    <string name="verse_store_short_nyora">Mai multe surse de manga</string>
+    <string name="verse_store_short_generic">Surse pentru biblioteca dvs.</string>
+    <string name="verse_sources_all_installed">Toate sursele sunt instalate.</string>
+    <string name="verse_store_install_failed">Instalarea a eșuat. Atingeți pentru a încerca din nou.</string>
+    <string name="verse_sources_title">Surse</string>
+    <string name="verse_sources_preparing">Se pregătește…</string>
+    <string name="verse_sources_choose_extensions">Alegeți extensii</string>
+    <string name="verse_sources_installed_count">%1$d din %2$d instalate</string>
+    <string name="verse_sources_load_failed">Sursele nu au putut fi încărcate. Verificați conexiunea și încercați din nou.</string>
+    <string name="verse_tour_start_reading">Începeți să citiți</string>
+    <string name="verse_tour_step_progress">%1$d din %2$d</string>
+    <string name="verse_guide_title">Primii pași</string>
+    <string name="verse_guide_subtitle">Câțiva pași opționali. Puteți schimba totul mai târziu în Setări.</string>
+
+    
+    <string name="verse_home_empty_message">Adăugați o sursă și poveștile dvs. vor apărea aici.</string>
+    <string name="verse_home_progress_chapters">%1$s din %2$s capitole</string>
+    <string name="verse_home_progress_episodes">%1$s din %2$s episoade</string>
+    <string name="verse_discover_sources">Surse</string>
+    <string name="verse_discover_no_genre_in_source">Încă nu există titluri %1$s în %2$s.</string>
+    <string name="verse_discover_section_empty">Încă nu e nimic aici.</string>
+    <string name="verse_discover_nothing_loaded">Nimic nu s-a putut încărca acum.</string>
+    <string name="verse_discover_offline_banner">Nimic nu s-a încărcat. Verifică conexiunea și încearcă din nou.</string>
+    <string name="verse_discover_see_all_trending">Vezi toate tendințele</string>
+    <string name="verse_discover_show_less">Arată mai puțin</string>
+    <string name="verse_discover_more_sources">Mai multe surse</string>
+    <string name="verse_discover_sources_off">Sursele tale sunt oprite. Pornește una ca să-i vezi titlurile aici.</string>
+    <string name="verse_discover_open_sources">Deschide sursele</string>
+    <string name="verse_discover_source_load_error">%1$s nu s-a putut încărca acum.</string>
+    <string name="verse_discover_search_unreachable">Căutarea nu a putut ajunge la sursele tale.</string>
+    <string name="verse_discover_search_empty_sources">Niciun rezultat în %1$d alte surse.</string>
+    <string name="verse_discover_found_in">Găsit în %1$s — se deschide…</string>
+    <string name="verse_discover_popular_searches">Căutări populare</string>
+    <string name="verse_discover_catalogue_error">Această sursă nu s-a putut încărca acum.</string>
+    <string name="verse_discover_catalogue_empty">Încă nu e nimic aici.</string>
+    <string name="verse_discover_in_library">În bibliotecă</string>
+    <string name="verse_discover_search_sources_off">Sursele tale sunt oprite. Pornește una, apoi caută aici.</string>
+    <string name="verse_genre_action">Acțiune</string>
+    <string name="verse_genre_adventure">Aventură</string>
+    <string name="verse_genre_comedy">Comedie</string>
+    <string name="verse_genre_drama">Dramă</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Groază</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Muzică</string>
+    <string name="verse_genre_mystery">Mister</string>
+    <string name="verse_genre_psychological">Psihologic</string>
+    <string name="verse_genre_romance">Romantic</string>
+    <string name="verse_genre_sci_fi">SF</string>
+    <string name="verse_genre_slice_of_life">Felie de viață</string>
+    <string name="verse_genre_sports">Sport</string>
+    <string name="verse_genre_supernatural">Supranatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Obține sursele tale</string>
+    <string name="verse_download_all_subtitle_count">Adaugă %1$d surse din %2$d magazine. Poți alege și sursele tale mai jos.</string>
+    <string name="verse_sources_adding_stores">Se adaugă magazine… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Nimic aici nu corespunde setării tale de conținut.</string>
+    <string name="verse_store_change_content_setting">Schimbă setarea de conținut</string>
+    <string name="verse_store_load_failed">Acest magazin nu a putut fi încărcat.</string>
+    <string name="verse_store_loading">Se încarcă sursele…</string>
+    <string name="verse_store_set_up">Configurează</string>
+    <string name="verse_store_self_hosted_hint">Deschide-l din Sursele tale de mai sus pentru a introduce adresa serverului tău.</string>
+    <string name="verse_stores_self_hosted_title">Serverul tău propriu</string>
+    <string name="verse_stores_self_hosted_intro">Acestea se conectează la un server pe care îl administrezi tu. Nu fac parte din Descarcă tot.</string>
+    <string name="verse_store_backup_copy">Copie de rezervă</string>
+    <string name="verse_tier_safe">Sigur</string>
+    <string name="verse_tier_mixed">Mixt</string>
+    <string name="verse_tier_some_18plus">Unele 18+</string>
+    <string name="verse_store_error_plain">Nu s-a putut ajunge la acest magazin. Verifică conexiunea și încearcă din nou.</string>
+    <string name="verse_store_error_detail">Detaliu eroare: %1$s</string>
+    <string name="verse_sources_no_search_results">Nicio sursă nu corespunde cu „%1$s”.</string>
+    <string name="verse_sources_clear_search">Șterge căutarea</string>
+    <string name="verse_sources_untrusted_plain">%1$d așteaptă aprobarea ta</string>
+
+    
+    <string name="verse_work_clear_filters">Șterge filtrele</string>
+    <string name="verse_work_continue_reading_plain">Continuă citirea</string>
+    <string name="verse_work_continue_season">Continuă · Sezonul %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Filtrele tale ascund toate capitolele.</string>
+    <string name="verse_work_filtered_empty_episodes">Filtrele tale ascund toate episoadele.</string>
+    <string name="verse_work_filtered_empty_seasons">Filtrele tale ascund toate sezoanele.</string>
+    <string name="verse_work_find_other_sources">Găsește în alte surse</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Roman ușor</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Muzică</string>
+    <string name="verse_work_format_novel">Roman</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Poveste unică</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Special</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV scurt</string>
+    <string name="verse_work_list_failed">Acest lucru nu a putut fi adăugat la listă. Încearcă din nou.</string>
+    <string name="verse_work_list_visibility">Cine poate vedea această listă?</string>
+    <string name="verse_work_migrate_plain">Mută la altă sursă</string>
+    <string name="verse_work_missing_items">%1$d numere lipsesc din această listă.</string>
+    <string name="verse_work_open_anilist">Deschide pe AniList</string>
+    <string name="verse_work_open_season">Deschide sezonul %1$s</string>
+    <string name="verse_work_open_source_page">Deschide pagina sursei</string>
+    <string name="verse_work_rating_failed">Evaluarea ta nu a putut fi salvată. Încearcă din nou.</string>
+    <string name="verse_work_ratings_count">%1$d evaluări</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Elimină din bibliotecă</string>
+    <string name="verse_work_role_background">Fundal</string>
+    <string name="verse_work_role_main">Principal</string>
+    <string name="verse_work_role_supporting">Secundar</string>
+    <string name="verse_work_select_hint">Apasă lung pe un element pentru a-l selecta.</string>
+    <string name="verse_work_showing_of">Se afișează %1$d din %2$d</string>
+    <string name="verse_work_sort_alpha">Alfabetic</string>
+    <string name="verse_work_sort_az">De la A la Z</string>
+    <string name="verse_work_sort_date">După dată</string>
+    <string name="verse_work_sort_number">După număr</string>
+    <string name="verse_work_sort_source">Ordinea sursei</string>
+    <string name="verse_work_sort_za">De la Z la A</string>
+    <string name="verse_work_update_interval_plain">Interval de verificare a actualizărilor</string>
+    <string name="verse_work_verse_average">Media Verse</string>
+    <string name="verse_work_view_cover">Vezi coperta</string>
+    <string name="verse_work_you_are_here">Ești aici</string>
+    <string name="verse_library_action_move">Mută</string>
+    <string name="verse_library_action_read">Citit</string>
+    <string name="verse_library_action_unread">Necitit</string>
+    <string name="verse_library_continue">Continuă</string>
+    <string name="verse_library_error_sentence">Ceva nu a mers bine la încărcarea bibliotecii tale.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Elimini %1$s titluri din biblioteca ta? Istoricul tău de lectură va rămâne.</string>
+    <string name="verse_library_remove_confirm_one">Elimini 1 titlu din biblioteca ta? Istoricul tău de lectură va rămâne.</string>
+    <string name="verse_library_retry">Încearcă din nou</string>
+    <string name="verse_library_select_titles">Selectează titluri</string>
+    <string name="verse_library_show_all">Afișează tot</string>
+    <string name="verse_library_type_empty_sentence">Încă nu există titluri de acest tip.</string>
+    <string name="verse_profile_advanced_title">Setări avansate</string>
+    <string name="verse_profile_back">Înapoi</string>
+    <string name="verse_profile_backup_storage">Copie de siguranță și stocare</string>
+    <string name="verse_profile_copy_debug">Copiază informații de depanare</string>
+    <string name="verse_profile_creating_list">Creare listă…</string>
+    <string name="verse_profile_deleting_account">Ștergere cont…</string>
+    <string name="verse_profile_downloads_subtitle">Capitole și episoade salvate</string>
+    <string name="verse_profile_follow_failed">Nu s-a putut actualiza urmărirea. Încearcă din nou.</string>
+    <string name="verse_profile_go_to_sign_in">Mergi la autentificare</string>
+    <string name="verse_profile_list_empty_sentence">Această listă este goală.</string>
+    <string name="verse_profile_list_error_sentence">Ceva nu a mers bine la încărcarea acestei liste.</string>
+    <string name="verse_profile_load_error_sentence">Ceva nu a mers bine la încărcarea acestui cititor.</string>
+    <string name="verse_profile_not_synced_yet">Încă nesincronizat</string>
+    <string name="verse_profile_open_profile">Deschide profilul</string>
+    <string name="verse_profile_open_reader">Deschide un cititor după numele de utilizator</string>
+    <string name="verse_profile_saving">Salvare…</string>
+    <string name="verse_profile_sign_out_confirm">Te deconectezi de la Verse? Biblioteca ta de pe acest dispozitiv va rămâne.</string>
+    <string name="verse_profile_signing_in">Autentificare…</string>
+    <string name="verse_profile_unnamed_reader">Cititor Verse</string>
+    <string name="verse_profile_uploading_avatar">Încărcare fotografie…</string>
+
+    
+    <string name="verse_tier_lock_needed">Setați mai întâi un blocaj de ecran al dispozitivului pentru a ridica nivelul de conținut.</string>
+
+    
+    <string name="verse_home_hero_view">Vezi</string>
+    <string name="verse_home_top_ten_trending">Top 10 în tendințe</string>
+    <string name="verse_home_search_hint">Caută povești</string>
+    <string name="verse_home_offline_note">Sunteți offline. Se afișează biblioteca dvs.</string>
+
+    
+    <string name="verse_discover_filters">Filtre</string>
+    <string name="verse_discover_more_genres">Mai multe genuri</string>
+    <string name="verse_discover_genres">Genuri</string>
+    <string name="verse_discover_website">Site web</string>
+    <string name="verse_discover_languages">Limbi</string>
+    <string name="verse_discover_search_partial">Unele surse nu au putut fi accesate. Le afișăm pe cele care au răspuns.</string>
+    <string name="verse_discover_search_partial_empty">Unele surse nu au putut fi accesate, iar restul nu au găsit nimic pentru \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Sursele tale</string>
+    <string name="verse_sources_see_stores">Vezi magazinele de mai jos</string>
+    <string name="verse_sources_setup_needed">Setarea ta de conținut ascunde toate sursele. Schimb-o pentru a obține surse.</string>
+    <string name="verse_download_stopped">Oprit. %1$d surse instalate.</string>
+    <string name="verse_source_queued">În coadă</string>
+    <string name="verse_source_hidden_by_tier">Instalat — ascuns de setarea ta de conținut</string>
+    <string name="verse_language_no_match">Nicio limbă nu corespunde cu „%1$s”.</string>
+    <string name="verse_tour_sources_hint">Acest buton aduce sursele tale. După tur, atinge-l — sau alege-ți sursele mai jos.</string>
+    <string name="verse_store_search_hint">Caută extensii</string>
+    <string name="verse_store_no_extension_match">Nicio extensie nu corespunde cu „%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">Alege cum arată Verse. Se schimbă imediat.</string>
+    <string name="verse_theme_system_subtitle">Urmează telefonul</string>
+    <string name="verse_theme_light_subtitle">Fundal luminos</string>
+    <string name="verse_theme_dark_subtitle">Fundal albastru închis</string>
+    <string name="verse_downloads_used">folosit de descărcări</string>
+    <string name="verse_downloads_see_titles">Vezi titlurile descărcate</string>
+    <string name="verse_downloads_wifi_only">Descarcă doar prin Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Economisește datele mobile</string>
+    <string name="verse_downloads_location">Locația descărcărilor</string>
+    <string name="verse_downloads_delete_all">Șterge toate descărcările</string>
+    <string name="verse_downloads_delete_all_subtitle">Eliberează spațiu pe acest telefon</string>
+    <string name="verse_downloads_delete_confirm">Toate capitolele și episoadele descărcate vor fi șterse. Biblioteca ta rămâne.</string>
+    <string name="verse_downloads_deleted">Descărcările au fost șterse</string>
+    <string name="verse_downloads_delete_failed">Descărcările nu au putut fi șterse. Încearcă din nou.</string>
+    <string name="verse_downloads_deleting">Se șterg descărcările…</string>
+    <string name="verse_copied">Copiat</string>
+    <string name="verse_language_search_hint">Caută limbi</string>
+    <string name="verse_language_clear_search">Șterge căutarea</string>
+    <string name="verse_language_no_results">Nicio limbă nu corespunde căutării tale.</string>
+    <string name="verse_library_filter">Filtru</string>
+    <string name="verse_library_select">Selectează</string>
+    <string name="verse_library_selected_hidden">%1$s selectate și ascunse de filtru</string>
+    <string name="verse_library_undo">Anulează</string>
+    <string name="verse_library_action_failed">Nu a funcționat. Încearcă din nou.</string>
+    <string name="verse_library_category_gone">Această listă nu mai este disponibilă.</string>
+    <string name="verse_library_identifying">Se identifică…</string>
+    <string name="verse_library_identify_failed">Unele titluri nu au putut fi identificate.</string>
+    <string name="verse_library_lists_title">Liste</string>
+    <string name="verse_library_lists_showing">Se afișează %1$s din %2$s liste</string>
+    <string name="verse_library_list_hidden">Ascunsă</string>
+    <string name="verse_library_list_show">Afișează</string>
+    <string name="verse_library_new_list_hint">Numele listei noi</string>
+    <string name="verse_library_create_list">Creează</string>
+    <string name="verse_library_unread_count">%1$s necitite</string>
+    <string name="verse_list_add_titles">Adaugă titluri</string>
+    <string name="verse_list_add_failed">Titlul nu a putut fi adăugat. Încearcă din nou.</string>
+    <string name="verse_list_not_found">Această listă nu mai este disponibilă.</string>
+    <string name="verse_list_no_candidates">Titlurile pe care le salvezi în bibliotecă vor apărea aici.</string>
+    <string name="verse_list_already_added">Deja în această listă</string>
+    <string name="verse_profile_last_synced">Ultima sincronizare: %1$s</string>
+    <string name="verse_username_label">Nume de utilizator</string>
+    <string name="verse_advanced_appearance_subtitle">Toate temele de culoare și opțiunile de afișare</string>
+    <string name="verse_advanced_downloads_subtitle">Viteză, formate și descărcări automate</string>
+    <string name="verse_advanced_library_subtitle">Sortare, categorii și actualizări</string>
+    <string name="verse_advanced_reader_subtitle">Pagini, direcție și confort la citire</string>
+    <string name="verse_advanced_player_subtitle">Redare, subtitrări și gesturi</string>
+    <string name="verse_advanced_tracking_subtitle">Conectează servicii de urmărire</string>
+    <string name="verse_advanced_browse_subtitle">Comportamentul surselor și extensiilor</string>
+    <string name="verse_advanced_security_subtitle">Blochează aplicația și protejează accesul</string>
+    <string name="verse_advanced_advanced_subtitle">Opțiuni tehnice pentru experți</string>
+
+    
+    <string name="verse_work_airing_in">Se difuzează în %1$s</string>
+    <string name="verse_work_chapter_fallback">Capitol</string>
+    <string name="verse_work_delete_chapters_count">Ștergeți %1$d capitole?</string>
+    <string name="verse_work_delete_episodes_count">Ștergeți %1$d episoade?</string>
+    <string name="verse_work_episode_fallback">Episod</string>
+    <string name="verse_work_filter_any">Toate</string>
+    <string name="verse_work_filter_exclude">Exclude</string>
+    <string name="verse_work_filter_include">Include</string>
+    <string name="verse_work_no_extra_info">Nu există informații suplimentare pentru această lucrare.</string>
+    <string name="verse_work_ratings_unavailable">Evaluările nu sunt disponibile pentru acest titlu.</string>
+    <string name="verse_work_scanlator_hidden">Ascuns</string>
+    <string name="verse_work_scanlator_hidden_chapters">Filtrul de scanlatori ascunde toate capitolele.</string>
+    <string name="verse_work_scanlator_shown">Afișat</string>
+    <string name="verse_work_selected_count">%1$d selectate</string>
+    <string name="verse_work_show_badges">Afișează insignele</string>
+    <string name="verse_work_show_titles">Afișează titlurile</string>
+    <string name="verse_work_tap_again_remove">Atingeți din nou evaluarea pentru a o elimina.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 sursă este ascunsă de setarea dvs. de conținut</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d surse sunt ascunse de setarea dvs. de conținut</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Afișează tot</string>
+    <string name="verse_work_scanlator_hide_all">Ascunde tot</string>
+
+    
+    <string name="verse_genre_dementia">Demență</string>
+    <string name="verse_genre_demons">Demoni</string>
+    <string name="verse_genre_game">Joc</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Istoric</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magie</string>
+    <string name="verse_genre_martial_arts">Arte marțiale</string>
+    <string name="verse_genre_military">Militar</string>
+    <string name="verse_genre_parody">Parodie</string>
+    <string name="verse_genre_police">Poliție</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Viață școlară</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Spațiu</string>
+    <string name="verse_genre_super_power">Superputere</string>
+    <string name="verse_genre_vampire">Vampir</string>
+    <string name="verse_search_genre_by_name">Căutat după nume</string>
+    <string name="verse_search_genre_chip">Gen: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Salvați o copie a bibliotecii și setărilor dvs. sau restaurați una.</string>
+    <string name="verse_backup_now">Faceți copie de rezervă acum</string>
+    <string name="verse_backup_started">Copierea de rezervă a început</string>
+    <string name="verse_backup_last">Ultima copie de rezervă: %1$s</string>
+    <string name="verse_backup_never">Nu există încă o copie de rezervă pe acest telefon.</string>
+    <string name="verse_advanced_data_subtitle">Programare copii de rezervă, cache și export bibliotecă</string>
+    <string name="verse_downloads_delete_partial">Unele descărcări nu au putut fi șterse. %1$s este încă pe telefonul dvs.</string>
+    <string name="verse_downloads_location_app_folder">Folderul aplicației Verse</string>
+    <string name="verse_library_identify_failed_soft">Nu s-a putut identifica — atingeți pentru a reîncerca</string>
+    <string name="verse_profile_sign_in_unavailable">Conectarea nu este încă disponibilă în această versiune. Tot restul funcționează fără cont.</string>
+    <string name="verse_theme_colors_on">Culorile Verse sunt activate</string>
+    <string name="verse_theme_colors_off">Sunt activate alte culori. Alegeți Luminos, Întunecat sau Sistem pentru a folosi culorile Verse.</string>
+    <string name="verse_list_candidates_loading">Se încarcă titlurile dvs.…</string>
+    <string name="verse_list_candidates_failed">Titlurile dvs. nu au putut fi încărcate.</string>
+
+    
+    <string name="verse_sources_all_off">Sursele tale sunt dezactivate. Le poți reactiva în Extensions.</string>
+    <string name="verse_sources_manage_extensions">Gestionează Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Găsește acest titlu</string>
+    <string name="verse_manual_match_explain">Nu am putut potrivi automat acest titlu. Alege-l pe cel corect:</string>
+    <string name="verse_manual_match_none">Niciunul dintre acestea</string>
+    <string name="verse_manual_match_no_results">Nu am găsit nimic pentru acest titlu.</string>
+    <string name="verse_manual_match_failed">Nu s-au putut încărca potrivirile. Verifică conexiunea și încearcă din nou.</string>
+    <string name="verse_manual_match_searching">Se caută…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Scrieți titlul în engleză sau romaji</string>
+    <string name="verse_manual_match_search_action">Căutare</string>
+
+    
+    <string name="verse_restore_sentence">Aceasta readuce biblioteca, listele și setările dvs. din fișierul de rezervă ales. Ceea ce este acum pe acest telefon va fi înlocuit cu conținutul fișierului.</string>
+    <string name="verse_restore_chosen_file">Fișierul ales: %1$s</string>
+    <string name="verse_restore_unnamed_file">Fișier de rezervă</string>
+    <string name="verse_restore_checking">Se verifică acest fișier…</string>
+    <string name="verse_restore_working">Se restaurează copia de rezervă… Acest lucru poate dura puțin. Puteți părăsi acest ecran — Verse vă va anunța când se termină.</string>
+    <string name="verse_restore_done">Biblioteca dvs. a revenit. Setările corespund fișierului, cu excepția setării dvs. de conținut, pe care o restaurare nu o ridică niciodată.</string>
+    <string name="verse_restore_failed">Restaurarea nu s-a încheiat. Verificați biblioteca și încercați din nou — sau alegeți alt fișier de rezervă.</string>
+    <string name="verse_restore_invalid_file">Acest fișier nu a putut fi citit ca o copie de rezervă Verse. Alegeți un fișier de rezervă creat de Verse și încercați din nou.</string>
+    <string name="verse_restore_missing_note">Unele lucruri din această copie de rezervă au nevoie de surse sau conturi care nu sunt încă pregătite pe acest telefon. Puteți restaura oricum; acele părți s-ar putea să nu se deschidă până nu le adăugați.</string>
+    <string name="verse_restore_pick_other">Alegeți alt fișier</string>
+    <string name="verse_downloads_location_loading">Se verifică…</string>
+    <string name="verse_library_list_will_show">Va fi afișată când atingeți Gata</string>
+    <string name="verse_library_list_keep_hidden">Păstrați ascunsă</string>
+    <string name="verse_library_removed_count">Au fost eliminate %1$d titluri din biblioteca dvs.</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Șterge genul</string>
+    <string name="verse_discover_sources_tier_hidden">Setarea dvs. de conținut vă ascunde sursele. Schimbați-o pentru a le vedea aici.</string>
+    <string name="verse_discover_change_content_setting">Schimbați setarea de conținut</string>
+    <string name="verse_discover_sources_language_hidden">Setarea dvs. de limbă vă ascunde sursele. Activați o limbă în Surse pentru a le vedea aici.</string>
+
+    
+    <string name="verse_restore_waiting">O altă restaurare se încheie mai întâi. A ta va începe singură. Poți părăsi acest ecran — Verse o va porni pentru tine.</string>
+    <string name="verse_restore_background">Restaurarea continuă în fundal. Poți pleca — biblioteca ta se va actualiza când se termină.</string>
+    <string name="verse_library_selected_list_a11y">Lista %1$s este selectată. Atinge pentru a afișa lista principală.</string>
+    <string name="verse_library_titles_in_list">%1$s titluri în această listă</string>
+    <string name="verse_library_titles_in_list_one">1 titlu în această listă</string>
+    <string name="verse_library_titles_all_lists">%1$s titluri în toate listele</string>
+    <string name="verse_library_titles_all_lists_one">1 titlu în toate listele</string>
+
+    
+    <string name="verse_home_badge_unread">Capitole și episoade necitite în sursele pe care le poți vedea: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Se salvează…</string>
+    <string name="verse_manual_match_confirm_failed">Nu s-a putut salva această potrivire. Verifică conexiunea și încearcă din nou.</string>
+
+    
+    <string name="verse_download_nothing_new">Nu este nimic nou de descărcat.</string>
+    <string name="verse_sources_extensions_off">Sursele tale instalate sunt oprite. Pornește-le din nou în Extensions.</string>
+    <string name="verse_sources_only_local">Până acum, doar fișierele tale locale.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Setarea dvs. de conținut ascunde această sursă. Schimbați-o pentru a-i vedea titlurile aici.</string>
+    <string name="verse_discover_trending_tier_hidden">Setarea dvs. de conținut ascunde titlurile populare. Schimbați-o pentru a le vedea aici.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Gata. %1$d surse instalate. %2$d omise din cauza setării de conținut.</string>
+    <string name="verse_download_done_skipped_failures">%2$d omise din cauza setării de conținut. %1$d instalate, %3$d nu au putut fi instalate. Încearcă din nou mai jos.</string>
+    <string name="verse_download_stopped_skipped">Oprit. %1$d surse instalate. %2$d omise din cauza setării de conținut.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Momentan nu există titluri %1$s în tendințe.</string>
+    <string name="verse_search_locals_only_tier_hidden">Momentan pot fi căutate doar fișierele tale locale. Celelalte surse sunt ascunse de setarea ta de conținut.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Setarea dvs. de conținut ascunde acest titlu. Schimbați-o pentru a vedea mai multe despre el aici.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Restaurarea a fost anulată înainte de a se termina.</string>
+    <string name="verse_restore_foreign_running">O restaurare este deja în curs. Când se termină, poți restaura acest fișier.</string>
+    <string name="verse_library_tier_hidden_count">%1$d titluri sunt ascunse de setarea ta de conținut</string>
+    <string name="verse_library_tier_hidden_one">1 titlu este ascuns de setarea ta de conținut</string>
+    <string name="verse_library_list_hidden_search">Nicio potrivire în această listă. Potrivirile tale sunt în celelalte liste.</string>
+    <string name="verse_library_list_hidden_filter">Filtrul tău de tip ascunde această listă.</string>
+    <string name="verse_library_search_type_hidden">Filtrul tău de tip ascunde potrivirile tale.</string>
+    <string name="verse_library_see_your_titles">Vezi titlurile tale</string>
+    <string name="verse_tier_auth_failed">Asta nu a reușit. Setarea ta de conținut este neschimbată.</string>
+    <string name="verse_profile_avatar_too_large">Această imagine este prea mare. Alege una mai mică.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Mai multe opțiuni pentru %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Nicio potrivire în listele tale afișate. Potrivirile tale sunt în listele ascunse.</string>
+    <string name="verse_library_type_hidden_lists">Niciun titlu de acest tip în listele tale afișate. Ale tale sunt în listele ascunse.</string>
+    <string name="verse_library_titles_hidden_lists">Titlurile tale sunt în listele ascunse.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Titlu ascuns</string>
+    <string name="verse_list_add_check_failed">Nu s-a putut verifica acest titlu acum. Încearcă din nou peste un moment.</string>
+    <string name="verse_downloads_delete_still_working">Descărcările încă se șterg. Acest lucru poate dura ceva timp.</string>
+    <string name="verse_downloads_deleting_hide">Ascunde</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Niciun rezultat pentru „%1$s” în fișierele locale. Adaugă surse pentru a căuta mai mult.</string>
+    <string name="verse_work_tier_unchecked">Acest titlu nu a putut fi verificat încă, așa că rămâne ascuns deocamdată. Încearcă din nou sau schimbă setarea de conținut pentru a-l vedea.</string>
+    <string name="verse_list_add_hidden_by_tier">Acel titlu este ascuns de setarea ta de conținut, așa că nu a fost adăugat.</string>
+    <string name="verse_download_run_error">Ceva nu a mers bine, așa că descărcarea s-a oprit devreme. Surse instalate: %1$d. Încercați din nou mai jos.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Momentan pot fi căutate doar fișierele tale locale. Sursele tale sunt oprite.</string>
+    <string name="verse_search_locals_only_language_hidden">Momentan pot fi căutate doar fișierele tale locale. Setarea dvs.</string>
+    <string name="verse_work_tier_checking">Se verifică acest titlu…</string>
+    <string name="verse_work_tier_unchecked_no_match">Acest titlu nu a putut fi verificat încă, așa că rămâne ascuns deocamdată. Găsește titlul corect pentru a-l verifica sau schimbă setarea de conținut pentru a-l vedea.</string>
+    <string name="verse_profile_list_more_title_one">încă 1 titlu</string>
+    <string name="verse_profile_list_more_titles">încă %1$d titluri</string>
+    <string name="verse_language_results_count">Limbi: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Setarea dvs. de conținut nu a putut fi restaurată, așa că rămâne cum era. Tot restul a revenit.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Se verifică 1 titlu…</string>
+    <string name="verse_profile_list_checking_count">Se verifică %1$d titluri…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Evaluările nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Găsit în %1$s — deschideți-l din rezultatele de mai jos</string>
 </resources>
