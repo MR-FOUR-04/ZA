@@ -44,7 +44,7 @@ jobs:
           cache-provider: basic
 
       - name: Clear stale Kotlin caches
-        run: rm -rf ~/.gradle/caches/kotlin-dsl ~/.gradle/caches/build-cache-1; find ~/.gradle/caches -maxdepth 3 -iname "*kotlin*" -exec rm -rf {} + 2>/dev/null || true
+        run: rm -rf ~/.gradle/caches/kotlin-dsl ~/.gradle/caches/build-cache-1 ~/.gradle/caches/transforms-*; find ~/.gradle/caches -maxdepth 3 -iname "*kotlin*" -exec rm -rf {} + 2>/dev/null || true
 
       - name: Set version code
         run: echo "VERSE_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
@@ -59,7 +59,7 @@ jobs:
           test -d "$ANDROID_HOME/platforms/android-37" || cp -r "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37"
 
       - name: Build release APK
-        run: ./gradlew assembleRelease -PverseVersionCode="$VERSE_VERSION_CODE"
+        run: ./gradlew assembleRelease -PverseVersionCode="$VERSE_VERSION_CODE" --no-build-cache
 
       - name: Run unit tests
         run: ./gradlew testReleaseUnitTest
