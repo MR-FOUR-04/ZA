@@ -954,4 +954,27 @@
     <!-- Verse -->
     <string name="not_selected">هەڵنەبژێردراوە</string>
     <string name="selected">هەڵبژێردراوە</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">ڕاپۆرتەکانی کێشە بنێرە</string>
+    <string name="pref_problem_reports_summary">ڕاپۆرتەکانی کێشە بە شێوەیەکی خۆکار بنێرە بۆ یارمەتیدان لە چاککردنی کێشەکان. تەنها وردەکاری تەکنیکی دەنێردرێت (جۆری هەڵە، وەشانی ئەپ و ئامێر) — هەرگیز کتێبخانەکەت، هەژمارەکەت یان چالاکی خوێندنەوەت نانێردرێت</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">ئەم کۆپییەی Verse لەوانەیە ڕاستەقینە نەبێت</string>
+    <string name="verse_tamper_message">Verse خۆی پشکنی و بینی کە ئەم کۆپییە دوای دروستکردنی گۆڕدراوە. لەوانەیە کەسێک کۆپی کردبێت یان دەستکاری کردبێت. بۆ سەلامەتیت، Verse دیسان لە پەڕەی فەرمی دابەزاندن وەربگرە. نوێکردنەوەکان لەم کۆپییەدا کوژێنراونەتەوە.</string>
+    <string name="verse_tamper_get_official">Verse فەرمی وەربگرە</string>
+    <string name="verse_update_blocked_tamper">نوێکردنەوەکان کوژێنراونەتەوە چونکە ئەم کۆپییەی Verse لەوانەیە ڕاستەقینە نەبێت.</string>
+    <string name="verse_update_check_code">کۆدی سەلامەتی نوێکردنەوە: %1$s</string>
+    <string name="verse_update_copy_code">کۆدی تەواو کۆپی بکە</string>
+    <string name="verse_update_verify_failed_title">نوێکردنەوەکە بۆ سەلامەتیت وەستێنرا</string>
+    <string name="verse_update_verify_failed_message">نوێکردنەوە دابەزێنراوەکە لەگەڵ کۆدی سەلامەتی Verse ناگونجێت، بۆیە سڕایەوە و دانامەزرێت. تکایە نوێکردنەوەکە دیسان لە پەڕە فەرمییەکە دابەزێنە.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">بیرگەی هەڵگرتن پڕ بووە</string>
+    <string name="verse_storage_full_body">Verse نەیتوانی کتێبخانەکەی بکاتەوە چونکە شوێنی هەڵگرتن لەم ئامێرەدا تەواو بووە. هەندێک شوێن ئازاد بکە و دووبارە هەوڵ بدە.</string>
+    <string name="verse_storage_full_open_settings">ڕێکخستنەکانی هەڵگرتن بکەرەوە</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">پۆڵدەری هەڵگرتنەکەت بەردەست نییە، بۆیە ئەم پشتگیرییە لە پۆڵدەری ئەپەکەدا پاشەکەوت کرا.</string>
+    <string name="verse_storage_fallback_in_use">پۆڵدەری هەڵگرتن بەردەست نییە — لە ئێستادا پۆڵدەری ئەپەکە بەکاردێت</string>
 </resources>

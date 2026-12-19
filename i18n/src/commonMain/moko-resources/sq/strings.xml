@@ -1418,4 +1418,27 @@
     <!-- Verse -->
     <string name="not_selected">Nuk është zgjedhur</string>
     <string name="selected">Zgjedhur</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Dërgo raporte problemesh</string>
+    <string name="pref_problem_reports_summary">Dërgo automatikisht raporte anonime të rrëzimeve për të ndihmuar në rregullimin e problemeve. Dërgohen vetëm detaje teknike (lloji i gabimit, versioni i aplikacionit dhe pajisjes) — kurrë biblioteka, llogaria apo aktiviteti juaj i leximit</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Kjo kopje e Verse mund të mos jetë origjinale</string>
+    <string name="verse_tamper_message">Verse kontrolloi veten dhe zbuloi se kjo kopje u ndryshua pasi u krijua. Dikush mund ta ketë kopjuar ose ndryshuar. Për sigurinë tuaj, merrni Verse përsëri nga faqja zyrtare e shkarkimit. Përditësimet janë të fikura në këtë kopje.</string>
+    <string name="verse_tamper_get_official">Merrni Verse zyrtar</string>
+    <string name="verse_update_blocked_tamper">Përditësimet janë të fikura sepse kjo kopje e Verse mund të mos jetë origjinale.</string>
+    <string name="verse_update_check_code">Kodi i sigurisë së përditësimit: %1$s</string>
+    <string name="verse_update_copy_code">Kopjo kodin e plotë</string>
+    <string name="verse_update_verify_failed_title">Përditësimi u ndal për sigurinë tuaj</string>
+    <string name="verse_update_verify_failed_message">Përditësimi i shkarkuar nuk përputhet me kodin e sigurisë nga Verse, prandaj u fshi dhe nuk do të instalohet. Ju lutemi shkarkoni përsëri përditësimin nga faqja zyrtare.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Ruajtja është plot</string>
+    <string name="verse_storage_full_body">Verse nuk mundi ta hapte bibliotekën e vet sepse këtij pajisjeje i mbaroi hapësira e ruajtjes. Liro pak hapësirë dhe provo përsëri.</string>
+    <string name="verse_storage_full_open_settings">Hap cilësimet e ruajtjes</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Dosja juaj e ruajtjes nuk është e disponueshme, kështu që kjo kopje rezervë u ruajt në dosjen e aplikacionit.</string>
+    <string name="verse_storage_fallback_in_use">Dosja e ruajtjes nuk është e disponueshme — për momentin përdoret dosja e aplikacionit</string>
 </resources>

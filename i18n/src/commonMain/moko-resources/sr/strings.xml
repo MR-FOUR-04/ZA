@@ -1514,4 +1514,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Пронађено у %1$s — отворите га из резултата у наставку</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Шаљи извештаје о проблемима</string>
+    <string name="pref_problem_reports_summary">Аутоматски шаљи анонимне извештаје о падовима да би се помогло у отклањању проблема. Шаљу се само технички подаци (врста грешке, верзија апликације и уређаја) — никада ваша библиотека, налог или активност читања</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Ова копија Verse-а можда није оригинална</string>
+    <string name="verse_tamper_message">Verse је проверио себе и открио да је ова копија промењена након што је направљена. Неко је можда копирао или изменио. Ради ваше безбедности преузмите Verse поново са званичне странице за преузимање. Ажурирања су искључена у овој копији.</string>
+    <string name="verse_tamper_get_official">Преузмите званични Verse</string>
+    <string name="verse_update_blocked_tamper">Ажурирања су искључена јер ова копија Verse-а можда није оригинална.</string>
+    <string name="verse_update_check_code">Безбедносни код ажурирања: %1$s</string>
+    <string name="verse_update_copy_code">Копирај цео код</string>
+    <string name="verse_update_verify_failed_title">Ажурирање заустављено ради ваше безбедности</string>
+    <string name="verse_update_verify_failed_message">Преузето ажурирање не одговара безбедносном коду Verse-а, па је обрисано и неће бити инсталирано. Преузмите ажурирање поново са званичне странице.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Складиште је пуно</string>
+    <string name="verse_storage_full_body">Verse није могао да отвори своју библиотеку јер је на овом уређају понестало простора за складиштење. Ослободите мало простора и покушајте поново.</string>
+    <string name="verse_storage_full_open_settings">Отвори подешавања складишта</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Ваша фасцикла за складиштење није доступна, па је ова резервна копија сачувана у фасцикли апликације.</string>
+    <string name="verse_storage_fallback_in_use">Фасцикла за складиштење није доступна — за сада се користи фасцикла апликације</string>
 </resources>

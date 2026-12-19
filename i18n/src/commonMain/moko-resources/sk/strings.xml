@@ -1378,4 +1378,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Nájdené v %1$s — otvorte ho z výsledkov nižšie</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Odosielať hlásenia problémov</string>
+    <string name="pref_problem_reports_summary">Automaticky odosielať anonymné hlásenia pádov, ktoré pomáhajú opravovať problémy. Odosielajú sa iba technické údaje (typ chyby, verzia aplikácie a zariadenia) — nikdy vaša knižnica, účet ani aktivita čítania</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Táto kópia Verse nemusí byť pravá</string>
+    <string name="verse_tamper_message">Verse sa skontroloval a zistil, že táto kópia bola po svojom vytvorení zmenená. Niekto ju mohol skopírovať alebo upraviť. Pre vašu bezpečnosť si Verse stiahnite znova z oficiálnej stránky na stiahnutie. Aktualizácie sú v tejto kópii vypnuté.</string>
+    <string name="verse_tamper_get_official">Získať oficiálny Verse</string>
+    <string name="verse_update_blocked_tamper">Aktualizácie sú vypnuté, pretože táto kópia Verse nemusí byť pravá.</string>
+    <string name="verse_update_check_code">Bezpečnostný kód aktualizácie: %1$s</string>
+    <string name="verse_update_copy_code">Kopírovať celý kód</string>
+    <string name="verse_update_verify_failed_title">Aktualizácia zastavená pre vašu bezpečnosť</string>
+    <string name="verse_update_verify_failed_message">Stiahnutá aktualizácia nezodpovedá bezpečnostnému kódu od Verse, takže bola zmazaná a nebude nainštalovaná. Stiahnite si aktualizáciu znova z oficiálnej stránky.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Úložisko je plné</string>
+    <string name="verse_storage_full_body">Verse nemohlo otvoriť svoju knižnicu, pretože tomuto zariadeniu došlo miesto v úložisku. Uvoľnite nejaké miesto a skúste to znova.</string>
+    <string name="verse_storage_full_open_settings">Otvoriť nastavenia úložiska</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Váš priečinok úložiska nie je dostupný, takže táto záloha bola uložená do priečinka aplikácie.</string>
+    <string name="verse_storage_fallback_in_use">Priečinok úložiska nie je dostupný — zatiaľ sa používa priečinok aplikácie</string>
 </resources>
