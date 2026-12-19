@@ -79,8 +79,11 @@ class BrowseScreenModel(
         fun matches(type: WorkType): Boolean = when (this) {
             ALL -> true
             ANIME -> type == WorkType.ANIME
-            MANGA -> type == WorkType.MANGA || type == WorkType.MANHUA ||
-                type == WorkType.NOVEL || type == WorkType.OTHER
+            MANGA ->
+                type == WorkType.MANGA ||
+                    type == WorkType.MANHUA ||
+                    type == WorkType.NOVEL ||
+                    type == WorkType.OTHER
             MANHWA -> type == WorkType.MANHWA
         }
     }
@@ -145,10 +148,12 @@ class BrowseScreenModel(
     }
 
     private var sectionsJob: Job? = null
+
     // Every "More sources" batch runs to completion: a new batch
     // never cancels the one before it, so no section is stranded
     // in LOADING. Only a full section reload cancels them.
     private val loadMoreJobs = mutableSetOf<Job>()
+
     // Unfiltered trending, retained so a tier change re-filters
     // immediately instead of waiting for the next refresh.
     private var rawTrending: List<tachiyomi.domain.work.model.TrendingWork> = emptyList()
@@ -180,6 +185,7 @@ class BrowseScreenModel(
      * the cache instead of serving stale genre options.
      */
     private val genreOptionsCache = ConcurrentHashMap<String, List<String>>()
+
     // Written by the source collector, read by section loads on
     // other threads: volatile so a load's stamp check never reads
     // a stale fingerprint.
@@ -318,13 +324,15 @@ class BrowseScreenModel(
                     mangaExtensionSources.all { source ->
                         val warning = mangaWarnings[source.id]
                         warning != null && warning !in tier.enabledWarnings()
-                    } && animeExtensionSources.all { source ->
+                    } &&
+                    animeExtensionSources.all { source ->
                         val warning = animeWarnings[source.id]
                         warning != null && warning !in tier.enabledWarnings()
                     }
                 val hiddenByTier = !hasExtensionSources && allKnownTierHidden
                 val hiddenByLanguage = !hiddenByTier &&
-                    !hasExtensionSources && !hasEnabledExtensionSources &&
+                    !hasExtensionSources &&
+                    !hasEnabledExtensionSources &&
                     hasLanguageHiddenSources()
                 // Enabled extension sources exist but none can
                 // browse and the tier is not known to be the
@@ -332,7 +340,8 @@ class BrowseScreenModel(
                 // diagnosis waits (bounded by the managers'
                 // first load) instead of guessing a blocker.
                 val diagnosisPending = hasEnabledExtensionSources &&
-                    !hasExtensionSources && !hiddenByTier
+                    !hasExtensionSources &&
+                    !hiddenByTier
                 DerivedSources(
                     sources = interleave(manga, anime),
                     hasExtensionSources = hasExtensionSources,
@@ -343,11 +352,14 @@ class BrowseScreenModel(
                     // Package + version of every installed
                     // extension: any install, update or removal
                     // changes it and retires cached genre options.
-                    extensionFingerprint = (mangaExtensions.map {
-                        "${it.pkgName}:${it.versionCode}"
-                    } + animeExtensions.map {
-                        "${it.pkgName}:${it.versionCode}"
-                    }).sorted().joinToString(","),
+                    extensionFingerprint = (
+                        mangaExtensions.map {
+                            "${it.pkgName}:${it.versionCode}"
+                        } +
+                            animeExtensions.map {
+                                "${it.pkgName}:${it.versionCode}"
+                            }
+                        ).sorted().joinToString(","),
                 )
             }
             // Sources count as loaded only once the whole
@@ -504,7 +516,8 @@ class BrowseScreenModel(
      */
     private fun catalogueStale(): Boolean {
         val mangaCatalogueIds = mangaSourceManager.getCatalogueSources()
-            .map { it.id }.toSet() - LocalMangaSource.ID
+            .map { it.id }.toSet() -
+            LocalMangaSource.ID
         val mangaExtensionIds = mangaExtensionManager.installedExtensionsFlow.value
             .flatMap { extension -> extension.sources }
             .filterIsInstance<CatalogueSource>()
@@ -512,7 +525,8 @@ class BrowseScreenModel(
         if (mangaCatalogueIds != mangaExtensionIds) return true
         val animeCatalogueIds = animeSourceManager.getAll()
             .filterIsInstance<AnimeCatalogueSource>()
-            .map { it.id }.toSet() - LocalAnimeSource.ID
+            .map { it.id }.toSet() -
+            LocalAnimeSource.ID
         val animeExtensionIds = animeExtensionManager.installedExtensionsFlow.value
             .flatMap { extension -> extension.sources }
             .filterIsInstance<AnimeCatalogueSource>()
@@ -733,7 +747,8 @@ class BrowseScreenModel(
         val toLoad = mutableListOf<DiscoverSource>()
         val sections = shown.map { source ->
             val old = oldByKey[source.key]
-            if (old != null && old.source == source &&
+            if (old != null &&
+                old.source == source &&
                 !(reloadLoading && old.status == SectionStatus.LOADING)
             ) {
                 old
@@ -1234,8 +1249,10 @@ class BrowseScreenModel(
 
         /** Extension sources are installed but every one is turned off. */
         val sourcesTurnedOff: Boolean
-            get() = sourcesLoaded && hasInstalledSources &&
-                !hasEnabledExtensionSources && !hiddenByLanguage
+            get() = sourcesLoaded &&
+                hasInstalledSources &&
+                !hasEnabledExtensionSources &&
+                !hiddenByLanguage
 
         /**
          * The add-sources banner is on screen: sources are
@@ -1255,8 +1272,11 @@ class BrowseScreenModel(
          * never adds a second gold primary beside them).
          */
         val deadEndShown: Boolean
-            get() = !isLoading && !everythingFailed && !bannerShown &&
-                visibleTrending.isEmpty() && visibleSections.isEmpty()
+            get() = !isLoading &&
+                !everythingFailed &&
+                !bannerShown &&
+                visibleTrending.isEmpty() &&
+                visibleSections.isEmpty()
 
         /**
          * Genre chips offer the standard AniList genre set, not
@@ -1299,8 +1319,10 @@ class BrowseScreenModel(
             get() = sections.filter { section ->
                 when (section.status) {
                     SectionStatus.RESULTS -> section.matchesType(typeFilter) &&
-                        (section.source.isAnime ||
-                            section.visibleMangaItems(typeFilter).isNotEmpty())
+                        (
+                            section.source.isAnime ||
+                                section.visibleMangaItems(typeFilter).isNotEmpty()
+                            )
                     SectionStatus.LOADING, SectionStatus.ERROR, SectionStatus.EMPTY ->
                         !section.source.isAnime || typeFilter.matches(WorkType.ANIME)
                 }
@@ -1315,7 +1337,8 @@ class BrowseScreenModel(
 
         /** Every load failed: trending and all shown sections. */
         val everythingFailed: Boolean
-            get() = trendingError && sections.isNotEmpty() &&
+            get() = trendingError &&
+                sections.isNotEmpty() &&
                 sections.all { it.status == SectionStatus.ERROR }
 
         val isLoading: Boolean

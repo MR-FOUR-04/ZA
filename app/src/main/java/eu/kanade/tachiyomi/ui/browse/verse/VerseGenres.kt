@@ -408,8 +408,12 @@ object VerseGenres {
             "el" to "Τρόμος", "he" to "אימה",
         ),
         "Mahou Shoujo" to mapOf(
-            "ar" to "فتيات ساحرات", "ru" to "Махо-сёдзё", "ja" to "魔法少女",
-            "ko" to "마법소녀", "zh" to "魔法少女", "th" to "สาวน้อยเวทมนตร์",
+            "ar" to "فتيات ساحرات",
+            "ru" to "Махо-сёдзё",
+            "ja" to "魔法少女",
+            "ko" to "마법소녀",
+            "zh" to "魔法少女",
+            "th" to "สาวน้อยเวทมนตร์",
         ),
         "Mecha" to mapOf(
             "ar" to "ميكا", "tr" to "Meka", "ru" to "Меха", "ja" to "メカ",
@@ -559,20 +563,44 @@ object VerseGenres {
             "he" to "כוח על",
         ),
         "Shounen" to mapOf(
-            "ar" to "شونين", "ru" to "Сёнен", "uk" to "Сьонен", "ja" to "少年",
-            "ko" to "소년", "zh" to "少年", "th" to "โชเน็น", "hi" to "शोनेन",
+            "ar" to "شونين",
+            "ru" to "Сёнен",
+            "uk" to "Сьонен",
+            "ja" to "少年",
+            "ko" to "소년",
+            "zh" to "少年",
+            "th" to "โชเน็น",
+            "hi" to "शोनेन",
         ),
         "Seinen" to mapOf(
-            "ar" to "سينين", "ru" to "Сейнен", "uk" to "Сейнен", "ja" to "青年",
-            "ko" to "청년", "zh" to "青年", "th" to "เซเน็น", "hi" to "सेनेन",
+            "ar" to "سينين",
+            "ru" to "Сейнен",
+            "uk" to "Сейнен",
+            "ja" to "青年",
+            "ko" to "청년",
+            "zh" to "青年",
+            "th" to "เซเน็น",
+            "hi" to "सेनेन",
         ),
         "Shoujo" to mapOf(
-            "ar" to "شوجو", "ru" to "Сёдзё", "uk" to "Сьодзьо", "ja" to "少女",
-            "ko" to "소녀", "zh" to "少女", "th" to "โชโจ", "hi" to "शोजो",
+            "ar" to "شوجو",
+            "ru" to "Сёдзё",
+            "uk" to "Сьодзьо",
+            "ja" to "少女",
+            "ko" to "소녀",
+            "zh" to "少女",
+            "th" to "โชโจ",
+            "hi" to "शोजो",
         ),
         "Josei" to mapOf(
-            "ar" to "جوسي", "ru" to "Дзёсей", "uk" to "Джьосей", "ja" to "女性",
-            "ko" to "여성", "zh" to "女性", "th" to "โจเซ", "hi" to "जोसेई",
+            "ar" to "جوسي",
+            "ru" to "Дзёсей",
+            "uk" to "Джьосей",
+            "ja" to "女性",
+            "ko" to "여성",
+            "zh" to "女性",
+            "th" to "โจเซ",
+            "hi" to "जोसेई",
         ),
         "Parody" to mapOf(
             "ar" to "محاكاة ساخرة", "es" to "Parodia", "pt" to "Paródia",
@@ -648,12 +676,22 @@ object VerseGenres {
             "fa" to "یوری",
         ),
         "Shounen Ai" to mapOf(
-            "ar" to "شونين آي", "ru" to "Сёнэн-ай", "uk" to "Сьонен-ай",
-            "ja" to "少年愛", "ko" to "소년애", "zh" to "少年爱", "th" to "โชเน็นไอ",
+            "ar" to "شونين آي",
+            "ru" to "Сёнэн-ай",
+            "uk" to "Сьонен-ай",
+            "ja" to "少年愛",
+            "ko" to "소년애",
+            "zh" to "少年爱",
+            "th" to "โชเน็นไอ",
         ),
         "Shoujo Ai" to mapOf(
-            "ar" to "شوجو آي", "ru" to "Сёдзё-ай", "uk" to "Сьодзьо-ай",
-            "ja" to "少女愛", "ko" to "소녀애", "zh" to "少女爱", "th" to "โชโจไอ",
+            "ar" to "شوجو آي",
+            "ru" to "Сёдзё-ай",
+            "uk" to "Сьодзьо-ай",
+            "ja" to "少女愛",
+            "ko" to "소녀애",
+            "zh" to "少女爱",
+            "th" to "โชโจไอ",
         ),
     )
 
@@ -986,9 +1024,10 @@ object VerseGenres {
         val names = namesByCanonical[canonicalGenre].orEmpty()
         return names.any { name ->
             val nameTokens = name.split(' ').filter { it.isNotEmpty() }
-            nameTokens.isNotEmpty() && nameTokens.all { nameToken ->
-                partTokens.any { partToken -> tokensMatch(nameToken, partToken) }
-            }
+            nameTokens.isNotEmpty() &&
+                nameTokens.all { nameToken ->
+                    partTokens.any { partToken -> tokensMatch(nameToken, partToken) }
+                }
         }
     }
 
@@ -1023,12 +1062,13 @@ object VerseGenres {
         // Format filters ("Type", "نوع العمل", "Format") are never
         // genre filters, whatever hint their name also carries.
         val isFormatFilter = formatFilterNameHints.any { hint ->
-            hint.isNotEmpty() && hint.all { token ->
-                val cjk = token.any { char ->
-                    char in '぀'..'ヿ' || char in '一'..'鿿' || char in '가'..'힯'
+            hint.isNotEmpty() &&
+                hint.all { token ->
+                    val cjk = token.any { char ->
+                        char in '぀'..'ヿ' || char in '一'..'鿿' || char in '가'..'힯'
+                    }
+                    token in nameTokens || (cjk && normalized.contains(token))
                 }
-                token in nameTokens || (cjk && normalized.contains(token))
-            }
         }
         if (isFormatFilter) return false
         return genreFilterNameHints.any { hint ->
@@ -1038,7 +1078,8 @@ object VerseGenres {
             // as substrings instead of tokens.
             val cjkMatch = hint.any { char ->
                 char in '぀'..'ヿ' || char in '一'..'鿿' || char in '가'..'힯'
-            } && normalized.contains(hint)
+            } &&
+                normalized.contains(hint)
             tokenMatch || cjkMatch
         }
     }
@@ -1064,10 +1105,11 @@ object VerseGenres {
      */
     fun looksLikeFormatOptions(options: List<String>): Boolean {
         val realOptions = options.filterNot { isSentinelOptionName(it) }
-        return realOptions.isNotEmpty() && realOptions.all { option ->
-            val parts = genreParts(option).filterNot { isSentinelOptionName(it) }
-            parts.isNotEmpty() && parts.all { normalize(it) in formatOptionNames }
-        }
+        return realOptions.isNotEmpty() &&
+            realOptions.all { option ->
+                val parts = genreParts(option).filterNot { isSentinelOptionName(it) }
+                parts.isNotEmpty() && parts.all { normalize(it) in formatOptionNames }
+            }
     }
 
     /**

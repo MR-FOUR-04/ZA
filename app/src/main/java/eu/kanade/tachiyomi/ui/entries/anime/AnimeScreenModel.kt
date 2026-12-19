@@ -770,8 +770,10 @@ class AnimeScreenModel(
                 entrySourceId = anime.source,
                 entryUrl = anime.url,
             )
-            val metadata = (result as? eu.kanade.tachiyomi.data.metadata.WorkMetadataService
-                .MetadataResult.Success)?.metadata
+            val metadata = (
+                result as? eu.kanade.tachiyomi.data.metadata.WorkMetadataService
+                    .MetadataResult.Success
+                )?.metadata
             // A stored id the service definitively rejected (by-id
             // title mismatch or 404) is cleared from the entry, or
             // every future open repeats the purge/refetch cycle.
@@ -953,7 +955,8 @@ class AnimeScreenModel(
                 // drained flight gets one bounded re-read.
                 updateSuccessState {
                     identityChanged = it.verseAnilistId != confidentId
-                    val repoCleanNow = confidentId == null || guardAtFetch == null ||
+                    val repoCleanNow = confidentId == null ||
+                        guardAtFetch == null ||
                         verseSocialRepository.ratingFetchClean(
                             guardAtFetch,
                             anime.title,
@@ -963,9 +966,11 @@ class AnimeScreenModel(
                     val accountSameNow = verseAuthManager.currentUser?.id == accountAtFetch
                     val counterSameNow = ratingTapCounter.get() == tapCounterAtFetch
                     val fetchCleanNow = repoCleanNow && accountSameNow && counterSameNow
-                    skeletonRekey = rating != null && identityChanged &&
+                    skeletonRekey = rating != null &&
+                        identityChanged &&
                         (!repoCleanNow || !accountSameNow)
-                    paintedFetched = rating != null && !skeletonRekey &&
+                    paintedFetched = rating != null &&
+                        !skeletonRekey &&
                         (fetchCleanNow || identityChanged)
                     // A tap owns the rating state across a
                     // non-clean same-identity window
@@ -1022,7 +1027,8 @@ class AnimeScreenModel(
                             )
                         val accountSameNow = verseAuthManager.currentUser?.id == accountAtFetch
                         val counterSameNow = ratingTapCounter.get() == tapCounterAtFetch
-                        if (repoCleanNow && accountSameNow &&
+                        if (repoCleanNow &&
+                            accountSameNow &&
                             (counterSameNow || identityChanged)
                         ) {
                             ratingBaselineIdentity = confidentId
@@ -1043,7 +1049,8 @@ class AnimeScreenModel(
                 // prefix matches stay display-only so a wrong
                 // AniList id can never stick to this anime
                 // permanently.
-                if (matchedId != null && matchedId != current.anilistId &&
+                if (matchedId != null &&
+                    matchedId != current.anilistId &&
                     metadata.matchConfidence == 3
                 ) {
                     updateAnime.await(
@@ -1390,10 +1397,12 @@ class AnimeScreenModel(
     ): VerseWorkRatingState? = synchronized(ratingBaselineLock) {
         val liveAccountId = verseAuthManager.currentUser?.id
         val watermarkMoved = ratingBaselineIdentity == confidentId &&
-            (snapshot.baselineIdentity != confidentId ||
-                ratingBaselineAccountId != snapshot.baselineAccountId ||
-                ratingBaselineTap != snapshot.baselineTap ||
-                ratingBaselineSequence != snapshot.baselineSequence)
+            (
+                snapshot.baselineIdentity != confidentId ||
+                    ratingBaselineAccountId != snapshot.baselineAccountId ||
+                    ratingBaselineTap != snapshot.baselineTap ||
+                    ratingBaselineSequence != snapshot.baselineSequence
+                )
         val landedWhileSlotElsewhere = if (ratingBaselineIdentity != confidentId) {
             verseSocialRepository.landedRatingFor(
                 title = title,
@@ -1629,7 +1638,7 @@ class AnimeScreenModel(
                 entryUrl = anime.url,
             )
             if (result is eu.kanade.tachiyomi.data.metadata.WorkMetadataService
-                .MetadataResult.Success
+                    .MetadataResult.Success
             ) {
                 // Serialized against a metadata load's publish/
                 // persist phases: the user's pick lands either
@@ -1813,8 +1822,10 @@ class AnimeScreenModel(
                     val advanced = synchronized(ratingBaselineLock) {
                         baselineIdentityMatches = ratingBaselineIdentity == confidentId
                         val didAdvance = if (baselineIdentityMatches &&
-                            (tapCounter >= ratingBaselineTap ||
-                                sequence > ratingBaselineSequence)
+                            (
+                                tapCounter >= ratingBaselineTap ||
+                                    sequence > ratingBaselineSequence
+                                )
                         ) {
                             ratingBaseline = result.state
                             ratingBaselineAccountId = result.accountId
@@ -1892,9 +1903,11 @@ class AnimeScreenModel(
                     var painted = false
                     updateSuccessState {
                         if (it.verseAnilistId == confidentId &&
-                            (ratingTapCounter.get() == tapCounter ||
-                                ratingTapCounter.get() == cancelledTap ||
-                                (advanced && ratingTapCounter.get() == failedTap))
+                            (
+                                ratingTapCounter.get() == tapCounter ||
+                                    ratingTapCounter.get() == cancelledTap ||
+                                    (advanced && ratingTapCounter.get() == failedTap)
+                                )
                         ) {
                             painted = true
                             it.copy(
@@ -1945,9 +1958,12 @@ class AnimeScreenModel(
                         accountId = currentAccountId,
                     )
                     val paintSnapshot = synchronized(ratingBaselineLock) {
-                        if (result.landed && ratingBaselineIdentity == confidentId &&
-                            (tapCounter >= ratingBaselineTap ||
-                                sequence > ratingBaselineSequence)
+                        if (result.landed &&
+                            ratingBaselineIdentity == confidentId &&
+                            (
+                                tapCounter >= ratingBaselineTap ||
+                                    sequence > ratingBaselineSequence
+                                )
                         ) {
                             ratingBaseline = (ratingBaseline ?: VerseWorkRatingState()).copy(
                                 myScore = result.score,
@@ -2182,7 +2198,8 @@ class AnimeScreenModel(
                                 verseRating = baselinePaintAtPaintTime(confidentId, state.anime.title, paintSnapshot),
                                 verseSocialResolved = true,
                             )
-                        } else if (terminalRepaint && it.verseAnilistId == confidentId &&
+                        } else if (terminalRepaint &&
+                            it.verseAnilistId == confidentId &&
                             ratingTapCounter.get() == counterSnapshot
                         ) {
                             painted = true
@@ -2231,7 +2248,8 @@ class AnimeScreenModel(
                                 message = context.stringResource(MR.strings.verse_work_rating_failed),
                             )
                         }
-                    } else if (isLatestCounter && ratingTapCounter.get() == tapCounter &&
+                    } else if (isLatestCounter &&
+                        ratingTapCounter.get() == tapCounter &&
                         successState?.metadata
                             ?.takeIf { it.matchConfidence == 3 }
                             ?.anilistId == confidentId
@@ -2267,7 +2285,8 @@ class AnimeScreenModel(
                             // between the two.
                             replayPendingFailureToast(confidentId)
                         }
-                    } else if (!painted && landingIdentity == confidentId &&
+                    } else if (!painted &&
+                        landingIdentity == confidentId &&
                         accountStillWriteAccount
                     ) {
                         // Skeleton wedge window: this
@@ -2381,7 +2400,8 @@ class AnimeScreenModel(
             // unconfirmed score.
             synchronized(ratingBaselineLock) {
                 val matches = ratingBaselineAccountId == verseAuthManager.currentUser?.id
-                if (ratingBaselineIdentity == confidentId && matches &&
+                if (ratingBaselineIdentity == confidentId &&
+                    matches &&
                     ratingTapCounter.get() == tapCounter
                 ) {
                     ratingBaseline = refreshed
@@ -2396,7 +2416,8 @@ class AnimeScreenModel(
                 val accountMatchesNow = synchronized(ratingBaselineLock) {
                     ratingBaselineAccountId == verseAuthManager.currentUser?.id
                 }
-                if (it.verseAnilistId == confidentId && accountMatchesNow &&
+                if (it.verseAnilistId == confidentId &&
+                    accountMatchesNow &&
                     ratingTapCounter.get() == tapCounter
                 ) {
                     it.copy(verseRating = refreshed, verseSocialResolved = true)

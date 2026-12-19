@@ -98,8 +98,11 @@ class UnifiedSearchScreenModel(
         fun matches(type: WorkType): Boolean = when (this) {
             ALL -> true
             ANIME -> type == WorkType.ANIME
-            MANGA -> type == WorkType.MANGA || type == WorkType.MANHUA ||
-                type == WorkType.NOVEL || type == WorkType.OTHER
+            MANGA ->
+                type == WorkType.MANGA ||
+                    type == WorkType.MANHUA ||
+                    type == WorkType.NOVEL ||
+                    type == WorkType.OTHER
             MANHWA -> type == WorkType.MANHWA
         }
     }
@@ -232,8 +235,10 @@ class UnifiedSearchScreenModel(
     ): SourceDiagnosis {
         val hasVisibleExtension = visible.any { !it.isLocal }
         val hasPreTier = hasPreTierExtensionSource(snapshot)
-        val tierFires = !hasVisibleExtension && hasPreTier &&
-            extensionsReady() && preTierSourcesAllKnownTierHidden(snapshot)
+        val tierFires = !hasVisibleExtension &&
+            hasPreTier &&
+            extensionsReady() &&
+            preTierSourcesAllKnownTierHidden(snapshot)
         // No extension source can search and the tier is not
         // known to be the cause: either an extension manager
         // is still on its first load, or the source catalogues
@@ -243,7 +248,8 @@ class UnifiedSearchScreenModel(
         // catalogues match the installed extensions, both
         // flips driven by the registration pipeline itself —
         // so a registration change can never hang it.
-        val diagnosisPending = !hasVisibleExtension && !tierFires &&
+        val diagnosisPending = !hasVisibleExtension &&
+            !tierFires &&
             (!extensionsReady() || catalogueStale(snapshot))
         // Behind-locals diagnoses for the other two blockers,
         // mirroring Discover's precedence (tier, then
@@ -257,15 +263,24 @@ class UnifiedSearchScreenModel(
         val hasInstalledExtension = snapshot.installedMangaSources.isNotEmpty() ||
             snapshot.installedAnimeSources.isNotEmpty()
         val languageHiddenBehindLocals = visible.isNotEmpty() &&
-            !hasVisibleExtension && !tierFires && !diagnosisPending &&
-            !hasPreTier && hasLanguageHiddenExtensionSource(snapshot)
+            !hasVisibleExtension &&
+            !tierFires &&
+            !diagnosisPending &&
+            !hasPreTier &&
+            hasLanguageHiddenExtensionSource(snapshot)
         val turnedOffBehindLocals = visible.isNotEmpty() &&
-            !hasVisibleExtension && !tierFires && !diagnosisPending &&
-            hasInstalledExtension && !hasPreTier && !languageHiddenBehindLocals
+            !hasVisibleExtension &&
+            !tierFires &&
+            !diagnosisPending &&
+            hasInstalledExtension &&
+            !hasPreTier &&
+            !languageHiddenBehindLocals
         return SourceDiagnosis(
             sourcesHiddenByTier = tierFires && visible.isEmpty(),
-            sourcesHiddenByLanguage = visible.isEmpty() && !tierFires &&
-                !diagnosisPending && hasLanguageHiddenExtensionSource(snapshot),
+            sourcesHiddenByLanguage = visible.isEmpty() &&
+                !tierFires &&
+                !diagnosisPending &&
+                hasLanguageHiddenExtensionSource(snapshot),
             // Only the local sources can search while the
             // content setting hides every extension source: the
             // locals always enter the visible set, so keying
@@ -293,6 +308,7 @@ class UnifiedSearchScreenModel(
      * keying on them would blame a setting for a user who
      * simply has no extensions.
      */
+
     /**
      * The enabled language codes, trimmed and lowercased once:
      * every language gate compares trimmed codes, so a source
@@ -317,9 +333,10 @@ class UnifiedSearchScreenModel(
         val disabledAnime = sourcePreferences.disabledAnimeSources().get()
         return snapshot.installedMangaSources.any { source ->
             isLanguageEnabled(source.lang, enabledLanguages) && "${source.id}" !in disabledManga
-        } || snapshot.installedAnimeSources.any { source ->
-            isLanguageEnabled(source.lang, enabledLanguages) && "${source.id}" !in disabledAnime
-        }
+        } ||
+            snapshot.installedAnimeSources.any { source ->
+                isLanguageEnabled(source.lang, enabledLanguages) && "${source.id}" !in disabledAnime
+            }
     }
 
     /**
@@ -347,10 +364,11 @@ class UnifiedSearchScreenModel(
         return mangaPreTier.all { source ->
             val warning = mangaWarnings[source.id]
             warning != null && warning !in tier.enabledWarnings()
-        } && animePreTier.all { source ->
-            val warning = animeWarnings[source.id]
-            warning != null && warning !in tier.enabledWarnings()
-        }
+        } &&
+            animePreTier.all { source ->
+                val warning = animeWarnings[source.id]
+                warning != null && warning !in tier.enabledWarnings()
+            }
     }
 
     /** Installed sources exist that only the language setting keeps out. */
@@ -361,10 +379,11 @@ class UnifiedSearchScreenModel(
         return snapshot.installedMangaSources.any { source ->
             "${source.id}" !in disabledManga &&
                 !isLanguageEnabled(source.lang, enabledLanguages)
-        } || snapshot.installedAnimeSources.any { source ->
-            "${source.id}" !in disabledAnime &&
-                !isLanguageEnabled(source.lang, enabledLanguages)
-        }
+        } ||
+            snapshot.installedAnimeSources.any { source ->
+                "${source.id}" !in disabledAnime &&
+                    !isLanguageEnabled(source.lang, enabledLanguages)
+            }
     }
 
     /** Known manga content warnings by source id; absent means not landed yet. */
@@ -439,12 +458,14 @@ class UnifiedSearchScreenModel(
      */
     private fun catalogueStale(snapshot: CatalogueSnapshot): Boolean {
         val mangaCatalogueIds = snapshot.mangaCatalogueSources
-            .map { it.id }.toSet() - LocalMangaSource.ID
+            .map { it.id }.toSet() -
+            LocalMangaSource.ID
         val mangaExtensionIds = snapshot.installedMangaSources
             .map { it.id }.toSet()
         if (mangaCatalogueIds != mangaExtensionIds) return true
         val animeCatalogueIds = snapshot.animeCatalogueSources
-            .map { it.id }.toSet() - LocalAnimeSource.ID
+            .map { it.id }.toSet() -
+            LocalAnimeSource.ID
         val animeExtensionIds = snapshot.installedAnimeSources
             .map { it.id }.toSet()
         return animeCatalogueIds != animeExtensionIds
@@ -698,7 +719,8 @@ class UnifiedSearchScreenModel(
         // adding a source and returning must never dead-end.
         val searchKey = if (genre != null) "genre:$genre" else "text:$query"
         val current = state.value
-        if (current.searchedKey == searchKey && current.hasSources &&
+        if (current.searchedKey == searchKey &&
+            current.hasSources &&
             (current.isSearching || (current.hasSearched && !current.totalFailure))
         ) {
             return
@@ -1328,8 +1350,11 @@ class UnifiedSearchScreenModel(
          * definition drives both, so they cannot drift apart.
          */
         val promptTrendingTierHidden: Boolean
-            get() = !hasSearched && !promptLoading && !promptError &&
-                typeFilter == TypeFilter.ALL && visiblePromptTrending.isEmpty()
+            get() = !hasSearched &&
+                !promptLoading &&
+                !promptError &&
+                typeFilter == TypeFilter.ALL &&
+                visiblePromptTrending.isEmpty()
 
         /**
          * Sections the chips let through, items narrowed to the type
@@ -1425,7 +1450,8 @@ class UnifiedSearchScreenModel(
          * hold back a verdict about the sections on screen.
          */
         val isRetrying: Boolean
-            get() = hasSearched && !isSearching &&
+            get() = hasSearched &&
+                !isSearching &&
                 visibleSections.any { it.status == SectionStatus.LOADING }
 
         /**
@@ -1436,7 +1462,9 @@ class UnifiedSearchScreenModel(
          * this verdict until it lands.
          */
         val totalFailure: Boolean
-            get() = hasSearched && !isSearching && !isRetrying &&
+            get() = hasSearched &&
+                !isSearching &&
+                !isRetrying &&
                 visibleSections.any { it.status == SectionStatus.ERROR } &&
                 visibleSections.none {
                     it.status == SectionStatus.RESULTS || it.status == SectionStatus.EMPTY
@@ -1444,7 +1472,10 @@ class UnifiedSearchScreenModel(
 
         /** Some sources failed while others answered, and no retry is in flight. */
         val partialFailure: Boolean
-            get() = hasSearched && !isSearching && !isRetrying && !totalFailure &&
+            get() = hasSearched &&
+                !isSearching &&
+                !isRetrying &&
+                !totalFailure &&
                 errorSectionCount > 0
 
         /** The typed query has not been searched yet (debounce pending). */
@@ -1491,5 +1522,3 @@ class UnifiedSearchScreenModel(
         private const val MAX_CONCURRENT_SOURCES = 5
     }
 }
-
-

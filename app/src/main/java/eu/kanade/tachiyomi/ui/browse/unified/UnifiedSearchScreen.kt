@@ -208,7 +208,9 @@ data class UnifiedSearchScreen(
         var fieldFocused by remember { mutableStateOf(false) }
         var wasImeVisible by remember { mutableStateOf(false) }
         LaunchedEffect(imeVisible, fieldFocused, state.pendingAutoOpen) {
-            if (wasImeVisible && !imeVisible && fieldFocused &&
+            if (wasImeVisible &&
+                !imeVisible &&
+                fieldFocused &&
                 state.pendingAutoOpen != null
             ) {
                 screenModel.cancelAutoOpen()
@@ -326,12 +328,17 @@ data class UnifiedSearchScreen(
                     autoFocus = initialGenre == null && !terminalShown,
                 )
                 val terminalDiagnosisShown = state.hasSearched &&
-                    !state.isSearching && !state.isRetrying && !state.isQueryStale &&
-                    !state.hasAnyResults && !state.totalFailure &&
+                    !state.isSearching &&
+                    !state.isRetrying &&
+                    !state.isQueryStale &&
+                    !state.hasAnyResults &&
+                    !state.totalFailure &&
                     !state.partialFailure &&
-                    (state.tierHiddenBehindLocals ||
-                        state.languageHiddenBehindLocals ||
-                        state.turnedOffBehindLocals)
+                    (
+                        state.tierHiddenBehindLocals ||
+                            state.languageHiddenBehindLocals ||
+                            state.turnedOffBehindLocals
+                        )
                 // The chips and banners above the results travel
                 // into ResultsList as one header: beside scrolling
                 // results they form the list's first item, and a
@@ -354,7 +361,8 @@ data class UnifiedSearchScreen(
                     // a search runs; showing them over the
                     // prompt would offer a control with nothing
                     // to act on.
-                    if (!imeVisible && state.hasSearched &&
+                    if (!imeVisible &&
+                        state.hasSearched &&
                         state.availableLanguages.size >= 2
                     ) {
                         LanguageChips(
@@ -1425,7 +1433,9 @@ private fun ColumnScope.ResultsList(
         // below shows skeletons or the previous results, never
         // a false "no results" pronounced over a source that
         // is still answering.
-        !state.isSearching && !state.isRetrying && !state.isQueryStale &&
+        !state.isSearching &&
+            !state.isRetrying &&
+            !state.isQueryStale &&
             state.totalFailure -> {
             TerminalState(header = header) {
                 ErrorState(
@@ -1435,7 +1445,9 @@ private fun ColumnScope.ResultsList(
             }
             return
         }
-        !state.isSearching && !state.isRetrying && !state.isQueryStale &&
+        !state.isSearching &&
+            !state.isRetrying &&
+            !state.isQueryStale &&
             !state.hasAnyResults -> {
             when {
                 // The source lists are still landing: skeletons
@@ -1683,7 +1695,9 @@ private fun ColumnScope.ResultsList(
         // it waits until the sections answer what is typed. A
         // retry flight waits the same way: the count is not
         // final while a section is still answering.
-        if (!state.isSearching && !state.isRetrying && !state.isQueryStale &&
+        if (!state.isSearching &&
+            !state.isRetrying &&
+            !state.isQueryStale &&
             state.emptySectionCount > 0
         ) {
             item(key = "empty-summary") {
