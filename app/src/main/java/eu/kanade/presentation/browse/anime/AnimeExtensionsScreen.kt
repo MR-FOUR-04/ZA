@@ -241,7 +241,15 @@ private fun AnimeExtensionContent(
         state.items.forEach { (header, items) ->
             item(
                 contentType = "header",
-                key = "extensionHeader-${header.hashCode()}",
+                // Stable identity keys, never hashCode: equal
+                // items or a 32-bit collision must not crash
+                // composition with a duplicate-key error.
+                key = when (header) {
+                    is AnimeExtensionUiModel.Header.Resource ->
+                        "extensionHeader-resource-${header.textRes.resourceId}"
+                    is AnimeExtensionUiModel.Header.Text ->
+                        "extensionHeader-text-${header.text}"
+                },
             ) {
                 when (header) {
                     is AnimeExtensionUiModel.Header.Resource -> {
@@ -279,10 +287,13 @@ private fun AnimeExtensionContent(
                 items = items,
                 contentType = { "item" },
                 key = { item ->
+                    // pkgName is the stable unique identity (the
+                    // available explosion encodes the source id
+                    // in it, deduped at derivation).
                     when (item.extension) {
-                        is AnimeExtension.Untrusted -> "extension-untrusted-${item.hashCode()}"
-                        is AnimeExtension.Installed -> "extension-installed-${item.hashCode()}"
-                        is AnimeExtension.Available -> "extension-available-${item.hashCode()}"
+                        is AnimeExtension.Untrusted -> "extension-untrusted-${item.extension.pkgName}"
+                        is AnimeExtension.Installed -> "extension-installed-${item.extension.pkgName}"
+                        is AnimeExtension.Available -> "extension-available-${item.extension.pkgName}"
                     }
                 },
             ) { item ->

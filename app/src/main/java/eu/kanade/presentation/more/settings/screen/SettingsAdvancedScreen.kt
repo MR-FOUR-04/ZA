@@ -35,6 +35,7 @@ import eu.kanade.presentation.more.settings.screen.advanced.ClearAnimeDatabaseSc
 import eu.kanade.presentation.more.settings.screen.advanced.ClearDatabaseScreen
 import eu.kanade.presentation.more.settings.screen.debug.DebugInfoScreen
 import eu.kanade.presentation.theme.verseGoldTextColor
+import eu.kanade.tachiyomi.crash.CrashReporter
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadCache
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadCache
 import eu.kanade.tachiyomi.data.library.anime.AnimeLibraryUpdateJob
@@ -116,6 +117,15 @@ object SettingsAdvancedScreen : SearchableSettings {
                 subtitle = stringResource(MR.strings.pref_verbose_logging_summary),
                 onValueChanged = {
                     context.toast(MR.strings.requires_app_restart)
+                    true
+                },
+            ),
+            Preference.PreferenceItem.SwitchPreference(
+                preference = basePreferences.problemReports(),
+                title = stringResource(MR.strings.pref_problem_reports),
+                subtitle = stringResource(MR.strings.pref_problem_reports_summary),
+                onValueChanged = {
+                    if (!it) CrashReporter.purgePending(context)
                     true
                 },
             ),
@@ -357,7 +367,16 @@ object SettingsAdvancedScreen : SearchableSettings {
         ) { uri ->
             uri?.let {
                 val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
-                context.contentResolver.takePersistableUriPermission(uri, flags)
+                // Some OEM SAF implementations (InkBook, some Samsung) do
+                // not offer persistable grants and throw SecurityException
+                // here; access still works, so log and continue like
+                // SettingsDataScreen.storageLocationPicker does.
+                try {
+                    context.contentResolver.takePersistableUriPermission(uri, flags)
+                } catch (e: SecurityException) {
+                    logcat(LogPriority.ERROR, e)
+                    context.toast(MR.strings.file_picker_uri_permission_unsupported)
+                }
                 basePreferences.displayProfile().set(uri.toString())
             }
         }

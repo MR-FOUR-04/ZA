@@ -170,98 +170,114 @@ class EpisodeOptionsDialogScreenModel(
         val hasFoundPreferredVideo = AtomicBoolean(false)
 
         screenModelScope.launchIO {
-            val episode = Injekt.get<GetEpisode>().await(episodeId)!!
-            val anime = Injekt.get<GetAnime>().await(animeId)!!
-            val source = sourceManager.getOrStub(sourceId)
-
-            _episode.update { _ -> episode }
-            _anime.update { _ -> anime }
-            _source.update { _ -> source }
-
-            val hosterListResult = withIOContext {
-                try {
-                    Result.success(EpisodeLoader.getHosters(episode, anime, source))
-                } catch (e: Exception) {
-                    Result.failure(e)
-                }
-            }
-
-            if (hosterListResult.isFailure) {
-                _hosterState.update { _ -> Result.failure(hosterListResult.exceptionOrNull()!!) }
-                return@launchIO
-            }
-
-            val hosterList = hosterListResult.getOrThrow()
-            _hosterList.update { _ -> hosterList }
-            _hosterExpandedList.update { _ ->
-                List(hosterList.size) { true }
-            }
-
-            val initialHosterState = hosterList.map { hoster ->
-                if (hoster.videoList == null) {
-                    HosterState.Loading(hoster.hosterName)
-                } else {
-                    val videoList = hoster.videoList!!
-                    HosterState.Ready(
-                        hoster.hosterName,
-                        videoList,
-                        List(videoList.size) { Video.State.LOAD_VIDEO },
-                    )
-                }
-            }
-
-            _hosterState.update { _ -> Result.success(initialHosterState) }
-
             try {
-                hosterList.mapIndexed { hosterIdx, hoster ->
-                    async {
-                        val hosterState = EpisodeLoader.loadHosterVideos(source, hoster)
+                val episode = Injekt.get<GetEpisode>().await(episodeId)
+                val anime = Injekt.get<GetAnime>().await(animeId)
+                if (episode == null || anime == null) {
+                    _hosterState.update { _ ->
+                        Result.failure(NoSuchElementException("Episode or anime not found"))
+                    }
+                    return@launchIO
+                }
+                val source = sourceManager.getOrStub(sourceId)
 
-                        _hosterState.updateAt(hosterIdx, hosterState)
+                _episode.update { _ -> episode }
+                _anime.update { _ -> anime }
+                _source.update { _ -> source }
 
-                        if (hosterState is HosterState.Ready) {
-                            val prefIndex = hosterState.videoList.indexOfFirst { it.preferred }
-                            if (prefIndex != -1) {
-                                if (hasFoundPreferredVideo.compareAndSet(false, true)) {
-                                    val success =
-                                        loadVideo(source, hosterState.videoList[prefIndex], hosterIdx, prefIndex)
-                                    if (!success) {
-                                        hasFoundPreferredVideo.set(false)
+                val hosterListResult = withIOContext {
+                    try {
+                        Result.success(EpisodeLoader.getHosters(episode, anime, source))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Result.failure(e)
+                    }
+                }
+
+                if (hosterListResult.isFailure) {
+                    _hosterState.update { _ -> Result.failure(hosterListResult.exceptionOrNull()!!) }
+                    return@launchIO
+                }
+
+                val hosterList = hosterListResult.getOrThrow()
+                _hosterList.update { _ -> hosterList }
+                _hosterExpandedList.update { _ ->
+                    List(hosterList.size) { true }
+                }
+
+                val initialHosterState = hosterList.map { hoster ->
+                    if (hoster.videoList == null) {
+                        HosterState.Loading(hoster.hosterName)
+                    } else {
+                        val videoList = hoster.videoList!!
+                        HosterState.Ready(
+                            hoster.hosterName,
+                            videoList,
+                            List(videoList.size) { Video.State.LOAD_VIDEO },
+                        )
+                    }
+                }
+
+                _hosterState.update { _ -> Result.success(initialHosterState) }
+
+                try {
+                    hosterList.mapIndexed { hosterIdx, hoster ->
+                        async {
+                            val hosterState = EpisodeLoader.loadHosterVideos(source, hoster)
+
+                            _hosterState.updateAt(hosterIdx, hosterState)
+
+                            if (hosterState is HosterState.Ready) {
+                                val prefIndex = hosterState.videoList.indexOfFirst { it.preferred }
+                                if (prefIndex != -1) {
+                                    if (hasFoundPreferredVideo.compareAndSet(false, true)) {
+                                        val success =
+                                            loadVideo(source, hosterState.videoList[prefIndex], hosterIdx, prefIndex)
+                                        if (!success) {
+                                            hasFoundPreferredVideo.set(false)
+                                        }
                                     }
                                 }
                             }
                         }
-                    }
-                }.awaitAll()
+                    }.awaitAll()
 
-                if (hasFoundPreferredVideo.compareAndSet(false, true)) {
-                    if (selectedHosterVideoIndex.value == Pair(-1, -1)) {
-                        val hosterStateList = hosterState.value!!.getOrThrow()
-                        val (hosterIdx, videoIdx) = HosterLoader.selectBestVideo(hosterStateList)
-                        if (hosterIdx == -1) {
-                            _hosterState.update { _ ->
-                                Result.failure(NoSuchElementException("No available videos"))
+                    if (hasFoundPreferredVideo.compareAndSet(false, true)) {
+                        if (selectedHosterVideoIndex.value == Pair(-1, -1)) {
+                            val hosterStateList = hosterState.value?.getOrNull() ?: return@launchIO
+                            val (hosterIdx, videoIdx) = HosterLoader.selectBestVideo(hosterStateList)
+                            if (hosterIdx == -1) {
+                                _hosterState.update { _ ->
+                                    Result.failure(NoSuchElementException("No available videos"))
+                                }
+                                return@launchIO
                             }
-                            return@launchIO
+
+                            val video = (hosterStateList.getOrNull(hosterIdx) as? HosterState.Ready)
+                                ?.videoList
+                                ?.getOrNull(videoIdx)
+                                ?: return@launchIO
+
+                            loadVideo(source, video, hosterIdx, videoIdx)
                         }
-
-                        val video = (hosterStateList[hosterIdx] as HosterState.Ready).videoList[videoIdx]
-
-                        loadVideo(source, video, hosterIdx, videoIdx)
                     }
+                } catch (e: CancellationException) {
+                    throw e
                 }
             } catch (e: CancellationException) {
-                _hosterState.update { _ ->
-                    Result.success(hosterList.map { HosterState.Idle(it.hosterName) })
-                }
-
                 throw e
+            } catch (e: Throwable) {
+                logcat(LogPriority.ERROR, e) { "Failed to load hosters" }
+                _hosterState.update { _ -> Result.failure(e) }
             }
         }
     }
 
     private suspend fun loadVideo(source: AnimeSource, video: Video, hosterIndex: Int, videoIndex: Int): Boolean {
-        val selectedHosterState = (_hosterState.value!!.getOrThrow()[hosterIndex] as? HosterState.Ready) ?: return false
+        val selectedHosterState = _hosterState.value?.getOrNull()?.getOrNull(hosterIndex) as? HosterState.Ready
+            ?: return false
+        val selectedVideoState = selectedHosterState.videoState.getOrNull(videoIndex) ?: return false
 
         val oldSelectedIndex = _selectedHosterVideoIndex.value
         _selectedHosterVideoIndex.update { _ -> Pair(hosterIndex, videoIndex) }
@@ -271,7 +287,7 @@ class EpisodeOptionsDialogScreenModel(
             selectedHosterState.getChangedAt(videoIndex, video, Video.State.LOAD_VIDEO),
         )
 
-        val resolvedVideo = if (selectedHosterState.videoState[videoIndex] != Video.State.READY) {
+        val resolvedVideo = if (selectedVideoState != Video.State.READY) {
             HosterLoader.getResolvedVideo(source, video)
         } else {
             video
@@ -294,7 +310,10 @@ class EpisodeOptionsDialogScreenModel(
                     return false
                 }
 
-                val newVideo = (hosterStateList[newHosterIdx] as HosterState.Ready).videoList[newVideoIdx]
+                val newVideo = (hosterStateList.getOrNull(newHosterIdx) as? HosterState.Ready)
+                    ?.videoList
+                    ?.getOrNull(newVideoIdx)
+                    ?: return false
 
                 return loadVideo(source, newVideo, newHosterIdx, newVideoIdx)
             } else {
@@ -321,7 +340,9 @@ class EpisodeOptionsDialogScreenModel(
             values?.getOrNull()?.let {
                 Result.success(
                     it.toMutableList().apply {
-                        this[index] = newValue
+                        if (index in indices) {
+                            this[index] = newValue
+                        }
                     },
                 )
             } ?: values
@@ -337,9 +358,12 @@ class EpisodeOptionsDialogScreenModel(
 
         when (hosterState) {
             is HosterState.Ready -> {
+                val expanded = hosterExpandedList.value.getOrNull(hosterIndex) ?: return
                 _hosterExpandedList.update { values ->
                     values.toMutableList().apply {
-                        this[hosterIndex] = !hosterExpandedList.value[hosterIndex]
+                        if (hosterIndex in indices) {
+                            this[hosterIndex] = !expanded
+                        }
                     }
                 }
             }
@@ -348,11 +372,24 @@ class EpisodeOptionsDialogScreenModel(
                 _hosterState.updateAt(hosterIndex, HosterState.Loading(hosterName))
 
                 screenModelScope.launchIO {
-                    val newHosterState = EpisodeLoader.loadHosterVideos(
-                        _source.value!!,
-                        _hosterList.value[hosterIndex],
-                    )
-                    _hosterState.updateAt(hosterIndex, newHosterState)
+                    try {
+                        val source = _source.value
+                        val hoster = _hosterList.value.getOrNull(hosterIndex)
+                        if (source == null || hoster == null) {
+                            _hosterState.updateAt(hosterIndex, HosterState.Error(hosterName))
+                            return@launchIO
+                        }
+                        val newHosterState = EpisodeLoader.loadHosterVideos(
+                            source,
+                            hoster,
+                        )
+                        _hosterState.updateAt(hosterIndex, newHosterState)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Throwable) {
+                        logcat(LogPriority.ERROR, e) { "Failed to load hoster videos" }
+                        _hosterState.updateAt(hosterIndex, HosterState.Error(hosterName))
+                    }
                 }
             }
             is HosterState.Loading -> {}
@@ -366,9 +403,30 @@ class EpisodeOptionsDialogScreenModel(
             ?: return
 
         screenModelScope.launchIO {
-            val success = loadVideo(_source.value!!, video, hosterIndex, videoIndex)
-            if (success) {
-                _showAllQualities.update { _ -> false }
+            val oldSelectedIndex = _selectedHosterVideoIndex.value
+            try {
+                val source = _source.value ?: return@launchIO
+                val success = loadVideo(source, video, hosterIndex, videoIndex)
+                if (success) {
+                    _showAllQualities.update { _ -> false }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                logcat(LogPriority.ERROR, e) { "Failed to load video" }
+                _selectedHosterVideoIndex.update { _ -> oldSelectedIndex }
+                val selectedHosterState = _hosterState.value?.getOrNull()?.getOrNull(hosterIndex)
+                    as? HosterState.Ready
+                if (selectedHosterState != null &&
+                    videoIndex in selectedHosterState.videoList.indices
+                ) {
+                    _hosterState.updateAt(
+                        hosterIndex,
+                        selectedHosterState.getChangedAt(videoIndex, video, Video.State.ERROR),
+                    )
+                } else {
+                    _hosterState.update { _ -> Result.failure(e) }
+                }
             }
         }
     }
@@ -376,11 +434,12 @@ class EpisodeOptionsDialogScreenModel(
     fun getHosterList(): List<Hoster>? {
         val hosterStateList = hosterState.value?.getOrNull() ?: return null
         return _hosterList.value.mapIndexed { index, h ->
-            if (hosterStateList[index] is HosterState.Ready) {
+            val state = hosterStateList.getOrNull(index)
+            if (state is HosterState.Ready) {
                 Hoster(
                     hosterName = h.hosterName,
                     hosterUrl = h.hosterUrl,
-                    videoList = (hosterStateList[index] as HosterState.Ready).videoList,
+                    videoList = state.videoList,
                     internalData = h.internalData,
                     memo = h.memo,
                 )

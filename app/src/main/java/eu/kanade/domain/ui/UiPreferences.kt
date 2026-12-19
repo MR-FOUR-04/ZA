@@ -40,7 +40,14 @@ class UiPreferences(
     companion object {
         fun dateFormat(format: String): DateTimeFormatter = when (format) {
             "" -> DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT)
-            else -> DateTimeFormatter.ofPattern(format, Locale.getDefault())
+            // A restored backup can carry an invalid pattern (unterminated
+            // quote/bracket); ofPattern throws on it. Fall back to the
+            // localized short date instead of crashing every date surface.
+            else -> runCatching {
+                DateTimeFormatter.ofPattern(format, Locale.getDefault())
+            }.getOrElse {
+                DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT)
+            }
         }
     }
 }

@@ -279,6 +279,9 @@ dependencies {
     implementation(platform(libs.coil.bom))
     implementation(libs.bundles.coil)
     implementation(libs.subsamplingscaleimageview) {
+        // SSIV still declares the retired tachiyomiorg image-decoder (4KB-aligned .so);
+        // its tachiyomi.decoder API is provided by the core/common shim over
+        // ca.mpreg:imagedecoder instead.
         exclude(module = "image-decoder")
     }
     implementation(libs.image.decoder)

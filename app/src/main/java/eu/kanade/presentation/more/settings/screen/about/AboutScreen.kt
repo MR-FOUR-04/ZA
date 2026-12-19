@@ -25,12 +25,16 @@ import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.SystemUpdate
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,6 +62,8 @@ import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.updater.AppUpdateChecker
+import eu.kanade.tachiyomi.data.updater.AppUpdateDownloadJob
+import eu.kanade.tachiyomi.data.updater.DownloadedAppUpdate
 import eu.kanade.tachiyomi.data.updater.RELEASE_URL
 import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
 import eu.kanade.tachiyomi.util.CrashLogUtil
@@ -97,6 +103,35 @@ object AboutScreen : Screen() {
         val handleBack = LocalBackPress.current
         val navigator = LocalNavigator.currentOrThrow
         var isCheckingUpdates by remember { mutableStateOf(false) }
+        // A downloaded update stays installable from here even when
+        // its install notification was never delivered.
+        var downloadedUpdate by remember { mutableStateOf<DownloadedAppUpdate?>(null) }
+        var verifyFailed by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            downloadedUpdate = withIOContext {
+                AppUpdateDownloadJob.downloadedUpdate(context)
+            }
+        }
+
+        if (verifyFailed) {
+            AlertDialog(
+                onDismissRequest = { verifyFailed = false },
+                title = {
+                    Text(text = stringResource(MR.strings.verse_update_verify_failed_title))
+                },
+                text = {
+                    Text(text = stringResource(MR.strings.verse_update_verify_failed_message))
+                },
+                confirmButton = {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = { verifyFailed = false },
+                    ) {
+                        Text(text = stringResource(MR.strings.action_ok))
+                    }
+                },
+            )
+        }
 
         Scaffold(
             topBar = { scrollBehavior ->
@@ -167,6 +202,30 @@ object AboutScreen : Screen() {
                                 },
                             )
                             if (updaterEnabled) {
+                                downloadedUpdate?.let { update ->
+                                    AboutRow(
+                                        icon = Icons.Outlined.SystemUpdate,
+                                        label = stringResource(
+                                            MR.strings.verse_update_available_title,
+                                        ),
+                                        value = update.versionName,
+                                        onClick = {
+                                            scope.launch {
+                                                when (AppUpdateDownloadJob.install(context, update)) {
+                                                    AppUpdateDownloadJob.InstallResult.STARTED -> Unit
+                                                    AppUpdateDownloadJob.InstallResult.FAILED ->
+                                                        context.toast(MR.strings.unknown_error)
+                                                    AppUpdateDownloadJob.InstallResult.BLOCKED_TAMPERED ->
+                                                        context.toast(MR.strings.verse_update_blocked_tamper)
+                                                    AppUpdateDownloadJob.InstallResult.VERIFICATION_FAILED -> {
+                                                        downloadedUpdate = null
+                                                        verifyFailed = true
+                                                    }
+                                                }
+                                            }
+                                        },
+                                    )
+                                }
                                 AboutRow(
                                     icon = Icons.Outlined.SystemUpdate,
                                     label = stringResource(MR.strings.check_for_updates),

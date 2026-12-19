@@ -80,6 +80,11 @@ class GetAnimeExtensionsByType(
                             )
                         }
                 }
+                // A store index listing one source id twice in an
+                // extension explodes to two equal items; dedupe by
+                // the exploded identity so list keys stay unique
+                // by construction.
+                .distinctBy { it.pkgName }
                 .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
 
             AnimeExtensions(updates, installed, available, untrusted, hiddenByContentFilter, hiddenByLanguage)

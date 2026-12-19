@@ -12,6 +12,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
+import logcat.LogPriority
 import mihon.domain.communitystore.CommunityStoreCatalog
 import mihon.domain.communitystore.CommunityStoreMatcher
 import mihon.domain.communitystore.model.CommunityStore
@@ -19,6 +20,7 @@ import mihon.domain.extension.anime.interactor.GetAnimeExtensionStores
 import mihon.domain.extension.manga.interactor.GetMangaExtensionStores
 import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
@@ -124,54 +126,109 @@ class CommunityStoresScreenModel(
             },
             // Install work lives in the app-scoped manager; this
             // screen only mirrors it.
+            // Mirror collectors carry the same guard as the
+            // collectors above: a derivation failure surfaces as
+            // the Error state while loading, and as a logged
+            // no-op afterwards, never as a crash.
             screenModelScope.launchIO {
-                combine(
-                    DownloadAllManager.progress,
-                    DownloadAllManager.summary,
-                    DownloadAllManager.installingPkgs,
-                    DownloadAllManager.plannedPkgs,
-                ) { progress, summary, installingPkgs, plannedPkgs ->
-                    DownloadMirror(progress, summary, installingPkgs, plannedPkgs)
-                }.collect { mirror ->
-                    updateSuccessState {
-                        it.copy(
-                            downloadAll = mirror.progress,
-                            downloadSummary = mirror.summary,
-                            managerInstallingPkgs = mirror.installingPkgs,
-                            plannedPkgs = mirror.plannedPkgs,
-                        )
+                try {
+                    combine(
+                        DownloadAllManager.progress,
+                        DownloadAllManager.summary,
+                        DownloadAllManager.installingPkgs,
+                        DownloadAllManager.plannedPkgs,
+                    ) { progress, summary, installingPkgs, plannedPkgs ->
+                        DownloadMirror(progress, summary, installingPkgs, plannedPkgs)
+                    }.collect { mirror ->
+                        updateSuccessState {
+                            it.copy(
+                                downloadAll = mirror.progress,
+                                downloadSummary = mirror.summary,
+                                managerInstallingPkgs = mirror.installingPkgs,
+                                plannedPkgs = mirror.plannedPkgs,
+                            )
+                        }
+                        if (mirror.progress == null && mirror.summary != null) refreshDerived()
                     }
-                    if (mirror.progress == null && mirror.summary != null) refreshDerived()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Download progress mirror failed" }
+                    if (state.value is CommunityStoresState.Loading) {
+                        mutableState.value = CommunityStoresState.Error
+                    }
                 }
             },
             screenModelScope.launchIO {
-                DownloadAllManager.installingStoreIds.collect { ids ->
-                    updateSuccessState { it.copy(installingStoreIds = ids) }
-                    refreshDerived()
+                try {
+                    DownloadAllManager.installingStoreIds.collect { ids ->
+                        updateSuccessState { it.copy(installingStoreIds = ids) }
+                        refreshDerived()
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Installing-stores mirror failed" }
+                    if (state.value is CommunityStoresState.Loading) {
+                        mutableState.value = CommunityStoresState.Error
+                    }
                 }
             },
             screenModelScope.launchIO {
-                DownloadAllManager.enablingIds.collect { ids ->
-                    updateSuccessState { it.copy(enablingIds = ids) }
+                try {
+                    DownloadAllManager.enablingIds.collect { ids ->
+                        updateSuccessState { it.copy(enablingIds = ids) }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Enabling-stores mirror failed" }
                 }
             },
             screenModelScope.launchIO {
-                DownloadAllManager.fetchingStoreIds.collect { ids ->
-                    updateSuccessState { it.copy(fetchingStoreIds = ids) }
+                try {
+                    DownloadAllManager.fetchingStoreIds.collect { ids ->
+                        updateSuccessState { it.copy(fetchingStoreIds = ids) }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Fetching-stores mirror failed" }
                 }
             },
             screenModelScope.launchIO {
-                DownloadAllManager.failedPkgs.collect { pkgs ->
-                    updateSuccessState { it.copy(failedExtensionPkgs = pkgs) }
+                try {
+                    DownloadAllManager.failedPkgs.collect { pkgs ->
+                        updateSuccessState { it.copy(failedExtensionPkgs = pkgs) }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Failed-packages mirror failed" }
                 }
             },
             screenModelScope.launchIO {
-                DownloadAllManager.failures.collect { failures ->
-                    updateSuccessState { it.copy(failures = failures) }
+                try {
+                    DownloadAllManager.failures.collect { failures ->
+                        updateSuccessState { it.copy(failures = failures) }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Failures mirror failed" }
                 }
             },
             screenModelScope.launchIO {
-                DownloadAllManager.fetchedSides.collect { refreshDerived() }
+                try {
+                    DownloadAllManager.fetchedSides.collect { refreshDerived() }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Fetched-sides mirror failed" }
+                    if (state.value is CommunityStoresState.Loading) {
+                        mutableState.value = CommunityStoresState.Error
+                    }
+                }
             },
             screenModelScope.launchIO {
                 try {
@@ -433,7 +490,23 @@ class CommunityStoresScreenModel(
     fun downloadAll() {
         val state = state.value as? CommunityStoresState.Success ?: return
         if (state.downloadAll != null) return
+        // Install-permission pre-flight: with a system
+        // installer selected and the install-unknown-apps
+        // grant missing, the run would prompt (or fail)
+        // per extension. Ask once, up front, instead: the
+        // dialog sends the user to the grant screen, and
+        // the next tap starts the run.
+        if (DownloadAllManager.installPermissionMissing()) {
+            updateSuccessState { it.copy(installPermissionNeeded = true) }
+            return
+        }
+        updateSuccessState { it.copy(installPermissionNeeded = false) }
         DownloadAllManager.start(state.enabledIds)
+    }
+
+    /** Dismisses the install-permission pre-flight dialog. */
+    fun dismissInstallPermissionNeeded() {
+        updateSuccessState { it.copy(installPermissionNeeded = false) }
     }
 
     /** Stops the running download-all; installed sources stay. */
@@ -444,6 +517,13 @@ class CommunityStoresScreenModel(
     /** Install one store in the app scope; see [DownloadAllManager.installStore]. */
     fun installStore(entry: CommunityStore) {
         if (state.value !is CommunityStoresState.Success) return
+        // Same pre-flight as download-all: one grant flow
+        // up front, never a prompt storm per extension.
+        if (DownloadAllManager.installPermissionMissing()) {
+            updateSuccessState { it.copy(installPermissionNeeded = true) }
+            return
+        }
+        updateSuccessState { it.copy(installPermissionNeeded = false) }
         DownloadAllManager.installStore(entry, enabledIdsSnapshot)
     }
 
@@ -594,6 +674,12 @@ sealed class CommunityStoresState {
         val managerInstallingPkgs: Set<String> = emptySet(),
         val plannedPkgs: Set<String> = emptySet(),
         val failedExtensionPkgs: Set<String> = emptySet(),
+        /**
+         * A bulk run was tapped while the selected system
+         * installer lacks the install-unknown-apps grant:
+         * the run waits for the one up-front grant flow.
+         */
+        val installPermissionNeeded: Boolean = false,
     ) : CommunityStoresState() {
         /** Extensions installing right now, from any flow. */
         val allInstallingPkgs: Set<String>

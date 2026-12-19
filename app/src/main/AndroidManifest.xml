@@ -263,15 +263,29 @@
             android:name=".data.notification.NotificationReceiver"
             android:exported="false" />
 
+        <!-- dataSync, not shortService: an install queue (or a
+             Shizuku permission wait) legitimately runs past
+             shortService's ~3-minute budget, and the system
+             kills the process when that budget expires. The
+             services settle their entries from onTimeout and
+             a service-start watchdog bounds the wait instead. -->
         <service
             android:name=".extension.manga.util.MangaExtensionInstallService"
             android:exported="false"
-            android:foregroundServiceType="shortService" />
+            android:foregroundServiceType="dataSync" />
 
         <service
             android:name=".extension.anime.util.AnimeExtensionInstallService"
             android:exported="false"
-            android:foregroundServiceType="shortService" />
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Holds the process in the foreground for the
+             duration of a bulk sources run so screen-off
+             background limits cannot silently abort it. -->
+        <service
+            android:name="eu.kanade.presentation.more.settings.screen.browse.DownloadAllService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
             android:enabled="false"

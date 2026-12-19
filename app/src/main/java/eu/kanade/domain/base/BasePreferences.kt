@@ -55,4 +55,7 @@ class BasePreferences(
     fun hardwareBitmapThreshold() = preferenceStore.getInt("pref_hardware_bitmap_threshold", GLUtil.SAFE_TEXTURE_LIMIT)
 
     fun alwaysDecodeLongStripWithSSIV() = preferenceStore.getBoolean("pref_always_decode_long_strip_with_ssiv", false)
+
+    /** Anonymous problem reports (CrashReporter); default on, user can opt out in Settings > Advanced. */
+    fun problemReports() = preferenceStore.getBoolean("pref_problem_reports", true)
 }

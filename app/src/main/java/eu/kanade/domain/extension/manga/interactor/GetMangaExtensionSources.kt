@@ -11,21 +11,33 @@ class GetExtensionSources(
 ) {
 
     fun subscribe(extension: MangaExtension.Installed): Flow<List<MangaExtensionSourceItem>> {
-        val isMultiSource = extension.sources.size > 1
-        val isMultiLangSingleSource =
-            isMultiSource && extension.sources.map { it.name }.distinct().size == 1
+        // Identity reads (id, name, lang) run extension code
+        // and can throw. Callers invoke subscribe outside
+        // their flow catch, so a throw here would escape
+        // unhandled; a source that cannot identify itself
+        // cannot be displayed or toggled either, so it drops
+        // out and the remaining sources list normally.
+        val usableSources = extension.sources.filter { source ->
+            runCatching {
+                source.id
+                source.name
+                source.lang
+            }.isSuccess
+        }
+        val isMultiSource = usableSources.size > 1
+        val isMultiLangSingleSource = isMultiSource &&
+            usableSources.mapNotNull { runCatching { it.name }.getOrNull() }
+                .distinct().size == 1
 
         return preferences.disabledMangaSources().changes().map { disabledSources ->
-            fun MangaSource.isEnabled() = id.toString() !in disabledSources
-
-            extension.sources
-                .map { source ->
-                    MangaExtensionSourceItem(
-                        source = source,
-                        enabled = source.isEnabled(),
-                        labelAsName = isMultiSource && !isMultiLangSingleSource,
-                    )
-                }
+            usableSources.map { source ->
+                MangaExtensionSourceItem(
+                    source = source,
+                    enabled = runCatching { source.id.toString() !in disabledSources }
+                        .getOrDefault(false),
+                    labelAsName = isMultiSource && !isMultiLangSingleSource,
+                )
+            }
         }
     }
 }

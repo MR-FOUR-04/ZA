@@ -242,7 +242,15 @@ private fun ExtensionContent(
         state.items.forEach { (header, items) ->
             item(
                 contentType = "header",
-                key = "extensionHeader-${header.hashCode()}",
+                // Stable identity keys, never hashCode: equal
+                // items or a 32-bit collision must not crash
+                // composition with a duplicate-key error.
+                key = when (header) {
+                    is MangaExtensionUiModel.Header.Resource ->
+                        "extensionHeader-resource-${header.textRes.resourceId}"
+                    is MangaExtensionUiModel.Header.Text ->
+                        "extensionHeader-text-${header.text}"
+                },
             ) {
                 when (header) {
                     is MangaExtensionUiModel.Header.Resource -> {
@@ -280,10 +288,13 @@ private fun ExtensionContent(
                 items = items,
                 contentType = { "item" },
                 key = { item ->
+                    // pkgName is the stable unique identity (the
+                    // available explosion encodes the source id
+                    // in it, deduped at derivation).
                     when (item.extension) {
-                        is MangaExtension.Untrusted -> "extension-untrusted-${item.hashCode()}"
-                        is MangaExtension.Installed -> "extension-installed-${item.hashCode()}"
-                        is MangaExtension.Available -> "extension-available-${item.hashCode()}"
+                        is MangaExtension.Untrusted -> "extension-untrusted-${item.extension.pkgName}"
+                        is MangaExtension.Installed -> "extension-installed-${item.extension.pkgName}"
+                        is MangaExtension.Available -> "extension-available-${item.extension.pkgName}"
                     }
                 },
             ) { item ->

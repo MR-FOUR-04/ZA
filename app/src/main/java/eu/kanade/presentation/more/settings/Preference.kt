@@ -1,8 +1,6 @@
 package eu.kanade.presentation.more.settings
 
 import android.content.Context
-import android.os.Build
-import android.os.Environment
 import androidx.annotation.IntRange
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -13,6 +11,7 @@ import eu.kanade.presentation.more.settings.Preference.PreferenceItem
 import eu.kanade.tachiyomi.data.track.Tracker
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import mihon.core.archive.openFileDescriptor
 import tachiyomi.domain.storage.service.StorageManager
@@ -20,7 +19,6 @@ import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
-import java.io.FileOutputStream
 import tachiyomi.core.common.preference.Preference as PreferenceData
 
 sealed class Preference {
@@ -182,21 +180,32 @@ sealed class Preference {
             override val icon: ImageVector? = null,
             override val enabled: Boolean = true,
             override val onValueChanged: suspend (value: String) -> Boolean = { value ->
-                if (fileName != null) {
+                if (fileName == null) {
+                    true
+                } else {
+                    // Write through StorageManager (app-specific folder
+                    // by default, or the SAF folder the user picked):
+                    // neither needs all-files access, so the edit must
+                    // not be gated on isExternalStorageManager(). A
+                    // failed write returns false so the dialog keeps
+                    // the edit instead of silently discarding it.
                     val storageManager: StorageManager = Injekt.get()
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && Environment.isExternalStorageManager()) {
+                    try {
                         val inputFile = storageManager.getMPVConfigDirectory()
                             ?.createFile(fileName)
-                        inputFile?.openFileDescriptor(context, "rwt")?.fileDescriptor
-                            ?.let {
-                                FileOutputStream(it).bufferedWriter().use { writer ->
-                                    writer.write(value)
-                                }
+                        if (inputFile == null) {
+                            false
+                        } else {
+                            inputFile.openOutputStream().bufferedWriter().use { writer ->
+                                writer.write(value)
                             }
-                        preference.set(value)
+                            true
+                        }
+                    } catch (e: Exception) {
+                        if (e is CancellationException) throw e
+                        false
                     }
                 }
-                true
             },
         ) : PreferenceItem<String>()
 

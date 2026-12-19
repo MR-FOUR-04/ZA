@@ -36,8 +36,11 @@ class GetEnabledMangaSources(
                     // Language codes compare trimmed and
                     // case-insensitively: a source reporting
                     // "en " or " EN" is an English source,
-                    // not a hidden one.
-                    it.lang.trim().lowercase() in enabledLanguageKeys ||
+                    // not a hidden one. An unreadable code
+                    // excludes the source instead of failing
+                    // the whole enabled-sources flow.
+                    runCatching { it.lang.trim().lowercase() in enabledLanguageKeys }
+                        .getOrDefault(false) ||
                         it.id == LocalMangaSource.ID
                 }
                 .filterNot { it.id.toString() in disabledSources }

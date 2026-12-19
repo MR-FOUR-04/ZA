@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -198,7 +198,10 @@ class ClearAnimeDatabaseScreen : Screen() {
                 .selectedBackground(isSelected)
                 .clickable(onClick = onClickSelect)
                 .padding(horizontal = 8.dp)
-                .height(56.dp),
+                // Minimum, not fixed: at large font scales the two text
+                // lines need more than 56dp and a fixed height clips the
+                // source name/count on this destructive-action screen.
+                .heightIn(min = 56.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AnimeSourceIcon(source = source)

@@ -5,12 +5,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -47,12 +52,16 @@ fun OnboardingScreen(
 
     Scaffold(
         bottomBar = {
+            // The Scaffold pins the bar to the physical bottom
+            // and expects it to inset itself, or Finish sits
+            // under the system nav bar on 3-button devices.
             Surface(tonalElevation = 3.dp) {
                 Button(
                     onClick = onComplete,
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .windowInsetsPadding(WindowInsets.navigationBars)
                         .padding(
                             horizontal = MaterialTheme.padding.medium,
                             vertical = MaterialTheme.padding.mediumSmall,
@@ -67,10 +76,16 @@ fun OnboardingScreen(
             }
         },
     ) { paddingValues ->
+        // Scrollable: at font scale 2.0 or short landscape
+        // heights the header plus guide panel outgrow the
+        // viewport, and a fixed column clipped the
+        // Restore-backup action off-screen with no way to
+        // reach it.
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = MaterialTheme.padding.medium),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
@@ -95,11 +110,15 @@ fun OnboardingScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
+            // Width only: inside the scrollable column the
+            // panel wraps the guide content and the page
+            // scrolls to it, instead of the panel claiming
+            // the viewport height and clipping its tail.
             Box(
                 modifier = Modifier
                     .padding(vertical = MaterialTheme.padding.small)
                     .clip(RoundedCornerShape(16.dp))
-                    .fillMaxSize()
+                    .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 guidesStep.Content()
