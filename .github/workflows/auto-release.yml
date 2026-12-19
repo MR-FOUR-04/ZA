@@ -56,9 +56,10 @@ jobs:
           test -d "$ANDROID_HOME/platforms/android-37" || cp -r "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37"
       - name: Clear stale Kotlin caches
         run: |
-            rm -rf ~/.gradle/caches/kotlin-dsl ~/.gradle/caches/build-cache-1 2>/dev/null || true
-            find ~/.gradle/caches -maxdepth 3 -iname "*kotlin*" -exec rm -rf {} + 2>/dev/null || true
-    - name: Build release APK
+        rm -rf ~/.gradle/caches/kotlin-dsl ~/.gradle/caches/build-cache-1 2>/dev/null || true
+        find ~/.gradle/caches -maxdepth 3 -iname "*kotlin*" -exec rm -rf {} + 2>/dev/null || true
+
+      - name: Build release APK
         run: ./gradlew assembleRelease -PverseVersionCode="$VERSE_VERSION_CODE"
 
       - name: Run unit tests
