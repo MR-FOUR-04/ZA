@@ -23,6 +23,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import sh.calvin.reorderable.ReorderableCollectionItemScope
 import tachiyomi.domain.custombuttons.model.CustomButton
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_delete
+import tachiyomi.i18n.action_edit
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 

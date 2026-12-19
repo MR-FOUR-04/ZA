@@ -6,6 +6,9 @@ import androidx.compose.ui.Modifier
 import tachiyomi.domain.category.model.Category
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_all
+import tachiyomi.i18n.aniyomi.label_category
+import tachiyomi.i18n.label_default
 import tachiyomi.presentation.core.components.SelectItem
 import tachiyomi.presentation.core.i18n.stringResource
 

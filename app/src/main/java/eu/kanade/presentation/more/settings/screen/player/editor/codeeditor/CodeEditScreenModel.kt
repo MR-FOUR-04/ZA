@@ -17,6 +17,8 @@ import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.editor_save_error
+import tachiyomi.i18n.aniyomi.editor_save_success
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.io.FileOutputStream

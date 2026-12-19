@@ -592,12 +592,14 @@ object DownloadAllManager {
                     owned = claim.owner,
                     runId = ownerKind.runId,
                 )
+
                 is ClaimOwner.Store -> storeTargets[ownerKind.storeId] = RunTarget(
                     pkgName = pkgName,
                     generation = claim.generation,
                     owned = claim.owner,
                     runId = ownerKind.runId,
                 )
+
                 ClaimOwner.Management, ClaimOwner.Manual -> Unit
             }
         }
@@ -795,6 +797,7 @@ object DownloadAllManager {
                     deadlineMs != null -> {
                         if (InstallTierGate.monotonicNowMs() >= deadlineMs) break
                     }
+
                     InstallTierGate.hasWatchdogEntry(pkgName) -> {
                         // Queued service entry: cap the wait so
                         // an activation that never comes (an
@@ -802,6 +805,7 @@ object DownloadAllManager {
                         // wedge this settle forever.
                         if (waitedMs >= INSTALL_TIMEOUT_MS) break
                     }
+
                     else -> {
                         if (waitedMs >= LEGACY_WITNESS_WAIT_MS) break
                     }
@@ -1475,7 +1479,9 @@ object DownloadAllManager {
                                 installed++
                                 null
                             }
+
                             mangaByPkg[pkgName] != null -> mangaByPkg.getValue(pkgName)
+
                             else -> {
                                 failed++
                                 null
@@ -1493,7 +1499,9 @@ object DownloadAllManager {
                                 installed++
                                 null
                             }
+
                             animeByPkg[pkgName] != null -> animeByPkg.getValue(pkgName)
+
                             else -> {
                                 failed++
                                 null
@@ -1568,8 +1576,11 @@ object DownloadAllManager {
                         // synchronously at its claim.
                         when (installManga(extension, ClaimOwner.Bulk(runId))) {
                             InstallOutcome.Installed -> installed++
+
                             InstallOutcome.SkippedByTier -> skippedByContentSetting++
+
                             InstallOutcome.Failed -> failed++
+
                             // Stopped by the user: counted
                             // neither installed nor failed.
                             InstallOutcome.Cancelled -> Unit
@@ -1883,6 +1894,7 @@ object DownloadAllManager {
                             }
                             allInstalled
                         }
+
                         CommunityStore.Side.ANIME -> {
                             val manager = Injekt.get<AnimeExtensionManager>()
                             val targets = curatedAnimeTargets(
@@ -2215,6 +2227,7 @@ object DownloadAllManager {
                             false
                         }
                     }
+
                     CommunityStore.Side.ANIME -> {
                         val manager = Injekt.get<AnimeExtensionManager>()
                         fetchSide(entry.side)
@@ -2253,6 +2266,7 @@ object DownloadAllManager {
             when (side) {
                 CommunityStore.Side.MANGA -> Injekt.get<MangaExtensionManager>()
                     .findAvailableExtensions()
+
                 CommunityStore.Side.ANIME -> Injekt.get<AnimeExtensionManager>()
                     .findAvailableExtensions()
             }
@@ -2295,6 +2309,7 @@ object DownloadAllManager {
                         }
                         if (fetched == null) complete = false else mangaPool += fetched
                     }
+
                     CommunityStore.Side.ANIME -> {
                         val fetched = prefetchedAnime[entry.id] ?: if (entry.id in prefetchFailed) {
                             null
@@ -2510,15 +2525,19 @@ object DownloadAllManager {
             // residual as a landing after the bound.
             return when {
                 installed == true -> InstallOutcome.Installed
+
                 // Owner wedged past the bound but the package
                 // landed: the witness outranks the timeout.
                 installed == null &&
                     landedSinceClaim(extension.pkgName, claim) ->
                     InstallOutcome.Installed
+
                 isUserCancelled(extension.pkgName) -> InstallOutcome.Cancelled
+
                 installed == false &&
                     claimSettledTierBlocked(extension.pkgName, claim) ->
                     InstallOutcome.SkippedByTier
+
                 else -> InstallOutcome.Failed
             }
         }
@@ -2792,15 +2811,19 @@ object DownloadAllManager {
             // awaiter, tier witness included.
             return when {
                 installed == true -> InstallOutcome.Installed
+
                 // Owner wedged past the bound but the package
                 // landed: the witness outranks the timeout.
                 installed == null &&
                     landedSinceClaim(extension.pkgName, claim) ->
                     InstallOutcome.Installed
+
                 isUserCancelled(extension.pkgName) -> InstallOutcome.Cancelled
+
                 installed == false &&
                     claimSettledTierBlocked(extension.pkgName, claim) ->
                     InstallOutcome.SkippedByTier
+
                 else -> InstallOutcome.Failed
             }
         }

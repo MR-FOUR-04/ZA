@@ -15,6 +15,9 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoreScreenState
 import mihon.domain.extension.anime.model.AnimeExtensionStore
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_webview_refresh
+import tachiyomi.i18n.extensionStores
+import tachiyomi.i18n.extensionStoresScreen_emptyLabel
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.components.material.topSmallPaddingValues

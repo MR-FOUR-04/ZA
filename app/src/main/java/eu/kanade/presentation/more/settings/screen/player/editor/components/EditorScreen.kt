@@ -31,6 +31,9 @@ import eu.kanade.presentation.more.settings.screen.player.editor.EditorListType
 import eu.kanade.presentation.more.settings.screen.player.editor.EditorScreenState
 import kotlinx.collections.immutable.toPersistentList
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.editor_action_delete
+import tachiyomi.i18n.aniyomi.editor_action_rename
+import tachiyomi.i18n.aniyomi.pref_player_no_items
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
@@ -73,6 +76,7 @@ fun EditorScreen(
             EditorScreenState.Loading -> {
                 LoadingScreen(modifier = Modifier.padding(paddingValues))
             }
+
             is EditorScreenState.Success -> {
                 if (state.isEmpty) {
                     EmptyScreen(

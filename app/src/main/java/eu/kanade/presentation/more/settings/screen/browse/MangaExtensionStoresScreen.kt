@@ -53,6 +53,7 @@ class MangaExtensionStoresScreen(
 
         when (val dialog = successState.dialog) {
             null -> {}
+
             is MangaExtensionStoreDialog.Create -> {
                 MangaExtensionStoreCreateDialog(
                     onDismissRequest = screenModel::dismissDialog,
@@ -62,6 +63,7 @@ class MangaExtensionStoresScreen(
                     errorMessage = dialog.errorMessage,
                 )
             }
+
             is MangaExtensionStoreDialog.Delete -> {
                 MangaExtensionStoreDeleteDialog(
                     onDismissRequest = screenModel::dismissDialog,
@@ -70,6 +72,7 @@ class MangaExtensionStoresScreen(
                     storeIndexUrl = dialog.store.indexUrl,
                 )
             }
+
             is MangaExtensionStoreDialog.Confirm -> {
                 MangaExtensionStoreConfirmDialog(
                     onDismissRequest = screenModel::dismissDialog,

@@ -45,6 +45,7 @@ import eu.kanade.presentation.more.settings.screen.player.editor.components.Unsa
 import eu.kanade.presentation.util.Screen
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_save
 import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
@@ -69,6 +70,7 @@ class CodeEditScreen(private val filePath: String) : Screen() {
 
         when (dialogShown) {
             null -> {}
+
             CodeEditDialogs.GoBack -> {
                 UnsavedChangesDialog(
                     onDismissRequest = screenModel::dismissDialog,
@@ -110,11 +112,13 @@ class CodeEditScreen(private val filePath: String) : Screen() {
                 CodeEditScreenState.Loading -> {
                     LoadingScreen()
                 }
+
                 is CodeEditScreenState.Error -> {
                     EmptyScreen(
                         message = (state as CodeEditScreenState.Error).throwable.message ?: "Unknown exception",
                     )
                 }
+
                 is CodeEditScreenState.Success -> {
                     CodeEditorContent(
                         state = state as CodeEditScreenState.Success,

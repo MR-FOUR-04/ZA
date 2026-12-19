@@ -20,7 +20,18 @@ import eu.kanade.presentation.more.settings.screen.player.editor.FileCreationRes
 import eu.kanade.presentation.theme.verseGoldTextColor
 import kotlinx.coroutines.delay
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_add
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_edit
+import tachiyomi.i18n.action_ok
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.editor_create_file
+import tachiyomi.i18n.aniyomi.editor_delete_file
+import tachiyomi.i18n.aniyomi.editor_delete_file_confirmation
+import tachiyomi.i18n.aniyomi.editor_edit_file
+import tachiyomi.i18n.aniyomi.editor_filename
+import tachiyomi.i18n.aniyomi.editor_unsaved_progress
+import tachiyomi.i18n.label_warning
 import tachiyomi.presentation.core.i18n.stringResource
 import kotlin.time.Duration.Companion.seconds
 
@@ -96,6 +107,7 @@ fun FileCreateDialog(
                         is FileCreationResult.Failure -> {
                             Text(text = stringResource(result.stringRes))
                         }
+
                         FileCreationResult.Success -> {}
                     }
                 },

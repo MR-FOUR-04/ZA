@@ -38,6 +38,11 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_ok
+import tachiyomi.i18n.not_selected
+import tachiyomi.i18n.verse_work_filter_exclude
+import tachiyomi.i18n.verse_work_filter_include
 import tachiyomi.presentation.core.i18n.stringResource
 
 private enum class State {

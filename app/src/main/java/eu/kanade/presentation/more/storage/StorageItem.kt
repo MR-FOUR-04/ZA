@@ -36,7 +36,15 @@ import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.util.toSize
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_delete
+import tachiyomi.i18n.action_ok
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.anime_num_episodes
+import tachiyomi.i18n.aniyomi.delete_confirmation
+import tachiyomi.i18n.aniyomi.delete_downloads_for_anime
+import tachiyomi.i18n.delete_downloads_for_manga
+import tachiyomi.i18n.manga_num_chapters
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource

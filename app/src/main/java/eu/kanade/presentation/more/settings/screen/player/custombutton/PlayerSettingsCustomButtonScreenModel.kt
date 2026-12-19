@@ -20,6 +20,7 @@ import tachiyomi.domain.custombuttons.interactor.UpdateCustomButton
 import tachiyomi.domain.custombuttons.model.CustomButton
 import tachiyomi.domain.custombuttons.model.CustomButtonUpdate
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.internal_error
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
@@ -54,6 +55,7 @@ class PlayerSettingsCustomButtonScreenModel(
                 is CreateCustomButton.Result.InternalError -> _events.send(
                     CustomButtonEvent.InternalError,
                 )
+
                 else -> {}
             }
         }
@@ -65,6 +67,7 @@ class PlayerSettingsCustomButtonScreenModel(
                 is ToggleFavoriteCustomButton.Result.InternalError -> _events.send(
                     CustomButtonEvent.InternalError,
                 )
+
                 else -> {}
             }
         }
@@ -76,6 +79,7 @@ class PlayerSettingsCustomButtonScreenModel(
                 is UpdateCustomButton.Result.InternalError -> _events.send(
                     CustomButtonEvent.InternalError,
                 )
+
                 else -> {}
             }
         }
@@ -87,6 +91,7 @@ class PlayerSettingsCustomButtonScreenModel(
                 is DeleteCustomButton.Result.InternalError -> _events.send(
                     CustomButtonEvent.InternalError,
                 )
+
                 else -> {}
             }
         }
@@ -98,6 +103,7 @@ class PlayerSettingsCustomButtonScreenModel(
                 is ReorderCustomButton.Result.InternalError -> _events.send(
                     CustomButtonEvent.InternalError,
                 )
+
                 else -> {}
             }
         }

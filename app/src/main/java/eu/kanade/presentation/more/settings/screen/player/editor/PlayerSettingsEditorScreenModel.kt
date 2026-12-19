@@ -19,6 +19,13 @@ import tachiyomi.domain.storage.service.SCRIPTS_PATH
 import tachiyomi.domain.storage.service.SCRIPT_OPTS_PATH
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.editor_create_error
+import tachiyomi.i18n.aniyomi.editor_delete_error
+import tachiyomi.i18n.aniyomi.editor_file_already_exists
+import tachiyomi.i18n.aniyomi.editor_invalid_filename
+import tachiyomi.i18n.aniyomi.editor_rename_error
+import tachiyomi.i18n.aniyomi.pref_player_editor_script
+import tachiyomi.i18n.aniyomi.pref_player_editor_script_opts
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.text.SimpleDateFormat

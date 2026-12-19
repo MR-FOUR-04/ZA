@@ -47,6 +47,7 @@ class MangaExtensionStoresScreenModel(
                                 MangaExtensionStoreScreenState.Loading -> MangaExtensionStoreScreenState.Success(
                                     stores = stores,
                                 )
+
                                 is MangaExtensionStoreScreenState.Success -> it.copy(stores = stores)
                             }
                         }
@@ -97,10 +98,12 @@ class MangaExtensionStoresScreenModel(
                                         processing = false,
                                         errorMessage = e.message ?: "unknown error",
                                     )
+
                                     is MangaExtensionStoreDialog.Confirm -> it.dialog.copy(
                                         processing = false,
                                         errorMessage = e.message ?: "unknown error",
                                     )
+
                                     else -> it.dialog
                                 },
                             )
@@ -117,10 +120,12 @@ class MangaExtensionStoresScreenModel(
                                     processing = false,
                                     errorMessage = throwable.message ?: "unknown error",
                                 )
+
                                 is MangaExtensionStoreDialog.Confirm -> it.dialog.copy(
                                     processing = false,
                                     errorMessage = throwable.message ?: "unknown error",
                                 )
+
                                 else -> it.dialog
                             },
                         )
