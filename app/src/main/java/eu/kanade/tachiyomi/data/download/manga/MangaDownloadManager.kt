@@ -18,6 +18,7 @@ import logcat.LogPriority
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.storage.extension
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.core.common.util.system.ImageUtil
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.category.manga.interactor.GetMangaCategories
@@ -302,6 +303,36 @@ class MangaDownloadManager(
                 sourceDir.delete()
                 cache.removeSource(source)
             }
+        }
+    }
+
+    /**
+     * Deletes every downloaded chapter and returns the bytes still on
+     * disk afterwards, measured directly from the downloads folder.
+     * The sweep removes every title directory under the downloads
+     * root, including orphans whose manga left the library, and the
+     * caller must only report success when the result is 0. The
+     * downloads root is shared with anime downloads, so the anime
+     * manager's sweep runs after this one and its re-read is final.
+     */
+    suspend fun deleteAllDownloadsNow(): Long {
+        return withIOContext {
+            // Join the downloader first: a cancelled-but-still-
+            // writing job must not drop a file after the sweep
+            // re-reads the folder and reports success.
+            downloader.stopAndJoin()
+            val root = storageManager.getDownloadsDirectory()
+            root?.listFiles()?.forEach { it.delete() }
+            cache.invalidateCache()
+            var remaining = root?.size() ?: 0L
+            if (remaining > 0L) {
+                // One more sweep for anything that landed late,
+                // then the verdict is re-read from disk.
+                root?.listFiles()?.forEach { it.delete() }
+                cache.invalidateCache()
+                remaining = root?.size() ?: 0L
+            }
+            remaining
         }
     }
 

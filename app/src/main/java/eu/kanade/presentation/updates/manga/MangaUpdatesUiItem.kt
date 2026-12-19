@@ -37,6 +37,7 @@ import eu.kanade.presentation.entries.components.DotSeparatorText
 import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.entries.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.entries.manga.components.ChapterDownloadIndicator
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.animateItemFastScroll
 import eu.kanade.presentation.util.relativeTimeSpanString
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
@@ -195,7 +196,7 @@ private fun MangaUpdatesUiItem(
                         modifier = Modifier
                             .height(8.dp)
                             .padding(end = 4.dp),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = verseGoldTextColor(),
                     )
                 }
                 if (update.bookmark) {
@@ -206,7 +207,7 @@ private fun MangaUpdatesUiItem(
                             .sizeIn(
                                 maxHeight = with(LocalDensity.current) { textHeight.toDp() - 2.dp },
                             ),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = verseGoldTextColor(),
                     )
                     Spacer(modifier = Modifier.width(2.dp))
                 }

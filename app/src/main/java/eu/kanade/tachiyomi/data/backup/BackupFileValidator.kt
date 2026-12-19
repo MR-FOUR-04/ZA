@@ -22,7 +22,7 @@ class BackupFileValidator(
      */
     fun validate(uri: Uri): Results {
         val backup = try {
-            BackupDecoder(context).decode(uri)
+            BackupDecoder(context).decode(uri, MAX_BACKUP_BYTES)
         } catch (e: Exception) {
             throw IllegalStateException(e)
         }
@@ -74,4 +74,19 @@ class BackupFileValidator(
         val missingSources: List<String>,
         val missingTrackers: List<String>,
     )
+
+    private companion object {
+        /**
+         * Decompressed-size bound for validation. A real
+         * backup is protobuf library metadata — a few MB
+         * even for very large libraries — so 128 MB is
+         * more than ten times any honest file while
+         * stopping a gzip bomb from expanding into an
+         * out-of-memory crash before validation can
+         * reject it as an invalid file. Exceeding it
+         * surfaces as the same invalid-file failure as
+         * any other unreadable backup.
+         */
+        const val MAX_BACKUP_BYTES = 128L * 1024 * 1024
+    }
 }

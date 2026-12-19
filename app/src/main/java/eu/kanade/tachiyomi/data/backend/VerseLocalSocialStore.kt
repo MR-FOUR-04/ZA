@@ -69,16 +69,41 @@ class VerseLocalSocialStore(
         }
     }
 
+    /**
+     * Rating saves are strict commit() writes, not
+     * apply(): the write-ahead save must be durable
+     * before the rating PUT it precedes, or process death
+     * in between restarts on the pre-tap score while the
+     * server holds the new one. Callers run on IO (the
+     * screen models launch on IO; VerseSocialRepository
+     * hops its write phase to IO), so the synchronous
+     * disk write never janks the main thread. The
+     * in-memory value updates either way; commit()'s
+     * result only reports the disk outcome, and a failed
+     * disk write degrades to the same durability apply()
+     * would have given.
+     */
     fun saveMyRating(workKey: String, rating: VerseMyRating) {
         prefs.edit()
             .putString(
                 KEY_RATING_PREFIX + workKey,
                 json.encodeToString(VerseMyRating.serializer(), rating),
             )
-            .apply()
+            .commit()
     }
 
-    /** Clears per-account bookkeeping on sign-out / account deletion. */
+    /** Removes one work's rating entry (sign-out raced an in-flight write). */
+    fun removeMyRating(workKey: String) {
+        prefs.edit().remove(KEY_RATING_PREFIX + workKey).commit()
+    }
+
+    /**
+     * Clears per-account bookkeeping on sign-out /
+     * account deletion. commit() so the clear is durable
+     * before sign-out completes: an apply() flush lost
+     * to process death would resurrect the previous
+     * account's ratings on the next cold start.
+     */
     fun clearAccountData() {
         val editor = prefs.edit()
         editor.remove(KEY_SNAPSHOT)
@@ -86,7 +111,7 @@ class VerseLocalSocialStore(
         prefs.all.keys
             .filter { it.startsWith(KEY_RATING_PREFIX) }
             .forEach { editor.remove(it) }
-        editor.apply()
+        editor.commit()
     }
 
     private companion object {

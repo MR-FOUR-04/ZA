@@ -6,6 +6,8 @@ import eu.kanade.tachiyomi.data.backup.models.Backup
 import eu.kanade.tachiyomi.data.backup.models.LegacyBackup
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.protobuf.ProtoBuf
+import okio.Buffer
+import okio.BufferedSource
 import okio.buffer
 import okio.gzip
 import okio.source
@@ -21,8 +23,15 @@ class BackupDecoder(
 ) {
     /**
      * Decode a potentially-gzipped backup.
+     *
+     * [maxDecompressedBytes] bounds the decompressed
+     * size: validation passes a bound so a gzip bomb is
+     * rejected as an invalid file instead of expanding
+     * into an out-of-memory crash; the restore worker
+     * passes none, keeping its failure an honest work
+     * FAILED.
      */
-    fun decode(uri: Uri): Backup {
+    fun decode(uri: Uri, maxDecompressedBytes: Long = Long.MAX_VALUE): Backup {
         return context.contentResolver.openInputStream(uri)!!.use { inputStream ->
             val source = inputStream.source().buffer()
 
@@ -36,7 +45,7 @@ class BackupDecoder(
                     throw IOException(context.stringResource(MR.strings.invalid_backup_file_json))
                 }
                 else -> source
-            }.use { it.readByteArray() }
+            }.use { it.readBounded(maxDecompressedBytes) }
 
             try {
                 if (BackupDetector.isLegacyBackup(backupString)) {
@@ -51,9 +60,35 @@ class BackupDecoder(
         }
     }
 
+    /**
+     * Reads the whole (decompressed) stream, refusing
+     * more than [maxBytes]. The read stops one chunk
+     * past the bound instead of materializing the full
+     * expansion first, so a gzip bomb's peak memory
+     * stays near the bound, not the bomb's size. With
+     * no bound ([Long.MAX_VALUE]) this is the plain
+     * read-all it replaces.
+     */
+    private fun BufferedSource.readBounded(maxBytes: Long): ByteArray {
+        val out = Buffer()
+        var total = 0L
+        while (true) {
+            val read = read(out, READ_CHUNK_BYTES)
+            if (read == -1L) break
+            total += read
+            if (total > maxBytes) {
+                throw IOException(
+                    context.stringResource(MR.strings.invalid_backup_file_unknown),
+                )
+            }
+        }
+        return out.readByteArray()
+    }
+
     companion object {
         private const val MAGIC_JSON_SIGNATURE1 = 0x7b7d // `{}`
         private const val MAGIC_JSON_SIGNATURE2 = 0x7b22 // `{"`
         private const val MAGIC_JSON_SIGNATURE3 = 0x7b0a // `{\n`
+        private const val READ_CHUNK_BYTES = 64L * 1024
     }
 }

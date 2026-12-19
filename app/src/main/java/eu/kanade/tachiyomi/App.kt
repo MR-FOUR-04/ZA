@@ -32,6 +32,7 @@ import eu.kanade.domain.ui.model.setAppCompatDelegateThemeMode
 import eu.kanade.tachiyomi.crash.CrashActivity
 import eu.kanade.tachiyomi.crash.GlobalExceptionHandler
 import eu.kanade.tachiyomi.data.backend.VerseSyncManager
+import eu.kanade.tachiyomi.data.backup.restore.PendingRestoreResumer
 import eu.kanade.tachiyomi.data.coil.AnimeCoverKeyer
 import eu.kanade.tachiyomi.data.coil.AnimeImageFetcher
 import eu.kanade.tachiyomi.data.coil.AnimeKeyer
@@ -107,6 +108,10 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         // SY <--
 
         setupNotificationChannels()
+
+        // A restore queued before a process death resumes here:
+        // the pending record survives, the wait does not.
+        PendingRestoreResumer.resume(this)
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
 

@@ -64,6 +64,10 @@ private fun BaseTachiyomiTheme(
 ) {
     MaterialTheme(
         colorScheme = getThemeColorScheme(appTheme, isAmoled),
+        // Verse type scale and shapes always apply, so the design
+        // system holds even if a legacy palette is somehow active.
+        typography = VerseTypography,
+        shapes = VerseShapes,
         content = content,
     )
 }
@@ -80,10 +84,18 @@ private fun getThemeColorScheme(
     } else {
         colorSchemes.getOrDefault(appTheme, TachiyomiColorScheme)
     }
-    return colorScheme.getColorScheme(
+    val scheme = colorScheme.getColorScheme(
         isSystemInDarkTheme(),
         isAmoled,
     )
+    // Legacy palettes stay available under Advanced, but their
+    // tonal-elevation tint must never wash gold over Verse surfaces:
+    // non-Verse schemes tint with their own surface color.
+    return if (appTheme == AppTheme.VERSE) {
+        scheme
+    } else {
+        scheme.copy(surfaceTint = scheme.surface)
+    }
 }
 
 private const val RIPPLE_DRAGGED_ALPHA = .1f

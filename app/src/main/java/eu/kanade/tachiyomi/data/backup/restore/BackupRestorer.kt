@@ -53,6 +53,10 @@ class BackupRestorer(
 
     private var restoreAmount = 0
     private var restoreProgress = 0
+
+    /** The clamped content-tier write failed; tier unchanged. */
+    @Volatile
+    private var tierWriteFailed = false
     private val errors = mutableListOf<Pair<Date, String>>()
 
     /**
@@ -61,7 +65,14 @@ class BackupRestorer(
     private var animeSourceMapping: Map<Long, String> = emptyMap()
     private var mangaSourceMapping: Map<Long, String> = emptyMap()
 
-    suspend fun restore(uri: Uri, options: RestoreOptions) {
+    /**
+     * Restores the backup. Returns true when the clamped
+     * content-tier write failed (the tier stayed as it
+     * was): the restore succeeded otherwise, and the
+     * caller surfaces the partial note instead of a
+     * clean Done.
+     */
+    suspend fun restore(uri: Uri, options: RestoreOptions): Boolean {
         val startTime = System.currentTimeMillis()
 
         restoreFromFile(uri, options)
@@ -77,6 +88,7 @@ class BackupRestorer(
             logFile.name,
             isSync,
         )
+        return tierWriteFailed
     }
 
     private suspend fun restoreFromFile(uri: Uri, options: RestoreOptions) {
@@ -210,10 +222,9 @@ class BackupRestorer(
         categories: List<BackupCategory>?,
     ) = launch {
         ensureActive()
-        preferenceRestorer.restoreApp(
-            preferences,
-            categories,
-        )
+        if (preferenceRestorer.restoreApp(preferences, categories)) {
+            tierWriteFailed = true
+        }
 
         restoreProgress += 1
         notifier.showRestoreProgress(

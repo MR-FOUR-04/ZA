@@ -8,12 +8,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import eu.kanade.presentation.theme.VerseRadius
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 
-/** Type badge shown on unified surfaces: Anime / Manga / Manhwa / Manhua / Novel. */
+/**
+ * Type badge shown on unified surfaces: Anime / Manga / Manhwa / Manhua /
+ * Novel. Neutral Raised pill: type is information, not an action, so
+ * gold stays reserved for action/active/rating/progress (DESIGN.md §8).
+ */
 @Composable
 fun WorkTypeBadge(
     type: WorkType,
@@ -21,12 +27,13 @@ fun WorkTypeBadge(
 ) {
     Text(
         text = workTypeLabel(type),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onPrimaryContainer,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier
-            .clip(RoundedCornerShape(4.dp))
-            .background(MaterialTheme.colorScheme.primaryContainer)
-            .padding(horizontal = 4.dp, vertical = 2.dp),
+            .clip(RoundedCornerShape(VerseRadius.pill))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(horizontal = 6.dp, vertical = 3.dp),
     )
 }
 
@@ -38,12 +45,13 @@ fun WorkLanguageBadge(
 ) {
     Text(
         text = lang.uppercase(),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSecondaryContainer,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier
-            .clip(RoundedCornerShape(4.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(horizontal = 4.dp, vertical = 2.dp),
+            .clip(RoundedCornerShape(VerseRadius.pill))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(horizontal = 6.dp, vertical = 3.dp),
     )
 }
 

@@ -148,6 +148,8 @@ class BackupCreator(
 
             if (isAutoBackup) {
                 backupPreferences.lastAutoBackupTimestamp().set(Instant.now().toEpochMilli())
+            } else {
+                backupPreferences.lastManualBackupTimestamp().set(Instant.now().toEpochMilli())
             }
 
             return fileUri.toString()

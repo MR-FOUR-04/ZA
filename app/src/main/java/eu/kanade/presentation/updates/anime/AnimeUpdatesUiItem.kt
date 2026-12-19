@@ -38,6 +38,7 @@ import eu.kanade.presentation.entries.anime.components.EpisodeDownloadAction
 import eu.kanade.presentation.entries.anime.components.EpisodeDownloadIndicator
 import eu.kanade.presentation.entries.components.DotSeparatorText
 import eu.kanade.presentation.entries.components.ItemCover
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.animateItemFastScroll
 import eu.kanade.presentation.util.relativeTimeSpanString
 import eu.kanade.tachiyomi.data.download.anime.model.AnimeDownload
@@ -203,7 +204,7 @@ private fun AnimeUpdatesUiItem(
                         modifier = Modifier
                             .height(8.dp)
                             .padding(end = 4.dp),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = verseGoldTextColor(),
                     )
                 }
                 if (update.bookmark) {
@@ -214,7 +215,7 @@ private fun AnimeUpdatesUiItem(
                             .sizeIn(
                                 maxHeight = with(LocalDensity.current) { textHeight.toDp() - 2.dp },
                             ),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = verseGoldTextColor(),
                     )
                     Spacer(modifier = Modifier.width(2.dp))
                 }
