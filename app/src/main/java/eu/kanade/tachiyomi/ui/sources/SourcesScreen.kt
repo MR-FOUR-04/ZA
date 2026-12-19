@@ -144,10 +144,12 @@ data class SourcesScreen(
         }
 
         val recommendedStores = DownloadAllManager.recommendedEntries
-        val allInstalled = storesSuccess != null && recommendedStores.isNotEmpty() &&
+        val allInstalled = storesSuccess != null &&
+            recommendedStores.isNotEmpty() &&
             recommendedStores.all { it.id in storesSuccess.installedStoreIds }
         val downloadAllActive = storesSuccess?.downloadAll != null
-        val tierBlocked = storesSuccess != null && storesSuccess.downloadAllCountComplete &&
+        val tierBlocked = storesSuccess != null &&
+            storesSuccess.downloadAllCountComplete &&
             storesSuccess.downloadAllCount == 0
         // A recommended store whose whole catalog the content
         // setting blocks counts as installed, so the hero needs
@@ -172,12 +174,17 @@ data class SourcesScreen(
         // sources: the always-present locals are listed either
         // way, so the section explains itself instead of
         // claiming "no sources" over a list of local files.
-        val showOnlyLocalGuidance = !state.isLoading && !state.error &&
-            !state.hasInstalledExtensionSources && state.sources.isNotEmpty() &&
+        val showOnlyLocalGuidance = !state.isLoading &&
+            !state.error &&
+            !state.hasInstalledExtensionSources &&
+            state.sources.isNotEmpty() &&
             state.searchQuery.isEmpty()
-        val showExtensionsOffGuidance = !state.isLoading && !state.error &&
-            !state.hasExtensionSources && !state.hasEnabledExtensionSources &&
-            state.hiddenByTierCount == 0 && state.sources.isNotEmpty() &&
+        val showExtensionsOffGuidance = !state.isLoading &&
+            !state.error &&
+            !state.hasExtensionSources &&
+            !state.hasEnabledExtensionSources &&
+            state.hiddenByTierCount == 0 &&
+            state.sources.isNotEmpty() &&
             state.searchQuery.isEmpty() &&
             (state.disabledMangaExtensionCount > 0 || state.disabledAnimeExtensionCount > 0)
 

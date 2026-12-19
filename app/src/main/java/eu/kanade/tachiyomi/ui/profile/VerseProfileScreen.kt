@@ -535,16 +535,28 @@ internal fun VerseProfileContent(
     state.error?.let { errorCode ->
         val retryAction: (() -> Unit)? = when (errorCode) {
             "profile_update_failed" -> {
-                { screenModel.dismissError(); openEditProfileDialog() }
+                {
+                    screenModel.dismissError()
+                    openEditProfileDialog()
+                }
             }
             "avatar_upload_failed", "avatar_too_large" -> {
-                { screenModel.dismissError(); launchAvatarPicker() }
+                {
+                    screenModel.dismissError()
+                    launchAvatarPicker()
+                }
             }
             "list_create_failed" -> {
-                { screenModel.dismissError(); openCreateListDialog() }
+                {
+                    screenModel.dismissError()
+                    openCreateListDialog()
+                }
             }
             "delete_failed" -> {
-                { screenModel.dismissError(); screenModel.setShowDeleteConfirm(true) }
+                {
+                    screenModel.dismissError()
+                    screenModel.setShowDeleteConfirm(true)
+                }
             }
             else -> if (state.user == null) {
                 {

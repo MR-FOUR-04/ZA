@@ -387,7 +387,8 @@ class VerseProfileScreenModel(
             var wasOnline = application.activeNetworkState().isOnline
             application.networkStateFlow().collect { networkState ->
                 val online = networkState.isOnline
-                if (online && !wasOnline &&
+                if (online &&
+                    !wasOnline &&
                     _state.value.listPreviews.values.any { it.hasUnresolved }
                 ) {
                     recomputeListPreviews()
@@ -793,8 +794,10 @@ class VerseProfileScreenModel(
                         } catch (_: Exception) {
                             WorkMetadataService.MetadataResult.Failure()
                         }
-                        val exactMetadata = (result as?
-                            WorkMetadataService.MetadataResult.Success)
+                        val exactMetadata = (
+                            result as?
+                                WorkMetadataService.MetadataResult.Success
+                            )
                             ?.metadata
                             ?.takeIf { it.matchConfidence == 3 }
                         val settled = exactMetadata != null ||
@@ -814,8 +817,10 @@ class VerseProfileScreenModel(
                             entryUrl = entryUrl,
                         )
                         val drifted = fingerprintAfter != fingerprintBefore
-                        if (settled && !drifted &&
-                            entrySourceId != null && entryUrl != null &&
+                        if (settled &&
+                            !drifted &&
+                            entrySourceId != null &&
+                            entryUrl != null &&
                             previewGeneration.get() == generation
                         ) {
                             workMetadataService.recordSettledAdultVerdict(
@@ -836,7 +841,8 @@ class VerseProfileScreenModel(
                         // over-hides until each title's
                         // verdict settles again.
                         val persistedAdult = if (
-                            entrySourceId != null && entryUrl != null &&
+                            entrySourceId != null &&
+                            entryUrl != null &&
                             workMetadataService.persistedAdultVerdict(
                                 isAnime = isAnime,
                                 entrySourceId = entrySourceId,
@@ -904,8 +910,9 @@ class VerseProfileScreenModel(
                         PreviewItemResolution(
                             title = item.title,
                             hidden = hidden,
-                            unresolved = drifted || result is
-                                WorkMetadataService.MetadataResult.Failure,
+                            unresolved = drifted ||
+                                result is
+                                    WorkMetadataService.MetadataResult.Failure,
                             countedHidden = hidden &&
                                 (sourceHidden || settledAdultProof),
                             // Hidden only by the drift

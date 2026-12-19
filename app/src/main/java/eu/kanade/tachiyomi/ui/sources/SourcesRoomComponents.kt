@@ -140,8 +140,10 @@ fun DownloadAllCard(
     // the hero pending (and generic) forever. Both diagnoses
     // also wait for the sources list to load, so the hero never
     // flashes one while "no sources" means "not loaded yet".
-    val diagnosisPending = hasEnabledExtensionSources && !hasExtensionSources &&
-        hiddenByTierCount == 0 && !extensionsReady
+    val diagnosisPending = hasEnabledExtensionSources &&
+        !hasExtensionSources &&
+        hiddenByTierCount == 0 &&
+        !extensionsReady
     // "Turned off" needs only what it names: extension sources
     // are installed, none is enabled, and the content setting
     // hides none of them. Curated-set completeness is irrelevant
@@ -155,10 +157,14 @@ fun DownloadAllCard(
     // Setup-needed stays for genuinely tier-blocked states —
     // sources the setting hides, or nothing installed for it
     // to unblock.
-    val allDisabled = sourcesLoaded && !hasExtensionSources &&
-        hasInstalledExtensionSources && !hasEnabledExtensionSources &&
+    val allDisabled = sourcesLoaded &&
+        !hasExtensionSources &&
+        hasInstalledExtensionSources &&
+        !hasEnabledExtensionSources &&
         hiddenByTierCount == 0
-    val setupNeeded = sourcesLoaded && !hasExtensionSources && !diagnosisPending &&
+    val setupNeeded = sourcesLoaded &&
+        !hasExtensionSources &&
+        !diagnosisPending &&
         !allDisabled &&
         (hiddenByTierCount > 0 || (tierBlocked && (!allInstalled || tierEmptyPresent)))
     Card(
@@ -192,7 +198,8 @@ fun DownloadAllCard(
                     // Skipped-by-setting targets are named as such:
                     // a mid-run tier lowering is the user's own
                     // choice, never reported as a failure.
-                    summary != null && summary.stopped &&
+                    summary != null &&
+                        summary.stopped &&
                         summary.skippedByContentSetting > 0 -> stringResource(
                         MR.strings.verse_download_stopped_skipped,
                         summary.installed,
@@ -209,7 +216,8 @@ fun DownloadAllCard(
                         MR.strings.verse_download_run_error,
                         summary.installed,
                     )
-                    summary != null && summary.failed > 0 &&
+                    summary != null &&
+                        summary.failed > 0 &&
                         summary.skippedByContentSetting > 0 -> stringResource(
                         MR.strings.verse_download_done_skipped_failures,
                         summary.installed,
@@ -257,7 +265,8 @@ fun DownloadAllCard(
             // mid-run keeps its accounting visible under the
             // diagnosis — under "sources turned off" exactly as
             // under setup-needed — so both facts stay on screen.
-            if ((setupNeeded || allDisabled) && summary != null &&
+            if ((setupNeeded || allDisabled) &&
+                summary != null &&
                 summary.skippedByContentSetting > 0
             ) {
                 Text(
@@ -321,8 +330,11 @@ fun DownloadAllCard(
                         )
                     }
                 }
-                summary != null && summary.installed > 0 && summary.failed == 0 &&
-                    !summary.stopped && !summary.runError -> StatusPill(
+                summary != null &&
+                    summary.installed > 0 &&
+                    summary.failed == 0 &&
+                    !summary.stopped &&
+                    !summary.runError -> StatusPill(
                     text = stringResource(MR.strings.verse_source_installed),
                     showCheck = true,
                     modifier = Modifier.tourTarget(VerseTourController.TARGET_DOWNLOAD_ALL),
@@ -601,15 +613,16 @@ private fun downloadProgressPlan(
     )
     if (progressText == null) {
         val nameAvailPx = rowPx - gapPx - cancelPx
-        val fallbackFits = fallbackNameText == null || headerTextFits(
-            measurer,
-            density,
-            layoutDirection,
-            fallbackNameText,
-            nameStyle,
-            nameAvailPx,
-            1,
-        )
+        val fallbackFits = fallbackNameText == null ||
+            headerTextFits(
+                measurer,
+                density,
+                layoutDirection,
+                fallbackNameText,
+                nameStyle,
+                nameAvailPx,
+                1,
+            )
         return DownloadProgressPlan(
             stacked = nameAvailPx < nameMinPx || !fallbackFits,
             progressMaxWidth = Dp.Infinity,
@@ -618,15 +631,16 @@ private fun downloadProgressPlan(
     // Name column + both 8dp gaps + Cancel are reserved; the
     // progress text gets what remains.
     val progressAvailPx = rowPx - nameMinPx - 2 * gapPx - cancelPx
-    val progressFits = progressAvailPx > 0 && headerTextFits(
-        measurer,
-        density,
-        layoutDirection,
-        progressText,
-        progressStyle,
-        progressAvailPx,
-        2,
-    )
+    val progressFits = progressAvailPx > 0 &&
+        headerTextFits(
+            measurer,
+            density,
+            layoutDirection,
+            progressText,
+            progressStyle,
+            progressAvailPx,
+            2,
+        )
     // With no current name the fallback takes the name
     // column the wrapped progress text actually leaves
     // (its widest line under the cap), not just the 140dp
@@ -696,7 +710,8 @@ fun StoreCard(
     val anyInstalling = installing || extensions.any { it.pkgName in installingExtensionPkgs }
     // A settled failure outranks Queued: failed packages never
     // count toward the queued state.
-    val anyQueued = downloadAllActive && !anyInstalling &&
+    val anyQueued = downloadAllActive &&
+        !anyInstalling &&
         extensions.any {
             it.pkgName in plannedExtensionPkgs && it.pkgName !in failedExtensionPkgs
         }
@@ -983,7 +998,7 @@ fun StoreCard(
                                 TextButton(
                                     colors = ButtonDefaults.textButtonColors(
                                         contentColor =
-                                            MaterialTheme.colorScheme.onSurfaceVariant,
+                                        MaterialTheme.colorScheme.onSurfaceVariant,
                                     ),
                                     onClick = onStop,
                                     modifier = Modifier
@@ -1371,8 +1386,11 @@ private fun ExtensionRow(
             // it, so the predicate subtracts all 56dp.
             val trailingWidth = when {
                 extension.installed -> 44.dp + labelWidth(installedText)
-                installing -> 42.dp + labelWidth(installingText) + 8.dp +
-                    maxOf(58.dp, labelWidth(cancelText) + 24.dp)
+                installing ->
+                    42.dp +
+                        labelWidth(installingText) +
+                        8.dp +
+                        maxOf(58.dp, labelWidth(cancelText) + 24.dp)
                 failed && downloadAllActive -> 24.dp + labelWidth(failedText)
                 queued && !failed -> 24.dp + labelWidth(queuedText)
                 else -> 48.dp + labelWidth(installText)
@@ -1706,7 +1724,8 @@ private fun storeHeaderPlan(
         softWrap = false,
         layoutDirection = layoutDirection,
         density = density,
-    ).size.width + paddingPx
+    ).size.width +
+        paddingPx
     val pillPx = if (intrinsicPx <= capPx) {
         intrinsicPx
     } else {
@@ -1716,7 +1735,8 @@ private fun storeHeaderPlan(
             constraints = Constraints(maxWidth = (capPx - paddingPx).coerceAtLeast(0)),
             layoutDirection = layoutDirection,
             density = density,
-        ).size.width + paddingPx
+        ).size.width +
+            paddingPx
     }
     val columnPx = availablePx - pillPx
     val columnMinPx = with(density) { 140.dp.roundToPx() }
@@ -1769,13 +1789,14 @@ private fun headerSegmentsFit(
     if (maxWidthPx <= 0) return false
     return text.split(HEADER_SEGMENT_REGEX).all { segment ->
         val word = segment.trimEnd()
-        word.isEmpty() || measurer.measure(
-            text = AnnotatedString(word),
-            style = style,
-            softWrap = false,
-            layoutDirection = layoutDirection,
-            density = density,
-        ).size.width <= maxWidthPx
+        word.isEmpty() ||
+            measurer.measure(
+                text = AnnotatedString(word),
+                style = style,
+                softWrap = false,
+                layoutDirection = layoutDirection,
+                density = density,
+            ).size.width <= maxWidthPx
     }
 }
 

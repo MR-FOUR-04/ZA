@@ -88,8 +88,10 @@ fun Screen.animeUpdatesTab(
             // All-hidden in the shown day scope is a tier
             // state, not "no recent updates": the tier copy
             // leads and the notice steps aside.
-            val tierAllHidden = state.extensionsReady && !state.isLoading &&
-                state.hiddenAdultCount > 0 && state.shownScopeEmpty
+            val tierAllHidden = state.extensionsReady &&
+                !state.isLoading &&
+                state.hiddenAdultCount > 0 &&
+                state.shownScopeEmpty
             // The inner screen owns a Scaffold (selection bar +
             // snackbar host): it must sit in a weighted Box so
             // both stay inside the visible area, like History.
@@ -106,7 +108,8 @@ fun Screen.animeUpdatesTab(
                     onSelect = screenModel::setDayFilter,
                 )
                 Box(modifier = Modifier.weight(1f)) {
-                    if (!state.extensionsReady && !state.isLoading &&
+                    if (!state.extensionsReady &&
+                        !state.isLoading &&
                         state.shownScopeEmpty
                     ) {
                         // Pre-init the filter runs fail-closed:
