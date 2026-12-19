@@ -75,7 +75,9 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_share
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.display_mode_episode
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
 
@@ -330,6 +332,7 @@ class AnimeScreen(
         }
         when (val dialog = successState.dialog) {
             null -> {}
+
             is AnimeScreenModel.Dialog.ChangeCategory -> {
                 ChangeCategoryDialog(
                     initialSelection = dialog.initialSelection,
@@ -340,6 +343,7 @@ class AnimeScreen(
                     },
                 )
             }
+
             is AnimeScreenModel.Dialog.ManualMatch -> {
                 ManualMatchDialog(
                     candidates = dialog.candidates,
@@ -354,6 +358,7 @@ class AnimeScreen(
                     onConfirmRetry = screenModel::retryConfirmManualMatch,
                 )
             }
+
             is AnimeScreenModel.Dialog.DeleteEpisodes -> {
                 DeleteItemsDialog(
                     onDismissRequest = onDismissRequest,
@@ -388,6 +393,7 @@ class AnimeScreen(
                     onPopScreen = { navigator.replace(AnimeScreen(dialog.newAnime.id)) },
                 )
             }
+
             AnimeScreenModel.Dialog.EpisodeSettingsSheet -> EpisodeSettingsDialog(
                 onDismissRequest = onDismissRequest,
                 anime = successState.anime,
@@ -401,6 +407,7 @@ class AnimeScreen(
                 onShowSummariesEnabled = screenModel::showEpisodeSummaries,
                 onSetAsDefault = screenModel::setCurrentSettingsAsDefault,
             )
+
             AnimeScreenModel.Dialog.SeasonSettingsSheet -> SeasonSettingsDialog(
                 onDismissRequest = onDismissRequest,
                 anime = successState.anime,
@@ -421,6 +428,7 @@ class AnimeScreen(
                 onDisplayModeChanged = screenModel::setSeasonDisplayMode,
                 onSetAsDefault = screenModel::setSeasonCurrentSettingsAsDefault,
             )
+
             AnimeScreenModel.Dialog.TrackSheet -> {
                 NavigatorAdaptiveSheet(
                     screen = AnimeTrackInfoDialogHomeScreen(
@@ -432,6 +440,7 @@ class AnimeScreen(
                     onDismissRequest = onDismissRequest,
                 )
             }
+
             AnimeScreenModel.Dialog.FullImages -> {
                 val sm = rememberScreenModel { AnimeImageScreenModel(successState.anime.id) }
                 val anime by sm.state.collectAsState()
@@ -462,6 +471,7 @@ class AnimeScreen(
                     LoadingScreen(Modifier.systemBarsPadding())
                 }
             }
+
             is AnimeScreenModel.Dialog.SetAnimeFetchInterval -> {
                 SetIntervalDialog(
                     interval = dialog.anime.fetchInterval,
@@ -472,6 +482,7 @@ class AnimeScreen(
                         .takeIf { screenModel.isUpdateIntervalEnabled },
                 )
             }
+
             AnimeScreenModel.Dialog.ChangeAnimeSkipIntro -> {
                 fun updateSkipIntroLength(newLength: Long) {
                     scope.launchIO {
@@ -493,6 +504,7 @@ class AnimeScreen(
                     },
                 )
             }
+
             is AnimeScreenModel.Dialog.ShowQualities -> {
                 EpisodeOptionsDialogScreen.onDismissDialog = onDismissRequest
                 val episodeTitle = if (dialog.anime.displayMode == Anime.EPISODE_DISPLAY_NUMBER) {

@@ -32,6 +32,16 @@ import tachiyomi.domain.entries.anime.interactor.GetAnime
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.background_saved
+import tachiyomi.i18n.aniyomi.background_updated
+import tachiyomi.i18n.aniyomi.error_saving_background
+import tachiyomi.i18n.aniyomi.error_sharing_background
+import tachiyomi.i18n.aniyomi.notification_background_update_failed
+import tachiyomi.i18n.cover_saved
+import tachiyomi.i18n.cover_updated
+import tachiyomi.i18n.error_saving_cover
+import tachiyomi.i18n.error_sharing_cover
+import tachiyomi.i18n.notification_cover_update_failed
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 

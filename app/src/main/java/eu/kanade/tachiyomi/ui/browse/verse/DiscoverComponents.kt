@@ -38,9 +38,11 @@ import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.theme.verseShimmer
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.loading
 import tachiyomi.presentation.core.i18n.stringResource
 
-/**
+/*
  * Discover-only building blocks. Section headers, cover cards, rows,
  * and full empty/error states come from the shared Verse components
  * (eu.kanade.presentation.theme.components); what stays here is the

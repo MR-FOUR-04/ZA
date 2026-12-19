@@ -3,6 +3,48 @@ package eu.kanade.tachiyomi.ui.browse.verse
 import dev.icerock.moko.resources.StringResource
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_genre_action
+import tachiyomi.i18n.verse_genre_adventure
+import tachiyomi.i18n.verse_genre_comedy
+import tachiyomi.i18n.verse_genre_dementia
+import tachiyomi.i18n.verse_genre_demons
+import tachiyomi.i18n.verse_genre_drama
+import tachiyomi.i18n.verse_genre_ecchi
+import tachiyomi.i18n.verse_genre_fantasy
+import tachiyomi.i18n.verse_genre_game
+import tachiyomi.i18n.verse_genre_harem
+import tachiyomi.i18n.verse_genre_historical
+import tachiyomi.i18n.verse_genre_horror
+import tachiyomi.i18n.verse_genre_isekai
+import tachiyomi.i18n.verse_genre_josei
+import tachiyomi.i18n.verse_genre_magic
+import tachiyomi.i18n.verse_genre_mahou_shoujo
+import tachiyomi.i18n.verse_genre_martial_arts
+import tachiyomi.i18n.verse_genre_mecha
+import tachiyomi.i18n.verse_genre_military
+import tachiyomi.i18n.verse_genre_music
+import tachiyomi.i18n.verse_genre_mystery
+import tachiyomi.i18n.verse_genre_parody
+import tachiyomi.i18n.verse_genre_police
+import tachiyomi.i18n.verse_genre_psychological
+import tachiyomi.i18n.verse_genre_romance
+import tachiyomi.i18n.verse_genre_samurai
+import tachiyomi.i18n.verse_genre_school_life
+import tachiyomi.i18n.verse_genre_sci_fi
+import tachiyomi.i18n.verse_genre_seinen
+import tachiyomi.i18n.verse_genre_shoujo
+import tachiyomi.i18n.verse_genre_shoujo_ai
+import tachiyomi.i18n.verse_genre_shounen
+import tachiyomi.i18n.verse_genre_shounen_ai
+import tachiyomi.i18n.verse_genre_slice_of_life
+import tachiyomi.i18n.verse_genre_space
+import tachiyomi.i18n.verse_genre_sports
+import tachiyomi.i18n.verse_genre_super_power
+import tachiyomi.i18n.verse_genre_supernatural
+import tachiyomi.i18n.verse_genre_thriller
+import tachiyomi.i18n.verse_genre_vampire
+import tachiyomi.i18n.verse_genre_yaoi
+import tachiyomi.i18n.verse_genre_yuri
 import java.text.Normalizer
 
 /**
@@ -793,11 +835,17 @@ object VerseGenres {
                     // Tatweel (kashida) is pure decoration: "أكشــن"
                     // and "أكشن" are the same genre.
                     'ـ' -> Unit
+
                     'ة' -> append('ه')
+
                     'ى' -> append('ي')
+
                     'إ', 'أ', 'آ' -> append('ا')
+
                     'ؤ' -> append('و')
+
                     'ئ' -> append('ي')
+
                     else -> append(char)
                 }
             }
@@ -1347,9 +1395,13 @@ object VerseWorkClassifier {
         val contentType = when {
             tags.any { it.contains("manhwa") || it.contains("webtoon") || it == "korean" } ->
                 WorkType.MANHWA
+
             tags.any { it.contains("manhua") || it == "chinese" } -> WorkType.MANHUA
+
             tags.any { it.contains("novel") } -> WorkType.NOVEL
+
             tags.any { it.contains("manga") || it == "japanese" } -> WorkType.MANGA
+
             else -> null
         }
         return if (contentType != null) {

@@ -80,12 +80,15 @@ class BrowseScreenModel(
         /** Manga covers manga, manhua and novels; badges still show the true type. */
         fun matches(type: WorkType): Boolean = when (this) {
             ALL -> true
+
             ANIME -> type == WorkType.ANIME
+
             MANGA ->
                 type == WorkType.MANGA ||
                     type == WorkType.MANHUA ||
                     type == WorkType.NOVEL ||
                     type == WorkType.OTHER
+
             MANHWA -> type == WorkType.MANHWA
         }
     }
@@ -1085,7 +1088,9 @@ class BrowseScreenModel(
                         else -> null
                     }
                 }
+
                 is Filter.Select<*> -> filter.values.map { it.toString() }
+
                 else -> emptyList()
             },
         )
@@ -1103,7 +1108,9 @@ class BrowseScreenModel(
                         else -> null
                     }
                 }
+
                 is AnimeFilter.Select<*> -> filter.values.map { it.toString() }
+
                 else -> emptyList()
             },
         )
@@ -1152,6 +1159,7 @@ class BrowseScreenModel(
                                 child.state = Filter.TriState.STATE_IGNORE
                             }
                         }
+
                         is Filter.CheckBox -> {
                             if (child === matched) {
                                 child.state = true
@@ -1162,10 +1170,12 @@ class BrowseScreenModel(
                                 child.state = false
                             }
                         }
+
                         else -> Unit
                     }
                 }
             }
+
             is Filter.Select<*> -> {
                 val index = VerseGenres.matchedOptionIndex(
                     target.values.map { it.toString() },
@@ -1173,6 +1183,7 @@ class BrowseScreenModel(
                 )
                 if (index >= 0) target.state = index
             }
+
             else -> Unit
         }
         return filters
@@ -1212,6 +1223,7 @@ class BrowseScreenModel(
                                 child.state = AnimeFilter.TriState.STATE_IGNORE
                             }
                         }
+
                         is AnimeFilter.CheckBox -> {
                             if (child === matched) {
                                 child.state = true
@@ -1222,10 +1234,12 @@ class BrowseScreenModel(
                                 child.state = false
                             }
                         }
+
                         else -> Unit
                     }
                 }
             }
+
             is AnimeFilter.Select<*> -> {
                 val index = VerseGenres.matchedOptionIndex(
                     target.values.map { it.toString() },
@@ -1233,6 +1247,7 @@ class BrowseScreenModel(
                 )
                 if (index >= 0) target.state = index
             }
+
             else -> Unit
         }
         return filters
@@ -1385,6 +1400,7 @@ class BrowseScreenModel(
                             section.source.isAnime ||
                                 section.visibleMangaItems(typeFilter).isNotEmpty()
                             )
+
                     SectionStatus.LOADING, SectionStatus.ERROR, SectionStatus.EMPTY ->
                         !section.source.isAnime || typeFilter.matches(WorkType.ANIME)
                 }

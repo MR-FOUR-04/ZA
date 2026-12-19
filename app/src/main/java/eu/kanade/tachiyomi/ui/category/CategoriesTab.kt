@@ -27,6 +27,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.general_categories
 import tachiyomi.presentation.core.i18n.stringResource
 
 data object CategoriesTab : Tab {

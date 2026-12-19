@@ -15,6 +15,7 @@ import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.player.PlayerActivity
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_search_hint
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
@@ -45,9 +46,11 @@ class DeepLinkAnimeScreen(
                 is DeepLinkAnimeScreenModel.State.Loading -> {
                     LoadingScreen(Modifier.padding(contentPadding))
                 }
+
                 is DeepLinkAnimeScreenModel.State.NoResults -> {
                     navigator.replace(UnifiedSearchScreen(initialQuery = query))
                 }
+
                 is DeepLinkAnimeScreenModel.State.Result -> {
                     val resultState = state as DeepLinkAnimeScreenModel.State.Result
                     if (resultState.episodeId == null) {

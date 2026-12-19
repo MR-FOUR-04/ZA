@@ -69,7 +69,23 @@ import eu.kanade.tachiyomi.ui.download.manga.mangaDownloadTab
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_asc
+import tachiyomi.i18n.action_cancel_all
+import tachiyomi.i18n.action_desc
+import tachiyomi.i18n.action_newest
+import tachiyomi.i18n.action_oldest
+import tachiyomi.i18n.action_order_by_chapter_number
+import tachiyomi.i18n.action_order_by_upload_date
+import tachiyomi.i18n.action_pause
+import tachiyomi.i18n.action_resume
+import tachiyomi.i18n.action_sort
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.action_continue
+import tachiyomi.i18n.aniyomi.action_order_by_episode_number
+import tachiyomi.i18n.aniyomi.action_stop
+import tachiyomi.i18n.aniyomi.label_anime
+import tachiyomi.i18n.aniyomi.manga
+import tachiyomi.i18n.label_download_queue
 import tachiyomi.presentation.core.components.Pill
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.TabText
@@ -184,11 +200,13 @@ data object DownloadsTab : Tab {
                                 } else {
                                     AYMR.strings.action_continue
                                 }
+
                                 1 -> if (mangaIsRunning) {
                                     MR.strings.action_pause
                                 } else {
                                     MR.strings.action_resume
                                 }
+
                                 else -> MR.strings.action_pause
                             }
                             Text(text = stringResource(id))
@@ -200,11 +218,13 @@ data object DownloadsTab : Tab {
                                 } else {
                                     Icons.Filled.PlayArrow
                                 }
+
                                 1 -> if (mangaIsRunning) {
                                     Icons.Outlined.Pause
                                 } else {
                                     Icons.Filled.PlayArrow
                                 }
+
                                 else -> Icons.Filled.PlayArrow
                             }
                             Icon(imageVector = icon, contentDescription = null)
@@ -279,6 +299,7 @@ data object DownloadsTab : Tab {
                             PaddingValues(bottom = contentPadding.calculateBottomPadding()),
                             snackbarHostState,
                         )
+
                         1 -> mangaDownloadTab(
                             nestedScrollConnection,
                         ).content(

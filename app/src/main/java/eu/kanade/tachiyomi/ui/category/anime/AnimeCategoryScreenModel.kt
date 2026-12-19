@@ -21,6 +21,7 @@ import tachiyomi.domain.category.anime.interactor.ReorderAnimeCategory
 import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.internal_error
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
@@ -76,6 +77,7 @@ class AnimeCategoryScreenModel(
                 is HideAnimeCategory.Result.InternalError -> _events.send(
                     AnimeCategoryEvent.InternalError,
                 )
+
                 else -> {}
             }
         }
@@ -87,6 +89,7 @@ class AnimeCategoryScreenModel(
                 is DeleteAnimeCategory.Result.InternalError -> _events.send(
                     AnimeCategoryEvent.InternalError,
                 )
+
                 else -> {}
             }
         }
@@ -98,6 +101,7 @@ class AnimeCategoryScreenModel(
                 is ReorderAnimeCategory.Result.InternalError -> _events.send(
                     AnimeCategoryEvent.InternalError,
                 )
+
                 else -> {}
             }
         }
@@ -109,6 +113,7 @@ class AnimeCategoryScreenModel(
                 is RenameAnimeCategory.Result.InternalError -> _events.send(
                     AnimeCategoryEvent.InternalError,
                 )
+
                 else -> {}
             }
         }
