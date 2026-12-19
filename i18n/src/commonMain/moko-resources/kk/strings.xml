@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="label_settings">Баптау</string>
     <string name="label_download_queue">Жүктеу кезегі</string>
@@ -707,21 +707,15 @@
     <string name="action_filter_interval_custom">Өзгермелі жаңарту жиілігі</string>
     <string name="label_upcoming">Келешек</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW аниме көздерін көрсету</string>
-    <string name="pref_manga_content_tier">Манга мазмұнының деңгейі</string>
-    <string name="pref_manga_content_tier_safe_only">Тек қауіпсіз</string>
-    <string name="pref_manga_content_tier_safe_mixed">Қауіпсіз + аралас</string>
+    
+    <string name="pref_manga_content_tier">Мазмұн деңгейі</string>
+    <string name="pref_manga_content_tier_safe_only">18+ жасыру</string>
     <string name="pref_manga_content_tier_all">NSFW (18+) қоса барлығы</string>
     <string name="unified_search_title">Бірыңғай іздеу</string>
     <string name="unified_search_hint">Барлық көздеріңізден іздеңіз…</string>
     <string name="unified_search_tab_all">Барлығы</string>
-    <string name="unified_search_tab_arabic">Араб көздері</string>
-    <string name="unified_search_tab_english">Ағылшын көздері</string>
     <string name="unified_search_show_more">Көбірек көрсету</string>
     <string name="unified_search_exact_match">Дәл сәйкестік</string>
-    <string name="unified_search_source_error">Бұл көзден іздеу мүмкін болмады</string>
-    <string name="unified_search_no_sources">Әлі бірде-бір көз орнатылмаған</string>
     <string name="work_type_anime">Аниме</string>
     <string name="work_type_manga">Манга</string>
     <string name="work_type_manhwa">Манхва</string>
@@ -742,10 +736,7 @@
     <string name="work_relation_summary">Қысқаша мазмұн</string>
     <string name="work_relation_other">Байланысты</string>
     <string name="verse_profile">Профиль</string>
-    <string name="verse_profile_signed_out_title">Verse профиліңіз</string>
-    <string name="verse_profile_signed_out_summary">Кітапханаңызды және оқу барысын құрылғылар арасында синхрондау, туындыларға баға беру, жария тізімдер жасау және басқа оқырмандарды қадағалау үшін кіріңіз. Қолданбаны тіркелгісіз де толық пайдалануға болады.</string>
     <string name="verse_sign_in_google">Google арқылы кіру</string>
-    <string name="verse_sign_in_coming_soon">Кіру жақында болады</string>
     <string name="verse_sign_out">Шығу</string>
     <string name="verse_delete_account">Тіркелгіні жою</string>
     <string name="verse_delete_account_confirm">Verse тіркелгіңізді және синхрондалған барлық деректі жоясыз ба? Мұны қайтару мүмкін емес. Осы құрылғыдағы жергілікті кітапханаңыз өзгеріссіз қалады.</string>
@@ -758,16 +749,10 @@
     <string name="verse_bio">Өмірбаян</string>
     <string name="verse_edit_profile">Профильді өңдеу</string>
     <string name="verse_change_avatar">Аватарды ауыстыру</string>
-    <string name="verse_privacy_note">Синхрондау кітапхана жазбаларыңызды, оқу/көру барысын, бағаларыңыз бен тізімдеріңізді және профиліңізді сақтайды. Шыққан күйде ештеңе жүктелмейді. Тіркелгіні жою мұның бәрін серверден өшіреді.</string>
-    <string name="verse_stats_works">Туындылар</string>
-    <string name="verse_stats_completed">Аяқталған</string>
     <string name="verse_followers">Қадағалаушылар</string>
     <string name="verse_following">Қадағалап отырсыз</string>
     <string name="verse_follow">Қадағалау</string>
     <string name="verse_unfollow">Қадағалауды тоқтату</string>
-    <string name="verse_find_people">Адамдарды табу</string>
-    <string name="verse_username_search_hint">Пайдаланушы атымен іздеу</string>
-    <string name="verse_user_not_found">Пайдаланушы табылмады</string>
     <string name="verse_my_lists">Менің тізімдерім</string>
     <string name="verse_no_lists_yet">Әлі тізімдер жоқ</string>
     <string name="verse_create_list">Тізім жасау</string>
@@ -777,8 +762,6 @@
     <string name="verse_add_to_list">Тізімге қосу</string>
     <string name="verse_added_to_list">Тізімге қосылды</string>
     <string name="verse_ratings">Бағалар</string>
-    <string name="verse_rate_this">Бұл туындыға баға беріңіз</string>
-    <string name="verse_rating_average">%2$d Verse бағасынан %1$s орташа</string>
     <string name="verse_rating_anilist">AniList орташа %s</string>
     <string name="verse_reaction_love">Сүйіспеншілік</string>
     <string name="verse_reaction_like">Ұнайды</string>
@@ -792,37 +775,16 @@
     <string name="verse_sync_failed">Синхрондау сәтсіз, қайта әрекет етіледі</string>
     <string name="verse_generic_error">Бірдеңе дұрыс болмады. Қайталап көріңіз.</string>
     <string name="communityStores.title">Қауымдастық дүкендері</string>
-    <string name="communityStores.settingsSubtitle">Өзіңіз қосатын қосымша үшінші тарап репозиторийлері</string>
-    <string name="communityStores.intro">Verse тек қауіпсіз әрі заңды дүкендер қосылған күйде келеді. Төмендегі қауымдастық дүкендері — үшінші тарап репозиторийлері: Қосу түймесін баспайынша ештеңе қосылмайды, Verse олардың мазмұнын орналастырмайды да, қолдамайды да.</string>
     <string name="communityStores.sectionAnime">Аниме</string>
     <string name="communityStores.sectionManga">Манга, манхва және маньхуа</string>
-    <string name="communityStores.enableAll">Барлығын қосу</string>
-    <string name="communityStores.enable">Қосу</string>
-    <string name="communityStores.enabled">Қосылды</string>
     <string name="communityStores.languages">Тілдер: %1$s</string>
     <string name="communityStores.arabicVerified">Араб көздері бар</string>
     <string name="communityStores.origin">Шығу тегі: %1$s</string>
     <string name="communityStores.fingerprint">Қол қою кілті: %1$s</string>
-    <string name="communityStores.tierSafe">Қауіпсіз</string>
-    <string name="communityStores.tierMixed">Аралас</string>
-    <string name="communityStores.tierMixed18">Аралас +18</string>
     <string name="communityStores.thirdPartyWarning">Үшінші тарап репозиторийі, өз таңдауыңызбен қосылған. Verse оның мазмұнын орналастырмайды да, қолдамайды да.</string>
     <string name="communityStores.selfHostedNote">Өздігінен орналастырылған: бұл өзіңіз жүргізетін сервер мен кітапханаға қосылады. Жария каталог жоқ.</string>
     <string name="communityStores.upgradeNote">Бұл дүкен заманауи дүкен пішімін қолданады. Оның кеңейтімдері тікелей орнатылып жұмыс істейді.</string>
     <string name="communityStores.openMangaRepos">Манга кеңейтім дүкендерін ашу</string>
-    <string name="communityStores.enableAllDialogTitle">Барлық қауымдастық дүкендерін қосу керек пе?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Бұл төмендегі әрбір аниме қауымдастық дүкенін өз таңдауыңызбен үшінші тарап репозиторийі ретінде қосады.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Бұл төмендегі әрбір манга қауымдастық дүкенін өз таңдауыңызбен үшінші тарап репозиторийі ретінде қосады.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Шолу параметрлерінде NSFW көздер баптауын қоспайынша ересектерге арналған (+18) көздер жасырын қалады.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Үшінші тарап мазмұнына, қолжетімділігіне немесе қауіпсіздігіне Verse жауап бермейді. Кез келген дүкенді кез келген уақытта алып тастауға болады.</string>
-    <string name="communityStores.enableAllConfirm">Барлығын қосу</string>
-    <string name="communityStores.summaryTitle">Қауымдастық дүкендері</string>
-    <string name="communityStores.summarySuccess">%1$s — қосылды</string>
-    <string name="communityStores.summaryFailed">%1$s — қосу мүмкін болмады</string>
-    <string name="communityStores.errorNetwork">Қосу мүмкін болмады: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Қосу мүмкін болмады: репозиторийді тексеру мүмкін болмады.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Қосу мүмкін болмады: басқа репозиторий бұл қол қою кілтін әлдеқашан қолданады.</string>
-    <string name="communityStores.errorNeedsUpgrade">Қосу мүмкін болмады: бұл дүкенді тексеру мүмкін болмады.</string>
     <string name="communityStores.descGeneric">Үшінші тарап кеңейтім репозиторийі.</string>
     <string name="communityStores.descYuzonoAnime">Ең үлкен аниме каталогы, араб көздерінің ең күшті қамтуымен бірге ағылшын және әлемдік көздер.</string>
     <string name="communityStores.descSecozzi">Өз Jellyfin, Stremio немесе Torbox кітапханаңыздан көріңіз. Өзіңіз орналастыратын медианы ғана беретіндіктен әдепкі бойынша қосылған.</string>
@@ -841,91 +803,39 @@
     <string name="verse_update_now">Қазір жаңарту</string>
     <string name="verse_update_later">Кейін</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse туралы</string>
-    <string name="about_verse_disclaimer">Verse — өзіңіз қосатын көздерге арналған оқу құралы және ойнатқыш. Verse ешқандай медианы сақтамайды, орналастырмайды және таратпайды — сіздің кітапханаңыз, сіздің көздеріңіз.</string>
     <string name="browse_clear_filters">Сүзгілерді тазалау</string>
-    <string name="browse_empty_results_hint">Мұнда сүзгілеріңізге сәйкес ештеңе жоқ. Оларды тазалаңыз немесе барлық көздеріңізден іздеңіз.</string>
-    <string name="browse_from_source">%1$s көзінен</string>
     <string name="browse_genre_all">Барлық жанрлар</string>
-    <string name="browse_listing_latest">Соңғы</string>
     <string name="browse_listing_popular">Танымал</string>
-    <string name="browse_no_sources_message">Verse сіз қосқан көздерден оқиды. Шолуды бастау үшін алғашқы көзіңізді қосыңыз.</string>
-    <string name="browse_no_sources_title">Әзірге көздер жоқ</string>
-    <string name="browse_results_count">%1$s нәтиже</string>
-    <string name="browse_search_all_sources">Барлық көздерден іздеу</string>
-    <string name="browse_source_error_title">Бұл көзді жүктеу мүмкін болмады</string>
     <string name="ext_add_store_and_trust">Дүкенді қосу және сену</string>
     <string name="ext_add_store_named_and_trust">%1$s қосу және сену</string>
     <string name="ext_counts_available">%1$s қолжетімді</string>
     <string name="ext_counts_hidden_content">%1$s мазмұн сүзгісімен жасырылды</string>
     <string name="ext_counts_hidden_language">%1$s тіл бойынша жасырылды</string>
     <string name="ext_no_stores_message">Әзірге кеңейтім дүкендері қосылмаған, сондықтан орнататын ештеңе жоқ. Кеңейтімдерді көру үшін дүкен қосыңыз.</string>
-    <string name="home_because_section">Сіз оқығандықтан</string>
-    <string name="home_because_subtitle">Кітапханаңызға негізделген AniList метадеректерінен ұсыныстар</string>
     <string name="home_because_title">Сіз %1$s оқығандықтан</string>
-    <string name="home_browse_all">Барлық көздеріңізді шолу</string>
     <string name="home_continue_title">Жалғастыру</string>
-    <string name="home_customize">Басты бетті теңшеу</string>
     <string name="home_empty_add_sources">Көздер қосу</string>
-    <string name="home_empty_browse">Шолу</string>
-    <string name="home_empty_message">Verse мұнда кітапханаңыз бен көздеріңізді көрсетеді. Оқуды және көруді бастау үшін көздер қосыңыз.</string>
     <string name="home_empty_title">Verse бос</string>
     <string name="home_hero_continue">Жалғастыру</string>
     <string name="home_hero_details">Толығырақ</string>
-    <string name="home_hero_read">Оқу</string>
-    <string name="home_new_chapters_subtitle">Кітапханаңыздан, соңғы 7 күнде</string>
     <string name="home_new_chapters_title">Жаңа тараулар мен бөлімдер</string>
     <string name="home_popular_on_source">%1$s көзінде танымал</string>
-    <string name="home_popular_section">Көздеріңізде танымал</string>
-    <string name="home_popular_source_note">Көзіңізден тікелей — Verse ештеңе сақтамайды</string>
-    <string name="home_search_hint">Көздеріңізден іздеу</string>
-    <string name="home_section_hidden">Жасырылған</string>
-    <string name="home_section_hide">Жасыру</string>
-    <string name="home_section_pin">Жоғарыға бекіту</string>
-    <string name="home_section_pinned">Бекітілген</string>
-    <string name="home_section_visible">Көрсетілуде</string>
     <string name="home_see_all">Барлығын көру</string>
-    <string name="home_setup_choose">Дүкендерді таңдау</string>
-    <string name="home_setup_enable_anime">Барлық аниме дүкендерін қосу</string>
-    <string name="home_setup_enable_manga">Барлық манга дүкендерін қосу</string>
-    <string name="home_setup_message">Verse ештеңе сақтамайды — сіз қосқан көздерден оқиды және ойнатады. Сөрелеріңізді толтыру үшін қауымдастық дүкендерін қосыңыз немесе өз дүкендеріңізді таңдаңыз.</string>
-    <string name="home_setup_title">Көздеріңізді қосыңыз</string>
-    <string name="home_tier_chip">Мазмұн: %1$s</string>
-    <string name="home_tier_dialog_message">Verse тек мазмұн деңгейіңізге сәйкес келетін кеңейтімдерді көрсетеді. Оны төмендету бірден қолданылады; жоғарылату Шолу параметрлерінде растауды сұрайды.</string>
-    <string name="home_top_ten_title">Бүгінгі топ 10</string>
-    <string name="home_trending_source_note">AniList метадеректерінен тренд ақпараты — көздеріңізден табу үшін түртіңіз</string>
     <string name="home_trending_title">Қазір трендте</string>
     <string name="label_home">Басты бет</string>
-    <string name="library_category_empty">Бұл санатта әзірге ештеңе жоқ. Шолу немесе Басты беттен атаулар қосыңыз.</string>
-    <string name="library_empty_browse_sources">Көздер қосу</string>
-    <string name="library_empty_discover">Ашу</string>
-    <string name="library_empty_message">Көздеріңізден сақтаған атаулар мұнда болады — манга, манхва және аниме бірге.</string>
-    <string name="library_empty_title">Кітапханаңыз бос</string>
     <string name="library_filter_all">Барлығы</string>
-    <string name="library_progress_count">%2$s ішінен %1$s</string>
-    <string name="library_remove_confirmation">Таңдалған атауларды кітапханаңыздан жою керек пе? Оқу тарихыңыз сақталады.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Өсу ретімен</string>
     <string name="sort_direction_descending">Кему ретімен</string>
     <string name="sources_add_extensions">Кеңейтімдер қосу</string>
     <string name="sources_anime_extensions">Аниме кеңейтімдері</string>
-    <string name="sources_anime_stores">Аниме кеңейтім дүкендері</string>
-    <string name="sources_community_stores_subtitle">Өзіңіз қосатын қосымша үшінші тарап дүкендері</string>
     <string name="sources_disable_source">Көзді өшіру</string>
-    <string name="sources_intro">Verse ештеңе сақтамайды — мұндағының бәрі сіз қосқан көздерден келеді. Кеңейтімдерді орнатыңыз, содан кейін Шолуда олардан оқыңыз және көріңіз.</string>
-    <string name="sources_manage_stores_subtitle">Кеңейтімдеріңіз орнатылатын репозиторийлер</string>
     <string name="sources_manga_extensions">Манга және манхва кеңейтімдері</string>
-    <string name="sources_manga_stores">Манга кеңейтім дүкендері</string>
-    <string name="sources_more_subtitle">Көздеріңіз, кеңейтімдеріңіз және дүкендеріңіз</string>
-    <string name="sources_my_sources">Менің көздерім</string>
     <string name="sources_none_installed">Әзірге көздер орнатылмаған. Төменде кеңейтім қосыңыз, оның көздері бірден мұнда пайда болады.</string>
     <string name="sources_open_source">Көзді ашу</string>
     <string name="sources_search_hint">Көздеріңізден іздеу</string>
-    <string name="sources_stores">Дүкендер</string>
-    <string name="sources_tier_subtitle">Қай кеңейтімдер көрсетілетінін басқарады</string>
-    <string name="sources_title">Көздер және кеңейтімдер</string>
-    <string name="sources_untrusted_count">%1$s сенімсіз</string>
     <string name="sources_updates_count">%1$s жаңарту</string>
     <string name="store_fetch_failed_title">Кейбір дүкендерге қол жеткізу мүмкін болмады</string>
     <string name="store_match_banner_message">Бұл кеңейтімдерге әзірге қоспаған дүкеніңіз қол қойған. Дүкенді қосыңыз, олар сенімді болады.</string>
@@ -938,6 +848,577 @@
     <string name="updates_filter_yesterday">Кеше</string>
     <string name="work_find_in_sources">Көздеріңізден табу</string>
     <string name="work_franchise_order">Көру / оқу реті</string>
-    <string name="work_metadata_source_note">Толық ақпарат пен мұқаба туралы мәлімет AniList метадеректерінен. Verse ештеңе сақтамайды — оқу және көру көздеріңізде болады.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Басты бетті жүктеу мүмкін болмады. Қосылымды тексеріп, қайта көріңіз.</string>
+    <string name="verse_home_featured_page">Таңдаулы %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">Ашу</string>
+    <string name="verse_discover_trending">Қазір трендте</string>
+    <string name="verse_discover_no_sources">Оқу мен көруді бастау үшін дереккөз қосыңыз.</string>
+    <string name="verse_discover_no_results">Сүзгілеріңізге ештеңе сәйкес келмеді.</string>
+    <string name="verse_discover_search_prompt">Дереккөздеріңізден аниме, манга және манхва іздеңіз.</string>
+    <string name="verse_discover_no_match">\"%1$s\" үшін нәтиже жоқ.</string>
+    <string name="verse_discover_search_no_sources">Алдымен дереккөз қосыңыз, содан кейін мұнда іздеңіз.</string>
+    <string name="verse_discover_clear_search">Іздеуді тазалау</string>
+    <string name="verse_discover_trending_error">Тренд қазір жүктелмеді.</string>
+
+    
+    <string name="verse_work_about">Туралы</string>
+    <string name="verse_work_read_more">Көбірек оқу</string>
+    <string name="verse_work_read_less">Азырақ оқу</string>
+    <string name="verse_work_no_description">Әзірге сипаттама жоқ.</string>
+    <string name="verse_work_details">Толығырақ</string>
+    <string name="verse_work_more">Тағы</string>
+    <string name="verse_work_load_error">Бұл атау үшін қосымша мәліметтерді жүктеу мүмкін болмады.</string>
+    <string name="verse_work_start_reading">Оқуды бастау</string>
+    <string name="verse_work_continue_reading">Жалғастыру · %1$s тарау</string>
+    <string name="verse_work_read_from_start">Басынан оқу</string>
+    <string name="verse_work_start_watching">Қарауды бастау</string>
+    <string name="verse_work_continue_watching">Жалғастыру · %1$s бөлім</string>
+    <string name="verse_work_continue_watching_plain">Қарауды жалғастыру</string>
+    <string name="verse_work_watch_from_start">Басынан қарау</string>
+    <string name="verse_work_tracking">Қадағалау</string>
+    <string name="verse_work_copy_link">Сілтемені көшіру</string>
+    <string name="verse_work_source_settings">Дереккөз параметрлері</string>
+    <string name="verse_work_sort_newest">Алдымен жаңалары</string>
+    <string name="verse_work_sort_oldest">Алдымен ескілері</string>
+    <string name="verse_work_no_chapters">Әзірге тараулар жоқ.</string>
+    <string name="verse_work_no_episodes">Әзірге бөлімдер жоқ.</string>
+    <string name="verse_work_no_seasons">Әзірге маусымдар жоқ.</string>
+    <string name="verse_work_read_state">Оқылған</string>
+    <string name="verse_work_watched_state">Көрілген</string>
+    <string name="verse_work_next">Келесі</string>
+    <string name="verse_work_downloaded">Жүктелген</string>
+    <string name="verse_work_downloading">Жүктелуде</string>
+    <string name="verse_work_sign_in">Кіру</string>
+    <string name="verse_work_sign_in_prompt">Бұл шығарманы бағалап, тізімдеріңізге сақтау үшін кіріңіз.</string>
+    <string name="verse_work_your_rating">Сіздің бағаңыз</string>
+    <string name="verse_work_your_reaction">Сіздің реакцияңыз</string>
+    <string name="verse_work_be_first">Бұл шығарманы бірінші болып бағалаңыз.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d баға</string>
+    <string name="verse_work_average_rating">Орташа баға</string>
+    <string name="verse_work_find_hint">Бұл шығарманы дереккөздеріңізден іздеңіз.</string>
+    <string name="verse_work_also_known_as">Басқа атауы</string>
+    <string name="verse_work_format">Формат</string>
+    <string name="verse_work_year">Жыл</string>
+    <string name="verse_work_next_update">Келесі жаңарту</string>
+    <string name="verse_work_related_on_source">Осы дереккөздегі байланыстылар</string>
+    <string name="verse_work_type">Түрі</string>
+    <string name="verse_work_source">Дереккөз</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Бұл тізімде әзірге ештеңе жоқ.</string>
+    <string name="verse_library_category_main">Негізгі</string>
+    <string name="verse_library_clear_search">Іздеуді тазалау</string>
+    <string name="verse_library_discover_titles">Тақырыптарды табу</string>
+    <string name="verse_library_done">Дайын</string>
+    <string name="verse_library_empty_sentence">Сіз сақтайтын тақырыптар осында тұрады.</string>
+    <string name="verse_library_more_options">Қосымша параметрлер</string>
+    <string name="verse_library_no_results_sentence">Іздеуіңізге ештеңе сәйкес келмейді.</string>
+    <string name="verse_library_random_title">Кездейсоқ тақырыпты ашу</string>
+    <string name="verse_library_remove">Жою</string>
+    <string name="verse_library_search_hint">Кітапханаңыздан іздеу</string>
+    <string name="verse_library_selected_count">Таңдалды: %1$s</string>
+    <string name="verse_profile_about_anilist_credit">Тақырып мәліметтері мен иллюстрациялар туралы ақпарат AniList-тен келеді.</string>
+    <string name="verse_profile_account">Тіркелгі</string>
+    <string name="verse_profile_following_empty">Оқырмандарға жазылған кезде олар осында пайда болады.</string>
+    <string name="verse_profile_following_title">Сіз жазылған адамдар</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Сіздің деректеріңіз</string>
+    <string name="verse_profile_group_your_app">Сіздің қолданбаңыз</string>
+    <string name="verse_profile_no_followers_sentence">Әзірге жазылушылар жоқ.</string>
+    <string name="verse_profile_no_following_sentence">Сіз әлі ешкімге жазылған жоқсыз.</string>
+    <string name="verse_profile_no_lists_sentence">Сізде әлі тізімдер жоқ.</string>
+    <string name="verse_profile_replay_tour">Турды қайта ойнату</string>
+    <string name="verse_profile_retry">Қайта көру</string>
+    <string name="verse_profile_sign_in_sentence">Кітапханаңызды синхрондау және оқырмандарға жазылу үшін кіріңіз.</string>
+    <string name="verse_profile_sources">Дереккөздер</string>
+    <string name="verse_profile_stats_chapters">Оқылған тараулар</string>
+    <string name="verse_profile_stats_episodes">Көрілген эпизодтар</string>
+    <string name="verse_profile_stats_titles">Жазылған тақырыптар</string>
+    <string name="verse_profile_updates">Жаңартулар</string>
+    <string name="verse_profile_user_not_found_sentence">Бұл оқырманды таба алмадық.</string>
+    <string name="verse_profile_group_help">Анықтама және туралы</string>
+    <string name="verse_profile_advanced">Қосымша</string>
+    <string name="verse_profile_advanced_subtitle">Оқырман, ойнатқыш және басқалар</string>
+    <string name="verse_profile_content_tier_message">18+ жасыру 18+ атаулар мен ересектерге арналған көздерді жасырады. Аралас көздер көрініп тұрады. Барлығын көрсету құрылғыңыздың растауын сұрайды.</string>
+
+    
+    <string name="verse_first_run_title">Тіліңізді таңдаңыз</string>
+    <string name="verse_first_run_subtitle">Кейінірек Параметрлерде өзгерте аласыз.</string>
+    <string name="verse_first_run_continue">Жалғастыру</string>
+    <string name="verse_tour_home">Бұл — сіздің басты бетіңіз. Жаңа және танымал атаулар осында көрінеді.</string>
+    <string name="verse_tour_browse">Аниме, манга және манхваны осында табыңыз.</string>
+    <string name="verse_tour_library">Қадағалайтындарыңыздың бәрі осында.</string>
+    <string name="verse_tour_done_title">Сіз дайынсыз!</string>
+    <string name="verse_tour_done">Verse-тен ләззат алыңыз. Дереккөздеріңізді жүктеуден бастаңыз.</string>
+    <string name="verse_tour_next">Келесі</string>
+    <string name="verse_tour_skip">Турды өткізіп жіберу</string>
+    <string name="verse_tour_finish">Дереккөздерді алу</string>
+    <string name="verse_download_all_sources">Барлық дереккөздерді жүктеу</string>
+    <string name="verse_download_all_subtitle">Бір басумен көздерді қосады. Төменде өз көздеріңізді де таңдай аласыз.</string>
+    <string name="verse_downloading_sources">Дереккөздер жүктелуде…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Дайын. %1$d дереккөз орнатылды.</string>
+    <string name="verse_download_done_failures">%1$d орнатылды, %2$d орнатылмады. Төменде қайта көріңіз.</string>
+    <string name="verse_source_install">Орнату</string>
+    <string name="verse_source_installing">Орнатылуда…</string>
+    <string name="verse_source_installed">Орнатылды</string>
+    <string name="verse_details">Мәліметтер</string>
+    <string name="verse_hide_details">Мәліметтерді жасыру</string>
+    <string name="verse_stores_intro_short">Дереккөздерін қосу үшін дүкенді таңдаңыз.</string>
+    <string name="verse_store_short_yuzono">Араб, ағылшын және басқа тілдердегі аниме</string>
+    <string name="verse_store_short_secozzi">Өзіңіздің Jellyfin немесе Stremio кітапханаңыз</string>
+    <string name="verse_store_short_salmanbappi">Көп тілдегі аниме дереккөздері</string>
+    <string name="verse_store_short_project_nox">Қосымша аниме дереккөздері</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime сақтық көшірмесі</string>
+    <string name="verse_store_short_keiyoushi">Көп тілдегі манга мен манхва</string>
+    <string name="verse_store_short_bilalmesk">Араб және ағылшын тілдеріндегі манга мен манхва</string>
+    <string name="verse_store_short_kavita">Өзіңіздің Kavita серверіңіз</string>
+    <string name="verse_store_short_mhrepo">Көп тілдегі манга дереккөздері</string>
+    <string name="verse_store_short_nyora">Қосымша манга дереккөздері</string>
+    <string name="verse_store_short_generic">Кітапханаңызға арналған дереккөздер</string>
+    <string name="verse_sources_all_installed">Барлық дереккөздер орнатылды.</string>
+    <string name="verse_store_install_failed">Орнату мүмкін болмады. Қайта көру үшін басыңыз.</string>
+    <string name="verse_sources_title">Дереккөздер</string>
+    <string name="verse_sources_preparing">Дайындалуда…</string>
+    <string name="verse_sources_choose_extensions">Кеңейтімдерді таңдаңыз</string>
+    <string name="verse_sources_installed_count">%2$d ішінен %1$d орнатылды</string>
+    <string name="verse_sources_load_failed">Дереккөздерді жүктеу мүмкін болмады. Қосылымды тексеріп, қайталап көріңіз.</string>
+    <string name="verse_tour_start_reading">Оқуды бастау</string>
+    <string name="verse_tour_step_progress">%2$d ішінен %1$d</string>
+    <string name="verse_guide_title">Бастау</string>
+    <string name="verse_guide_subtitle">Бірнеше қосымша қадам. Барлығын кейін Параметрлерде өзгерте аласыз.</string>
+
+    
+    <string name="verse_home_empty_message">Дереккөз қосыңыз, сонда әңгімелеріңіз осында пайда болады.</string>
+    <string name="verse_home_progress_chapters">%2$s тараудың %1$s</string>
+    <string name="verse_home_progress_episodes">%2$s бөлімнің %1$s</string>
+    <string name="verse_discover_sources">Дереккөздер</string>
+    <string name="verse_discover_no_genre_in_source">%2$s ішінде әлі %1$s атаулары жоқ.</string>
+    <string name="verse_discover_section_empty">Мұнда әлі ештеңе жоқ.</string>
+    <string name="verse_discover_nothing_loaded">Қазір ештеңе жүктелмеді.</string>
+    <string name="verse_discover_offline_banner">Ештеңе жүктелмеді. Қосылымды тексеріп, қайта көріңіз.</string>
+    <string name="verse_discover_see_all_trending">Барлық трендтерді көру</string>
+    <string name="verse_discover_show_less">Азырақ көрсету</string>
+    <string name="verse_discover_more_sources">Тағы дереккөздер</string>
+    <string name="verse_discover_sources_off">Дереккөздеріңіз өшірулі. Атауларын мұнда көру үшін біреуін қосыңыз.</string>
+    <string name="verse_discover_open_sources">Дереккөздерді ашу</string>
+    <string name="verse_discover_source_load_error">%1$s қазір жүктелмеді.</string>
+    <string name="verse_discover_search_unreachable">Іздеу дереккөздеріңізге жете алмады.</string>
+    <string name="verse_discover_search_empty_sources">Тағы %1$d дереккөзде нәтиже жоқ.</string>
+    <string name="verse_discover_found_in">%1$s ішінен табылды — ашылуда…</string>
+    <string name="verse_discover_popular_searches">Танымал іздеулер</string>
+    <string name="verse_discover_catalogue_error">Бұл дереккөз қазір жүктелмеді.</string>
+    <string name="verse_discover_catalogue_empty">Мұнда әлі ештеңе жоқ.</string>
+    <string name="verse_discover_in_library">Кітапханада</string>
+    <string name="verse_discover_search_sources_off">Дереккөздеріңіз өшірулі. Біреуін қосып, осында іздеңіз.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Көздеріңізді алыңыз</string>
+    <string name="verse_download_all_subtitle_count">%2$d дүкеннен %1$d көз қосады. Төменде өзіңіздікін де таңдай аласыз.</string>
+    <string name="verse_sources_adding_stores">Дүкендер қосылуда… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Мұнда ештеңе мазмұн баптауыңызға сәйкес келмейді.</string>
+    <string name="verse_store_change_content_setting">Мазмұн баптауын өзгерту</string>
+    <string name="verse_store_load_failed">Бұл дүкен жүктелмеді.</string>
+    <string name="verse_store_loading">Көздер жүктелуде…</string>
+    <string name="verse_store_set_up">Баптау</string>
+    <string name="verse_store_self_hosted_hint">Сервер мекенжайын енгізу үшін оны жоғарыдағы Сіздің көздеріңізден ашыңыз.</string>
+    <string name="verse_stores_self_hosted_title">Өз серверіңіз</string>
+    <string name="verse_stores_self_hosted_intro">Бұлар өзіңіз басқаратын серверге қосылады. Олар Барлығын жүктеу бөлігіне кірмейді.</string>
+    <string name="verse_store_backup_copy">Сақтық көшірме</string>
+    <string name="verse_tier_safe">Қауіпсіз</string>
+    <string name="verse_tier_mixed">Аралас</string>
+    <string name="verse_tier_some_18plus">Кейбірі 18+</string>
+    <string name="verse_store_error_plain">Бұл дүкенге қол жеткізу мүмкін болмады. Қосылымыңызды тексеріп, қайталап көріңіз.</string>
+    <string name="verse_store_error_detail">Қате мәліметі: %1$s</string>
+    <string name="verse_sources_no_search_results">«%1$s» мәніне сәйкес көз жоқ.</string>
+    <string name="verse_sources_clear_search">Іздеуді тазалау</string>
+    <string name="verse_sources_untrusted_plain">%1$d рұқсатыңызды күтуде</string>
+
+    
+    <string name="verse_work_clear_filters">Сүзгілерді тазалау</string>
+    <string name="verse_work_continue_reading_plain">Оқуды жалғастыру</string>
+    <string name="verse_work_continue_season">Жалғастыру · %1$s маусым</string>
+    <string name="verse_work_filtered_empty_chapters">Сүзгілеріңіз барлық тарауды жасырып тұр.</string>
+    <string name="verse_work_filtered_empty_episodes">Сүзгілеріңіз барлық бөлімді жасырып тұр.</string>
+    <string name="verse_work_filtered_empty_seasons">Сүзгілеріңіз барлық маусымды жасырып тұр.</string>
+    <string name="verse_work_find_other_sources">Басқа көздерден табу</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Жеңіл роман</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Фильм</string>
+    <string name="verse_work_format_music">Музыка</string>
+    <string name="verse_work_format_novel">Роман</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Бір оқиға</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Арнайы</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Қысқа TV</string>
+    <string name="verse_work_list_failed">Мұны тізімге қосу мүмкін болмады. Қайта көріңіз.</string>
+    <string name="verse_work_list_visibility">Бұл тізімді кім көре алады?</string>
+    <string name="verse_work_migrate_plain">Басқа көзге көшіру</string>
+    <string name="verse_work_missing_items">Бұл тізімде %1$d нөмір жоқ.</string>
+    <string name="verse_work_open_anilist">AniList-те ашу</string>
+    <string name="verse_work_open_season">%1$s маусымды ашу</string>
+    <string name="verse_work_open_source_page">Көз бетін ашу</string>
+    <string name="verse_work_rating_failed">Бағаңызды сақтау мүмкін болмады. Қайта көріңіз.</string>
+    <string name="verse_work_ratings_count">%1$d баға</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Кітапханадан жою</string>
+    <string name="verse_work_role_background">Фондық</string>
+    <string name="verse_work_role_main">Басты</string>
+    <string name="verse_work_role_supporting">Қосалқы</string>
+    <string name="verse_work_select_hint">Таңдау үшін элементті ұзақ басыңыз.</string>
+    <string name="verse_work_showing_of">%2$d ішінен %1$d көрсетілуде</string>
+    <string name="verse_work_sort_alpha">Әліпби бойынша</string>
+    <string name="verse_work_sort_az">A-дан Z-ға дейін</string>
+    <string name="verse_work_sort_date">Күні бойынша</string>
+    <string name="verse_work_sort_number">Нөмірі бойынша</string>
+    <string name="verse_work_sort_source">Көз реті</string>
+    <string name="verse_work_sort_za">Z-дан A-ға дейін</string>
+    <string name="verse_work_update_interval_plain">Жаңартуды тексеру аралығы</string>
+    <string name="verse_work_verse_average">Verse орташасы</string>
+    <string name="verse_work_view_cover">Мұқабаны көру</string>
+    <string name="verse_work_you_are_here">Сіз осындасыз</string>
+    <string name="verse_library_action_move">Жылжыту</string>
+    <string name="verse_library_action_read">Оқылған</string>
+    <string name="verse_library_action_unread">Оқылмаған</string>
+    <string name="verse_library_continue">Жалғастыру</string>
+    <string name="verse_library_error_sentence">Кітапханаңызды жүктеу кезінде қате пайда болды.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Кітапханаңыздан %1$s тақырыпты жою керек пе? Оқу тарихыңыз сақталады.</string>
+    <string name="verse_library_remove_confirm_one">Кітапханаңыздан 1 тақырыпты жою керек пе? Оқу тарихыңыз сақталады.</string>
+    <string name="verse_library_retry">Қайта көру</string>
+    <string name="verse_library_select_titles">Тақырыптарды таңдау</string>
+    <string name="verse_library_show_all">Барлығын көрсету</string>
+    <string name="verse_library_type_empty_sentence">Бұл түрдегі тақырыптар әлі жоқ.</string>
+    <string name="verse_profile_advanced_title">Қосымша параметрлер</string>
+    <string name="verse_profile_back">Артқа</string>
+    <string name="verse_profile_backup_storage">Сақтық көшірме және жад</string>
+    <string name="verse_profile_copy_debug">Жөндеу ақпаратын көшіру</string>
+    <string name="verse_profile_creating_list">Тізім жасау…</string>
+    <string name="verse_profile_deleting_account">Тіркелгіні жою…</string>
+    <string name="verse_profile_downloads_subtitle">Сақталған тараулар мен эпизодтар</string>
+    <string name="verse_profile_follow_failed">Жазылуды жаңарту мүмкін болмады. Қайта көріңіз.</string>
+    <string name="verse_profile_go_to_sign_in">Кіруге өту</string>
+    <string name="verse_profile_list_empty_sentence">Бұл тізім бос.</string>
+    <string name="verse_profile_list_error_sentence">Бұл тізімді жүктеу кезінде қате пайда болды.</string>
+    <string name="verse_profile_load_error_sentence">Бұл оқырманды жүктеу кезінде қате пайда болды.</string>
+    <string name="verse_profile_not_synced_yet">Әлі синхрондалмаған</string>
+    <string name="verse_profile_open_profile">Профильді ашу</string>
+    <string name="verse_profile_open_reader">Оқырманды пайдаланушы атымен ашу</string>
+    <string name="verse_profile_saving">Сақтау…</string>
+    <string name="verse_profile_sign_out_confirm">Verse-тен шығу керек пе? Бұл құрылғыдағы кітапханаңыз сақталады.</string>
+    <string name="verse_profile_signing_in">Кіру…</string>
+    <string name="verse_profile_unnamed_reader">Verse оқырманы</string>
+    <string name="verse_profile_uploading_avatar">Фото жүктеу…</string>
+
+    
+    <string name="verse_tier_lock_needed">Мазмұн деңгейін көтеру үшін алдымен құрылғы экранының құлпын орнатыңыз.</string>
+
+    
+    <string name="verse_home_hero_view">Қарау</string>
+    <string name="verse_home_top_ten_trending">Трендтегі топ-10</string>
+    <string name="verse_home_search_hint">Оқиғаларды іздеу</string>
+    <string name="verse_home_offline_note">Сіз офлайнсыз. Кітапханаңыз көрсетілуде.</string>
+
+    
+    <string name="verse_discover_filters">Сүзгілер</string>
+    <string name="verse_discover_more_genres">Тағы жанрлар</string>
+    <string name="verse_discover_genres">Жанрлар</string>
+    <string name="verse_discover_website">Веб-сайт</string>
+    <string name="verse_discover_languages">Тілдер</string>
+    <string name="verse_discover_search_partial">Кейбір дереккөздерге қол жеткізу мүмкін болмады. Жауап бергендері көрсетілуде.</string>
+    <string name="verse_discover_search_partial_empty">Кейбір дереккөздерге қол жеткізу мүмкін болмады, қалғандары \"%1$s\" үшін ештеңе таппады.</string>
+
+    
+    <string name="verse_your_sources">Сіздің көздеріңіз</string>
+    <string name="verse_sources_see_stores">Төмендегі дүкендерді қараңыз</string>
+    <string name="verse_sources_setup_needed">Мазмұн параметріңіз барлық көздерді жасырып тұр. Көздерді алу үшін оны өзгертіңіз.</string>
+    <string name="verse_download_stopped">Тоқтатылды. %1$d көз орнатылды.</string>
+    <string name="verse_source_queued">Кезекте</string>
+    <string name="verse_source_hidden_by_tier">Орнатылды — мазмұн параметріңіз жасырып тұр</string>
+    <string name="verse_language_no_match">Ешбір тіл «%1$s» сәйкес келмейді.</string>
+    <string name="verse_tour_sources_hint">Бұл түйме көздеріңізді алады. Турдан кейін оны басыңыз — немесе төменде өз көздеріңізді таңдаңыз.</string>
+    <string name="verse_store_search_hint">Кеңейтімдерді іздеу</string>
+    <string name="verse_store_no_extension_match">Ешбір кеңейтім «%1$s» сәйкес келмейді.</string>
+
+    
+    <string name="verse_theme_sentence">Verse қалай көрінетінін таңдаңыз. Ол бірден өзгереді.</string>
+    <string name="verse_theme_system_subtitle">Телефонға сәйкес</string>
+    <string name="verse_theme_light_subtitle">Ашық фон</string>
+    <string name="verse_theme_dark_subtitle">Қою көк фон</string>
+    <string name="verse_downloads_used">жүктеп алулар қолданады</string>
+    <string name="verse_downloads_see_titles">Жүктеп алынған атауларды көру</string>
+    <string name="verse_downloads_wifi_only">Тек Wi-Fi арқылы жүктеп алу</string>
+    <string name="verse_downloads_wifi_only_subtitle">Мобильді деректерді үнемдеу</string>
+    <string name="verse_downloads_location">Жүктеп алулар орны</string>
+    <string name="verse_downloads_delete_all">Барлық жүктеп алуларды жою</string>
+    <string name="verse_downloads_delete_all_subtitle">Бұл телефонда орын босату</string>
+    <string name="verse_downloads_delete_confirm">Барлық жүктеп алынған тараулар мен эпизодтар жойылады. Кітапханаңыз қалады.</string>
+    <string name="verse_downloads_deleted">Жүктеп алулар жойылды</string>
+    <string name="verse_downloads_delete_failed">Жүктеп алуларды жою мүмкін болмады. Қайталап көріңіз.</string>
+    <string name="verse_downloads_deleting">Жүктеп алулар жойылуда…</string>
+    <string name="verse_copied">Көшірілді</string>
+    <string name="verse_language_search_hint">Тілдерді іздеу</string>
+    <string name="verse_language_clear_search">Іздеуді тазалау</string>
+    <string name="verse_language_no_results">Іздеуіңізге сәйкес тіл жоқ.</string>
+    <string name="verse_library_filter">Сүзгі</string>
+    <string name="verse_library_select">Таңдау</string>
+    <string name="verse_library_selected_hidden">%1$s таңдалды және сүзгі жасырды</string>
+    <string name="verse_library_undo">Болдырмау</string>
+    <string name="verse_library_action_failed">Іске аспады. Қайталап көріңіз.</string>
+    <string name="verse_library_category_gone">Бұл тізім енді қолжетімсіз.</string>
+    <string name="verse_library_identifying">Танылуда…</string>
+    <string name="verse_library_identify_failed">Кейбір атауларды тану мүмкін болмады.</string>
+    <string name="verse_library_lists_title">Тізімдер</string>
+    <string name="verse_library_lists_showing">%2$s тізімнен %1$s көрсетілді</string>
+    <string name="verse_library_list_hidden">Жасырылған</string>
+    <string name="verse_library_list_show">Көрсету</string>
+    <string name="verse_library_new_list_hint">Жаңа тізім атауы</string>
+    <string name="verse_library_create_list">Жасау</string>
+    <string name="verse_library_unread_count">%1$s оқылмаған</string>
+    <string name="verse_list_add_titles">Атаулар қосу</string>
+    <string name="verse_list_add_failed">Атауды қосу мүмкін болмады. Қайталап көріңіз.</string>
+    <string name="verse_list_not_found">Бұл тізім енді қолжетімсіз.</string>
+    <string name="verse_list_no_candidates">Кітапханаға сақтаған атауларыңыз осында пайда болады.</string>
+    <string name="verse_list_already_added">Бұл тізімде бар</string>
+    <string name="verse_profile_last_synced">Соңғы синхрондау: %1$s</string>
+    <string name="verse_username_label">Пайдаланушы аты</string>
+    <string name="verse_advanced_appearance_subtitle">Барлық түс тақырыптары мен экран параметрлері</string>
+    <string name="verse_advanced_downloads_subtitle">Жылдамдық, пішімдер және автоматты жүктеп алулар</string>
+    <string name="verse_advanced_library_subtitle">Сұрыптау, санаттар және жаңартулар</string>
+    <string name="verse_advanced_reader_subtitle">Беттер, бағыт және оқу ыңғайлылығы</string>
+    <string name="verse_advanced_player_subtitle">Ойнату, субтитрлер және қимылдар</string>
+    <string name="verse_advanced_tracking_subtitle">Бақылау қызметтерін қосу</string>
+    <string name="verse_advanced_browse_subtitle">Көздер мен кеңейтімдердің әрекеті</string>
+    <string name="verse_advanced_security_subtitle">Қолданбаны құлыптау және қатынасты қорғау</string>
+    <string name="verse_advanced_advanced_subtitle">Сарапшыларға арналған техникалық параметрлер</string>
+
+    
+    <string name="verse_work_airing_in">%1$s кейін шығады</string>
+    <string name="verse_work_chapter_fallback">Тарау</string>
+    <string name="verse_work_delete_chapters_count">%1$d тарау жойылсын ба?</string>
+    <string name="verse_work_delete_episodes_count">%1$d эпизод жойылсын ба?</string>
+    <string name="verse_work_episode_fallback">Эпизод</string>
+    <string name="verse_work_filter_any">Барлығы</string>
+    <string name="verse_work_filter_exclude">Шығару</string>
+    <string name="verse_work_filter_include">Қосу</string>
+    <string name="verse_work_no_extra_info">Бұл шығарма туралы қосымша ақпарат жоқ.</string>
+    <string name="verse_work_ratings_unavailable">Бұл атау үшін бағалар қолжетімсіз.</string>
+    <string name="verse_work_scanlator_hidden">Жасырылған</string>
+    <string name="verse_work_scanlator_hidden_chapters">Сканлатор сүзгісі барлық тарауды жасырып тұр.</string>
+    <string name="verse_work_scanlator_shown">Көрсетілген</string>
+    <string name="verse_work_selected_count">%1$d таңдалды</string>
+    <string name="verse_work_show_badges">Белгілерді көрсету</string>
+    <string name="verse_work_show_titles">Атауларды көрсету</string>
+    <string name="verse_work_tap_again_remove">Бағаны өшіру үшін оны қайта түртіңіз.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 дереккөз мазмұн параметрiңiзбен жасырылған</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d дереккөз мазмұн параметрiңiзбен жасырылған</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Барлығын көрсету</string>
+    <string name="verse_work_scanlator_hide_all">Барлығын жасыру</string>
+
+    
+    <string name="verse_genre_dementia">Деменция</string>
+    <string name="verse_genre_demons">Жындар</string>
+    <string name="verse_genre_game">Ойын</string>
+    <string name="verse_genre_harem">Гарем</string>
+    <string name="verse_genre_historical">Тарихи</string>
+    <string name="verse_genre_isekai">Исекай</string>
+    <string name="verse_genre_josei">Дзёсей</string>
+    <string name="verse_genre_magic">Сиқыр</string>
+    <string name="verse_genre_martial_arts">Жекпе-жек өнері</string>
+    <string name="verse_genre_military">Әскери</string>
+    <string name="verse_genre_parody">Пародия</string>
+    <string name="verse_genre_police">Полиция</string>
+    <string name="verse_genre_samurai">Самурай</string>
+    <string name="verse_genre_school_life">Мектеп өмірі</string>
+    <string name="verse_genre_seinen">Сейнен</string>
+    <string name="verse_genre_shoujo">Сёдзё</string>
+    <string name="verse_genre_shounen">Сёнен</string>
+    <string name="verse_genre_space">Ғарыш</string>
+    <string name="verse_genre_super_power">Суперкүш</string>
+    <string name="verse_genre_vampire">Вампир</string>
+    <string name="verse_search_genre_by_name">Атауы бойынша ізделді</string>
+    <string name="verse_search_genre_chip">Жанр: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Кітапханаңыз бен параметрлеріңіздің көшірмесін сақтаңыз немесе біреуін қалпына келтіріңіз.</string>
+    <string name="verse_backup_now">Қазір сақтық көшірме жасау</string>
+    <string name="verse_backup_started">Сақтық көшірме басталды</string>
+    <string name="verse_backup_last">Соңғы сақтық көшірме: %1$s</string>
+    <string name="verse_backup_never">Бұл телефонда әлі сақтық көшірме жоқ.</string>
+    <string name="verse_advanced_data_subtitle">Сақтық көшірме кестесі, кэш және кітапхана экспорты</string>
+    <string name="verse_downloads_delete_partial">Кейбір жүктеулерді жою мүмкін болмады. %1$s әлі телефоныңызда.</string>
+    <string name="verse_downloads_location_app_folder">Verse қолданба қалтасы</string>
+    <string name="verse_library_identify_failed_soft">Анықтау мүмкін болмады — қайта көру үшін түртіңіз</string>
+    <string name="verse_profile_sign_in_unavailable">Бұл нұсқада кіру әлі қолжетімді емес. Қалғанының бәрі тіркелгісіз жұмыс істейді.</string>
+    <string name="verse_theme_colors_on">Verse түстері қосылған</string>
+    <string name="verse_theme_colors_off">Басқа түстер қосылған. Verse түстерін пайдалану үшін Ашық, Қараңғы немесе Жүйе таңдаңыз.</string>
+    <string name="verse_list_candidates_loading">Тақырыптарыңыз жүктелуде…</string>
+    <string name="verse_list_candidates_failed">Тақырыптарыңызды жүктеу мүмкін болмады.</string>
+
+    
+    <string name="verse_sources_all_off">Көздеріңіз өшірілген. Оларды Extensions бөлімінде қайта қоса аласыз.</string>
+    <string name="verse_sources_manage_extensions">Extensions басқару</string>
+
+    
+    <string name="verse_manual_match_action">Осы атауды табу</string>
+    <string name="verse_manual_match_explain">Бұл атауды автоматты түрде сәйкестендіре алмадық. Дұрысын таңдаңыз:</string>
+    <string name="verse_manual_match_none">Бұлардың ешқайсысы емес</string>
+    <string name="verse_manual_match_no_results">Бұл атау үшін ештеңе таппадық.</string>
+    <string name="verse_manual_match_failed">Сәйкестіктерді жүктеу мүмкін болмады. Қосылымды тексеріп, қайта көріңіз.</string>
+    <string name="verse_manual_match_searching">Ізделуде…</string>
+    <string name="verse_work_scanlators_title">Сканлейтерлер</string>
+
+    
+    <string name="verse_manual_match_search_hint">Атауды ағылшынша немесе ромадзимен жазыңыз</string>
+    <string name="verse_manual_match_search_action">Іздеу</string>
+
+    
+    <string name="verse_restore_sentence">Бұл сіз таңдаған сақтық көшірме файлынан кітапханаңызды, тізімдеріңізді және параметрлеріңізді қайтарады. Қазір осы телефонда бар нәрсе файлдағы мазмұнмен ауыстырылады.</string>
+    <string name="verse_restore_chosen_file">Сіз таңдаған файл: %1$s</string>
+    <string name="verse_restore_unnamed_file">Сақтық көшірме файлы</string>
+    <string name="verse_restore_checking">Бұл файл тексерілуде…</string>
+    <string name="verse_restore_working">Сақтық көшірмеңіз қалпына келтірілуде… Бұл біраз уақыт алуы мүмкін. Бұл экраннан шыға аласыз — аяқталғанда Verse хабарлайды.</string>
+    <string name="verse_restore_done">Кітапханаңыз қайтып келді. Параметрлер файлға сәйкес келеді, мазмұн параметріңізден басқа — қалпына келтіру оны ешқашан көтермейді.</string>
+    <string name="verse_restore_failed">Қалпына келтіру аяқталмады. Кітапханаңызды тексеріп, қайта көріңіз — немесе басқа сақтық көшірме файлын таңдаңыз.</string>
+    <string name="verse_restore_invalid_file">Бұл файлды Verse сақтық көшірмесі ретінде оқу мүмкін болмады. Verse жасаған сақтық көшірме файлын таңдап, қайта көріңіз.</string>
+    <string name="verse_restore_missing_note">Бұл сақтық көшірмедегі кейбір нәрселерге осы телефонда әлі дайын емес көздер немесе тіркелгілер қажет. Дегенмен қалпына келтіре аласыз; ол бөліктер сіз оларды қосқанша ашылмауы мүмкін.</string>
+    <string name="verse_restore_pick_other">Басқа файл таңдау</string>
+    <string name="verse_downloads_location_loading">Тексерілуде…</string>
+    <string name="verse_library_list_will_show">«Дайын» түймесін басқанда көрсетіледі</string>
+    <string name="verse_library_list_keep_hidden">Жасырын қалдыру</string>
+    <string name="verse_library_removed_count">Кітапханаңыздан %1$d атау жойылды</string>
+
+    
+    <string name="verse_genre_yaoi">Яой</string>
+    <string name="verse_genre_yuri">Юри</string>
+    <string name="verse_genre_shounen_ai">Сёнен-ай</string>
+    <string name="verse_genre_shoujo_ai">Сёдзё-ай</string>
+    <string name="verse_search_clear_genre">Жанрды тазалау</string>
+    <string name="verse_discover_sources_tier_hidden">Мазмұн параметріңіз көздеріңізді жасырып тұр. Оларды мұнда көру үшін оны өзгертіңіз.</string>
+    <string name="verse_discover_change_content_setting">Мазмұн параметрін өзгерту</string>
+    <string name="verse_discover_sources_language_hidden">Тіл параметріңіз көздеріңізді жасырып тұр. Оларды мұнда көру үшін Көздерде тілді қосыңыз.</string>
+
+    
+    <string name="verse_restore_waiting">Алдымен басқа қалпына келтіру аяқталуда. Сіздікі өзі басталады. Бұл экраннан кете аласыз — Verse оны сіз үшін бастайды.</string>
+    <string name="verse_restore_background">Қалпына келтіру фондық режимде әлі жүріп жатыр. Кете аласыз — аяқталғанда кітапханаңыз жаңарады.</string>
+    <string name="verse_library_selected_list_a11y">%1$s тізімі таңдалды. Негізгі тізімді көрсету үшін түртіңіз.</string>
+    <string name="verse_library_titles_in_list">бұл тізімде %1$s атау</string>
+    <string name="verse_library_titles_in_list_one">бұл тізімде 1 атау</string>
+    <string name="verse_library_titles_all_lists">барлық тізімдерде %1$s атау</string>
+    <string name="verse_library_titles_all_lists_one">барлық тізімдерде 1 атау</string>
+
+    
+    <string name="verse_home_badge_unread">Көре алатын көздердегі оқылмаған тараулар мен эпизодтар: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Сақталуда…</string>
+    <string name="verse_manual_match_confirm_failed">Бұл сәйкестікті сақтау мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</string>
+
+    
+    <string name="verse_download_nothing_new">Жүктейтін жаңа ештеңе жоқ.</string>
+    <string name="verse_sources_extensions_off">Орнатылған көздеріңіз өшірілген. Оларды Extensions бөлімінде қайта қосыңыз.</string>
+    <string name="verse_sources_only_local">Әзірге тек жергілікті файлдарыңыз ғана бар.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Мазмұн параметріңіз бұл дереккөзді жасырып тұр. Оның тақырыптарын мұнда көру үшін оны өзгертіңіз.</string>
+    <string name="verse_discover_trending_tier_hidden">Мазмұн параметріңіз танымал тақырыптарды жасырып тұр. Оларды мұнда көру үшін оны өзгертіңіз.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Дайын. %1$d дереккөз орнатылды. %2$d мазмұн баптауыңызға байланысты өткізіп жіберілді.</string>
+    <string name="verse_download_done_skipped_failures">%2$d мазмұн баптауыңызға байланысты өткізіп жіберілді. %1$d орнатылды, %3$d орнатылмады. Төменде қайта көріңіз.</string>
+    <string name="verse_download_stopped_skipped">Тоқтатылды. %1$d көз орнатылды. %2$d мазмұн баптауыңызға байланысты өткізіп жіберілді.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Қазір трендтегі %1$s атаулары жоқ.</string>
+    <string name="verse_search_locals_only_tier_hidden">Қазір тек жергілікті файлдарыңыздан іздеуге болады. Басқа көздеріңіз мазмұн параметріңізбен жасырылған.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Мазмұн параметріңіз бұл тақырыпты жасырып тұр. Мұнда ол туралы көбірек көру үшін оны өзгертіңіз.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Қалпына келтіру аяқталмай тұрып тоқтатылды.</string>
+    <string name="verse_restore_foreign_running">Қалпына келтіру қазірдің өзінде жүріп жатыр. Ол аяқталғанда осы файлды қалпына келтіре аласыз.</string>
+    <string name="verse_library_tier_hidden_count">%1$d атау мазмұн параметріңізбен жасырылған</string>
+    <string name="verse_library_tier_hidden_one">1 атау мазмұн параметріңізбен жасырылған</string>
+    <string name="verse_library_list_hidden_search">Бұл тізімде сәйкестік жоқ. Сәйкестіктеріңіз басқа тізімдеріңізде.</string>
+    <string name="verse_library_list_hidden_filter">Түр сүзгіңіз бұл тізімді жасырып тұр.</string>
+    <string name="verse_library_search_type_hidden">Түр сүзгіңіз сәйкестіктеріңізді жасырып тұр.</string>
+    <string name="verse_library_see_your_titles">Атауларыңызды көріңіз</string>
+    <string name="verse_tier_auth_failed">Бұл өтпеді. Мазмұн параметріңіз өзгерген жоқ.</string>
+    <string name="verse_profile_avatar_too_large">Бұл сурет тым үлкен. Кішірек сурет таңдаңыз.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s үшін қосымша параметрлер</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Көрінетін тізімдеріңізде сәйкестік жоқ. Сәйкестіктеріңіз жасырын тізімдеріңізде.</string>
+    <string name="verse_library_type_hidden_lists">Көрінетін тізімдеріңізде бұл түрдегі атаулар жоқ. Сіздікілер жасырын тізімдеріңізде.</string>
+    <string name="verse_library_titles_hidden_lists">Атауларыңыз жасырын тізімдеріңізде.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Жасырын атау</string>
+    <string name="verse_list_add_check_failed">Бұл атауды қазір тексеру мүмкін болмады. Бір сәттен кейін қайта көріңіз.</string>
+    <string name="verse_downloads_delete_still_working">Жүктеулер әлі жойылып жатыр. Бұл біраз уақыт алуы мүмкін.</string>
+    <string name="verse_downloads_deleting_hide">Жасыру</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Жергілікті файлдарыңызда «%1$s» үшін нәтижелер жоқ. Көбірек іздеу үшін көздер қосыңыз.</string>
+    <string name="verse_work_tier_unchecked">Бұл атау әлі тексерілмеген, сондықтан әзірге жасырын болып қалады. Қайталап көріңіз немесе оны көру үшін мазмұн параметрін өзгертіңіз.</string>
+    <string name="verse_list_add_hidden_by_tier">Бұл атау мазмұн параметрлеріңізбен жасырылған, сондықтан қосылмады.</string>
+    <string name="verse_download_run_error">Бірдеңе дұрыс болмады, сондықтан жүктеу ерте тоқтады. %1$d дереккөз орнатылды. Төменде қайталап көріңіз.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Қазір тек жергілікті файлдарыңыздан іздеуге болады. Дереккөздеріңіз өшірулі.</string>
+    <string name="verse_search_locals_only_language_hidden">Қазір тек жергілікті файлдарыңыздан іздеуге болады. Тіл параметріңіз көздеріңізді жасырып тұр.</string>
+    <string name="verse_work_tier_checking">Бұл атау тексерілуде…</string>
+    <string name="verse_work_tier_unchecked_no_match">Бұл атау әлі тексерілмеген, сондықтан әзірге жасырын болып қалады. Тексеру үшін дұрыс атауды табыңыз немесе оны көру үшін мазмұн параметрін өзгертіңіз.</string>
+    <string name="verse_profile_list_more_title_one">тағы 1 атау</string>
+    <string name="verse_profile_list_more_titles">тағы %1$d атау</string>
+    <string name="verse_language_results_count">Тілдер: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Мазмұн параметріңізді қалпына келтіру мүмкін болмады, сондықтан ол бұрынғысынша қалады. Қалғанының бәрі қайтып келді.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 атау тексерілуде…</string>
+    <string name="verse_profile_list_checking_count">%1$d атау тексерілуде…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Бағаларды жүктеу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s ішінен табылды — оны төмендегі нәтижелерден ашыңыз</string>
 </resources>

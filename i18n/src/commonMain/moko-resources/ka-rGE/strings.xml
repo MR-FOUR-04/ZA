@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">სახელი</string>
     <string name="categories">კატეგორიები</string>
@@ -423,21 +423,15 @@
     <string name="action_show_errors">დააჭირე დეტალების სანახავად</string>
     <string name="unread">წაუკითხავი</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW ანიმე წყაროების ჩვენება</string>
-    <string name="pref_manga_content_tier">მანგას შინაარსის დონე</string>
-    <string name="pref_manga_content_tier_safe_only">მხოლოდ უსაფრთხო</string>
-    <string name="pref_manga_content_tier_safe_mixed">უსაფრთხო + შერეული</string>
+    
+    <string name="pref_manga_content_tier">შინაარსის დონე</string>
+    <string name="pref_manga_content_tier_safe_only">18+-ის დამალვა</string>
     <string name="pref_manga_content_tier_all">ყველა, NSFW-ის ჩათვლით (18+)</string>
     <string name="unified_search_title">გაერთიანებული ძებნა</string>
     <string name="unified_search_hint">მოძებნეთ ყველა თქვენს წყაროში…</string>
     <string name="unified_search_tab_all">ყველა</string>
-    <string name="unified_search_tab_arabic">არაბული წყაროები</string>
-    <string name="unified_search_tab_english">ინგლისური წყაროები</string>
     <string name="unified_search_show_more">მეტის ჩვენება</string>
     <string name="unified_search_exact_match">ზუსტი დამთხვევა</string>
-    <string name="unified_search_source_error">ამ წყაროში ძებნა ვერ მოხერხდა</string>
-    <string name="unified_search_no_sources">ჯერ არცერთი წყარო არ არის დაყენებული</string>
     <string name="work_type_anime">ანიმე</string>
     <string name="work_type_manga">მანგა</string>
     <string name="work_type_manhwa">მანჰვა</string>
@@ -458,10 +452,7 @@
     <string name="work_relation_summary">შეჯამება</string>
     <string name="work_relation_other">დაკავშირებული</string>
     <string name="verse_profile">პროფილი</string>
-    <string name="verse_profile_signed_out_title">თქვენი Verse პროფილი</string>
-    <string name="verse_profile_signed_out_summary">შედით, რომ სინქრონიზაცია გაუკეთოთ თქვენს ბიბლიოთეკასა და კითხვის პროგრესს მოწყობილობებს შორის, შეაფასოთ ნაწარმოებები, შექმნათ საჯარო სიები და მიჰყვეთ სხვა მკითხველებს. აპლიკაცია ანგარიშის გარეშეც სრულად გამოსაყენებელია.</string>
     <string name="verse_sign_in_google">შესვლა Google-ით</string>
-    <string name="verse_sign_in_coming_soon">შესვლა მალე იქნება</string>
     <string name="verse_sign_out">გამოსვლა</string>
     <string name="verse_delete_account">ანგარიშის წაშლა</string>
     <string name="verse_delete_account_confirm">წაიშალოს თქვენი Verse ანგარიში და ყველა სინქრონიზებული მონაცემი? ამის გაუქმება შეუძლებელია. ამ მოწყობილობაზე თქვენი ლოკალური ბიბლიოთეკა უცვლელი დარჩება.</string>
@@ -474,16 +465,10 @@
     <string name="verse_bio">ჩემ შესახებ</string>
     <string name="verse_edit_profile">პროფილის რედაქტირება</string>
     <string name="verse_change_avatar">ავატარის შეცვლა</string>
-    <string name="verse_privacy_note">სინქრონიზაცია ინახავს თქვენი ბიბლიოთეკის ჩანაწერებსა და კითხვის/ყურების პროგრესს, თქვენს შეფასებებსა და სიებს და თქვენს პროფილს. სანამ გასული ხართ, არაფერი იტვირთება. ანგარიშის წაშლა ყველაფერს შლის სერვერიდან.</string>
-    <string name="verse_stats_works">ნაწარმოებები</string>
-    <string name="verse_stats_completed">დასრულებული</string>
     <string name="verse_followers">გამომწერები</string>
     <string name="verse_following">გამოწერილები</string>
     <string name="verse_follow">გამოწერა</string>
     <string name="verse_unfollow">გამოწერის გაუქმება</string>
-    <string name="verse_find_people">ხალხის პოვნა</string>
-    <string name="verse_username_search_hint">ძებნა მომხმარებლის სახელით</string>
-    <string name="verse_user_not_found">მომხმარებელი ვერ მოიძებნა</string>
     <string name="verse_my_lists">ჩემი სიები</string>
     <string name="verse_no_lists_yet">ჯერ სიები არ არის</string>
     <string name="verse_create_list">სიის შექმნა</string>
@@ -493,8 +478,6 @@
     <string name="verse_add_to_list">სიაში დამატება</string>
     <string name="verse_added_to_list">დაემატა სიაში</string>
     <string name="verse_ratings">შეფასებები</string>
-    <string name="verse_rate_this">შეაფასეთ ეს ნაწარმოები</string>
-    <string name="verse_rating_average">%1$s საშუალო %2$d Verse შეფასებიდან</string>
     <string name="verse_rating_anilist">AniList საშუალო: %s</string>
     <string name="verse_reaction_love">მიყვარს</string>
     <string name="verse_reaction_like">მომწონს</string>
@@ -508,37 +491,16 @@
     <string name="verse_sync_failed">სინქრონიზაცია ვერ მოხერხდა, თავიდან სცდის</string>
     <string name="verse_generic_error">რაღაც არასწორად წავიდა. გთხოვთ, თავიდან სცადოთ.</string>
     <string name="communityStores.title">საზოგადოების მაღაზიები</string>
-    <string name="communityStores.settingsSubtitle">არასავალდებულო მესამე მხარის საცავები, რომლებსაც თავად რთავთ</string>
-    <string name="communityStores.intro">Verse მხოლოდ უსაფრთხო და ლეგალური მაღაზიებით ჩართული მოდის. ქვემოთ მოცემული საზოგადოების მაღაზიები მესამე მხარის საცავებია: არაფერი ემატება, სანამ არ დააჭერთ ჩართვას, და Verse არ მასპინძლობს და არ ამტკიცებს მათ შინაარსს.</string>
     <string name="communityStores.sectionAnime">ანიმე</string>
     <string name="communityStores.sectionManga">მანგა, მანჰვა და მანჰუა</string>
-    <string name="communityStores.enableAll">ყველას ჩართვა</string>
-    <string name="communityStores.enable">ჩართვა</string>
-    <string name="communityStores.enabled">ჩართულია</string>
     <string name="communityStores.languages">ენები: %1$s</string>
     <string name="communityStores.arabicVerified">შეიცავს არაბულ წყაროებს</string>
     <string name="communityStores.origin">წარმომავლობა: %1$s</string>
     <string name="communityStores.fingerprint">ხელმოწერის გასაღები: %1$s</string>
-    <string name="communityStores.tierSafe">უსაფრთხო</string>
-    <string name="communityStores.tierMixed">შერეული</string>
-    <string name="communityStores.tierMixed18">შერეული +18</string>
     <string name="communityStores.thirdPartyWarning">მესამე მხარის საცავია, თქვენი არჩევანით დამატებული. Verse არ მასპინძლობს და არ ამტკიცებს მის შინაარსს.</string>
     <string name="communityStores.selfHostedNote">თვითმასპინძელი: ეს უკავშირდება სერვერსა და ბიბლიოთეკას, რომელსაც თავად მართავთ. საჯარო კატალოგი არ არსებობს.</string>
     <string name="communityStores.upgradeNote">ეს მაღაზია მაღაზიის თანამედროვე ფორმატს იყენებს. მისი გაფართოებები პირდაპირ ყენდება და მუშაობს.</string>
     <string name="communityStores.openMangaRepos">მანგას გაფართოებების მაღაზიების გახსნა</string>
-    <string name="communityStores.enableAllDialogTitle">ჩაირთოს საზოგადოების ყველა მაღაზია?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">ეს ქვემოთ მოცემულ ყველა ანიმეს საზოგადოების მაღაზიას თქვენი არჩევანით მესამე მხარის საცავად ამატებს.</string>
-    <string name="communityStores.enableAllDialogBodyManga">ეს ქვემოთ მოცემულ ყველა მანგას საზოგადოების მაღაზიას თქვენი არჩევანით მესამე მხარის საცავად ამატებს.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">ზრდასრულთა (+18) წყაროები დამალული რჩება, თუ დათვალიერების პარამეტრებში NSFW წყაროების უპირატესობას არ ჩართავთ.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse არ არის პასუხისმგებელი მესამე მხარის შინაარსზე, ხელმისაწვდომობაზე ან უსაფრთხოებაზე. ნებისმიერი მაღაზიის მოხსნა ნებისმიერ დროს შეგიძლიათ.</string>
-    <string name="communityStores.enableAllConfirm">ყველას ჩართვა</string>
-    <string name="communityStores.summaryTitle">საზოგადოების მაღაზიები</string>
-    <string name="communityStores.summarySuccess">%1$s — ჩართულია</string>
-    <string name="communityStores.summaryFailed">%1$s — ვერ დაემატა</string>
-    <string name="communityStores.errorNetwork">ვერ დაემატა: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">ვერ დაემატა: საცავის გადამოწმება ვერ მოხერხდა.</string>
-    <string name="communityStores.errorDuplicateFingerprint">ვერ დაემატა: სხვა საცავი უკვე იყენებს ამ ხელმოწერის გასაღებს.</string>
-    <string name="communityStores.errorNeedsUpgrade">ვერ დაემატა: ამ მაღაზიის გადამოწმება ვერ მოხერხდა.</string>
     <string name="communityStores.descGeneric">მესამე მხარის გაფართოებების საცავი.</string>
     <string name="communityStores.descYuzonoAnime">ყველაზე დიდი ანიმე კატალოგი, არაბული წყაროების ყველაზე ძლიერი დაფარვით, პლუს ინგლისური და გლობალური წყაროებით.</string>
     <string name="communityStores.descSecozzi">უყურეთ თქვენი Jellyfin, Stremio ან Torbox ბიბლიოთეკიდან. ნაგულისხმევად ჩართულია, რადგან მხოლოდ თქვენ მიერ მასპინძლებულ მედიას ემსახურება.</string>
@@ -557,91 +519,39 @@
     <string name="verse_update_now">განახლება ახლა</string>
     <string name="verse_update_later">მოგვიანებით</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse-ის შესახებ</string>
-    <string name="about_verse_disclaimer">Verse არის წამკითხველი და დამკვრელი წყაროებისთვის, რომლებსაც თავად ამატებთ. Verse არ მასპინძლობს, არ ინახავს და არ ავრცელებს მედიას — თქვენი ბიბლიოთეკა, თქვენი წყაროები.</string>
     <string name="browse_clear_filters">ფილტრების გასუფთავება</string>
-    <string name="browse_empty_results_hint">აქ არაფერი შეესაბამება თქვენს ფილტრებს. გაასუფთავეთ ისინი ან მოძებნეთ ყველა წყაროში.</string>
-    <string name="browse_from_source">%1$s-დან</string>
     <string name="browse_genre_all">ყველა ჟანრი</string>
-    <string name="browse_listing_latest">უახლესი</string>
     <string name="browse_listing_popular">პოპულარული</string>
-    <string name="browse_no_sources_message">Verse კითხულობს თქვენ მიერ დამატებული წყაროებიდან. დაამატეთ პირველი წყარო დათვალიერების დასაწყებად.</string>
-    <string name="browse_no_sources_title">ჯერ წყაროები არ არის</string>
-    <string name="browse_results_count">%1$s შედეგი</string>
-    <string name="browse_search_all_sources">ძებნა ყველა წყაროში</string>
-    <string name="browse_source_error_title">ამ წყაროს ჩატვირთვა ვერ მოხერხდა</string>
     <string name="ext_add_store_and_trust">მაღაზიის დამატება და ნდობა</string>
     <string name="ext_add_store_named_and_trust">%1$s-ის დამატება და ნდობა</string>
     <string name="ext_counts_available">%1$s ხელმისაწვდომია</string>
     <string name="ext_counts_hidden_content">%1$s დამალულია შინაარსის ფილტრით</string>
     <string name="ext_counts_hidden_language">%1$s დამალულია ენის მიხედვით</string>
     <string name="ext_no_stores_message">გაფართოებების მაღაზიები ჯერ არ არის დამატებული, ამიტომ დასაყენებელი არაფერია. დაამატეთ მაღაზია გაფართოებების სანახავად.</string>
-    <string name="home_because_section">რადგან წაიკითხეთ</string>
-    <string name="home_because_subtitle">რეკომენდაციები AniList-ის მეტამონაცემებიდან თქვენი ბიბლიოთეკის საფუძველზე</string>
     <string name="home_because_title">რადგან წაიკითხეთ %1$s</string>
-    <string name="home_browse_all">ყველა წყაროს დათვალიერება</string>
     <string name="home_continue_title">გაგრძელება</string>
-    <string name="home_customize">მთავარის მორგება</string>
     <string name="home_empty_add_sources">წყაროების დამატება</string>
-    <string name="home_empty_browse">დათვალიერება</string>
-    <string name="home_empty_message">Verse აქ აჩვენებს თქვენს ბიბლიოთეკასა და წყაროებს. დაამატეთ წყაროები კითხვისა და ყურების დასაწყებად.</string>
     <string name="home_empty_title">თქვენი Verse ცარიელია</string>
     <string name="home_hero_continue">გაგრძელება</string>
     <string name="home_hero_details">დეტალები</string>
-    <string name="home_hero_read">კითხვა</string>
-    <string name="home_new_chapters_subtitle">თქვენი ბიბლიოთეკიდან, ბოლო 7 დღეში</string>
     <string name="home_new_chapters_title">ახალი თავები და ეპიზოდები</string>
     <string name="home_popular_on_source">პოპულარული %1$s-ზე</string>
-    <string name="home_popular_section">პოპულარული თქვენს წყაროებში</string>
-    <string name="home_popular_source_note">პირდაპირ თქვენი წყაროდან — Verse არაფერს მასპინძლობს</string>
-    <string name="home_search_hint">ძებნა წყაროებში</string>
-    <string name="home_section_hidden">დამალულია</string>
-    <string name="home_section_hide">დამალვა</string>
-    <string name="home_section_pin">ზემოთ მიმაგრება</string>
-    <string name="home_section_pinned">მიმაგრებულია</string>
-    <string name="home_section_visible">ნაჩვენებია</string>
     <string name="home_see_all">ყველას ნახვა</string>
-    <string name="home_setup_choose">მაღაზიების არჩევა</string>
-    <string name="home_setup_enable_anime">ყველა anime მაღაზიის ჩართვა</string>
-    <string name="home_setup_enable_manga">ყველა manga მაღაზიის ჩართვა</string>
-    <string name="home_setup_message">Verse არაფერს მასპინძლობს — კითხულობს და უკრავს თქვენ მიერ დამატებული წყაროებიდან. ჩართეთ საზოგადოების მაღაზიები თაროების შესავსებად ან აირჩიეთ საკუთარი.</string>
-    <string name="home_setup_title">დაამატეთ წყაროები</string>
-    <string name="home_tier_chip">შინაარსი: %1$s</string>
-    <string name="home_tier_dialog_message">Verse აჩვენებს მხოლოდ გაფართოებებს, რომლებიც შეესაბამება თქვენი შინაარსის დონეს. შემცირება მაშინვე გამოიყენება; გაზრდა დათვალიერების პარამეტრებში დადასტურებას ითხოვს.</string>
-    <string name="home_top_ten_title">დღევანდელი Top 10</string>
-    <string name="home_trending_source_note">ტრენდის ინფორმაცია AniList-ის მეტამონაცემებიდან — შეეხეთ წყაროებში მოსაძებნად</string>
     <string name="home_trending_title">ახლა ტრენდშია</string>
     <string name="label_home">მთავარი</string>
-    <string name="library_category_empty">ამ კატეგორიაში ჯერ არაფერია. დაამატეთ სათაურები დათვალიერებიდან ან მთავარიდან.</string>
-    <string name="library_empty_browse_sources">წყაროების დამატება</string>
-    <string name="library_empty_discover">აღმოჩენა</string>
-    <string name="library_empty_message">წყაროებიდან შენახული სათაურები აქ იქნება — manga, manhwa და anime ერთად.</string>
-    <string name="library_empty_title">თქვენი ბიბლიოთეკა ცარიელია</string>
     <string name="library_filter_all">ყველა</string>
-    <string name="library_progress_count">%1$s %2$s-დან</string>
-    <string name="library_remove_confirmation">წაიშალოს არჩეული სათაურები ბიბლიოთეკიდან? კითხვის ისტორია დარჩება.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">ზრდადი</string>
     <string name="sort_direction_descending">კლებადი</string>
     <string name="sources_add_extensions">გაფართოებების დამატება</string>
     <string name="sources_anime_extensions">Anime გაფართოებები</string>
-    <string name="sources_anime_stores">Anime გაფართოებების მაღაზიები</string>
-    <string name="sources_community_stores_subtitle">არასავალდებულო მესამე მხარის მაღაზიები, რომლებსაც თავად რთავთ</string>
     <string name="sources_disable_source">წყაროს გამორთვა</string>
-    <string name="sources_intro">Verse არაფერს მასპინძლობს — აქ ყველაფერი თქვენ მიერ დამატებული წყაროებიდან მოდის. დააყენეთ გაფართოებები, შემდეგ წაიკითხეთ და უყურეთ მათგან დათვალიერებაში.</string>
-    <string name="sources_manage_stores_subtitle">საცავები, საიდანაც თქვენი გაფართოებები ყენდება</string>
     <string name="sources_manga_extensions">Manga და manhwa გაფართოებები</string>
-    <string name="sources_manga_stores">Manga გაფართოებების მაღაზიები</string>
-    <string name="sources_more_subtitle">თქვენი წყაროები, გაფართოებები და მაღაზიები</string>
-    <string name="sources_my_sources">ჩემი წყაროები</string>
     <string name="sources_none_installed">წყაროები ჯერ არ არის დაყენებული. დაამატეთ გაფართოება ქვემოთ და მისი წყაროები მაშინვე გამოჩნდება აქ.</string>
     <string name="sources_open_source">წყაროს გახსნა</string>
     <string name="sources_search_hint">ძებნა წყაროებში</string>
-    <string name="sources_stores">მაღაზიები</string>
-    <string name="sources_tier_subtitle">აკონტროლებს, რომელი გაფართოებები გამოჩნდება</string>
-    <string name="sources_title">წყაროები და გაფართოებები</string>
-    <string name="sources_untrusted_count">%1$s არასანდო</string>
     <string name="sources_updates_count">%1$s განახლება</string>
     <string name="store_fetch_failed_title">ზოგიერთ მაღაზიას ვერ მივაღწიეთ</string>
     <string name="store_match_banner_message">ეს გაფართოებები ხელმოწერილია მაღაზიის მიერ, რომელიც ჯერ არ დაგიმატებიათ. დაამატეთ მაღაზია და ისინი სანდო გახდება.</string>
@@ -654,6 +564,581 @@
     <string name="updates_filter_yesterday">გუშინ</string>
     <string name="work_find_in_sources">მოძებნა წყაროებში</string>
     <string name="work_franchise_order">ყურების / კითხვის რიგი</string>
-    <string name="work_metadata_source_note">დეტალები და ილუსტრაციების ინფორმაცია AniList-ის მეტამონაცემებიდან. Verse არაფერს მასპინძლობს — კითხვა და ყურება თქვენს წყაროებში ხდება.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">მთავარი გვერდი ვერ ჩაიტვირთა. შეამოწმეთ კავშირი და სცადეთ თავიდან.</string>
+    <string name="verse_home_featured_page">გამორჩეული %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">აღმოაჩინე</string>
+    <string name="verse_discover_trending">ტრენდში ახლა</string>
+    <string name="verse_discover_no_sources">დაამატე წყარო კითხვისა და ყურების დასაწყებად.</string>
+    <string name="verse_discover_no_results">არაფერი შეესაბამება შენს ფილტრებს.</string>
+    <string name="verse_discover_search_prompt">მოძებნე ანიმე, მანგა და მანჰვა შენს წყაროებში.</string>
+    <string name="verse_discover_no_match">„%1$s“-სთვის შედეგები არ არის.</string>
+    <string name="verse_discover_search_no_sources">ჯერ დაამატე წყარო, შემდეგ მოძებნე აქ.</string>
+    <string name="verse_discover_clear_search">ძიების გასუფთავება</string>
+    <string name="verse_discover_trending_error">ტრენდი ახლა ვერ ჩაიტვირთა.</string>
+
+    
+    <string name="verse_work_about">შესახებ</string>
+    <string name="verse_work_read_more">მეტის წაკითხვა</string>
+    <string name="verse_work_read_less">ნაკლების წაკითხვა</string>
+    <string name="verse_work_no_description">აღწერა ჯერ არ არის.</string>
+    <string name="verse_work_details">დეტალები</string>
+    <string name="verse_work_more">მეტი</string>
+    <string name="verse_work_load_error">ამ სათაურის დამატებითი დეტალები ვერ ჩაიტვირთა.</string>
+    <string name="verse_work_start_reading">წაკითხვის დაწყება</string>
+    <string name="verse_work_continue_reading">გაგრძელება · თავი %1$s</string>
+    <string name="verse_work_read_from_start">თავიდან წაკითხვა</string>
+    <string name="verse_work_start_watching">ყურების დაწყება</string>
+    <string name="verse_work_continue_watching">გაგრძელება · ეპიზოდი %1$s</string>
+    <string name="verse_work_continue_watching_plain">ყურების გაგრძელება</string>
+    <string name="verse_work_watch_from_start">თავიდან ყურება</string>
+    <string name="verse_work_tracking">თვალყურის დევნება</string>
+    <string name="verse_work_copy_link">ბმულის კოპირება</string>
+    <string name="verse_work_source_settings">წყაროს პარამეტრები</string>
+    <string name="verse_work_sort_newest">ჯერ უახლესი</string>
+    <string name="verse_work_sort_oldest">ჯერ უძველესი</string>
+    <string name="verse_work_no_chapters">თავები ჯერ არ არის.</string>
+    <string name="verse_work_no_episodes">ეპიზოდები ჯერ არ არის.</string>
+    <string name="verse_work_no_seasons">სეზონები ჯერ არ არის.</string>
+    <string name="verse_work_read_state">წაკითხული</string>
+    <string name="verse_work_watched_state">ნანახი</string>
+    <string name="verse_work_next">შემდეგი</string>
+    <string name="verse_work_downloaded">ჩამოტვირთული</string>
+    <string name="verse_work_downloading">იტვირთება</string>
+    <string name="verse_work_sign_in">შესვლა</string>
+    <string name="verse_work_sign_in_prompt">შედით ამ სათაურის შესაფასებლად და თქვენს სიებში შესანახად.</string>
+    <string name="verse_work_your_rating">თქვენი შეფასება</string>
+    <string name="verse_work_your_reaction">თქვენი რეაქცია</string>
+    <string name="verse_work_be_first">იყავით პირველი, ვინც ამ სათაურს შეაფასებს.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d შეფასება</string>
+    <string name="verse_work_average_rating">საშუალო შეფასება</string>
+    <string name="verse_work_find_hint">მოძებნეთ ეს სათაური თქვენს წყაროებში.</string>
+    <string name="verse_work_also_known_as">აგრეთვე ცნობილი როგორც</string>
+    <string name="verse_work_format">ფორმატი</string>
+    <string name="verse_work_year">წელი</string>
+    <string name="verse_work_next_update">შემდეგი განახლება</string>
+    <string name="verse_work_related_on_source">დაკავშირებული ამ წყაროში</string>
+    <string name="verse_work_type">ტიპი</string>
+    <string name="verse_work_source">წყარო</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">ამ სიაში ჯერ არაფერია.</string>
+    <string name="verse_library_category_main">მთავარი</string>
+    <string name="verse_library_clear_search">ძიების გასუფთავება</string>
+    <string name="verse_library_discover_titles">აღმოაჩინე სათაურები</string>
+    <string name="verse_library_done">მზადაა</string>
+    <string name="verse_library_empty_sentence">სათაურები, რომლებსაც შეინახავ, აქ იცხოვრებენ.</string>
+    <string name="verse_library_more_options">მეტი ვარიანტი</string>
+    <string name="verse_library_no_results_sentence">თქვენს ძიებას არაფერი ემთხვევა.</string>
+    <string name="verse_library_random_title">შემთხვევითი სათაურის გახსნა</string>
+    <string name="verse_library_remove">წაშლა</string>
+    <string name="verse_library_search_hint">ძიება თქვენს ბიბლიოთეკაში</string>
+    <string name="verse_library_selected_count">არჩეულია: %1$s</string>
+    <string name="verse_profile_about_anilist_credit">სათაურების დეტალები და ილუსტრაციების ინფორმაცია AniList-დან მოდის.</string>
+    <string name="verse_profile_account">ანგარიში</string>
+    <string name="verse_profile_following_empty">როცა მკითხველებს გამოიწერთ, ისინი აქ გამოჩნდებიან.</string>
+    <string name="verse_profile_following_title">ადამიანები, რომლებსაც მიჰყვებით</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">თქვენი მონაცემები</string>
+    <string name="verse_profile_group_your_app">თქვენი აპი</string>
+    <string name="verse_profile_no_followers_sentence">ჯერ არ არის გამომწერები.</string>
+    <string name="verse_profile_no_following_sentence">ჯერ არავის მიჰყვებით.</string>
+    <string name="verse_profile_no_lists_sentence">ჯერ არ გაქვთ სიები.</string>
+    <string name="verse_profile_replay_tour">ტურის გამეორება</string>
+    <string name="verse_profile_retry">სცადეთ ხელახლა</string>
+    <string name="verse_profile_sign_in_sentence">შედით ბიბლიოთეკის სინქრონიზაციისთვის და მკითხველების გამოსაწერად.</string>
+    <string name="verse_profile_sources">წყაროები</string>
+    <string name="verse_profile_stats_chapters">წაკითხული თავები</string>
+    <string name="verse_profile_stats_episodes">ნახული ეპიზოდები</string>
+    <string name="verse_profile_stats_titles">გამოწერილი სათაურები</string>
+    <string name="verse_profile_updates">განახლებები</string>
+    <string name="verse_profile_user_not_found_sentence">ვერ ვიპოვეთ ეს მკითხველი.</string>
+    <string name="verse_profile_group_help">დახმარება და შესახებ</string>
+    <string name="verse_profile_advanced">დამატებითი</string>
+    <string name="verse_profile_advanced_subtitle">მკითხველი, პლეერი და სხვა</string>
+    <string name="verse_profile_content_tier_message">18+-ის დამალვა მალავს 18+ სათაურებსა და ზრდასრულთა წყაროებს. შერეული წყაროები ხილული რჩება. ყველაფრის ჩვენება მოწყობილობის დადასტურებას მოითხოვს.</string>
+
+    
+    <string name="verse_first_run_title">აირჩიეთ თქვენი ენა</string>
+    <string name="verse_first_run_subtitle">მოგვიანებით შეგიძლიათ შეცვალოთ პარამეტრებში.</string>
+    <string name="verse_first_run_continue">გაგრძელება</string>
+    <string name="verse_tour_home">ეს თქვენი მთავარი გვერდია. აქ ჩნდება ახალი და პოპულარული სათაურები.</string>
+    <string name="verse_tour_browse">იპოვეთ ანიმე, მანგა და მანჰვა აქ.</string>
+    <string name="verse_tour_library">ყველაფერი, რასაც მიჰყვებით, აქ არის.</string>
+    <string name="verse_tour_done_title">მზად ხართ!</string>
+    <string name="verse_tour_done">ისიამოვნეთ Verse-ით. დაიწყეთ თქვენი წყაროების ჩამოტვირთვით.</string>
+    <string name="verse_tour_next">შემდეგი</string>
+    <string name="verse_tour_skip">ტურის გამოტოვება</string>
+    <string name="verse_tour_finish">წყაროების მიღება</string>
+    <string name="verse_download_all_sources">ყველა წყაროს ჩამოტვირთვა</string>
+    <string name="verse_download_all_subtitle">ერთი შეხებით ამატებს წყაროებს. ასევე შეგიძლიათ აირჩიოთ თქვენი ქვემოთ.</string>
+    <string name="verse_downloading_sources">წყაროების ჩამოტვირთვა…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">დასრულდა. დაინსტალირდა %1$d წყარო.</string>
+    <string name="verse_download_done_failures">დაინსტალირდა %1$d, ვერ დაინსტალირდა %2$d. სცადეთ ხელახლა ქვემოთ.</string>
+    <string name="verse_source_install">ინსტალაცია</string>
+    <string name="verse_source_installing">ინსტალირდება…</string>
+    <string name="verse_source_installed">დაინსტალირებულია</string>
+    <string name="verse_details">დეტალები</string>
+    <string name="verse_hide_details">დეტალების დამალვა</string>
+    <string name="verse_stores_intro_short">აირჩიეთ მაღაზია მისი წყაროების დასამატებლად.</string>
+    <string name="verse_store_short_yuzono">ანიმე არაბულ, ინგლისურ და სხვა ენებზე</string>
+    <string name="verse_store_short_secozzi">თქვენი საკუთარი Jellyfin ან Stremio ბიბლიოთეკა</string>
+    <string name="verse_store_short_salmanbappi">ანიმეს წყაროები მრავალ ენაზე</string>
+    <string name="verse_store_short_project_nox">ანიმეს სხვა წყაროები</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime-ის სარეზერვო ასლი</string>
+    <string name="verse_store_short_keiyoushi">მანგა და მანჰვა მრავალ ენაზე</string>
+    <string name="verse_store_short_bilalmesk">მანგა და მანჰვა არაბულ და ინგლისურ ენებზე</string>
+    <string name="verse_store_short_kavita">თქვენი საკუთარი Kavita სერვერი</string>
+    <string name="verse_store_short_mhrepo">მანგის წყაროები მრავალ ენაზე</string>
+    <string name="verse_store_short_nyora">მანგის სხვა წყაროები</string>
+    <string name="verse_store_short_generic">წყაროები თქვენი ბიბლიოთეკისთვის</string>
+    <string name="verse_sources_all_installed">ყველა წყარო დაინსტალირებულია.</string>
+    <string name="verse_store_install_failed">ინსტალაცია ვერ მოხერხდა. შეეხეთ ხელახლა ცდისთვის.</string>
+    <string name="verse_sources_title">წყაროები</string>
+    <string name="verse_sources_preparing">მზადება…</string>
+    <string name="verse_sources_choose_extensions">აირჩიეთ გაფართოებები</string>
+    <string name="verse_sources_installed_count">დაინსტალირებულია %1$d/%2$d</string>
+    <string name="verse_sources_load_failed">წყაროების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+    <string name="verse_tour_start_reading">კითხვის დაწყება</string>
+    <string name="verse_tour_step_progress">%1$d/%2$d</string>
+    <string name="verse_guide_title">დაწყება</string>
+    <string name="verse_guide_subtitle">რამდენიმე არასავალდებულო ნაბიჯი. ყველაფრის შეცვლა მოგვიანებით პარამეტრებში შეგიძლიათ.</string>
+
+    
+    <string name="verse_home_empty_message">დაამატეთ წყარო და თქვენი ისტორიები აქ გამოჩნდება.</string>
+    <string name="verse_home_progress_chapters">%1$s / %2$s თავი</string>
+    <string name="verse_home_progress_episodes">%1$s / %2$s ეპიზოდი</string>
+    <string name="verse_discover_sources">წყაროები</string>
+    <string name="verse_discover_no_genre_in_source">%2$s-ში ჯერ არ არის %1$s სათაურები.</string>
+    <string name="verse_discover_section_empty">აქ ჯერ არაფერია.</string>
+    <string name="verse_discover_nothing_loaded">ახლა ვერაფერი ჩაიტვირთა.</string>
+    <string name="verse_discover_offline_banner">ვერაფერი ჩაიტვირთა. შეამოწმეთ კავშირი და სცადეთ თავიდან.</string>
+    <string name="verse_discover_see_all_trending">ყველა ტრენდის ნახვა</string>
+    <string name="verse_discover_show_less">ნაკლების ჩვენება</string>
+    <string name="verse_discover_more_sources">მეტი წყარო</string>
+    <string name="verse_discover_sources_off">თქვენი წყაროები გამორთულია. ჩართეთ ერთი, რომ მისი სათაურები აქ ნახოთ.</string>
+    <string name="verse_discover_open_sources">წყაროების გახსნა</string>
+    <string name="verse_discover_source_load_error">%1$s ახლა ვერ ჩაიტვირთა.</string>
+    <string name="verse_discover_search_unreachable">ძიებამ ვერ მიაღწია თქვენს წყაროებს.</string>
+    <string name="verse_discover_search_empty_sources">შედეგი არ არის კიდევ %1$d წყაროში.</string>
+    <string name="verse_discover_found_in">ნაპოვნია %1$s-ში — იხსნება…</string>
+    <string name="verse_discover_popular_searches">პოპულარული ძიებები</string>
+    <string name="verse_discover_catalogue_error">ეს წყარო ახლა ვერ ჩაიტვირთა.</string>
+    <string name="verse_discover_catalogue_empty">აქ ჯერ არაფერია.</string>
+    <string name="verse_discover_in_library">ბიბლიოთეკაში</string>
+    <string name="verse_discover_search_sources_off">თქვენი წყაროები გამორთულია. ჩართეთ ერთი და მოძებნეთ აქ.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">მიიღეთ თქვენი წყაროები</string>
+    <string name="verse_download_all_subtitle_count">ამატებს %1$d წყაროს %2$d მაღაზიიდან. ქვემოთ საკუთარი წყაროების არჩევაც შეგიძლიათ.</string>
+    <string name="verse_sources_adding_stores">მაღაზიების დამატება… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">აქ არაფერი შეესაბამება თქვენი შინაარსის პარამეტრს.</string>
+    <string name="verse_store_change_content_setting">შინაარსის პარამეტრის შეცვლა</string>
+    <string name="verse_store_load_failed">ამ მაღაზიის ჩატვირთვა ვერ მოხერხდა.</string>
+    <string name="verse_store_loading">წყაროების ჩატვირთვა…</string>
+    <string name="verse_store_set_up">მოწყობა</string>
+    <string name="verse_store_self_hosted_hint">გახსენით ზემოთ თქვენი წყაროებიდან სერვერის მისამართის შესაყვანად.</string>
+    <string name="verse_stores_self_hosted_title">თქვენი საკუთარი სერვერი</string>
+    <string name="verse_stores_self_hosted_intro">ესენი უკავშირდება სერვერს, რომელსაც თავად მართავთ. ისინი არ შედის „ყველას ჩამოტვირთვაში“.</string>
+    <string name="verse_store_backup_copy">სარეზერვო ასლი</string>
+    <string name="verse_tier_safe">უსაფრთხო</string>
+    <string name="verse_tier_mixed">შერეული</string>
+    <string name="verse_tier_some_18plus">ზოგი 18+</string>
+    <string name="verse_store_error_plain">ამ მაღაზიასთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+    <string name="verse_store_error_detail">შეცდომის დეტალი: %1$s</string>
+    <string name="verse_sources_no_search_results">არცერთი წყარო არ შეესაბამება „%1$s“-ს.</string>
+    <string name="verse_sources_clear_search">ძიების გასუფთავება</string>
+    <string name="verse_sources_untrusted_plain">%1$d ელოდება თქვენს დადასტურებას</string>
+
+    
+    <string name="verse_work_clear_filters">ფილტრების გასუფთავება</string>
+    <string name="verse_work_continue_reading_plain">კითხვის გაგრძელება</string>
+    <string name="verse_work_continue_season">გაგრძელება · სეზონი %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">თქვენი ფილტრები ყველა თავს მალავს.</string>
+    <string name="verse_work_filtered_empty_episodes">თქვენი ფილტრები ყველა ეპიზოდს მალავს.</string>
+    <string name="verse_work_filtered_empty_seasons">თქვენი ფილტრები ყველა სეზონს მალავს.</string>
+    <string name="verse_work_find_other_sources">მოძებნეთ სხვა წყაროებში</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">მსუბუქი რომანი</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">ფილმი</string>
+    <string name="verse_work_format_music">მუსიკა</string>
+    <string name="verse_work_format_novel">რომანი</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">ერთი ისტორია</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">სპეციალური</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">მოკლე TV</string>
+    <string name="verse_work_list_failed">ეს სიაში ვერ დაემატა. სცადეთ ხელახლა.</string>
+    <string name="verse_work_list_visibility">ვის შეუძლია ამ სიის ნახვა?</string>
+    <string name="verse_work_migrate_plain">სხვა წყაროში გადატანა</string>
+    <string name="verse_work_missing_items">ამ სიაში %1$d ნომერი აკლია.</string>
+    <string name="verse_work_open_anilist">AniList-ზე გახსნა</string>
+    <string name="verse_work_open_season">სეზონი %1$s-ის გახსნა</string>
+    <string name="verse_work_open_source_page">წყაროს გვერდის გახსნა</string>
+    <string name="verse_work_rating_failed">თქვენი შეფასება ვერ შეინახა. სცადეთ ხელახლა.</string>
+    <string name="verse_work_ratings_count">%1$d შეფასება</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">ბიბლიოთეკიდან წაშლა</string>
+    <string name="verse_work_role_background">ფონური</string>
+    <string name="verse_work_role_main">მთავარი</string>
+    <string name="verse_work_role_supporting">მეორეხარისხოვანი</string>
+    <string name="verse_work_select_hint">ასარჩევად ხანგრძლივად დააჭირეთ ელემენტს.</string>
+    <string name="verse_work_showing_of">ნაჩვენებია %1$d / %2$d</string>
+    <string name="verse_work_sort_alpha">ანბანურად</string>
+    <string name="verse_work_sort_az">A-დან Z-მდე</string>
+    <string name="verse_work_sort_date">თარიღით</string>
+    <string name="verse_work_sort_number">ნომრით</string>
+    <string name="verse_work_sort_source">წყაროს რიგი</string>
+    <string name="verse_work_sort_za">Z-დან A-მდე</string>
+    <string name="verse_work_update_interval_plain">განახლების შემოწმების ინტერვალი</string>
+    <string name="verse_work_verse_average">Verse-ის საშუალო</string>
+    <string name="verse_work_view_cover">ყდის ნახვა</string>
+    <string name="verse_work_you_are_here">თქვენ აქ ხართ</string>
+    <string name="verse_library_action_move">გადატანა</string>
+    <string name="verse_library_action_read">წაკითხული</string>
+    <string name="verse_library_action_unread">წაუკითხავი</string>
+    <string name="verse_library_continue">გაგრძელება</string>
+    <string name="verse_library_error_sentence">რაღაც არასწორად მოხდა თქვენი ბიბლიოთეკის ჩატვირთვისას.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">წავშალოთ %1$s სათაური თქვენი ბიბლიოთეკიდან? თქვენი კითხვის ისტორია დარჩება.</string>
+    <string name="verse_library_remove_confirm_one">წავშალოთ 1 სათაური თქვენი ბიბლიოთეკიდან? თქვენი კითხვის ისტორია დარჩება.</string>
+    <string name="verse_library_retry">სცადეთ ხელახლა</string>
+    <string name="verse_library_select_titles">აირჩიე სათაურები</string>
+    <string name="verse_library_show_all">ყველას ჩვენება</string>
+    <string name="verse_library_type_empty_sentence">ამ ტიპის სათაურები ჯერ არ არის.</string>
+    <string name="verse_profile_advanced_title">დამატებითი პარამეტრები</string>
+    <string name="verse_profile_back">უკან</string>
+    <string name="verse_profile_backup_storage">სარეზერვო ასლი და მეხსიერება</string>
+    <string name="verse_profile_copy_debug">გამართვის ინფორმაციის კოპირება</string>
+    <string name="verse_profile_creating_list">სიის შექმნა…</string>
+    <string name="verse_profile_deleting_account">ანგარიშის წაშლა…</string>
+    <string name="verse_profile_downloads_subtitle">შენახული თავები და ეპიზოდები</string>
+    <string name="verse_profile_follow_failed">გამოწერის განახლება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="verse_profile_go_to_sign_in">შესვლაზე გადასვლა</string>
+    <string name="verse_profile_list_empty_sentence">ეს სია ცარიელია.</string>
+    <string name="verse_profile_list_error_sentence">რაღაც არასწორად მოხდა ამ სიის ჩატვირთვისას.</string>
+    <string name="verse_profile_load_error_sentence">რაღაც არასწორად მოხდა ამ მკითხველის ჩატვირთვისას.</string>
+    <string name="verse_profile_not_synced_yet">ჯერ არ არის სინქრონიზებული</string>
+    <string name="verse_profile_open_profile">პროფილის გახსნა</string>
+    <string name="verse_profile_open_reader">გახსენი მკითხველი მომხმარებლის სახელით</string>
+    <string name="verse_profile_saving">შენახვა…</string>
+    <string name="verse_profile_sign_out_confirm">გახვიდეთ Verse-დან? თქვენი ბიბლიოთეკა ამ მოწყობილობაზე დარჩება.</string>
+    <string name="verse_profile_signing_in">შესვლა…</string>
+    <string name="verse_profile_unnamed_reader">Verse მკითხველი</string>
+    <string name="verse_profile_uploading_avatar">ფოტოს ატვირთვა…</string>
+
+    
+    <string name="verse_tier_lock_needed">შინაარსის დონის გასაზრდელად ჯერ დააყენეთ მოწყობილობის ეკრანის დაბლოკვა.</string>
+
+    
+    <string name="verse_home_hero_view">ნახვა</string>
+    <string name="verse_home_top_ten_trending">ტრენდის ტოპ 10</string>
+    <string name="verse_home_search_hint">მოთხრობების ძებნა</string>
+    <string name="verse_home_offline_note">ხაზგარეშე ხართ. თქვენი ბიბლიოთეკა ნაჩვენებია.</string>
+
+    
+    <string name="verse_discover_filters">ფილტრები</string>
+    <string name="verse_discover_more_genres">მეტი ჟანრი</string>
+    <string name="verse_discover_genres">ჟანრები</string>
+    <string name="verse_discover_website">ვებსაიტი</string>
+    <string name="verse_discover_languages">ენები</string>
+    <string name="verse_discover_search_partial">ზოგიერთ წყაროსთან დაკავშირება ვერ მოხერხდა. ნაჩვენებია ისინია, რომლებმაც უპასუხეს.</string>
+    <string name="verse_discover_search_partial_empty">ზოგიერთ წყაროსთან დაკავშირება ვერ მოხერხდა, დანარჩენებმა კი \"%1$s\"-ისთვის ვერაფერი იპოვეს.</string>
+
+    
+    <string name="verse_your_sources">თქვენი წყაროები</string>
+    <string name="verse_sources_see_stores">იხილეთ მაღაზიები ქვემოთ</string>
+    <string name="verse_sources_setup_needed">თქვენი კონტენტის პარამეტრი ყველა წყაროს მალავს. შეცვალეთ იგი წყაროების მისაღებად.</string>
+    <string name="verse_download_stopped">გაჩერდა. დაინსტალირდა %1$d წყარო.</string>
+    <string name="verse_source_queued">რიგშია</string>
+    <string name="verse_source_hidden_by_tier">დაინსტალირდა — დამალულია თქვენი კონტენტის პარამეტრით</string>
+    <string name="verse_language_no_match">არცერთი ენა არ ემთხვევა „%1$s“-ს.</string>
+    <string name="verse_tour_sources_hint">ეს ღილაკი თქვენს წყაროებს იღებს. ტურის შემდეგ შეეხეთ მას — ან აირჩიეთ თქვენი ქვემოთ.</string>
+    <string name="verse_store_search_hint">გაფართოებების ძიება</string>
+    <string name="verse_store_no_extension_match">არცერთი გაფართოება არ ემთხვევა „%1$s“-ს.</string>
+
+    
+    <string name="verse_theme_sentence">აირჩიეთ, როგორ გამოიყურება Verse. ის მაშინვე იცვლება.</string>
+    <string name="verse_theme_system_subtitle">ტელეფონის მიხედვით</string>
+    <string name="verse_theme_light_subtitle">ღია ფონი</string>
+    <string name="verse_theme_dark_subtitle">მუქი ლურჯი ფონი</string>
+    <string name="verse_downloads_used">ჩამოტვირთვების მიერ დაკავებული</string>
+    <string name="verse_downloads_see_titles">ჩამოტვირთული სათაურების ნახვა</string>
+    <string name="verse_downloads_wifi_only">ჩამოტვირთვა მხოლოდ Wi-Fi-ით</string>
+    <string name="verse_downloads_wifi_only_subtitle">მობილური მონაცემების დაზოგვა</string>
+    <string name="verse_downloads_location">ჩამოტვირთვების მდებარეობა</string>
+    <string name="verse_downloads_delete_all">ყველა ჩამოტვირთვის წაშლა</string>
+    <string name="verse_downloads_delete_all_subtitle">ადგილის გათავისუფლება ამ ტელეფონზე</string>
+    <string name="verse_downloads_delete_confirm">ყველა ჩამოტვირთული თავი და ეპიზოდი წაიშლება. თქვენი ბიბლიოთეკა დარჩება.</string>
+    <string name="verse_downloads_deleted">ჩამოტვირთვები წაშლილია</string>
+    <string name="verse_downloads_delete_failed">ჩამოტვირთვების წაშლა ვერ მოხერხდა. სცადეთ თავიდან.</string>
+    <string name="verse_downloads_deleting">ჩამოტვირთვების წაშლა…</string>
+    <string name="verse_copied">დაკოპირებულია</string>
+    <string name="verse_language_search_hint">ენების ძიება</string>
+    <string name="verse_language_clear_search">ძიების გასუფთავება</string>
+    <string name="verse_language_no_results">არც ერთი ენა არ ემთხვევა თქვენს ძიებას.</string>
+    <string name="verse_library_filter">ფილტრი</string>
+    <string name="verse_library_select">არჩევა</string>
+    <string name="verse_library_selected_hidden">%1$s არჩეულია და ფილტრით დამალულია</string>
+    <string name="verse_library_undo">გაუქმება</string>
+    <string name="verse_library_action_failed">ვერ მოხერხდა. სცადეთ თავიდან.</string>
+    <string name="verse_library_category_gone">ეს სია აღარ არის ხელმისაწვდომი.</string>
+    <string name="verse_library_identifying">ამოცნობა…</string>
+    <string name="verse_library_identify_failed">ზოგიერთი სათაური ვერ ამოიცნეს.</string>
+    <string name="verse_library_lists_title">სიები</string>
+    <string name="verse_library_lists_showing">ნაჩვენებია %1$s %2$s სიიდან</string>
+    <string name="verse_library_list_hidden">დამალულია</string>
+    <string name="verse_library_list_show">ჩვენება</string>
+    <string name="verse_library_new_list_hint">ახალი სიის სახელი</string>
+    <string name="verse_library_create_list">შექმნა</string>
+    <string name="verse_library_unread_count">%1$s წაუკითხავია</string>
+    <string name="verse_list_add_titles">სათაურების დამატება</string>
+    <string name="verse_list_add_failed">სათაურის დამატება ვერ მოხერხდა. სცადეთ თავიდან.</string>
+    <string name="verse_list_not_found">ეს სია აღარ არის ხელმისაწვდომი.</string>
+    <string name="verse_list_no_candidates">სათაურები, რომლებსაც ბიბლიოთეკაში შეინახავთ, აქ გამოჩნდება.</string>
+    <string name="verse_list_already_added">უკვე ამ სიაშია</string>
+    <string name="verse_profile_last_synced">ბოლო სინქრონიზაცია: %1$s</string>
+    <string name="verse_username_label">მომხმარებლის სახელი</string>
+    <string name="verse_advanced_appearance_subtitle">ყველა ფერის თემა და ეკრანის პარამეტრი</string>
+    <string name="verse_advanced_downloads_subtitle">სიჩქარე, ფორმატები და ავტომატური ჩამოტვირთვები</string>
+    <string name="verse_advanced_library_subtitle">დალაგება, კატეგორიები და განახლებები</string>
+    <string name="verse_advanced_reader_subtitle">გვერდები, მიმართულება და კითხვის კომფორტი</string>
+    <string name="verse_advanced_player_subtitle">დაკვრა, სუბტიტრები და ჟესტები</string>
+    <string name="verse_advanced_tracking_subtitle">თვალყურის სერვისების დაკავშირება</string>
+    <string name="verse_advanced_browse_subtitle">წყაროებისა და გაფართოებების ქცევა</string>
+    <string name="verse_advanced_security_subtitle">აპის დაბლოკვა და წვდომის დაცვა</string>
+    <string name="verse_advanced_advanced_subtitle">ტექნიკური პარამეტრები ექსპერტებისთვის</string>
+
+    
+    <string name="verse_work_airing_in">გამოვა %1$s-ში</string>
+    <string name="verse_work_chapter_fallback">თავი</string>
+    <string name="verse_work_delete_chapters_count">წაიშალოს %1$d თავი?</string>
+    <string name="verse_work_delete_episodes_count">წაიშალოს %1$d ეპიზოდი?</string>
+    <string name="verse_work_episode_fallback">ეპიზოდი</string>
+    <string name="verse_work_filter_any">ყველა</string>
+    <string name="verse_work_filter_exclude">გამორიცხვა</string>
+    <string name="verse_work_filter_include">ჩართვა</string>
+    <string name="verse_work_no_extra_info">ამ ნაწარმოებისთვის დამატებითი ინფორმაცია არ არის.</string>
+    <string name="verse_work_ratings_unavailable">შეფასებები ამ სათაურისთვის მიუწვდომელია.</string>
+    <string name="verse_work_scanlator_hidden">დამალულია</string>
+    <string name="verse_work_scanlator_hidden_chapters">თქვენი სკანლატორის ფილტრი ყველა თავს მალავს.</string>
+    <string name="verse_work_scanlator_shown">ნაჩვენებია</string>
+    <string name="verse_work_selected_count">არჩეულია %1$d</string>
+    <string name="verse_work_show_badges">ნიშნების ჩვენება</string>
+    <string name="verse_work_show_titles">სათაურების ჩვენება</string>
+    <string name="verse_work_tap_again_remove">შეფასების წასაშლელად კვლავ შეეხეთ მას.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 წყარო დამალულია თქვენი შინაარსის პარამეტრით</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d წყარო დამალულია თქვენი შინაარსის პარამეტრით</string>
+
+    
+    <string name="verse_work_scanlator_show_all">ყველას ჩვენება</string>
+    <string name="verse_work_scanlator_hide_all">ყველას დამალვა</string>
+
+    
+    <string name="verse_genre_dementia">დემენცია</string>
+    <string name="verse_genre_demons">დემონები</string>
+    <string name="verse_genre_game">თამაში</string>
+    <string name="verse_genre_harem">ჰარემი</string>
+    <string name="verse_genre_historical">ისტორიული</string>
+    <string name="verse_genre_isekai">ისეკაი</string>
+    <string name="verse_genre_josei">ჯოსეი</string>
+    <string name="verse_genre_magic">მაგია</string>
+    <string name="verse_genre_martial_arts">საბრძოლო ხელოვნება</string>
+    <string name="verse_genre_military">სამხედრო</string>
+    <string name="verse_genre_parody">პაროდია</string>
+    <string name="verse_genre_police">პოლიცია</string>
+    <string name="verse_genre_samurai">სამურაი</string>
+    <string name="verse_genre_school_life">სასკოლო ცხოვრება</string>
+    <string name="verse_genre_seinen">სეინენი</string>
+    <string name="verse_genre_shoujo">შოჯო</string>
+    <string name="verse_genre_shounen">შონენი</string>
+    <string name="verse_genre_space">კოსმოსი</string>
+    <string name="verse_genre_super_power">ზებუნებრივი ძალა</string>
+    <string name="verse_genre_vampire">ვამპირი</string>
+    <string name="verse_search_genre_by_name">ძებნა სახელით</string>
+    <string name="verse_search_genre_chip">ჟანრი: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">შეინახეთ თქვენი ბიბლიოთეკისა და პარამეტრების ასლი, ან აღადგინეთ ერთი.</string>
+    <string name="verse_backup_now">შექმენით ასლი ახლა</string>
+    <string name="verse_backup_started">ასლის შექმნა დაიწყო</string>
+    <string name="verse_backup_last">ბოლო ასლი: %1$s</string>
+    <string name="verse_backup_never">ამ ტელეფონში ჯერ ასლი არ არის.</string>
+    <string name="verse_advanced_data_subtitle">ასლების გრაფიკი, ქეში და ბიბლიოთეკის ექსპორტი</string>
+    <string name="verse_downloads_delete_partial">ზოგიერთი ჩამოტვირთვა ვერ წაიშალა. %1$s ჯერ კიდევ თქვენს ტელეფონშია.</string>
+    <string name="verse_downloads_location_app_folder">Verse აპის საქაღალდე</string>
+    <string name="verse_library_identify_failed_soft">ვერ მოხერხდა ამოცნობა — შეეხეთ ხელახლა ცდისთვის</string>
+    <string name="verse_profile_sign_in_unavailable">შესვლა ამ ვერსიაში ჯერ არ არის ხელმისაწვდომი. დანარჩენი ყველაფერი ანგარიშის გარეშე მუშაობს.</string>
+    <string name="verse_theme_colors_on">Verse-ის ფერები ჩართულია</string>
+    <string name="verse_theme_colors_off">სხვა ფერებია ჩართული. Verse-ის ფერების გამოსაყენებლად აირჩიეთ ღია, მუქი ან სისტემური.</string>
+    <string name="verse_list_candidates_loading">თქვენი სათაურები იტვირთება…</string>
+    <string name="verse_list_candidates_failed">თქვენი სათაურები ვერ ჩაიტვირთა.</string>
+
+    
+    <string name="verse_sources_all_off">თქვენი წყაროები გამორთულია. შეგიძლიათ ისინი ისევ ჩართოთ Extensions-ში.</string>
+    <string name="verse_sources_manage_extensions">Extensions-ის მართვა</string>
+
+    
+    <string name="verse_manual_match_action">იპოვე ეს სათაური</string>
+    <string name="verse_manual_match_explain">ეს სათაური ავტომატურად ვერ შევუსაბამეთ. აირჩიე სწორი:</string>
+    <string name="verse_manual_match_none">არცერთი მათგანი</string>
+    <string name="verse_manual_match_no_results">ამ სათაურისთვის ვერაფერი ვიპოვეთ.</string>
+    <string name="verse_manual_match_failed">შესაბამისობები ვერ ჩაიტვირთა. შეამოწმე კავშირი და სცადე თავიდან.</string>
+    <string name="verse_manual_match_searching">ძებნა…</string>
+    <string name="verse_work_scanlators_title">სკანლეიტერები</string>
+
+    
+    <string name="verse_manual_match_search_hint">ჩაწერეთ სათაური ინგლისურად ან რომაჯით</string>
+    <string name="verse_manual_match_search_action">ძებნა</string>
+
+    
+    <string name="verse_restore_sentence">ეს დააბრუნებს თქვენს ბიბლიოთეკას, სიებსა და პარამეტრებს არჩეული სარეზერვო ფაილიდან. რაც ახლა ამ ტელეფონზეა, შეიცვლება ფაილის შიგთავსით.</string>
+    <string name="verse_restore_chosen_file">არჩეული ფაილი: %1$s</string>
+    <string name="verse_restore_unnamed_file">სარეზერვო ფაილი</string>
+    <string name="verse_restore_checking">ამ ფაილის შემოწმება…</string>
+    <string name="verse_restore_working">თქვენი სარეზერვო ასლის აღდგენა… ამას შეიძლება დრო დასჭირდეს. შეგიძლიათ დატოვოთ ეს ეკრანი — Verse შეგატყობინებთ, როცა დასრულდება.</string>
+    <string name="verse_restore_done">თქვენი ბიბლიოთეკა დაბრუნდა. პარამეტრები ფაილს შეესაბამება, გარდა თქვენი შინაარსის პარამეტრისა, რომელსაც აღდგენა არასოდეს ზრდის.</string>
+    <string name="verse_restore_failed">აღდგენა არ დასრულდა. შეამოწმეთ თქვენი ბიბლიოთეკა და სცადეთ ხელახლა — ან აირჩიეთ სხვა სარეზერვო ფაილი.</string>
+    <string name="verse_restore_invalid_file">ამ ფაილის წაკითხვა Verse-ის სარეზერვო ასლად ვერ მოხერხდა. აირჩიეთ Verse-ის მიერ შექმნილი სარეზერვო ფაილი და სცადეთ ხელახლა.</string>
+    <string name="verse_restore_missing_note">ამ სარეზერვო ასლში ზოგიერთ რამეს სჭირდება წყაროები ან ანგარიშები, რომლებიც ამ ტელეფონზე ჯერ მზად არ არის. მაინც შეგიძლიათ აღადგინოთ; ის ნაწილები შეიძლება არ გაიხსნას, სანამ არ დაამატებთ.</string>
+    <string name="verse_restore_pick_other">აირჩიეთ სხვა ფაილი</string>
+    <string name="verse_downloads_location_loading">შემოწმება…</string>
+    <string name="verse_library_list_will_show">გამოჩნდება, როცა დააჭერთ „დასრულებულია“-ს</string>
+    <string name="verse_library_list_keep_hidden">დამალული დარჩეს</string>
+    <string name="verse_library_removed_count">თქვენი ბიბლიოთეკიდან წაიშალა %1$d სათაური</string>
+
+    
+    <string name="verse_genre_yaoi">იაოი</string>
+    <string name="verse_genre_yuri">იური</string>
+    <string name="verse_genre_shounen_ai">შონენ აი</string>
+    <string name="verse_genre_shoujo_ai">შოჯო აი</string>
+    <string name="verse_search_clear_genre">ჟანრის გასუფთავება</string>
+    <string name="verse_discover_sources_tier_hidden">თქვენი შინაარსის პარამეტრი მალავს თქვენს წყაროებს. შეცვალეთ იგი, რომ აქ ნახოთ ისინი.</string>
+    <string name="verse_discover_change_content_setting">შინაარსის პარამეტრის შეცვლა</string>
+    <string name="verse_discover_sources_language_hidden">თქვენი ენის პარამეტრი მალავს თქვენს წყაროებს. ჩართეთ ენა წყაროებში, რომ აქ ნახოთ ისინი.</string>
+
+    
+    <string name="verse_restore_waiting">სხვა აღდგენა ჯერ სრულდება. თქვენი თავისით დაიწყება. შეგიძლიათ დატოვოთ ეს ეკრანი — Verse მას თქვენთვის დაიწყებს.</string>
+    <string name="verse_restore_background">აღდგენა ფონში კვლავ მიმდინარეობს. შეგიძლიათ წახვიდეთ — დასრულებისას თქვენი ბიბლიოთეკა განახლდება.</string>
+    <string name="verse_library_selected_list_a11y">%1$s სია არჩეულია. შეეხეთ მთავარი სიის საჩვენებლად.</string>
+    <string name="verse_library_titles_in_list">%1$s სათაური ამ სიაში</string>
+    <string name="verse_library_titles_in_list_one">1 სათაური ამ სიაში</string>
+    <string name="verse_library_titles_all_lists">%1$s სათაური ყველა სიაში</string>
+    <string name="verse_library_titles_all_lists_one">1 სათაური ყველა სიაში</string>
+
+    
+    <string name="verse_home_badge_unread">წაუკითხავი თავები და ეპიზოდები თქვენთვის ხილულ წყაროებში: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">ინახება…</string>
+    <string name="verse_manual_match_confirm_failed">ამ შესაბამისობის შენახვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+
+    
+    <string name="verse_download_nothing_new">ახალი ჩამოსატვირთი არაფერია.</string>
+    <string name="verse_sources_extensions_off">თქვენი დაინსტალირებული წყაროები გამორთულია. ჩართეთ ისინი ისევ Extensions-ში.</string>
+    <string name="verse_sources_only_local">ჯერჯერობით მხოლოდ თქვენი ლოკალური ფაილებია.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">თქვენი შინაარსის პარამეტრი მალავს ამ წყაროს. შეცვალეთ იგი, რომ აქ მისი სათაურები იხილოთ.</string>
+    <string name="verse_discover_trending_tier_hidden">თქვენი შინაარსის პარამეტრი მალავს პოპულარულ სათაურებს. შეცვალეთ იგი, რომ ისინი აქ იხილოთ.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">დასრულდა. დაინსტალირდა %1$d წყარო. %2$d გამოტოვებულია თქვენი შინაარსის პარამეტრის გამო.</string>
+    <string name="verse_download_done_skipped_failures">%2$d გამოტოვებულია თქვენი შინაარსის პარამეტრის გამო. დაინსტალირდა %1$d, ვერ დაინსტალირდა %3$d. სცადეთ ხელახლა ქვემოთ.</string>
+    <string name="verse_download_stopped_skipped">გაჩერდა. დაინსტალირდა %1$d წყარო. %2$d გამოტოვებულია თქვენი შინაარსის პარამეტრის გამო.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">ამჟამად %1$s პოპულარული სათაურები არ არის.</string>
+    <string name="verse_search_locals_only_tier_hidden">ამჟამად მხოლოდ თქვენი ლოკალური ფაილების ძებნაა შესაძლებელი. თქვენი სხვა წყაროები კონტენტის პარამეტრით არის დამალული.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">თქვენი შინაარსის პარამეტრი ამ სათაურს მალავს. შეცვალეთ იგი, რათა აქ მასზე მეტი ნახოთ.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">აღდგენა გაუქმდა დასრულებამდე.</string>
+    <string name="verse_restore_foreign_running">აღდგენა უკვე მიმდინარეობს. როცა დასრულდება, ამ ფაილის აღდგენას შეძლებთ.</string>
+    <string name="verse_library_tier_hidden_count">%1$d სათაური დამალულია თქვენი შინაარსის პარამეტრით</string>
+    <string name="verse_library_tier_hidden_one">1 სათაური დამალულია თქვენი შინაარსის პარამეტრით</string>
+    <string name="verse_library_list_hidden_search">ამ სიაში დამთხვევა არ არის. თქვენი დამთხვევები სხვა სიებშია.</string>
+    <string name="verse_library_list_hidden_filter">თქვენი ტიპის ფილტრი მალავს ამ სიას.</string>
+    <string name="verse_library_search_type_hidden">თქვენი ტიპის ფილტრი მალავს თქვენს დამთხვევებს.</string>
+    <string name="verse_library_see_your_titles">ნახეთ თქვენი სათაურები</string>
+    <string name="verse_tier_auth_failed">ეს ვერ მოხერხდა. თქვენი შინაარსის პარამეტრი არ შეცვლილა.</string>
+    <string name="verse_profile_avatar_too_large">ეს სურათი ძალიან დიდია. აირჩიეთ უფრო პატარა.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">მეტი პარამეტრი %1$s-სთვის</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">თქვენს ნაჩვენებ სიებში დამთხვევა არ არის. თქვენი დამთხვევები თქვენს დამალულ სიებშია.</string>
+    <string name="verse_library_type_hidden_lists">თქვენს ნაჩვენებ სიებში ამ ტიპის სათაურები არ არის. თქვენი სათაურები თქვენს დამალულ სიებშია.</string>
+    <string name="verse_library_titles_hidden_lists">თქვენი სათაურები თქვენს დამალულ სიებშია.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">დამალული სათაური</string>
+    <string name="verse_list_add_check_failed">ამ სათაურის შემოწმება ახლა ვერ მოხერხდა. სცადეთ ხელახლა ცოტა ხანში.</string>
+    <string name="verse_downloads_delete_still_working">ჩამოტვირთვები ჯერ კიდევ იშლება. ამას შეიძლება გარკვეული დრო დასჭირდეს.</string>
+    <string name="verse_downloads_deleting_hide">დამალვა</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">თქვენი ლოკალური ფაილებისთვის \"%1$s\" შედეგები არ არის. მეტის საძიებლად დაამატეთ წყაროები.</string>
+    <string name="verse_work_tier_unchecked">ეს სათაური ჯერ ვერ შემოწმდა, ამიტომ ამჟამად დამალული რჩება. სცადეთ ხელახლა ან შეცვალეთ კონტენტის პარამეტრი მის სანახავად.</string>
+    <string name="verse_list_add_hidden_by_tier">ეს სათაური თქვენი კონტენტის პარამეტრით არის დამალული, ამიტომ არ დაემატა.</string>
+    <string name="verse_download_run_error">რაღაც არასწორად წავიდა, ამიტომ ჩამოტვირთვა ადრე შეწყდა. დაინსტალირდა %1$d წყარო. სცადეთ ხელახლა ქვემოთ.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">ამჟამად მხოლოდ თქვენი ლოკალური ფაილების ძებნაა შესაძლებელი. თქვენი წყაროები გამორთულია.</string>
+    <string name="verse_search_locals_only_language_hidden">ამჟამად მხოლოდ თქვენი ლოკალური ფაილების ძებნაა შესაძლებელი. თქვენი ენის პარამეტრი მალავს თქვენს წყაროებს.</string>
+    <string name="verse_work_tier_checking">ამ სათაურის შემოწმება…</string>
+    <string name="verse_work_tier_unchecked_no_match">ეს სათაური ჯერ ვერ შემოწმდა, ამიტომ ამჟამად დამალული რჩება. იპოვეთ სწორი სათაური მის შესამოწმებლად ან შეცვალეთ კონტენტის პარამეტრი მის სანახავად.</string>
+    <string name="verse_profile_list_more_title_one">კიდევ 1 სათაური</string>
+    <string name="verse_profile_list_more_titles">კიდევ %1$d სათაური</string>
+    <string name="verse_language_results_count">ენები: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">თქვენი შინაარსის პარამეტრი ვერ აღდგა, ამიტომ ის ისე რჩება, როგორც იყო. ყველაფერი დანარჩენი დაბრუნდა.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 სათაურის შემოწმება…</string>
+    <string name="verse_profile_list_checking_count">%1$d სათაურის შემოწმება…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">შეფასებების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ თავიდან.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">ნაპოვნია %1$s-ში — გახსენით ქვემოთ მოცემული შედეგებიდან</string>
+
+    <!-- Verse -->
+    <string name="not_selected">არ არის არჩეული</string>
+    <string name="selected">არჩეულია</string>
 </resources>

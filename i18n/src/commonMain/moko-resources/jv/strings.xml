@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="update_check_notification_download_in_progress">Ndonlot…</string>
     <string name="update_check_confirm">Donlot</string>
@@ -311,21 +311,15 @@
     <string name="label_data_storage">Data lan penyimpanan</string>
     <string name="label_upcoming">Bakal muncul</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Tampilake sumber anime NSFW</string>
-    <string name="pref_manga_content_tier">Tingkat isi manga</string>
-    <string name="pref_manga_content_tier_safe_only">Mung aman</string>
-    <string name="pref_manga_content_tier_safe_mixed">Aman + campuran</string>
+    
+    <string name="pref_manga_content_tier">Tingkat konten</string>
+    <string name="pref_manga_content_tier_safe_only">Ndelikake 18+</string>
     <string name="pref_manga_content_tier_all">Kabeh, kalebu NSFW (18+)</string>
     <string name="unified_search_title">Panggolekan manunggal</string>
     <string name="unified_search_hint">Goleki kabeh sumber sampeyan…</string>
     <string name="unified_search_tab_all">Kabeh</string>
-    <string name="unified_search_tab_arabic">Sumber Arab</string>
-    <string name="unified_search_tab_english">Sumber Inggris</string>
     <string name="unified_search_show_more">Tampilake luwih akeh</string>
     <string name="unified_search_exact_match">Cocok persis</string>
-    <string name="unified_search_source_error">Sumber iki ora bisa digoleki</string>
-    <string name="unified_search_no_sources">Durung ana sumber sing dipasang</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -346,10 +340,7 @@
     <string name="work_relation_summary">Ringkesan</string>
     <string name="work_relation_other">Gegayutan</string>
     <string name="verse_profile">Profil</string>
-    <string name="verse_profile_signed_out_title">Profil Verse sampeyan</string>
-    <string name="verse_profile_signed_out_summary">Mlebu kanggo nyelarasake perpustakaan lan kemajuan maca sampeyan antarane piranti, menehi rating karya, nggawe dhaptar umum, lan ngetutake pamaca liyane. Aplikasi tetep bisa digunakake kanthi lengkap tanpa akun.</string>
     <string name="verse_sign_in_google">Mlebu nganggo Google</string>
-    <string name="verse_sign_in_coming_soon">Mlebu bakal teka</string>
     <string name="verse_sign_out">Metu</string>
     <string name="verse_delete_account">Busak akun</string>
     <string name="verse_delete_account_confirm">Busak akun Verse sampeyan lan kabeh data sing diselaraskan? Iki ora bisa dibalekake. Perpustakaan lokal sampeyan ing piranti iki tetep ora diganggu.</string>
@@ -362,16 +353,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Sunting profil</string>
     <string name="verse_change_avatar">Ganti avatar</string>
-    <string name="verse_privacy_note">Panyelarasan nyimpen entri perpustakaan lan kemajuan maca/nonton sampeyan, rating lan dhaptar sampeyan, lan profil sampeyan. Ora ana sing diunggah nalika sampeyan metu. Mbusak akun sampeyan mbusak kabeh saka server.</string>
-    <string name="verse_stats_works">Karya</string>
-    <string name="verse_stats_completed">Rampung</string>
     <string name="verse_followers">Pengikut</string>
     <string name="verse_following">Ngetutake</string>
     <string name="verse_follow">Tutake</string>
     <string name="verse_unfollow">Mandheg ngetutake</string>
-    <string name="verse_find_people">Goleki wong</string>
-    <string name="verse_username_search_hint">Goleki miturut jeneng pangguna</string>
-    <string name="verse_user_not_found">Pangguna ora ditemokake</string>
     <string name="verse_my_lists">Dhaptarku</string>
     <string name="verse_no_lists_yet">Durung ana dhaptar</string>
     <string name="verse_create_list">Gawe dhaptar</string>
@@ -381,8 +366,6 @@
     <string name="verse_add_to_list">Tambahake menyang dhaptar</string>
     <string name="verse_added_to_list">Ditambahake menyang dhaptar</string>
     <string name="verse_ratings">Rating</string>
-    <string name="verse_rate_this">Wenehi rating karya iki</string>
-    <string name="verse_rating_average">Rata-rata %1$s saka %2$d rating Verse</string>
     <string name="verse_rating_anilist">Rata-rata AniList %s</string>
     <string name="verse_reaction_love">Seneng banget</string>
     <string name="verse_reaction_like">Seneng</string>
@@ -396,37 +379,16 @@
     <string name="verse_sync_failed">Panyelarasan gagal, bakal dicoba maneh</string>
     <string name="verse_generic_error">Ana sing salah. Mangga coba maneh.</string>
     <string name="communityStores.title">Toko komunitas</string>
-    <string name="communityStores.settingsSubtitle">Repositori pihak katelu opsional sing sampeyan aktifake dhewe</string>
-    <string name="communityStores.intro">Verse mung dikirim karo toko sing aman lan legal sing diaktifake. Toko komunitas ing ngisor iki yaiku repositori pihak katelu: ora ana sing ditambahake nganti sampeyan nutul Aktifake, lan Verse ora dadi host utawa nyengkuyung isine.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
-    <string name="communityStores.enableAll">Aktifake kabeh</string>
-    <string name="communityStores.enable">Aktifake</string>
-    <string name="communityStores.enabled">Diaktifake</string>
     <string name="communityStores.languages">Basa: %1$s</string>
     <string name="communityStores.arabicVerified">Sumber Arab kalebu</string>
     <string name="communityStores.origin">Asal: %1$s</string>
     <string name="communityStores.fingerprint">Kunci tandha tangan: %1$s</string>
-    <string name="communityStores.tierSafe">Aman</string>
-    <string name="communityStores.tierMixed">Campuran</string>
-    <string name="communityStores.tierMixed18">Campuran +18</string>
     <string name="communityStores.thirdPartyWarning">Repositori pihak katelu, ditambahake miturut pilihan sampeyan. Verse ora dadi host utawa nyengkuyung isine.</string>
     <string name="communityStores.selfHostedNote">Dihost dhewe: iki nyambung menyang server lan perpustakaan sing sampeyan lakokake dhewe. Ora ana katalog umum.</string>
     <string name="communityStores.upgradeNote">Toko iki nggunakake format toko modern. Ekstensi-ne dipasang lan mlaku langsung.</string>
     <string name="communityStores.openMangaRepos">Bukak toko ekstensi manga</string>
-    <string name="communityStores.enableAllDialogTitle">Aktifake kabeh toko komunitas?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Iki nambahake saben toko komunitas anime ing ngisor iki minangka repositori pihak katelu, miturut pilihan sampeyan dhewe.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Iki nambahake saben toko komunitas manga ing ngisor iki minangka repositori pihak katelu, miturut pilihan sampeyan dhewe.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Sumber diwasa (+18) tetep didhelikake kajaba sampeyan nguripake preferensi sumber NSFW ing setelan Jelajah.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse ora tanggung jawab kanggo isi, kasedhiyan, utawa keamanan pihak katelu. Sampeyan bisa mbusak toko apa wae kapan wae.</string>
-    <string name="communityStores.enableAllConfirm">Aktifake kabeh</string>
-    <string name="communityStores.summaryTitle">Toko komunitas</string>
-    <string name="communityStores.summarySuccess">%1$s — diaktifake</string>
-    <string name="communityStores.summaryFailed">%1$s — ora bisa ditambahake</string>
-    <string name="communityStores.errorNetwork">Ora bisa ditambahake: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Ora bisa ditambahake: repositori ora bisa diverifikasi.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Ora bisa ditambahake: repositori liya wis nggunakake kunci tandha tangan iki.</string>
-    <string name="communityStores.errorNeedsUpgrade">Ora bisa ditambahake: toko iki ora bisa diverifikasi.</string>
     <string name="communityStores.descGeneric">Repositori ekstensi pihak katelu.</string>
     <string name="communityStores.descYuzonoAnime">Katalog anime paling gedhe, kanthi jangkoan sumber Arab paling kuwat ditambah sumber Inggris lan global.</string>
     <string name="communityStores.descSecozzi">Nonton saka perpustakaan Jellyfin, Stremio, utawa Torbox sampeyan dhewe. Diaktifake kanthi gawan amarga mung nyedhiyakake media sing sampeyan host dhewe.</string>
@@ -445,91 +407,39 @@
     <string name="verse_update_now">Anyari saiki</string>
     <string name="verse_update_later">Mengko</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Babagan Verse</string>
-    <string name="about_verse_disclaimer">Verse iku pamaca lan pamuter kanggo sumber sing sampeyan tambahake dhewe. Verse ora nyediakake, nyimpen, utawa nyebarake media apa wae — perpustakaan sampeyan, sumber sampeyan.</string>
     <string name="browse_clear_filters">Busak panyaring</string>
-    <string name="browse_empty_results_hint">Ora ana ing kene sing cocog karo panyaring sampeyan. Busak, utawa goleki ing kabeh sumber sampeyan.</string>
-    <string name="browse_from_source">saka %1$s</string>
     <string name="browse_genre_all">Kabeh genre</string>
-    <string name="browse_listing_latest">Paling anyar</string>
     <string name="browse_listing_popular">Populer</string>
-    <string name="browse_no_sources_message">Verse maca saka sumber sing sampeyan tambahake. Tambahake sumber pisanan sampeyan kanggo miwiti njelajah.</string>
-    <string name="browse_no_sources_title">Durung ana sumber</string>
-    <string name="browse_results_count">%1$s asil</string>
-    <string name="browse_search_all_sources">Goleki kabeh sumber</string>
-    <string name="browse_source_error_title">Sumber iki ora bisa dimuat</string>
     <string name="ext_add_store_and_trust">Tambah toko &amp; percaya</string>
     <string name="ext_add_store_named_and_trust">Tambah %1$s &amp; percaya</string>
     <string name="ext_counts_available">%1$s kasedhiya</string>
     <string name="ext_counts_hidden_content">%1$s didhelikake dening panyaring konten</string>
     <string name="ext_counts_hidden_language">%1$s didhelikake dening basa</string>
     <string name="ext_no_stores_message">Durung ana toko ekstensi sing ditambahake, dadi ora ana sing bisa dipasang. Tambahake toko kanggo ndeleng ekstensi.</string>
-    <string name="home_because_section">Amarga sampeyan maca</string>
-    <string name="home_because_subtitle">Rekomendasi saka metadata AniList, adhedhasar perpustakaan sampeyan</string>
     <string name="home_because_title">Amarga sampeyan maca %1$s</string>
-    <string name="home_browse_all">Jelajahi kabeh sumber sampeyan</string>
     <string name="home_continue_title">Terusake</string>
-    <string name="home_customize">Sesuaikake Beranda</string>
     <string name="home_empty_add_sources">Tambah sumber</string>
-    <string name="home_empty_browse">Jelajahi</string>
-    <string name="home_empty_message">Verse nampilake perpustakaan lan sumber sampeyan ing kene. Tambahake sumber kanggo miwiti maca lan nonton.</string>
     <string name="home_empty_title">Verse sampeyan kosong</string>
     <string name="home_hero_continue">Terusake</string>
     <string name="home_hero_details">Detail</string>
-    <string name="home_hero_read">Waca</string>
-    <string name="home_new_chapters_subtitle">Saka perpustakaan sampeyan, ing 7 dina pungkasan</string>
     <string name="home_new_chapters_title">Bab &amp; episode anyar</string>
     <string name="home_popular_on_source">Populer ing %1$s</string>
-    <string name="home_popular_section">Populer ing sumber sampeyan</string>
-    <string name="home_popular_source_note">Langsung saka sumber sampeyan — Verse ora nyediakake apa-apa</string>
-    <string name="home_search_hint">Goleki sumber sampeyan</string>
-    <string name="home_section_hidden">Didhelikake</string>
-    <string name="home_section_hide">Dhelikake</string>
-    <string name="home_section_pin">Sematake menyang ndhuwur</string>
-    <string name="home_section_pinned">Disematake</string>
-    <string name="home_section_visible">Ditampilake</string>
     <string name="home_see_all">Deleng kabeh</string>
-    <string name="home_setup_choose">Pilih toko</string>
-    <string name="home_setup_enable_anime">Aktifake kabeh toko anime</string>
-    <string name="home_setup_enable_manga">Aktifake kabeh toko manga</string>
-    <string name="home_setup_message">Verse ora nyediakake apa-apa — Verse maca lan muter saka sumber sing sampeyan tambahake. Aktifake toko komunitas kanggo ngisi rak sampeyan, utawa pilih dhewe.</string>
-    <string name="home_setup_title">Tambahake sumber sampeyan</string>
-    <string name="home_tier_chip">Konten: %1$s</string>
-    <string name="home_tier_dialog_message">Verse mung nampilake ekstensi sing cocog karo tingkat konten sampeyan. Ngudhunake langsung ditrapake; ngunggahake njaluk konfirmasi ing setelan Jelajahi.</string>
-    <string name="home_top_ten_title">10 Paling dhuwur dina iki</string>
-    <string name="home_trending_source_note">Info tren saka metadata AniList — ketuk kanggo nemokake ing sumber sampeyan</string>
     <string name="home_trending_title">Lagi tren saiki</string>
     <string name="label_home">Beranda</string>
-    <string name="library_category_empty">Durung ana apa-apa ing kategori iki. Tambahake judhul saka Jelajahi utawa Beranda.</string>
-    <string name="library_empty_browse_sources">Tambah sumber</string>
-    <string name="library_empty_discover">Temokake</string>
-    <string name="library_empty_message">Judhul sing sampeyan simpen saka sumber sampeyan bakal ana ing kene — manga, manhwa, lan anime bebarengan.</string>
-    <string name="library_empty_title">Perpustakaan sampeyan kosong</string>
     <string name="library_filter_all">Kabeh</string>
-    <string name="library_progress_count">%1$s saka %2$s</string>
-    <string name="library_remove_confirmation">Busak judhul sing dipilih saka perpustakaan sampeyan? Riwayat wacan sampeyan tetep ana.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Munggah</string>
     <string name="sort_direction_descending">Mudhun</string>
     <string name="sources_add_extensions">Tambah ekstensi</string>
     <string name="sources_anime_extensions">Ekstensi anime</string>
-    <string name="sources_anime_stores">Toko ekstensi anime</string>
-    <string name="sources_community_stores_subtitle">Toko pihak katelu opsional sing sampeyan aktifake dhewe</string>
     <string name="sources_disable_source">Pateni sumber</string>
-    <string name="sources_intro">Verse ora nyediakake apa-apa — kabeh ing kene asale saka sumber sing sampeyan tambahake. Pasang ekstensi, banjur waca lan nonton saka kono ing Jelajahi.</string>
-    <string name="sources_manage_stores_subtitle">Repositori panggonan ekstensi sampeyan dipasang</string>
     <string name="sources_manga_extensions">Ekstensi manga &amp; manhwa</string>
-    <string name="sources_manga_stores">Toko ekstensi manga</string>
-    <string name="sources_more_subtitle">Sumber, ekstensi, lan toko sampeyan</string>
-    <string name="sources_my_sources">Sumberku</string>
     <string name="sources_none_installed">Durung ana sumber sing dipasang. Tambahake ekstensi ing ngisor lan sumbere bakal langsung katon ing kene.</string>
     <string name="sources_open_source">Bukak sumber</string>
     <string name="sources_search_hint">Goleki sumber sampeyan</string>
-    <string name="sources_stores">Toko</string>
-    <string name="sources_tier_subtitle">Ngontrol ekstensi endi sing ditampilake</string>
-    <string name="sources_title">Sumber &amp; ekstensi</string>
-    <string name="sources_untrusted_count">%1$s ora dipercaya</string>
     <string name="sources_updates_count">%1$s nganyari</string>
     <string name="store_fetch_failed_title">Sawetara toko ora bisa digayuh</string>
     <string name="store_match_banner_message">Ekstensi iki ditandatangani dening toko sing durung sampeyan tambahake. Tambahake toko kasebut lan ekstensi iki dadi dipercaya.</string>
@@ -542,6 +452,577 @@
     <string name="updates_filter_yesterday">Wingine</string>
     <string name="work_find_in_sources">Temokake ing sumber sampeyan</string>
     <string name="work_franchise_order">Urutan nonton / maca</string>
-    <string name="work_metadata_source_note">Detail lan info gambar saka metadata AniList. Verse ora nyediakake apa-apa — maca lan nonton kedadeyan ing sumber sampeyan.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Ora bisa mbukak Beranda. Priksa sambunganmu lan coba maneh.</string>
+    <string name="verse_home_featured_page">Unggulan %1$d saka %2$d</string>
+
+    
+    <string name="verse_discover_title">Temokake</string>
+    <string name="verse_discover_trending">Trending saiki</string>
+    <string name="verse_discover_no_sources">Tambah sumber kanggo miwiti maca lan nonton.</string>
+    <string name="verse_discover_no_results">Ora ana sing cocog karo filter sampeyan.</string>
+    <string name="verse_discover_search_prompt">Golek anime, manga lan manhwa ing sumber sampeyan.</string>
+    <string name="verse_discover_no_match">Ora ana asil kanggo \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Tambah sumber dhisik, banjur goleki ing kene.</string>
+    <string name="verse_discover_clear_search">Busak panelusuran</string>
+    <string name="verse_discover_trending_error">Trending ora bisa dimuat saiki.</string>
+
+    
+    <string name="verse_work_about">Babagan</string>
+    <string name="verse_work_read_more">Waca liyane</string>
+    <string name="verse_work_read_less">Waca sithik</string>
+    <string name="verse_work_no_description">Durung ana katrangan.</string>
+    <string name="verse_work_details">Rincian</string>
+    <string name="verse_work_more">Liyane</string>
+    <string name="verse_work_load_error">Rincian tambahan kanggo judhul iki ora bisa dimuat.</string>
+    <string name="verse_work_start_reading">Miwiti maca</string>
+    <string name="verse_work_continue_reading">Terusake · Bab %1$s</string>
+    <string name="verse_work_read_from_start">Waca wiwit wiwitan</string>
+    <string name="verse_work_start_watching">Miwiti nonton</string>
+    <string name="verse_work_continue_watching">Terusake · Episode %1$s</string>
+    <string name="verse_work_continue_watching_plain">Terus nonton</string>
+    <string name="verse_work_watch_from_start">Nonton wiwit wiwitan</string>
+    <string name="verse_work_tracking">Pelacakan</string>
+    <string name="verse_work_copy_link">Salin pranala</string>
+    <string name="verse_work_source_settings">Setelan sumber</string>
+    <string name="verse_work_sort_newest">Paling anyar dhisik</string>
+    <string name="verse_work_sort_oldest">Paling lawas dhisik</string>
+    <string name="verse_work_no_chapters">Durung ana bab.</string>
+    <string name="verse_work_no_episodes">Durung ana episode.</string>
+    <string name="verse_work_no_seasons">Durung ana musim.</string>
+    <string name="verse_work_read_state">Wis diwaca</string>
+    <string name="verse_work_watched_state">Wis ditonton</string>
+    <string name="verse_work_next">Sabanjure</string>
+    <string name="verse_work_downloaded">Wis diundhuh</string>
+    <string name="verse_work_downloading">Ngundhuh</string>
+    <string name="verse_work_sign_in">Mlebu</string>
+    <string name="verse_work_sign_in_prompt">Mlebu kanggo menehi rating judhul iki lan nyimpen ing dhaptar sampeyan.</string>
+    <string name="verse_work_your_rating">Rating sampeyan</string>
+    <string name="verse_work_your_reaction">Reaksi sampeyan</string>
+    <string name="verse_work_be_first">Dadia sing pertama menehi rating judhul iki.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d rating</string>
+    <string name="verse_work_average_rating">Rating rata-rata</string>
+    <string name="verse_work_find_hint">Goleki judhul iki ing sumber sampeyan.</string>
+    <string name="verse_work_also_known_as">Dikenal uga minangka</string>
+    <string name="verse_work_format">Format</string>
+    <string name="verse_work_year">Taun</string>
+    <string name="verse_work_next_update">Nganyari sabanjure</string>
+    <string name="verse_work_related_on_source">Gegayutan ing sumber iki</string>
+    <string name="verse_work_type">Jinis</string>
+    <string name="verse_work_source">Sumber</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Durung ana apa-apa ing dhaptar iki.</string>
+    <string name="verse_library_category_main">Utama</string>
+    <string name="verse_library_clear_search">Busak panelusuran</string>
+    <string name="verse_library_discover_titles">Temokake judhul</string>
+    <string name="verse_library_done">Rampung</string>
+    <string name="verse_library_empty_sentence">Judhul sing sampeyan simpen bakal manggon ing kene.</string>
+    <string name="verse_library_more_options">Pilihan liyane</string>
+    <string name="verse_library_no_results_sentence">Ora ana sing cocog karo panelusuran sampeyan.</string>
+    <string name="verse_library_random_title">Bukak judhul acak</string>
+    <string name="verse_library_remove">Busak</string>
+    <string name="verse_library_search_hint">Goleki ing perpustakaan sampeyan</string>
+    <string name="verse_library_selected_count">%1$s dipilih</string>
+    <string name="verse_profile_about_anilist_credit">Rincian judhul lan informasi karya seni asale saka AniList.</string>
+    <string name="verse_profile_account">Akun</string>
+    <string name="verse_profile_following_empty">Nalika sampeyan ngetutake para pamaca, dheweke bakal katon ing kene.</string>
+    <string name="verse_profile_following_title">Wong sing sampeyan tutake</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Data sampeyan</string>
+    <string name="verse_profile_group_your_app">Aplikasi sampeyan</string>
+    <string name="verse_profile_no_followers_sentence">Durung ana pengikut.</string>
+    <string name="verse_profile_no_following_sentence">Sampeyan durung ngetutake sapa wae.</string>
+    <string name="verse_profile_no_lists_sentence">Sampeyan durung duwe dhaptar.</string>
+    <string name="verse_profile_replay_tour">Putar maneh tur</string>
+    <string name="verse_profile_retry">Coba maneh</string>
+    <string name="verse_profile_sign_in_sentence">Mlebua kanggo nyinkronake perpustakaan lan ngetutake para pamaca.</string>
+    <string name="verse_profile_sources">Sumber</string>
+    <string name="verse_profile_stats_chapters">Bab sing diwaca</string>
+    <string name="verse_profile_stats_episodes">Episode sing ditonton</string>
+    <string name="verse_profile_stats_titles">Judhul sing ditutake</string>
+    <string name="verse_profile_updates">Pembaruan</string>
+    <string name="verse_profile_user_not_found_sentence">Kita ora bisa nemokake pamaca iki.</string>
+    <string name="verse_profile_group_help">Pitulung lan babagan</string>
+    <string name="verse_profile_advanced">Lanjutan</string>
+    <string name="verse_profile_advanced_subtitle">Pamaca, pamuter lan liyane</string>
+    <string name="verse_profile_content_tier_message">Ndelikake 18+ ndelikake judhul 18+ lan sumber diwasa. Sumber campuran tetep katon. Nampilake kabeh njaluk konfirmasi piranti sampeyan.</string>
+
+    
+    <string name="verse_first_run_title">Pilih basa panjenengan</string>
+    <string name="verse_first_run_subtitle">Panjenengan bisa ngganti mengko ing Setelan.</string>
+    <string name="verse_first_run_continue">Terusake</string>
+    <string name="verse_tour_home">Iki omah panjenengan. Judhul anyar lan populer katon ing kene.</string>
+    <string name="verse_tour_browse">Golek anime, manga, lan manhwa ing kene.</string>
+    <string name="verse_tour_library">Kabeh sing panjenengan tindakake ana ing kene.</string>
+    <string name="verse_tour_done_title">Panjenengan wis siyap!</string>
+    <string name="verse_tour_done">Seneng-seneng ing Verse. Miwiti kanthi ngundhuh sumber panjenengan.</string>
+    <string name="verse_tour_next">Sabanjure</string>
+    <string name="verse_tour_skip">Lewati tur</string>
+    <string name="verse_tour_finish">Jupuk sumber</string>
+    <string name="verse_download_all_sources">Undhuh kabeh sumber</string>
+    <string name="verse_download_all_subtitle">Nambahake sumber kanthi siji tutulan. Sampeyan uga bisa milih duweke dhewe ing ngisor.</string>
+    <string name="verse_downloading_sources">Ngundhuh sumber…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Rampung. %1$d sumber wis dipasang.</string>
+    <string name="verse_download_done_failures">%1$d wis dipasang, %2$d ora bisa dipasang. Coba maneh ing ngisor.</string>
+    <string name="verse_source_install">Pasang</string>
+    <string name="verse_source_installing">Masang…</string>
+    <string name="verse_source_installed">Wis dipasang</string>
+    <string name="verse_details">Rincian</string>
+    <string name="verse_hide_details">Ndhelikake rincian</string>
+    <string name="verse_stores_intro_short">Pilih toko kanggo nambahake sumbere.</string>
+    <string name="verse_store_short_yuzono">Anime nganggo basa Arab, Inggris, lan liyane</string>
+    <string name="verse_store_short_secozzi">Perpustakaan Jellyfin utawa Stremio panjenengan dhewe</string>
+    <string name="verse_store_short_salmanbappi">Sumber anime ing akeh basa</string>
+    <string name="verse_store_short_project_nox">Sumber anime liyane</string>
+    <string name="verse_store_short_amrkmn">Salinan cadangan Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga lan manhwa ing akeh basa</string>
+    <string name="verse_store_short_bilalmesk">Manga lan manhwa nganggo basa Arab lan Inggris</string>
+    <string name="verse_store_short_kavita">Server Kavita panjenengan dhewe</string>
+    <string name="verse_store_short_mhrepo">Sumber manga ing akeh basa</string>
+    <string name="verse_store_short_nyora">Sumber manga liyane</string>
+    <string name="verse_store_short_generic">Sumber kanggo perpustakaan panjenengan</string>
+    <string name="verse_sources_all_installed">Kabeh sumber wis dipasang.</string>
+    <string name="verse_store_install_failed">Ora bisa dipasang. Tutuk kanggo nyoba maneh.</string>
+    <string name="verse_sources_title">Sumber</string>
+    <string name="verse_sources_preparing">Nyiapake…</string>
+    <string name="verse_sources_choose_extensions">Pilih ekstensi</string>
+    <string name="verse_sources_installed_count">%1$d saka %2$d wis diinstal</string>
+    <string name="verse_sources_load_failed">Sumber ora bisa dimuat. Priksa sambungan sampeyan lan coba maneh.</string>
+    <string name="verse_tour_start_reading">Mulai maca</string>
+    <string name="verse_tour_step_progress">%1$d saka %2$d</string>
+    <string name="verse_guide_title">Miwiwiti</string>
+    <string name="verse_guide_subtitle">Sawetara langkah opsional. Sampeyan bisa ngowahi kabeh mengko ing Setelan.</string>
+
+    
+    <string name="verse_home_empty_message">Tambahna sumber lan critamu bakal katon ing kene.</string>
+    <string name="verse_home_progress_chapters">%1$s saka %2$s bab</string>
+    <string name="verse_home_progress_episodes">%1$s saka %2$s episode</string>
+    <string name="verse_discover_sources">Sumber</string>
+    <string name="verse_discover_no_genre_in_source">Durung ana judhul %1$s ing %2$s.</string>
+    <string name="verse_discover_section_empty">Durung ana apa-apa ing kene.</string>
+    <string name="verse_discover_nothing_loaded">Ora ana sing bisa dimuat saiki.</string>
+    <string name="verse_discover_offline_banner">Ora ana sing dimuat. Priksa sambungan sampeyan lan coba maneh.</string>
+    <string name="verse_discover_see_all_trending">Deleng kabeh sing trending</string>
+    <string name="verse_discover_show_less">Tampilake luwih sithik</string>
+    <string name="verse_discover_more_sources">Sumber liyane</string>
+    <string name="verse_discover_sources_off">Sumber sampeyan mati. Uripake siji kanggo ndeleng judhule ing kene.</string>
+    <string name="verse_discover_open_sources">Bukak sumber</string>
+    <string name="verse_discover_source_load_error">%1$s ora bisa dimuat saiki.</string>
+    <string name="verse_discover_search_unreachable">Panelusuran ora bisa nggayuh sumber sampeyan.</string>
+    <string name="verse_discover_search_empty_sources">Ora ana asil ing %1$d sumber liyane.</string>
+    <string name="verse_discover_found_in">Ditemokake ing %1$s — mbukak…</string>
+    <string name="verse_discover_popular_searches">Panelusuran populer</string>
+    <string name="verse_discover_catalogue_error">Sumber iki ora bisa dimuat saiki.</string>
+    <string name="verse_discover_catalogue_empty">Durung ana apa-apa ing kene.</string>
+    <string name="verse_discover_in_library">Ing perpustakaan</string>
+    <string name="verse_discover_search_sources_off">Sumber sampeyan mati. Uripake siji, banjur goleki ing kene.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Entukna sumber sampeyan</string>
+    <string name="verse_download_all_subtitle_count">Nambahake %1$d sumber saka %2$d toko. Sampeyan uga bisa milih duweke sampeyan ing ngisor.</string>
+    <string name="verse_sources_adding_stores">Nambahake toko… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Ora ana ing kene sing cocog karo setelan konten sampeyan.</string>
+    <string name="verse_store_change_content_setting">Ganti setelan konten</string>
+    <string name="verse_store_load_failed">Toko iki ora bisa dimuat.</string>
+    <string name="verse_store_loading">Ngemot sumber…</string>
+    <string name="verse_store_set_up">Siapake</string>
+    <string name="verse_store_self_hosted_hint">Bukak saka Sumber sampeyan ing ndhuwur kanggo nglebokake alamat server sampeyan.</string>
+    <string name="verse_stores_self_hosted_title">Server sampeyan dhewe</string>
+    <string name="verse_stores_self_hosted_intro">Iki nyambung menyang server sing sampeyan lakokake dhewe. Iki dudu bagean saka Undhuh kabeh.</string>
+    <string name="verse_store_backup_copy">Salinan cadangan</string>
+    <string name="verse_tier_safe">Aman</string>
+    <string name="verse_tier_mixed">Campuran</string>
+    <string name="verse_tier_some_18plus">Sawetara 18+</string>
+    <string name="verse_store_error_plain">Ora bisa tekan toko iki. Priksa sambungan sampeyan lan coba maneh.</string>
+    <string name="verse_store_error_detail">Rincian kesalahan: %1$s</string>
+    <string name="verse_sources_no_search_results">Ora ana sumber sing cocog karo “%1$s”.</string>
+    <string name="verse_sources_clear_search">Busak panelusuran</string>
+    <string name="verse_sources_untrusted_plain">%1$d ngenteni idin sampeyan</string>
+
+    
+    <string name="verse_work_clear_filters">Busak filter</string>
+    <string name="verse_work_continue_reading_plain">Terusna maca</string>
+    <string name="verse_work_continue_season">Terusna · Musim %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Filter sampeyan ndhelikake kabeh bab.</string>
+    <string name="verse_work_filtered_empty_episodes">Filter sampeyan ndhelikake kabeh episode.</string>
+    <string name="verse_work_filtered_empty_seasons">Filter sampeyan ndhelikake kabeh musim.</string>
+    <string name="verse_work_find_other_sources">Goleki ing sumber liyane</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Novel entheng</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Musik</string>
+    <string name="verse_work_format_novel">Novel</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Critane siji</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Spesial</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV cendhak</string>
+    <string name="verse_work_list_failed">Iki ora bisa ditambahake menyang dhaptar. Coba maneh.</string>
+    <string name="verse_work_list_visibility">Sapa sing bisa ndeleng dhaptar iki?</string>
+    <string name="verse_work_migrate_plain">Pindhah menyang sumber liyane</string>
+    <string name="verse_work_missing_items">%1$d nomer ilang ing dhaptar iki.</string>
+    <string name="verse_work_open_anilist">Bukak ing AniList</string>
+    <string name="verse_work_open_season">Bukak Musim %1$s</string>
+    <string name="verse_work_open_source_page">Bukak kaca sumber</string>
+    <string name="verse_work_rating_failed">Pambiji sampeyan ora bisa disimpen. Coba maneh.</string>
+    <string name="verse_work_ratings_count">%1$d pambiji</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Busak saka perpustakaan</string>
+    <string name="verse_work_role_background">Latar</string>
+    <string name="verse_work_role_main">Utama</string>
+    <string name="verse_work_role_supporting">Panyengkuyung</string>
+    <string name="verse_work_select_hint">Pencet suwe item kanggo milih.</string>
+    <string name="verse_work_showing_of">Nampilake %1$d saka %2$d</string>
+    <string name="verse_work_sort_alpha">Abjad</string>
+    <string name="verse_work_sort_az">A nganti Z</string>
+    <string name="verse_work_sort_date">Miturut tanggal</string>
+    <string name="verse_work_sort_number">Miturut nomer</string>
+    <string name="verse_work_sort_source">Urutan sumber</string>
+    <string name="verse_work_sort_za">Z nganti A</string>
+    <string name="verse_work_update_interval_plain">Interval mriksa nganyari</string>
+    <string name="verse_work_verse_average">Rata-rata Verse</string>
+    <string name="verse_work_view_cover">Deleng sampul</string>
+    <string name="verse_work_you_are_here">Sampeyan ana ing kene</string>
+    <string name="verse_library_action_move">Pindhah</string>
+    <string name="verse_library_action_read">Wis diwaca</string>
+    <string name="verse_library_action_unread">Durung diwaca</string>
+    <string name="verse_library_continue">Terusake</string>
+    <string name="verse_library_error_sentence">Ana sing salah nalika ngemot perpustakaan sampeyan.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Busak %1$s judhul saka perpustakaan sampeyan? Riwayat maca sampeyan tetep ana.</string>
+    <string name="verse_library_remove_confirm_one">Busak 1 judhul saka perpustakaan sampeyan? Riwayat maca sampeyan tetep ana.</string>
+    <string name="verse_library_retry">Coba maneh</string>
+    <string name="verse_library_select_titles">Pilih judhul</string>
+    <string name="verse_library_show_all">Tampilake kabeh</string>
+    <string name="verse_library_type_empty_sentence">Durung ana judhul jinis iki.</string>
+    <string name="verse_profile_advanced_title">Setelan lanjutan</string>
+    <string name="verse_profile_back">Bali</string>
+    <string name="verse_profile_backup_storage">Cadangan lan panyimpenan</string>
+    <string name="verse_profile_copy_debug">Salin info debug</string>
+    <string name="verse_profile_creating_list">Nggawe dhaptar…</string>
+    <string name="verse_profile_deleting_account">Mbusak akun…</string>
+    <string name="verse_profile_downloads_subtitle">Bab lan episode sing disimpen</string>
+    <string name="verse_profile_follow_failed">Ora bisa nganyari tutugan. Coba maneh.</string>
+    <string name="verse_profile_go_to_sign_in">Menyang mlebu</string>
+    <string name="verse_profile_list_empty_sentence">Dhaptar iki kosong.</string>
+    <string name="verse_profile_list_error_sentence">Ana sing salah nalika ngemot dhaptar iki.</string>
+    <string name="verse_profile_load_error_sentence">Ana sing salah nalika ngemot pamaca iki.</string>
+    <string name="verse_profile_not_synced_yet">Durung disinkronake</string>
+    <string name="verse_profile_open_profile">Bukak profil</string>
+    <string name="verse_profile_open_reader">Bukak pamaca nganggo jeneng pangguna</string>
+    <string name="verse_profile_saving">Nyimpen…</string>
+    <string name="verse_profile_sign_out_confirm">Metu saka Verse? Perpustakaan sampeyan ing piranti iki tetep ana.</string>
+    <string name="verse_profile_signing_in">Mlebu…</string>
+    <string name="verse_profile_unnamed_reader">Pamaca Verse</string>
+    <string name="verse_profile_uploading_avatar">Ngunggah foto…</string>
+
+    
+    <string name="verse_tier_lock_needed">Setel kunci layar piranti dhisik kanggo ngunggahake tingkat isi.</string>
+
+    
+    <string name="verse_home_hero_view">Deleng</string>
+    <string name="verse_home_top_ten_trending">Top 10 sing lagi tren</string>
+    <string name="verse_home_search_hint">Goleki crita</string>
+    <string name="verse_home_offline_note">Sampeyan offline. Nuduhake perpustakaan sampeyan.</string>
+
+    
+    <string name="verse_discover_filters">Filter</string>
+    <string name="verse_discover_more_genres">Genre liyane</string>
+    <string name="verse_discover_genres">Genre</string>
+    <string name="verse_discover_website">Situs web</string>
+    <string name="verse_discover_languages">Basa</string>
+    <string name="verse_discover_search_partial">Sawetara sumber ora bisa digayuh. Nampilake sing mangsuli.</string>
+    <string name="verse_discover_search_partial_empty">Sawetara sumber ora bisa digayuh, lan liyane ora nemokake apa-apa kanggo \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Sumber sampeyan</string>
+    <string name="verse_sources_see_stores">Delengen toko ing ngisor</string>
+    <string name="verse_sources_setup_needed">Setelan konten sampeyan ndhelikake kabeh sumber. Owahi supaya entuk sumber.</string>
+    <string name="verse_download_stopped">Mandheg. %1$d sumber wis dipasang.</string>
+    <string name="verse_source_queued">Ing antrian</string>
+    <string name="verse_source_hidden_by_tier">Wis dipasang — didhelikake setelan konten sampeyan</string>
+    <string name="verse_language_no_match">Ora ana basa sing cocog karo “%1$s”.</string>
+    <string name="verse_tour_sources_hint">Tombol iki njupuk sumber sampeyan. Sawise tur, tutul tombol iki — utawa pilih duweke dhewe ing ngisor.</string>
+    <string name="verse_store_search_hint">Goleki ekstensi</string>
+    <string name="verse_store_no_extension_match">Ora ana ekstensi sing cocog karo “%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">Pilih kepriye tampilan Verse. Langsung owah.</string>
+    <string name="verse_theme_system_subtitle">Tututi telpon</string>
+    <string name="verse_theme_light_subtitle">Latar mburi padhang</string>
+    <string name="verse_theme_dark_subtitle">Latar mburi biru peteng</string>
+    <string name="verse_downloads_used">dienggo unduhan</string>
+    <string name="verse_downloads_see_titles">Deleng judhul sing wis diundhuh</string>
+    <string name="verse_downloads_wifi_only">Ngundhuh mung nganggo Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Ngirit data seluler</string>
+    <string name="verse_downloads_location">Panggonan unduhan</string>
+    <string name="verse_downloads_delete_all">Busak kabeh unduhan</string>
+    <string name="verse_downloads_delete_all_subtitle">Kosongake papan ing telpon iki</string>
+    <string name="verse_downloads_delete_confirm">Kabeh bab lan episode sing wis diundhuh bakal dibusak. Perpustakaan sampeyan tetep ana.</string>
+    <string name="verse_downloads_deleted">Unduhan wis dibusak</string>
+    <string name="verse_downloads_delete_failed">Unduhan ora bisa dibusak. Coba maneh.</string>
+    <string name="verse_downloads_deleting">Mbusak unduhan…</string>
+    <string name="verse_copied">Disalin</string>
+    <string name="verse_language_search_hint">Goleki basa</string>
+    <string name="verse_language_clear_search">Busak panelusuran</string>
+    <string name="verse_language_no_results">Ora ana basa sing cocog karo panelusuran sampeyan.</string>
+    <string name="verse_library_filter">Filter</string>
+    <string name="verse_library_select">Pilih</string>
+    <string name="verse_library_selected_hidden">%1$s dipilih lan didhelikake filter</string>
+    <string name="verse_library_undo">Batalake</string>
+    <string name="verse_library_action_failed">Ora kasil. Coba maneh.</string>
+    <string name="verse_library_category_gone">Dhaptar iku wis ora kasedhiya.</string>
+    <string name="verse_library_identifying">Ngenali…</string>
+    <string name="verse_library_identify_failed">Sawetara judhul ora bisa dikenali.</string>
+    <string name="verse_library_lists_title">Dhaptar</string>
+    <string name="verse_library_lists_showing">Nuduhake %1$s saka %2$s dhaptar</string>
+    <string name="verse_library_list_hidden">Didhelikake</string>
+    <string name="verse_library_list_show">Tuduhake</string>
+    <string name="verse_library_new_list_hint">Jeneng dhaptar anyar</string>
+    <string name="verse_library_create_list">Gawe</string>
+    <string name="verse_library_unread_count">%1$s durung diwaca</string>
+    <string name="verse_list_add_titles">Tambah judhul</string>
+    <string name="verse_list_add_failed">Judhul iku ora bisa ditambahake. Coba maneh.</string>
+    <string name="verse_list_not_found">Dhaptar iki wis ora kasedhiya.</string>
+    <string name="verse_list_no_candidates">Judhul sing sampeyan simpen ing perpustakaan bakal katon ing kene.</string>
+    <string name="verse_list_already_added">Wis ana ing dhaptar iki</string>
+    <string name="verse_profile_last_synced">Sinkronisasi pungkasan: %1$s</string>
+    <string name="verse_username_label">Jeneng panganggo</string>
+    <string name="verse_advanced_appearance_subtitle">Kabeh tema warna lan pilihan tampilan</string>
+    <string name="verse_advanced_downloads_subtitle">Kacepetan, format lan unduhan otomatis</string>
+    <string name="verse_advanced_library_subtitle">Ngurutake, kategori lan nganyari</string>
+    <string name="verse_advanced_reader_subtitle">Kaca, arah lan kenyamanan maca</string>
+    <string name="verse_advanced_player_subtitle">Muter, subtitel lan gerakan</string>
+    <string name="verse_advanced_tracking_subtitle">Sambungake layanan pelacakan</string>
+    <string name="verse_advanced_browse_subtitle">Prilaku sumber lan ekstensi</string>
+    <string name="verse_advanced_security_subtitle">Kunci aplikasi lan lindhungi akses</string>
+    <string name="verse_advanced_advanced_subtitle">Pilihan teknis kanggo para ahli</string>
+
+    
+    <string name="verse_work_airing_in">Tayang ing %1$s</string>
+    <string name="verse_work_chapter_fallback">Bab</string>
+    <string name="verse_work_delete_chapters_count">Busak %1$d bab?</string>
+    <string name="verse_work_delete_episodes_count">Busak %1$d episode?</string>
+    <string name="verse_work_episode_fallback">Episode</string>
+    <string name="verse_work_filter_any">Kabeh</string>
+    <string name="verse_work_filter_exclude">Kecualikake</string>
+    <string name="verse_work_filter_include">Klebokake</string>
+    <string name="verse_work_no_extra_info">Ora ana info tambahan kanggo karya iki.</string>
+    <string name="verse_work_ratings_unavailable">Rating ora kasedhiya kanggo judhul iki.</string>
+    <string name="verse_work_scanlator_hidden">Didhelikake</string>
+    <string name="verse_work_scanlator_hidden_chapters">Filter scanlator sampeyan ndhelikake kabeh bab.</string>
+    <string name="verse_work_scanlator_shown">Ditampilake</string>
+    <string name="verse_work_selected_count">%1$d dipilih</string>
+    <string name="verse_work_show_badges">Tampilake lencana</string>
+    <string name="verse_work_show_titles">Tampilake judhul</string>
+    <string name="verse_work_tap_again_remove">Tutul rating sampeyan maneh kanggo mbusak.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 sumber didhelikake dening setelan isi sampeyan</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d sumber didhelikake dening setelan isi sampeyan</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Tuduhna kabeh</string>
+    <string name="verse_work_scanlator_hide_all">Dhelikna kabeh</string>
+
+    
+    <string name="verse_genre_dementia">Demensia</string>
+    <string name="verse_genre_demons">Iblis</string>
+    <string name="verse_genre_game">Dolanan</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Sejarah</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Sihir</string>
+    <string name="verse_genre_martial_arts">Seni bela diri</string>
+    <string name="verse_genre_military">Militer</string>
+    <string name="verse_genre_parody">Parodi</string>
+    <string name="verse_genre_police">Polisi</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Urip sekolah</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Antariksa</string>
+    <string name="verse_genre_super_power">Kekuwatan super</string>
+    <string name="verse_genre_vampire">Vampir</string>
+    <string name="verse_search_genre_by_name">Digoleki miturut jeneng</string>
+    <string name="verse_search_genre_chip">Genre: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Simpen salinan perpustakaan lan setelan sampeyan, utawa balekna siji.</string>
+    <string name="verse_backup_now">Gawe serep saiki</string>
+    <string name="verse_backup_started">Serep diwiwiti</string>
+    <string name="verse_backup_last">Serep pungkasan: %1$s</string>
+    <string name="verse_backup_never">Durung ana serep ing telpon iki.</string>
+    <string name="verse_advanced_data_subtitle">Jadwal serep, cache lan ekspor perpustakaan</string>
+    <string name="verse_downloads_delete_partial">Sawetara unduhan ora bisa dibusak. %1$s isih ana ing telpon sampeyan.</string>
+    <string name="verse_downloads_location_app_folder">Folder app Verse</string>
+    <string name="verse_library_identify_failed_soft">Ora bisa dikenali — tutul kanggo nyoba maneh</string>
+    <string name="verse_profile_sign_in_unavailable">Mlebu durung kasedhiya ing versi iki. Liyane kabeh bisa tanpa akun.</string>
+    <string name="verse_theme_colors_on">Werna Verse urip</string>
+    <string name="verse_theme_colors_off">Werna liyane urip. Pilih Padhang, Peteng utawa Sistem kanggo nggunakake werna Verse.</string>
+    <string name="verse_list_candidates_loading">Ngemot judhul sampeyan…</string>
+    <string name="verse_list_candidates_failed">Judhul sampeyan ora bisa dimuat.</string>
+
+    
+    <string name="verse_sources_all_off">Sumber sampeyan mati. Sampeyan bisa nguripake maneh ing Extensions.</string>
+    <string name="verse_sources_manage_extensions">Ngatur Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Goleki irah-irahan iki</string>
+    <string name="verse_manual_match_explain">Kita ora bisa nyocokake irah-irahan iki kanthi otomatis. Pilih sing bener:</string>
+    <string name="verse_manual_match_none">Ora ana siji-sijia</string>
+    <string name="verse_manual_match_no_results">Kita ora nemokake apa-apa kanggo irah-irahan iki.</string>
+    <string name="verse_manual_match_failed">Ora bisa mbukak cocokan. Priksa sambungan sampeyan lan coba maneh.</string>
+    <string name="verse_manual_match_searching">Nggoleki…</string>
+    <string name="verse_work_scanlators_title">Scanlator</string>
+
+    
+    <string name="verse_manual_match_search_hint">Ketik judhul nganggo basa Inggris utawa romaji</string>
+    <string name="verse_manual_match_search_action">Golek</string>
+
+    
+    <string name="verse_restore_sentence">Iki mbalekake perpustakaan, dhaptar lan setelan sampeyan saka file serepan sing sampeyan pilih. Apa sing ana ing telpon iki saiki bakal diganti karo isi file kasebut.</string>
+    <string name="verse_restore_chosen_file">File sing sampeyan pilih: %1$s</string>
+    <string name="verse_restore_unnamed_file">File serepan</string>
+    <string name="verse_restore_checking">Mriksa file iki…</string>
+    <string name="verse_restore_working">Mulihake serepan sampeyan… Iki bisa butuh wektu. Sampeyan bisa ninggalake layar iki — Verse bakal ngandhani yen wis rampung.</string>
+    <string name="verse_restore_done">Pustaka panjenengan wis bali. Setelan cocog karo berkas, kajaba setelan konten panjenengan, sing ora tau diundhakake dening mulihake.</string>
+    <string name="verse_restore_failed">Pemulihan ora rampung. Priksa perpustakaan sampeyan, banjur coba maneh — utawa pilih file serepan liyane.</string>
+    <string name="verse_restore_invalid_file">File iki ora bisa diwaca minangka serepan Verse. Pilih file serepan sing digawe Verse lan coba maneh.</string>
+    <string name="verse_restore_missing_note">Sawetara bab ing serepan iki butuh sumber utawa akun sing durung siyap ing telpon iki. Sampeyan isih bisa mulihake; bagean kasebut bisa uga ora bisa dibukak nganti sampeyan nambahake.</string>
+    <string name="verse_restore_pick_other">Pilih file liyane</string>
+    <string name="verse_downloads_location_loading">Mriksa…</string>
+    <string name="verse_library_list_will_show">Bakal ditampilake nalika sampeyan nutul Rampung</string>
+    <string name="verse_library_list_keep_hidden">Tetep didhelikake</string>
+    <string name="verse_library_removed_count">Ngilangi %1$d judhul saka perpustakaan sampeyan</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Busak genre</string>
+    <string name="verse_discover_sources_tier_hidden">Setelan konten sampeyan ndhelikake sumber sampeyan. Ganti supaya bisa dideleng ing kene.</string>
+    <string name="verse_discover_change_content_setting">Ganti setelan konten</string>
+    <string name="verse_discover_sources_language_hidden">Setelan basa sampeyan ndhelikake sumber sampeyan. Uripake basa ing Sumber supaya bisa dideleng ing kene.</string>
+
+    
+    <string name="verse_restore_waiting">Pamulihan liya rampung dhisik. Pamulihan sampeyan bakal diwiwiti dhewe. Sampeyan bisa ninggalake layar iki — Verse bakal miwiti kanggo sampeyan.</string>
+    <string name="verse_restore_background">Isih mulihake ing latar mburi. Sampeyan bisa lunga — pustaka sampeyan bakal dianyari nalika rampung.</string>
+    <string name="verse_library_selected_list_a11y">Dhaptar %1$s dipilih. Tutul kanggo nuduhake dhaptar utama sampeyan.</string>
+    <string name="verse_library_titles_in_list">%1$s judhul ing dhaptar iki</string>
+    <string name="verse_library_titles_in_list_one">1 judhul ing dhaptar iki</string>
+    <string name="verse_library_titles_all_lists">%1$s judhul ing kabeh dhaptar</string>
+    <string name="verse_library_titles_all_lists_one">1 judhul ing kabeh dhaptar</string>
+
+    
+    <string name="verse_home_badge_unread">Bab lan episode sing durung diwaca ing sumber sing bisa kokdeleng: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Nyimpen…</string>
+    <string name="verse_manual_match_confirm_failed">Ora bisa nyimpen cocog iki. Priksa sambungan sampeyan lan coba maneh.</string>
+
+    
+    <string name="verse_download_nothing_new">Ora ana sing anyar kanggo diundhuh.</string>
+    <string name="verse_sources_extensions_off">Sumber sing wis diinstal mati. Uripake maneh ing Extensions.</string>
+    <string name="verse_sources_only_local">Nganti saiki mung file lokal sampeyan.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Setelan konten sampeyan ndhelikake sumber iki. Owahi supaya bisa ndeleng judhul-judhulé ing kene.</string>
+    <string name="verse_discover_trending_tier_hidden">Setelan konten sampeyan ndhelikake judhul sing lagi tren. Owahi supaya bisa ndeleng ing kene.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Rampung. %1$d sumber wis dipasang. %2$d dilewati amarga setelan konten sampeyan.</string>
+    <string name="verse_download_done_skipped_failures">%2$d dilewati amarga setelan konten sampeyan. %1$d wis dipasang, %3$d ora bisa dipasang. Coba maneh ing ngisor.</string>
+    <string name="verse_download_stopped_skipped">Mandheg. %1$d sumber wis dipasang. %2$d dilewati amarga setelan konten sampeyan.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Saiki ora ana judhul %1$s sing lagi tren.</string>
+    <string name="verse_search_locals_only_tier_hidden">Saiki mung file lokal sampeyan sing bisa digoleki. Sumber liyane didhelikake dening setelan konten sampeyan.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Setelan konten sampeyan ndhelikake judhul iki. Ganti kanggo ndeleng luwih akeh babagan iki ing kene.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Pamulihan dibatalake sadurunge rampung.</string>
+    <string name="verse_restore_foreign_running">Pamulihan wis mlaku. Yen rampung, sampeyan bisa mulihake berkas iki.</string>
+    <string name="verse_library_tier_hidden_count">%1$d irah-irahan didhelikake dening setelan isi sampeyan</string>
+    <string name="verse_library_tier_hidden_one">1 irah-irahan didhelikake dening setelan isi sampeyan</string>
+    <string name="verse_library_list_hidden_search">Ora ana sing cocog ing dhaptar iki. Sing cocog ana ing dhaptar liyane sampeyan.</string>
+    <string name="verse_library_list_hidden_filter">Filter jinis sampeyan ndhelikake dhaptar iki.</string>
+    <string name="verse_library_search_type_hidden">Filter jinis sampeyan ndhelikake sing cocog sampeyan.</string>
+    <string name="verse_library_see_your_titles">Deleng irah-irahan sampeyan</string>
+    <string name="verse_tier_auth_failed">Kuwi ora kasil. Setelan isi sampeyan ora owah.</string>
+    <string name="verse_profile_avatar_too_large">Gambar kuwi kegedhen. Pilih sing luwih cilik.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Pilihan liyane kanggo %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Ora ana sing cocog ing dhaptar sampeyan sing ditampilake. Sing cocog ana ing dhaptar sampeyan sing didhelikake.</string>
+    <string name="verse_library_type_hidden_lists">Ora ana judhul jinis iki ing dhaptar sampeyan sing ditampilake. Judhul sampeyan ana ing dhaptar sing didhelikake.</string>
+    <string name="verse_library_titles_hidden_lists">Judhul sampeyan ana ing dhaptar sing didhelikake.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Judhul sing didhelikake</string>
+    <string name="verse_list_add_check_failed">Judhul iki ora bisa dipriksa saiki. Coba maneh sedhela maneh.</string>
+    <string name="verse_downloads_delete_still_working">Isih mbusak undhuhan. Iki bisa mbutuhake wektu.</string>
+    <string name="verse_downloads_deleting_hide">Delikake</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Ora ana asil kanggo \"%1$s\" ing file lokal sampeyan. Tambahna sumber kanggo nggoleki luwih akeh.</string>
+    <string name="verse_work_tier_unchecked">Judhul iki durung bisa dipriksa, mula saiki tetep didhelikake. Coba maneh, utawa ganti setelan konten sampeyan kanggo ndeleng.</string>
+    <string name="verse_list_add_hidden_by_tier">Judhul kasebut didhelikake dening setelan isi sampeyan, mula ora ditambahake.</string>
+    <string name="verse_download_run_error">Ana sing salah, mula unduhan mandheg luwih awal. %1$d sumber wis dipasang. Coba maneh ing ngisor.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Saiki mung file lokal sampeyan sing bisa digoleki. Sumber sampeyan mati.</string>
+    <string name="verse_search_locals_only_language_hidden">Saiki mung file lokal sampeyan sing bisa digoleki. Setelan basa sampeyan ndhelikake sumber sampeyan.</string>
+    <string name="verse_work_tier_checking">Mriksa judhul iki…</string>
+    <string name="verse_work_tier_unchecked_no_match">Judhul iki durung bisa dipriksa, mula saiki tetep didhelikake. Goleki judhul sing bener kanggo mriksa, utawa ganti setelan konten sampeyan kanggo ndeleng.</string>
+    <string name="verse_profile_list_more_title_one">1 irah-irahan maneh</string>
+    <string name="verse_profile_list_more_titles">%1$d irah-irahan maneh</string>
+    <string name="verse_language_results_count">Basa: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Setelan konten panjenengan ora bisa dibalekake, mula tetep kaya sadurunge. Liyane wis bali kabeh.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Mriksa 1 judhul…</string>
+    <string name="verse_profile_list_checking_count">Mriksa %1$d judhul…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Rating ora bisa dimuat. Priksa sambungan sampeyan lan coba maneh.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Ditemokake ing %1$s — bukaken saka asil ing ngisor</string>
 </resources>

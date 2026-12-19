@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="label_download_queue">កំពុងទាញយក</string>
     <string name="action_search_settings">ស្វែងរកក្នុងការកំណត់</string>
@@ -208,21 +208,15 @@
     <string name="delete_category">លុបថ្នាក់ក្រម</string>
     <string name="action_sort_next_updated">ភាគថ្មីរំពឹងទុកនៅ</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">បង្ហាញប្រភព anime NSFW</string>
-    <string name="pref_manga_content_tier">កម្រិតមាតិកា manga</string>
-    <string name="pref_manga_content_tier_safe_only">សុវត្ថិភាពតែប៉ុណ្ណោះ</string>
-    <string name="pref_manga_content_tier_safe_mixed">សុវត្ថិភាព + ចម្រុះ</string>
+    
+    <string name="pref_manga_content_tier">កម្រិតមាតិកា</string>
+    <string name="pref_manga_content_tier_safe_only">លាក់ 18+</string>
     <string name="pref_manga_content_tier_all">ទាំងអស់ រួមទាំង NSFW (18+)</string>
     <string name="unified_search_title">ការស្វែងរកបង្រួបបង្រួម</string>
     <string name="unified_search_hint">ស្វែងរកប្រភពទាំងអស់របស់អ្នក…</string>
     <string name="unified_search_tab_all">ទាំងអស់</string>
-    <string name="unified_search_tab_arabic">ប្រភពអារ៉ាប់</string>
-    <string name="unified_search_tab_english">ប្រភពអង់គ្លេស</string>
     <string name="unified_search_show_more">បង្ហាញបន្ថែម</string>
     <string name="unified_search_exact_match">ផ្គូផ្គងត្រឹមត្រូវ</string>
-    <string name="unified_search_source_error">មិនអាចស្វែងរកប្រភពនេះបានទេ</string>
-    <string name="unified_search_no_sources">មិនទាន់បានដំឡើងប្រភពណាមួយទេ</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -243,10 +237,7 @@
     <string name="work_relation_summary">សង្ខេប</string>
     <string name="work_relation_other">ពាក់ព័ន្ធ</string>
     <string name="verse_profile">ប្រវត្តិរូប</string>
-    <string name="verse_profile_signed_out_title">ប្រវត្តិរូប Verse របស់អ្នក</string>
-    <string name="verse_profile_signed_out_summary">ចូលដើម្បីធ្វើសមកាលកម្មបណ្ណាល័យ និងវឌ្ឍនភាពអានរបស់អ្នកឆ្លងកាត់ឧបករណ៍ វាយតម្លៃស្នាដៃ បង្កើតបញ្ជីសាធារណៈ និងតាមដានអ្នកអានផ្សេងទៀត។ កម្មវិធីនៅតែប្រើបានពេញលេញដោយគ្មានគណនី។</string>
     <string name="verse_sign_in_google">ចូលជាមួយ Google</string>
-    <string name="verse_sign_in_coming_soon">ការចូលនឹងមកដល់ឆាប់ៗ</string>
     <string name="verse_sign_out">ចាកចេញ</string>
     <string name="verse_delete_account">លុបគណនី</string>
     <string name="verse_delete_account_confirm">លុបគណនី Verse និងទិន្នន័យដែលបានធ្វើសមកាលកម្មទាំងអស់របស់អ្នកមែនទេ? នេះមិនអាចត្រឡប់វិញបានទេ។ បណ្ណាល័យក្នុងស្រុកនៅលើឧបករណ៍នេះនៅដដែល។</string>
@@ -259,16 +250,10 @@
     <string name="verse_bio">ជីវប្រវត្តិ</string>
     <string name="verse_edit_profile">កែសម្រួលប្រវត្តិរូប</string>
     <string name="verse_change_avatar">ប្តូររូបតំណាង</string>
-    <string name="verse_privacy_note">ការធ្វើសមកាលកម្មរក្សាទុកធាតុបណ្ណាល័យ និងវឌ្ឍនភាពអាន/មើល ការវាយតម្លៃ និងបញ្ជី និងប្រវត្តិរូបរបស់អ្នក។ គ្មានអ្វីត្រូវបានផ្ទុកឡើងនៅពេលអ្នកចាកចេញទេ។ ការលុបគណនីរបស់អ្នកនឹងដកវាទាំងអស់ចេញពីម៉ាស៊ីនមេ។</string>
-    <string name="verse_stats_works">ស្នាដៃ</string>
-    <string name="verse_stats_completed">បានបញ្ចប់</string>
     <string name="verse_followers">អ្នកតាមដាន</string>
     <string name="verse_following">កំពុងតាមដាន</string>
     <string name="verse_follow">តាមដាន</string>
     <string name="verse_unfollow">ឈប់តាមដាន</string>
-    <string name="verse_find_people">ស្វែងរកមនុស្ស</string>
-    <string name="verse_username_search_hint">ស្វែងរកតាមឈ្មោះអ្នកប្រើ</string>
-    <string name="verse_user_not_found">រកមិនឃើញអ្នកប្រើ</string>
     <string name="verse_my_lists">បញ្ជីរបស់ខ្ញុំ</string>
     <string name="verse_no_lists_yet">មិនទាន់មានបញ្ជីទេ</string>
     <string name="verse_create_list">បង្កើតបញ្ជី</string>
@@ -278,8 +263,6 @@
     <string name="verse_add_to_list">បន្ថែមទៅបញ្ជី</string>
     <string name="verse_added_to_list">បានបន្ថែមទៅបញ្ជី</string>
     <string name="verse_ratings">ការវាយតម្លៃ</string>
-    <string name="verse_rate_this">វាយតម្លៃស្នាដៃនេះ</string>
-    <string name="verse_rating_average">មធ្យម %1$s ពីការវាយតម្លៃ Verse %2$d</string>
     <string name="verse_rating_anilist">មធ្យម AniList %s</string>
     <string name="verse_reaction_love">ស្រឡាញ់</string>
     <string name="verse_reaction_like">ចូលចិត្ត</string>
@@ -293,37 +276,16 @@
     <string name="verse_sync_failed">ការធ្វើសមកាលកម្មបរាជ័យ នឹងព្យាយាមម្តងទៀត</string>
     <string name="verse_generic_error">មានអ្វីមួយខុសប្រក្រតី។ សូមព្យាយាមម្តងទៀត។</string>
     <string name="communityStores.title">ហាងសហគមន៍</string>
-    <string name="communityStores.settingsSubtitle">ឃ្លាំងភាគីទីបីជាជម្រើសដែលអ្នកបើកដោយខ្លួនឯង</string>
-    <string name="communityStores.intro">Verse មានតែហាងដែលមានសុវត្ថិភាព និងស្របច្បាប់ដែលបានបើកប៉ុណ្ណោះ។ ហាងសហគមន៍ខាងក្រោមជាឃ្លាំងភាគីទីបី៖ គ្មានអ្វីត្រូវបានបន្ថែមរហូតដល់អ្នកប៉ះបើក ហើយ Verse មិនទទួលបន្ទុក ឬគាំទ្រមាតិការបស់ពួកគេទេ។</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
-    <string name="communityStores.enableAll">បើកទាំងអស់</string>
-    <string name="communityStores.enable">បើក</string>
-    <string name="communityStores.enabled">បានបើក</string>
     <string name="communityStores.languages">ភាសា៖ %1$s</string>
     <string name="communityStores.arabicVerified">មានប្រភពអារ៉ាប់</string>
     <string name="communityStores.origin">ប្រភពដើម៖ %1$s</string>
     <string name="communityStores.fingerprint">សោចុះហត្ថលេខា៖ %1$s</string>
-    <string name="communityStores.tierSafe">សុវត្ថិភាព</string>
-    <string name="communityStores.tierMixed">ចម្រុះ</string>
-    <string name="communityStores.tierMixed18">ចម្រុះ +18</string>
     <string name="communityStores.thirdPartyWarning">ឃ្លាំងភាគីទីបី បន្ថែមតាមជម្រើសរបស់អ្នក។ Verse មិនទទួលបន្ទុក ឬគាំទ្រមាតិការបស់វាទេ។</string>
     <string name="communityStores.selfHostedNote">ទទួលបន្ទុកខ្លួនឯង៖ នេះភ្ជាប់ទៅម៉ាស៊ីនមេ និងបណ្ណាល័យដែលអ្នកដំណើរការដោយខ្លួនឯង។ គ្មានកាតាឡុកសាធារណៈទេ។</string>
     <string name="communityStores.upgradeNote">ហាងនេះប្រើទម្រង់ហាងទំនើប។ ផ្នែកបន្ថែមរបស់វាដំឡើង និងដំណើរការដោយផ្ទាល់។</string>
     <string name="communityStores.openMangaRepos">បើកហាងផ្នែកបន្ថែម manga</string>
-    <string name="communityStores.enableAllDialogTitle">បើកហាងសហគមន៍ទាំងអស់មែនទេ?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">នេះបន្ថែមហាងសហគមន៍ anime ទាំងអស់ខាងក្រោមជាឃ្លាំងភាគីទីបី តាមជម្រើសផ្ទាល់ខ្លួនរបស់អ្នក។</string>
-    <string name="communityStores.enableAllDialogBodyManga">នេះបន្ថែមហាងសហគមន៍ manga ទាំងអស់ខាងក្រោមជាឃ្លាំងភាគីទីបី តាមជម្រើសផ្ទាល់ខ្លួនរបស់អ្នក។</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">ប្រភពមនុស្សពេញវ័យ (+18) នៅតែលាក់ លុះត្រាតែអ្នកបើកចំណូលចិត្តប្រភព NSFW នៅក្នុងការកំណត់រុករក។</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse មិនទទួលខុសត្រូវចំពោះមាតិកា ភាពអាចរកបាន ឬសុវត្ថិភាពភាគីទីបីទេ។ អ្នកអាចដកហាងណាមួយចេញបានគ្រប់ពេល។</string>
-    <string name="communityStores.enableAllConfirm">បើកទាំងអស់</string>
-    <string name="communityStores.summaryTitle">ហាងសហគមន៍</string>
-    <string name="communityStores.summarySuccess">%1$s — បានបើក</string>
-    <string name="communityStores.summaryFailed">%1$s — មិនអាចបន្ថែមបាន</string>
-    <string name="communityStores.errorNetwork">មិនអាចបន្ថែមបាន៖ %1$s</string>
-    <string name="communityStores.errorInvalidUrl">មិនអាចបន្ថែមបាន៖ មិនអាចផ្ទៀងផ្ទាត់ឃ្លាំងបានទេ។</string>
-    <string name="communityStores.errorDuplicateFingerprint">មិនអាចបន្ថែមបាន៖ ឃ្លាំងផ្សេងទៀតប្រើសោចុះហត្ថលេខានេះរួចហើយ។</string>
-    <string name="communityStores.errorNeedsUpgrade">មិនអាចបន្ថែមបាន៖ មិនអាចផ្ទៀងផ្ទាត់ហាងនេះបានទេ។</string>
     <string name="communityStores.descGeneric">ឃ្លាំងផ្នែកបន្ថែមភាគីទីបី។</string>
     <string name="communityStores.descYuzonoAnime">កាតាឡុក anime ធំជាងគេ ជាមួយនឹងការគ្របដណ្តប់ប្រភពអារ៉ាប់ខ្លាំងជាងគេ បូកនឹងប្រភពអង់គ្លេស និងសកល។</string>
     <string name="communityStores.descSecozzi">មើលពីបណ្ណាល័យ Jellyfin, Stremio ឬ Torbox ផ្ទាល់ខ្លួនរបស់អ្នក។ បានបើកតាមលំនាំដើម ព្រោះវាបម្រើតែមេឌៀដែលអ្នកទទួលបន្ទុកខ្លួនឯង។</string>
@@ -342,91 +304,39 @@
     <string name="verse_update_now">ធ្វើបច្ចុប្បន្នភាពឥឡូវ</string>
     <string name="verse_update_later">ពេលក្រោយ</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">អំពី Verse</string>
-    <string name="about_verse_disclaimer">Verse គឺជាកម្មវិធីអាន និងចាក់សម្រាប់ប្រភពដែលអ្នកបន្ថែមដោយខ្លួនឯង។ Verse មិនផ្ទុក រក្សាទុក ឬចែកចាយមេឌៀណាមួយឡើយ — បណ្ណាល័យរបស់អ្នក ប្រភពរបស់អ្នក។</string>
     <string name="browse_clear_filters">សម្អាតតម្រង</string>
-    <string name="browse_empty_results_hint">គ្មានអ្វីត្រូវនឹងតម្រងរបស់អ្នកទេ។ សម្អាតវា ឬស្វែងរកក្នុងប្រភពទាំងអស់របស់អ្នក។</string>
-    <string name="browse_from_source">ពី %1$s</string>
     <string name="browse_genre_all">គ្រប់ប្រភេទ</string>
-    <string name="browse_listing_latest">ថ្មីបំផុត</string>
     <string name="browse_listing_popular">ពេញនិយម</string>
-    <string name="browse_no_sources_message">Verse អានពីប្រភពដែលអ្នកបន្ថែម។ បន្ថែមប្រភពដំបូងរបស់អ្នកដើម្បីចាប់ផ្តើមរុករក។</string>
-    <string name="browse_no_sources_title">មិនទាន់មានប្រភព</string>
-    <string name="browse_results_count">លទ្ធផល %1$s</string>
-    <string name="browse_search_all_sources">ស្វែងរកប្រភពទាំងអស់</string>
-    <string name="browse_source_error_title">មិនអាចផ្ទុកប្រភពនេះបានទេ</string>
     <string name="ext_add_store_and_trust">បន្ថែមហាង និងទុកចិត្ត</string>
     <string name="ext_add_store_named_and_trust">បន្ថែម %1$s និងទុកចិត្ត</string>
     <string name="ext_counts_available">%1$s មាន</string>
     <string name="ext_counts_hidden_content">%1$s ត្រូវបានលាក់ដោយតម្រងមាតិកា</string>
     <string name="ext_counts_hidden_language">%1$s ត្រូវបានលាក់ដោយភាសា</string>
     <string name="ext_no_stores_message">មិនទាន់មានហាងផ្នែកបន្ថែមត្រូវបានបន្ថែមទេ ដូច្នេះគ្មានអ្វីត្រូវដំឡើងទេ។ បន្ថែមហាងដើម្បីមើលផ្នែកបន្ថែម។</string>
-    <string name="home_because_section">ដោយសារអ្នកបានអាន</string>
-    <string name="home_because_subtitle">ការណែនាំពីទិន្នន័យមេតា AniList ផ្អែកលើបណ្ណាល័យរបស់អ្នក</string>
     <string name="home_because_title">ដោយសារអ្នកបានអាន %1$s</string>
-    <string name="home_browse_all">រុករកប្រភពទាំងអស់របស់អ្នក</string>
     <string name="home_continue_title">បន្ត</string>
-    <string name="home_customize">កំណត់ទំព័រដើមតាមបំណង</string>
     <string name="home_empty_add_sources">បន្ថែមប្រភព</string>
-    <string name="home_empty_browse">រុករក</string>
-    <string name="home_empty_message">Verse បង្ហាញបណ្ណាល័យ និងប្រភពរបស់អ្នកនៅទីនេះ។ បន្ថែមប្រភពដើម្បីចាប់ផ្តើមអាន និងមើល។</string>
     <string name="home_empty_title">Verse របស់អ្នកទទេ</string>
     <string name="home_hero_continue">បន្ត</string>
     <string name="home_hero_details">ព័ត៌មានលម្អិត</string>
-    <string name="home_hero_read">អាន</string>
-    <string name="home_new_chapters_subtitle">ពីបណ្ណាល័យរបស់អ្នក ក្នុងរយៈពេល 7 ថ្ងៃចុងក្រោយ</string>
     <string name="home_new_chapters_title">ជំពូក និងភាគថ្មី</string>
     <string name="home_popular_on_source">ពេញនិយមនៅលើ %1$s</string>
-    <string name="home_popular_section">ពេញនិយមនៅលើប្រភពរបស់អ្នក</string>
-    <string name="home_popular_source_note">ផ្ទាល់ពីប្រភពរបស់អ្នក — Verse មិនផ្ទុកអ្វីទេ</string>
-    <string name="home_search_hint">ស្វែងរកប្រភពរបស់អ្នក</string>
-    <string name="home_section_hidden">បានលាក់</string>
-    <string name="home_section_hide">លាក់</string>
-    <string name="home_section_pin">ខ្ទាស់ទៅខាងលើ</string>
-    <string name="home_section_pinned">បានខ្ទាស់</string>
-    <string name="home_section_visible">កំពុងបង្ហាញ</string>
     <string name="home_see_all">មើលទាំងអស់</string>
-    <string name="home_setup_choose">ជ្រើសរើសហាង</string>
-    <string name="home_setup_enable_anime">បើកហាងអានីមេទាំងអស់</string>
-    <string name="home_setup_enable_manga">បើកហាងម៉ង់ហ្គាទាំងអស់</string>
-    <string name="home_setup_message">Verse មិនផ្ទុកអ្វីទេ — វាអាន និងចាក់ពីប្រភពដែលអ្នកបន្ថែម។ បើកហាងសហគមន៍ដើម្បីបំពេញធ្នើរបស់អ្នក ឬជ្រើសរើសដោយខ្លួនឯង។</string>
-    <string name="home_setup_title">បន្ថែមប្រភពរបស់អ្នក</string>
-    <string name="home_tier_chip">មាតិកា: %1$s</string>
-    <string name="home_tier_dialog_message">Verse បង្ហាញតែផ្នែកបន្ថែមដែលត្រូវនឹងកម្រិតមាតិការបស់អ្នកប៉ុណ្ណោះ។ ការបន្ថយវានឹងអនុវត្តភ្លាមៗ ការដំឡើងវានឹងសុំការបញ្ជាក់នៅក្នុងការកំណត់រុករក។</string>
-    <string name="home_top_ten_title">កំពូលទាំង 10 ថ្ងៃនេះ</string>
-    <string name="home_trending_source_note">ព័ត៌មានពេញនិយមពីទិន្នន័យមេតា AniList — ចុចដើម្បីរកវានៅក្នុងប្រភពរបស់អ្នក</string>
     <string name="home_trending_title">កំពុងពេញនិយម</string>
     <string name="label_home">ទំព័រដើម</string>
-    <string name="library_category_empty">មិនទាន់មានអ្វីនៅក្នុងប្រភេទនេះទេ។ បន្ថែមចំណងជើងពីរុករក ឬទំព័រដើម។</string>
-    <string name="library_empty_browse_sources">បន្ថែមប្រភព</string>
-    <string name="library_empty_discover">ស្វែងយល់</string>
-    <string name="library_empty_message">ចំណងជើងដែលអ្នករក្សាទុកពីប្រភពរបស់អ្នកនឹងនៅទីនេះ — ម៉ង់ហ្គា ម៉ានហ្វា និងអានីមេជាមួយគ្នា។</string>
-    <string name="library_empty_title">បណ្ណាល័យរបស់អ្នកទទេ</string>
     <string name="library_filter_all">ទាំងអស់</string>
-    <string name="library_progress_count">%1$s ក្នុងចំណោម %2$s</string>
-    <string name="library_remove_confirmation">ដកចំណងជើងដែលបានជ្រើសចេញពីបណ្ណាល័យរបស់អ្នកឬ? ប្រវត្តិអានរបស់អ្នកនឹងនៅដដែល។</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">ឡើង</string>
     <string name="sort_direction_descending">ចុះ</string>
     <string name="sources_add_extensions">បន្ថែមផ្នែកបន្ថែម</string>
     <string name="sources_anime_extensions">ផ្នែកបន្ថែមអានីមេ</string>
-    <string name="sources_anime_stores">ហាងផ្នែកបន្ថែមអានីមេ</string>
-    <string name="sources_community_stores_subtitle">ហាងភាគីទីបីស្រេចចិត្តដែលអ្នកបើកដោយខ្លួនឯង</string>
     <string name="sources_disable_source">បិទប្រភព</string>
-    <string name="sources_intro">Verse មិនផ្ទុកអ្វីទេ — អ្វីៗនៅទីនេះមកពីប្រភពដែលអ្នកបន្ថែម។ ដំឡើងផ្នែកបន្ថែម រួចអាន និងមើលពីវានៅក្នុងរុករក។</string>
-    <string name="sources_manage_stores_subtitle">ឃ្លាំងដែលផ្នែកបន្ថែមរបស់អ្នកដំឡើងពី</string>
     <string name="sources_manga_extensions">ផ្នែកបន្ថែមម៉ង់ហ្គា និងម៉ានហ្វា</string>
-    <string name="sources_manga_stores">ហាងផ្នែកបន្ថែមម៉ង់ហ្គា</string>
-    <string name="sources_more_subtitle">ប្រភព ផ្នែកបន្ថែម និងហាងរបស់អ្នក</string>
-    <string name="sources_my_sources">ប្រភពរបស់ខ្ញុំ</string>
     <string name="sources_none_installed">មិនទាន់មានប្រភពត្រូវបានដំឡើងទេ។ បន្ថែមផ្នែកបន្ថែមខាងក្រោម ហើយប្រភពរបស់វានឹងបង្ហាញនៅទីនេះភ្លាមៗ។</string>
     <string name="sources_open_source">បើកប្រភព</string>
     <string name="sources_search_hint">ស្វែងរកប្រភពរបស់អ្នក</string>
-    <string name="sources_stores">ហាង</string>
-    <string name="sources_tier_subtitle">គ្រប់គ្រងផ្នែកបន្ថែមណាដែលត្រូវបានបង្ហាញ</string>
-    <string name="sources_title">ប្រភព និងផ្នែកបន្ថែម</string>
-    <string name="sources_untrusted_count">%1$s មិនទុកចិត្ត</string>
     <string name="sources_updates_count">%1$s ការធ្វើបច្ចុប្បន្នភាព</string>
     <string name="store_fetch_failed_title">ហាងមួយចំនួនមិនអាចទាក់ទងបានទេ</string>
     <string name="store_match_banner_message">ផ្នែកបន្ថែមទាំងនេះត្រូវបានចុះហត្ថលេខាដោយហាងដែលអ្នកមិនទាន់បានបន្ថែម។ បន្ថែមហាង ហើយវានឹងក្លាយជាទុកចិត្តបាន។</string>
@@ -439,6 +349,577 @@
     <string name="updates_filter_yesterday">ម្សិលមិញ</string>
     <string name="work_find_in_sources">រកនៅក្នុងប្រភពរបស់អ្នក</string>
     <string name="work_franchise_order">លំដាប់មើល / អាន</string>
-    <string name="work_metadata_source_note">ព័ត៌មានលម្អិត និងរូបភាពពីទិន្នន័យមេតា AniList។ Verse មិនផ្ទុកអ្វីទេ — ការអាន និងការមើលកើតឡើងនៅក្នុងប្រភពរបស់អ្នក។</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">មិនអាចផ្ទុកទំព័រដើមបានទេ។ ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="verse_home_featured_page">លេចធ្លោ %1$d នៃ %2$d</string>
+
+    
+    <string name="verse_discover_title">រកឃើញ</string>
+    <string name="verse_discover_trending">កំពុងពេញនិយម</string>
+    <string name="verse_discover_no_sources">បន្ថែមប្រភពដើម្បីចាប់ផ្តើមអាន និងមើល។</string>
+    <string name="verse_discover_no_results">គ្មានអ្វីត្រូវនឹងតម្រងរបស់អ្នកទេ។</string>
+    <string name="verse_discover_search_prompt">ស្វែងរកអានីមេ ម៉ាំងហ្គា និងម៉ាន់ហ្វា ក្នុងប្រភពរបស់អ្នក។</string>
+    <string name="verse_discover_no_match">គ្មានលទ្ធផលសម្រាប់ \"%1$s\" ទេ។</string>
+    <string name="verse_discover_search_no_sources">បន្ថែមប្រភពជាមុនសិន រួចស្វែងរកនៅទីនេះ។</string>
+    <string name="verse_discover_clear_search">សម្អាតការស្វែងរក</string>
+    <string name="verse_discover_trending_error">ពេញនិយមមិនអាចផ្ទុកបានឥឡូវនេះ។</string>
+
+    
+    <string name="verse_work_about">អំពី</string>
+    <string name="verse_work_read_more">អានបន្ថែម</string>
+    <string name="verse_work_read_less">អានតិចជាង</string>
+    <string name="verse_work_no_description">មិនទាន់មានការពិពណ៌នានៅឡើយទេ។</string>
+    <string name="verse_work_details">ព័ត៌មានលម្អិត</string>
+    <string name="verse_work_more">បន្ថែម</string>
+    <string name="verse_work_load_error">មិនអាចផ្ទុកព័ត៌មានលម្អិតបន្ថែមសម្រាប់ចំណងជើងនេះបានទេ។</string>
+    <string name="verse_work_start_reading">ចាប់ផ្ដើមអាន</string>
+    <string name="verse_work_continue_reading">បន្ត · ជំពូក %1$s</string>
+    <string name="verse_work_read_from_start">អានពីដើម</string>
+    <string name="verse_work_start_watching">ចាប់ផ្ដើមមើល</string>
+    <string name="verse_work_continue_watching">បន្ត · ភាគ %1$s</string>
+    <string name="verse_work_continue_watching_plain">បន្តមើល</string>
+    <string name="verse_work_watch_from_start">មើលពីដើម</string>
+    <string name="verse_work_tracking">ការតាមដាន</string>
+    <string name="verse_work_copy_link">ចម្លងតំណ</string>
+    <string name="verse_work_source_settings">ការកំណត់ប្រភព</string>
+    <string name="verse_work_sort_newest">ថ្មីបំផុតមុន</string>
+    <string name="verse_work_sort_oldest">ចាស់បំផុតមុន</string>
+    <string name="verse_work_no_chapters">មិនទាន់មានជំពូកនៅឡើយទេ។</string>
+    <string name="verse_work_no_episodes">មិនទាន់មានភាគនៅឡើយទេ។</string>
+    <string name="verse_work_no_seasons">មិនទាន់មានរដូវកាលនៅឡើយទេ។</string>
+    <string name="verse_work_read_state">បានអាន</string>
+    <string name="verse_work_watched_state">បានមើល</string>
+    <string name="verse_work_next">បន្ទាប់</string>
+    <string name="verse_work_downloaded">បានទាញយក</string>
+    <string name="verse_work_downloading">កំពុងទាញយក</string>
+    <string name="verse_work_sign_in">ចូល</string>
+    <string name="verse_work_sign_in_prompt">ចូលដើម្បីវាយតម្លៃចំណងជើងនេះ និងរក្សាទុកក្នុងបញ្ជីរបស់អ្នក។</string>
+    <string name="verse_work_your_rating">ការវាយតម្លៃរបស់អ្នក</string>
+    <string name="verse_work_your_reaction">ប្រតិកម្មរបស់អ្នក</string>
+    <string name="verse_work_be_first">ក្លាយជាអ្នកដំបូងដែលវាយតម្លៃចំណងជើងនេះ។</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d ការវាយតម្លៃ</string>
+    <string name="verse_work_average_rating">ការវាយតម្លៃជាមធ្យម</string>
+    <string name="verse_work_find_hint">ស្វែងរកចំណងជើងនេះក្នុងប្រភពរបស់អ្នក។</string>
+    <string name="verse_work_also_known_as">ឈ្មោះផ្សេងទៀត</string>
+    <string name="verse_work_format">ទម្រង់</string>
+    <string name="verse_work_year">ឆ្នាំ</string>
+    <string name="verse_work_next_update">ការធ្វើបច្ចុប្បន្នភាពបន្ទាប់</string>
+    <string name="verse_work_related_on_source">ពាក់ព័ន្ធក្នុងប្រភពនេះ</string>
+    <string name="verse_work_type">ប្រភេទ</string>
+    <string name="verse_work_source">ប្រភព</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">មិនទាន់មានអ្វីនៅក្នុងបញ្ជីនេះទេ។</string>
+    <string name="verse_library_category_main">ចម្បង</string>
+    <string name="verse_library_clear_search">សម្អាតការស្វែងរក</string>
+    <string name="verse_library_discover_titles">រកឃើញចំណងជើង</string>
+    <string name="verse_library_done">រួចរាល់</string>
+    <string name="verse_library_empty_sentence">ចំណងជើងដែលអ្នករក្សាទុកនឹងនៅទីនេះ។</string>
+    <string name="verse_library_more_options">ជម្រើសបន្ថែម</string>
+    <string name="verse_library_no_results_sentence">គ្មានអ្វីត្រូវនឹងការស្វែងរករបស់អ្នកទេ។</string>
+    <string name="verse_library_random_title">បើកចំណងជើងចៃដន្យ</string>
+    <string name="verse_library_remove">ដកចេញ</string>
+    <string name="verse_library_search_hint">ស្វែងរកក្នុងបណ្ណាល័យរបស់អ្នក</string>
+    <string name="verse_library_selected_count">បានជ្រើសរើស %1$s</string>
+    <string name="verse_profile_about_anilist_credit">ព័ត៌មានលម្អិតចំណងជើង និងព័ត៌មានរូបភាពមកពី AniList។</string>
+    <string name="verse_profile_account">គណនី</string>
+    <string name="verse_profile_following_empty">នៅពេលអ្នកតាមដានអ្នកអាន ពួកគេនឹងបង្ហាញនៅទីនេះ។</string>
+    <string name="verse_profile_following_title">មនុស្សដែលអ្នកតាមដាន</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">ទិន្នន័យរបស់អ្នក</string>
+    <string name="verse_profile_group_your_app">កម្មវិធីរបស់អ្នក</string>
+    <string name="verse_profile_no_followers_sentence">មិនទាន់មានអ្នកតាមដានទេ។</string>
+    <string name="verse_profile_no_following_sentence">អ្នកមិនទាន់តាមដាននរណាទេ។</string>
+    <string name="verse_profile_no_lists_sentence">អ្នកមិនទាន់មានបញ្ជីទេ។</string>
+    <string name="verse_profile_replay_tour">ចាក់ដំណើរទស្សនកិច្ចម្តងទៀត</string>
+    <string name="verse_profile_retry">ព្យាយាមម្តងទៀត</string>
+    <string name="verse_profile_sign_in_sentence">ចូលដើម្បីធ្វើសមកាលកម្មបណ្ណាល័យរបស់អ្នក និងតាមដានអ្នកអាន។</string>
+    <string name="verse_profile_sources">ប្រភព</string>
+    <string name="verse_profile_stats_chapters">ជំពូកដែលបានអាន</string>
+    <string name="verse_profile_stats_episodes">វគ្គដែលបានមើល</string>
+    <string name="verse_profile_stats_titles">ចំណងជើងដែលបានតាមដាន</string>
+    <string name="verse_profile_updates">បច្ចុប្បន្នភាព</string>
+    <string name="verse_profile_user_not_found_sentence">យើងរកអ្នកអាននេះមិនឃើញទេ។</string>
+    <string name="verse_profile_group_help">ជំនួយ និងអំពី</string>
+    <string name="verse_profile_advanced">កម្រិតខ្ពស់</string>
+    <string name="verse_profile_advanced_subtitle">កម្មវិធីអាន កម្មវិធីចាក់ និងច្រើនទៀត</string>
+    <string name="verse_profile_content_tier_message">ការលាក់ 18+ លាក់ចំណងជើង 18+ និងប្រភពសម្រាប់មនុស្សពេញវ័យ។ ប្រភពចម្រុះនៅតែមើលឃើញ។ ការបង្ហាញទាំងអស់ត្រូវការការបញ្ជាក់ពីឧបករណ៍របស់អ្នក។</string>
+
+    
+    <string name="verse_first_run_title">ជ្រើសរើសភាសារបស់អ្នក</string>
+    <string name="verse_first_run_subtitle">អ្នកអាចផ្លាស់ប្ដូរវានៅពេលក្រោយក្នុងការកំណត់។</string>
+    <string name="verse_first_run_continue">បន្ត</string>
+    <string name="verse_tour_home">នេះជាទំព័រដើមរបស់អ្នក។ ចំណងជើងថ្មី និងពេញនិយមបង្ហាញនៅទីនេះ។</string>
+    <string name="verse_tour_browse">ស្វែងរក anime, manga និង manhwa នៅទីនេះ។</string>
+    <string name="verse_tour_library">អ្វីគ្រប់យ៉ាងដែលអ្នកតាមដានមាននៅទីនេះ។</string>
+    <string name="verse_tour_done_title">អ្នករួចរាល់ហើយ!</string>
+    <string name="verse_tour_done">រីករាយជាមួយ Verse។ ចាប់ផ្តើមដោយទាញយកប្រភពរបស់អ្នក។</string>
+    <string name="verse_tour_next">បន្ទាប់</string>
+    <string name="verse_tour_skip">រំលងដំណើរទស្សនា</string>
+    <string name="verse_tour_finish">ទទួលបានប្រភព</string>
+    <string name="verse_download_all_sources">ទាញយកប្រភពទាំងអស់</string>
+    <string name="verse_download_all_subtitle">បន្ថែមប្រភពដោយចុចតែម្តង។ អ្នកក៏អាចជ្រើសរើសប្រភពរបស់អ្នកនៅខាងក្រោមបានដែរ។</string>
+    <string name="verse_downloading_sources">កំពុងទាញយកប្រភព…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">រួចរាល់។ ប្រភព %1$d ត្រូវបានដំឡើង។</string>
+    <string name="verse_download_done_failures">%1$d ត្រូវបានដំឡើង %2$d មិនអាចដំឡើងបានទេ។ ព្យាយាមម្តងទៀតនៅខាងក្រោម។</string>
+    <string name="verse_source_install">ដំឡើង</string>
+    <string name="verse_source_installing">កំពុងដំឡើង…</string>
+    <string name="verse_source_installed">បានដំឡើង</string>
+    <string name="verse_details">ព័ត៌មានលម្អិត</string>
+    <string name="verse_hide_details">លាក់ព័ត៌មានលម្អិត</string>
+    <string name="verse_stores_intro_short">ជ្រើសរើសហាងមួយដើម្បីបន្ថែមប្រភពរបស់វា។</string>
+    <string name="verse_store_short_yuzono">Anime ជាភាសាអារ៉ាប់ អង់គ្លេស និងច្រើនទៀត</string>
+    <string name="verse_store_short_secozzi">បណ្ណាល័យ Jellyfin ឬ Stremio របស់អ្នកផ្ទាល់</string>
+    <string name="verse_store_short_salmanbappi">ប្រភព anime ជាច្រើនភាសា</string>
+    <string name="verse_store_short_project_nox">ប្រភព anime បន្ថែម</string>
+    <string name="verse_store_short_amrkmn">ច្បាប់ចម្លងបម្រុងនៃ Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">ម៉ាងហ្គា និងម៉ានហ្វាជាភាសាជាច្រើន</string>
+    <string name="verse_store_short_bilalmesk">Manga និង manhwa ជាភាសាអារ៉ាប់ និងអង់គ្លេស</string>
+    <string name="verse_store_short_kavita">ម៉ាស៊ីនបម្រើ Kavita របស់អ្នកផ្ទាល់</string>
+    <string name="verse_store_short_mhrepo">ប្រភព manga ជាច្រើនភាសា</string>
+    <string name="verse_store_short_nyora">ប្រភព manga បន្ថែម</string>
+    <string name="verse_store_short_generic">ប្រភពសម្រាប់បណ្ណាល័យរបស់អ្នក</string>
+    <string name="verse_sources_all_installed">ប្រភពទាំងអស់ត្រូវបានដំឡើងហើយ។</string>
+    <string name="verse_store_install_failed">មិនអាចដំឡើងបានទេ។ ប៉ះដើម្បីសាកល្បងម្ដងទៀត។</string>
+    <string name="verse_sources_title">ប្រភព</string>
+    <string name="verse_sources_preparing">កំពុងរៀបចំ…</string>
+    <string name="verse_sources_choose_extensions">ជ្រើសរើសផ្នែកបន្ថែម</string>
+    <string name="verse_sources_installed_count">បានដំឡើង %1$d ក្នុងចំណោម %2$d</string>
+    <string name="verse_sources_load_failed">មិនអាចផ្ទុកប្រភពបានទេ។ ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្ដងទៀត។</string>
+    <string name="verse_tour_start_reading">ចាប់ផ្ដើមអាន</string>
+    <string name="verse_tour_step_progress">%1$d ក្នុងចំណោម %2$d</string>
+    <string name="verse_guide_title">ការចាប់ផ្ដើម</string>
+    <string name="verse_guide_subtitle">ជំហានស្រេចចិត្តមួយចំនួន។ អ្នកអាចផ្លាស់ប្ដូរអ្វីៗទាំងអស់នៅពេលក្រោយក្នុងការកំណត់។</string>
+
+    
+    <string name="verse_home_empty_message">បន្ថែមប្រភព ហើយរឿងរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។</string>
+    <string name="verse_home_progress_chapters">%1$s នៃ %2$s ជំពូក</string>
+    <string name="verse_home_progress_episodes">%1$s នៃ %2$s ភាគ</string>
+    <string name="verse_discover_sources">ប្រភព</string>
+    <string name="verse_discover_no_genre_in_source">មិនទាន់មានចំណងជើង %1$s ក្នុង %2$s ទេ។</string>
+    <string name="verse_discover_section_empty">មិនទាន់មានអ្វីនៅទីនេះទេ។</string>
+    <string name="verse_discover_nothing_loaded">ឥឡូវនេះផ្ទុកអ្វីមិនបានទេ។</string>
+    <string name="verse_discover_offline_banner">ផ្ទុកអ្វីមិនបានទេ។ ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្ដងទៀត។</string>
+    <string name="verse_discover_see_all_trending">មើលនិន្នាការទាំងអស់</string>
+    <string name="verse_discover_show_less">បង្ហាញតិចជាង</string>
+    <string name="verse_discover_more_sources">ប្រភពបន្ថែម</string>
+    <string name="verse_discover_sources_off">ប្រភពរបស់អ្នកត្រូវបានបិទ។ បើកមួយដើម្បីមើលចំណងជើងរបស់វានៅទីនេះ។</string>
+    <string name="verse_discover_open_sources">បើកប្រភព</string>
+    <string name="verse_discover_source_load_error">%1$s ផ្ទុកមិនបានឥឡូវនេះ។</string>
+    <string name="verse_discover_search_unreachable">ការស្វែងរកមិនអាចទៅដល់ប្រភពរបស់អ្នកបានទេ។</string>
+    <string name="verse_discover_search_empty_sources">គ្មានលទ្ធផលក្នុងប្រភព %1$d ផ្សេងទៀតទេ។</string>
+    <string name="verse_discover_found_in">រកឃើញក្នុង %1$s — កំពុងបើក…</string>
+    <string name="verse_discover_popular_searches">ការស្វែងរកពេញនិយម</string>
+    <string name="verse_discover_catalogue_error">ប្រភពនេះផ្ទុកមិនបានឥឡូវនេះ។</string>
+    <string name="verse_discover_catalogue_empty">មិនទាន់មានអ្វីនៅទីនេះទេ។</string>
+    <string name="verse_discover_in_library">នៅក្នុងបណ្ណាល័យ</string>
+    <string name="verse_discover_search_sources_off">ប្រភពរបស់អ្នកត្រូវបានបិទ។ បើកមួយ រួចស្វែងរកនៅទីនេះ។</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">យកប្រភពរបស់អ្នក</string>
+    <string name="verse_download_all_subtitle_count">បន្ថែមប្រភព %1$d ពីហាង %2$d។ អ្នកក៏អាចជ្រើសរើសប្រភពផ្ទាល់ខ្លួនខាងក្រោមបានដែរ។</string>
+    <string name="verse_sources_adding_stores">កំពុងបន្ថែមហាង… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">គ្មានអ្វីនៅទីនេះត្រូវនឹងការកំណត់មាតិការបស់អ្នកទេ។</string>
+    <string name="verse_store_change_content_setting">ប្តូរការកំណត់មាតិកា</string>
+    <string name="verse_store_load_failed">មិនអាចផ្ទុកហាងនេះបានទេ។</string>
+    <string name="verse_store_loading">កំពុងផ្ទុកប្រភព…</string>
+    <string name="verse_store_set_up">រៀបចំ</string>
+    <string name="verse_store_self_hosted_hint">បើកវាពីប្រភពរបស់អ្នកនៅខាងលើ ដើម្បីបញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេរបស់អ្នក។</string>
+    <string name="verse_stores_self_hosted_title">ម៉ាស៊ីនបម្រើផ្ទាល់ខ្លួនរបស់អ្នក</string>
+    <string name="verse_stores_self_hosted_intro">ទាំងនេះភ្ជាប់ទៅម៉ាស៊ីនបម្រើដែលអ្នកដំណើរការដោយខ្លួនឯង។ ពួកវាមិនមែនជាផ្នែកនៃទាញយកទាំងអស់ទេ។</string>
+    <string name="verse_store_backup_copy">ច្បាប់ចម្លងបម្រុង</string>
+    <string name="verse_tier_safe">សុវត្ថិភាព</string>
+    <string name="verse_tier_mixed">ចម្រុះ</string>
+    <string name="verse_tier_some_18plus">ខ្លះ 18+</string>
+    <string name="verse_store_error_plain">មិនអាចទៅដល់ហាងនេះបានទេ។ ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="verse_store_error_detail">ព័ត៌មានលម្អិតកំហុស៖ %1$s</string>
+    <string name="verse_sources_no_search_results">គ្មានប្រភពត្រូវនឹង «%1$s» ទេ។</string>
+    <string name="verse_sources_clear_search">សម្អាតការស្វែងរក</string>
+    <string name="verse_sources_untrusted_plain">%1$d កំពុងរង់ចាំការអនុញ្ញាតរបស់អ្នក</string>
+
+    
+    <string name="verse_work_clear_filters">សម្អាតតម្រង</string>
+    <string name="verse_work_continue_reading_plain">បន្តអាន</string>
+    <string name="verse_work_continue_season">បន្ត · រដូវ %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">តម្រងរបស់អ្នកកំពុងលាក់ជំពូកទាំងអស់។</string>
+    <string name="verse_work_filtered_empty_episodes">តម្រងរបស់អ្នកកំពុងលាក់វគ្គទាំងអស់។</string>
+    <string name="verse_work_filtered_empty_seasons">តម្រងរបស់អ្នកកំពុងលាក់រដូវទាំងអស់។</string>
+    <string name="verse_work_find_other_sources">ស្វែងរកក្នុងប្រភពផ្សេងទៀត</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">ប្រលោមលោកស្រាល</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">ភាពយន្ត</string>
+    <string name="verse_work_format_music">តន្ត្រី</string>
+    <string name="verse_work_format_novel">ប្រលោមលោក</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">រឿងតែមួយ</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">ពិសេស</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV ខ្លី</string>
+    <string name="verse_work_list_failed">មិនអាចបន្ថែមនេះទៅក្នុងបញ្ជីបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="verse_work_list_visibility">តើអ្នកណាអាចមើលបញ្ជីនេះបាន?</string>
+    <string name="verse_work_migrate_plain">ផ្លាស់ទីទៅប្រភពផ្សេងទៀត</string>
+    <string name="verse_work_missing_items">%1$d លេខបាត់ក្នុងបញ្ជីនេះ។</string>
+    <string name="verse_work_open_anilist">បើកនៅលើ AniList</string>
+    <string name="verse_work_open_season">បើករដូវ %1$s</string>
+    <string name="verse_work_open_source_page">បើកទំព័រប្រភព</string>
+    <string name="verse_work_rating_failed">មិនអាចរក្សាទុកការវាយតម្លៃរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="verse_work_ratings_count">%1$d ការវាយតម្លៃ</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">ដកចេញពីបណ្ណាល័យ</string>
+    <string name="verse_work_role_background">ផ្ទៃខាងក្រោយ</string>
+    <string name="verse_work_role_main">ចម្បង</string>
+    <string name="verse_work_role_supporting">គាំទ្រ</string>
+    <string name="verse_work_select_hint">ចុចឱ្យជាប់លើធាតុមួយដើម្បីជ្រើសរើសវា។</string>
+    <string name="verse_work_showing_of">បង្ហាញ %1$d នៃ %2$d</string>
+    <string name="verse_work_sort_alpha">តាមអក្ខរក្រម</string>
+    <string name="verse_work_sort_az">A ដល់ Z</string>
+    <string name="verse_work_sort_date">តាមកាលបរិច្ឆេទ</string>
+    <string name="verse_work_sort_number">តាមលេខ</string>
+    <string name="verse_work_sort_source">លំដាប់ប្រភព</string>
+    <string name="verse_work_sort_za">Z ដល់ A</string>
+    <string name="verse_work_update_interval_plain">ចន្លោះពិនិត្យបច្ចុប្បន្នភាព</string>
+    <string name="verse_work_verse_average">មធ្យម Verse</string>
+    <string name="verse_work_view_cover">មើលគម្រប</string>
+    <string name="verse_work_you_are_here">អ្នកនៅទីនេះ</string>
+    <string name="verse_library_action_move">ផ្លាស់ទី</string>
+    <string name="verse_library_action_read">បានអាន</string>
+    <string name="verse_library_action_unread">មិនទាន់អាន</string>
+    <string name="verse_library_continue">បន្ត</string>
+    <string name="verse_library_error_sentence">មានបញ្ហាក្នុងការផ្ទុកបណ្ណាល័យរបស់អ្នក។</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">ដកចំណងជើង %1$s ចេញពីបណ្ណាល័យរបស់អ្នក? ប្រវត្តិការអានរបស់អ្នកនឹងនៅដដែល។</string>
+    <string name="verse_library_remove_confirm_one">ដកចំណងជើង 1 ចេញពីបណ្ណាល័យរបស់អ្នក? ប្រវត្តិការអានរបស់អ្នកនឹងនៅដដែល។</string>
+    <string name="verse_library_retry">ព្យាយាមម្តងទៀត</string>
+    <string name="verse_library_select_titles">ជ្រើសរើសចំណងជើង</string>
+    <string name="verse_library_show_all">បង្ហាញទាំងអស់</string>
+    <string name="verse_library_type_empty_sentence">មិនទាន់មានចំណងជើងប្រភេទនេះទេ។</string>
+    <string name="verse_profile_advanced_title">ការកំណត់កម្រិតខ្ពស់</string>
+    <string name="verse_profile_back">ត្រឡប់ក្រោយ</string>
+    <string name="verse_profile_backup_storage">ការបម្រុងទុក និងការផ្ទុក</string>
+    <string name="verse_profile_copy_debug">ចម្លងព័ត៌មានបំបាត់កំហុស</string>
+    <string name="verse_profile_creating_list">កំពុងបង្កើតបញ្ជី…</string>
+    <string name="verse_profile_deleting_account">កំពុងលុបគណនី…</string>
+    <string name="verse_profile_downloads_subtitle">ជំពូក និងវគ្គដែលបានរក្សាទុក</string>
+    <string name="verse_profile_follow_failed">មិនអាចធ្វើបច្ចុប្បន្នភាពការតាមដានបានទេ។ ព្យាយាមម្តងទៀត។</string>
+    <string name="verse_profile_go_to_sign_in">ទៅចូល</string>
+    <string name="verse_profile_list_empty_sentence">បញ្ជីនេះទទេ។</string>
+    <string name="verse_profile_list_error_sentence">មានបញ្ហាក្នុងការផ្ទុកបញ្ជីនេះ។</string>
+    <string name="verse_profile_load_error_sentence">មានបញ្ហាក្នុងការផ្ទុកអ្នកអាននេះ។</string>
+    <string name="verse_profile_not_synced_yet">មិនទាន់ធ្វើសមកាលកម្មទេ</string>
+    <string name="verse_profile_open_profile">បើកប្រវត្តិរូប</string>
+    <string name="verse_profile_open_reader">បើកអ្នកអានតាមឈ្មោះអ្នកប្រើ</string>
+    <string name="verse_profile_saving">កំពុងរក្សាទុក…</string>
+    <string name="verse_profile_sign_out_confirm">ចាកចេញពី Verse? បណ្ណាល័យរបស់អ្នកនៅលើឧបករណ៍នេះនឹងនៅដដែល។</string>
+    <string name="verse_profile_signing_in">កំពុងចូល…</string>
+    <string name="verse_profile_unnamed_reader">អ្នកអាន Verse</string>
+    <string name="verse_profile_uploading_avatar">កំពុងផ្ទុករូបថត…</string>
+
+    
+    <string name="verse_tier_lock_needed">កំណត់សោអេក្រង់ឧបករណ៍ជាមុនដើម្បីបង្កើនកម្រិតមាតិកា។</string>
+
+    
+    <string name="verse_home_hero_view">មើល</string>
+    <string name="verse_home_top_ten_trending">កំពូល 10 កំពុងពេញនិយម</string>
+    <string name="verse_home_search_hint">ស្វែងរករឿង</string>
+    <string name="verse_home_offline_note">អ្នកនៅក្រៅបណ្តាញ។ កំពុងបង្ហាញបណ្ណាល័យរបស់អ្នក។</string>
+
+    
+    <string name="verse_discover_filters">តម្រង</string>
+    <string name="verse_discover_more_genres">ប្រភេទបន្ថែម</string>
+    <string name="verse_discover_genres">ប្រភេទ</string>
+    <string name="verse_discover_website">គេហទំព័រ</string>
+    <string name="verse_discover_languages">ភាសា</string>
+    <string name="verse_discover_search_partial">ប្រភពខ្លះមិនអាចទាក់ទងបានទេ។ កំពុងបង្ហាញប្រភពដែលបានឆ្លើយតប។</string>
+    <string name="verse_discover_search_partial_empty">ប្រភពខ្លះមិនអាចទាក់ទងបានទេ ហើយប្រភពផ្សេងទៀតរកមិនឃើញអ្វីសម្រាប់ \"%1$s\" ទេ។</string>
+
+    
+    <string name="verse_your_sources">ប្រភពរបស់អ្នក</string>
+    <string name="verse_sources_see_stores">មើលហាងនៅខាងក្រោម</string>
+    <string name="verse_sources_setup_needed">ការកំណត់មាតិការបស់អ្នកកំពុងលាក់ប្រភពទាំងអស់។ ផ្លាស់ប្តូរវាដើម្បីទទួលបានប្រភព។</string>
+    <string name="verse_download_stopped">បានឈប់។ ប្រភព %1$d ត្រូវបានដំឡើង។</string>
+    <string name="verse_source_queued">នៅក្នុងជួរ</string>
+    <string name="verse_source_hidden_by_tier">បានដំឡើង — លាក់ដោយការកំណត់មាតិការបស់អ្នក</string>
+    <string name="verse_language_no_match">គ្មានភាសាណាដែលត្រូវនឹង «%1$s» ទេ។</string>
+    <string name="verse_tour_sources_hint">ប៊ូតុងនេះយកប្រភពរបស់អ្នក។ បន្ទាប់ពីដំណើរទស្សនកិច្ច សូមចុចវា — ឬជ្រើសរើសប្រភពរបស់អ្នកនៅខាងក្រោម។</string>
+    <string name="verse_store_search_hint">ស្វែងរកផ្នែកបន្ថែម</string>
+    <string name="verse_store_no_extension_match">គ្មានផ្នែកបន្ថែមណាដែលត្រូវនឹង «%1$s» ទេ។</string>
+
+    
+    <string name="verse_theme_sentence">ជ្រើសរើសរបៀបដែល Verse មើលទៅ។ វាផ្លាស់ប្តូរភ្លាមៗ។</string>
+    <string name="verse_theme_system_subtitle">តាមទូរស័ព្ទ</string>
+    <string name="verse_theme_light_subtitle">ផ្ទៃខាងក្រោយភ្លឺ</string>
+    <string name="verse_theme_dark_subtitle">ផ្ទៃខាងក្រោយខៀវចាស់</string>
+    <string name="verse_downloads_used">ប្រើដោយការទាញយក</string>
+    <string name="verse_downloads_see_titles">មើលចំណងជើងដែលបានទាញយក</string>
+    <string name="verse_downloads_wifi_only">ទាញយកតែតាម Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">សន្សំទិន្នន័យទូរស័ព្ទ</string>
+    <string name="verse_downloads_location">ទីតាំងទាញយក</string>
+    <string name="verse_downloads_delete_all">លុបការទាញយកទាំងអស់</string>
+    <string name="verse_downloads_delete_all_subtitle">បង្កើនទំហំទំនេរនៅលើទូរស័ព្ទនេះ</string>
+    <string name="verse_downloads_delete_confirm">ជំពូក និងវគ្គដែលបានទាញយកទាំងអស់នឹងត្រូវបានលុប។ បណ្ណាល័យរបស់អ្នកនៅដដែល។</string>
+    <string name="verse_downloads_deleted">បានលុបការទាញយក</string>
+    <string name="verse_downloads_delete_failed">មិនអាចលុបការទាញយកបានទេ។ សាកល្បងម្តងទៀត។</string>
+    <string name="verse_downloads_deleting">កំពុងលុបការទាញយក…</string>
+    <string name="verse_copied">បានចម្លង</string>
+    <string name="verse_language_search_hint">ស្វែងរកភាសា</string>
+    <string name="verse_language_clear_search">សម្អាតការស្វែងរក</string>
+    <string name="verse_language_no_results">គ្មានភាសាណាផ្គូផ្គងការស្វែងរករបស់អ្នកទេ។</string>
+    <string name="verse_library_filter">តម្រង</string>
+    <string name="verse_library_select">ជ្រើសរើស</string>
+    <string name="verse_library_selected_hidden">%1$s ត្រូវបានជ្រើសរើស និងលាក់ដោយតម្រង</string>
+    <string name="verse_library_undo">មិនធ្វើវិញ</string>
+    <string name="verse_library_action_failed">វាមិនបានដំណើរការទេ។ សាកល្បងម្តងទៀត។</string>
+    <string name="verse_library_category_gone">បញ្ជីនោះលែងមានទៀតហើយ។</string>
+    <string name="verse_library_identifying">កំពុងកំណត់អត្តសញ្ញាណ…</string>
+    <string name="verse_library_identify_failed">ចំណងជើងខ្លះមិនអាចកំណត់បានទេ។</string>
+    <string name="verse_library_lists_title">បញ្ជី</string>
+    <string name="verse_library_lists_showing">បង្ហាញ %1$s ក្នុងចំណោម %2$s បញ្ជី</string>
+    <string name="verse_library_list_hidden">លាក់</string>
+    <string name="verse_library_list_show">បង្ហាញ</string>
+    <string name="verse_library_new_list_hint">ឈ្មោះបញ្ជីថ្មី</string>
+    <string name="verse_library_create_list">បង្កើត</string>
+    <string name="verse_library_unread_count">%1$s មិនទាន់បានអាន</string>
+    <string name="verse_list_add_titles">បន្ថែមចំណងជើង</string>
+    <string name="verse_list_add_failed">មិនអាចបន្ថែមចំណងជើងនោះបានទេ។ សាកល្បងម្តងទៀត។</string>
+    <string name="verse_list_not_found">បញ្ជីនេះលែងមានទៀតហើយ។</string>
+    <string name="verse_list_no_candidates">ចំណងជើងដែលអ្នករក្សាទុកក្នុងបណ្ណាល័យនឹងបង្ហាញនៅទីនេះ។</string>
+    <string name="verse_list_already_added">មានក្នុងបញ្ជីនេះរួចហើយ</string>
+    <string name="verse_profile_last_synced">ធ្វើសមកាលកម្មចុងក្រោយ៖ %1$s</string>
+    <string name="verse_username_label">ឈ្មោះអ្នកប្រើ</string>
+    <string name="verse_advanced_appearance_subtitle">ស្បែកពណ៌ និងជម្រើសបង្ហាញទាំងអស់</string>
+    <string name="verse_advanced_downloads_subtitle">ល្បឿន ទ្រង់ទ្រាយ និងការទាញយកស្វ័យប្រវត្តិ</string>
+    <string name="verse_advanced_library_subtitle">ការតម្រៀប ប្រភេទ និងការអាប់ដេត</string>
+    <string name="verse_advanced_reader_subtitle">ទំព័រ ទិសដៅ និងភាពងាយស្រួលក្នុងការអាន</string>
+    <string name="verse_advanced_player_subtitle">ការចាក់ ចំណងជើងរង និងកាយវិការ</string>
+    <string name="verse_advanced_tracking_subtitle">ភ្ជាប់សេវាកម្មតាមដាន</string>
+    <string name="verse_advanced_browse_subtitle">ឥរិយាបថប្រភព និងផ្នែកបន្ថែម</string>
+    <string name="verse_advanced_security_subtitle">ចាក់សោកម្មវិធី និងការពារការចូលប្រើ</string>
+    <string name="verse_advanced_advanced_subtitle">ជម្រើសបច្ចេកទេសសម្រាប់អ្នកជំនាញ</string>
+
+    
+    <string name="verse_work_airing_in">ចាក់ផ្សាយក្នុង %1$s</string>
+    <string name="verse_work_chapter_fallback">ជំពូក</string>
+    <string name="verse_work_delete_chapters_count">លុប %1$d ជំពូក?</string>
+    <string name="verse_work_delete_episodes_count">លុប %1$d ភាគ?</string>
+    <string name="verse_work_episode_fallback">ភាគ</string>
+    <string name="verse_work_filter_any">ទាំងអស់</string>
+    <string name="verse_work_filter_exclude">ដកចេញ</string>
+    <string name="verse_work_filter_include">រួមបញ្ចូល</string>
+    <string name="verse_work_no_extra_info">គ្មានព័ត៌មានបន្ថែមសម្រាប់ស្នាដៃនេះទេ។</string>
+    <string name="verse_work_ratings_unavailable">ការវាយតម្លៃមិនអាចប្រើបានសម្រាប់ចំណងជើងនេះទេ។</string>
+    <string name="verse_work_scanlator_hidden">លាក់</string>
+    <string name="verse_work_scanlator_hidden_chapters">តម្រង scanlator របស់អ្នកកំពុងលាក់ជំពូកទាំងអស់។</string>
+    <string name="verse_work_scanlator_shown">បង្ហាញ</string>
+    <string name="verse_work_selected_count">បានជ្រើសរើស %1$d</string>
+    <string name="verse_work_show_badges">បង្ហាញស្លាក</string>
+    <string name="verse_work_show_titles">បង្ហាញចំណងជើង</string>
+    <string name="verse_work_tap_again_remove">ចុចការវាយតម្លៃរបស់អ្នកម្តងទៀតដើម្បីលុបវា។</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">ប្រភព 1 ត្រូវបានលាក់ដោយការកំណត់មាតិការបស់អ្នក</string>
+    <string name="verse_sources_hidden_by_tier_count">ប្រភព %1$d ត្រូវបានលាក់ដោយការកំណត់មាតិការបស់អ្នក</string>
+
+    
+    <string name="verse_work_scanlator_show_all">បង្ហាញទាំងអស់</string>
+    <string name="verse_work_scanlator_hide_all">លាក់ទាំងអស់</string>
+
+    
+    <string name="verse_genre_dementia">ជំងឺវង្វេង</string>
+    <string name="verse_genre_demons">បិសាច</string>
+    <string name="verse_genre_game">ហ្គេម</string>
+    <string name="verse_genre_harem">ហារ៉េម</string>
+    <string name="verse_genre_historical">ប្រវត្តិសាស្ត្រ</string>
+    <string name="verse_genre_isekai">អ៊ីសេកៃ</string>
+    <string name="verse_genre_josei">ចូសេ</string>
+    <string name="verse_genre_magic">វេទមន្ត</string>
+    <string name="verse_genre_martial_arts">សិល្បៈក្បាច់គុន</string>
+    <string name="verse_genre_military">យោធា</string>
+    <string name="verse_genre_parody">ផារ៉ូឌី</string>
+    <string name="verse_genre_police">ប៉ូលិស</string>
+    <string name="verse_genre_samurai">សាមូរ៉ៃ</string>
+    <string name="verse_genre_school_life">ជីវិតសាលា</string>
+    <string name="verse_genre_seinen">សេនេន</string>
+    <string name="verse_genre_shoujo">សូចូ</string>
+    <string name="verse_genre_shounen">សូនេន</string>
+    <string name="verse_genre_space">អវកាស</string>
+    <string name="verse_genre_super_power">អំណាចពិសេស</string>
+    <string name="verse_genre_vampire">បិសាចជញ្ជក់ឈាម</string>
+    <string name="verse_search_genre_by_name">ស្វែងរកតាមឈ្មោះ</string>
+    <string name="verse_search_genre_chip">ប្រភេទ: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">រក្សាទុកច្បាប់ចម្លងនៃបណ្ណាល័យ និងការកំណត់របស់អ្នក ឬយកមួយមកវិញ។</string>
+    <string name="verse_backup_now">បម្រុងទុកឥឡូវនេះ</string>
+    <string name="verse_backup_started">ការបម្រុងទុកបានចាប់ផ្តើម</string>
+    <string name="verse_backup_last">ការបម្រុងទុកចុងក្រោយ៖ %1$s</string>
+    <string name="verse_backup_never">មិនទាន់មានការបម្រុងទុកនៅលើទូរស័ព្ទនេះទេ។</string>
+    <string name="verse_advanced_data_subtitle">កាលវិភាគបម្រុងទុក ឃ្លាំងសម្ងាត់ និងការនាំចេញបណ្ណាល័យ</string>
+    <string name="verse_downloads_delete_partial">ការទាញយកខ្លះមិនអាចលុបបានទេ។ %1$s នៅតែនៅលើទូរស័ព្ទរបស់អ្នក។</string>
+    <string name="verse_downloads_location_app_folder">ថតកម្មវិធី Verse</string>
+    <string name="verse_library_identify_failed_soft">មិនអាចកំណត់អត្តសញ្ញាណបានទេ — ប៉ះដើម្បីព្យាយាមម្តងទៀត</string>
+    <string name="verse_profile_sign_in_unavailable">ការចូលមិនទាន់មាននៅក្នុងកំណែនេះទេ។ អ្វីផ្សេងទៀតទាំងអស់ដំណើរការដោយគ្មានគណនី។</string>
+    <string name="verse_theme_colors_on">ពណ៌ Verse ត្រូវបានបើក</string>
+    <string name="verse_theme_colors_off">ពណ៌ផ្សេងទៀតត្រូវបានបើក។ ជ្រើសរើស ភ្លឺ ងងឹត ឬប្រព័ន្ធ ដើម្បីប្រើពណ៌ Verse។</string>
+    <string name="verse_list_candidates_loading">កំពុងផ្ទុកចំណងជើងរបស់អ្នក…</string>
+    <string name="verse_list_candidates_failed">មិនអាចផ្ទុកចំណងជើងរបស់អ្នកបានទេ។</string>
+
+    
+    <string name="verse_sources_all_off">ប្រភពរបស់អ្នកត្រូវបានបិទ។ អ្នកអាចបើកវាវិញនៅក្នុង Extensions។</string>
+    <string name="verse_sources_manage_extensions">គ្រប់គ្រង Extensions</string>
+
+    
+    <string name="verse_manual_match_action">ស្វែងរកចំណងជើងនេះ</string>
+    <string name="verse_manual_match_explain">យើងមិនអាចផ្គូផ្គងចំណងជើងនេះដោយស្វ័យប្រវត្តិបានទេ។ សូមជ្រើសរើសចំណងជើងដែលត្រឹមត្រូវ៖</string>
+    <string name="verse_manual_match_none">គ្មានមួយក្នុងចំណោមទាំងនេះទេ</string>
+    <string name="verse_manual_match_no_results">យើងរកមិនឃើញអ្វីសម្រាប់ចំណងជើងនេះទេ។</string>
+    <string name="verse_manual_match_failed">មិនអាចផ្ទុកការផ្គូផ្គងបានទេ។ ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="verse_manual_match_searching">កំពុងស្វែងរក…</string>
+    <string name="verse_work_scanlators_title">អ្នកស្កេន</string>
+
+    
+    <string name="verse_manual_match_search_hint">វាយចំណងជើងជាភាសាអង់គ្លេស ឬរ៉ូម៉ាជី</string>
+    <string name="verse_manual_match_search_action">ស្វែងរក</string>
+
+    
+    <string name="verse_restore_sentence">នេះនឹងយកបណ្ណាល័យ បញ្ជី និងការកំណត់របស់អ្នកត្រឡប់មកវិញពីឯកសារបម្រុងដែលអ្នកបានជ្រើស។ អ្វីដែលមាននៅលើទូរស័ព្ទនេះឥឡូវនេះនឹងត្រូវបានជំនួសដោយអ្វីដែលនៅក្នុងឯកសារ។</string>
+    <string name="verse_restore_chosen_file">ឯកសារដែលអ្នកបានជ្រើស៖ %1$s</string>
+    <string name="verse_restore_unnamed_file">ឯកសារបម្រុង</string>
+    <string name="verse_restore_checking">កំពុងពិនិត្យឯកសារនេះ…</string>
+    <string name="verse_restore_working">កំពុងស្ដារឯកសារបម្រុងរបស់អ្នក… នេះអាចចំណាយពេលមួយរយៈ។ អ្នកអាចចាកចេញពីអេក្រង់នេះបាន — Verse នឹងប្រាប់អ្នកនៅពេលរួចរាល់។</string>
+    <string name="verse_restore_done">បណ្ណាល័យរបស់អ្នកត្រឡប់មកវិញហើយ។ ការកំណត់ត្រូវនឹងឯកសារ លើកលែងតែការកំណត់មាតិការបស់អ្នក ដែលការស្ដារមិនដែលបង្កើនឡើយ។</string>
+    <string name="verse_restore_failed">ការស្ដារមិនបានបញ្ចប់ទេ។ ពិនិត្យបណ្ណាល័យរបស់អ្នក រួចព្យាយាមម្ដងទៀត — ឬជ្រើសឯកសារបម្រុងផ្សេងទៀត។</string>
+    <string name="verse_restore_invalid_file">ឯកសារនេះមិនអាចអានជាឯកសារបម្រុង Verse បានទេ។ ជ្រើសឯកសារបម្រុងដែលបង្កើតដោយ Verse ហើយព្យាយាមម្ដងទៀត។</string>
+    <string name="verse_restore_missing_note">របស់ខ្លះនៅក្នុងឯកសារបម្រុងនេះត្រូវការប្រភព ឬគណនីដែលមិនទាន់រួចរាល់នៅលើទូរស័ព្ទនេះនៅឡើយ។ អ្នកនៅតែអាចស្ដារបាន; ផ្នែកទាំងនោះអាចមិនបើករហូតដល់អ្នកបន្ថែមវា។</string>
+    <string name="verse_restore_pick_other">ជ្រើសឯកសារផ្សេងទៀត</string>
+    <string name="verse_downloads_location_loading">កំពុងពិនិត្យ…</string>
+    <string name="verse_library_list_will_show">នឹងបង្ហាញនៅពេលអ្នកចុច Done</string>
+    <string name="verse_library_list_keep_hidden">រក្សាទុកលាក់</string>
+    <string name="verse_library_removed_count">បានលុបចំណងជើង %1$d ចេញពីបណ្ណាល័យរបស់អ្នក</string>
+
+    
+    <string name="verse_genre_yaoi">យ៉ាអូអ៊ី</string>
+    <string name="verse_genre_yuri">យូរី</string>
+    <string name="verse_genre_shounen_ai">សូណែនអាយ</string>
+    <string name="verse_genre_shoujo_ai">សូជូអាយ</string>
+    <string name="verse_search_clear_genre">សម្អាតប្រភេទ</string>
+    <string name="verse_discover_sources_tier_hidden">ការកំណត់មាតិការបស់អ្នកកំពុងលាក់ប្រភពរបស់អ្នក។ ផ្លាស់ប្តូរវាដើម្បីមើលពួកវានៅទីនេះ។</string>
+    <string name="verse_discover_change_content_setting">ផ្លាស់ប្តូរការកំណត់មាតិកា</string>
+    <string name="verse_discover_sources_language_hidden">ការកំណត់ភាសារបស់អ្នកកំពុងលាក់ប្រភពរបស់អ្នក។ បើកភាសាមួយនៅក្នុងប្រភពដើម្បីមើលពួកវានៅទីនេះ។</string>
+
+    
+    <string name="verse_restore_waiting">ការស្តារមួយទៀតកំពុងបញ្ចប់មុន។ ការស្តាររបស់អ្នកនឹងចាប់ផ្តើមដោយខ្លួនឯង។ អ្នកអាចចាកចេញពីអេក្រង់នេះបាន — Verse នឹងចាប់ផ្តើមវាសម្រាប់អ្នក។</string>
+    <string name="verse_restore_background">នៅតែស្ដារនៅផ្ទៃខាងក្រោយ។ អ្នកអាចចាកចេញបាន — បណ្ណាល័យរបស់អ្នកនឹងធ្វើបច្ចុប្បន្នភាពនៅពេលវាបញ្ចប់។</string>
+    <string name="verse_library_selected_list_a11y">បញ្ជី %1$s ត្រូវបានជ្រើស។ ប៉ះដើម្បីបង្ហាញបញ្ជីចម្បងរបស់អ្នក។</string>
+    <string name="verse_library_titles_in_list">ចំណងជើង %1$s ក្នុងបញ្ជីនេះ</string>
+    <string name="verse_library_titles_in_list_one">ចំណងជើង 1 ក្នុងបញ្ជីនេះ</string>
+    <string name="verse_library_titles_all_lists">ចំណងជើង %1$s ក្នុងបញ្ជីទាំងអស់</string>
+    <string name="verse_library_titles_all_lists_one">ចំណងជើង 1 ក្នុងបញ្ជីទាំងអស់</string>
+
+    
+    <string name="verse_home_badge_unread">ជំពូក និងភាគដែលមិនទាន់បានអាននៅលើប្រភពដែលអ្នកអាចមើលឃើញ៖ %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">កំពុងរក្សាទុក…</string>
+    <string name="verse_manual_match_confirm_failed">មិនអាចរក្សាទុកការផ្គូផ្គងនេះបានទេ។ ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</string>
+
+    
+    <string name="verse_download_nothing_new">គ្មានអ្វីថ្មីសម្រាប់ទាញយកទេ។</string>
+    <string name="verse_sources_extensions_off">ប្រភពដែលបានដំឡើងរបស់អ្នកត្រូវបានបិទ។ បើកវាម្តងទៀតនៅក្នុង Extensions។</string>
+    <string name="verse_sources_only_local">រហូតមកដល់ពេលនេះ មានតែឯកសារក្នុងតំបន់របស់អ្នកប៉ុណ្ណោះ។</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">ការកំណត់មាតិការបស់អ្នកកំពុងលាក់ប្រភពនេះ។ ផ្លាស់ប្តូរវាដើម្បីមើលចំណងជើងរបស់វានៅទីនេះ។</string>
+    <string name="verse_discover_trending_tier_hidden">ការកំណត់មាតិការបស់អ្នកកំពុងលាក់ចំណងជើងដែលកំពុងពេញនិយម។ ផ្លាស់ប្តូរវាដើម្បីមើលពួកវានៅទីនេះ។</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">រួចរាល់។ ប្រភព %1$d ត្រូវបានដំឡើង។ %2$d ត្រូវបានរំលងដោយសារការកំណត់ខ្លឹមសាររបស់អ្នក.</string>
+    <string name="verse_download_done_skipped_failures">%2$d ត្រូវបានរំលងដោយសារការកំណត់ខ្លឹមសាររបស់អ្នក. %1$d ត្រូវបានដំឡើង %3$d មិនអាចដំឡើងបានទេ។ ព្យាយាមម្តងទៀតនៅខាងក្រោម។</string>
+    <string name="verse_download_stopped_skipped">បានឈប់។ ប្រភព %1$d ត្រូវបានដំឡើង។ %2$d ត្រូវបានរំលងដោយសារការកំណត់ខ្លឹមសាររបស់អ្នក.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">ឥឡូវនេះមិនមានចំណងជើង %1$s កំពុងពេញនិយមទេ។</string>
+    <string name="verse_search_locals_only_tier_hidden">ឥឡូវនេះអាចស្វែងរកបានតែឯកសារក្នុងស្រុករបស់អ្នកប៉ុណ្ណោះ។ ប្រភពផ្សេងទៀតរបស់អ្នកត្រូវបានលាក់ដោយការកំណត់មាតិការបស់អ្នក។</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">ការកំណត់មាតិការបស់អ្នកកំពុងលាក់ចំណងជើងនេះ។ ផ្លាស់ប្តូរវាដើម្បីមើលបន្ថែមអំពីវានៅទីនេះ។</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">ការស្តារត្រូវបានបោះបង់មុនពេលវាបញ្ចប់។</string>
+    <string name="verse_restore_foreign_running">ការស្តារកំពុងដំណើរការរួចហើយ។ នៅពេលវាបញ្ចប់ អ្នកអាចស្តារឯកសារនេះបាន។</string>
+    <string name="verse_library_tier_hidden_count">ចំណងជើង %1$d ត្រូវបានលាក់ដោយការកំណត់មាតិការបស់អ្នក</string>
+    <string name="verse_library_tier_hidden_one">ចំណងជើង 1 ត្រូវបានលាក់ដោយការកំណត់មាតិការបស់អ្នក</string>
+    <string name="verse_library_list_hidden_search">គ្មានលទ្ធផលក្នុងបញ្ជីនេះទេ។ លទ្ធផលរបស់អ្នកនៅក្នុងបញ្ជីផ្សេងទៀតរបស់អ្នក។</string>
+    <string name="verse_library_list_hidden_filter">តម្រងប្រភេទរបស់អ្នកកំពុងលាក់បញ្ជីនេះ។</string>
+    <string name="verse_library_search_type_hidden">តម្រងប្រភេទរបស់អ្នកកំពុងលាក់លទ្ធផលរបស់អ្នក។</string>
+    <string name="verse_library_see_your_titles">មើលចំណងជើងរបស់អ្នក</string>
+    <string name="verse_tier_auth_failed">វាមិនបានសម្រេចទេ។ ការកំណត់មាតិការបស់អ្នកមិនបានផ្លាស់ប្តូរទេ។</string>
+    <string name="verse_profile_avatar_too_large">រូបភាពនោះធំពេក។ ជ្រើសរើសរូបតូចជាងនេះ។</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">ជម្រើសបន្ថែមសម្រាប់ %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">គ្មានលទ្ធផលត្រូវគ្នាក្នុងបញ្ជីដែលបង្ហាញរបស់អ្នកទេ។ លទ្ធផលរបស់អ្នកស្ថិតក្នុងបញ្ជីដែលលាក់របស់អ្នក។</string>
+    <string name="verse_library_type_hidden_lists">គ្មានចំណងជើងប្រភេទនេះក្នុងបញ្ជីដែលបង្ហាញរបស់អ្នកទេ។ ចំណងជើងរបស់អ្នកស្ថិតក្នុងបញ្ជីដែលលាក់របស់អ្នក។</string>
+    <string name="verse_library_titles_hidden_lists">ចំណងជើងរបស់អ្នកស្ថិតក្នុងបញ្ជីដែលលាក់របស់អ្នក។</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">ចំណងជើងដែលបានលាក់</string>
+    <string name="verse_list_add_check_failed">មិនអាចពិនិត្យចំណងជើងនេះឥឡូវនេះបានទេ។ សាកល្បងម្តងទៀតបន្តិចទៀត។</string>
+    <string name="verse_downloads_delete_still_working">នៅតែបន្តលុបការទាញយក។ វាអាចចំណាយពេលមួយរយៈ។</string>
+    <string name="verse_downloads_deleting_hide">លាក់</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">គ្មានលទ្ធផលសម្រាប់ \"%1$s\" ក្នុងឯកសារក្នុងស្រុករបស់អ្នកទេ។ បន្ថែមប្រភពដើម្បីស្វែងរកបន្ថែម។</string>
+    <string name="verse_work_tier_unchecked">ចំណងជើងនេះមិនទាន់ត្រូវបានពិនិត្យនៅឡើយទេ ដូច្នេះវានៅតែត្រូវបានលាក់សម្រាប់ពេលនេះ។ សាកល្បងម្តងទៀត ឬផ្លាស់ប្តូរការកំណត់មាតិការបស់អ្នកដើម្បីមើលវា។</string>
+    <string name="verse_list_add_hidden_by_tier">ចំណងជើងនោះត្រូវបានលាក់ដោយការកំណត់មាតិការបស់អ្នក ដូច្នេះវាមិនត្រូវបានបន្ថែមទេ។</string>
+    <string name="verse_download_run_error">មានបញ្ហាកើតឡើង ដូច្នេះការទាញយកបានឈប់មុនពេល។ ប្រភពចំនួន %1$d ត្រូវបានដំឡើង។ សូមព្យាយាមម្តងទៀតនៅខាងក្រោម។</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">ឥឡូវនេះអាចស្វែងរកបានតែឯកសារក្នុងស្រុករបស់អ្នកប៉ុណ្ណោះ។ ប្រភពរបស់អ្នកត្រូវបានបិទ។</string>
+    <string name="verse_search_locals_only_language_hidden">ឥឡូវនេះអាចស្វែងរកបានតែឯកសារក្នុងស្រុករបស់អ្នកប៉ុណ្ណោះ។ ការកំណត់ភាសារបស់អ្នកកំពុងលាក់ប្រភពរបស់អ្នក។</string>
+    <string name="verse_work_tier_checking">កំពុងពិនិត្យចំណងជើងនេះ…</string>
+    <string name="verse_work_tier_unchecked_no_match">ចំណងជើងនេះមិនទាន់ត្រូវបានពិនិត្យនៅឡើយទេ ដូច្នេះវានៅតែត្រូវបានលាក់សម្រាប់ពេលនេះ។ ស្វែងរកចំណងជើងដែលត្រឹមត្រូវដើម្បីពិនិត្យវា ឬផ្លាស់ប្តូរការកំណត់មាតិការបស់អ្នកដើម្បីមើលវា។</string>
+    <string name="verse_profile_list_more_title_one">ចំណងជើង ១ ទៀត</string>
+    <string name="verse_profile_list_more_titles">ចំណងជើង %1$d ទៀត</string>
+    <string name="verse_language_results_count">ភាសា: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">ការកំណត់មាតិការបស់អ្នកមិនអាចស្ដារបានទេ ដូច្នេះវានៅដដែល។ អ្វីៗផ្សេងទៀតត្រឡប់មកវិញហើយ។</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">កំពុងពិនិត្យចំណងជើង 1…</string>
+    <string name="verse_profile_list_checking_count">កំពុងពិនិត្យចំណងជើង %1$d…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">មិនអាចផ្ទុកការវាយតម្លៃបានទេ។ ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្ដងទៀត។</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">រកឃើញក្នុង %1$s — បើកវាពីលទ្ធផលខាងក្រោម</string>
 </resources>
