@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="action_filter">Filtras</string>
     <string name="action_menu">Meniu</string>
@@ -686,21 +686,15 @@
 \n
 \nAr vis tiek norite tęsti?</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Rodyti NSFW anime šaltinius</string>
-    <string name="pref_manga_content_tier">Mangos turinio lygis</string>
-    <string name="pref_manga_content_tier_safe_only">Tik saugus</string>
-    <string name="pref_manga_content_tier_safe_mixed">Saugus + mišrus</string>
+    
+    <string name="pref_manga_content_tier">Turinio lygis</string>
+    <string name="pref_manga_content_tier_safe_only">Slėpti 18+</string>
     <string name="pref_manga_content_tier_all">Viskas, įskaitant NSFW (18+)</string>
     <string name="unified_search_title">Bendra paieška</string>
     <string name="unified_search_hint">Ieškoti visuose jūsų šaltiniuose…</string>
     <string name="unified_search_tab_all">Visi</string>
-    <string name="unified_search_tab_arabic">Arabų šaltiniai</string>
-    <string name="unified_search_tab_english">Anglų šaltiniai</string>
     <string name="unified_search_show_more">Rodyti daugiau</string>
     <string name="unified_search_exact_match">Tikslus atitikmuo</string>
-    <string name="unified_search_source_error">Šiame šaltinyje ieškoti nepavyko</string>
-    <string name="unified_search_no_sources">Šaltinių dar neįdiegta</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -721,10 +715,7 @@
     <string name="work_relation_summary">Santrauka</string>
     <string name="work_relation_other">Susiję</string>
     <string name="verse_profile">Profilis</string>
-    <string name="verse_profile_signed_out_title">Jūsų Verse profilis</string>
-    <string name="verse_profile_signed_out_summary">Prisijunkite, kad sinchronizuotumėte biblioteką ir skaitymo pažangą tarp įrenginių, vertintumėte kūrinius, kurtumėte viešus sąrašus ir sektumėte kitus skaitytojus. Programa lieka visiškai naudojama ir be paskyros.</string>
     <string name="verse_sign_in_google">Prisijungti naudojant „Google“</string>
-    <string name="verse_sign_in_coming_soon">Prisijungimas netrukus</string>
     <string name="verse_sign_out">Atsijungti</string>
     <string name="verse_delete_account">Ištrinti paskyrą</string>
     <string name="verse_delete_account_confirm">Ištrinti jūsų Verse paskyrą ir visus sinchronizuotus duomenis? Šio veiksmo atšaukti negalima. Vietinė biblioteka šiame įrenginyje liks nepaliesta.</string>
@@ -737,16 +728,10 @@
     <string name="verse_bio">Aprašas</string>
     <string name="verse_edit_profile">Redaguoti profilį</string>
     <string name="verse_change_avatar">Keisti avatarą</string>
-    <string name="verse_privacy_note">Sinchronizavimas saugo jūsų bibliotekos įrašus ir skaitymo bei žiūrėjimo pažangą, jūsų vertinimus ir sąrašus bei jūsų profilį. Kol nesate prisijungę, niekas neįkeliama. Ištrynus paskyrą visa tai pašalinama iš serverio.</string>
-    <string name="verse_stats_works">Kūriniai</string>
-    <string name="verse_stats_completed">Užbaigta</string>
     <string name="verse_followers">Sekėjai</string>
     <string name="verse_following">Sekami</string>
     <string name="verse_follow">Sekti</string>
     <string name="verse_unfollow">Nebesekti</string>
-    <string name="verse_find_people">Rasti žmonių</string>
-    <string name="verse_username_search_hint">Ieškoti pagal naudotojo vardą</string>
-    <string name="verse_user_not_found">Naudotojas nerastas</string>
     <string name="verse_my_lists">Mano sąrašai</string>
     <string name="verse_no_lists_yet">Sąrašų dar nėra</string>
     <string name="verse_create_list">Sukurti sąrašą</string>
@@ -756,8 +741,6 @@
     <string name="verse_add_to_list">Pridėti prie sąrašo</string>
     <string name="verse_added_to_list">Pridėta prie sąrašo</string>
     <string name="verse_ratings">Vertinimai</string>
-    <string name="verse_rate_this">Įvertinti šį kūrinį</string>
-    <string name="verse_rating_average">%1$s vidurkis iš %2$d Verse vertinimų</string>
     <string name="verse_rating_anilist">AniList vidurkis: %s</string>
     <string name="verse_reaction_love">Dievinu</string>
     <string name="verse_reaction_like">Patinka</string>
@@ -771,37 +754,16 @@
     <string name="verse_sync_failed">Sinchronizavimas nepavyko, bus bandoma dar kartą</string>
     <string name="verse_generic_error">Kažkas nutiko. Bandykite dar kartą.</string>
     <string name="communityStores.title">Bendruomenės parduotuvės</string>
-    <string name="communityStores.settingsSubtitle">Pasirenkamos trečiųjų šalių saugyklos, kurias įjungiate patys</string>
-    <string name="communityStores.intro">Verse pateikiama tik su įjungtomis saugiomis ir legaliomis parduotuvėmis. Toliau pateiktos bendruomenės parduotuvės yra trečiųjų šalių saugyklos: niekas nepridedama, kol nepaliesite „Įjungti“, o Verse jų turinio netalpina ir nepritaria jam.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa ir manhua</string>
-    <string name="communityStores.enableAll">Įjungti visas</string>
-    <string name="communityStores.enable">Įjungti</string>
-    <string name="communityStores.enabled">Įjungta</string>
     <string name="communityStores.languages">Kalbos: %1$s</string>
     <string name="communityStores.arabicVerified">Įtraukti arabų šaltiniai</string>
     <string name="communityStores.origin">Kilmė: %1$s</string>
     <string name="communityStores.fingerprint">Pasirašymo raktas: %1$s</string>
-    <string name="communityStores.tierSafe">Saugus</string>
-    <string name="communityStores.tierMixed">Mišrus</string>
-    <string name="communityStores.tierMixed18">Mišrus +18</string>
     <string name="communityStores.thirdPartyWarning">Trečiosios šalies saugykla, pridėta jūsų pasirinkimu. Verse jos turinio netalpina ir nepritaria jam.</string>
     <string name="communityStores.selfHostedNote">Savarankiškai talpinama: jungiasi prie serverio ir bibliotekos, kuriuos valdote patys. Viešo katalogo nėra.</string>
     <string name="communityStores.upgradeNote">Ši parduotuvė naudoja šiuolaikinį parduotuvių formatą. Jos plėtiniai diegiami ir veikia tiesiogiai.</string>
     <string name="communityStores.openMangaRepos">Atidaryti mangos plėtinių parduotuves</string>
-    <string name="communityStores.enableAllDialogTitle">Įjungti visas bendruomenės parduotuves?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Taip visos toliau pateiktos anime bendruomenės parduotuvės bus pridėtos kaip trečiųjų šalių saugyklos jūsų pačių pasirinkimu.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Taip visos toliau pateiktos mangos bendruomenės parduotuvės bus pridėtos kaip trečiųjų šalių saugyklos jūsų pačių pasirinkimu.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Suaugusiųjų (+18) šaltiniai liks paslėpti, kol naršymo nustatymuose neįjungsite NSFW šaltinių parinkties.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse neatsako už trečiųjų šalių turinį, pasiekiamumą ar saugumą. Bet kurią parduotuvę galite pašalinti bet kada.</string>
-    <string name="communityStores.enableAllConfirm">Įjungti visas</string>
-    <string name="communityStores.summaryTitle">Bendruomenės parduotuvės</string>
-    <string name="communityStores.summarySuccess">%1$s — įjungta</string>
-    <string name="communityStores.summaryFailed">%1$s — pridėti nepavyko</string>
-    <string name="communityStores.errorNetwork">Pridėti nepavyko: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Pridėti nepavyko: saugyklos patikrinti nepavyko.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Pridėti nepavyko: kita saugykla jau naudoja šį pasirašymo raktą.</string>
-    <string name="communityStores.errorNeedsUpgrade">Pridėti nepavyko: šios parduotuvės patikrinti nepavyko.</string>
     <string name="communityStores.descGeneric">Trečiosios šalies plėtinių saugykla.</string>
     <string name="communityStores.descYuzonoAnime">Didžiausias anime katalogas su geriausiu arabų šaltinių padengimu bei anglų ir pasauliniais šaltiniais.</string>
     <string name="communityStores.descSecozzi">Žiūrėkite iš savo Jellyfin, Stremio ar Torbox bibliotekos. Įjungta pagal numatytuosius nustatymus, nes teikia tik jūsų pačių talpinamą mediją.</string>
@@ -820,91 +782,39 @@
     <string name="verse_update_now">Atnaujinti dabar</string>
     <string name="verse_update_later">Vėliau</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Apie Verse</string>
-    <string name="about_verse_disclaimer">Verse yra skaitytuvas ir grotuvas šaltiniams, kuriuos pridedate patys. Verse nehostina, nesaugo ir neplatina jokios medijos — jūsų biblioteka, jūsų šaltiniai.</string>
     <string name="browse_clear_filters">Išvalyti filtrus</string>
-    <string name="browse_empty_results_hint">Čia niekas neatitinka jūsų filtrų. Išvalykite juos arba ieškokite visuose šaltiniuose.</string>
-    <string name="browse_from_source">iš %1$s</string>
     <string name="browse_genre_all">Visi žanrai</string>
-    <string name="browse_listing_latest">Naujausi</string>
     <string name="browse_listing_popular">Populiarūs</string>
-    <string name="browse_no_sources_message">Verse skaito iš jūsų pridėtų šaltinių. Pridėkite pirmąjį šaltinį, kad pradėtumėte naršyti.</string>
-    <string name="browse_no_sources_title">Dar nėra šaltinių</string>
-    <string name="browse_results_count">%1$s rezultatų</string>
-    <string name="browse_search_all_sources">Ieškoti visuose šaltiniuose</string>
-    <string name="browse_source_error_title">Šio šaltinio nepavyko įkelti</string>
     <string name="ext_add_store_and_trust">Pridėti parduotuvę ir pasitikėti</string>
     <string name="ext_add_store_named_and_trust">Pridėti %1$s ir pasitikėti</string>
     <string name="ext_counts_available">%1$s prieinama</string>
     <string name="ext_counts_hidden_content">%1$s paslėpta turinio filtro</string>
     <string name="ext_counts_hidden_language">%1$s paslėpta pagal kalbą</string>
     <string name="ext_no_stores_message">Dar nepridėta plėtinių parduotuvių, todėl nėra iš ko diegti. Pridėkite parduotuvę, kad matytumėte plėtinius.</string>
-    <string name="home_because_section">Nes skaitėte</string>
-    <string name="home_because_subtitle">Rekomendacijos iš AniList metaduomenų pagal jūsų biblioteką</string>
     <string name="home_because_title">Nes skaitėte %1$s</string>
-    <string name="home_browse_all">Naršyti visus šaltinius</string>
     <string name="home_continue_title">Tęsti</string>
-    <string name="home_customize">Tinkinti pagrindinį</string>
     <string name="home_empty_add_sources">Pridėti šaltinių</string>
-    <string name="home_empty_browse">Naršyti</string>
-    <string name="home_empty_message">Verse čia rodo jūsų biblioteką ir šaltinius. Pridėkite šaltinių, kad pradėtumėte skaityti ir žiūrėti.</string>
     <string name="home_empty_title">Jūsų Verse tuščia</string>
     <string name="home_hero_continue">Tęsti</string>
     <string name="home_hero_details">Išsamiau</string>
-    <string name="home_hero_read">Skaityti</string>
-    <string name="home_new_chapters_subtitle">Iš jūsų bibliotekos per pastarąsias 7 dienas</string>
     <string name="home_new_chapters_title">Nauji skyriai ir epizodai</string>
     <string name="home_popular_on_source">Populiaru %1$s</string>
-    <string name="home_popular_section">Populiaru jūsų šaltiniuose</string>
-    <string name="home_popular_source_note">Tiesiogiai iš jūsų šaltinio — Verse nieko nehostina</string>
-    <string name="home_search_hint">Ieškoti šaltiniuose</string>
-    <string name="home_section_hidden">Paslėpta</string>
-    <string name="home_section_hide">Slėpti</string>
-    <string name="home_section_pin">Prisegti viršuje</string>
-    <string name="home_section_pinned">Prisegta</string>
-    <string name="home_section_visible">Rodoma</string>
     <string name="home_see_all">Žiūrėti visus</string>
-    <string name="home_setup_choose">Pasirinkti parduotuves</string>
-    <string name="home_setup_enable_anime">Įjungti visas anime parduotuves</string>
-    <string name="home_setup_enable_manga">Įjungti visas manga parduotuves</string>
-    <string name="home_setup_message">Verse nieko nehostina — skaito ir groja iš jūsų pridėtų šaltinių. Įjunkite bendruomenės parduotuves, kad užpildytumėte lentynas, arba pasirinkite savąsias.</string>
-    <string name="home_setup_title">Pridėkite šaltinius</string>
-    <string name="home_tier_chip">Turinys: %1$s</string>
-    <string name="home_tier_dialog_message">Verse rodo tik plėtinius, atitinkančius jūsų turinio lygį. Sumažinimas įsigalioja iš karto; padidinimas prašo patvirtinimo naršymo nustatymuose.</string>
-    <string name="home_top_ten_title">Šiandienos Top 10</string>
-    <string name="home_trending_source_note">Tendencijų informacija iš AniList metaduomenų — bakstelėkite, kad rastumėte šaltiniuose</string>
     <string name="home_trending_title">Dabar tendencijoje</string>
     <string name="label_home">Pagrindinis</string>
-    <string name="library_category_empty">Šioje kategorijoje dar nieko nėra. Pridėkite pavadinimų iš Naršyti arba Pagrindinio.</string>
-    <string name="library_empty_browse_sources">Pridėti šaltinių</string>
-    <string name="library_empty_discover">Atrasti</string>
-    <string name="library_empty_message">Pavadinimai, kuriuos išsaugosite iš šaltinių, bus čia — manga, manhwa ir anime kartu.</string>
-    <string name="library_empty_title">Jūsų biblioteka tuščia</string>
     <string name="library_filter_all">Visi</string>
-    <string name="library_progress_count">%1$s iš %2$s</string>
-    <string name="library_remove_confirmation">Pašalinti pasirinktus pavadinimus iš bibliotekos? Skaitymo istorija išliks.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Didėjančiai</string>
     <string name="sort_direction_descending">Mažėjančiai</string>
     <string name="sources_add_extensions">Pridėti plėtinių</string>
     <string name="sources_anime_extensions">Anime plėtiniai</string>
-    <string name="sources_anime_stores">Anime plėtinių parduotuvės</string>
-    <string name="sources_community_stores_subtitle">Pasirenkamos trečiųjų šalių parduotuvės, kurias įjungiate patys</string>
     <string name="sources_disable_source">Išjungti šaltinį</string>
-    <string name="sources_intro">Verse nieko nehostina — viskas čia gaunama iš jūsų pridėtų šaltinių. Įdiekite plėtinius, tada skaitykite ir žiūrėkite iš jų skiltyje Naršyti.</string>
-    <string name="sources_manage_stores_subtitle">Saugyklos, iš kurių diegiami jūsų plėtiniai</string>
     <string name="sources_manga_extensions">Manga ir manhwa plėtiniai</string>
-    <string name="sources_manga_stores">Manga plėtinių parduotuvės</string>
-    <string name="sources_more_subtitle">Jūsų šaltiniai, plėtiniai ir parduotuvės</string>
-    <string name="sources_my_sources">Mano šaltiniai</string>
     <string name="sources_none_installed">Dar neįdiegta šaltinių. Pridėkite plėtinį žemiau ir jo šaltiniai iš karto atsiras čia.</string>
     <string name="sources_open_source">Atidaryti šaltinį</string>
     <string name="sources_search_hint">Ieškoti šaltiniuose</string>
-    <string name="sources_stores">Parduotuvės</string>
-    <string name="sources_tier_subtitle">Kontroliuoja, kurie plėtiniai rodomi</string>
-    <string name="sources_title">Šaltiniai ir plėtiniai</string>
-    <string name="sources_untrusted_count">%1$s nepatikimi</string>
     <string name="sources_updates_count">%1$s atnaujinimų</string>
     <string name="store_fetch_failed_title">Kai kurių parduotuvių nepavyko pasiekti</string>
     <string name="store_match_banner_message">Šie plėtiniai pasirašyti parduotuvės, kurios dar nepridėjote. Pridėkite parduotuvę ir jie taps patikimi.</string>
@@ -917,6 +827,581 @@
     <string name="updates_filter_yesterday">Vakar</string>
     <string name="work_find_in_sources">Rasti šaltiniuose</string>
     <string name="work_franchise_order">Žiūrėjimo / skaitymo tvarka</string>
-    <string name="work_metadata_source_note">Išsami informacija ir iliustracijų duomenys iš AniList metaduomenų. Verse nieko nehostina — skaitymas ir žiūrėjimas vyksta jūsų šaltiniuose.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Nepavyko įkelti pagrindinio puslapio. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="verse_home_featured_page">Rekomenduojama %1$d iš %2$d</string>
+
+    
+    <string name="verse_discover_title">Atraskite</string>
+    <string name="verse_discover_trending">Populiaru dabar</string>
+    <string name="verse_discover_no_sources">Pridėkite šaltinį, kad pradėtumėte skaityti ir žiūrėti.</string>
+    <string name="verse_discover_no_results">Nieko neatitiko jūsų filtrų.</string>
+    <string name="verse_discover_search_prompt">Ieškokite anime, mangos ir manhwa savo šaltiniuose.</string>
+    <string name="verse_discover_no_match">Nėra rezultatų „%1$s“.</string>
+    <string name="verse_discover_search_no_sources">Pirmiausia pridėkite šaltinį, tada ieškokite čia.</string>
+    <string name="verse_discover_clear_search">Išvalyti paiešką</string>
+    <string name="verse_discover_trending_error">Populiarių dabar įkelti nepavyko.</string>
+
+    
+    <string name="verse_work_about">Apie</string>
+    <string name="verse_work_read_more">Skaityti daugiau</string>
+    <string name="verse_work_read_less">Skaityti mažiau</string>
+    <string name="verse_work_no_description">Aprašymo dar nėra.</string>
+    <string name="verse_work_details">Išsami informacija</string>
+    <string name="verse_work_more">Daugiau</string>
+    <string name="verse_work_load_error">Nepavyko įkelti papildomos informacijos apie šį pavadinimą.</string>
+    <string name="verse_work_start_reading">Pradėti skaityti</string>
+    <string name="verse_work_continue_reading">Tęsti · %1$s skyrius</string>
+    <string name="verse_work_read_from_start">Skaityti nuo pradžių</string>
+    <string name="verse_work_start_watching">Pradėti žiūrėti</string>
+    <string name="verse_work_continue_watching">Tęsti · %1$s serija</string>
+    <string name="verse_work_continue_watching_plain">Tęsti žiūrėjimą</string>
+    <string name="verse_work_watch_from_start">Žiūrėti nuo pradžių</string>
+    <string name="verse_work_tracking">Sekimas</string>
+    <string name="verse_work_copy_link">Kopijuoti nuorodą</string>
+    <string name="verse_work_source_settings">Šaltinio nustatymai</string>
+    <string name="verse_work_sort_newest">Pirmiausia naujausi</string>
+    <string name="verse_work_sort_oldest">Pirmiausia seniausi</string>
+    <string name="verse_work_no_chapters">Skyrių dar nėra.</string>
+    <string name="verse_work_no_episodes">Serijų dar nėra.</string>
+    <string name="verse_work_no_seasons">Sezonų dar nėra.</string>
+    <string name="verse_work_read_state">Perskaityta</string>
+    <string name="verse_work_watched_state">Peržiūrėta</string>
+    <string name="verse_work_next">Kitas</string>
+    <string name="verse_work_downloaded">Atsisiųsta</string>
+    <string name="verse_work_downloading">Atsisiunčiama</string>
+    <string name="verse_work_sign_in">Prisijungti</string>
+    <string name="verse_work_sign_in_prompt">Prisijunkite, kad įvertintumėte šį pavadinimą ir išsaugotumėte jį savo sąrašuose.</string>
+    <string name="verse_work_your_rating">Jūsų įvertinimas</string>
+    <string name="verse_work_your_reaction">Jūsų reakcija</string>
+    <string name="verse_work_be_first">Įvertinkite šį pavadinimą pirmieji.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d įvertinimų</string>
+    <string name="verse_work_average_rating">Vidutinis įvertinimas</string>
+    <string name="verse_work_find_hint">Ieškokite šio pavadinimo savo šaltiniuose.</string>
+    <string name="verse_work_also_known_as">Dar žinoma kaip</string>
+    <string name="verse_work_format">Formatas</string>
+    <string name="verse_work_year">Metai</string>
+    <string name="verse_work_next_update">Kitas atnaujinimas</string>
+    <string name="verse_work_related_on_source">Susiję šiame šaltinyje</string>
+    <string name="verse_work_type">Tipas</string>
+    <string name="verse_work_source">Šaltinis</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Šiame sąraše dar nieko nėra.</string>
+    <string name="verse_library_category_main">Pagrindinis</string>
+    <string name="verse_library_clear_search">Išvalyti paiešką</string>
+    <string name="verse_library_discover_titles">Atrasti pavadinimus</string>
+    <string name="verse_library_done">Atlikta</string>
+    <string name="verse_library_empty_sentence">Pavadinimai, kuriuos išsaugosite, gyvens čia.</string>
+    <string name="verse_library_more_options">Daugiau parinkčių</string>
+    <string name="verse_library_no_results_sentence">Nieko neatitinka jūsų paieškos.</string>
+    <string name="verse_library_random_title">Atidaryti atsitiktinį pavadinimą</string>
+    <string name="verse_library_remove">Pašalinti</string>
+    <string name="verse_library_search_hint">Ieškoti savo bibliotekoje</string>
+    <string name="verse_library_selected_count">Pasirinkta: %1$s</string>
+    <string name="verse_profile_about_anilist_credit">Pavadinimų informacija ir iliustracijų duomenys gaunami iš AniList.</string>
+    <string name="verse_profile_account">Paskyra</string>
+    <string name="verse_profile_following_empty">Kai seksite skaitytojus, jie pasirodys čia.</string>
+    <string name="verse_profile_following_title">Žmonės, kuriuos sekate</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Jūsų duomenys</string>
+    <string name="verse_profile_group_your_app">Jūsų programėlė</string>
+    <string name="verse_profile_no_followers_sentence">Dar nėra sekėjų.</string>
+    <string name="verse_profile_no_following_sentence">Dar nieko nesekate.</string>
+    <string name="verse_profile_no_lists_sentence">Dar neturite sąrašų.</string>
+    <string name="verse_profile_replay_tour">Pakartoti turą</string>
+    <string name="verse_profile_retry">Bandyti dar kartą</string>
+    <string name="verse_profile_sign_in_sentence">Prisijunkite, kad sinchronizuotumėte biblioteką ir sektumėte skaitytojus.</string>
+    <string name="verse_profile_sources">Šaltiniai</string>
+    <string name="verse_profile_stats_chapters">Perskaityti skyriai</string>
+    <string name="verse_profile_stats_episodes">Peržiūrėti epizodai</string>
+    <string name="verse_profile_stats_titles">Sekami pavadinimai</string>
+    <string name="verse_profile_updates">Atnaujinimai</string>
+    <string name="verse_profile_user_not_found_sentence">Nepavyko rasti šio skaitytojo.</string>
+    <string name="verse_profile_group_help">Pagalba ir apie</string>
+    <string name="verse_profile_advanced">Išplėstinė</string>
+    <string name="verse_profile_advanced_subtitle">Skaityklė, grotuvas ir kita</string>
+    <string name="verse_profile_content_tier_message">18+ slėpimas slepia 18+ pavadinimus ir suaugusiųjų šaltinius. Mišrūs šaltiniai lieka matomi. Rodant viską, prašoma įrenginio patvirtinimo.</string>
+
+    
+    <string name="verse_first_run_title">Pasirinkite kalbą</string>
+    <string name="verse_first_run_subtitle">Vėliau galėsite ją pakeisti Nustatymuose.</string>
+    <string name="verse_first_run_continue">Tęsti</string>
+    <string name="verse_tour_home">Tai jūsų pagrindinis ekranas. Čia rodomi nauji ir populiarūs pavadinimai.</string>
+    <string name="verse_tour_browse">Čia raskite anime, manga ir manhwa.</string>
+    <string name="verse_tour_library">Viskas, ką sekate, yra čia.</string>
+    <string name="verse_tour_done_title">Esate pasiruošę!</string>
+    <string name="verse_tour_done">Mėgaukitės Verse. Pradėkite atsisiųsdami savo šaltinius.</string>
+    <string name="verse_tour_next">Toliau</string>
+    <string name="verse_tour_skip">Praleisti turą</string>
+    <string name="verse_tour_finish">Gauti šaltinius</string>
+    <string name="verse_download_all_sources">Atsisiųsti visus šaltinius</string>
+    <string name="verse_download_all_subtitle">Prideda šaltinius vienu palietimu. Taip pat galite pasirinkti savo žemiau.</string>
+    <string name="verse_downloading_sources">Atsisiunčiami šaltiniai…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Atlikta. Įdiegta šaltinių: %1$d.</string>
+    <string name="verse_download_done_failures">Įdiegta: %1$d, nepavyko: %2$d. Bandykite dar kartą žemiau.</string>
+    <string name="verse_source_install">Įdiegti</string>
+    <string name="verse_source_installing">Įdiegiama…</string>
+    <string name="verse_source_installed">Įdiegta</string>
+    <string name="verse_details">Išsami informacija</string>
+    <string name="verse_hide_details">Slėpti išsamią informaciją</string>
+    <string name="verse_stores_intro_short">Pasirinkite parduotuvę, kad pridėtumėte jos šaltinius.</string>
+    <string name="verse_store_short_yuzono">Anime arabų, anglų ir kitomis kalbomis</string>
+    <string name="verse_store_short_secozzi">Jūsų pačių Jellyfin arba Stremio biblioteka</string>
+    <string name="verse_store_short_salmanbappi">Anime šaltiniai daugeliu kalbų</string>
+    <string name="verse_store_short_project_nox">Daugiau anime šaltinių</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime atsarginė kopija</string>
+    <string name="verse_store_short_keiyoushi">Manga ir manhwa daugeliu kalbų</string>
+    <string name="verse_store_short_bilalmesk">Manga ir manhwa arabų ir anglų kalbomis</string>
+    <string name="verse_store_short_kavita">Jūsų pačių Kavita serveris</string>
+    <string name="verse_store_short_mhrepo">Manga šaltiniai daugeliu kalbų</string>
+    <string name="verse_store_short_nyora">Daugiau manga šaltinių</string>
+    <string name="verse_store_short_generic">Šaltiniai jūsų bibliotekai</string>
+    <string name="verse_sources_all_installed">Visi šaltiniai įdiegti.</string>
+    <string name="verse_store_install_failed">Nepavyko įdiegti. Palieskite, kad bandytumėte dar kartą.</string>
+    <string name="verse_sources_title">Šaltiniai</string>
+    <string name="verse_sources_preparing">Ruošiama…</string>
+    <string name="verse_sources_choose_extensions">Pasirinkite plėtinius</string>
+    <string name="verse_sources_installed_count">Įdiegta %1$d iš %2$d</string>
+    <string name="verse_sources_load_failed">Nepavyko įkelti šaltinių. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="verse_tour_start_reading">Pradėti skaityti</string>
+    <string name="verse_tour_step_progress">%1$d iš %2$d</string>
+    <string name="verse_guide_title">Pradžia</string>
+    <string name="verse_guide_subtitle">Keli neprivalomi žingsniai. Viską vėliau galėsite pakeisti Nustatymuose.</string>
+
+    
+    <string name="verse_home_empty_message">Pridėkite šaltinį ir jūsų istorijos pasirodys čia.</string>
+    <string name="verse_home_progress_chapters">%1$s iš %2$s skyrių</string>
+    <string name="verse_home_progress_episodes">%1$s iš %2$s serijų</string>
+    <string name="verse_discover_sources">Šaltiniai</string>
+    <string name="verse_discover_no_genre_in_source">%2$s dar nėra %1$s pavadinimų.</string>
+    <string name="verse_discover_section_empty">Čia dar nieko nėra.</string>
+    <string name="verse_discover_nothing_loaded">Šiuo metu nieko nepavyko įkelti.</string>
+    <string name="verse_discover_offline_banner">Nieko neįkelta. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="verse_discover_see_all_trending">Rodyti visas tendencijas</string>
+    <string name="verse_discover_show_less">Rodyti mažiau</string>
+    <string name="verse_discover_more_sources">Daugiau šaltinių</string>
+    <string name="verse_discover_sources_off">Jūsų šaltiniai išjungti. Įjunkite vieną, kad čia matytumėte jo pavadinimus.</string>
+    <string name="verse_discover_open_sources">Atidaryti šaltinius</string>
+    <string name="verse_discover_source_load_error">%1$s šiuo metu neįkelta.</string>
+    <string name="verse_discover_search_unreachable">Paieška negalėjo pasiekti jūsų šaltinių.</string>
+    <string name="verse_discover_search_empty_sources">Nėra rezultatų %1$d kituose šaltiniuose.</string>
+    <string name="verse_discover_found_in">Rasta: %1$s — atidaroma…</string>
+    <string name="verse_discover_popular_searches">Populiarios paieškos</string>
+    <string name="verse_discover_catalogue_error">Šis šaltinis šiuo metu neįkeltas.</string>
+    <string name="verse_discover_catalogue_empty">Čia dar nieko nėra.</string>
+    <string name="verse_discover_in_library">Bibliotekoje</string>
+    <string name="verse_discover_search_sources_off">Jūsų šaltiniai išjungti. Įjunkite vieną ir ieškokite čia.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Gaukite savo šaltinius</string>
+    <string name="verse_download_all_subtitle_count">Prideda %1$d šaltinių iš %2$d parduotuvių. Žemiau taip pat galite pasirinkti savus.</string>
+    <string name="verse_sources_adding_stores">Pridedamos parduotuvės… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Čia niekas neatitinka jūsų turinio nustatymo.</string>
+    <string name="verse_store_change_content_setting">Keisti turinio nustatymą</string>
+    <string name="verse_store_load_failed">Nepavyko įkelti šios parduotuvės.</string>
+    <string name="verse_store_loading">Įkeliami šaltiniai…</string>
+    <string name="verse_store_set_up">Nustatyti</string>
+    <string name="verse_store_self_hosted_hint">Atidarykite tai iš Jūsų šaltinių viršuje, kad įvestumėte serverio adresą.</string>
+    <string name="verse_stores_self_hosted_title">Jūsų pačių serveris</string>
+    <string name="verse_stores_self_hosted_intro">Šie jungiasi prie serverio, kurį valdote patys. Jie nėra Atsisiųsti viską dalis.</string>
+    <string name="verse_store_backup_copy">Atsarginė kopija</string>
+    <string name="verse_tier_safe">Saugu</string>
+    <string name="verse_tier_mixed">Mišru</string>
+    <string name="verse_tier_some_18plus">Kai kurie 18+</string>
+    <string name="verse_store_error_plain">Nepavyko pasiekti šios parduotuvės. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="verse_store_error_detail">Klaidos informacija: %1$s</string>
+    <string name="verse_sources_no_search_results">Nėra šaltinių, atitinkančių „%1$s“.</string>
+    <string name="verse_sources_clear_search">Išvalyti paiešką</string>
+    <string name="verse_sources_untrusted_plain">%1$d laukia jūsų patvirtinimo</string>
+
+    
+    <string name="verse_work_clear_filters">Išvalyti filtrus</string>
+    <string name="verse_work_continue_reading_plain">Tęsti skaitymą</string>
+    <string name="verse_work_continue_season">Tęsti · %1$s sezonas</string>
+    <string name="verse_work_filtered_empty_chapters">Jūsų filtrai slepia visus skyrius.</string>
+    <string name="verse_work_filtered_empty_episodes">Jūsų filtrai slepia visus epizodus.</string>
+    <string name="verse_work_filtered_empty_seasons">Jūsų filtrai slepia visus sezonus.</string>
+    <string name="verse_work_find_other_sources">Rasti kituose šaltiniuose</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Lengvas romanas</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Filmas</string>
+    <string name="verse_work_format_music">Muzika</string>
+    <string name="verse_work_format_novel">Romanas</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Viena istorija</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Specialus</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Trumpas TV</string>
+    <string name="verse_work_list_failed">Nepavyko to pridėti prie sąrašo. Bandykite dar kartą.</string>
+    <string name="verse_work_list_visibility">Kas gali matyti šį sąrašą?</string>
+    <string name="verse_work_migrate_plain">Perkelti į kitą šaltinį</string>
+    <string name="verse_work_missing_items">Šiame sąraše trūksta %1$d numerių.</string>
+    <string name="verse_work_open_anilist">Atidaryti AniList</string>
+    <string name="verse_work_open_season">Atidaryti %1$s sezoną</string>
+    <string name="verse_work_open_source_page">Atidaryti šaltinio puslapį</string>
+    <string name="verse_work_rating_failed">Nepavyko išsaugoti jūsų įvertinimo. Bandykite dar kartą.</string>
+    <string name="verse_work_ratings_count">%1$d įvertinimų</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Pašalinti iš bibliotekos</string>
+    <string name="verse_work_role_background">Fonas</string>
+    <string name="verse_work_role_main">Pagrindinis</string>
+    <string name="verse_work_role_supporting">Antraplanis</string>
+    <string name="verse_work_select_hint">Pasirinkite elementą palaikydami jį paspaudę.</string>
+    <string name="verse_work_showing_of">Rodoma %1$d iš %2$d</string>
+    <string name="verse_work_sort_alpha">Abėcėlės tvarka</string>
+    <string name="verse_work_sort_az">Nuo A iki Z</string>
+    <string name="verse_work_sort_date">Pagal datą</string>
+    <string name="verse_work_sort_number">Pagal numerį</string>
+    <string name="verse_work_sort_source">Šaltinio tvarka</string>
+    <string name="verse_work_sort_za">Nuo Z iki A</string>
+    <string name="verse_work_update_interval_plain">Atnaujinimų tikrinimo intervalas</string>
+    <string name="verse_work_verse_average">Verse vidurkis</string>
+    <string name="verse_work_view_cover">Peržiūrėti viršelį</string>
+    <string name="verse_work_you_are_here">Esate čia</string>
+    <string name="verse_library_action_move">Perkelti</string>
+    <string name="verse_library_action_read">Perskaityta</string>
+    <string name="verse_library_action_unread">Neperskaityta</string>
+    <string name="verse_library_continue">Tęsti</string>
+    <string name="verse_library_error_sentence">Kažkas nutiko įkeliant jūsų biblioteką.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Pašalinti %1$s pavadinimų iš jūsų bibliotekos? Jūsų skaitymo istorija liks.</string>
+    <string name="verse_library_remove_confirm_one">Pašalinti 1 pavadinimą iš jūsų bibliotekos? Jūsų skaitymo istorija liks.</string>
+    <string name="verse_library_retry">Bandyti dar kartą</string>
+    <string name="verse_library_select_titles">Pasirinkti pavadinimus</string>
+    <string name="verse_library_show_all">Rodyti viską</string>
+    <string name="verse_library_type_empty_sentence">Dar nėra šio tipo pavadinimų.</string>
+    <string name="verse_profile_advanced_title">Išplėstiniai nustatymai</string>
+    <string name="verse_profile_back">Atgal</string>
+    <string name="verse_profile_backup_storage">Atsarginė kopija ir saugykla</string>
+    <string name="verse_profile_copy_debug">Kopijuoti derinimo informaciją</string>
+    <string name="verse_profile_creating_list">Kuriamas sąrašas…</string>
+    <string name="verse_profile_deleting_account">Šalinama paskyra…</string>
+    <string name="verse_profile_downloads_subtitle">Įrašyti skyriai ir epizodai</string>
+    <string name="verse_profile_follow_failed">Nepavyko atnaujinti sekimo. Bandykite dar kartą.</string>
+    <string name="verse_profile_go_to_sign_in">Eiti į prisijungimą</string>
+    <string name="verse_profile_list_empty_sentence">Šis sąrašas tuščias.</string>
+    <string name="verse_profile_list_error_sentence">Kažkas nutiko įkeliant šį sąrašą.</string>
+    <string name="verse_profile_load_error_sentence">Kažkas nutiko įkeliant šį skaitytoją.</string>
+    <string name="verse_profile_not_synced_yet">Dar nesinchronizuota</string>
+    <string name="verse_profile_open_profile">Atidaryti profilį</string>
+    <string name="verse_profile_open_reader">Atidaryti skaitytoją pagal naudotojo vardą</string>
+    <string name="verse_profile_saving">Įrašoma…</string>
+    <string name="verse_profile_sign_out_confirm">Atsijungti nuo Verse? Jūsų biblioteka šiame įrenginyje liks.</string>
+    <string name="verse_profile_signing_in">Prisijungiama…</string>
+    <string name="verse_profile_unnamed_reader">Verse skaitytojas</string>
+    <string name="verse_profile_uploading_avatar">Įkeliama nuotrauka…</string>
+
+    
+    <string name="verse_tier_lock_needed">Norėdami pakelti turinio lygį, pirmiausia nustatykite įrenginio ekrano užraktą.</string>
+
+    
+    <string name="verse_home_hero_view">Žiūrėti</string>
+    <string name="verse_home_top_ten_trending">Populiariausi 10</string>
+    <string name="verse_home_search_hint">Ieškoti istorijų</string>
+    <string name="verse_home_offline_note">Esate neprisijungę. Rodoma jūsų biblioteka.</string>
+
+    
+    <string name="verse_discover_filters">Filtrai</string>
+    <string name="verse_discover_more_genres">Daugiau žanrų</string>
+    <string name="verse_discover_genres">Žanrai</string>
+    <string name="verse_discover_website">Svetainė</string>
+    <string name="verse_discover_languages">Kalbos</string>
+    <string name="verse_discover_search_partial">Nepavyko pasiekti kai kurių šaltinių. Rodomi atsakiusieji.</string>
+    <string name="verse_discover_search_partial_empty">Nepavyko pasiekti kai kurių šaltinių, o likusieji nieko nerado pagal \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Jūsų šaltiniai</string>
+    <string name="verse_sources_see_stores">Žr. parduotuves žemiau</string>
+    <string name="verse_sources_setup_needed">Jūsų turinio nustatymas slepia visus šaltinius. Pakeiskite jį, kad gautumėte šaltinių.</string>
+    <string name="verse_download_stopped">Sustabdyta. Įdiegta šaltinių: %1$d.</string>
+    <string name="verse_source_queued">Eilėje</string>
+    <string name="verse_source_hidden_by_tier">Įdiegta — paslėpta jūsų turinio nustatymo</string>
+    <string name="verse_language_no_match">Jokia kalba neatitinka „%1$s“.</string>
+    <string name="verse_tour_sources_hint">Šis mygtukas gauna jūsų šaltinius. Po apžvalgos palieskite jį — arba pasirinkite savo žemiau.</string>
+    <string name="verse_store_search_hint">Ieškoti plėtinių</string>
+    <string name="verse_store_no_extension_match">Joks plėtinys neatitinka „%1$s“.</string>
+
+    
+    <string name="verse_theme_sentence">Pasirinkite, kaip atrodys Verse. Pasikeičia iš karto.</string>
+    <string name="verse_theme_system_subtitle">Kaip telefone</string>
+    <string name="verse_theme_light_subtitle">Šviesus fonas</string>
+    <string name="verse_theme_dark_subtitle">Tamsiai mėlynas fonas</string>
+    <string name="verse_downloads_used">užima atsisiuntimai</string>
+    <string name="verse_downloads_see_titles">Peržiūrėti atsisiųstus pavadinimus</string>
+    <string name="verse_downloads_wifi_only">Atsisiųsti tik per Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Taupyti mobiliuosius duomenis</string>
+    <string name="verse_downloads_location">Atsisiuntimų vieta</string>
+    <string name="verse_downloads_delete_all">Ištrinti visus atsisiuntimus</string>
+    <string name="verse_downloads_delete_all_subtitle">Atlaisvinti vietos šiame telefone</string>
+    <string name="verse_downloads_delete_confirm">Visi atsisiųsti skyriai ir epizodai bus ištrinti. Jūsų biblioteka liks.</string>
+    <string name="verse_downloads_deleted">Atsisiuntimai ištrinti</string>
+    <string name="verse_downloads_delete_failed">Nepavyko ištrinti atsisiuntimų. Bandykite dar kartą.</string>
+    <string name="verse_downloads_deleting">Trinami atsisiuntimai…</string>
+    <string name="verse_copied">Nukopijuota</string>
+    <string name="verse_language_search_hint">Ieškoti kalbų</string>
+    <string name="verse_language_clear_search">Išvalyti paiešką</string>
+    <string name="verse_language_no_results">Nė viena kalba neatitinka paieškos.</string>
+    <string name="verse_library_filter">Filtras</string>
+    <string name="verse_library_select">Pasirinkti</string>
+    <string name="verse_library_selected_hidden">%1$s pasirinkta ir paslėpta filtro</string>
+    <string name="verse_library_undo">Anuliuoti</string>
+    <string name="verse_library_action_failed">Nepavyko. Bandykite dar kartą.</string>
+    <string name="verse_library_category_gone">Šio sąrašo nebėra.</string>
+    <string name="verse_library_identifying">Atpažįstama…</string>
+    <string name="verse_library_identify_failed">Kai kurių pavadinimų nepavyko atpažinti.</string>
+    <string name="verse_library_lists_title">Sąrašai</string>
+    <string name="verse_library_lists_showing">Rodoma %1$s iš %2$s sąrašų</string>
+    <string name="verse_library_list_hidden">Paslėpta</string>
+    <string name="verse_library_list_show">Rodyti</string>
+    <string name="verse_library_new_list_hint">Naujo sąrašo pavadinimas</string>
+    <string name="verse_library_create_list">Sukurti</string>
+    <string name="verse_library_unread_count">%1$s neperskaityta</string>
+    <string name="verse_list_add_titles">Pridėti pavadinimų</string>
+    <string name="verse_list_add_failed">Nepavyko pridėti pavadinimo. Bandykite dar kartą.</string>
+    <string name="verse_list_not_found">Šio sąrašo nebėra.</string>
+    <string name="verse_list_no_candidates">Pavadinimai, kuriuos išsaugosite bibliotekoje, pasirodys čia.</string>
+    <string name="verse_list_already_added">Jau šiame sąraše</string>
+    <string name="verse_profile_last_synced">Paskutinė sinchronizacija: %1$s</string>
+    <string name="verse_username_label">Naudotojo vardas</string>
+    <string name="verse_advanced_appearance_subtitle">Visos spalvų temos ir ekrano parinktys</string>
+    <string name="verse_advanced_downloads_subtitle">Greitis, formatai ir automatiniai atsisiuntimai</string>
+    <string name="verse_advanced_library_subtitle">Rikiavimas, kategorijos ir naujinimai</string>
+    <string name="verse_advanced_reader_subtitle">Puslapiai, kryptis ir skaitymo patogumas</string>
+    <string name="verse_advanced_player_subtitle">Atkūrimas, subtitrai ir gestai</string>
+    <string name="verse_advanced_tracking_subtitle">Prijungti sekimo paslaugas</string>
+    <string name="verse_advanced_browse_subtitle">Šaltinių ir plėtinių elgesys</string>
+    <string name="verse_advanced_security_subtitle">Užrakinti programą ir apsaugoti prieigą</string>
+    <string name="verse_advanced_advanced_subtitle">Techninės parinktys ekspertams</string>
+
+    
+    <string name="verse_work_airing_in">Rodoma po %1$s</string>
+    <string name="verse_work_chapter_fallback">Skyrius</string>
+    <string name="verse_work_delete_chapters_count">Ištrinti %1$d skyrių?</string>
+    <string name="verse_work_delete_episodes_count">Ištrinti %1$d epizodų?</string>
+    <string name="verse_work_episode_fallback">Epizodas</string>
+    <string name="verse_work_filter_any">Visi</string>
+    <string name="verse_work_filter_exclude">Išskirti</string>
+    <string name="verse_work_filter_include">Įtraukti</string>
+    <string name="verse_work_no_extra_info">Papildomos informacijos apie šį kūrinį nėra.</string>
+    <string name="verse_work_ratings_unavailable">Įvertinimai šiam pavadinimui nepasiekiami.</string>
+    <string name="verse_work_scanlator_hidden">Paslėpta</string>
+    <string name="verse_work_scanlator_hidden_chapters">Jūsų scanlator filtras slepia visus skyrius.</string>
+    <string name="verse_work_scanlator_shown">Rodoma</string>
+    <string name="verse_work_selected_count">Pasirinkta: %1$d</string>
+    <string name="verse_work_show_badges">Rodyti ženklelius</string>
+    <string name="verse_work_show_titles">Rodyti pavadinimus</string>
+    <string name="verse_work_tap_again_remove">Bakstelėkite įvertinimą dar kartą, kad jį pašalintumėte.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 šaltinis paslėptas pagal jūsų turinio nustatymą</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d šaltinių paslėpta pagal jūsų turinio nustatymą</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Rodyti viską</string>
+    <string name="verse_work_scanlator_hide_all">Slėpti viską</string>
+
+    
+    <string name="verse_genre_dementia">Demencija</string>
+    <string name="verse_genre_demons">Demonai</string>
+    <string name="verse_genre_game">Žaidimas</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Istorinis</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magija</string>
+    <string name="verse_genre_martial_arts">Kovos menai</string>
+    <string name="verse_genre_military">Karinis</string>
+    <string name="verse_genre_parody">Parodija</string>
+    <string name="verse_genre_police">Policija</string>
+    <string name="verse_genre_samurai">Samurajus</string>
+    <string name="verse_genre_school_life">Mokyklinis gyvenimas</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Kosmosas</string>
+    <string name="verse_genre_super_power">Supergalia</string>
+    <string name="verse_genre_vampire">Vampyras</string>
+    <string name="verse_search_genre_by_name">Ieškota pagal pavadinimą</string>
+    <string name="verse_search_genre_chip">Žanras: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Išsaugokite savo bibliotekos ir nustatymų kopiją arba atkurkite vieną.</string>
+    <string name="verse_backup_now">Kurti atsarginę kopiją dabar</string>
+    <string name="verse_backup_started">Atsarginė kopija pradėta</string>
+    <string name="verse_backup_last">Paskutinė atsarginė kopija: %1$s</string>
+    <string name="verse_backup_never">Šiame telefone dar nėra atsarginės kopijos.</string>
+    <string name="verse_advanced_data_subtitle">Atsarginių kopijų tvarkaraštis, talpykla ir bibliotekos eksportas</string>
+    <string name="verse_downloads_delete_partial">Kai kurių atsisiuntimų nepavyko ištrinti. %1$s vis dar jūsų telefone.</string>
+    <string name="verse_downloads_location_app_folder">Verse programos aplankas</string>
+    <string name="verse_library_identify_failed_soft">Nepavyko atpažinti — bakstelėkite, kad bandytumėte dar kartą</string>
+    <string name="verse_profile_sign_in_unavailable">Prisijungimas šioje versijoje dar nepasiekiamas. Visa kita veikia be paskyros.</string>
+    <string name="verse_theme_colors_on">Verse spalvos įjungtos</string>
+    <string name="verse_theme_colors_off">Įjungtos kitos spalvos. Norėdami naudoti Verse spalvas, pasirinkite Šviesi, Tamsi arba Sistemos.</string>
+    <string name="verse_list_candidates_loading">Įkeliami jūsų pavadinimai…</string>
+    <string name="verse_list_candidates_failed">Nepavyko įkelti jūsų pavadinimų.</string>
+
+    
+    <string name="verse_sources_all_off">Jūsų šaltiniai išjungti. Galite juos vėl įjungti Extensions.</string>
+    <string name="verse_sources_manage_extensions">Tvarkyti Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Rasti šį pavadinimą</string>
+    <string name="verse_manual_match_explain">Nepavyko automatiškai suderinti šio pavadinimo. Pasirinkite tinkamą:</string>
+    <string name="verse_manual_match_none">Nė vienas iš šių</string>
+    <string name="verse_manual_match_no_results">Šiam pavadinimui nieko neradome.</string>
+    <string name="verse_manual_match_failed">Nepavyko įkelti atitikmenų. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="verse_manual_match_searching">Ieškoma…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Įveskite pavadinimą angliškai arba romaji</string>
+    <string name="verse_manual_match_search_action">Ieškoti</string>
+
+    
+    <string name="verse_restore_sentence">Tai grąžins jūsų biblioteką, sąrašus ir nustatymus iš pasirinkto atsarginės kopijos failo. Tai, kas dabar yra šiame telefone, bus pakeista failo turiniu.</string>
+    <string name="verse_restore_chosen_file">Pasirinktas failas: %1$s</string>
+    <string name="verse_restore_unnamed_file">Atsarginės kopijos failas</string>
+    <string name="verse_restore_checking">Tikrinamas šis failas…</string>
+    <string name="verse_restore_working">Atkuriama jūsų atsarginė kopija… Tai gali užtrukti. Galite palikti šį ekraną – Verse praneš, kai baigsis.</string>
+    <string name="verse_restore_done">Jūsų biblioteka grįžo. Nustatymai atitinka failą, išskyrus jūsų turinio nustatymą, kurio atkūrimas niekada nepakelia.</string>
+    <string name="verse_restore_failed">Atkūrimas nebaigtas. Patikrinkite savo biblioteką ir bandykite dar kartą – arba pasirinkite kitą atsarginės kopijos failą.</string>
+    <string name="verse_restore_invalid_file">Šio failo nepavyko perskaityti kaip Verse atsarginės kopijos. Pasirinkite Verse sukurtą atsarginės kopijos failą ir bandykite dar kartą.</string>
+    <string name="verse_restore_missing_note">Kai kuriems šios atsarginės kopijos dalykams reikia šaltinių ar paskyrų, kurie šiame telefone dar neparuošti. Vis tiek galite atkurti; tos dalys gali neatsidaryti, kol jų nepridėsite.</string>
+    <string name="verse_restore_pick_other">Pasirinkti kitą failą</string>
+    <string name="verse_downloads_location_loading">Tikrinama…</string>
+    <string name="verse_library_list_will_show">Bus rodoma bakstelėjus „Baigta“</string>
+    <string name="verse_library_list_keep_hidden">Palikti paslėptą</string>
+    <string name="verse_library_removed_count">Iš jūsų bibliotekos pašalinta pavadinimų: %1$d</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Išvalyti žanrą</string>
+    <string name="verse_discover_sources_tier_hidden">Jūsų turinio nustatymas slepia jūsų šaltinius. Pakeiskite jį, kad juos čia matytumėte.</string>
+    <string name="verse_discover_change_content_setting">Keisti turinio nustatymą</string>
+    <string name="verse_discover_sources_language_hidden">Jūsų kalbos nustatymas slepia jūsų šaltinius. Įjunkite kalbą Šaltiniuose, kad juos čia matytumėte.</string>
+
+    
+    <string name="verse_restore_waiting">Pirmiausia baigiamas kitas atkūrimas. Jūsų prasidės savaime. Galite palikti šį ekraną — Verse jį pradės už jus.</string>
+    <string name="verse_restore_background">Atkūrimas vis dar vyksta fone. Galite išeiti — jūsų biblioteka atsinaujins jam pasibaigus.</string>
+    <string name="verse_library_selected_list_a11y">Pasirinktas %1$s sąrašas. Bakstelėkite, kad būtų rodomas pagrindinis sąrašas.</string>
+    <string name="verse_library_titles_in_list">%1$s pavadinimai šiame sąraše</string>
+    <string name="verse_library_titles_in_list_one">1 pavadinimas šiame sąraše</string>
+    <string name="verse_library_titles_all_lists">%1$s pavadinimai visuose sąrašuose</string>
+    <string name="verse_library_titles_all_lists_one">1 pavadinimas visuose sąrašuose</string>
+
+    
+    <string name="verse_home_badge_unread">Neskaityti skyriai ir epizodai šaltiniuose, kuriuos matote: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Išsaugoma…</string>
+    <string name="verse_manual_match_confirm_failed">Nepavyko išsaugoti šio atitikimo. Patikrinkite ryšį ir bandykite dar kartą.</string>
+
+    
+    <string name="verse_download_nothing_new">Nėra nieko naujo atsisiųsti.</string>
+    <string name="verse_sources_extensions_off">Jūsų įdiegti šaltiniai išjungti. Įjunkite juos vėl Extensions skiltyje.</string>
+    <string name="verse_sources_only_local">Kol kas tik jūsų vietiniai failai.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Jūsų turinio nustatymas slepia šį šaltinį. Pakeiskite jį, kad čia matytumėte jo pavadinimus.</string>
+    <string name="verse_discover_trending_tier_hidden">Jūsų turinio nustatymas slepia populiarius pavadinimus. Pakeiskite jį, kad juos čia matytumėte.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Atlikta. Įdiegta šaltinių: %1$d. %2$d praleista dėl jūsų turinio nustatymo.</string>
+    <string name="verse_download_done_skipped_failures">%2$d praleista dėl jūsų turinio nustatymo. Įdiegta: %1$d, nepavyko: %3$d. Bandykite dar kartą žemiau.</string>
+    <string name="verse_download_stopped_skipped">Sustabdyta. Įdiegta šaltinių: %1$d. %2$d praleista dėl jūsų turinio nustatymo.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Šiuo metu nėra populiarių %1$s pavadinimų.</string>
+    <string name="verse_search_locals_only_tier_hidden">Šiuo metu galima ieškoti tik jūsų vietiniuose failuose. Kiti jūsų šaltiniai paslėpti jūsų turinio nustatymo.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Jūsų turinio nustatymas slepia šį pavadinimą. Pakeiskite jį, kad čia matytumėte daugiau apie jį.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Atkūrimas buvo atšauktas jam nepasibaigus.</string>
+    <string name="verse_restore_foreign_running">Atkūrimas jau vyksta. Jam pasibaigus galėsite atkurti šį failą.</string>
+    <string name="verse_library_tier_hidden_count">%1$d pavadinimų paslėpta jūsų turinio nustatymu</string>
+    <string name="verse_library_tier_hidden_one">1 pavadinimas paslėptas jūsų turinio nustatymu</string>
+    <string name="verse_library_list_hidden_search">Šiame sąraše atitikmenų nėra. Jūsų atitikmenys yra kituose sąrašuose.</string>
+    <string name="verse_library_list_hidden_filter">Jūsų tipo filtras slepia šį sąrašą.</string>
+    <string name="verse_library_search_type_hidden">Jūsų tipo filtras slepia jūsų atitikmenis.</string>
+    <string name="verse_library_see_your_titles">Žiūrėti jūsų pavadinimus</string>
+    <string name="verse_tier_auth_failed">Tai nepavyko. Jūsų turinio nustatymas nepakito.</string>
+    <string name="verse_profile_avatar_too_large">Tas paveikslėlis per didelis. Pasirinkite mažesnį.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Daugiau parinkčių: %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Jūsų rodomuose sąrašuose atitikmenų nėra. Jūsų atitikmenys yra paslėptuose sąrašuose.</string>
+    <string name="verse_library_type_hidden_lists">Jūsų rodomuose sąrašuose nėra šio tipo pavadinimų. Jūsų yra paslėptuose sąrašuose.</string>
+    <string name="verse_library_titles_hidden_lists">Jūsų pavadinimai yra paslėptuose sąrašuose.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Paslėptas pavadinimas</string>
+    <string name="verse_list_add_check_failed">Šio pavadinimo dabar patikrinti nepavyko. Bandykite dar kartą po akimirkos.</string>
+    <string name="verse_downloads_delete_still_working">Atsisiuntimai vis dar trinami. Tai gali užtrukti.</string>
+    <string name="verse_downloads_deleting_hide">Slėpti</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Nėra rezultatų „%1$s“ jūsų vietiniuose failuose. Pridėkite šaltinių, kad galėtumėte ieškoti daugiau.</string>
+    <string name="verse_work_tier_unchecked">Šio pavadinimo dar nepavyko patikrinti, todėl kol kas jis lieka paslėptas. Bandykite dar kartą arba pakeiskite turinio nustatymą, kad jį matytumėte.</string>
+    <string name="verse_list_add_hidden_by_tier">Tas pavadinimas paslėptas jūsų turinio nustatymo, todėl nebuvo pridėtas.</string>
+    <string name="verse_download_run_error">Kažkas nutiko, todėl atsisiuntimas sustojo anksčiau. Įdiegta šaltinių: %1$d. Bandykite dar kartą žemiau.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Šiuo metu galima ieškoti tik jūsų vietiniuose failuose. Jūsų šaltiniai išjungti.</string>
+    <string name="verse_search_locals_only_language_hidden">Šiuo metu galima ieškoti tik jūsų vietiniuose failuose. Jūsų kalbos nustatymas slepia jūsų šaltinius.</string>
+    <string name="verse_work_tier_checking">Tikrinamas šis pavadinimas…</string>
+    <string name="verse_work_tier_unchecked_no_match">Šio pavadinimo dar nepavyko patikrinti, todėl kol kas jis lieka paslėptas. Raskite teisingą pavadinimą, kad jį patikrintumėte, arba pakeiskite turinio nustatymą, kad jį matytumėte.</string>
+    <string name="verse_profile_list_more_title_one">dar 1 pavadinimas</string>
+    <string name="verse_profile_list_more_titles">dar %1$d pavadinimų</string>
+    <string name="verse_language_results_count">Kalbos: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Jūsų turinio nustatymo nepavyko atkurti, todėl jis lieka toks, koks buvo. Visa kita grįžo.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Tikrinamas 1 pavadinimas…</string>
+    <string name="verse_profile_list_checking_count">Tikrinami %1$d pavadinimai…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Nepavyko įkelti įvertinimų. Patikrinkite ryšį ir bandykite dar kartą.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Rasta: %1$s — atidarykite jį iš toliau pateiktų rezultatų</string>
+
+    <!-- Verse -->
+    <string name="not_selected">Nepasirinkta</string>
+    <string name="selected">Pasirinkta</string>
 </resources>

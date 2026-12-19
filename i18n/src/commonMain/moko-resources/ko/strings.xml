@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">이름</string>
     <string name="categories">카테고리</string>
@@ -790,21 +790,15 @@
     <string name="available_disk_space_info">사용가능: %1$s / 전체: %2$s</string>
     <string name="theme_nord">Nord</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW 애니메이션 소스 표시</string>
-    <string name="pref_manga_content_tier">만화 콘텐츠 수준</string>
-    <string name="pref_manga_content_tier_safe_only">안전한 콘텐츠만</string>
-    <string name="pref_manga_content_tier_safe_mixed">안전 + 혼합</string>
+    
+    <string name="pref_manga_content_tier">콘텐츠 수준</string>
+    <string name="pref_manga_content_tier_safe_only">18+ 숨기기</string>
     <string name="pref_manga_content_tier_all">NSFW 포함 전체 (18+)</string>
     <string name="unified_search_title">통합 검색</string>
     <string name="unified_search_hint">모든 소스에서 검색…</string>
     <string name="unified_search_tab_all">전체</string>
-    <string name="unified_search_tab_arabic">아랍어 소스</string>
-    <string name="unified_search_tab_english">영어 소스</string>
     <string name="unified_search_show_more">더 보기</string>
     <string name="unified_search_exact_match">정확히 일치</string>
-    <string name="unified_search_source_error">이 소스에서는 검색할 수 없습니다</string>
-    <string name="unified_search_no_sources">아직 설치된 소스가 없습니다</string>
     <string name="work_type_anime">애니메이션</string>
     <string name="work_type_manga">만화</string>
     <string name="work_type_manhwa">웹툰</string>
@@ -825,10 +819,7 @@
     <string name="work_relation_summary">요약편</string>
     <string name="work_relation_other">관련 작품</string>
     <string name="verse_profile">프로필</string>
-    <string name="verse_profile_signed_out_title">내 Verse 프로필</string>
-    <string name="verse_profile_signed_out_summary">로그인하면 서재와 읽기 진행 상황을 기기 간에 동기화하고, 작품을 평가하고, 공개 목록을 만들고, 다른 독자를 팔로우할 수 있습니다. 계정 없이도 앱의 모든 기능을 사용할 수 있습니다.</string>
     <string name="verse_sign_in_google">Google로 로그인</string>
-    <string name="verse_sign_in_coming_soon">로그인 곧 제공</string>
     <string name="verse_sign_out">로그아웃</string>
     <string name="verse_delete_account">계정 삭제</string>
     <string name="verse_delete_account_confirm">Verse 계정과 동기화된 모든 데이터를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. 이 기기의 로컬 서재는 그대로 유지됩니다.</string>
@@ -841,16 +832,10 @@
     <string name="verse_bio">소개</string>
     <string name="verse_edit_profile">프로필 편집</string>
     <string name="verse_change_avatar">아바타 변경</string>
-    <string name="verse_privacy_note">동기화는 서재 항목과 읽기/시청 진행 상황, 평점과 목록, 프로필을 저장합니다. 로그아웃 상태에서는 아무것도 업로드되지 않습니다. 계정을 삭제하면 서버에서 모두 삭제됩니다.</string>
-    <string name="verse_stats_works">작품</string>
-    <string name="verse_stats_completed">완료</string>
     <string name="verse_followers">팔로워</string>
     <string name="verse_following">팔로잉</string>
     <string name="verse_follow">팔로우</string>
     <string name="verse_unfollow">팔로우 취소</string>
-    <string name="verse_find_people">사용자 찾기</string>
-    <string name="verse_username_search_hint">사용자 이름으로 검색</string>
-    <string name="verse_user_not_found">사용자를 찾을 수 없습니다</string>
     <string name="verse_my_lists">내 목록</string>
     <string name="verse_no_lists_yet">아직 목록이 없습니다</string>
     <string name="verse_create_list">목록 만들기</string>
@@ -860,8 +845,6 @@
     <string name="verse_add_to_list">목록에 추가</string>
     <string name="verse_added_to_list">목록에 추가됨</string>
     <string name="verse_ratings">평점</string>
-    <string name="verse_rate_this">이 작품 평가하기</string>
-    <string name="verse_rating_average">Verse 평점 %2$d개의 평균 %1$s</string>
     <string name="verse_rating_anilist">AniList 평균 %s</string>
     <string name="verse_reaction_love">최고예요</string>
     <string name="verse_reaction_like">좋아요</string>
@@ -875,37 +858,16 @@
     <string name="verse_sync_failed">동기화 실패, 다시 시도합니다</string>
     <string name="verse_generic_error">문제가 발생했습니다. 다시 시도해 주세요.</string>
     <string name="communityStores.title">커뮤니티 스토어</string>
-    <string name="communityStores.settingsSubtitle">직접 활성화하는 선택적 타사 저장소</string>
-    <string name="communityStores.intro">Verse에는 안전하고 합법적인 스토어만 활성화된 상태로 포함되어 있습니다. 아래 커뮤니티 스토어는 타사 저장소입니다. 활성화를 탭하기 전까지 아무것도 추가되지 않으며, Verse는 해당 콘텐츠를 호스팅하거나 보증하지 않습니다.</string>
     <string name="communityStores.sectionAnime">애니메이션</string>
     <string name="communityStores.sectionManga">만화, 웹툰 및 중국 만화</string>
-    <string name="communityStores.enableAll">모두 활성화</string>
-    <string name="communityStores.enable">활성화</string>
-    <string name="communityStores.enabled">활성화됨</string>
     <string name="communityStores.languages">언어: %1$s</string>
     <string name="communityStores.arabicVerified">아랍어 소스 포함</string>
     <string name="communityStores.origin">출처: %1$s</string>
     <string name="communityStores.fingerprint">서명 키: %1$s</string>
-    <string name="communityStores.tierSafe">안전</string>
-    <string name="communityStores.tierMixed">혼합</string>
-    <string name="communityStores.tierMixed18">혼합 +18</string>
     <string name="communityStores.thirdPartyWarning">본인의 선택으로 추가하는 타사 저장소입니다. Verse는 해당 콘텐츠를 호스팅하거나 보증하지 않습니다.</string>
     <string name="communityStores.selfHostedNote">셀프 호스팅: 직접 운영하는 서버와 라이브러리에 연결합니다. 공개 카탈로그는 없습니다.</string>
     <string name="communityStores.upgradeNote">이 스토어는 최신 스토어 형식을 사용합니다. 확장 프로그램이 직접 설치되고 실행됩니다.</string>
     <string name="communityStores.openMangaRepos">만화 확장 스토어 열기</string>
-    <string name="communityStores.enableAllDialogTitle">모든 커뮤니티 스토어를 활성화하시겠습니까?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">아래의 모든 애니메이션 커뮤니티 스토어가 본인의 선택에 따라 타사 저장소로 추가됩니다.</string>
-    <string name="communityStores.enableAllDialogBodyManga">아래의 모든 만화 커뮤니티 스토어가 본인의 선택에 따라 타사 저장소로 추가됩니다.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">성인용(+18) 소스는 탐색 설정에서 NSFW 소스 설정을 켜기 전까지 숨겨져 있습니다.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse는 타사 콘텐츠, 가용성 또는 안전에 대해 책임지지 않습니다. 스토어는 언제든 제거할 수 있습니다.</string>
-    <string name="communityStores.enableAllConfirm">모두 활성화</string>
-    <string name="communityStores.summaryTitle">커뮤니티 스토어</string>
-    <string name="communityStores.summarySuccess">%1$s — 활성화됨</string>
-    <string name="communityStores.summaryFailed">%1$s — 추가할 수 없음</string>
-    <string name="communityStores.errorNetwork">추가할 수 없습니다: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">추가할 수 없습니다: 저장소를 확인할 수 없습니다.</string>
-    <string name="communityStores.errorDuplicateFingerprint">추가할 수 없습니다: 다른 저장소가 이미 이 서명 키를 사용하고 있습니다.</string>
-    <string name="communityStores.errorNeedsUpgrade">추가할 수 없습니다: 이 스토어를 확인할 수 없습니다.</string>
     <string name="communityStores.descGeneric">타사 확장 프로그램 저장소입니다.</string>
     <string name="communityStores.descYuzonoAnime">가장 큰 애니메이션 카탈로그로, 아랍어 소스 범위가 가장 넓고 영어 및 글로벌 소스도 포함되어 있습니다.</string>
     <string name="communityStores.descSecozzi">자신의 Jellyfin, Stremio 또는 Torbox 라이브러리에서 시청하세요. 직접 호스팅하는 미디어만 제공하므로 기본적으로 활성화되어 있습니다.</string>
@@ -924,91 +886,39 @@
     <string name="verse_update_now">지금 업데이트</string>
     <string name="verse_update_later">나중에</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse 정보</string>
-    <string name="about_verse_disclaimer">Verse는 직접 추가한 소스를 위한 리더이자 플레이어입니다. Verse는 어떤 미디어도 호스팅, 저장 또는 배포하지 않습니다 — 당신의 라이브러리, 당신의 소스입니다.</string>
     <string name="browse_clear_filters">필터 지우기</string>
-    <string name="browse_empty_results_hint">필터와 일치하는 항목이 없습니다. 필터를 지우거나 모든 소스에서 검색해 보세요.</string>
-    <string name="browse_from_source">%1$s에서</string>
     <string name="browse_genre_all">모든 장르</string>
-    <string name="browse_listing_latest">최신</string>
     <string name="browse_listing_popular">인기</string>
-    <string name="browse_no_sources_message">Verse는 추가한 소스에서 읽어옵니다. 첫 번째 소스를 추가해 둘러보기를 시작하세요.</string>
-    <string name="browse_no_sources_title">아직 소스가 없습니다</string>
-    <string name="browse_results_count">결과 %1$s개</string>
-    <string name="browse_search_all_sources">모든 소스 검색</string>
-    <string name="browse_source_error_title">이 소스를 불러올 수 없습니다</string>
     <string name="ext_add_store_and_trust">스토어 추가 및 신뢰</string>
     <string name="ext_add_store_named_and_trust">%1$s 추가 및 신뢰</string>
     <string name="ext_counts_available">%1$s개 사용 가능</string>
     <string name="ext_counts_hidden_content">콘텐츠 필터로 %1$s개 숨김</string>
     <string name="ext_counts_hidden_language">언어로 %1$s개 숨김</string>
     <string name="ext_no_stores_message">아직 추가된 확장 스토어가 없어 설치할 수 있는 항목이 없습니다. 스토어를 추가해 확장 프로그램을 확인하세요.</string>
-    <string name="home_because_section">읽으신 작품을 바탕으로</string>
-    <string name="home_because_subtitle">라이브러리를 바탕으로 한 AniList 메타데이터 추천</string>
     <string name="home_because_title">%1$s을(를) 읽으셨기에</string>
-    <string name="home_browse_all">모든 소스 둘러보기</string>
     <string name="home_continue_title">이어보기</string>
-    <string name="home_customize">홈 맞춤 설정</string>
     <string name="home_empty_add_sources">소스 추가</string>
-    <string name="home_empty_browse">둘러보기</string>
-    <string name="home_empty_message">Verse는 여기에 라이브러리와 소스를 표시합니다. 소스를 추가해 읽기와 시청을 시작하세요.</string>
     <string name="home_empty_title">Verse가 비어 있습니다</string>
     <string name="home_hero_continue">이어보기</string>
     <string name="home_hero_details">상세 정보</string>
-    <string name="home_hero_read">읽기</string>
-    <string name="home_new_chapters_subtitle">라이브러리에서, 최근 7일</string>
     <string name="home_new_chapters_title">새 챕터 및 에피소드</string>
     <string name="home_popular_on_source">%1$s에서 인기</string>
-    <string name="home_popular_section">소스에서 인기</string>
-    <string name="home_popular_source_note">소스에서 실시간 제공 — Verse는 아무것도 호스팅하지 않습니다</string>
-    <string name="home_search_hint">소스 검색</string>
-    <string name="home_section_hidden">숨김</string>
-    <string name="home_section_hide">숨기기</string>
-    <string name="home_section_pin">맨 위에 고정</string>
-    <string name="home_section_pinned">고정됨</string>
-    <string name="home_section_visible">표시 중</string>
     <string name="home_see_all">모두 보기</string>
-    <string name="home_setup_choose">스토어 선택</string>
-    <string name="home_setup_enable_anime">모든 애니메이션 스토어 사용</string>
-    <string name="home_setup_enable_manga">모든 만화 스토어 사용</string>
-    <string name="home_setup_message">Verse는 아무것도 호스팅하지 않습니다 — 추가한 소스에서 읽고 재생합니다. 커뮤니티 스토어를 활성화해 서재를 채우거나 직접 선택하세요.</string>
-    <string name="home_setup_title">소스 추가</string>
-    <string name="home_tier_chip">콘텐츠: %1$s</string>
-    <string name="home_tier_dialog_message">Verse는 콘텐츠 수준에 맞는 확장 프로그램만 표시합니다. 수준을 낮추면 바로 적용되고, 높이면 둘러보기 설정에서 확인을 요청합니다.</string>
-    <string name="home_top_ten_title">오늘의 TOP 10</string>
-    <string name="home_trending_source_note">AniList 메타데이터의 트렌드 정보 — 탭해 소스에서 찾아보세요</string>
     <string name="home_trending_title">지금 뜨는 작품</string>
     <string name="label_home">홈</string>
-    <string name="library_category_empty">이 카테고리에는 아직 아무것도 없습니다. 둘러보기나 홈에서 작품을 추가하세요.</string>
-    <string name="library_empty_browse_sources">소스 추가</string>
-    <string name="library_empty_discover">발견하기</string>
-    <string name="library_empty_message">소스에서 저장한 작품이 여기에 모입니다 — 만화, 웹툰, 애니메이션을 함께.</string>
-    <string name="library_empty_title">라이브러리가 비어 있습니다</string>
     <string name="library_filter_all">전체</string>
-    <string name="library_progress_count">%2$s개 중 %1$s개</string>
-    <string name="library_remove_confirmation">선택한 작품을 라이브러리에서 제거할까요? 읽기 기록은 유지됩니다.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">오름차순</string>
     <string name="sort_direction_descending">내림차순</string>
     <string name="sources_add_extensions">확장 프로그램 추가</string>
     <string name="sources_anime_extensions">애니메이션 확장 프로그램</string>
-    <string name="sources_anime_stores">애니메이션 확장 스토어</string>
-    <string name="sources_community_stores_subtitle">직접 활성화하는 선택형 서드파티 스토어</string>
     <string name="sources_disable_source">소스 사용 안 함</string>
-    <string name="sources_intro">Verse는 아무것도 호스팅하지 않습니다 — 여기의 모든 것은 추가한 소스에서 옵니다. 확장 프로그램을 설치한 뒤 둘러보기에서 읽고 시청하세요.</string>
-    <string name="sources_manage_stores_subtitle">확장 프로그램이 설치되는 저장소</string>
     <string name="sources_manga_extensions">만화 및 웹툰 확장 프로그램</string>
-    <string name="sources_manga_stores">만화 확장 스토어</string>
-    <string name="sources_more_subtitle">소스, 확장 프로그램 및 스토어</string>
-    <string name="sources_my_sources">내 소스</string>
     <string name="sources_none_installed">아직 설치된 소스가 없습니다. 아래에서 확장 프로그램을 추가하면 그 소스가 바로 여기에 나타납니다.</string>
     <string name="sources_open_source">소스 열기</string>
     <string name="sources_search_hint">소스 검색</string>
-    <string name="sources_stores">스토어</string>
-    <string name="sources_tier_subtitle">표시되는 확장 프로그램을 제어합니다</string>
-    <string name="sources_title">소스 및 확장 프로그램</string>
-    <string name="sources_untrusted_count">신뢰할 수 없음 %1$s개</string>
     <string name="sources_updates_count">업데이트 %1$s개</string>
     <string name="store_fetch_failed_title">일부 스토어에 연결할 수 없습니다</string>
     <string name="store_match_banner_message">이 확장 프로그램들은 아직 추가하지 않은 스토어의 서명을 받았습니다. 스토어를 추가하면 신뢰할 수 있게 됩니다.</string>
@@ -1021,6 +931,577 @@
     <string name="updates_filter_yesterday">어제</string>
     <string name="work_find_in_sources">소스에서 찾기</string>
     <string name="work_franchise_order">시청 / 읽기 순서</string>
-    <string name="work_metadata_source_note">상세 정보와 아트워크 정보는 AniList 메타데이터에서 제공됩니다. Verse는 아무것도 호스팅하지 않습니다 — 읽기와 시청은 소스에서 이루어집니다.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">홈을 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="verse_home_featured_page">추천 %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">둘러보기</string>
+    <string name="verse_discover_trending">지금 인기</string>
+    <string name="verse_discover_no_sources">소스를 추가해 읽기와 시청을 시작하세요.</string>
+    <string name="verse_discover_no_results">필터와 일치하는 항목이 없습니다.</string>
+    <string name="verse_discover_search_prompt">소스에서 애니메이션, 만화, 웹툰을 검색하세요.</string>
+    <string name="verse_discover_no_match">\"%1$s\"에 대한 결과가 없습니다.</string>
+    <string name="verse_discover_search_no_sources">먼저 소스를 추가한 뒤 여기서 검색하세요.</string>
+    <string name="verse_discover_clear_search">검색 지우기</string>
+    <string name="verse_discover_trending_error">인기 콘텐츠를 지금 불러올 수 없습니다.</string>
+
+    
+    <string name="verse_work_about">소개</string>
+    <string name="verse_work_read_more">더 읽기</string>
+    <string name="verse_work_read_less">접기</string>
+    <string name="verse_work_no_description">아직 설명이 없습니다.</string>
+    <string name="verse_work_details">상세 정보</string>
+    <string name="verse_work_more">더보기</string>
+    <string name="verse_work_load_error">이 작품의 추가 정보를 불러오지 못했습니다.</string>
+    <string name="verse_work_start_reading">읽기 시작</string>
+    <string name="verse_work_continue_reading">이어 읽기 · %1$s화</string>
+    <string name="verse_work_read_from_start">처음부터 읽기</string>
+    <string name="verse_work_start_watching">시청 시작</string>
+    <string name="verse_work_continue_watching">이어 보기 · %1$s화</string>
+    <string name="verse_work_continue_watching_plain">이어 보기</string>
+    <string name="verse_work_watch_from_start">처음부터 보기</string>
+    <string name="verse_work_tracking">트래킹</string>
+    <string name="verse_work_copy_link">링크 복사</string>
+    <string name="verse_work_source_settings">소스 설정</string>
+    <string name="verse_work_sort_newest">최신순</string>
+    <string name="verse_work_sort_oldest">오래된 순</string>
+    <string name="verse_work_no_chapters">아직 회차가 없습니다.</string>
+    <string name="verse_work_no_episodes">아직 에피소드가 없습니다.</string>
+    <string name="verse_work_no_seasons">아직 시즌이 없습니다.</string>
+    <string name="verse_work_read_state">읽음</string>
+    <string name="verse_work_watched_state">시청함</string>
+    <string name="verse_work_next">다음</string>
+    <string name="verse_work_downloaded">다운로드됨</string>
+    <string name="verse_work_downloading">다운로드 중</string>
+    <string name="verse_work_sign_in">로그인</string>
+    <string name="verse_work_sign_in_prompt">로그인하여 이 작품을 평가하고 목록에 저장하세요.</string>
+    <string name="verse_work_your_rating">내 평가</string>
+    <string name="verse_work_your_reaction">내 반응</string>
+    <string name="verse_work_be_first">이 작품을 가장 먼저 평가해 보세요.</string>
+    <string name="verse_work_ratings_summary">%1$s · 평가 %2$d개</string>
+    <string name="verse_work_average_rating">평균 평가</string>
+    <string name="verse_work_find_hint">소스에서 이 작품을 검색하세요.</string>
+    <string name="verse_work_also_known_as">다른 이름</string>
+    <string name="verse_work_format">형식</string>
+    <string name="verse_work_year">연도</string>
+    <string name="verse_work_next_update">다음 업데이트</string>
+    <string name="verse_work_related_on_source">이 소스의 관련 작품</string>
+    <string name="verse_work_type">유형</string>
+    <string name="verse_work_source">소스</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">이 목록에는 아직 아무것도 없습니다.</string>
+    <string name="verse_library_category_main">메인</string>
+    <string name="verse_library_clear_search">검색 지우기</string>
+    <string name="verse_library_discover_titles">작품 찾기</string>
+    <string name="verse_library_done">완료</string>
+    <string name="verse_library_empty_sentence">저장한 작품이 여기에 표시됩니다.</string>
+    <string name="verse_library_more_options">추가 옵션</string>
+    <string name="verse_library_no_results_sentence">검색과 일치하는 항목이 없습니다.</string>
+    <string name="verse_library_random_title">무작위 작품 열기</string>
+    <string name="verse_library_remove">제거</string>
+    <string name="verse_library_search_hint">라이브러리 검색</string>
+    <string name="verse_library_selected_count">%1$s개 선택됨</string>
+    <string name="verse_profile_about_anilist_credit">작품 정보와 일러스트 정보는 AniList에서 제공됩니다.</string>
+    <string name="verse_profile_account">계정</string>
+    <string name="verse_profile_following_empty">독자를 팔로우하면 여기에 표시됩니다.</string>
+    <string name="verse_profile_following_title">팔로우 중인 사람</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">내 데이터</string>
+    <string name="verse_profile_group_your_app">내 앱</string>
+    <string name="verse_profile_no_followers_sentence">아직 팔로워가 없습니다.</string>
+    <string name="verse_profile_no_following_sentence">아직 아무도 팔로우하지 않았습니다.</string>
+    <string name="verse_profile_no_lists_sentence">아직 목록이 없습니다.</string>
+    <string name="verse_profile_replay_tour">투어 다시 보기</string>
+    <string name="verse_profile_retry">다시 시도</string>
+    <string name="verse_profile_sign_in_sentence">라이브러리를 동기화하고 독자를 팔로우하려면 로그인하세요.</string>
+    <string name="verse_profile_sources">소스</string>
+    <string name="verse_profile_stats_chapters">읽은 챕터</string>
+    <string name="verse_profile_stats_episodes">본 에피소드</string>
+    <string name="verse_profile_stats_titles">팔로우한 작품</string>
+    <string name="verse_profile_updates">업데이트</string>
+    <string name="verse_profile_user_not_found_sentence">이 독자를 찾을 수 없습니다.</string>
+    <string name="verse_profile_group_help">도움말 및 정보</string>
+    <string name="verse_profile_advanced">고급</string>
+    <string name="verse_profile_advanced_subtitle">리더, 플레이어 등</string>
+    <string name="verse_profile_content_tier_message">18+ 숨기기는 18+ 제목과 성인 소스를 숨깁니다. 혼합 소스는 계속 표시됩니다. 모두 표시하려면 기기 확인이 필요합니다.</string>
+
+    
+    <string name="verse_first_run_title">언어를 선택하세요</string>
+    <string name="verse_first_run_subtitle">나중에 설정에서 변경할 수 있습니다.</string>
+    <string name="verse_first_run_continue">계속</string>
+    <string name="verse_tour_home">여기가 홈입니다. 새 작품과 인기 작품이 여기에 표시됩니다.</string>
+    <string name="verse_tour_browse">여기서 애니메이션, 만화, manhwa를 찾아보세요.</string>
+    <string name="verse_tour_library">팔로우하는 모든 작품이 여기에 있습니다.</string>
+    <string name="verse_tour_done_title">준비가 끝났습니다!</string>
+    <string name="verse_tour_done">Verse를 즐겨보세요. 소스를 다운로드해 시작하세요.</string>
+    <string name="verse_tour_next">다음</string>
+    <string name="verse_tour_skip">투어 건너뛰기</string>
+    <string name="verse_tour_finish">소스 받기</string>
+    <string name="verse_download_all_sources">모든 소스 다운로드</string>
+    <string name="verse_download_all_subtitle">한 번의 탭으로 소스를 추가합니다. 아래에서 직접 선택할 수도 있습니다.</string>
+    <string name="verse_downloading_sources">소스를 다운로드 중…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">완료. 소스 %1$d개가 설치되었습니다.</string>
+    <string name="verse_download_done_failures">%1$d개 설치됨, %2$d개 설치 실패. 아래에서 다시 시도하세요.</string>
+    <string name="verse_source_install">설치</string>
+    <string name="verse_source_installing">설치 중…</string>
+    <string name="verse_source_installed">설치됨</string>
+    <string name="verse_details">세부정보</string>
+    <string name="verse_hide_details">세부정보 숨기기</string>
+    <string name="verse_stores_intro_short">스토어를 선택해 소스를 추가하세요.</string>
+    <string name="verse_store_short_yuzono">아랍어, 영어 등 다양한 언어의 애니메이션</string>
+    <string name="verse_store_short_secozzi">내 Jellyfin 또는 Stremio 라이브러리</string>
+    <string name="verse_store_short_salmanbappi">다양한 언어의 애니메이션 소스</string>
+    <string name="verse_store_short_project_nox">애니메이션 소스 더 보기</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime 백업 사본</string>
+    <string name="verse_store_short_keiyoushi">다양한 언어의 만화와 웹툰</string>
+    <string name="verse_store_short_bilalmesk">아랍어와 영어 만화 및 manhwa</string>
+    <string name="verse_store_short_kavita">내 Kavita 서버</string>
+    <string name="verse_store_short_mhrepo">다양한 언어의 만화 소스</string>
+    <string name="verse_store_short_nyora">만화 소스 더 보기</string>
+    <string name="verse_store_short_generic">라이브러리용 소스</string>
+    <string name="verse_sources_all_installed">모든 소스가 설치되었습니다.</string>
+    <string name="verse_store_install_failed">설치하지 못했습니다. 눌러서 다시 시도하세요.</string>
+    <string name="verse_sources_title">소스</string>
+    <string name="verse_sources_preparing">준비 중…</string>
+    <string name="verse_sources_choose_extensions">확장 프로그램 선택</string>
+    <string name="verse_sources_installed_count">%2$d개 중 %1$d개 설치됨</string>
+    <string name="verse_sources_load_failed">소스를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="verse_tour_start_reading">읽기 시작</string>
+    <string name="verse_tour_step_progress">%2$d개 중 %1$d개</string>
+    <string name="verse_guide_title">시작하기</string>
+    <string name="verse_guide_subtitle">선택 사항인 몇 단계입니다. 나중에 설정에서 모두 변경할 수 있습니다.</string>
+
+    
+    <string name="verse_home_empty_message">소스를 추가하면 이야기가 여기에 표시됩니다.</string>
+    <string name="verse_home_progress_chapters">%2$s화 중 %1$s화</string>
+    <string name="verse_home_progress_episodes">%2$s화 중 %1$s화</string>
+    <string name="verse_discover_sources">소스</string>
+    <string name="verse_discover_no_genre_in_source">%2$s에 아직 %1$s 작품이 없습니다.</string>
+    <string name="verse_discover_section_empty">아직 여기에 아무것도 없습니다.</string>
+    <string name="verse_discover_nothing_loaded">지금은 아무것도 불러올 수 없습니다.</string>
+    <string name="verse_discover_offline_banner">아무것도 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="verse_discover_see_all_trending">트렌딩 전체 보기</string>
+    <string name="verse_discover_show_less">덜 보기</string>
+    <string name="verse_discover_more_sources">소스 더 보기</string>
+    <string name="verse_discover_sources_off">소스가 꺼져 있습니다. 작품을 보려면 하나를 켜세요.</string>
+    <string name="verse_discover_open_sources">소스 열기</string>
+    <string name="verse_discover_source_load_error">%1$s을(를) 지금 불러올 수 없습니다.</string>
+    <string name="verse_discover_search_unreachable">검색이 소스에 연결하지 못했습니다.</string>
+    <string name="verse_discover_search_empty_sources">다른 소스 %1$d곳에서 결과가 없습니다.</string>
+    <string name="verse_discover_found_in">%1$s에서 찾았습니다 — 여는 중…</string>
+    <string name="verse_discover_popular_searches">인기 검색어</string>
+    <string name="verse_discover_catalogue_error">이 소스를 지금 불러올 수 없습니다.</string>
+    <string name="verse_discover_catalogue_empty">아직 여기에 아무것도 없습니다.</string>
+    <string name="verse_discover_in_library">라이브러리에 있음</string>
+    <string name="verse_discover_search_sources_off">소스가 꺼져 있습니다. 하나를 켠 뒤 여기서 검색하세요.</string>
+    <string name="verse_genre_action">액션</string>
+    <string name="verse_genre_adventure">모험</string>
+    <string name="verse_genre_comedy">코미디</string>
+    <string name="verse_genre_drama">드라마</string>
+    <string name="verse_genre_ecchi">에치</string>
+    <string name="verse_genre_fantasy">판타지</string>
+    <string name="verse_genre_horror">공포</string>
+    <string name="verse_genre_mahou_shoujo">마법소녀</string>
+    <string name="verse_genre_mecha">메카</string>
+    <string name="verse_genre_music">음악</string>
+    <string name="verse_genre_mystery">미스터리</string>
+    <string name="verse_genre_psychological">심리</string>
+    <string name="verse_genre_romance">로맨스</string>
+    <string name="verse_genre_sci_fi">SF</string>
+    <string name="verse_genre_slice_of_life">일상</string>
+    <string name="verse_genre_sports">스포츠</string>
+    <string name="verse_genre_supernatural">초자연</string>
+    <string name="verse_genre_thriller">스릴러</string>
+    <string name="verse_sources_hero_title">소스 가져오기</string>
+    <string name="verse_download_all_subtitle_count">%2$d개 스토어에서 %1$d개의 소스를 추가합니다. 아래에서 직접 고를 수도 있습니다.</string>
+    <string name="verse_sources_adding_stores">스토어 추가 중… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">여기에는 콘텐츠 설정에 맞는 항목이 없습니다.</string>
+    <string name="verse_store_change_content_setting">콘텐츠 설정 변경</string>
+    <string name="verse_store_load_failed">이 스토어를 불러오지 못했습니다.</string>
+    <string name="verse_store_loading">소스 불러오는 중…</string>
+    <string name="verse_store_set_up">설정하기</string>
+    <string name="verse_store_self_hosted_hint">서버 주소를 입력하려면 위의 내 소스에서 여세요.</string>
+    <string name="verse_stores_self_hosted_title">내 서버</string>
+    <string name="verse_stores_self_hosted_intro">이 항목들은 직접 운영하는 서버에 연결됩니다. 모두 다운로드에는 포함되지 않습니다.</string>
+    <string name="verse_store_backup_copy">백업 사본</string>
+    <string name="verse_tier_safe">안전</string>
+    <string name="verse_tier_mixed">혼합</string>
+    <string name="verse_tier_some_18plus">일부 18+</string>
+    <string name="verse_store_error_plain">이 스토어에 연결하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="verse_store_error_detail">오류 세부 정보: %1$s</string>
+    <string name="verse_sources_no_search_results">“%1$s”와 일치하는 소스가 없습니다.</string>
+    <string name="verse_sources_clear_search">검색 지우기</string>
+    <string name="verse_sources_untrusted_plain">%1$d개가 승인을 기다리는 중</string>
+
+    
+    <string name="verse_work_clear_filters">필터 지우기</string>
+    <string name="verse_work_continue_reading_plain">계속 읽기</string>
+    <string name="verse_work_continue_season">계속 · 시즌 %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">필터가 모든 화를 숨기고 있습니다.</string>
+    <string name="verse_work_filtered_empty_episodes">필터가 모든 에피소드를 숨기고 있습니다.</string>
+    <string name="verse_work_filtered_empty_seasons">필터가 모든 시즌을 숨기고 있습니다.</string>
+    <string name="verse_work_find_other_sources">다른 소스에서 찾기</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">라이트 노벨</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">영화</string>
+    <string name="verse_work_format_music">음악</string>
+    <string name="verse_work_format_novel">소설</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">단편</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">스페셜</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV 단편</string>
+    <string name="verse_work_list_failed">목록에 추가하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="verse_work_list_visibility">이 목록을 볼 수 있는 사람은 누구인가요?</string>
+    <string name="verse_work_migrate_plain">다른 소스로 이동</string>
+    <string name="verse_work_missing_items">이 목록에 %1$d개의 번호가 없습니다.</string>
+    <string name="verse_work_open_anilist">AniList에서 열기</string>
+    <string name="verse_work_open_season">시즌 %1$s 열기</string>
+    <string name="verse_work_open_source_page">소스 페이지 열기</string>
+    <string name="verse_work_rating_failed">평가를 저장하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="verse_work_ratings_count">평가 %1$d개</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">라이브러리에서 제거</string>
+    <string name="verse_work_role_background">배경</string>
+    <string name="verse_work_role_main">주연</string>
+    <string name="verse_work_role_supporting">조연</string>
+    <string name="verse_work_select_hint">항목을 길게 눌러 선택하세요.</string>
+    <string name="verse_work_showing_of">%2$d개 중 %1$d개 표시</string>
+    <string name="verse_work_sort_alpha">이름순</string>
+    <string name="verse_work_sort_az">A부터 Z까지</string>
+    <string name="verse_work_sort_date">날짜순</string>
+    <string name="verse_work_sort_number">번호순</string>
+    <string name="verse_work_sort_source">소스 순서</string>
+    <string name="verse_work_sort_za">Z부터 A까지</string>
+    <string name="verse_work_update_interval_plain">업데이트 확인 간격</string>
+    <string name="verse_work_verse_average">Verse 평균</string>
+    <string name="verse_work_view_cover">표지 보기</string>
+    <string name="verse_work_you_are_here">현재 위치</string>
+    <string name="verse_library_action_move">이동</string>
+    <string name="verse_library_action_read">읽음</string>
+    <string name="verse_library_action_unread">읽지 않음</string>
+    <string name="verse_library_continue">계속하기</string>
+    <string name="verse_library_error_sentence">라이브러리를 불러오는 중 문제가 발생했습니다.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">라이브러리에서 작품 %1$s개를 제거하시겠습니까? 읽기 기록은 유지됩니다.</string>
+    <string name="verse_library_remove_confirm_one">라이브러리에서 작품 1개를 제거하시겠습니까? 읽기 기록은 유지됩니다.</string>
+    <string name="verse_library_retry">다시 시도</string>
+    <string name="verse_library_select_titles">작품 선택</string>
+    <string name="verse_library_show_all">모두 보기</string>
+    <string name="verse_library_type_empty_sentence">아직 이 유형의 작품이 없습니다.</string>
+    <string name="verse_profile_advanced_title">고급 설정</string>
+    <string name="verse_profile_back">뒤로</string>
+    <string name="verse_profile_backup_storage">백업 및 저장 공간</string>
+    <string name="verse_profile_copy_debug">디버그 정보 복사</string>
+    <string name="verse_profile_creating_list">목록 만드는 중…</string>
+    <string name="verse_profile_deleting_account">계정 삭제 중…</string>
+    <string name="verse_profile_downloads_subtitle">저장한 챕터와 에피소드</string>
+    <string name="verse_profile_follow_failed">팔로우를 업데이트할 수 없습니다. 다시 시도하세요.</string>
+    <string name="verse_profile_go_to_sign_in">로그인으로 이동</string>
+    <string name="verse_profile_list_empty_sentence">이 목록은 비어 있습니다.</string>
+    <string name="verse_profile_list_error_sentence">이 목록을 불러오는 중 문제가 발생했습니다.</string>
+    <string name="verse_profile_load_error_sentence">이 독자를 불러오는 중 문제가 발생했습니다.</string>
+    <string name="verse_profile_not_synced_yet">아직 동기화되지 않음</string>
+    <string name="verse_profile_open_profile">프로필 열기</string>
+    <string name="verse_profile_open_reader">사용자 이름으로 독자 열기</string>
+    <string name="verse_profile_saving">저장 중…</string>
+    <string name="verse_profile_sign_out_confirm">Verse에서 로그아웃하시겠습니까? 이 기기의 라이브러리는 유지됩니다.</string>
+    <string name="verse_profile_signing_in">로그인 중…</string>
+    <string name="verse_profile_unnamed_reader">Verse 독자</string>
+    <string name="verse_profile_uploading_avatar">사진 업로드 중…</string>
+
+    
+    <string name="verse_tier_lock_needed">콘텐츠 수준을 높이려면 먼저 기기 화면 잠금을 설정하세요.</string>
+
+    
+    <string name="verse_home_hero_view">보기</string>
+    <string name="verse_home_top_ten_trending">인기 톱 10</string>
+    <string name="verse_home_search_hint">이야기 검색</string>
+    <string name="verse_home_offline_note">오프라인 상태입니다. 라이브러리를 표시하고 있습니다.</string>
+
+    
+    <string name="verse_discover_filters">필터</string>
+    <string name="verse_discover_more_genres">장르 더보기</string>
+    <string name="verse_discover_genres">장르</string>
+    <string name="verse_discover_website">웹사이트</string>
+    <string name="verse_discover_languages">언어</string>
+    <string name="verse_discover_search_partial">일부 소스에 연결할 수 없습니다. 응답한 소스를 표시합니다.</string>
+    <string name="verse_discover_search_partial_empty">일부 소스에 연결할 수 없었고, 나머지 소스에서도 \"%1$s\"에 대한 결과가 없습니다.</string>
+
+    
+    <string name="verse_your_sources">내 소스</string>
+    <string name="verse_sources_see_stores">아래 스토어 보기</string>
+    <string name="verse_sources_setup_needed">콘텐츠 설정이 모든 소스를 숨기고 있습니다. 소스를 받으려면 설정을 바꾸세요.</string>
+    <string name="verse_download_stopped">중지됨. 소스 %1$d개가 설치되었습니다.</string>
+    <string name="verse_source_queued">대기 중</string>
+    <string name="verse_source_hidden_by_tier">설치됨 — 콘텐츠 설정으로 숨겨짐</string>
+    <string name="verse_language_no_match">“%1$s”와 일치하는 언어가 없습니다.</string>
+    <string name="verse_tour_sources_hint">이 버튼으로 소스를 가져옵니다. 투어 후 이 버튼을 누르거나 아래에서 직접 선택하세요.</string>
+    <string name="verse_store_search_hint">확장 프로그램 검색</string>
+    <string name="verse_store_no_extension_match">“%1$s”와 일치하는 확장 프로그램이 없습니다.</string>
+
+    
+    <string name="verse_theme_sentence">Verse의 모양을 선택하세요. 바로 바뀝니다.</string>
+    <string name="verse_theme_system_subtitle">휴대폰 따르기</string>
+    <string name="verse_theme_light_subtitle">밝은 배경</string>
+    <string name="verse_theme_dark_subtitle">짙은 남색 배경</string>
+    <string name="verse_downloads_used">다운로드가 사용 중</string>
+    <string name="verse_downloads_see_titles">다운로드한 작품 보기</string>
+    <string name="verse_downloads_wifi_only">Wi-Fi에서만 다운로드</string>
+    <string name="verse_downloads_wifi_only_subtitle">모바일 데이터 절약</string>
+    <string name="verse_downloads_location">다운로드 위치</string>
+    <string name="verse_downloads_delete_all">모든 다운로드 삭제</string>
+    <string name="verse_downloads_delete_all_subtitle">이 휴대폰의 공간 확보</string>
+    <string name="verse_downloads_delete_confirm">다운로드한 모든 회차와 에피소드가 삭제됩니다. 라이브러리는 그대로입니다.</string>
+    <string name="verse_downloads_deleted">다운로드가 삭제되었습니다</string>
+    <string name="verse_downloads_delete_failed">다운로드를 삭제할 수 없습니다. 다시 시도하세요.</string>
+    <string name="verse_downloads_deleting">다운로드를 삭제하는 중…</string>
+    <string name="verse_copied">복사됨</string>
+    <string name="verse_language_search_hint">언어 검색</string>
+    <string name="verse_language_clear_search">검색 지우기</string>
+    <string name="verse_language_no_results">검색과 일치하는 언어가 없습니다.</string>
+    <string name="verse_library_filter">필터</string>
+    <string name="verse_library_select">선택</string>
+    <string name="verse_library_selected_hidden">필터로 숨겨진 선택 %1$s개</string>
+    <string name="verse_library_undo">실행 취소</string>
+    <string name="verse_library_action_failed">작동하지 않았습니다. 다시 시도하세요.</string>
+    <string name="verse_library_category_gone">이 목록은 더 이상 사용할 수 없습니다.</string>
+    <string name="verse_library_identifying">식별 중…</string>
+    <string name="verse_library_identify_failed">일부 작품을 식별할 수 없습니다.</string>
+    <string name="verse_library_lists_title">목록</string>
+    <string name="verse_library_lists_showing">목록 %2$s개 중 %1$s개 표시 중</string>
+    <string name="verse_library_list_hidden">숨김</string>
+    <string name="verse_library_list_show">표시</string>
+    <string name="verse_library_new_list_hint">새 목록 이름</string>
+    <string name="verse_library_create_list">만들기</string>
+    <string name="verse_library_unread_count">읽지 않음 %1$s개</string>
+    <string name="verse_list_add_titles">작품 추가</string>
+    <string name="verse_list_add_failed">그 작품을 추가할 수 없습니다. 다시 시도하세요.</string>
+    <string name="verse_list_not_found">이 목록은 더 이상 사용할 수 없습니다.</string>
+    <string name="verse_list_no_candidates">라이브러리에 저장한 작품이 여기에 표시됩니다.</string>
+    <string name="verse_list_already_added">이미 이 목록에 있음</string>
+    <string name="verse_profile_last_synced">마지막 동기화 %1$s</string>
+    <string name="verse_username_label">사용자 이름</string>
+    <string name="verse_advanced_appearance_subtitle">모든 색상 테마와 표시 선택</string>
+    <string name="verse_advanced_downloads_subtitle">속도, 형식, 자동 다운로드</string>
+    <string name="verse_advanced_library_subtitle">정렬, 카테고리, 업데이트</string>
+    <string name="verse_advanced_reader_subtitle">페이지, 방향, 읽기 편안함</string>
+    <string name="verse_advanced_player_subtitle">재생, 자막, 제스처</string>
+    <string name="verse_advanced_tracking_subtitle">트래킹 서비스 연결</string>
+    <string name="verse_advanced_browse_subtitle">소스와 확장 프로그램 동작</string>
+    <string name="verse_advanced_security_subtitle">앱 잠금 및 접근 보호</string>
+    <string name="verse_advanced_advanced_subtitle">전문가를 위한 기술 옵션</string>
+
+    
+    <string name="verse_work_airing_in">%1$s 후 방영</string>
+    <string name="verse_work_chapter_fallback">화</string>
+    <string name="verse_work_delete_chapters_count">%1$d개 챕터를 삭제할까요?</string>
+    <string name="verse_work_delete_episodes_count">%1$d개 에피소드를 삭제할까요?</string>
+    <string name="verse_work_episode_fallback">에피소드</string>
+    <string name="verse_work_filter_any">모두</string>
+    <string name="verse_work_filter_exclude">제외</string>
+    <string name="verse_work_filter_include">포함</string>
+    <string name="verse_work_no_extra_info">이 작품에 대한 추가 정보가 없습니다.</string>
+    <string name="verse_work_ratings_unavailable">이 작품의 평점을 이용할 수 없습니다.</string>
+    <string name="verse_work_scanlator_hidden">숨김</string>
+    <string name="verse_work_scanlator_hidden_chapters">스캔레이터 필터가 모든 챕터를 숨기고 있습니다.</string>
+    <string name="verse_work_scanlator_shown">표시됨</string>
+    <string name="verse_work_selected_count">%1$d개 선택됨</string>
+    <string name="verse_work_show_badges">배지 표시</string>
+    <string name="verse_work_show_titles">제목 표시</string>
+    <string name="verse_work_tap_again_remove">평점을 다시 탭하면 삭제됩니다.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">소스 1개가 콘텐츠 설정으로 숨겨져 있습니다</string>
+    <string name="verse_sources_hidden_by_tier_count">소스 %1$d개가 콘텐츠 설정으로 숨겨져 있습니다</string>
+
+    
+    <string name="verse_work_scanlator_show_all">모두 보기</string>
+    <string name="verse_work_scanlator_hide_all">모두 숨기기</string>
+
+    
+    <string name="verse_genre_dementia">치매</string>
+    <string name="verse_genre_demons">악마</string>
+    <string name="verse_genre_game">게임</string>
+    <string name="verse_genre_harem">하렘</string>
+    <string name="verse_genre_historical">역사</string>
+    <string name="verse_genre_isekai">이세계</string>
+    <string name="verse_genre_josei">여성</string>
+    <string name="verse_genre_magic">마법</string>
+    <string name="verse_genre_martial_arts">무술</string>
+    <string name="verse_genre_military">군사</string>
+    <string name="verse_genre_parody">패러디</string>
+    <string name="verse_genre_police">경찰</string>
+    <string name="verse_genre_samurai">사무라이</string>
+    <string name="verse_genre_school_life">학원</string>
+    <string name="verse_genre_seinen">청년</string>
+    <string name="verse_genre_shoujo">소녀</string>
+    <string name="verse_genre_shounen">소년</string>
+    <string name="verse_genre_space">우주</string>
+    <string name="verse_genre_super_power">초능력</string>
+    <string name="verse_genre_vampire">뱀파이어</string>
+    <string name="verse_search_genre_by_name">이름으로 검색</string>
+    <string name="verse_search_genre_chip">장르: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">라이브러리와 설정의 사본을 저장하거나 복원하세요.</string>
+    <string name="verse_backup_now">지금 백업</string>
+    <string name="verse_backup_started">백업이 시작되었습니다</string>
+    <string name="verse_backup_last">마지막 백업: %1$s</string>
+    <string name="verse_backup_never">이 휴대폰에는 아직 백업이 없습니다.</string>
+    <string name="verse_advanced_data_subtitle">백업 일정, 캐시 및 라이브러리 내보내기</string>
+    <string name="verse_downloads_delete_partial">일부 다운로드를 삭제할 수 없었습니다. %1$s이(가) 아직 휴대폰에 있습니다.</string>
+    <string name="verse_downloads_location_app_folder">Verse 앱 폴더</string>
+    <string name="verse_library_identify_failed_soft">식별할 수 없습니다 — 다시 시도하려면 탭하세요</string>
+    <string name="verse_profile_sign_in_unavailable">이 빌드에서는 아직 로그인을 사용할 수 없습니다. 나머지는 모두 계정 없이 작동합니다.</string>
+    <string name="verse_theme_colors_on">Verse 색상이 켜져 있습니다</string>
+    <string name="verse_theme_colors_off">다른 색상이 켜져 있습니다. Verse 색상을 사용하려면 밝게, 어둡게 또는 시스템 중 하나를 선택하세요.</string>
+    <string name="verse_list_candidates_loading">제목을 불러오는 중…</string>
+    <string name="verse_list_candidates_failed">제목을 불러올 수 없습니다.</string>
+
+    
+    <string name="verse_sources_all_off">소스가 꺼져 있습니다. Extensions에서 다시 켤 수 있습니다.</string>
+    <string name="verse_sources_manage_extensions">Extensions 관리</string>
+
+    
+    <string name="verse_manual_match_action">이 제목 찾기</string>
+    <string name="verse_manual_match_explain">이 제목을 자동으로 연결하지 못했습니다. 올바른 것을 선택하세요:</string>
+    <string name="verse_manual_match_none">이 중 없음</string>
+    <string name="verse_manual_match_no_results">이 제목에 맞는 결과를 찾지 못했습니다.</string>
+    <string name="verse_manual_match_failed">후보를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="verse_manual_match_searching">검색 중…</string>
+    <string name="verse_work_scanlators_title">스캔레이터</string>
+
+    
+    <string name="verse_manual_match_search_hint">제목을 영어나 로마자로 입력하세요</string>
+    <string name="verse_manual_match_search_action">검색</string>
+
+    
+    <string name="verse_restore_sentence">선택한 백업 파일에서 라이브러리, 목록, 설정을 복원합니다. 지금 이 휴대전화에 있는 내용은 파일의 내용으로 교체됩니다.</string>
+    <string name="verse_restore_chosen_file">선택한 파일: %1$s</string>
+    <string name="verse_restore_unnamed_file">백업 파일</string>
+    <string name="verse_restore_checking">이 파일을 확인하는 중…</string>
+    <string name="verse_restore_working">백업을 복원하는 중입니다… 시간이 걸릴 수 있습니다. 이 화면을 떠나도 됩니다. 완료되면 Verse가 알려드립니다.</string>
+    <string name="verse_restore_done">라이브러리가 돌아왔습니다. 설정이 파일과 일치합니다. 단, 콘텐츠 설정은 예외로, 복원이 이를 높이는 일은 없습니다.</string>
+    <string name="verse_restore_failed">복원이 완료되지 않았습니다. 라이브러리를 확인한 후 다시 시도하거나 다른 백업 파일을 선택하세요.</string>
+    <string name="verse_restore_invalid_file">이 파일을 Verse 백업으로 읽을 수 없습니다. Verse에서 만든 백업 파일을 선택하고 다시 시도하세요.</string>
+    <string name="verse_restore_missing_note">이 백업의 일부 항목에는 이 휴대전화에 아직 준비되지 않은 소스나 계정이 필요합니다. 그래도 복원할 수 있습니다. 해당 부분은 추가하기 전까지 열리지 않을 수 있습니다.</string>
+    <string name="verse_restore_pick_other">다른 파일 선택</string>
+    <string name="verse_downloads_location_loading">확인 중…</string>
+    <string name="verse_library_list_will_show">완료를 누르면 표시됩니다</string>
+    <string name="verse_library_list_keep_hidden">숨김 유지</string>
+    <string name="verse_library_removed_count">라이브러리에서 %1$d개의 제목을 제거했습니다</string>
+
+    
+    <string name="verse_genre_yaoi">야오이</string>
+    <string name="verse_genre_yuri">유리</string>
+    <string name="verse_genre_shounen_ai">소년애</string>
+    <string name="verse_genre_shoujo_ai">소녀애</string>
+    <string name="verse_search_clear_genre">장르 지우기</string>
+    <string name="verse_discover_sources_tier_hidden">콘텐츠 설정이 소스를 숨기고 있습니다. 여기서 보려면 설정을 변경하세요.</string>
+    <string name="verse_discover_change_content_setting">콘텐츠 설정 변경</string>
+    <string name="verse_discover_sources_language_hidden">언어 설정이 소스를 숨기고 있습니다. 여기서 보려면 소스에서 언어를 켜세요.</string>
+
+    
+    <string name="verse_restore_waiting">다른 복원이 먼저 완료되고 있습니다. 복원은 자동으로 시작됩니다. 이 화면을 떠나도 됩니다 — Verse가 시작해 드립니다.</string>
+    <string name="verse_restore_background">백그라운드에서 복원이 계속 진행 중입니다. 떠나셔도 됩니다. 완료되면 라이브러리가 업데이트됩니다.</string>
+    <string name="verse_library_selected_list_a11y">%1$s 목록이 선택되었습니다. 기본 목록을 보려면 탭하세요.</string>
+    <string name="verse_library_titles_in_list">이 목록에 %1$s개</string>
+    <string name="verse_library_titles_in_list_one">이 목록에 1개</string>
+    <string name="verse_library_titles_all_lists">모든 목록에 %1$s개</string>
+    <string name="verse_library_titles_all_lists_one">모든 목록에 1개</string>
+
+    
+    <string name="verse_home_badge_unread">볼 수 있는 소스의 읽지 않은 회차와 에피소드: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">저장 중…</string>
+    <string name="verse_manual_match_confirm_failed">이 일치를 저장할 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+
+    
+    <string name="verse_download_nothing_new">새로 다운로드할 것이 없습니다.</string>
+    <string name="verse_sources_extensions_off">설치된 소스가 꺼져 있습니다. Extensions에서 다시 켜세요.</string>
+    <string name="verse_sources_only_local">지금까지는 로컬 파일만 있습니다.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">콘텐츠 설정이 이 소스를 숨기고 있습니다. 제목을 보려면 설정을 변경하세요.</string>
+    <string name="verse_discover_trending_tier_hidden">콘텐츠 설정이 인기 제목을 숨기고 있습니다. 보려면 설정을 변경하세요.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">완료. 소스 %1$d개가 설치되었습니다. %2$d 콘텐츠 설정 때문에 건너뛰었습니다.</string>
+    <string name="verse_download_done_skipped_failures">%2$d 콘텐츠 설정 때문에 건너뛰었습니다. %1$d개 설치됨, %3$d개 설치 실패. 아래에서 다시 시도하세요.</string>
+    <string name="verse_download_stopped_skipped">중지됨. 소스 %1$d개가 설치되었습니다. %2$d 콘텐츠 설정 때문에 건너뛰었습니다.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">지금은 인기 있는 %1$s 작품이 없습니다.</string>
+    <string name="verse_search_locals_only_tier_hidden">지금은 로컬 파일만 검색할 수 있습니다. 다른 소스는 콘텐츠 설정으로 숨겨져 있습니다.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">콘텐츠 설정이 이 작품을 숨기고 있습니다. 여기서 더 보려면 설정을 변경하세요.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">복원이 완료되기 전에 취소되었습니다.</string>
+    <string name="verse_restore_foreign_running">이미 복원이 실행 중입니다. 완료되면 이 파일을 복원할 수 있습니다.</string>
+    <string name="verse_library_tier_hidden_count">%1$d개의 제목이 콘텐츠 설정으로 숨겨져 있습니다</string>
+    <string name="verse_library_tier_hidden_one">1개의 제목이 콘텐츠 설정으로 숨겨져 있습니다</string>
+    <string name="verse_library_list_hidden_search">이 목록에는 일치하는 항목이 없습니다. 일치하는 항목은 다른 목록에 있습니다.</string>
+    <string name="verse_library_list_hidden_filter">유형 필터가 이 목록을 숨기고 있습니다.</string>
+    <string name="verse_library_search_type_hidden">유형 필터가 일치하는 항목을 숨기고 있습니다.</string>
+    <string name="verse_library_see_your_titles">제목 보기</string>
+    <string name="verse_tier_auth_failed">처리되지 않았습니다. 콘텐츠 설정은 변경되지 않았습니다.</string>
+    <string name="verse_profile_avatar_too_large">그 사진은 너무 큽니다. 더 작은 사진을 선택하세요.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s에 대한 추가 옵션</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">표시 중인 목록에 일치하는 항목이 없습니다. 일치하는 항목은 숨긴 목록에 있습니다.</string>
+    <string name="verse_library_type_hidden_lists">표시 중인 목록에 이 유형의 제목이 없습니다. 제목은 숨긴 목록에 있습니다.</string>
+    <string name="verse_library_titles_hidden_lists">제목이 숨긴 목록에 있습니다.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">숨겨진 제목</string>
+    <string name="verse_list_add_check_failed">지금 이 제목을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.</string>
+    <string name="verse_downloads_delete_still_working">다운로드를 아직 삭제 중입니다. 시간이 걸릴 수 있습니다.</string>
+    <string name="verse_downloads_deleting_hide">숨기기</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">로컬 파일에서 \"%1$s\"에 대한 결과가 없습니다. 더 검색하려면 소스를 추가하세요.</string>
+    <string name="verse_work_tier_unchecked">이 작품은 아직 확인되지 않아 현재 숨겨져 있습니다. 다시 시도하거나 콘텐츠 설정을 변경하여 확인하세요.</string>
+    <string name="verse_list_add_hidden_by_tier">해당 제목은 콘텐츠 설정으로 숨겨져 있어 추가되지 않았습니다.</string>
+    <string name="verse_download_run_error">문제가 발생해 다운로드가 일찍 중단되었습니다. 소스 %1$d개가 설치되었습니다. 아래에서 다시 시도하세요.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">지금은 로컬 파일만 검색할 수 있습니다. 소스가 꺼져 있습니다.</string>
+    <string name="verse_search_locals_only_language_hidden">지금은 로컬 파일만 검색할 수 있습니다. 언어 설정이 소스를 숨기고 있습니다.</string>
+    <string name="verse_work_tier_checking">이 작품을 확인하는 중…</string>
+    <string name="verse_work_tier_unchecked_no_match">이 작품은 아직 확인되지 않아 현재 숨겨져 있습니다. 확인하려면 올바른 작품을 찾거나, 콘텐츠 설정을 변경하여 확인하세요.</string>
+    <string name="verse_profile_list_more_title_one">제목 1개 더</string>
+    <string name="verse_profile_list_more_titles">제목 %1$d개 더</string>
+    <string name="verse_language_results_count">언어: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">콘텐츠 설정을 복원할 수 없어 그대로 유지됩니다. 나머지는 모두 돌아왔습니다.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">제목 1개 확인 중…</string>
+    <string name="verse_profile_list_checking_count">제목 %1$d개 확인 중…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">평점을 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s에서 찾았습니다 — 아래 결과에서 여세요</string>
 </resources>

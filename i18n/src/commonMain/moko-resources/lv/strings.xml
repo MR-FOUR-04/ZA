@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Nosaukums</string>
     <string name="categories">Kategorijas</string>
@@ -749,21 +749,15 @@
     <string name="pref_relative_format_summary">\"%1$s\", nevis \"%2$s\"</string>
     <string name="exclude_scanlators">Izslēgt skanlatorus</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Rādīt NSFW anime avotus</string>
-    <string name="pref_manga_content_tier">Mangas satura līmenis</string>
-    <string name="pref_manga_content_tier_safe_only">Tikai drošs</string>
-    <string name="pref_manga_content_tier_safe_mixed">Drošs + jaukts</string>
+    
+    <string name="pref_manga_content_tier">Satura līmenis</string>
+    <string name="pref_manga_content_tier_safe_only">Slēpt 18+</string>
     <string name="pref_manga_content_tier_all">Viss, ieskaitot NSFW (18+)</string>
     <string name="unified_search_title">Vienota meklēšana</string>
     <string name="unified_search_hint">Meklēt visos jūsu avotos…</string>
     <string name="unified_search_tab_all">Visi</string>
-    <string name="unified_search_tab_arabic">Arābu avoti</string>
-    <string name="unified_search_tab_english">Angļu avoti</string>
     <string name="unified_search_show_more">Rādīt vairāk</string>
     <string name="unified_search_exact_match">Precīza atbilstība</string>
-    <string name="unified_search_source_error">Šajā avotā meklēšana neizdevās</string>
-    <string name="unified_search_no_sources">Avoti vēl nav instalēti</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -784,10 +778,7 @@
     <string name="work_relation_summary">Kopsavilkums</string>
     <string name="work_relation_other">Saistītie</string>
     <string name="verse_profile">Profils</string>
-    <string name="verse_profile_signed_out_title">Jūsu Verse profils</string>
-    <string name="verse_profile_signed_out_summary">Pierakstieties, lai sinhronizētu bibliotēku un lasīšanas progresu starp ierīcēm, novērtētu darbus, veidotu publiskus sarakstus un sekotu citiem lasītājiem. Lietotne paliek pilnībā lietojama arī bez konta.</string>
     <string name="verse_sign_in_google">Pierakstīties ar Google</string>
-    <string name="verse_sign_in_coming_soon">Pierakstīšanās drīzumā</string>
     <string name="verse_sign_out">Izrakstīties</string>
     <string name="verse_delete_account">Dzēst kontu</string>
     <string name="verse_delete_account_confirm">Dzēst jūsu Verse kontu un visus sinhronizētos datus? To nevar atsaukt. Vietējā bibliotēka šajā ierīcē paliks neskarta.</string>
@@ -800,16 +791,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Rediģēt profilu</string>
     <string name="verse_change_avatar">Mainīt avataru</string>
-    <string name="verse_privacy_note">Sinhronizācija glabā jūsu bibliotēkas ierakstus un lasīšanas un skatīšanās progresu, jūsu vērtējumus un sarakstus, kā arī jūsu profilu. Kamēr neesat pierakstījies, nekas netiek augšupielādēts. Konta dzēšana noņem to visu no servera.</string>
-    <string name="verse_stats_works">Darbi</string>
-    <string name="verse_stats_completed">Pabeigti</string>
     <string name="verse_followers">Sekotāji</string>
     <string name="verse_following">Sekotie</string>
     <string name="verse_follow">Sekot</string>
     <string name="verse_unfollow">Pārtraukt sekot</string>
-    <string name="verse_find_people">Atrast cilvēkus</string>
-    <string name="verse_username_search_hint">Meklēt pēc lietotājvārda</string>
-    <string name="verse_user_not_found">Lietotājs nav atrasts</string>
     <string name="verse_my_lists">Mani saraksti</string>
     <string name="verse_no_lists_yet">Sarakstu vēl nav</string>
     <string name="verse_create_list">Izveidot sarakstu</string>
@@ -819,8 +804,6 @@
     <string name="verse_add_to_list">Pievienot sarakstam</string>
     <string name="verse_added_to_list">Pievienots sarakstam</string>
     <string name="verse_ratings">Vērtējumi</string>
-    <string name="verse_rate_this">Novērtēt šo darbu</string>
-    <string name="verse_rating_average">%1$s vidēji no %2$d Verse vērtējumiem</string>
     <string name="verse_rating_anilist">AniList vidējais: %s</string>
     <string name="verse_reaction_love">Dievinu</string>
     <string name="verse_reaction_like">Patīk</string>
@@ -834,37 +817,16 @@
     <string name="verse_sync_failed">Sinhronizācija neizdevās, tiks mēģināts vēlreiz</string>
     <string name="verse_generic_error">Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.</string>
     <string name="communityStores.title">Kopienas veikali</string>
-    <string name="communityStores.settingsSubtitle">Neobligātas trešo pušu krātuves, kuras iespējojat paši</string>
-    <string name="communityStores.intro">Verse tiek piegādāta tikai ar iespējotiem drošiem un likumīgiem veikaliem. Tālāk minētie kopienas veikali ir trešo pušu krātuves: nekas netiek pievienots, kamēr nepieskaraties „Iespējot“, un Verse to saturu neuztur un neatbalsta.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa un manhua</string>
-    <string name="communityStores.enableAll">Iespējot visus</string>
-    <string name="communityStores.enable">Iespējot</string>
-    <string name="communityStores.enabled">Iespējots</string>
     <string name="communityStores.languages">Valodas: %1$s</string>
     <string name="communityStores.arabicVerified">Iekļauti arābu avoti</string>
     <string name="communityStores.origin">Izcelsme: %1$s</string>
     <string name="communityStores.fingerprint">Parakstīšanas atslēga: %1$s</string>
-    <string name="communityStores.tierSafe">Drošs</string>
-    <string name="communityStores.tierMixed">Jaukts</string>
-    <string name="communityStores.tierMixed18">Jaukts +18</string>
     <string name="communityStores.thirdPartyWarning">Trešās puses krātuve, pievienota pēc jūsu izvēles. Verse tās saturu neuztur un neatbalsta.</string>
     <string name="communityStores.selfHostedNote">Pašu uzturēts: izveido savienojumu ar serveri un bibliotēku, kurus darbināt paši. Publiska kataloga nav.</string>
     <string name="communityStores.upgradeNote">Šis veikals izmanto moderno veikalu formātu. Tā paplašinājumi tiek instalēti un darbojas tieši.</string>
     <string name="communityStores.openMangaRepos">Atvērt mangas paplašinājumu veikalus</string>
-    <string name="communityStores.enableAllDialogTitle">Iespējot visus kopienas veikalus?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Tas pievienos visus tālāk minētos anime kopienas veikalus kā trešo pušu krātuves pēc jūsu pašu izvēles.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Tas pievienos visus tālāk minētos mangas kopienas veikalus kā trešo pušu krātuves pēc jūsu pašu izvēles.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Pieaugušo (+18) avoti paliks paslēpti, kamēr pārlūkošanas iestatījumos neiespējosiet NSFW avotu opciju.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse neatbild par trešo pušu saturu, pieejamību vai drošību. Jebkuru veikalu varat noņemt jebkurā laikā.</string>
-    <string name="communityStores.enableAllConfirm">Iespējot visus</string>
-    <string name="communityStores.summaryTitle">Kopienas veikali</string>
-    <string name="communityStores.summarySuccess">%1$s — iespējots</string>
-    <string name="communityStores.summaryFailed">%1$s — nevarēja pievienot</string>
-    <string name="communityStores.errorNetwork">Nevarēja pievienot: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Nevarēja pievienot: krātuvi nevarēja pārbaudīt.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Nevarēja pievienot: cita krātuve jau izmanto šo parakstīšanas atslēgu.</string>
-    <string name="communityStores.errorNeedsUpgrade">Nevarēja pievienot: šo veikalu nevarēja pārbaudīt.</string>
     <string name="communityStores.descGeneric">Trešās puses paplašinājumu krātuve.</string>
     <string name="communityStores.descYuzonoAnime">Lielākais anime katalogs ar labāko arābu avotu pārklājumu, kā arī angļu un globālajiem avotiem.</string>
     <string name="communityStores.descSecozzi">Skatieties no savas Jellyfin, Stremio vai Torbox bibliotēkas. Iespējots pēc noklusējuma, jo tas nodrošina tikai pašu uzturētu multividi.</string>
@@ -883,91 +845,39 @@
     <string name="verse_update_now">Atjaunināt tagad</string>
     <string name="verse_update_later">Vēlāk</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Par Verse</string>
-    <string name="about_verse_disclaimer">Verse ir lasītājs un atskaņotājs avotiem, kurus pievienojat paši. Verse nehostē, neglabā un neizplata nekādus medijus — jūsu bibliotēka, jūsu avoti.</string>
     <string name="browse_clear_filters">Notīrīt filtrus</string>
-    <string name="browse_empty_results_hint">Šeit nekas neatbilst jūsu filtriem. Notīriet tos vai meklējiet visos avotos.</string>
-    <string name="browse_from_source">no %1$s</string>
     <string name="browse_genre_all">Visi žanri</string>
-    <string name="browse_listing_latest">Jaunākie</string>
     <string name="browse_listing_popular">Populāri</string>
-    <string name="browse_no_sources_message">Verse lasa no jūsu pievienotajiem avotiem. Pievienojiet pirmo avotu, lai sāktu pārlūkot.</string>
-    <string name="browse_no_sources_title">Vēl nav avotu</string>
-    <string name="browse_results_count">%1$s rezultāti</string>
-    <string name="browse_search_all_sources">Meklēt visos avotos</string>
-    <string name="browse_source_error_title">Šo avotu neizdevās ielādēt</string>
     <string name="ext_add_store_and_trust">Pievienot veikalu un uzticēties</string>
     <string name="ext_add_store_named_and_trust">Pievienot %1$s un uzticēties</string>
     <string name="ext_counts_available">%1$s pieejami</string>
     <string name="ext_counts_hidden_content">%1$s paslēpti ar satura filtru</string>
     <string name="ext_counts_hidden_language">%1$s paslēpti pēc valodas</string>
     <string name="ext_no_stores_message">Vēl nav pievienots paplašinājumu veikalu, tāpēc nav no kā instalēt. Pievienojiet veikalu, lai redzētu paplašinājumus.</string>
-    <string name="home_because_section">Tāpēc, ka lasījāt</string>
-    <string name="home_because_subtitle">Ieteikumi no AniList metadatiem, pamatojoties uz jūsu bibliotēku</string>
     <string name="home_because_title">Tāpēc, ka lasījāt %1$s</string>
-    <string name="home_browse_all">Pārlūkot visus avotus</string>
     <string name="home_continue_title">Turpināt</string>
-    <string name="home_customize">Pielāgot Sākumu</string>
     <string name="home_empty_add_sources">Pievienot avotus</string>
-    <string name="home_empty_browse">Pārlūkot</string>
-    <string name="home_empty_message">Verse šeit rāda jūsu bibliotēku un avotus. Pievienojiet avotus, lai sāktu lasīt un skatīties.</string>
     <string name="home_empty_title">Jūsu Verse ir tukšs</string>
     <string name="home_hero_continue">Turpināt</string>
     <string name="home_hero_details">Detaļas</string>
-    <string name="home_hero_read">Lasīt</string>
-    <string name="home_new_chapters_subtitle">No jūsu bibliotēkas pēdējās 7 dienās</string>
     <string name="home_new_chapters_title">Jaunas nodaļas un sērijas</string>
     <string name="home_popular_on_source">Populāri %1$s</string>
-    <string name="home_popular_section">Populāri jūsu avotos</string>
-    <string name="home_popular_source_note">Tiešraidē no jūsu avota — Verse neko nehostē</string>
-    <string name="home_search_hint">Meklēt avotos</string>
-    <string name="home_section_hidden">Paslēpts</string>
-    <string name="home_section_hide">Paslēpt</string>
-    <string name="home_section_pin">Piespraust augšā</string>
-    <string name="home_section_pinned">Piesprausts</string>
-    <string name="home_section_visible">Rādīts</string>
     <string name="home_see_all">Skatīt visus</string>
-    <string name="home_setup_choose">Izvēlēties veikalus</string>
-    <string name="home_setup_enable_anime">Iespējot visus anime veikalus</string>
-    <string name="home_setup_enable_manga">Iespējot visus manga veikalus</string>
-    <string name="home_setup_message">Verse neko nehostē — tas lasa un atskaņo no jūsu pievienotajiem avotiem. Iespējojiet kopienas veikalus, lai piepildītu plauktus, vai izvēlieties savus.</string>
-    <string name="home_setup_title">Pievienojiet avotus</string>
-    <string name="home_tier_chip">Saturs: %1$s</string>
-    <string name="home_tier_dialog_message">Verse rāda tikai paplašinājumus, kas atbilst jūsu satura līmenim. Pazemināšana stājas spēkā uzreiz; paaugstināšana prasa apstiprinājumu pārlūkošanas iestatījumos.</string>
-    <string name="home_top_ten_title">Šodienas Top 10</string>
-    <string name="home_trending_source_note">Tendenču informācija no AniList metadatiem — pieskarieties, lai atrastu avotos</string>
     <string name="home_trending_title">Pašlaik tendencē</string>
     <string name="label_home">Sākums</string>
-    <string name="library_category_empty">Šajā kategorijā vēl nekā nav. Pievienojiet nosaukumus no Pārlūkot vai Sākuma.</string>
-    <string name="library_empty_browse_sources">Pievienot avotus</string>
-    <string name="library_empty_discover">Atklāt</string>
-    <string name="library_empty_message">Nosaukumi, kurus saglabāsiet no avotiem, būs šeit — manga, manhwa un anime kopā.</string>
-    <string name="library_empty_title">Jūsu bibliotēka ir tukša</string>
     <string name="library_filter_all">Visi</string>
-    <string name="library_progress_count">%1$s no %2$s</string>
-    <string name="library_remove_confirmation">Noņemt atlasītos nosaukumus no bibliotēkas? Lasīšanas vēsture saglabāsies.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Augošā secībā</string>
     <string name="sort_direction_descending">Dilstošā secībā</string>
     <string name="sources_add_extensions">Pievienot paplašinājumus</string>
     <string name="sources_anime_extensions">Anime paplašinājumi</string>
-    <string name="sources_anime_stores">Anime paplašinājumu veikali</string>
-    <string name="sources_community_stores_subtitle">Neobligāti trešo pušu veikali, kurus iespējojat paši</string>
     <string name="sources_disable_source">Atspējot avotu</string>
-    <string name="sources_intro">Verse neko nehostē — viss šeit nāk no jūsu pievienotajiem avotiem. Instalējiet paplašinājumus, pēc tam lasiet un skatieties no tiem sadaļā Pārlūkot.</string>
-    <string name="sources_manage_stores_subtitle">Krātuves, no kurām tiek instalēti jūsu paplašinājumi</string>
     <string name="sources_manga_extensions">Manga un manhwa paplašinājumi</string>
-    <string name="sources_manga_stores">Manga paplašinājumu veikali</string>
-    <string name="sources_more_subtitle">Jūsu avoti, paplašinājumi un veikali</string>
-    <string name="sources_my_sources">Mani avoti</string>
     <string name="sources_none_installed">Vēl nav instalētu avotu. Pievienojiet paplašinājumu zemāk, un tā avoti uzreiz parādīsies šeit.</string>
     <string name="sources_open_source">Atvērt avotu</string>
     <string name="sources_search_hint">Meklēt avotos</string>
-    <string name="sources_stores">Veikali</string>
-    <string name="sources_tier_subtitle">Kontrolē, kuri paplašinājumi tiek rādīti</string>
-    <string name="sources_title">Avoti un paplašinājumi</string>
-    <string name="sources_untrusted_count">%1$s neuzticami</string>
     <string name="sources_updates_count">%1$s atjauninājumi</string>
     <string name="store_fetch_failed_title">Dažus veikalus neizdevās sasniegt</string>
     <string name="store_match_banner_message">Šos paplašinājumus parakstījis veikals, kuru vēl neesat pievienojis. Pievienojiet veikalu, un tie kļūs uzticami.</string>
@@ -980,6 +890,577 @@
     <string name="updates_filter_yesterday">Vakar</string>
     <string name="work_find_in_sources">Atrast avotos</string>
     <string name="work_franchise_order">Skatīšanās / lasīšanas kārtība</string>
-    <string name="work_metadata_source_note">Detaļas un attēlu informācija no AniList metadatiem. Verse neko nehostē — lasīšana un skatīšanās notiek jūsu avotos.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Neizdevās ielādēt sākumlapu. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+    <string name="verse_home_featured_page">Ieteikts %1$d no %2$d</string>
+
+    
+    <string name="verse_discover_title">Atklājiet</string>
+    <string name="verse_discover_trending">Populārs tagad</string>
+    <string name="verse_discover_no_sources">Pievienojiet avotu, lai sāktu lasīt un skatīties.</string>
+    <string name="verse_discover_no_results">Nekas neatbilda jūsu filtriem.</string>
+    <string name="verse_discover_search_prompt">Meklējiet anime, mangu un manhwa savos avotos.</string>
+    <string name="verse_discover_no_match">Nav rezultātu vaicājumam \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Vispirms pievienojiet avotu, pēc tam meklējiet šeit.</string>
+    <string name="verse_discover_clear_search">Notīrīt meklēšanu</string>
+    <string name="verse_discover_trending_error">Populāro tagad nevarēja ielādēt.</string>
+
+    
+    <string name="verse_work_about">Par</string>
+    <string name="verse_work_read_more">Lasīt vairāk</string>
+    <string name="verse_work_read_less">Lasīt mazāk</string>
+    <string name="verse_work_no_description">Apraksta vēl nav.</string>
+    <string name="verse_work_details">Detaļas</string>
+    <string name="verse_work_more">Vairāk</string>
+    <string name="verse_work_load_error">Šim nosaukumam neizdevās ielādēt papildu informāciju.</string>
+    <string name="verse_work_start_reading">Sākt lasīt</string>
+    <string name="verse_work_continue_reading">Turpināt · %1$s. nodaļa</string>
+    <string name="verse_work_read_from_start">Lasīt no sākuma</string>
+    <string name="verse_work_start_watching">Sākt skatīties</string>
+    <string name="verse_work_continue_watching">Turpināt · %1$s. sērija</string>
+    <string name="verse_work_continue_watching_plain">Turpināt skatīties</string>
+    <string name="verse_work_watch_from_start">Skatīties no sākuma</string>
+    <string name="verse_work_tracking">Izsekošana</string>
+    <string name="verse_work_copy_link">Kopēt saiti</string>
+    <string name="verse_work_source_settings">Avota iestatījumi</string>
+    <string name="verse_work_sort_newest">Jaunākie vispirms</string>
+    <string name="verse_work_sort_oldest">Vecākie vispirms</string>
+    <string name="verse_work_no_chapters">Nodaļu vēl nav.</string>
+    <string name="verse_work_no_episodes">Sēriju vēl nav.</string>
+    <string name="verse_work_no_seasons">Sezonu vēl nav.</string>
+    <string name="verse_work_read_state">Izlasīts</string>
+    <string name="verse_work_watched_state">Noskatīts</string>
+    <string name="verse_work_next">Nākamais</string>
+    <string name="verse_work_downloaded">Lejupielādēts</string>
+    <string name="verse_work_downloading">Lejupielādē</string>
+    <string name="verse_work_sign_in">Pierakstīties</string>
+    <string name="verse_work_sign_in_prompt">Pierakstieties, lai novērtētu šo nosaukumu un saglabātu to savos sarakstos.</string>
+    <string name="verse_work_your_rating">Jūsu vērtējums</string>
+    <string name="verse_work_your_reaction">Jūsu reakcija</string>
+    <string name="verse_work_be_first">Novērtējiet šo nosaukumu pirmais.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d vērtējumi</string>
+    <string name="verse_work_average_rating">Vidējais vērtējums</string>
+    <string name="verse_work_find_hint">Meklējiet šo nosaukumu savos avotos.</string>
+    <string name="verse_work_also_known_as">Pazīstams arī kā</string>
+    <string name="verse_work_format">Formāts</string>
+    <string name="verse_work_year">Gads</string>
+    <string name="verse_work_next_update">Nākamais atjauninājums</string>
+    <string name="verse_work_related_on_source">Saistītie šajā avotā</string>
+    <string name="verse_work_type">Tips</string>
+    <string name="verse_work_source">Avots</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Šajā sarakstā vēl nekā nav.</string>
+    <string name="verse_library_category_main">Galvenais</string>
+    <string name="verse_library_clear_search">Notīrīt meklēšanu</string>
+    <string name="verse_library_discover_titles">Atklāt nosaukumus</string>
+    <string name="verse_library_done">Gatavs</string>
+    <string name="verse_library_empty_sentence">Nosaukumi, ko saglabāsiet, dzīvos šeit.</string>
+    <string name="verse_library_more_options">Vairāk opciju</string>
+    <string name="verse_library_no_results_sentence">Nekas neatbilst jūsu meklēšanai.</string>
+    <string name="verse_library_random_title">Atvērt nejaušu nosaukumu</string>
+    <string name="verse_library_remove">Noņemt</string>
+    <string name="verse_library_search_hint">Meklēt savā bibliotēkā</string>
+    <string name="verse_library_selected_count">Atlasīts: %1$s</string>
+    <string name="verse_profile_about_anilist_credit">Nosaukumu informācija un ilustrāciju dati nāk no AniList.</string>
+    <string name="verse_profile_account">Konts</string>
+    <string name="verse_profile_following_empty">Kad sekosiet lasītājiem, viņi parādīsies šeit.</string>
+    <string name="verse_profile_following_title">Cilvēki, kuriem sekojat</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Jūsu dati</string>
+    <string name="verse_profile_group_your_app">Jūsu lietotne</string>
+    <string name="verse_profile_no_followers_sentence">Vēl nav sekotāju.</string>
+    <string name="verse_profile_no_following_sentence">Jūs vēl nevienam nesekojat.</string>
+    <string name="verse_profile_no_lists_sentence">Jums vēl nav sarakstu.</string>
+    <string name="verse_profile_replay_tour">Atkārtot tūri</string>
+    <string name="verse_profile_retry">Mēģināt vēlreiz</string>
+    <string name="verse_profile_sign_in_sentence">Pierakstieties, lai sinhronizētu bibliotēku un sekotu lasītājiem.</string>
+    <string name="verse_profile_sources">Avoti</string>
+    <string name="verse_profile_stats_chapters">Izlasītas nodaļas</string>
+    <string name="verse_profile_stats_episodes">Noskatītas sērijas</string>
+    <string name="verse_profile_stats_titles">Sekotie nosaukumi</string>
+    <string name="verse_profile_updates">Atjauninājumi</string>
+    <string name="verse_profile_user_not_found_sentence">Mēs nevarējām atrast šo lasītāju.</string>
+    <string name="verse_profile_group_help">Palīdzība un par</string>
+    <string name="verse_profile_advanced">Papildu</string>
+    <string name="verse_profile_advanced_subtitle">Lasītājs, atskaņotājs un cits</string>
+    <string name="verse_profile_content_tier_message">18+ slēpšana slēpj 18+ nosaukumus un pieaugušo avotus. Jauktie avoti paliek redzami. Visa rādīšanai nepieciešama ierīces apstiprināšana.</string>
+
+    
+    <string name="verse_first_run_title">Izvēlieties valodu</string>
+    <string name="verse_first_run_subtitle">Vēlāk to varat mainīt Iestatījumos.</string>
+    <string name="verse_first_run_continue">Turpināt</string>
+    <string name="verse_tour_home">Šī ir jūsu sākumvieta. Šeit parādās jauni un populāri nosaukumi.</string>
+    <string name="verse_tour_browse">Šeit atrodiet anime, manga un manhwa.</string>
+    <string name="verse_tour_library">Viss, kam sekojat, atrodas šeit.</string>
+    <string name="verse_tour_done_title">Jūs esat gatavs!</string>
+    <string name="verse_tour_done">Izbaudiet Verse. Sāciet, lejupielādējot savus avotus.</string>
+    <string name="verse_tour_next">Tālāk</string>
+    <string name="verse_tour_skip">Izlaist tūri</string>
+    <string name="verse_tour_finish">Iegūt avotus</string>
+    <string name="verse_download_all_sources">Lejupielādēt visus avotus</string>
+    <string name="verse_download_all_subtitle">Pievieno avotus ar vienu pieskārienu. Varat arī izvēlēties savus zemāk.</string>
+    <string name="verse_downloading_sources">Avotu lejupielāde…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Gatavs. Instalēti %1$d avoti.</string>
+    <string name="verse_download_done_failures">Instalēti: %1$d, neizdevās: %2$d. Mēģiniet vēlreiz zemāk.</string>
+    <string name="verse_source_install">Instalēt</string>
+    <string name="verse_source_installing">Instalē…</string>
+    <string name="verse_source_installed">Instalēts</string>
+    <string name="verse_details">Detaļas</string>
+    <string name="verse_hide_details">Slēpt detaļas</string>
+    <string name="verse_stores_intro_short">Izvēlieties veikalu, lai pievienotu tā avotus.</string>
+    <string name="verse_store_short_yuzono">Anime arābu, angļu un citās valodās</string>
+    <string name="verse_store_short_secozzi">Jūsu pašu Jellyfin vai Stremio bibliotēka</string>
+    <string name="verse_store_short_salmanbappi">Anime avoti daudzās valodās</string>
+    <string name="verse_store_short_project_nox">Vairāk anime avotu</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime dublējumkopija</string>
+    <string name="verse_store_short_keiyoushi">Manga un manhwa daudzās valodās</string>
+    <string name="verse_store_short_bilalmesk">Manga un manhwa arābu un angļu valodā</string>
+    <string name="verse_store_short_kavita">Jūsu pašu Kavita serveris</string>
+    <string name="verse_store_short_mhrepo">Manga avoti daudzās valodās</string>
+    <string name="verse_store_short_nyora">Vairāk manga avotu</string>
+    <string name="verse_store_short_generic">Avoti jūsu bibliotēkai</string>
+    <string name="verse_sources_all_installed">Visi avoti ir instalēti.</string>
+    <string name="verse_store_install_failed">Neizdevās instalēt. Pieskarieties, lai mēģinātu vēlreiz.</string>
+    <string name="verse_sources_title">Avoti</string>
+    <string name="verse_sources_preparing">Sagatavo…</string>
+    <string name="verse_sources_choose_extensions">Izvēlieties paplašinājumus</string>
+    <string name="verse_sources_installed_count">Instalēti %1$d no %2$d</string>
+    <string name="verse_sources_load_failed">Avotus nevarēja ielādēt. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+    <string name="verse_tour_start_reading">Sākt lasīt</string>
+    <string name="verse_tour_step_progress">%1$d no %2$d</string>
+    <string name="verse_guide_title">Sākšana</string>
+    <string name="verse_guide_subtitle">Daži neobligāti soļi. Visu varēsiet mainīt vēlāk Iestatījumos.</string>
+
+    
+    <string name="verse_home_empty_message">Pievienojiet avotu, un jūsu stāsti parādīsies šeit.</string>
+    <string name="verse_home_progress_chapters">%1$s no %2$s nodaļām</string>
+    <string name="verse_home_progress_episodes">%1$s no %2$s epizodēm</string>
+    <string name="verse_discover_sources">Avoti</string>
+    <string name="verse_discover_no_genre_in_source">%2$s vēl nav %1$s nosaukumu.</string>
+    <string name="verse_discover_section_empty">Šeit vēl nekā nav.</string>
+    <string name="verse_discover_nothing_loaded">Pašlaik neko neizdevās ielādēt.</string>
+    <string name="verse_discover_offline_banner">Nekas netika ielādēts. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+    <string name="verse_discover_see_all_trending">Skatīt visas tendences</string>
+    <string name="verse_discover_show_less">Rādīt mazāk</string>
+    <string name="verse_discover_more_sources">Vairāk avotu</string>
+    <string name="verse_discover_sources_off">Jūsu avoti ir izslēgti. Ieslēdziet vienu, lai šeit redzētu tā nosaukumus.</string>
+    <string name="verse_discover_open_sources">Atvērt avotus</string>
+    <string name="verse_discover_source_load_error">%1$s pašlaik neizdevās ielādēt.</string>
+    <string name="verse_discover_search_unreachable">Meklēšana nevarēja sasniegt jūsu avotus.</string>
+    <string name="verse_discover_search_empty_sources">Nav rezultātu %1$d citos avotos.</string>
+    <string name="verse_discover_found_in">Atrasts: %1$s — atver…</string>
+    <string name="verse_discover_popular_searches">Populāri meklējumi</string>
+    <string name="verse_discover_catalogue_error">Šo avotu pašlaik neizdevās ielādēt.</string>
+    <string name="verse_discover_catalogue_empty">Šeit vēl nekā nav.</string>
+    <string name="verse_discover_in_library">Bibliotēkā</string>
+    <string name="verse_discover_search_sources_off">Jūsu avoti ir izslēgti. Ieslēdziet vienu un meklējiet šeit.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Iegūstiet savus avotus</string>
+    <string name="verse_download_all_subtitle_count">Pievieno %1$d avotus no %2$d veikaliem. Zemāk varat izvēlēties arī savējos.</string>
+    <string name="verse_sources_adding_stores">Veikalu pievienošana… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Nekas šeit neatbilst jūsu satura iestatījumam.</string>
+    <string name="verse_store_change_content_setting">Mainīt satura iestatījumu</string>
+    <string name="verse_store_load_failed">Šo veikalu neizdevās ielādēt.</string>
+    <string name="verse_store_loading">Avotu ielāde…</string>
+    <string name="verse_store_set_up">Iestatīt</string>
+    <string name="verse_store_self_hosted_hint">Atveriet to no Jūsu avotiem augšā, lai ievadītu servera adresi.</string>
+    <string name="verse_stores_self_hosted_title">Jūsu pašu serveris</string>
+    <string name="verse_stores_self_hosted_intro">Šie savienojas ar serveri, kuru pārvaldāt paši. Tie nav daļa no Lejupielādēt visu.</string>
+    <string name="verse_store_backup_copy">Dublējumkopija</string>
+    <string name="verse_tier_safe">Drošs</string>
+    <string name="verse_tier_mixed">Jaukts</string>
+    <string name="verse_tier_some_18plus">Daži 18+</string>
+    <string name="verse_store_error_plain">Šim veikalam nevarēja piekļūt. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+    <string name="verse_store_error_detail">Kļūdas informācija: %1$s</string>
+    <string name="verse_sources_no_search_results">Neviens avots neatbilst “%1$s”.</string>
+    <string name="verse_sources_clear_search">Notīrīt meklēšanu</string>
+    <string name="verse_sources_untrusted_plain">%1$d gaida jūsu apstiprinājumu</string>
+
+    
+    <string name="verse_work_clear_filters">Notīrīt filtrus</string>
+    <string name="verse_work_continue_reading_plain">Turpināt lasīšanu</string>
+    <string name="verse_work_continue_season">Turpināt · %1$s sezona</string>
+    <string name="verse_work_filtered_empty_chapters">Jūsu filtri slēpj visas nodaļas.</string>
+    <string name="verse_work_filtered_empty_episodes">Jūsu filtri slēpj visas sērijas.</string>
+    <string name="verse_work_filtered_empty_seasons">Jūsu filtri slēpj visas sezonas.</string>
+    <string name="verse_work_find_other_sources">Atrast citos avotos</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Vieglais romāns</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Filma</string>
+    <string name="verse_work_format_music">Mūzika</string>
+    <string name="verse_work_format_novel">Romāns</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Viens stāsts</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Īpašais</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Īsais TV</string>
+    <string name="verse_work_list_failed">To neizdevās pievienot sarakstam. Mēģiniet vēlreiz.</string>
+    <string name="verse_work_list_visibility">Kas var redzēt šo sarakstu?</string>
+    <string name="verse_work_migrate_plain">Pārvietot uz citu avotu</string>
+    <string name="verse_work_missing_items">Šajā sarakstā trūkst %1$d numuru.</string>
+    <string name="verse_work_open_anilist">Atvērt AniList</string>
+    <string name="verse_work_open_season">Atvērt %1$s sezonu</string>
+    <string name="verse_work_open_source_page">Atvērt avota lapu</string>
+    <string name="verse_work_rating_failed">Jūsu vērtējumu neizdevās saglabāt. Mēģiniet vēlreiz.</string>
+    <string name="verse_work_ratings_count">%1$d vērtējumu</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Noņemt no bibliotēkas</string>
+    <string name="verse_work_role_background">Fona</string>
+    <string name="verse_work_role_main">Galvenā</string>
+    <string name="verse_work_role_supporting">Atbalstošā</string>
+    <string name="verse_work_select_hint">Turiet nospiestu vienumu, lai to atlasītu.</string>
+    <string name="verse_work_showing_of">Tiek rādīts %1$d no %2$d</string>
+    <string name="verse_work_sort_alpha">Alfabētiski</string>
+    <string name="verse_work_sort_az">No A līdz Z</string>
+    <string name="verse_work_sort_date">Pēc datuma</string>
+    <string name="verse_work_sort_number">Pēc numura</string>
+    <string name="verse_work_sort_source">Avota secība</string>
+    <string name="verse_work_sort_za">No Z līdz A</string>
+    <string name="verse_work_update_interval_plain">Atjauninājumu pārbaudes intervāls</string>
+    <string name="verse_work_verse_average">Verse vidējais</string>
+    <string name="verse_work_view_cover">Skatīt vāku</string>
+    <string name="verse_work_you_are_here">Jūs esat šeit</string>
+    <string name="verse_library_action_move">Pārvietot</string>
+    <string name="verse_library_action_read">Izlasiīts</string>
+    <string name="verse_library_action_unread">Neizlasiīts</string>
+    <string name="verse_library_continue">Turpināt</string>
+    <string name="verse_library_error_sentence">Kaut kas nogāja greizi, ielādējot jūsu bibliotēku.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Noņemt %1$s nosaukumus no jūsu bibliotēkas? Jūsu lasīšanas vēsture saglabāsies.</string>
+    <string name="verse_library_remove_confirm_one">Noņemt 1 nosaukumu no jūsu bibliotēkas? Jūsu lasīšanas vēsture saglabāsies.</string>
+    <string name="verse_library_retry">Mēģināt vēlreiz</string>
+    <string name="verse_library_select_titles">Atlasīt nosaukumus</string>
+    <string name="verse_library_show_all">Rādīt visus</string>
+    <string name="verse_library_type_empty_sentence">Vēl nav šī veida nosaukumu.</string>
+    <string name="verse_profile_advanced_title">Papildu iestatījumi</string>
+    <string name="verse_profile_back">Atpakaļ</string>
+    <string name="verse_profile_backup_storage">Dublēšana un krātuve</string>
+    <string name="verse_profile_copy_debug">Kopēt atkļūdošanas informāciju</string>
+    <string name="verse_profile_creating_list">Saraksta izveide…</string>
+    <string name="verse_profile_deleting_account">Konta dzēšana…</string>
+    <string name="verse_profile_downloads_subtitle">Saglabātās nodaļas un epizodes</string>
+    <string name="verse_profile_follow_failed">Neizdevās atjaunināt sekošanu. Mēģiniet vēlreiz.</string>
+    <string name="verse_profile_go_to_sign_in">Doties uz pierakstīšanos</string>
+    <string name="verse_profile_list_empty_sentence">Šis saraksts ir tukšs.</string>
+    <string name="verse_profile_list_error_sentence">Kaut kas nogāja greizi, ielādējot šo sarakstu.</string>
+    <string name="verse_profile_load_error_sentence">Kaut kas nogāja greizi, ielādējot šo lasītāju.</string>
+    <string name="verse_profile_not_synced_yet">Vēl nav sinhronizēts</string>
+    <string name="verse_profile_open_profile">Atvērt profilu</string>
+    <string name="verse_profile_open_reader">Atvērt lasītāju pēc lietotājvārda</string>
+    <string name="verse_profile_saving">Saglabāšana…</string>
+    <string name="verse_profile_sign_out_confirm">Izrakstīties no Verse? Jūsu bibliotēka šajā ierīcē saglabāsies.</string>
+    <string name="verse_profile_signing_in">Pierakstīšanās…</string>
+    <string name="verse_profile_unnamed_reader">Verse lasītājs</string>
+    <string name="verse_profile_uploading_avatar">Foto augšupielāde…</string>
+
+    
+    <string name="verse_tier_lock_needed">Lai paaugstinātu satura līmeni, vispirms iestatiet ierīces ekrāna bloķēšanu.</string>
+
+    
+    <string name="verse_home_hero_view">Skatīt</string>
+    <string name="verse_home_top_ten_trending">Top 10 tendencēs</string>
+    <string name="verse_home_search_hint">Meklēt stāstus</string>
+    <string name="verse_home_offline_note">Esat bezsaistē. Tiek rādīta jūsu bibliotēka.</string>
+
+    
+    <string name="verse_discover_filters">Filtri</string>
+    <string name="verse_discover_more_genres">Vairāk žanru</string>
+    <string name="verse_discover_genres">Žanri</string>
+    <string name="verse_discover_website">Tīmekļa vietne</string>
+    <string name="verse_discover_languages">Valodas</string>
+    <string name="verse_discover_search_partial">Dažus avotus neizdevās sasniegt. Rādām tos, kas atbildēja.</string>
+    <string name="verse_discover_search_partial_empty">Dažus avotus neizdevās sasniegt, un pārējie neko neatrada vaicājumam \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Jūsu avoti</string>
+    <string name="verse_sources_see_stores">Skatiet veikalus zemāk</string>
+    <string name="verse_sources_setup_needed">Jūsu satura iestatījums slēpj visus avotus. Mainiet to, lai iegūtu avotus.</string>
+    <string name="verse_download_stopped">Apturēts. Instalēti avoti: %1$d.</string>
+    <string name="verse_source_queued">Rindā</string>
+    <string name="verse_source_hidden_by_tier">Instalēts — jūsu satura iestatījums to slēpj</string>
+    <string name="verse_language_no_match">Neviena valoda neatbilst „%1$s“.</string>
+    <string name="verse_tour_sources_hint">Šī poga iegūst jūsu avotus. Pēc apskates pieskarieties tai — vai izvēlieties savus zemāk.</string>
+    <string name="verse_store_search_hint">Meklēt paplašinājumus</string>
+    <string name="verse_store_no_extension_match">Neviens paplašinājums neatbilst „%1$s“.</string>
+
+    
+    <string name="verse_theme_sentence">Izvēlieties, kā Verse izskatīsies. Tas mainās uzreiz.</string>
+    <string name="verse_theme_system_subtitle">Kā tālrunī</string>
+    <string name="verse_theme_light_subtitle">Gaišs fons</string>
+    <string name="verse_theme_dark_subtitle">Tumši zils fons</string>
+    <string name="verse_downloads_used">izmanto lejupielādes</string>
+    <string name="verse_downloads_see_titles">Skatīt lejupielādētos nosaukumus</string>
+    <string name="verse_downloads_wifi_only">Lejupielādēt tikai ar Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Taupīt mobilos datus</string>
+    <string name="verse_downloads_location">Lejupielāžu vieta</string>
+    <string name="verse_downloads_delete_all">Dzēst visas lejupielādes</string>
+    <string name="verse_downloads_delete_all_subtitle">Atbrīvot vietu šajā tālrunī</string>
+    <string name="verse_downloads_delete_confirm">Visas lejupielādētās nodaļas un sērijas tiks dzēstas. Jūsu bibliotēka paliks.</string>
+    <string name="verse_downloads_deleted">Lejupielādes dzēstas</string>
+    <string name="verse_downloads_delete_failed">Neizdevās dzēst lejupielādes. Mēģiniet vēlreiz.</string>
+    <string name="verse_downloads_deleting">Dzēš lejupielādes…</string>
+    <string name="verse_copied">Nokopēts</string>
+    <string name="verse_language_search_hint">Meklēt valodas</string>
+    <string name="verse_language_clear_search">Notīrīt meklēšanu</string>
+    <string name="verse_language_no_results">Neviena valoda neatbilst meklēšanai.</string>
+    <string name="verse_library_filter">Filtrs</string>
+    <string name="verse_library_select">Izvēlēties</string>
+    <string name="verse_library_selected_hidden">%1$s izvēlēti un filtra paslēpti</string>
+    <string name="verse_library_undo">Atsaukt</string>
+    <string name="verse_library_action_failed">Neizdevās. Mēģiniet vēlreiz.</string>
+    <string name="verse_library_category_gone">Šis saraksts vairs nav pieejams.</string>
+    <string name="verse_library_identifying">Atpazīst…</string>
+    <string name="verse_library_identify_failed">Dažus nosaukumus neizdevās atpazīt.</string>
+    <string name="verse_library_lists_title">Saraksti</string>
+    <string name="verse_library_lists_showing">Rāda %1$s no %2$s sarakstiem</string>
+    <string name="verse_library_list_hidden">Paslēpts</string>
+    <string name="verse_library_list_show">Rādīt</string>
+    <string name="verse_library_new_list_hint">Jaunā saraksta nosaukums</string>
+    <string name="verse_library_create_list">Izveidot</string>
+    <string name="verse_library_unread_count">%1$s nelasīti</string>
+    <string name="verse_list_add_titles">Pievienot nosaukumus</string>
+    <string name="verse_list_add_failed">Neizdevās pievienot nosaukumu. Mēģiniet vēlreiz.</string>
+    <string name="verse_list_not_found">Šis saraksts vairs nav pieejams.</string>
+    <string name="verse_list_no_candidates">Nosaukumi, ko saglabāsiet bibliotēkā, parādīsies šeit.</string>
+    <string name="verse_list_already_added">Jau šajā sarakstā</string>
+    <string name="verse_profile_last_synced">Pēdējā sinhronizācija: %1$s</string>
+    <string name="verse_username_label">Lietotājvārds</string>
+    <string name="verse_advanced_appearance_subtitle">Visas krāsu tēmas un ekrāna opcijas</string>
+    <string name="verse_advanced_downloads_subtitle">Ātrums, formāti un automātiskas lejupielādes</string>
+    <string name="verse_advanced_library_subtitle">Kārtošana, kategorijas un atjauninājumi</string>
+    <string name="verse_advanced_reader_subtitle">Lapas, virziens un lasīšanas ērtība</string>
+    <string name="verse_advanced_player_subtitle">Atskaņošana, subtitri un žesti</string>
+    <string name="verse_advanced_tracking_subtitle">Savienot izsekošanas pakalpojumus</string>
+    <string name="verse_advanced_browse_subtitle">Avotu un paplašinājumu uzvedība</string>
+    <string name="verse_advanced_security_subtitle">Bloķēt lietotni un aizsargāt piekļuvi</string>
+    <string name="verse_advanced_advanced_subtitle">Tehniskas opcijas ekspertiem</string>
+
+    
+    <string name="verse_work_airing_in">Rādīs pēc %1$s</string>
+    <string name="verse_work_chapter_fallback">Nodaļa</string>
+    <string name="verse_work_delete_chapters_count">Dzēst %1$d nodaļas?</string>
+    <string name="verse_work_delete_episodes_count">Dzēst %1$d epizodes?</string>
+    <string name="verse_work_episode_fallback">Epizode</string>
+    <string name="verse_work_filter_any">Visi</string>
+    <string name="verse_work_filter_exclude">Izslēgt</string>
+    <string name="verse_work_filter_include">Iekļaut</string>
+    <string name="verse_work_no_extra_info">Par šo darbu nav papildu informācijas.</string>
+    <string name="verse_work_ratings_unavailable">Vērtējumi šim nosaukumam nav pieejami.</string>
+    <string name="verse_work_scanlator_hidden">Paslēpts</string>
+    <string name="verse_work_scanlator_hidden_chapters">Jūsu scanlator filtrs slēpj visas nodaļas.</string>
+    <string name="verse_work_scanlator_shown">Redzams</string>
+    <string name="verse_work_selected_count">Atlasīts: %1$d</string>
+    <string name="verse_work_show_badges">Rādīt nozīmītes</string>
+    <string name="verse_work_show_titles">Rādīt nosaukumus</string>
+    <string name="verse_work_tap_again_remove">Pieskarieties vērtējumam vēlreiz, lai to noņemtu.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 avots ir paslēpts jūsu satura iestatījuma dēļ</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d avoti ir paslēpti jūsu satura iestatījuma dēļ</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Rādīt visu</string>
+    <string name="verse_work_scanlator_hide_all">Paslēpt visu</string>
+
+    
+    <string name="verse_genre_dementia">Demence</string>
+    <string name="verse_genre_demons">Dēmoni</string>
+    <string name="verse_genre_game">Spēle</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Vēsturisks</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Maģija</string>
+    <string name="verse_genre_martial_arts">Cīņas mākslas</string>
+    <string name="verse_genre_military">Militārs</string>
+    <string name="verse_genre_parody">Parodija</string>
+    <string name="verse_genre_police">Policija</string>
+    <string name="verse_genre_samurai">Samurajs</string>
+    <string name="verse_genre_school_life">Skolas dzīve</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Kosmoss</string>
+    <string name="verse_genre_super_power">Superspēks</string>
+    <string name="verse_genre_vampire">Vampīrs</string>
+    <string name="verse_search_genre_by_name">Meklēts pēc nosaukuma</string>
+    <string name="verse_search_genre_chip">Žanrs: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Saglabājiet savas bibliotēkas un iestatījumu kopiju vai atjaunojiet vienu.</string>
+    <string name="verse_backup_now">Veidot dublējumu tagad</string>
+    <string name="verse_backup_started">Dublēšana sākta</string>
+    <string name="verse_backup_last">Pēdējais dublējums: %1$s</string>
+    <string name="verse_backup_never">Šajā tālrunī vēl nav dublējuma.</string>
+    <string name="verse_advanced_data_subtitle">Dublējumu grafiks, kešatmiņa un bibliotēkas eksports</string>
+    <string name="verse_downloads_delete_partial">Dažas lejupielādes nevarēja izdzēst. %1$s joprojām ir jūsu tālrunī.</string>
+    <string name="verse_downloads_location_app_folder">Verse lietotnes mape</string>
+    <string name="verse_library_identify_failed_soft">Nevarēja identificēt — pieskarieties, lai mēģinātu vēlreiz</string>
+    <string name="verse_profile_sign_in_unavailable">Pierakstīšanās šajā versijā vēl nav pieejama. Viss pārējais darbojas bez konta.</string>
+    <string name="verse_theme_colors_on">Verse krāsas ir ieslēgtas</string>
+    <string name="verse_theme_colors_off">Ir ieslēgtas citas krāsas. Lai izmantotu Verse krāsas, izvēlieties Gaišs, Tumšs vai Sistēma.</string>
+    <string name="verse_list_candidates_loading">Notiek jūsu nosaukumu ielāde…</string>
+    <string name="verse_list_candidates_failed">Nevarēja ielādēt jūsu nosaukumus.</string>
+
+    
+    <string name="verse_sources_all_off">Jūsu avoti ir izslēgti. Varat tos atkal ieslēgt Extensions.</string>
+    <string name="verse_sources_manage_extensions">Pārvaldīt Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Atrast šo nosaukumu</string>
+    <string name="verse_manual_match_explain">Mēs nevarējām automātiski saskaņot šo nosaukumu. Izvēlies pareizo:</string>
+    <string name="verse_manual_match_none">Neviens no šiem</string>
+    <string name="verse_manual_match_no_results">Šim nosaukumam neko neatradām.</string>
+    <string name="verse_manual_match_failed">Neizdevās ielādēt atbilstības. Pārbaudi savienojumu un mēģini vēlreiz.</string>
+    <string name="verse_manual_match_searching">Meklē…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Ievadiet nosaukumu angļu valodā vai romadzi</string>
+    <string name="verse_manual_match_search_action">Meklēt</string>
+
+    
+    <string name="verse_restore_sentence">Tas atjaunos jūsu bibliotēku, sarakstus un iestatījumus no izvēlētā rezerves kopijas faila. Tas, kas tagad ir šajā tālrunī, tiks aizstāts ar faila saturu.</string>
+    <string name="verse_restore_chosen_file">Izvēlētais fails: %1$s</string>
+    <string name="verse_restore_unnamed_file">Rezerves kopijas fails</string>
+    <string name="verse_restore_checking">Šī faila pārbaude…</string>
+    <string name="verse_restore_working">Notiek jūsu rezerves kopijas atjaunošana… Tas var aizņemt kādu laiku. Varat pamest šo ekrānu — Verse paziņos, kad būs pabeigts.</string>
+    <string name="verse_restore_done">Jūsu bibliotēka ir atpakaļ. Iestatījumi atbilst failam, izņemot jūsu satura iestatījumu, ko atjaunošana nekad nepaaugstina.</string>
+    <string name="verse_restore_failed">Atjaunošana netika pabeigta. Pārbaudiet savu bibliotēku un mēģiniet vēlreiz — vai izvēlieties citu rezerves kopijas failu.</string>
+    <string name="verse_restore_invalid_file">Šo failu nevarēja nolasīt kā Verse rezerves kopiju. Izvēlieties Verse izveidotu rezerves kopijas failu un mēģiniet vēlreiz.</string>
+    <string name="verse_restore_missing_note">Dažām lietām šajā rezerves kopijā nepieciešami avoti vai konti, kas šajā tālrunī vēl nav gatavi. Jūs joprojām varat atjaunot; tās daļas var neatvērties, līdz tās pievienosiet.</string>
+    <string name="verse_restore_pick_other">Izvēlēties citu failu</string>
+    <string name="verse_downloads_location_loading">Pārbaude…</string>
+    <string name="verse_library_list_will_show">Tiks parādīts, pieskaroties Gatavs</string>
+    <string name="verse_library_list_keep_hidden">Atstāt paslēptu</string>
+    <string name="verse_library_removed_count">No jūsu bibliotēkas noņemti nosaukumi: %1$d</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Notīrīt žanru</string>
+    <string name="verse_discover_sources_tier_hidden">Jūsu satura iestatījums slēpj jūsu avotus. Mainiet to, lai tos šeit redzētu.</string>
+    <string name="verse_discover_change_content_setting">Mainīt satura iestatījumu</string>
+    <string name="verse_discover_sources_language_hidden">Jūsu valodas iestatījums slēpj jūsu avotus. Ieslēdziet valodu sadaļā Avoti, lai tos šeit redzētu.</string>
+
+    
+    <string name="verse_restore_waiting">Vispirms tiek pabeigta cita atjaunošana. Jūsu sāksies pati. Varat pamest šo ekrānu — Verse to sāks jūsu vietā.</string>
+    <string name="verse_restore_background">Atjaunošana joprojām notiek fonā. Varat iet — jūsu bibliotēka atjaunināsies, kad tā beigsies.</string>
+    <string name="verse_library_selected_list_a11y">Saraksts %1$s ir atlasīts. Pieskarieties, lai parādītu galveno sarakstu.</string>
+    <string name="verse_library_titles_in_list">%1$s nosaukumi šajā sarakstā</string>
+    <string name="verse_library_titles_in_list_one">1 nosaukums šajā sarakstā</string>
+    <string name="verse_library_titles_all_lists">%1$s nosaukumi visos sarakstos</string>
+    <string name="verse_library_titles_all_lists_one">1 nosaukums visos sarakstos</string>
+
+    
+    <string name="verse_home_badge_unread">Nelazītās nodaļas un sērijas avotos, kurus varat redzēt: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Saglabā…</string>
+    <string name="verse_manual_match_confirm_failed">Neizdevās saglabāt šo atbilstību. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+
+    
+    <string name="verse_download_nothing_new">Nav nekā jauna, ko lejupielādēt.</string>
+    <string name="verse_sources_extensions_off">Jūsu instalētie avoti ir izslēgti. Ieslēdziet tos atkal sadaļā Extensions.</string>
+    <string name="verse_sources_only_local">Pagaidām tikai jūsu lokālie faili.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Jūsu satura iestatījums slēpj šo avotu. Mainiet to, lai šeit redzētu tā nosaukumus.</string>
+    <string name="verse_discover_trending_tier_hidden">Jūsu satura iestatījums slēpj populāros nosaukumus. Mainiet to, lai tos šeit redzētu.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Gatavs. Instalēti %1$d avoti. %2$d izlaists jūsu satura iestatījuma dēļ.</string>
+    <string name="verse_download_done_skipped_failures">%2$d izlaists jūsu satura iestatījuma dēļ. Instalēti: %1$d, neizdevās: %3$d. Mēģiniet vēlreiz zemāk.</string>
+    <string name="verse_download_stopped_skipped">Apturēts. Instalēti avoti: %1$d. %2$d izlaists jūsu satura iestatījuma dēļ.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Pašlaik nav populāru %1$s nosaukumu.</string>
+    <string name="verse_search_locals_only_tier_hidden">Pašlaik var meklēt tikai jūsu vietējos failos. Pārējie avoti ir paslēpti jūsu satura iestatījumā.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Jūsu satura iestatījums slēpj šo nosaukumu. Mainiet to, lai šeit redzētu vairāk par to.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Atjaunošana tika atcelta, pirms tā beidzās.</string>
+    <string name="verse_restore_foreign_running">Atjaunošana jau notiek. Kad tā beigsies, varēsiet atjaunot šo failu.</string>
+    <string name="verse_library_tier_hidden_count">%1$d nosaukumi ir paslēpti jūsu satura iestatījumā</string>
+    <string name="verse_library_tier_hidden_one">1 nosaukums ir paslēpts jūsu satura iestatījumā</string>
+    <string name="verse_library_list_hidden_search">Šajā sarakstā nav atbilstību. Jūsu atbilstības ir citos sarakstos.</string>
+    <string name="verse_library_list_hidden_filter">Jūsu tipa filtrs slēpj šo sarakstu.</string>
+    <string name="verse_library_search_type_hidden">Jūsu tipa filtrs slēpj jūsu atbilstības.</string>
+    <string name="verse_library_see_your_titles">Skatīt jūsu nosaukumus</string>
+    <string name="verse_tier_auth_failed">Tas neizdevās. Jūsu satura iestatījums nav mainījies.</string>
+    <string name="verse_profile_avatar_too_large">Šis attēls ir pārāk liels. Izvēlieties mazāku.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Papildu opcijas: %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Jūsu rādītajos sarakstos nav atbilstību. Jūsu atbilstības ir paslēptajos sarakstos.</string>
+    <string name="verse_library_type_hidden_lists">Jūsu rādītajos sarakstos nav šāda veida nosaukumu. Jūsu ir paslēptajos sarakstos.</string>
+    <string name="verse_library_titles_hidden_lists">Jūsu nosaukumi ir paslēptajos sarakstos.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Paslēpts nosaukums</string>
+    <string name="verse_list_add_check_failed">Šo nosaukumu pašlaik nevarēja pārbaudīt. Mēģiniet vēlreiz pēc brīža.</string>
+    <string name="verse_downloads_delete_still_working">Lejupielādes joprojām tiek dzēstas. Tas var aizņemt kādu laiku.</string>
+    <string name="verse_downloads_deleting_hide">Slēpt</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Nav rezultātu vaicājumam \"%1$s\" jūsu lokālajos failos. Pievienojiet avotus, lai meklētu vairāk.</string>
+    <string name="verse_work_tier_unchecked">Šo nosaukumu vēl nav izdevies pārbaudīt, tāpēc tas pagaidām paliek paslēpts. Mēģiniet vēlreiz vai mainiet satura iestatījumu, lai to redzētu.</string>
+    <string name="verse_list_add_hidden_by_tier">Šis nosaukums ir paslēpts ar jūsu satura iestatījumu, tāpēc tas netika pievienots.</string>
+    <string name="verse_download_run_error">Radās kļūda, tāpēc lejupielāde apstājās agrāk. Instalēti avoti: %1$d. Mēģiniet vēlreiz tālāk.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Pašlaik var meklēt tikai jūsu vietējos failos. Jūsu avoti ir izslēgti.</string>
+    <string name="verse_search_locals_only_language_hidden">Pašlaik var meklēt tikai jūsu vietējos failos. Jūsu valodas iestatījums slēpj jūsu avotus.</string>
+    <string name="verse_work_tier_checking">Pārbaudām šo nosaukumu…</string>
+    <string name="verse_work_tier_unchecked_no_match">Šo nosaukumu vēl nav izdevies pārbaudīt, tāpēc tas pagaidām paliek paslēpts. Atrodiet pareizo nosaukumu, lai to pārbaudītu, vai mainiet satura iestatījumu, lai to redzētu.</string>
+    <string name="verse_profile_list_more_title_one">vēl 1 nosaukums</string>
+    <string name="verse_profile_list_more_titles">vēl %1$d nosaukumi</string>
+    <string name="verse_language_results_count">Valodas: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Jūsu satura iestatījumu nevarēja atjaunot, tāpēc tas paliek, kā bija. Viss pārējais ir atpakaļ.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Tiek pārbaudīts 1 nosaukums…</string>
+    <string name="verse_profile_list_checking_count">Tiek pārbaudīti %1$d nosaukumi…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Neizdevās ielādēt vērtējumus. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Atrasts: %1$s — atveriet to no tālāk norādītajiem rezultātiem</string>
 </resources>
