@@ -17,6 +17,7 @@ import eu.kanade.tachiyomi.ui.storage.anime.animeStorageTab
 import eu.kanade.tachiyomi.ui.storage.manga.mangaStorageTab
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_storage
 import tachiyomi.presentation.core.i18n.stringResource
 
 data object StorageTab : Tab {

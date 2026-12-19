@@ -36,7 +36,11 @@ import eu.kanade.tachiyomi.ui.browse.manga.extension.MangaExtensionsScreenModel
 import eu.kanade.tachiyomi.ui.browse.manga.extension.details.MangaExtensionDetailsScreen
 import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_search
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_anime_extensions
+import tachiyomi.i18n.aniyomi.label_manga_extensions
+import tachiyomi.i18n.verse_sources_clear_search
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource

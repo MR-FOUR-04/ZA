@@ -46,7 +46,18 @@ import mihon.feature.upcoming.anime.UpcomingAnimeScreen
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_select_all
+import tachiyomi.i18n.action_select_inverse
+import tachiyomi.i18n.action_update_library
+import tachiyomi.i18n.action_view_upcoming
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_anime_updates
+import tachiyomi.i18n.internal_error
+import tachiyomi.i18n.update_already_running
+import tachiyomi.i18n.updating_library
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_library_tier_hidden_count
+import tachiyomi.i18n.verse_library_tier_hidden_one
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
 import uy.kohesive.injekt.injectLazy
@@ -187,6 +198,7 @@ fun Screen.animeUpdatesTab(
                         isManga = false,
                     )
                 }
+
                 is AnimeUpdatesScreenModel.Dialog.ShowQualities -> {
                     EpisodeOptionsDialogScreen.onDismissDialog = onDismissDialog
                     NavigatorAdaptiveSheet(
@@ -200,6 +212,7 @@ fun Screen.animeUpdatesTab(
                         onDismissRequest = onDismissDialog,
                     )
                 }
+
                 null -> {}
             }
 
@@ -211,6 +224,7 @@ fun Screen.animeUpdatesTab(
                                 MR.strings.internal_error,
                             ),
                         )
+
                         is AnimeUpdatesScreenModel.Event.LibraryUpdateTriggered -> {
                             val msg = if (event.started) {
                                 MR.strings.updating_library

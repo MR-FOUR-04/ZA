@@ -17,6 +17,7 @@ import eu.kanade.tachiyomi.ui.stats.anime.animeStatsTab
 import eu.kanade.tachiyomi.ui.stats.manga.mangaStatsTab
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.label_stats
 import tachiyomi.presentation.core.i18n.stringResource
 
 data object StatsTab : Tab {

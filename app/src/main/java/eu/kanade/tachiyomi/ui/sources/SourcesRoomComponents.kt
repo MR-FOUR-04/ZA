@@ -84,6 +84,84 @@ import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
 import eu.kanade.tachiyomi.ui.firstrun.tourTarget
 import mihon.domain.communitystore.model.CommunityStore
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_ok
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.communityStores_arabicVerified
+import tachiyomi.i18n.communityStores_descAmrkmn
+import tachiyomi.i18n.communityStores_descBilalmesk
+import tachiyomi.i18n.communityStores_descGeneric
+import tachiyomi.i18n.communityStores_descKavita
+import tachiyomi.i18n.communityStores_descKeiyoushi
+import tachiyomi.i18n.communityStores_descMhrepo
+import tachiyomi.i18n.communityStores_descNyora
+import tachiyomi.i18n.communityStores_descProjectNox
+import tachiyomi.i18n.communityStores_descSalmanbappi
+import tachiyomi.i18n.communityStores_descSecozzi
+import tachiyomi.i18n.communityStores_descYuzonoAnime
+import tachiyomi.i18n.communityStores_fingerprint
+import tachiyomi.i18n.communityStores_languages
+import tachiyomi.i18n.communityStores_openMangaRepos
+import tachiyomi.i18n.communityStores_origin
+import tachiyomi.i18n.communityStores_selfHostedNote
+import tachiyomi.i18n.communityStores_thirdPartyWarning
+import tachiyomi.i18n.communityStores_upgradeNote
+import tachiyomi.i18n.verse_details
+import tachiyomi.i18n.verse_download_all_sources
+import tachiyomi.i18n.verse_download_all_subtitle
+import tachiyomi.i18n.verse_download_all_subtitle_count
+import tachiyomi.i18n.verse_download_done
+import tachiyomi.i18n.verse_download_done_failures
+import tachiyomi.i18n.verse_download_done_skipped
+import tachiyomi.i18n.verse_download_done_skipped_failures
+import tachiyomi.i18n.verse_download_nothing_new
+import tachiyomi.i18n.verse_download_progress
+import tachiyomi.i18n.verse_download_run_error
+import tachiyomi.i18n.verse_download_stopped
+import tachiyomi.i18n.verse_download_stopped_skipped
+import tachiyomi.i18n.verse_downloading_sources
+import tachiyomi.i18n.verse_hide_details
+import tachiyomi.i18n.verse_source_hidden_by_tier
+import tachiyomi.i18n.verse_source_install
+import tachiyomi.i18n.verse_source_installed
+import tachiyomi.i18n.verse_source_installing
+import tachiyomi.i18n.verse_source_queued
+import tachiyomi.i18n.verse_sources_adding_stores
+import tachiyomi.i18n.verse_sources_all_installed
+import tachiyomi.i18n.verse_sources_all_off
+import tachiyomi.i18n.verse_sources_choose_extensions
+import tachiyomi.i18n.verse_sources_clear_search
+import tachiyomi.i18n.verse_sources_hero_title
+import tachiyomi.i18n.verse_sources_installed_count
+import tachiyomi.i18n.verse_sources_manage_extensions
+import tachiyomi.i18n.verse_sources_preparing
+import tachiyomi.i18n.verse_sources_setup_needed
+import tachiyomi.i18n.verse_store_backup_copy
+import tachiyomi.i18n.verse_store_change_content_setting
+import tachiyomi.i18n.verse_store_error_detail
+import tachiyomi.i18n.verse_store_error_plain
+import tachiyomi.i18n.verse_store_install_failed
+import tachiyomi.i18n.verse_store_load_failed
+import tachiyomi.i18n.verse_store_loading
+import tachiyomi.i18n.verse_store_no_extension_match
+import tachiyomi.i18n.verse_store_search_hint
+import tachiyomi.i18n.verse_store_self_hosted_hint
+import tachiyomi.i18n.verse_store_set_up
+import tachiyomi.i18n.verse_store_short_amrkmn
+import tachiyomi.i18n.verse_store_short_bilalmesk
+import tachiyomi.i18n.verse_store_short_generic
+import tachiyomi.i18n.verse_store_short_kavita
+import tachiyomi.i18n.verse_store_short_keiyoushi
+import tachiyomi.i18n.verse_store_short_mhrepo
+import tachiyomi.i18n.verse_store_short_nyora
+import tachiyomi.i18n.verse_store_short_project_nox
+import tachiyomi.i18n.verse_store_short_salmanbappi
+import tachiyomi.i18n.verse_store_short_secozzi
+import tachiyomi.i18n.verse_store_short_yuzono
+import tachiyomi.i18n.verse_store_tier_empty
+import tachiyomi.i18n.verse_tier_mixed
+import tachiyomi.i18n.verse_tier_safe
+import tachiyomi.i18n.verse_tier_some_18plus
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import java.net.URI
@@ -197,7 +275,9 @@ fun DownloadAllCard(
                     // summary: "done" must never sit over sources
                     // the setting now hides or the user turned off.
                     setupNeeded -> stringResource(MR.strings.verse_sources_setup_needed)
+
                     allDisabled -> stringResource(MR.strings.verse_sources_all_off)
+
                     // Skipped-by-setting targets are named as such:
                     // a mid-run tier lowering is the user's own
                     // choice, never reported as a failure.
@@ -208,10 +288,12 @@ fun DownloadAllCard(
                         summary.installed,
                         summary.skippedByContentSetting,
                     )
+
                     summary != null && summary.stopped -> stringResource(
                         MR.strings.verse_download_stopped,
                         summary.installed,
                     )
+
                     // The run itself failed before any install
                     // was attempted: a run error, never a
                     // failed-package count.
@@ -219,6 +301,7 @@ fun DownloadAllCard(
                         MR.strings.verse_download_run_error,
                         summary.installed,
                     )
+
                     summary != null &&
                         summary.failed > 0 &&
                         summary.skippedByContentSetting > 0 -> stringResource(
@@ -227,23 +310,28 @@ fun DownloadAllCard(
                         summary.skippedByContentSetting,
                         summary.failed,
                     )
+
                     summary != null && summary.skippedByContentSetting > 0 -> stringResource(
                         MR.strings.verse_download_done_skipped,
                         summary.installed,
                         summary.skippedByContentSetting,
                     )
+
                     summary != null && summary.failed > 0 -> stringResource(
                         MR.strings.verse_download_done_failures,
                         summary.installed,
                         summary.failed,
                     )
+
                     summary != null && summary.installed > 0 -> stringResource(
                         MR.strings.verse_download_done,
                         summary.installed,
                     )
+
                     // A run whose plan legitimately had nothing
                     // to install is not a connection problem.
                     summary != null -> stringResource(MR.strings.verse_download_nothing_new)
+
                     // Never claim "all installed" before the sources
                     // list itself has loaded (or while it failed),
                     // and never while no extension source can
@@ -252,11 +340,13 @@ fun DownloadAllCard(
                     allInstalled && sourcesLoaded && hasExtensionSources -> stringResource(
                         MR.strings.verse_sources_all_installed,
                     )
+
                     planCount != null && planComplete && planCount > 0 -> stringResource(
                         MR.strings.verse_download_all_subtitle_count,
                         planCount,
                         planStoreCount,
                     )
+
                     else -> stringResource(MR.strings.verse_download_all_subtitle)
                 },
                 style = MaterialTheme.typography.bodyMedium,
@@ -279,12 +369,14 @@ fun DownloadAllCard(
                             summary.installed,
                             summary.skippedByContentSetting,
                         )
+
                         summary.failed > 0 -> stringResource(
                             MR.strings.verse_download_done_skipped_failures,
                             summary.installed,
                             summary.skippedByContentSetting,
                             summary.failed,
                         )
+
                         else -> stringResource(
                             MR.strings.verse_download_done_skipped,
                             summary.installed,
@@ -301,6 +393,7 @@ fun DownloadAllCard(
                     showSpinner = true,
                     modifier = Modifier.tourTarget(VerseTourController.TARGET_DOWNLOAD_ALL),
                 )
+
                 // Setup and turned-off states outrank the summary
                 // pill: lowering the tier or disabling sources after
                 // a run must surface the fix, not a stale "done".
@@ -311,6 +404,7 @@ fun DownloadAllCard(
                         .fillMaxWidth()
                         .tourTarget(VerseTourController.TARGET_DOWNLOAD_ALL),
                 )
+
                 allDisabled -> Column(
                     verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
                 ) {
@@ -333,6 +427,7 @@ fun DownloadAllCard(
                         )
                     }
                 }
+
                 summary != null &&
                     summary.installed > 0 &&
                     summary.failed == 0 &&
@@ -342,11 +437,13 @@ fun DownloadAllCard(
                     showCheck = true,
                     modifier = Modifier.tourTarget(VerseTourController.TARGET_DOWNLOAD_ALL),
                 )
+
                 allInstalled && hasExtensionSources && sourcesLoaded && summary == null -> StatusPill(
                     text = stringResource(MR.strings.verse_source_installed),
                     showCheck = true,
                     modifier = Modifier.tourTarget(VerseTourController.TARGET_DOWNLOAD_ALL),
                 )
+
                 else -> VersePrimaryButton(
                     text = stringResource(MR.strings.verse_download_all_sources),
                     onClick = onDownloadAll,
@@ -424,6 +521,7 @@ fun DownloadProgressBar(
                             progress.done,
                             progress.total,
                         )
+
                         DownloadAllProgress.Phase.INSTALLING -> stringResource(
                             MR.strings.verse_download_progress,
                             progress.done,
@@ -656,7 +754,9 @@ private fun downloadProgressPlan(
     // floor the cap was reserved against.
     val fallbackFits = when {
         fallbackNameText == null -> true
+
         !progressFits -> false
+
         else -> {
             val progressWidestPx = measurer.measure(
                 text = AnnotatedString(progressText),
@@ -1045,37 +1145,46 @@ fun StoreCard(
                             }
                         }
                     }
+
                     anyInstalling -> StatusPill(
                         text = stringResource(MR.strings.verse_source_installing),
                         showSpinner = true,
                     )
+
                     anyQueued -> StatusPill(
                         text = stringResource(MR.strings.verse_source_queued),
                     )
+
                     tierEmpty -> VerseSecondaryButton(
                         text = stringResource(MR.strings.verse_store_change_content_setting),
                         onClick = onOpenTierSettings,
                     )
+
                     emptyFetch && fetching -> StatusPill(
                         text = stringResource(MR.strings.verse_store_loading),
                         showSpinner = true,
                     )
+
                     emptyFetch -> VerseSecondaryButton(
                         text = stringResource(MR.strings.action_retry),
                         onClick = onRetryStore,
                     )
+
                     loading && enabled -> StatusPill(
                         text = stringResource(MR.strings.verse_store_loading),
                         showSpinner = true,
                     )
+
                     choosing -> StatusPill(
                         text = stringResource(MR.strings.verse_store_loading),
                         showSpinner = true,
                     )
+
                     installed && hasHiddenInstalled -> VerseSecondaryButton(
                         text = stringResource(MR.strings.verse_store_change_content_setting),
                         onClick = onOpenTierSettings,
                     )
+
                     // Installed means the recommended set is
                     // complete; a plain "Installed" says that calmly
                     // without a catalog-sized denominator.
@@ -1083,11 +1192,13 @@ fun StoreCard(
                         text = stringResource(MR.strings.verse_source_installed),
                         showCheck = true,
                     )
+
                     entry.selfHosted -> VerseSecondaryButton(
                         text = stringResource(MR.strings.verse_store_set_up),
                         onClick = onInstall,
                         enabled = !downloadAllActive,
                     )
+
                     else -> VerseSecondaryButton(
                         text = stringResource(MR.strings.verse_source_install),
                         onClick = onInstall,
@@ -1395,13 +1506,17 @@ private fun ExtensionRow(
             // it, so the predicate subtracts all 56dp.
             val trailingWidth = when {
                 extension.installed -> 44.dp + labelWidth(installedText)
+
                 installing ->
                     42.dp +
                         labelWidth(installingText) +
                         8.dp +
                         maxOf(58.dp, labelWidth(cancelText) + 24.dp)
+
                 failed && downloadAllActive -> 24.dp + labelWidth(failedText)
+
                 queued && !failed -> 24.dp + labelWidth(queuedText)
+
                 else -> 48.dp + labelWidth(installText)
             }
             maxWidth - 56.dp - trailingWidth >= 140.dp
@@ -1519,6 +1634,7 @@ private fun ExtensionTrailing(
             text = stringResource(MR.strings.verse_source_installed),
             showCheck = true,
         )
+
         installing -> {
             val installingPill = @Composable {
                 StatusPill(
@@ -1556,15 +1672,18 @@ private fun ExtensionTrailing(
                 }
             }
         }
+
         // A settled failure outranks Queued: during the run the
         // row reads as failed, never "Queued" over a failure.
         // After the run the Install button returns as the retry.
         failed && downloadAllActive -> StatusPill(
             text = stringResource(MR.strings.verse_store_install_failed),
         )
+
         queued && !failed -> StatusPill(
             text = stringResource(MR.strings.verse_source_queued),
         )
+
         // While this store's own install run is active its
         // pending targets stay disabled: tapping one would
         // only race the run already installing it.

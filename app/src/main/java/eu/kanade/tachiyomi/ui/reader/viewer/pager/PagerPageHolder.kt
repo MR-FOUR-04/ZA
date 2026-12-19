@@ -97,14 +97,18 @@ class PagerPageHolder(
             page.statusFlow.collectLatest { state ->
                 when (state) {
                     Page.State.Queue -> setQueued()
+
                     Page.State.LoadPage -> setLoading()
+
                     Page.State.DownloadImage -> {
                         setDownloading()
                         page.progressFlow.collectLatest { value ->
                             progressIndicator?.setProgress(value)
                         }
                     }
+
                     Page.State.Ready -> setImage()
+
                     is Page.State.Error -> setError()
                 }
             }

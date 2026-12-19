@@ -783,10 +783,12 @@ class MangaUpdatesScreenModel(
                                 adultAfterSettlement = metadata.isAdult
                             }
                         }
+
                         is WorkMetadataService.MetadataResult.NoMatch -> {
                             settled = true
                             adultAfterSettlement = false
                         }
+
                         is WorkMetadataService.MetadataResult.Failure -> {
                             failedIds += mangaId
                         }
@@ -922,6 +924,7 @@ class MangaUpdatesScreenModel(
                                         }
                                     }
                                 }
+
                                 is WorkMetadataService.MetadataResult.NoMatch -> {
                                     attemptedAdultFingerprints[mangaId] = fingerprint
                                     priorityIds -= mangaId
@@ -936,6 +939,7 @@ class MangaUpdatesScreenModel(
                                         landingChanged = true
                                     }
                                 }
+
                                 is WorkMetadataService.MetadataResult.Failure -> Unit
                             }
                         }
@@ -974,6 +978,7 @@ class MangaUpdatesScreenModel(
                                 }
                             }
                         }
+
                         !isFinalRetry -> {
                             // One final retry after five quiet
                             // minutes: a double rate-limit can
@@ -994,6 +999,7 @@ class MangaUpdatesScreenModel(
                                 }
                             }
                         }
+
                         else -> Unit
                     }
                 }
@@ -1093,14 +1099,17 @@ class MangaUpdatesScreenModel(
                         downloadManager.startDownloads()
                     }
                 }
+
                 ChapterDownloadAction.START_NOW -> {
                     val chapterId = items.singleOrNull()?.update?.chapterId ?: return@launch
                     startDownloadingNow(chapterId)
                 }
+
                 ChapterDownloadAction.CANCEL -> {
                     val chapterId = items.singleOrNull()?.update?.chapterId ?: return@launch
                     cancelDownload(chapterId)
                 }
+
                 ChapterDownloadAction.DELETE -> {
                     deleteChapters(items)
                 }
@@ -1348,6 +1357,7 @@ class MangaUpdatesScreenModel(
                     val afterDate = after?.item?.update?.dateFetch?.toLocalDate()
                     when {
                         beforeDate != afterDate && afterDate != null -> MangaUpdatesUiModel.Header(afterDate)
+
                         // Return null to avoid adding a separator between two items.
                         else -> null
                     }

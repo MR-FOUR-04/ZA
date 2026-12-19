@@ -11,6 +11,7 @@ import eu.kanade.presentation.components.TabContent
 import eu.kanade.presentation.more.stats.MangaStatsScreenContent
 import eu.kanade.presentation.more.stats.StatsScreenState
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_manga
 import tachiyomi.presentation.core.screens.LoadingScreen
 
 @Composable

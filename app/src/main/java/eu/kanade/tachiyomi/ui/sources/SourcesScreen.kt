@@ -96,6 +96,47 @@ import mihon.domain.communitystore.CommunityStoreCatalog
 import mihon.domain.communitystore.model.CommunityStore
 import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_pin
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.action_settings
+import tachiyomi.i18n.action_unpin
+import tachiyomi.i18n.communityStores_sectionAnime
+import tachiyomi.i18n.communityStores_sectionManga
+import tachiyomi.i18n.ext_counts_available
+import tachiyomi.i18n.ext_permission_install_apps_warning
+import tachiyomi.i18n.migrate
+import tachiyomi.i18n.pref_manga_content_tier
+import tachiyomi.i18n.pref_manga_content_tier_all
+import tachiyomi.i18n.pref_manga_content_tier_safe_only
+import tachiyomi.i18n.sources_add_extensions
+import tachiyomi.i18n.sources_anime_extensions
+import tachiyomi.i18n.sources_disable_source
+import tachiyomi.i18n.sources_manga_extensions
+import tachiyomi.i18n.sources_none_installed
+import tachiyomi.i18n.sources_open_source
+import tachiyomi.i18n.sources_search_hint
+import tachiyomi.i18n.sources_updates_count
+import tachiyomi.i18n.verse_sources_clear_search
+import tachiyomi.i18n.verse_sources_extensions_off
+import tachiyomi.i18n.verse_sources_hero_title
+import tachiyomi.i18n.verse_sources_hidden_by_tier_count
+import tachiyomi.i18n.verse_sources_hidden_by_tier_one
+import tachiyomi.i18n.verse_sources_load_failed
+import tachiyomi.i18n.verse_sources_manage_extensions
+import tachiyomi.i18n.verse_sources_more_options_for
+import tachiyomi.i18n.verse_sources_no_search_results
+import tachiyomi.i18n.verse_sources_only_local
+import tachiyomi.i18n.verse_sources_see_stores
+import tachiyomi.i18n.verse_sources_title
+import tachiyomi.i18n.verse_sources_untrusted_plain
+import tachiyomi.i18n.verse_store_change_content_setting
+import tachiyomi.i18n.verse_stores_intro_short
+import tachiyomi.i18n.verse_stores_self_hosted_intro
+import tachiyomi.i18n.verse_stores_self_hosted_title
+import tachiyomi.i18n.verse_your_sources
+import tachiyomi.i18n.work_type_anime
+import tachiyomi.i18n.work_type_manga
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
@@ -240,8 +281,11 @@ data class SourcesScreen(
             if (!state.isLoading && !state.error && state.sources.isNotEmpty()) index++
             when {
                 state.isLoading -> index++
+
                 state.error -> index++
+
                 state.sources.isEmpty() -> if (state.hiddenByTierCount == 0) index++
+
                 else -> {
                     if (showOnlyLocalGuidance || showExtensionsOffGuidance) index++
                     if (state.filteredSources.isEmpty()) index++
@@ -281,6 +325,7 @@ data class SourcesScreen(
                         storesState is CommunityStoresState.Error -> SourcesHeroError(
                             onRetry = storesModel::retry,
                         )
+
                         storesSuccess == null -> Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -300,6 +345,7 @@ data class SourcesScreen(
                                 // target that has not rendered.
                                 .tourTarget(VerseTourController.TARGET_DOWNLOAD_ALL),
                         )
+
                         else -> storesSuccess?.let { success ->
                             DownloadAllCard(
                                 isDownloading = downloadAllActive,
@@ -332,8 +378,10 @@ data class SourcesScreen(
                             when (contentTier) {
                                 MangaContentTier.SAFE_ONLY ->
                                     MR.strings.pref_manga_content_tier_safe_only
+
                                 MangaContentTier.SAFE_AND_MIXED ->
                                     MR.strings.pref_manga_content_tier_safe_only
+
                                 MangaContentTier.ALL ->
                                     MR.strings.pref_manga_content_tier_all
                             },
@@ -417,6 +465,7 @@ data class SourcesScreen(
                             }
                         }
                     }
+
                     state.error -> item(key = "my-sources-error") {
                         Column(
                             modifier = Modifier
@@ -438,10 +487,12 @@ data class SourcesScreen(
                             )
                         }
                     }
+
                     // When every installed source is hidden by the
                     // tier, the hidden notice above is the empty
                     // state — "none installed" would be a lie.
                     state.sources.isEmpty() && state.hiddenByTierCount > 0 -> Unit
+
                     state.sources.isEmpty() -> item(key = "no-sources") {
                         Column(
                             modifier = Modifier
@@ -485,6 +536,7 @@ data class SourcesScreen(
                             }
                         }
                     }
+
                     else -> {
                         // The locals below are always listed; this
                         // line says honestly why they are all the

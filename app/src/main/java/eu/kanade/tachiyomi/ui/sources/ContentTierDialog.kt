@@ -44,6 +44,14 @@ import kotlinx.coroutines.launch
 import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.pref_category_nsfw_content
+import tachiyomi.i18n.pref_manga_content_tier
+import tachiyomi.i18n.pref_manga_content_tier_all
+import tachiyomi.i18n.pref_manga_content_tier_safe_only
+import tachiyomi.i18n.verse_profile_content_tier_message
+import tachiyomi.i18n.verse_tier_auth_failed
+import tachiyomi.i18n.verse_tier_lock_needed
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -169,6 +177,7 @@ fun ContentTierDialog(onDismiss: () -> Unit) {
                         when (tier) {
                             MangaContentTier.ALL ->
                                 MR.strings.pref_manga_content_tier_all
+
                             else ->
                                 MR.strings.pref_manga_content_tier_safe_only
                         },

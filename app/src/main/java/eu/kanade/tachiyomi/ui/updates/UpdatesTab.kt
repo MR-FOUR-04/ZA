@@ -19,6 +19,7 @@ import eu.kanade.tachiyomi.ui.updates.anime.animeUpdatesTab
 import eu.kanade.tachiyomi.ui.updates.manga.mangaUpdatesTab
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.label_recent_updates
 import tachiyomi.presentation.core.i18n.stringResource
 
 data object UpdatesTab : Tab {

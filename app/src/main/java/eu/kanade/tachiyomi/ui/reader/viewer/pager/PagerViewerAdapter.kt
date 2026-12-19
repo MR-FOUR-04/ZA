@@ -174,6 +174,7 @@ class PagerViewerAdapter(private val viewer: PagerViewer) : ViewPagerAdapter() {
             is L2RPagerViewer,
             is VerticalPagerViewer,
             -> currentIndex + 1
+
             else -> currentIndex
         }
 
