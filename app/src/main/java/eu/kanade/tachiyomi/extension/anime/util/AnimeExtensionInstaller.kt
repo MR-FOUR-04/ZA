@@ -380,7 +380,7 @@ internal class AnimeExtensionInstaller(private val context: Context) {
             privateCancels += downloadId
             return
         }
-        if (downloadId in gateEntryDownloads) {
+        if (gateEntryDownloads.containsKey(downloadId)) {
             // An installer entry owns this install: the queue
             // cancel above reaches it (abandoned session,
             // flagged Shizuku entry, LEGACY result), and the

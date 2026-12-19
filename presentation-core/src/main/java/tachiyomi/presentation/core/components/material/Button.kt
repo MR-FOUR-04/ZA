@@ -156,6 +156,23 @@ object ButtonDefaults {
     )
 
     /**
+     * Creates a [ButtonColors] that represents the default container and content colors used in a
+     * [TextButton].
+     */
+    @Composable
+    fun textButtonColors(
+        containerColor: Color = Color.Transparent,
+        contentColor: Color = MaterialTheme.colorScheme.primary,
+        disabledContainerColor: Color = Color.Transparent,
+        disabledContentColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA),
+    ): ButtonColors = ButtonColors(
+        containerColor = containerColor,
+        contentColor = contentColor,
+        disabledContainerColor = disabledContainerColor,
+        disabledContentColor = disabledContentColor,
+    )
+
+    /**
      * Creates a [ButtonElevation] that will animate between the provided values according to the
      * Material specification for a [Button].
      *

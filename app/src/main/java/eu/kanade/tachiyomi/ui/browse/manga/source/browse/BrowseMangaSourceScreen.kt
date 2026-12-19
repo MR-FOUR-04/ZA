@@ -525,10 +525,12 @@ private fun localizedGenreLabel(rawGenre: String?): String? {
         val labelRes = VerseGenres.labelResForRaw(rawGenre)
         return if (labelRes != null) stringResource(labelRes) else rawGenre
     }
-    return parts.joinToString(", ") { part ->
+    val labels = ArrayList<String>(parts.size)
+    for (part in parts) {
         val labelRes = VerseGenres.labelResForRaw(part)
-        if (labelRes != null) stringResource(labelRes) else part
+        labels += if (labelRes != null) stringResource(labelRes) else part
     }
+    return labels.joinToString(", ")
 }
 
 @Composable
@@ -1122,12 +1124,12 @@ private fun CatalogueGrid(
                             alreadyPopular -> stringResource(MR.strings.action_retry)
                             else -> stringResource(MR.strings.popular)
                         },
-                        onAction = when {
-                            isLocalSource -> onLocalSourceHelpClick
-                            alreadyPopular -> {
-                                mangaList.refresh()
+                        onAction = {
+                            when {
+                                isLocalSource -> onLocalSourceHelpClick()
+                                alreadyPopular -> mangaList.refresh()
+                                else -> onShowPopular()
                             }
-                            else -> onShowPopular
                         },
                     )
                 }

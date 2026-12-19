@@ -56,7 +56,8 @@ internal class GuidesStep(
     }
 }
 
-const val GETTING_STARTED_URL = "https://aniyomi.org/docs/guides/getting-started"
+// Verse's own site, never the upstream project's docs.
+const val GETTING_STARTED_URL = "https://asgardverse.com"
 
 @PreviewLightDark
 @Composable

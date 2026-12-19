@@ -119,7 +119,12 @@ class VerseProfileScreen(
 
     @Composable
     override fun Content() {
-        VerseProfileContent(showBackButton = true, openEditProfile = openEditProfile)
+        val screenModel = rememberScreenModel { VerseProfileScreenModel() }
+        VerseProfileContent(
+            showBackButton = true,
+            openEditProfile = openEditProfile,
+            screenModel = screenModel,
+        )
     }
 }
 
@@ -224,9 +229,9 @@ internal fun WorkMetadataLine(
 internal fun VerseProfileContent(
     showBackButton: Boolean,
     openEditProfile: Boolean = false,
+    screenModel: VerseProfileScreenModel,
 ) {
     val navigator = LocalNavigator.currentOrThrow
-    val screenModel = rememberScreenModel { VerseProfileScreenModel() }
     val state by screenModel.state.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

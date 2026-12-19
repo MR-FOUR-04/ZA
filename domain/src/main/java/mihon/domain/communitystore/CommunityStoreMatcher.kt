@@ -41,6 +41,22 @@ object CommunityStoreMatcher {
     }
 
     /**
+     * True when an extension's store is the given catalog entry, using the
+     * same fingerprint/URL matching as [isEnabled]. Lets the UI install
+     * exactly one store's extensions.
+     */
+    fun extensionBelongsTo(
+        entry: CommunityStore,
+        storeIndexUrl: String,
+        storeExtensionListUrl: String?,
+        storeSigningKey: String,
+    ): Boolean {
+        return fingerprintMatches(entry.signingKeyFingerprint, storeSigningKey) ||
+            canonicalBase(storeIndexUrl) == canonicalBase(entry.storeUrl) ||
+            storeExtensionListUrl?.let { canonicalBase(it) == canonicalBase(entry.storeUrl) } == true
+    }
+
+    /**
      * Entries an "enable all" run should attempt: everything not already enabled,
      * deduplicated by id so a store is never added twice in one run.
      */

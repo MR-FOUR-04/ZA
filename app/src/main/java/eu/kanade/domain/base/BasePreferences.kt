@@ -28,6 +28,21 @@ class BasePreferences(
 
     fun shownOnboardingFlow() = preferenceStore.getBoolean(Preference.appStateKey("onboarding_complete"), false)
 
+    /**
+     * Verse first-run v2 (language picker + guided tour). Shown once to
+     * every user on the first launch of the redesigned first run,
+     * including users who completed the old onboarding.
+     */
+    fun firstRunV2LanguageDone() = preferenceStore.getBoolean(
+        Preference.appStateKey("first_run_v2_language_done"),
+        false,
+    )
+
+    fun firstRunV2TourDone() = preferenceStore.getBoolean(
+        Preference.appStateKey("first_run_v2_tour_done"),
+        false,
+    )
+
     enum class ExtensionInstaller(val titleRes: StringResource, val requiresSystemPermission: Boolean) {
         LEGACY(MR.strings.ext_installer_legacy, true),
         PACKAGEINSTALLER(MR.strings.ext_installer_packageinstaller, true),

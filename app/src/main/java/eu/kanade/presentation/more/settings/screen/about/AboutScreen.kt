@@ -102,7 +102,7 @@ object AboutScreen : Screen() {
             topBar = { scrollBehavior ->
                 AppBar(
                     title = stringResource(MR.strings.pref_category_about),
-                    navigateUp = if (handleBack != null) handleBack::invoke else navigator::pop,
+                    navigateUp = if (handleBack != null) handleBack else ({ navigator.pop() }),
                     scrollBehavior = scrollBehavior,
                 )
             },

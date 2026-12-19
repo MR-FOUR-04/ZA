@@ -17,7 +17,7 @@ import tachiyomi.i18n.aniyomi.AYMR
 enum class StartScreen(val titleRes: StringResource, val tab: Tab) {
     HOME(MR.strings.label_home, HomeTab),
     LIBRARY(MR.strings.label_library, UnifiedLibraryTab),
-    BROWSE(MR.strings.browse, BrowseTab),
+    BROWSE(MR.strings.verse_discover_title, BrowseTab),
     ANIME(AYMR.strings.label_anime, UnifiedLibraryTab),
     MANGA(AYMR.strings.manga, UnifiedLibraryTab),
     UPDATES(MR.strings.label_recent_updates, HomeTab),

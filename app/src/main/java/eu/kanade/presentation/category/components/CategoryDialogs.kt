@@ -38,6 +38,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import kotlin.time.Duration.Companion.seconds
+import tachiyomi.presentation.core.components.material.ButtonDefaults as VerseButtonDefaults
 
 @Composable
 fun CategoryCreateDialog(
@@ -221,7 +222,7 @@ fun ChangeCategoryDialog(
             onDismissRequest = onDismissRequest,
             confirmButton = {
                 tachiyomi.presentation.core.components.material.TextButton(
-                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    colors = VerseButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                     onClick = {
                         onDismissRequest()
                         onEditCategories()
@@ -245,7 +246,7 @@ fun ChangeCategoryDialog(
         confirmButton = {
             Row {
                 tachiyomi.presentation.core.components.material.TextButton(
-                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    colors = VerseButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                     onClick = {
                         onDismissRequest()
                         onEditCategories()
@@ -255,13 +256,13 @@ fun ChangeCategoryDialog(
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 tachiyomi.presentation.core.components.material.TextButton(
-                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    colors = VerseButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                     onClick = onDismissRequest,
                 ) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
                 tachiyomi.presentation.core.components.material.TextButton(
-                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    colors = VerseButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                     onClick = {
                         onDismissRequest()
                         onConfirm(

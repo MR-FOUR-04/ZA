@@ -41,7 +41,7 @@ import java.util.concurrent.atomic.AtomicReference
  * settle it Installed. Entries with a [Failed] baseline
  * settle Error without installing.
  */
-internal sealed interface BaselineRead {
+sealed interface BaselineRead {
     data object Absent : BaselineRead
 
     data class Present(val versionCode: Long) : BaselineRead

@@ -1,89 +1,108 @@
 package eu.kanade.presentation.more.onboarding
 
-import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.RocketLaunch
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import soup.compose.material.motion.animation.materialSharedAxisX
-import soup.compose.material.motion.animation.rememberSlideDistance
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import eu.kanade.tachiyomi.R
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
-import tachiyomi.presentation.core.screens.InfoScreen
 
+/**
+ * Optional guide reachable from Settings only. First launch never
+ * shows this screen and nothing here asks for setup decisions or
+ * permissions: every default (storage, reader, player,
+ * notifications, update checks) applies automatically, and
+ * permissions are requested contextually by the feature that needs
+ * them. Restore-backup also lives in Settings > Data and storage.
+ */
 @Composable
 fun OnboardingScreen(
     onComplete: () -> Unit,
     onRestoreBackup: () -> Unit,
 ) {
-    val slideDistance = rememberSlideDistance()
+    val guidesStep = remember { GuidesStep(onRestoreBackup = onRestoreBackup) }
 
-    var currentStep by rememberSaveable { mutableIntStateOf(0) }
-    // Verse first run is two taps: optional permissions, then start.
-    // Storage defaults to the app folder automatically and the Verse
-    // theme is the default, so neither needs a setup step; both stay
-    // changeable in Settings.
-    val steps = remember {
-        listOf(
-            PermissionStep(),
-            GuidesStep(onRestoreBackup = onRestoreBackup),
-        )
-    }
-    val isLastStep = currentStep == steps.lastIndex
-
-    BackHandler(enabled = currentStep != 0, onBack = { currentStep-- })
-
-    InfoScreen(
-        icon = Icons.Outlined.RocketLaunch,
-        headingText = stringResource(MR.strings.onboarding_heading),
-        subtitleText = stringResource(MR.strings.onboarding_description),
-        acceptText = stringResource(
-            if (isLastStep) {
-                MR.strings.onboarding_action_finish
-            } else {
-                MR.strings.onboarding_action_next
-            },
-        ),
-        canAccept = steps[currentStep].isComplete,
-        onAcceptClick = {
-            if (isLastStep) {
-                onComplete()
-            } else {
-                currentStep++
+    Scaffold(
+        bottomBar = {
+            Surface(tonalElevation = 3.dp) {
+                Button(
+                    onClick = onComplete,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            horizontal = MaterialTheme.padding.medium,
+                            vertical = MaterialTheme.padding.mediumSmall,
+                        )
+                        .height(52.dp),
+                ) {
+                    Text(
+                        text = stringResource(MR.strings.onboarding_action_finish),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
             }
         },
-    ) {
-        Box(
+    ) { paddingValues ->
+        Column(
             modifier = Modifier
-                .padding(vertical = MaterialTheme.padding.small)
-                .clip(MaterialTheme.shapes.small)
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+                .padding(paddingValues)
+                .padding(horizontal = MaterialTheme.padding.medium),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
         ) {
-            AnimatedContent(
-                targetState = currentStep,
-                transitionSpec = {
-                    materialSharedAxisX(
-                        forward = targetState > initialState,
-                        slideDistance = slideDistance,
-                    )
-                },
-                label = "stepContent",
+            Image(
+                painter = painterResource(R.mipmap.ic_launcher),
+                contentDescription = null,
+                modifier = Modifier
+                    .padding(top = MaterialTheme.padding.large)
+                    .size(72.dp)
+                    .clip(RoundedCornerShape(16.dp)),
+            )
+            Text(
+                text = stringResource(MR.strings.verse_guide_title),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = stringResource(MR.strings.verse_guide_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+            Box(
+                modifier = Modifier
+                    .padding(vertical = MaterialTheme.padding.small)
+                    .clip(RoundedCornerShape(16.dp))
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
-                steps[it].Content()
+                guidesStep.Content()
             }
         }
     }
