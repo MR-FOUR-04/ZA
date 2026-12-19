@@ -264,7 +264,9 @@ object PendingRestoreResumer {
                     }
                     return
                 }
+
                 info != null -> return
+
                 else -> {
                     if (record?.tierWriteFailed == true) {
                         // Unseen work, but the record holds

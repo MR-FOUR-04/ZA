@@ -9,10 +9,8 @@ data class BackupAnimeSource(
     @ProtoNumber(2) var sourceId: Long,
 )
 
-@Serializable
-data class BrokenBackupAnimeSource(
-    @ProtoNumber(0) var name: String = "",
-    @ProtoNumber(1) var sourceId: Long,
-) {
-    fun toBackupSource() = BackupAnimeSource(name, sourceId)
-}
+// The legacy BrokenBackupAnimeSource model (@ProtoNumber(0) name / @ProtoNumber(1) sourceId,
+// formerly carried in Backup field 102) was removed: protobuf field number 0 has been
+// rejected by kotlinx-serialization since 1.7.2, and the model was unreferenced — Backup
+// fields 100/102 stay reserved and are skipped as unknown fields when decoding old backups,
+// exactly as before this removal.

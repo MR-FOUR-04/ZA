@@ -30,6 +30,11 @@ import kotlinx.coroutines.launch
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.custom_button_settings
+import tachiyomi.i18n.app_settings
+import tachiyomi.i18n.categories
+import tachiyomi.i18n.extensionStores
+import tachiyomi.i18n.source_settings
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Collections

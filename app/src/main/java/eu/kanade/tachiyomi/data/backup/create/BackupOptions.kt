@@ -4,6 +4,18 @@ import dev.icerock.moko.resources.StringResource
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.chapters_episodes
+import tachiyomi.i18n.aniyomi.custom_button_settings
+import tachiyomi.i18n.aniyomi.entries
+import tachiyomi.i18n.aniyomi.non_library_settings
+import tachiyomi.i18n.app_settings
+import tachiyomi.i18n.categories
+import tachiyomi.i18n.extensionStores
+import tachiyomi.i18n.history
+import tachiyomi.i18n.label_extensions
+import tachiyomi.i18n.private_settings
+import tachiyomi.i18n.source_settings
+import tachiyomi.i18n.track
 
 data class BackupOptions(
     val libraryEntries: Boolean = true,

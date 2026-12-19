@@ -12,6 +12,7 @@ import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.invalid_location
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 

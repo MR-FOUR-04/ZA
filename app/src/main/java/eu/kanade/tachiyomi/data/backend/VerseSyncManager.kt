@@ -2,6 +2,7 @@ package eu.kanade.tachiyomi.data.backend
 
 import eu.kanade.tachiyomi.animesource.model.SAnime
 import eu.kanade.tachiyomi.source.model.SManga
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -47,7 +48,9 @@ sealed interface VerseSyncState {
  * Model: snapshot-diff. The last synced snapshot (per entry key) is kept
  * locally; the current library (favorites + reading/watching progress) is
  * snapshotted, diffed against it, and changes are pushed in batches.
- * Pulls apply server entries with last-write-wins by updatedAt. Sync runs
+ * Pulls page by the server-assigned sequence cursor (so late-pushed
+ * offline edits are never stranded behind a timestamp cursor) and apply
+ * server entries with last-write-wins by updatedAt. Sync runs
  * on sign-in, on app foreground, and debounced after library changes; it
  * never blocks reading or watching, and failures retry silently with
  * backoff.
@@ -120,6 +123,11 @@ class VerseSyncManager(
                     syncOnce()
                     _state.value = VerseSyncState.Synced(System.currentTimeMillis())
                     return
+                } catch (e: CancellationException) {
+                    // Never swallow cancellation into the Failed state:
+                    // a cancelled sync must stop now, not after a
+                    // backoff delay rethrows (Wave 0b fix2, critic P3).
+                    throw e
                 } catch (_: Exception) {
                     if (!authManager.isSignedIn) {
                         _state.value = VerseSyncState.Idle
@@ -148,28 +156,55 @@ class VerseSyncManager(
     private suspend fun syncOnce() {
         val snapshot = localStore.loadSnapshot()
         val known = snapshot.entries.associateBy { it.key }.toMutableMap()
-        var cursor = snapshot.cursor
+        // Pull cursor is the server-assigned sequence, not a client
+        // timestamp: seq ordering delivers writes stamped behind this
+        // device's timestamp cursor (offline edits pushed late). The
+        // legacy timestamp cursor in the snapshot is ignored, so the
+        // first sync after upgrade is one full pull (idempotent merge).
+        var seqCursor = localStore.loadSeqCursor()
 
         // Pull every page of deltas, applying server winners locally.
+        // The server copy wins same-millisecond ties with differing
+        // payloads (incomingWinsTieBreak / shouldApplyServerEntry):
+        // plain strict-newer comparison left the losing local payload
+        // in the DB forever, since the push guard also blocks re-push
+        // at an equal stamp (Wave 0b fix2, critic P2).
         while (true) {
-            val pull = api.pullLibrary(cursor)
-            if (pull.entries.isEmpty()) {
-                cursor = pull.cursor
-                break
-            }
+            val requestedCursor = seqCursor
+            val pull = api.pullLibrarySeq(requestedCursor)
+            adoptServerTime(pull.serverTime)
             for (serverEntry in pull.entries) {
-                val localUpdatedAt = localUpdatedAtFor(serverEntry)
-                if (VerseSyncLogic.incomingWins(serverEntry.updatedAt, localUpdatedAt)) {
+                val knownEntry = known[serverEntry.key]
+                val localEntry = localEntryFor(serverEntry)
+                if (VerseSyncLogic.shouldApplyServerEntry(serverEntry, localEntry, knownEntry)) {
                     applyServerEntry(serverEntry)
                 }
-                val current = known[serverEntry.key]
-                if (VerseSyncLogic.incomingWins(serverEntry.updatedAt, current?.updatedAt)) {
+                if (VerseSyncLogic.incomingWinsTieBreak(serverEntry, knownEntry)) {
                     known[serverEntry.key] = serverEntry
                 }
             }
-            if (pull.cursor == cursor) break
-            cursor = pull.cursor
-            if (pull.entries.size < PULL_PAGE_SIZE) break
+            // A returned cursor below the requested one is a server
+            // reset of an impossible cursor; adopt it and page on
+            // from there instead of re-saving the stuck cursor.
+            val decision = VerseSyncLogic.seqPageDecision(requestedCursor, pull.seqCursor, pull.entries.size)
+            seqCursor = decision.cursor
+            if (!decision.continuePaging) break
+        }
+
+        // Heal pre-existing snapshot/DB divergence (e.g. a tie the old
+        // strict-newer guard blocked before this fix, whose seq the
+        // cursor has already passed): where the DB payload differs
+        // from the synced snapshot at an equal-or-older local stamp,
+        // the server copy in the snapshot wins and is applied now.
+        // A pending local unfavorite is not divergence (shouldHealApply
+        // skips it): healing over it would re-favorite the entry
+        // before its tombstone push fires, losing the unfavorite on
+        // slow-clock devices (Wave 0b fix4, critic P2).
+        for (knownEntry in known.values) {
+            val localEntry = localEntryFor(knownEntry) ?: continue
+            if (VerseSyncLogic.shouldHealApply(localEntry, knownEntry)) {
+                applyServerEntry(knownEntry)
+            }
         }
 
         // Push local changes relative to the merged known state. Existing
@@ -177,7 +212,10 @@ class VerseSyncManager(
         // the known server state (LWW); an older or incomplete local state
         // never overwrites a newer server entry.
         val local = buildLocalSnapshot()
-        val now = System.currentTimeMillis()
+        // Stamp new/tombstone entries on the server-corrected clock so a
+        // fast device clock stops minting future timestamps the server
+        // has to clamp (which would silently diverge client/server LWW).
+        val now = VerseSyncLogic.correctedNowMs(System.currentTimeMillis(), serverTimeOffsetMs)
         val toPush = mutableListOf<SyncLibraryEntry>()
         for ((key, localEntry) in local) {
             val entry = localEntry.entry
@@ -189,7 +227,36 @@ class VerseSyncManager(
                 continue
             }
             if (VerseSyncLogic.samePayload(before, entry)) continue
-            if (entry.updatedAt <= before.updatedAt) continue
+            // Re-favorite vs tombstone merge (Wave 0b fix5, critic
+            // P2): a favorite stamped newer than a known tombstone
+            // pushes the furthest-progress merge of both sides
+            // instead of the raw local entry, whose trailing
+            // progress (or uncompleted status) the guards below
+            // would block on every sync forever — the tombstone's
+            // progress never landed locally when it applied. The
+            // merged entry regresses neither progress nor
+            // completion by construction, and its progress never
+            // drops below the known one, so the progress,
+            // completion, and itemCount guards have nothing to
+            // protect here; its stamp beats the tombstone under
+            // strict-newer. Only genuine favorites reach this loop
+            // (buildLocalSnapshot iterates favorites, where
+            // deleted=false), so a browsed row can never merge
+            // into a live push. Manga and anime share this loop.
+            val mergedRefavorite = VerseSyncLogic.mergedForPush(entry, before)
+            if (mergedRefavorite != null) {
+                toPush += mergedRefavorite
+                continue
+            }
+            // Furthest-progress re-stamp (Wave 0b fix3, critic P2):
+            // when this device is strictly ahead in progress at an
+            // equal-or-older stamp, applying the server copy cannot
+            // un-read chapters, so the stamp guard below would strand
+            // the higher progress on this device forever. Re-stamp
+            // the local entry past the known stamp and push it as a
+            // deliberate furthest-progress edit instead.
+            val restampForProgress = VerseSyncLogic.shouldRestampForFurthestProgress(entry, before)
+            if (entry.updatedAt <= before.updatedAt && !restampForProgress) continue
             // Chapters/episodes not fetched yet: local progress is unknown,
             // not zero. Keep the server progress until items exist locally.
             if (localEntry.itemCount == 0 && before.progress.number > 0) continue
@@ -202,7 +269,14 @@ class VerseSyncManager(
                 continue
             }
             toPush += entry.copy(
-                updatedAt = VerseSyncLogic.nextUpdatedAt(before.updatedAt, entry.updatedAt),
+                updatedAt = if (restampForProgress) {
+                    // Fresh stamp on the server-corrected clock, past
+                    // the tied/older known stamp, so the server's
+                    // strict-newer guard accepts the furthest progress.
+                    VerseSyncLogic.nextUpdatedAt(before.updatedAt, now)
+                } else {
+                    VerseSyncLogic.nextUpdatedAt(before.updatedAt, entry.updatedAt)
+                },
             )
         }
         for ((key, before) in known) {
@@ -213,14 +287,47 @@ class VerseSyncManager(
                 )
             }
         }
+        // Honor the push verdict: only entries the server applied may
+        // enter the saved snapshot. A skipped entry (server kept a
+        // newer/tie-winning row, e.g. a concurrent push or a poison
+        // window) stays dirty — the snapshot keeps the pre-push known
+        // state, the next pull delivers the winner by seq, and the
+        // diff re-runs against it instead of the loss being recorded
+        // as synced forever.
+        // Merge applied entries at their effective (post-clamp)
+        // stamps, not the local stamps we pushed: a fast-clock push
+        // clamped by the server must not leave its future stamp in
+        // the snapshot, where it would outrank other devices' edits
+        // until wall-clock caught up (Wave 0b fix2, critic P2).
+        val appliedEntries = mutableListOf<SyncLibraryEntry>()
         for (chunk in VerseSyncLogic.chunkForPush(toPush)) {
-            api.pushLibrary(SyncPushRequest(entries = chunk))
+            val response = api.pushLibrary(SyncPushRequest(entries = chunk))
+            adoptServerTime(response.serverTime)
+            appliedEntries += VerseSyncLogic.appliedWithEffectiveStamps(
+                pushed = chunk,
+                appliedKeys = response.applied.toSet(),
+                appliedStamps = response.appliedStamps,
+                serverTimeMs = response.serverTime,
+            )
         }
 
-        val merged = VerseSyncLogic.merge(known, toPush)
+        val merged = VerseSyncLogic.mergeApplied(known, appliedEntries)
         localStore.saveSnapshot(
-            VerseSyncSnapshot(cursor = cursor, entries = merged.values.toList()),
+            VerseSyncSnapshot(entries = merged.values.toList()),
         )
+        localStore.saveSeqCursor(seqCursor)
+    }
+
+    /** Learned server-minus-local clock offset; 0 until a response carries serverTime. */
+    private var serverTimeOffsetMs: Long = 0L
+
+    private fun adoptServerTime(serverTimeMs: Long) {
+        if (serverTimeMs > 0) {
+            serverTimeOffsetMs = VerseSyncLogic.serverTimeOffsetMs(
+                serverTimeMs,
+                System.currentTimeMillis(),
+            )
+        }
     }
 
     // region Local snapshot
@@ -284,7 +391,14 @@ class VerseSyncManager(
                 },
                 progress = SyncProgress(number = progressNumber, position = position),
                 anilistId = manga.anilistId,
-                deleted = false,
+                // Favorite-aware payload (Wave 0b fix3, critic P2):
+                // localEntryFor builds entries for unfavorited rows
+                // too, and hardcoding deleted=false made an
+                // unfavorite invisible to unsynced-edit detection, so
+                // an older server edit could resurrect the entry.
+                // buildLocalSnapshot iterates favorites only, where
+                // this still yields deleted=false.
+                deleted = !manga.favorite,
                 updatedAt = updatedAt,
             ),
             itemCount = chapters.size,
@@ -329,7 +443,10 @@ class VerseSyncManager(
                 },
                 progress = SyncProgress(number = progressNumber, position = position),
                 anilistId = anime.anilistId,
-                deleted = false,
+                // Favorite-aware payload, as in mangaEntry (Wave 0b
+                // fix3, critic P2): an unfavorited row must read as
+                // deleted so unsynced-edit detection sees it.
+                deleted = !anime.favorite,
                 updatedAt = updatedAt,
             ),
             itemCount = episodes.size,
@@ -345,14 +462,22 @@ class VerseSyncManager(
         return if (value in 1 until SECONDS_THRESHOLD) value * 1000 else value
     }
 
-    private suspend fun localUpdatedAtFor(serverEntry: SyncLibraryEntry): Long? {
+    /**
+     * The local DB's current entry for a server entry's key, payload
+     * and history-derived stamp included, or null when no local row
+     * exists. Pull-apply compares payloads (tie-break, unsynced-edit
+     * detection), so a bare stamp is not enough. The payload carries
+     * the row's favorite state (deleted = !favorite), so a local
+     * unfavorite registers as an unsynced edit (Wave 0b fix3).
+     */
+    private suspend fun localEntryFor(serverEntry: SyncLibraryEntry): SyncLibraryEntry? {
         val sourceId = serverEntry.sourceId.toLongOrNull() ?: return null
         return if (serverEntry.isAnime) {
             animeRepository.getAnimeByUrlAndSourceId(serverEntry.url, sourceId)
-                ?.let { animeEntry(it).entry.updatedAt }
+                ?.let { animeEntry(it).entry }
         } else {
             mangaRepository.getMangaByUrlAndSourceId(serverEntry.url, sourceId)
-                ?.let { mangaEntry(it).entry.updatedAt }
+                ?.let { mangaEntry(it).entry }
         }
     }
 
@@ -485,7 +610,6 @@ class VerseSyncManager(
 
     private companion object {
         const val LIBRARY_DEBOUNCE_MS = 5_000L
-        const val PULL_PAGE_SIZE = 1000
         const val MAX_INLINE_ATTEMPTS = 3
         const val NUMBER_EPSILON = 0.001
         const val SECONDS_THRESHOLD = 100_000_000_000L
