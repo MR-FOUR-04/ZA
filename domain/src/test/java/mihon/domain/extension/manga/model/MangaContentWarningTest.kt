@@ -24,6 +24,15 @@ class MangaContentWarningTest {
     }
 
     @Test
+    fun `anime apk metadata distinguishes MIXED and fails closed`() {
+        MangaContentWarning.fromAnimeApkMetadata(0) shouldBe MangaContentWarning.SAFE
+        MangaContentWarning.fromAnimeApkMetadata(1) shouldBe MangaContentWarning.MIXED
+        MangaContentWarning.fromAnimeApkMetadata(2) shouldBe MangaContentWarning.NSFW
+        MangaContentWarning.fromAnimeApkMetadata(3) shouldBe MangaContentWarning.NSFW
+        MangaContentWarning.fromAnimeApkMetadata(-1) shouldBe MangaContentWarning.NSFW
+    }
+
+    @Test
     fun `legacy nsfw flag maps to NSFW only when set`() {
         MangaContentWarning.fromLegacyNsfw(1) shouldBe MangaContentWarning.NSFW
         MangaContentWarning.fromLegacyNsfw(0) shouldBe MangaContentWarning.SAFE

@@ -183,5 +183,8 @@ UPDATE mangas SET
     anilist_id = coalesce(:anilistId, anilist_id)
 WHERE _id = :mangaId;
 
+clearAnilistId:
+UPDATE mangas SET anilist_id = NULL WHERE _id = :mangaId;
+
 selectLastInsertedRowId:
 SELECT last_insert_rowid();

@@ -1,6 +1,8 @@
 package tachiyomi.domain.library.unified
 
 import io.kotest.matchers.shouldBe
+import mihon.domain.extension.manga.model.MangaContentTier
+import mihon.domain.extension.manga.model.MangaContentWarning
 import org.junit.jupiter.api.Test
 import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.library.manga.model.MangaLibrarySort
@@ -31,14 +33,14 @@ class UnifiedLibraryLogicTest {
     )
 
     @Test
-    fun `classifyMangaType maps source languages`() {
-        UnifiedLibraryLogic.classifyMangaType("ko") shouldBe WorkType.MANHWA
-        UnifiedLibraryLogic.classifyMangaType("KO") shouldBe WorkType.MANHWA
-        UnifiedLibraryLogic.classifyMangaType("zh-hans") shouldBe WorkType.MANHUA
-        UnifiedLibraryLogic.classifyMangaType("zh-tw") shouldBe WorkType.MANHUA
-        UnifiedLibraryLogic.classifyMangaType("en") shouldBe WorkType.MANGA
-        UnifiedLibraryLogic.classifyMangaType("ar") shouldBe WorkType.MANGA
-        UnifiedLibraryLogic.classifyMangaType("") shouldBe WorkType.MANGA
+    fun `fromSourceLanguage maps source languages`() {
+        WorkType.fromSourceLanguage("ko") shouldBe WorkType.MANHWA
+        WorkType.fromSourceLanguage("KO") shouldBe WorkType.MANHWA
+        WorkType.fromSourceLanguage("zh-hans") shouldBe WorkType.MANHUA
+        WorkType.fromSourceLanguage("zh-tw") shouldBe WorkType.MANHUA
+        WorkType.fromSourceLanguage("en") shouldBe WorkType.MANGA
+        WorkType.fromSourceLanguage("ar") shouldBe WorkType.MANGA
+        WorkType.fromSourceLanguage("") shouldBe WorkType.MANGA
     }
 
     @Test
@@ -64,20 +66,134 @@ class UnifiedLibraryLogicTest {
     }
 
     @Test
-    fun `filterEntries splits by type with manhua under manga`() {
+    fun `matchesTypeFilter splits by type with manhua under manga`() {
         val entries = listOf(
             entry("A", WorkType.ANIME),
             entry("B", WorkType.MANGA),
             entry("C", WorkType.MANHWA),
             entry("D", WorkType.MANHUA),
         )
-        UnifiedLibraryLogic.filterEntries(entries, UnifiedLibraryLogic.TypeFilter.ALL).size shouldBe 4
-        UnifiedLibraryLogic.filterEntries(entries, UnifiedLibraryLogic.TypeFilter.ANIME)
-            .map { it.title } shouldBe listOf("A")
-        UnifiedLibraryLogic.filterEntries(entries, UnifiedLibraryLogic.TypeFilter.MANHWA)
-            .map { it.title } shouldBe listOf("C")
-        UnifiedLibraryLogic.filterEntries(entries, UnifiedLibraryLogic.TypeFilter.MANGA)
-            .map { it.title } shouldBe listOf("B", "D")
+        fun titles(filter: UnifiedLibraryLogic.TypeFilter) =
+            entries.filter { UnifiedLibraryLogic.matchesTypeFilter(it, filter) }.map { it.title }
+        titles(UnifiedLibraryLogic.TypeFilter.ALL) shouldBe listOf("A", "B", "C", "D")
+        titles(UnifiedLibraryLogic.TypeFilter.ANIME) shouldBe listOf("A")
+        titles(UnifiedLibraryLogic.TypeFilter.MANHWA) shouldBe listOf("C")
+        titles(UnifiedLibraryLogic.TypeFilter.MANGA) shouldBe listOf("B", "D")
+    }
+
+    @Test
+    fun `matchesTypeFilter keeps unresolved manga under both manga chips`() {
+        // Production rule: an unidentified manga title might be
+        // either, so it matches Manga and Manhwa, never Anime.
+        val unresolved = entry("U", WorkType.MANGA).copy(typeResolved = false)
+        UnifiedLibraryLogic.matchesTypeFilter(
+            unresolved,
+            UnifiedLibraryLogic.TypeFilter.MANGA,
+        ) shouldBe true
+        UnifiedLibraryLogic.matchesTypeFilter(
+            unresolved,
+            UnifiedLibraryLogic.TypeFilter.MANHWA,
+        ) shouldBe true
+        UnifiedLibraryLogic.matchesTypeFilter(
+            unresolved,
+            UnifiedLibraryLogic.TypeFilter.ANIME,
+        ) shouldBe false
+    }
+
+    @Test
+    fun `mangaHiddenByTier hides known adult below ALL only`() {
+        // Installed NSFW source: hidden below ALL, shown at ALL.
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            MangaContentWarning.NSFW,
+            MangaContentTier.SAFE_ONLY,
+            null,
+        ) shouldBe true
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            MangaContentWarning.NSFW,
+            MangaContentTier.SAFE_AND_MIXED,
+            null,
+        ) shouldBe true
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            MangaContentWarning.NSFW,
+            MangaContentTier.ALL,
+            null,
+        ) shouldBe false
+        // MIXED stays visible at SAFE_ONLY (2026-12-18 decision).
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            MangaContentWarning.MIXED,
+            MangaContentTier.SAFE_ONLY,
+            null,
+        ) shouldBe false
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            MangaContentWarning.MIXED,
+            MangaContentTier.SAFE_AND_MIXED,
+            null,
+        ) shouldBe false
+        // Unknown provenance (source uninstalled) stays visible.
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            null,
+            MangaContentTier.SAFE_ONLY,
+            null,
+        ) shouldBe false
+        // Conf-3 adult metadata hides even from a safe source.
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            MangaContentWarning.SAFE,
+            MangaContentTier.SAFE_ONLY,
+            true,
+        ) shouldBe true
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            MangaContentWarning.SAFE,
+            MangaContentTier.ALL,
+            true,
+        ) shouldBe false
+    }
+
+    @Test
+    fun `animeHiddenByTier hides known adult below ALL only`() {
+        // NSFW-warning anime hides below ALL, shows at ALL.
+        UnifiedLibraryLogic.animeHiddenByTier(
+            MangaContentWarning.NSFW,
+            MangaContentTier.SAFE_ONLY,
+            null,
+        ) shouldBe true
+        UnifiedLibraryLogic.animeHiddenByTier(
+            MangaContentWarning.NSFW,
+            MangaContentTier.SAFE_AND_MIXED,
+            null,
+        ) shouldBe true
+        UnifiedLibraryLogic.animeHiddenByTier(
+            MangaContentWarning.NSFW,
+            MangaContentTier.ALL,
+            null,
+        ) shouldBe false
+        // MIXED anime stays visible at SAFE_ONLY, like manga.
+        UnifiedLibraryLogic.animeHiddenByTier(
+            MangaContentWarning.MIXED,
+            MangaContentTier.SAFE_ONLY,
+            null,
+        ) shouldBe false
+        UnifiedLibraryLogic.animeHiddenByTier(
+            MangaContentWarning.SAFE,
+            MangaContentTier.SAFE_ONLY,
+            null,
+        ) shouldBe false
+        // Unknown provenance (source uninstalled) stays visible.
+        UnifiedLibraryLogic.animeHiddenByTier(
+            null,
+            MangaContentTier.SAFE_ONLY,
+            null,
+        ) shouldBe false
+        // Conf-3 adult metadata hides even from a MIXED source.
+        UnifiedLibraryLogic.animeHiddenByTier(
+            MangaContentWarning.MIXED,
+            MangaContentTier.SAFE_ONLY,
+            true,
+        ) shouldBe true
+        UnifiedLibraryLogic.animeHiddenByTier(
+            MangaContentWarning.MIXED,
+            MangaContentTier.ALL,
+            true,
+        ) shouldBe false
     }
 
     @Test

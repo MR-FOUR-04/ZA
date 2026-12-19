@@ -3,6 +3,7 @@ package eu.kanade.tachiyomi.extension.anime.model
 import android.graphics.drawable.Drawable
 import eu.kanade.tachiyomi.animesource.AnimeSource
 import mihon.domain.extension.anime.model.AnimeExtensionStore
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.domain.source.anime.model.StubAnimeSource
 
 sealed class AnimeExtension {
@@ -13,8 +14,18 @@ sealed class AnimeExtension {
     abstract val versionCode: Long
     abstract val libVersion: Double
     abstract val lang: String?
-    abstract val isNsfw: Boolean
+    abstract val contentWarning: MangaContentWarning
     abstract val isTorrent: Boolean
+
+    /**
+     * Legacy Boolean view of [contentWarning]: anything not
+     * [MangaContentWarning.SAFE] counts as NSFW for badge
+     * purposes, matching the manga side's mapping. Tier
+     * decisions must read [contentWarning] directly — MIXED is
+     * visible below ALL even though this view reads true.
+     */
+    val isNsfw: Boolean
+        get() = contentWarning != MangaContentWarning.SAFE
 
     data class Installed(
         override val name: String,
@@ -23,7 +34,7 @@ sealed class AnimeExtension {
         override val versionCode: Long,
         override val libVersion: Double,
         override val lang: String,
-        override val isNsfw: Boolean,
+        override val contentWarning: MangaContentWarning,
         override val isTorrent: Boolean,
         val pkgFactory: String?,
         val sources: List<AnimeSource>,
@@ -41,12 +52,20 @@ sealed class AnimeExtension {
         override val versionCode: Long,
         override val libVersion: Double,
         override val lang: String,
-        override val isNsfw: Boolean,
+        override val contentWarning: MangaContentWarning,
         override val isTorrent: Boolean,
         val sources: List<AnimeSource>,
         val apkUrl: String,
         val iconUrl: String,
         val store: AnimeExtensionStore,
+        /**
+         * False when the store index declared no content warning
+         * (UNSPECIFIED, listed as SAFE). The APK itself may
+         * still fail closed as NSFW after install, so bulk
+         * installs skip unspecified extensions below the ALL
+         * tier; manual installs stay.
+         */
+        val warningSpecified: Boolean = true,
     ) : AnimeExtension() {
 
         data class AnimeSource(
@@ -73,7 +92,7 @@ sealed class AnimeExtension {
         override val libVersion: Double,
         val signatureHash: String,
         override val lang: String? = null,
-        override val isNsfw: Boolean = false,
+        override val contentWarning: MangaContentWarning = MangaContentWarning.SAFE,
         override val isTorrent: Boolean = false,
     ) : AnimeExtension()
 }

@@ -9,8 +9,9 @@ fun List<Double>.missingEntriesCount(): Int {
     }
 
     val items = this
-        // Ignore unknown item numbers
-        .filter { it != -1.0 }
+        // Ignore unknown item numbers (-1) and the -2 marker some
+        // sources use for unnumbered specials: neither is a gap.
+        .filter { it != -1.0 && it != -2.0 }
         // Convert to integers, as we cannot check if 16.5 is missing
         .map(Double::toInt)
         // Only keep unique entries so that -1 or 16 are not counted multiple times

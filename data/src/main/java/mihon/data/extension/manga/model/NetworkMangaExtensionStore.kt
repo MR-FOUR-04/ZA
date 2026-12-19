@@ -112,6 +112,8 @@ fun NetworkMangaExtensionStore.ExtensionList.toAvailableExtensions(
             versionName = extension.versionName,
             lang = if (lang.size == 1) lang.first() else "all",
             contentWarning = extension.contentWarning.toDomain(),
+            warningSpecified = extension.contentWarning !=
+                NetworkMangaExtensionStore.ContentWarning.UNSPECIFIED,
             sources = extension.sources.map { source ->
                 MangaExtension.Available.MangaSource(
                     id = source.id,

@@ -35,6 +35,12 @@ data class AnimeUpdate(
     val seasonSourceOrder: Long? = null,
     val memo: JsonObject? = null,
     val anilistId: Long? = null,
+    /**
+     * Removes the stored AniList id. A null [anilistId] means
+     * "unchanged" (the update coalesces), so clearing a stored id
+     * that failed revalidation needs this explicit flag.
+     */
+    val clearAnilistId: Boolean = false,
 )
 
 fun Anime.toAnimeUpdate(): AnimeUpdate {

@@ -45,17 +45,38 @@ object UnifiedSearchRules {
 
     /**
      * A manga source participates in unified search when its extension's
-     * content warning is enabled at the user's tier (phase 5). Sources
-     * whose extension is unknown stay visible: installed sources are never
-     * silently dropped.
+     * content warning is enabled at the user's tier (phase 5; MIXED
+     * participates at SAFE_ONLY, NSFW only at ALL). Tier
+     * safety fails closed: a source whose extension warning is not
+     * known yet (just installed, warning not landed) is treated as the
+     * most restrictive level and stays hidden below the ALL tier. The
+     * local source has no extension and is whitelisted explicitly.
      */
-    fun isMangaSourceVisible(warning: MangaContentWarning?, tier: MangaContentTier): Boolean {
-        return warning == null || warning in tier.enabledWarnings()
+    fun isMangaSourceVisible(
+        warning: MangaContentWarning?,
+        tier: MangaContentTier,
+        isLocalSource: Boolean = false,
+    ): Boolean {
+        if (isLocalSource) return true
+        val effective = warning ?: MangaContentWarning.NSFW
+        return effective in tier.enabledWarnings()
     }
 
-    /** Anime sources follow the legacy NSFW Boolean, as in anime discovery. */
-    fun isAnimeSourceVisible(isNsfw: Boolean, showNsfwSources: Boolean): Boolean {
-        return showNsfwSources || !isNsfw
+    /**
+     * Anime sources follow the same warning rule as manga
+     * sources: a declared MIXED source participates at
+     * SAFE_ONLY, an NSFW source only at ALL. An unknown warning
+     * fails closed (treated as NSFW, hidden below ALL); the
+     * local source is whitelisted explicitly.
+     */
+    fun isAnimeSourceVisible(
+        warning: MangaContentWarning?,
+        tier: MangaContentTier,
+        isLocalSource: Boolean = false,
+    ): Boolean {
+        if (isLocalSource) return true
+        val effective = warning ?: MangaContentWarning.NSFW
+        return effective in tier.enabledWarnings()
     }
 
     /**

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import kotlinx.serialization.Serializable
 import mihon.domain.extension.anime.model.AnimeExtensionStore
+import mihon.domain.extension.manga.model.MangaContentWarning
 
 @SuppressLint("UnsafeOptInUsageError")
 @Serializable
@@ -35,7 +36,7 @@ data class NetworkLegacyAnimeExtension(
             versionCode = code,
             versionName = version,
             lang = lang,
-            isNsfw = nsfw == 1,
+            contentWarning = MangaContentWarning.fromLegacyNsfw(nsfw),
             isTorrent = false,
             sources = if (sources.isNullOrEmpty()) {
                 listOf(

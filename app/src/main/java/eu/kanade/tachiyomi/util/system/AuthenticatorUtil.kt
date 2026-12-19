@@ -13,7 +13,6 @@ import androidx.fragment.app.FragmentActivity
 import kotlinx.coroutines.suspendCancellableCoroutine
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
-import kotlin.coroutines.resume
 
 object AuthenticatorUtil {
 
@@ -52,33 +51,45 @@ object AuthenticatorUtil {
         subtitle: String? = stringResource(MR.strings.confirm_lock_change),
     ): Boolean = suspendCancellableCoroutine { cont ->
         if (!isAuthenticationSupported()) {
-            cont.resume(true)
+            // Fail closed: no lock/biometric on the device means the
+            // protected change does not proceed. Callers that need a
+            // friendlier message pre-check isAuthenticationSupported.
+            cont.tryResume(false)
             return@suspendCancellableCoroutine
         }
 
-        startAuthentication(
-            title,
-            subtitle,
-            callback = object : AuthenticationCallback() {
-                override fun onAuthenticationSucceeded(
-                    activity: FragmentActivity?,
-                    result: BiometricPrompt.AuthenticationResult,
-                ) {
-                    super.onAuthenticationSucceeded(activity, result)
-                    cont.resume(true)
-                }
+        // tryResume everywhere: a duplicate platform callback (or a
+        // callback racing cancellation) returns null instead of
+        // crashing on a double resume. A synchronous launch failure
+        // fails closed the same way.
+        try {
+            startAuthentication(
+                title,
+                subtitle,
+                callback = object : AuthenticationCallback() {
+                    override fun onAuthenticationSucceeded(
+                        activity: FragmentActivity?,
+                        result: BiometricPrompt.AuthenticationResult,
+                    ) {
+                        super.onAuthenticationSucceeded(activity, result)
+                        cont.tryResume(true)
+                    }
 
-                override fun onAuthenticationError(
-                    activity: FragmentActivity?,
-                    errorCode: Int,
-                    errString: CharSequence,
-                ) {
-                    super.onAuthenticationError(activity, errorCode, errString)
-                    activity?.toast(errString.toString())
-                    cont.resume(false)
-                }
-            },
-        )
+                    override fun onAuthenticationError(
+                        activity: FragmentActivity?,
+                        errorCode: Int,
+                        errString: CharSequence,
+                    ) {
+                        super.onAuthenticationError(activity, errorCode, errString)
+                        activity?.toast(errString.toString())
+                        cont.tryResume(false)
+                    }
+                },
+            )
+        } catch (_: Exception) {
+            isAuthenticating = false
+            cont.tryResume(false)
+        }
     }
 
     /**

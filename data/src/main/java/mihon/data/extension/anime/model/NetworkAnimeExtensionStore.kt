@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonNames
 import kotlinx.serialization.protobuf.ProtoNumber
 import mihon.domain.extension.anime.model.AnimeExtensionStore
+import mihon.domain.extension.manga.model.MangaContentWarning
 
 @SuppressLint("UnsafeOptInUsageError")
 @Serializable
@@ -72,6 +73,9 @@ data class NetworkAnimeExtensionStore(
         @ProtoNumber(3)
         @JsonNames("CONTENT_WARNING_NSFW")
         NSFW,
+        ;
+
+        fun toDomain(): MangaContentWarning = MangaContentWarning.fromStoreIndex(ordinal)
     }
 
     override fun toExtensionStore(indexUrl: String): AnimeExtensionStore {
@@ -104,7 +108,9 @@ fun NetworkAnimeExtensionStore.ExtensionList.toAvailableExtensions(
             versionCode = extension.versionCode,
             versionName = extension.versionName,
             lang = if (lang.size == 1) lang.first() else "all",
-            isNsfw = extension.contentWarning >= NetworkAnimeExtensionStore.ContentWarning.MIXED,
+            contentWarning = extension.contentWarning.toDomain(),
+            warningSpecified = extension.contentWarning !=
+                NetworkAnimeExtensionStore.ContentWarning.UNSPECIFIED,
             isTorrent = extension.isTorrent,
             sources = extension.sources.map { source ->
                 AnimeExtension.Available.AnimeSource(

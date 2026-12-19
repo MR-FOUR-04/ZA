@@ -1,5 +1,7 @@
 package tachiyomi.domain.library.unified
 
+import mihon.domain.extension.manga.model.MangaContentTier
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.library.anime.LibraryAnime
 import tachiyomi.domain.library.manga.LibraryManga
@@ -25,6 +27,13 @@ object UnifiedLibraryLogic {
         val manga: LibraryManga?,
         val anime: LibraryAnime?,
         val type: WorkType,
+        /**
+         * True only when [type] is known for sure (anime side, or a
+         * manga type resolved from exact metadata). Unresolved manga
+         * carries a placeholder [WorkType.MANGA] for filtering and
+         * must not be badged with a type word.
+         */
+        val typeResolved: Boolean = true,
         val title: String,
         val lastActivity: Long,
         val dateAdded: Long,
@@ -118,24 +127,17 @@ object UnifiedLibraryLogic {
     }
 
     /**
-     * Classifies a manga-side entry from its source language: Korean
-     * sources carry manhwa, Chinese sources manhua, everything else manga.
-     * AniList format is not stored on library entries, so the source
-     * language is the available signal; unknown languages stay manga.
+     * A manga-side entry starts unresolved: source language is never
+     * a type signal in the library. The placeholder type only keeps
+     * the entry under the Manga filter chip until exact metadata
+     * resolves it; cards show no type word while unresolved.
      */
-    fun classifyMangaType(sourceLanguage: String): WorkType {
-        return when (sourceLanguage.lowercase()) {
-            "ko" -> WorkType.MANHWA
-            "zh", "zh-hans", "zh-hant", "zh-cn", "zh-tw" -> WorkType.MANHUA
-            else -> WorkType.MANGA
-        }
-    }
-
-    fun mangaEntry(libraryManga: LibraryManga, sourceLanguage: String): Entry {
+    fun mangaEntry(libraryManga: LibraryManga): Entry {
         return Entry(
             manga = libraryManga,
             anime = null,
-            type = classifyMangaType(sourceLanguage),
+            type = WorkType.MANGA,
+            typeResolved = false,
             title = libraryManga.manga.title,
             lastActivity = libraryManga.lastRead,
             dateAdded = libraryManga.manga.dateAdded,
@@ -171,12 +173,11 @@ object UnifiedLibraryLogic {
         category: UnifiedCategory,
         mangaByCategoryId: Map<Long, List<LibraryManga>>,
         animeByCategoryId: Map<Long, List<LibraryAnime>>,
-        mangaSourceLanguage: (Long) -> String,
     ): List<Entry> {
         val mangaEntries = category.mangaCategoryId
             ?.let { mangaByCategoryId[it].orEmpty() }
             .orEmpty()
-            .map { mangaEntry(it, mangaSourceLanguage(it.manga.source)) }
+            .map { mangaEntry(it) }
         val animeEntries = category.animeCategoryId
             ?.let { animeByCategoryId[it].orEmpty() }
             .orEmpty()
@@ -193,18 +194,65 @@ object UnifiedLibraryLogic {
         )
     }
 
-    fun matchesFilter(entry: Entry, filter: TypeFilter): Boolean {
+    /**
+     * The production type-chip rule. An unresolved manga title
+     * might be either manga or manhwa, so it matches both chips —
+     * never neither. Anime entries are side-known and unaffected.
+     * Manhua reads like manga, so it sits under the Manga chip;
+     * its card still badges it as Manhua.
+     */
+    fun matchesTypeFilter(entry: Entry, filter: TypeFilter): Boolean {
+        val unresolvedManga = !entry.isAnime && !entry.typeResolved
         return when (filter) {
             TypeFilter.ALL -> true
             TypeFilter.ANIME -> entry.type == WorkType.ANIME
-            TypeFilter.MANHWA -> entry.type == WorkType.MANHWA
-            // Manhua and novels read like manga, so they sit under Manga.
-            TypeFilter.MANGA -> entry.type != WorkType.ANIME && entry.type != WorkType.MANHWA
+            TypeFilter.MANHWA -> entry.type == WorkType.MANHWA || unresolvedManga
+            TypeFilter.MANGA -> entry.type != WorkType.ANIME &&
+                (entry.type != WorkType.MANHWA || unresolvedManga)
         }
     }
 
-    fun filterEntries(entries: List<Entry>, filter: TypeFilter): List<Entry> {
-        return if (filter == TypeFilter.ALL) entries else entries.filter { matchesFilter(it, filter) }
+    /**
+     * Known-adult hiding for one manga entry below the ALL tier.
+     * [warning] is the installed source's declared warning, or
+     * null when the source is not installed (unknown provenance:
+     * the user's own shelf stays visible). [metadataAdult] is the
+     * conf-3 metadata 18+ flag, or null when no exact metadata
+     * is known. A title is hidden when its source's warning is
+     * not enabled at [tier] (NSFW below ALL; MIXED stays visible
+     * at SAFE_ONLY) or exact metadata marks it adult below ALL.
+     */
+    fun mangaHiddenByTier(
+        warning: MangaContentWarning?,
+        tier: MangaContentTier,
+        metadataAdult: Boolean?,
+    ): Boolean {
+        if (tier == MangaContentTier.ALL) return false
+        if (metadataAdult == true) return true
+        return warning != null && warning !in tier.enabledWarnings()
+    }
+
+    /**
+     * Known-adult hiding for one anime entry below the ALL tier,
+     * warning-aware exactly like [mangaHiddenByTier]: [warning]
+     * is the installed source's declared warning (a declared
+     * MIXED stays visible at SAFE_ONLY, NSFW hides below ALL),
+     * or null when the source is not installed (unknown
+     * provenance stays visible on the user's own shelf;
+     * catalogue/search surfaces fail closed on unknown instead,
+     * see UnifiedSearchRules). [metadataAdult] follows the
+     * manga rule. Callers pass [MangaContentWarning.NSFW] for a
+     * not-yet-loaded warning before the extension managers
+     * initialize, so a just-installed NSFW source never flashes.
+     */
+    fun animeHiddenByTier(
+        warning: MangaContentWarning?,
+        tier: MangaContentTier,
+        metadataAdult: Boolean?,
+    ): Boolean {
+        if (tier == MangaContentTier.ALL) return false
+        if (metadataAdult == true) return true
+        return warning != null && warning !in tier.enabledWarnings()
     }
 
     /**

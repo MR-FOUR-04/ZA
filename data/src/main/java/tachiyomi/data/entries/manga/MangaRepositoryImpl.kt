@@ -177,6 +177,9 @@ class MangaRepositoryImpl(
                     memo = value.memo?.let(MemoColumnAdapter::encode),
                     anilistId = value.anilistId,
                 )
+                if (value.clearAnilistId) {
+                    mangasQueries.clearAnilistId(mangaId = value.id)
+                }
             }
         }
     }

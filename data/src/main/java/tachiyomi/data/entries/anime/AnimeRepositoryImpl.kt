@@ -222,6 +222,9 @@ class AnimeRepositoryImpl(
                     memo = value.memo?.let(MemoColumnAdapter::encode),
                     anilistId = value.anilistId,
                 )
+                if (value.clearAnilistId) {
+                    animesQueries.clearAnilistId(animeId = value.id)
+                }
             }
         }
     }

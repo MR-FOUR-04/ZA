@@ -27,6 +27,12 @@ data class MangaUpdate(
     val version: Long? = null,
     val memo: JsonObject? = null,
     val anilistId: Long? = null,
+    /**
+     * Removes the stored AniList id. A null [anilistId] means
+     * "unchanged" (the update coalesces), so clearing a stored id
+     * that failed revalidation needs this explicit flag.
+     */
+    val clearAnilistId: Boolean = false,
 )
 
 fun Manga.toMangaUpdate(): MangaUpdate {

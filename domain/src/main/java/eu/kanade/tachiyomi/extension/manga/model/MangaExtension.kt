@@ -57,6 +57,14 @@ sealed class MangaExtension {
         val apkUrl: String,
         val iconUrl: String,
         val store: MangaExtensionStore,
+        /**
+         * False when the store index declared no content warning
+         * (UNSPECIFIED, mapped to [MangaContentWarning.SAFE] for
+         * listing). The APK itself may still fail closed as NSFW
+         * after install, so bulk installs skip unspecified
+         * extensions below the ALL tier; manual installs stay.
+         */
+        val warningSpecified: Boolean = true,
     ) : MangaExtension() {
 
         data class MangaSource(

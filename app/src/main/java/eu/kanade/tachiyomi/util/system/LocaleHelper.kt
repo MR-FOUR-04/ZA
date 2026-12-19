@@ -15,9 +15,9 @@ object LocaleHelper {
      * Sorts by display name, except keeps the "all" (displayed as "Multi") locale at the top.
      */
     val comparator = { a: String, b: String ->
-        if (a == "all") {
+        if (a.trim() == "all") {
             -1
-        } else if (b == "all") {
+        } else if (b.trim() == "all") {
             1
         } else {
             getLocalizedDisplayName(a).compareTo(getLocalizedDisplayName(b))
@@ -28,20 +28,26 @@ object LocaleHelper {
      * Returns display name of a string language code.
      */
     fun getSourceDisplayName(lang: String?, context: Context): String {
-        return when (lang) {
+        // Trimmed here so raw callers passing a padded
+        // code ("all ", "en ") still name the same
+        // language instead of falling through to a
+        // garbled locale tag.
+        val trimmed = lang?.trim()
+        return when (trimmed) {
             LAST_USED_KEY -> context.stringResource(MR.strings.last_used_source)
             PINNED_KEY -> context.stringResource(MR.strings.pinned_sources)
             "other" -> context.stringResource(MR.strings.other_source)
             "all" -> context.stringResource(MR.strings.multi_lang)
-            else -> getLocalizedDisplayName(lang)
+            else -> getLocalizedDisplayName(trimmed)
         }
     }
 
     fun getDisplayName(lang: String): String {
-        val normalizedLang = when (lang) {
+        val trimmed = lang.trim()
+        val normalizedLang = when (trimmed) {
             "zh-CN" -> "zh-Hans"
             "zh-TW" -> "zh-Hant"
-            else -> lang
+            else -> trimmed
         }
 
         return Locale.forLanguageTag(normalizedLang).displayName
@@ -57,11 +63,12 @@ object LocaleHelper {
             return ""
         }
 
-        val locale = when (lang) {
+        val trimmed = lang.trim()
+        val locale = when (trimmed) {
             "" -> LocaleListCompat.getAdjustedDefault()[0]
             "zh-CN" -> Locale.forLanguageTag("zh-Hans")
             "zh-TW" -> Locale.forLanguageTag("zh-Hant")
-            else -> Locale.forLanguageTag(lang)
+            else -> Locale.forLanguageTag(trimmed)
         }
         return locale!!.getDisplayName(locale).replaceFirstChar { it.uppercase(locale) }
     }

@@ -202,5 +202,8 @@ UPDATE animes SET
     anilist_id = coalesce(:anilistId, anilist_id)
 WHERE _id = :animeId;
 
+clearAnilistId:
+UPDATE animes SET anilist_id = NULL WHERE _id = :animeId;
+
 selectLastInsertedRowId:
 SELECT last_insert_rowid();

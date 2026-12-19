@@ -15,6 +15,29 @@ data class WorkMetadata(
     val format: String?,
     val year: Int?,
     val coverUrl: String?,
+    /** Plain-text synopsis (HTML stripped), when the provider has one. */
+    val description: String? = null,
+    val genres: List<String> = emptyList(),
+    val bannerUrl: String? = null,
+    /** Provider status label (e.g. RELEASING, FINISHED), when known. */
+    val status: String? = null,
+    /** Provider average score on a 0-100 scale, when known. */
+    val averageScore: Int? = null,
+    /**
+     * Provider 18+ flag. Adult works surface only at the ALL
+     * content tier; unknown values fail closed (hidden below ALL).
+     */
+    val isAdult: Boolean = true,
+    /**
+     * How confidently this metadata is the queried work (see
+     * [TitleNormalizer.confidentScore]): 3 = exact identity, safe to
+     * persist, attach ratings to, and display in full; 2 = guarded
+     * prefix match, which may only fill fields the opened work left
+     * empty — never override its own synopsis, genres, banner, year,
+     * or rating, and never key ratings, links, or auto-open to it;
+     * 0 = unrated (provider-native data).
+     */
+    val matchConfidence: Int = 0,
     val characters: List<WorkCharacter>,
     val related: List<RelatedWork>,
 ) {
@@ -22,6 +45,24 @@ data class WorkMetadata(
     val adaptation: RelatedWork?
         get() = related.firstOrNull { it.relation == RelationKind.ADAPTATION }
 }
+
+/**
+ * One AniList search result offered in the manual-match picker. A
+ * candidate is a suggestion, never identity: it becomes identity only
+ * when the user taps it, which the service then treats as a
+ * user-confirmed confidence-3 match.
+ */
+data class WorkMatchCandidate(
+    val anilistId: Long,
+    val title: String,
+    val titleVariants: List<String>,
+    val type: WorkType,
+    val format: String?,
+    val year: Int?,
+    val coverUrl: String?,
+    /** Provider 18+ flag; unknown values fail closed (hidden below ALL). */
+    val isAdult: Boolean = true,
+)
 
 data class WorkCharacter(
     val name: String,
@@ -40,6 +81,8 @@ data class RelatedWork(
     val year: Int?,
     val coverUrl: String?,
     val relation: RelationKind,
+    /** Provider 18+ flag; unknown values fail closed (hidden below ALL). */
+    val isAdult: Boolean = true,
 )
 
 /** AniList relation types, reduced to what the related section displays. */
