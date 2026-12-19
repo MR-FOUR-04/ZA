@@ -21,12 +21,19 @@ object TitleNormalizer {
                 when {
                     // Combining marks: Latin accents and Arabic harakat/tanwin.
                     char.category == CharCategory.NON_SPACING_MARK -> Unit
+
                     char == 'ة' -> append('ه')
+
                     char == 'ى' -> append('ي')
+
                     char == 'إ' || char == 'أ' || char == 'آ' -> append('ا')
+
                     char == 'ؤ' -> append('و')
+
                     char == 'ئ' -> append('ي')
+
                     char.isLetterOrDigit() -> append(char.lowercaseChar())
+
                     else -> append(' ')
                 }
             }
@@ -53,10 +60,13 @@ object TitleNormalizer {
         if (normalizedQuery.isEmpty() || normalizedCandidate.isEmpty()) return 0
         return when {
             normalizedQuery == normalizedCandidate -> 3
+
             normalizedCandidate.startsWith(normalizedQuery) ||
                 normalizedQuery.startsWith(normalizedCandidate) -> 2
+
             normalizedCandidate.contains(normalizedQuery) ||
                 normalizedQuery.contains(normalizedCandidate) -> 1
+
             else -> 0
         }
     }
@@ -91,11 +101,13 @@ object TitleNormalizer {
             if (normalizedCandidate.isEmpty()) continue
             when {
                 normalizedCandidate == normalizedQuery -> return 3
+
                 // Same work, different marker spelling: "Season 2",
                 // "2nd Season", "S2", and "II" all canonicalize to the
                 // same installment token, so canonical equality is
                 // exact identity too.
                 canonicalTitle(normalizedCandidate) == queryCanonical -> return 3
+
                 isTokenPrefix(normalizedQuery, normalizedCandidate) ||
                     isTokenPrefix(normalizedCandidate, normalizedQuery) -> {
                     // Symmetric length guard: a candidate far longer
@@ -179,6 +191,7 @@ object TitleNormalizer {
                         index++
                     }
                 }
+
                 ordinal != null -> {
                     // "2nd season" / "3rd part": the ordinal supplies
                     // the kind word's number, so the pair is one marker.
@@ -194,10 +207,12 @@ object TitleNormalizer {
                         index++
                     }
                 }
+
                 token == "final" -> {
                     canonical += "final"
                     index++
                 }
+
                 // "Side Story" is a two-token installment name: the
                 // pair is one marker, so a side story never claims
                 // the main work on a shared prefix.
@@ -205,18 +220,22 @@ object TitleNormalizer {
                     canonical += "sidestory:present"
                     index += 2
                 }
+
                 token in PRESENT_MARKER_WORDS -> {
                     canonical += "$token:present"
                     index++
                 }
+
                 token in STANDALONE_ROMAN_NUMERALS -> {
                     canonical += "number:${ROMAN_NUMERALS.getValue(token)}"
                     index++
                 }
+
                 else -> {
                     val glued = gluedMarker(token)
                     when {
                         glued != null -> canonical += glued
+
                         // A bare trailing numeral numbers the
                         // installment even without a kind word:
                         // "Solo Leveling 2" is not "Solo Leveling".
@@ -224,6 +243,7 @@ object TitleNormalizer {
                             tokens.size > 1 &&
                             token.all { it.isDigit() } ->
                             canonical += "number:${safeNumber(token)}"
+
                         else -> canonical += token
                     }
                     index++

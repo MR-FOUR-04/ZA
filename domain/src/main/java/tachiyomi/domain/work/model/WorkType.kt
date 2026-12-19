@@ -23,12 +23,14 @@ enum class WorkType {
         fun fromAniList(type: String?, format: String?, countryOfOrigin: String?): WorkType {
             return when (type?.uppercase()) {
                 "ANIME" -> ANIME
+
                 "MANGA" -> when {
                     format?.uppercase() == "NOVEL" -> NOVEL
                     countryOfOrigin?.uppercase() == "KR" -> MANHWA
                     countryOfOrigin?.uppercase() in setOf("CN", "TW") -> MANHUA
                     else -> MANGA
                 }
+
                 else -> OTHER
             }
         }
