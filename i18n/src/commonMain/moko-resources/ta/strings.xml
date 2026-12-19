@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="on">ஆன்</string>
     <string name="off">அணை</string>
@@ -827,21 +827,15 @@
     <string name="spen_next_page">அடுத்த பக்கம்</string>
     <string name="appwidget_updates_description">அண்மைக் காலத்தில் புதுப்பிக்கப்பட்ட நூலக உள்ளீடுகளைப் பார்க்கவும்</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW அனிமே மூலங்களைக் காட்டு</string>
-    <string name="pref_manga_content_tier">மங்கா உள்ளடக்க நிலை</string>
-    <string name="pref_manga_content_tier_safe_only">பாதுகாப்பானவை மட்டும்</string>
-    <string name="pref_manga_content_tier_safe_mixed">பாதுகாப்பான + கலப்பு</string>
+    
+    <string name="pref_manga_content_tier">உள்ளடக்க நிலை</string>
+    <string name="pref_manga_content_tier_safe_only">18+ ஐ மறைக்கவும்</string>
     <string name="pref_manga_content_tier_all">NSFW (18+) உட்பட அனைத்தும்</string>
     <string name="unified_search_title">ஒருங்கிணைந்த தேடல்</string>
     <string name="unified_search_hint">உங்கள் எல்லா மூலங்களிலும் தேடுங்கள்…</string>
     <string name="unified_search_tab_all">அனைத்தும்</string>
-    <string name="unified_search_tab_arabic">அரபு மூலங்கள்</string>
-    <string name="unified_search_tab_english">ஆங்கில மூலங்கள்</string>
     <string name="unified_search_show_more">மேலும் காட்டு</string>
     <string name="unified_search_exact_match">சரியான பொருத்தம்</string>
-    <string name="unified_search_source_error">இந்த மூலத்தில் தேட முடியவில்லை</string>
-    <string name="unified_search_no_sources">இன்னும் மூலங்கள் நிறுவப்படவில்லை</string>
     <string name="work_type_anime">அனிமே</string>
     <string name="work_type_manga">மங்கா</string>
     <string name="work_type_manhwa">மன்ஹ்வா</string>
@@ -862,10 +856,7 @@
     <string name="work_relation_summary">சுருக்கம்</string>
     <string name="work_relation_other">தொடர்புடையவை</string>
     <string name="verse_profile">சுயவிவரம்</string>
-    <string name="verse_profile_signed_out_title">உங்கள் Verse சுயவிவரம்</string>
-    <string name="verse_profile_signed_out_summary">உங்கள் நூலகத்தையும் வாசிப்பு முன்னேற்றத்தையும் சாதனங்களுக்கு இடையே ஒத்திசைக்க, படைப்புகளுக்கு மதிப்பீடு அளிக்க, பொதுப் பட்டியல்களை உருவாக்க மற்றும் பிற வாசகர்களைப் பின்தொடர உள்நுழையுங்கள். கணக்கு இல்லாமலும் செயலி முழுமையாகப் பயன்படுத்தலாம்.</string>
     <string name="verse_sign_in_google">Google மூலம் உள்நுழைக</string>
-    <string name="verse_sign_in_coming_soon">உள்நுழைவு விரைவில் வருகிறது</string>
     <string name="verse_sign_out">வெளியேறு</string>
     <string name="verse_delete_account">கணக்கை நீக்கு</string>
     <string name="verse_delete_account_confirm">உங்கள் Verse கணக்கையும் ஒத்திசைக்கப்பட்ட எல்லாத் தரவையும் நீக்கவா? இதை மீட்க முடியாது. இந்தச் சாதனத்தில் உள்ள உங்கள் உள்ளூர் நூலகம் அப்படியே இருக்கும்.</string>
@@ -878,16 +869,10 @@
     <string name="verse_bio">சுய அறிமுகம்</string>
     <string name="verse_edit_profile">சுயவிவரத்தைத் திருத்து</string>
     <string name="verse_change_avatar">அவதாரத்தை மாற்று</string>
-    <string name="verse_privacy_note">ஒத்திசைவு உங்கள் நூலகப் பதிவுகள், வாசிப்பு/பார்வை முன்னேற்றம், மதிப்பீடுகள், பட்டியல்கள் மற்றும் சுயவிவரத்தைச் சேமிக்கிறது. நீங்கள் வெளியேறியிருக்கும் போது எதுவும் பதிவேற்றப்படாது. கணக்கை நீக்குவது சேவையகத்திலிருந்து இவை அனைத்தையும் அகற்றும்.</string>
-    <string name="verse_stats_works">படைப்புகள்</string>
-    <string name="verse_stats_completed">முடிந்தவை</string>
     <string name="verse_followers">பின்தொடர்பவர்கள்</string>
     <string name="verse_following">பின்தொடர்கிறீர்கள்</string>
     <string name="verse_follow">பின்தொடர்</string>
     <string name="verse_unfollow">பின்தொடர்வதை நிறுத்து</string>
-    <string name="verse_find_people">நபர்களைக் கண்டறி</string>
-    <string name="verse_username_search_hint">பயனர் பெயரால் தேடு</string>
-    <string name="verse_user_not_found">பயனர் கிடைக்கவில்லை</string>
     <string name="verse_my_lists">என் பட்டியல்கள்</string>
     <string name="verse_no_lists_yet">இன்னும் பட்டியல்கள் இல்லை</string>
     <string name="verse_create_list">பட்டியலை உருவாக்கு</string>
@@ -897,8 +882,6 @@
     <string name="verse_add_to_list">பட்டியலில் சேர்</string>
     <string name="verse_added_to_list">பட்டியலில் சேர்க்கப்பட்டது</string>
     <string name="verse_ratings">மதிப்பீடுகள்</string>
-    <string name="verse_rate_this">இந்தப் படைப்பை மதிப்பிடு</string>
-    <string name="verse_rating_average">%2$d Verse மதிப்பீடுகளிலிருந்து %1$s சராசரி</string>
     <string name="verse_rating_anilist">AniList சராசரி %s</string>
     <string name="verse_reaction_love">அன்பு</string>
     <string name="verse_reaction_like">பிடித்தது</string>
@@ -912,37 +895,16 @@
     <string name="verse_sync_failed">ஒத்திசைவு தோல்வி, மீண்டும் முயற்சிக்கும்</string>
     <string name="verse_generic_error">ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="communityStores.title">சமூகக் கடைகள்</string>
-    <string name="communityStores.settingsSubtitle">நீங்களே இயக்கும் விருப்ப மூன்றாம் தரப்புக் களஞ்சியங்கள்</string>
-    <string name="communityStores.intro">Verse பாதுகாப்பான, சட்டபூர்வமான கடைகள் மட்டுமே இயக்கப்பட்டு வருகிறது. கீழுள்ள சமூகக் கடைகள் மூன்றாம் தரப்புக் களஞ்சியங்கள்: நீங்கள் இயக்கு என்பதைத் தட்டும் வரை எதுவும் சேராது, Verse அவற்றின் உள்ளடக்கத்தை வழங்கவோ ஆதரிக்கவோ செய்யாது.</string>
     <string name="communityStores.sectionAnime">அனிமே</string>
     <string name="communityStores.sectionManga">மங்கா, மன்ஹ்வா மற்றும் மன்ஹுவா</string>
-    <string name="communityStores.enableAll">அனைத்தையும் இயக்கு</string>
-    <string name="communityStores.enable">இயக்கு</string>
-    <string name="communityStores.enabled">இயக்கப்பட்டது</string>
     <string name="communityStores.languages">மொழிகள்: %1$s</string>
     <string name="communityStores.arabicVerified">அரபு மூலங்கள் உள்ளன</string>
     <string name="communityStores.origin">தோற்றம்: %1$s</string>
     <string name="communityStores.fingerprint">கையொப்ப விசை: %1$s</string>
-    <string name="communityStores.tierSafe">பாதுகாப்பானது</string>
-    <string name="communityStores.tierMixed">கலப்பு</string>
-    <string name="communityStores.tierMixed18">கலப்பு +18</string>
     <string name="communityStores.thirdPartyWarning">மூன்றாம் தரப்புக் களஞ்சியம், உங்கள் தேர்வால் சேர்க்கப்பட்டது. Verse இதன் உள்ளடக்கத்தை வழங்கவோ ஆதரிக்கவோ செய்யாது.</string>
     <string name="communityStores.selfHostedNote">சுய-வழங்கல்: இது நீங்களே இயக்கும் சேவையகத்துடனும் நூலகத்துடனும் இணைகிறது. பொதுப் பட்டியல் இல்லை.</string>
     <string name="communityStores.upgradeNote">இந்தக் கடை நவீன கடை வடிவத்தைப் பயன்படுத்துகிறது. இதன் நீட்டிப்புகள் நேரடியாக நிறுவப்பட்டு இயங்கும்.</string>
     <string name="communityStores.openMangaRepos">மங்கா நீட்டிப்புக் கடைகளைத் திற</string>
-    <string name="communityStores.enableAllDialogTitle">எல்லாச் சமூகக் கடைகளையும் இயக்கவா?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">இது கீழுள்ள ஒவ்வொரு அனிமே சமூகக் கடையையும் உங்கள் சொந்தத் தேர்வால் மூன்றாம் தரப்புக் களஞ்சியமாகச் சேர்க்கும்.</string>
-    <string name="communityStores.enableAllDialogBodyManga">இது கீழுள்ள ஒவ்வொரு மங்கா சமூகக் கடையையும் உங்கள் சொந்தத் தேர்வால் மூன்றாம் தரப்புக் களஞ்சியமாகச் சேர்க்கும்.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">உலாவல் அமைப்புகளில் NSFW மூல விருப்பத்தை இயக்கும் வரை வயது வந்தோர் (+18) மூலங்கள் மறைந்திருக்கும்.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">மூன்றாம் தரப்பு உள்ளடக்கம், கிடைக்கும் தன்மை அல்லது பாதுகாப்புக்கு Verse பொறுப்பல்ல. எந்தக் கடையையும் எப்போது வேண்டுமானாலும் அகற்றலாம்.</string>
-    <string name="communityStores.enableAllConfirm">அனைத்தையும் இயக்கு</string>
-    <string name="communityStores.summaryTitle">சமூகக் கடைகள்</string>
-    <string name="communityStores.summarySuccess">%1$s — இயக்கப்பட்டது</string>
-    <string name="communityStores.summaryFailed">%1$s — சேர்க்க முடியவில்லை</string>
-    <string name="communityStores.errorNetwork">சேர்க்க முடியவில்லை: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">சேர்க்க முடியவில்லை: களஞ்சியத்தைச் சரிபார்க்க முடியவில்லை.</string>
-    <string name="communityStores.errorDuplicateFingerprint">சேர்க்க முடியவில்லை: மற்றொரு களஞ்சியம் ஏற்கனவே இந்தக் கையொப்ப விசையைப் பயன்படுத்துகிறது.</string>
-    <string name="communityStores.errorNeedsUpgrade">சேர்க்க முடியவில்லை: இந்தக் கடையைச் சரிபார்க்க முடியவில்லை.</string>
     <string name="communityStores.descGeneric">மூன்றாம் தரப்பு நீட்டிப்புக் களஞ்சியம்.</string>
     <string name="communityStores.descYuzonoAnime">மிகப் பெரிய அனிமே பட்டியல், வலுவான அரபு மூலப் பரவலுடன் ஆங்கில மற்றும் உலக மூலங்களும்.</string>
     <string name="communityStores.descSecozzi">உங்கள் சொந்த Jellyfin, Stremio அல்லது Torbox நூலகத்திலிருந்து பாருங்கள். நீங்களே வழங்கும் ஊடகத்தை மட்டுமே தருவதால் இயல்பாக இயக்கப்பட்டுள்ளது.</string>
@@ -961,91 +923,39 @@
     <string name="verse_update_now">இப்போது புதுப்பி</string>
     <string name="verse_update_later">பிறகு</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse பற்றி</string>
-    <string name="about_verse_disclaimer">Verse என்பது நீங்களே சேர்க்கும் மூலங்களுக்கான ரீடர் மற்றும் பிளேயர். Verse எந்த ஊடகத்தையும் ஹோஸ்ட் செய்யவோ, சேமிக்கவோ, விநியோகிக்கவோ இல்லை — உங்கள் நூலகம், உங்கள் மூலங்கள்.</string>
     <string name="browse_clear_filters">வடிகட்டிகளை அழிக்கவும்</string>
-    <string name="browse_empty_results_hint">இங்கு உங்கள் வடிகட்டிகளுக்கு எதுவும் பொருந்தவில்லை. அவற்றை அழிக்கவும், அல்லது உங்கள் எல்லா மூலங்களிலும் தேடவும்.</string>
-    <string name="browse_from_source">%1$s இலிருந்து</string>
     <string name="browse_genre_all">எல்லா வகைகளும்</string>
-    <string name="browse_listing_latest">சமீபத்தியவை</string>
     <string name="browse_listing_popular">பிரபலமானவை</string>
-    <string name="browse_no_sources_message">நீங்கள் சேர்க்கும் மூலங்களிலிருந்து Verse படிக்கிறது. உலாவத் தொடங்க உங்கள் முதல் மூலத்தைச் சேர்க்கவும்.</string>
-    <string name="browse_no_sources_title">இன்னும் மூலங்கள் இல்லை</string>
-    <string name="browse_results_count">%1$s முடிவுகள்</string>
-    <string name="browse_search_all_sources">எல்லா மூலங்களிலும் தேடவும்</string>
-    <string name="browse_source_error_title">இந்த மூலத்தை ஏற்ற முடியவில்லை</string>
     <string name="ext_add_store_and_trust">ஸ்டோரைச் சேர்த்து நம்பவும்</string>
     <string name="ext_add_store_named_and_trust">%1$s ஐச் சேர்த்து நம்பவும்</string>
     <string name="ext_counts_available">%1$s கிடைக்கிறது</string>
     <string name="ext_counts_hidden_content">%1$s உள்ளடக்க வடிகட்டியால் மறைக்கப்பட்டது</string>
     <string name="ext_counts_hidden_language">%1$s மொழியால் மறைக்கப்பட்டது</string>
     <string name="ext_no_stores_message">இன்னும் நீட்டிப்பு ஸ்டோர்கள் சேர்க்கப்படவில்லை, எனவே நிறுவ எதுவும் இல்லை. நீட்டிப்புகளைக் காண ஒரு ஸ்டோரைச் சேர்க்கவும்.</string>
-    <string name="home_because_section">நீங்கள் படித்ததால்</string>
-    <string name="home_because_subtitle">உங்கள் நூலகத்தின் அடிப்படையில் AniList மெட்டாடேட்டாவிலிருந்து பரிந்துரைகள்</string>
     <string name="home_because_title">நீங்கள் %1$s படித்ததால்</string>
-    <string name="home_browse_all">உங்கள் எல்லா மூலங்களையும் உலாவவும்</string>
     <string name="home_continue_title">தொடரவும்</string>
-    <string name="home_customize">முகப்பைத் தனிப்பயனாக்கவும்</string>
     <string name="home_empty_add_sources">மூலங்களைச் சேர்க்கவும்</string>
-    <string name="home_empty_browse">உலாவவும்</string>
-    <string name="home_empty_message">Verse இங்கு உங்கள் நூலகத்தையும் உங்கள் மூலங்களையும் காட்டுகிறது. படிக்கவும் பார்க்கவும் தொடங்க மூலங்களைச் சேர்க்கவும்.</string>
     <string name="home_empty_title">உங்கள் Verse காலியாக உள்ளது</string>
     <string name="home_hero_continue">தொடரவும்</string>
     <string name="home_hero_details">விவரங்கள்</string>
-    <string name="home_hero_read">படிக்கவும்</string>
-    <string name="home_new_chapters_subtitle">உங்கள் நூலகத்திலிருந்து, கடந்த 7 நாட்களில்</string>
     <string name="home_new_chapters_title">புதிய அத்தியாயங்கள் &amp; எபிசோடுகள்</string>
     <string name="home_popular_on_source">%1$s இல் பிரபலம்</string>
-    <string name="home_popular_section">உங்கள் மூலங்களில் பிரபலம்</string>
-    <string name="home_popular_source_note">உங்கள் மூலத்திலிருந்து நேரடியாக — Verse எதையும் ஹோஸ்ட் செய்யவில்லை</string>
-    <string name="home_search_hint">உங்கள் மூலங்களைத் தேடவும்</string>
-    <string name="home_section_hidden">மறைக்கப்பட்டது</string>
-    <string name="home_section_hide">மறைக்கவும்</string>
-    <string name="home_section_pin">மேலே பின் செய்யவும்</string>
-    <string name="home_section_pinned">பின் செய்யப்பட்டது</string>
-    <string name="home_section_visible">காட்டப்பட்டது</string>
     <string name="home_see_all">அனைத்தையும் காணவும்</string>
-    <string name="home_setup_choose">ஸ்டோர்களைத் தேர்வுசெய்யவும்</string>
-    <string name="home_setup_enable_anime">எல்லா அனிமே ஸ்டோர்களையும் இயக்கவும்</string>
-    <string name="home_setup_enable_manga">எல்லா மங்கா ஸ்டோர்களையும் இயக்கவும்</string>
-    <string name="home_setup_message">Verse எதையும் ஹோஸ்ட் செய்யவில்லை — நீங்கள் சேர்க்கும் மூலங்களிலிருந்து இது படிக்கிறது மற்றும் இயக்குகிறது. உங்கள் அலமாரிகளை நிரப்ப சமூக ஸ்டோர்களை இயக்கவும், அல்லது உங்களுடையதைத் தேர்வுசெய்யவும்.</string>
-    <string name="home_setup_title">உங்கள் மூலங்களைச் சேர்க்கவும்</string>
-    <string name="home_tier_chip">உள்ளடக்கம்: %1$s</string>
-    <string name="home_tier_dialog_message">உங்கள் உள்ளடக்க நிலைக்குப் பொருந்தும் நீட்டிப்புகளை மட்டுமே Verse காட்டுகிறது. அதைக் குறைப்பது உடனடியாகப் பொருந்தும்; அதிகரிப்பது உலாவல் அமைப்புகளில் உறுதிப்படுத்தலைக் கேட்கிறது.</string>
-    <string name="home_top_ten_title">இன்றைய டாப் 10</string>
-    <string name="home_trending_source_note">AniList மெட்டாடேட்டாவிலிருந்து டிரெண்டிங் தகவல் — உங்கள் மூலங்களில் அதைக் கண்டறிய தட்டவும்</string>
     <string name="home_trending_title">இப்போது டிரெண்டிங்</string>
     <string name="label_home">முகப்பு</string>
-    <string name="library_category_empty">இந்த வகையில் இன்னும் எதுவும் இல்லை. உலாவல் அல்லது முகப்பிலிருந்து தலைப்புகளைச் சேர்க்கவும்.</string>
-    <string name="library_empty_browse_sources">மூலங்களைச் சேர்க்கவும்</string>
-    <string name="library_empty_discover">கண்டறியவும்</string>
-    <string name="library_empty_message">உங்கள் மூலங்களிலிருந்து நீங்கள் சேமிக்கும் தலைப்புகள் இங்கு இருக்கும் — மங்கா, மன்ஹ்வா மற்றும் அனிமே ஒன்றாக.</string>
-    <string name="library_empty_title">உங்கள் நூலகம் காலியாக உள்ளது</string>
     <string name="library_filter_all">அனைத்தும்</string>
-    <string name="library_progress_count">%2$s இல் %1$s</string>
-    <string name="library_remove_confirmation">தேர்ந்தெடுக்கப்பட்ட தலைப்புகளை உங்கள் நூலகத்திலிருந்து அகற்றவா? உங்கள் வாசிப்பு வரலாறு நிலைத்திருக்கும்.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">ஏறுவரிசை</string>
     <string name="sort_direction_descending">இறங்குவரிசை</string>
     <string name="sources_add_extensions">நீட்டிப்புகளைச் சேர்க்கவும்</string>
     <string name="sources_anime_extensions">அனிமே நீட்டிப்புகள்</string>
-    <string name="sources_anime_stores">அனிமே நீட்டிப்பு ஸ்டோர்கள்</string>
-    <string name="sources_community_stores_subtitle">நீங்களே இயக்கும் விருப்ப மூன்றாம் தரப்பு ஸ்டோர்கள்</string>
     <string name="sources_disable_source">மூலத்தை முடக்கவும்</string>
-    <string name="sources_intro">Verse எதையும் ஹோஸ்ட் செய்யவில்லை — இங்குள்ள அனைத்தும் நீங்கள் சேர்க்கும் மூலங்களிலிருந்து வருகிறது. நீட்டிப்புகளை நிறுவவும், பின்னர் உலாவலில் அவற்றிலிருந்து படிக்கவும் பார்க்கவும்.</string>
-    <string name="sources_manage_stores_subtitle">உங்கள் நீட்டிப்புகள் நிறுவப்படும் களஞ்சியங்கள்</string>
     <string name="sources_manga_extensions">மங்கா &amp; மன்ஹ்வா நீட்டிப்புகள்</string>
-    <string name="sources_manga_stores">மங்கா நீட்டிப்பு ஸ்டோர்கள்</string>
-    <string name="sources_more_subtitle">உங்கள் மூலங்கள், நீட்டிப்புகள் மற்றும் ஸ்டோர்கள்</string>
-    <string name="sources_my_sources">எனது மூலங்கள்</string>
     <string name="sources_none_installed">இன்னும் மூலங்கள் நிறுவப்படவில்லை. கீழே ஒரு நீட்டிப்பைச் சேர்க்கவும், அதன் மூலங்கள் உடனடியாக இங்கு தோன்றும்.</string>
     <string name="sources_open_source">மூலத்தைத் திறக்கவும்</string>
     <string name="sources_search_hint">உங்கள் மூலங்களைத் தேடவும்</string>
-    <string name="sources_stores">ஸ்டோர்கள்</string>
-    <string name="sources_tier_subtitle">எந்த நீட்டிப்புகள் காட்டப்படும் என்பதைக் கட்டுப்படுத்துகிறது</string>
-    <string name="sources_title">மூலங்கள் &amp; நீட்டிப்புகள்</string>
-    <string name="sources_untrusted_count">%1$s நம்பகமற்றவை</string>
     <string name="sources_updates_count">%1$s புதுப்பிப்புகள்</string>
     <string name="store_fetch_failed_title">சில ஸ்டோர்களை அடைய முடியவில்லை</string>
     <string name="store_match_banner_message">இந்த நீட்டிப்புகள் நீங்கள் இன்னும் சேர்க்காத ஸ்டோரால் கையொப்பமிடப்பட்டுள்ளன. ஸ்டோரைச் சேர்க்கவும், அவை நம்பகமாக மாறும்.</string>
@@ -1058,6 +968,577 @@
     <string name="updates_filter_yesterday">நேற்று</string>
     <string name="work_find_in_sources">உங்கள் மூலங்களில் கண்டறியவும்</string>
     <string name="work_franchise_order">பார்க்கும் / படிக்கும் வரிசை</string>
-    <string name="work_metadata_source_note">AniList மெட்டாடேட்டாவிலிருந்து விவரங்கள் மற்றும் கலைப்படைப்பு தகவல். Verse எதையும் ஹோஸ்ட் செய்யவில்லை — படிப்பதும் பார்ப்பதும் உங்கள் மூலங்களில் நடக்கிறது.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">முகப்பை ஏற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_home_featured_page">சிறப்பு %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">கண்டறியவும்</string>
+    <string name="verse_discover_trending">இப்போது பிரபலம்</string>
+    <string name="verse_discover_no_sources">படிக்கவும் பார்க்கவும் தொடங்க ஒரு மூலத்தைச் சேர்க்கவும்.</string>
+    <string name="verse_discover_no_results">உங்கள் வடிப்பான்களுடன் எதுவும் பொருந்தவில்லை.</string>
+    <string name="verse_discover_search_prompt">உங்கள் மூலங்களில் அனிமே, மங்கா மற்றும் மன்ஹ்வாவைத் தேடவும்.</string>
+    <string name="verse_discover_no_match">\"%1$s\" க்கு முடிவுகள் இல்லை.</string>
+    <string name="verse_discover_search_no_sources">முதலில் ஒரு மூலத்தைச் சேர்க்கவும், பின்னர் இங்கே தேடவும்.</string>
+    <string name="verse_discover_clear_search">தேடலை அழிக்கவும்</string>
+    <string name="verse_discover_trending_error">பிரபலமானவை இப்போது ஏற்ற முடியவில்லை.</string>
+
+    
+    <string name="verse_work_about">பற்றி</string>
+    <string name="verse_work_read_more">மேலும் படிக்கவும்</string>
+    <string name="verse_work_read_less">குறைவாக படிக்கவும்</string>
+    <string name="verse_work_no_description">இன்னும் விளக்கம் இல்லை.</string>
+    <string name="verse_work_details">விவரங்கள்</string>
+    <string name="verse_work_more">மேலும்</string>
+    <string name="verse_work_load_error">இந்தத் தலைப்புக்கான கூடுதல் விவரங்களை ஏற்ற முடியவில்லை.</string>
+    <string name="verse_work_start_reading">படிக்கத் தொடங்கவும்</string>
+    <string name="verse_work_continue_reading">தொடரவும் · அத்தியாயம் %1$s</string>
+    <string name="verse_work_read_from_start">ஆரம்பத்திலிருந்து படிக்கவும்</string>
+    <string name="verse_work_start_watching">பார்க்கத் தொடங்கவும்</string>
+    <string name="verse_work_continue_watching">தொடரவும் · எபிசோட் %1$s</string>
+    <string name="verse_work_continue_watching_plain">பார்ப்பதைத் தொடரவும்</string>
+    <string name="verse_work_watch_from_start">ஆரம்பத்திலிருந்து பார்க்கவும்</string>
+    <string name="verse_work_tracking">கண்காணிப்பு</string>
+    <string name="verse_work_copy_link">இணைப்பை நகலெடுக்கவும்</string>
+    <string name="verse_work_source_settings">மூல அமைப்புகள்</string>
+    <string name="verse_work_sort_newest">புதியவை முதலில்</string>
+    <string name="verse_work_sort_oldest">பழையவை முதலில்</string>
+    <string name="verse_work_no_chapters">இன்னும் அத்தியாயங்கள் இல்லை.</string>
+    <string name="verse_work_no_episodes">இன்னும் எபிசோட்கள் இல்லை.</string>
+    <string name="verse_work_no_seasons">இன்னும் பருவங்கள் இல்லை.</string>
+    <string name="verse_work_read_state">படித்தது</string>
+    <string name="verse_work_watched_state">பார்த்தது</string>
+    <string name="verse_work_next">அடுத்தது</string>
+    <string name="verse_work_downloaded">பதிவிறக்கப்பட்டது</string>
+    <string name="verse_work_downloading">பதிவிறக்குகிறது</string>
+    <string name="verse_work_sign_in">உள்நுழைக</string>
+    <string name="verse_work_sign_in_prompt">இந்தத் தலைப்பை மதிப்பிடவும் உங்கள் பட்டியல்களில் சேமிக்கவும் உள்நுழைக.</string>
+    <string name="verse_work_your_rating">உங்கள் மதிப்பீடு</string>
+    <string name="verse_work_your_reaction">உங்கள் எதிர்வினை</string>
+    <string name="verse_work_be_first">இந்தத் தலைப்பை முதலில் மதிப்பிடுங்கள்.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d மதிப்பீடுகள்</string>
+    <string name="verse_work_average_rating">சராசரி மதிப்பீடு</string>
+    <string name="verse_work_find_hint">உங்கள் மூலங்களில் இந்தத் தலைப்பைத் தேடுங்கள்.</string>
+    <string name="verse_work_also_known_as">மற்ற பெயர்</string>
+    <string name="verse_work_format">வடிவம்</string>
+    <string name="verse_work_year">ஆண்டு</string>
+    <string name="verse_work_next_update">அடுத்த புதுப்பிப்பு</string>
+    <string name="verse_work_related_on_source">இந்த மூலத்தில் தொடர்புடையவை</string>
+    <string name="verse_work_type">வகை</string>
+    <string name="verse_work_source">மூலம்</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">இந்தப் பட்டியலில் இன்னும் எதுவும் இல்லை.</string>
+    <string name="verse_library_category_main">முதன்மை</string>
+    <string name="verse_library_clear_search">தேடலை அழிக்கவும்</string>
+    <string name="verse_library_discover_titles">தலைப்புகளைக் கண்டறியவும்</string>
+    <string name="verse_library_done">முடிந்தது</string>
+    <string name="verse_library_empty_sentence">நீங்கள் சேமிக்கும் தலைப்புகள் இங்கே இருக்கும்.</string>
+    <string name="verse_library_more_options">மேலும் விருப்பங்கள்</string>
+    <string name="verse_library_no_results_sentence">உங்கள் தேடலுடன் எதுவும் பொருந்தவில்லை.</string>
+    <string name="verse_library_random_title">சீரற்ற தலைப்பைத் திறக்கவும்</string>
+    <string name="verse_library_remove">அகற்றவும்</string>
+    <string name="verse_library_search_hint">உங்கள் நூலகத்தில் தேடவும்</string>
+    <string name="verse_library_selected_count">%1$s தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="verse_profile_about_anilist_credit">தலைப்பு விவரங்களும் விளக்கப்படத் தகவல்களும் AniList இலிருந்து வருகின்றன.</string>
+    <string name="verse_profile_account">கணக்கு</string>
+    <string name="verse_profile_following_empty">நீங்கள் வாசகர்களைப் பின்தொடரும்போது அவர்கள் இங்கே தோன்றுவார்கள்.</string>
+    <string name="verse_profile_following_title">நீங்கள் பின்தொடரும் நபர்கள்</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">உங்கள் தரவு</string>
+    <string name="verse_profile_group_your_app">உங்கள் செயலி</string>
+    <string name="verse_profile_no_followers_sentence">இன்னும் பின்தொடர்பவர்கள் இல்லை.</string>
+    <string name="verse_profile_no_following_sentence">நீங்கள் இன்னும் யாரையும் பின்தொடரவில்லை.</string>
+    <string name="verse_profile_no_lists_sentence">உங்களிடம் இன்னும் பட்டியல்கள் இல்லை.</string>
+    <string name="verse_profile_replay_tour">சுற்றுலாவை மீண்டும் இயக்கவும்</string>
+    <string name="verse_profile_retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="verse_profile_sign_in_sentence">உங்கள் நூலகத்தை ஒத்திசைக்கவும் வாசகர்களைப் பின்தொடரவும் உள்நுழையவும்.</string>
+    <string name="verse_profile_sources">ஆதாரங்கள்</string>
+    <string name="verse_profile_stats_chapters">படித்த அத்தியாயங்கள்</string>
+    <string name="verse_profile_stats_episodes">பார்த்த அத்தியாயங்கள்</string>
+    <string name="verse_profile_stats_titles">பின்தொடர்ந்த தலைப்புகள்</string>
+    <string name="verse_profile_updates">புதுப்பிப்புகள்</string>
+    <string name="verse_profile_user_not_found_sentence">இந்த வாசகரை எங்களால் கண்டுபிடிக்க முடியவில்லை.</string>
+    <string name="verse_profile_group_help">உதவி மற்றும் பற்றி</string>
+    <string name="verse_profile_advanced">மேம்பட்டது</string>
+    <string name="verse_profile_advanced_subtitle">வாசிப்பான், பிளேயர் மற்றும் பல</string>
+    <string name="verse_profile_content_tier_message">18+ மறைப்பது 18+ தலைப்புகளையும் பெரியவர்களுக்கான மூலங்களையும் மறைக்கிறது. கலப்பு மூலங்கள் தெரியும். எல்லாவற்றையும் காட்ட உங்கள் சாதன உறுதிப்படுத்தல் தேவை.</string>
+
+    
+    <string name="verse_first_run_title">உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="verse_first_run_subtitle">பின்னர் அமைப்புகளில் அதை மாற்றலாம்.</string>
+    <string name="verse_first_run_continue">தொடரவும்</string>
+    <string name="verse_tour_home">இது உங்கள் முகப்பு. புதிய மற்றும் பிரபலமான தலைப்புகள் இங்கே தோன்றும்.</string>
+    <string name="verse_tour_browse">இங்கே anime, manga மற்றும் manhwa ஆகியவற்றைக் கண்டறியவும்.</string>
+    <string name="verse_tour_library">நீங்கள் பின்தொடரும் அனைத்தும் இங்கே உள்ளன.</string>
+    <string name="verse_tour_done_title">நீங்கள் தயார்!</string>
+    <string name="verse_tour_done">Verse ஐ அனுபவிக்கவும். உங்கள் ஆதாரங்களைப் பதிவிறக்குவதன் மூலம் தொடங்கவும்.</string>
+    <string name="verse_tour_next">அடுத்து</string>
+    <string name="verse_tour_skip">சுற்றுப்பயணத்தைத் தவிர்க்கவும்</string>
+    <string name="verse_tour_finish">ஆதாரங்களைப் பெறவும்</string>
+    <string name="verse_download_all_sources">எல்லா ஆதாரங்களையும் பதிவிறக்கவும்</string>
+    <string name="verse_download_all_subtitle">ஒரு தொடுதலில் மூலங்களைச் சேர்க்கிறது. கீழே உங்களுடையதையும் தேர்ந்தெடுக்கலாம்.</string>
+    <string name="verse_downloading_sources">ஆதாரங்கள் பதிவிறக்கப்படுகின்றன…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">முடிந்தது. %1$d ஆதாரங்கள் நிறுவப்பட்டன.</string>
+    <string name="verse_download_done_failures">%1$d நிறுவப்பட்டன, %2$d நிறுவ முடியவில்லை. கீழே மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_source_install">நிறுவவும்</string>
+    <string name="verse_source_installing">நிறுவப்படுகிறது…</string>
+    <string name="verse_source_installed">நிறுவப்பட்டது</string>
+    <string name="verse_details">விவரங்கள்</string>
+    <string name="verse_hide_details">விவரங்களை மறைக்கவும்</string>
+    <string name="verse_stores_intro_short">அதன் ஆதாரங்களைச் சேர்க்க ஒரு கடையைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="verse_store_short_yuzono">அரபு, ஆங்கிலம் மற்றும் பல மொழிகளில் anime</string>
+    <string name="verse_store_short_secozzi">உங்கள் சொந்த Jellyfin அல்லது Stremio நூலகம்</string>
+    <string name="verse_store_short_salmanbappi">பல மொழிகளில் anime ஆதாரங்கள்</string>
+    <string name="verse_store_short_project_nox">மேலும் anime ஆதாரங்கள்</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime இன் காப்புப் பிரதி</string>
+    <string name="verse_store_short_keiyoushi">பல மொழிகளில் மங்கா மற்றும் மன்ஹ்வா</string>
+    <string name="verse_store_short_bilalmesk">அரபு மற்றும் ஆங்கிலத்தில் manga மற்றும் manhwa</string>
+    <string name="verse_store_short_kavita">உங்கள் சொந்த Kavita சேவையகம்</string>
+    <string name="verse_store_short_mhrepo">பல மொழிகளில் manga ஆதாரங்கள்</string>
+    <string name="verse_store_short_nyora">மேலும் manga ஆதாரங்கள்</string>
+    <string name="verse_store_short_generic">உங்கள் நூலகத்திற்கான ஆதாரங்கள்</string>
+    <string name="verse_sources_all_installed">எல்லா ஆதாரங்களும் நிறுவப்பட்டுள்ளன.</string>
+    <string name="verse_store_install_failed">நிறுவ முடியவில்லை. மீண்டும் முயற்சிக்கத் தட்டவும்.</string>
+    <string name="verse_sources_title">மூலங்கள்</string>
+    <string name="verse_sources_preparing">தயாராகிறது…</string>
+    <string name="verse_sources_choose_extensions">நீட்டிப்புகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="verse_sources_installed_count">%2$d இல் %1$d நிறுவப்பட்டது</string>
+    <string name="verse_sources_load_failed">மூலங்களை ஏற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_tour_start_reading">படிக்கத் தொடங்கு</string>
+    <string name="verse_tour_step_progress">%2$d இல் %1$d</string>
+    <string name="verse_guide_title">தொடங்குதல்</string>
+    <string name="verse_guide_subtitle">சில விருப்பப் படிகள். பின்னர் அமைப்புகளில் எல்லாவற்றையும் மாற்றலாம்.</string>
+
+    
+    <string name="verse_home_empty_message">ஒரு மூலத்தைச் சேர்க்கவும், உங்கள் கதைகள் இங்கே தோன்றும்.</string>
+    <string name="verse_home_progress_chapters">%2$s அத்தியாயங்களில் %1$s</string>
+    <string name="verse_home_progress_episodes">%2$s அத்தியாயங்களில் %1$s</string>
+    <string name="verse_discover_sources">மூலங்கள்</string>
+    <string name="verse_discover_no_genre_in_source">%2$s இல் இன்னும் %1$s தலைப்புகள் இல்லை.</string>
+    <string name="verse_discover_section_empty">இங்கே இன்னும் எதுவும் இல்லை.</string>
+    <string name="verse_discover_nothing_loaded">இப்போது எதையும் ஏற்ற முடியவில்லை.</string>
+    <string name="verse_discover_offline_banner">எதுவும் ஏற்றப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_discover_see_all_trending">அனைத்து பிரபலங்களையும் காண்க</string>
+    <string name="verse_discover_show_less">குறைவாகக் காட்டு</string>
+    <string name="verse_discover_more_sources">மேலும் மூலங்கள்</string>
+    <string name="verse_discover_sources_off">உங்கள் மூலங்கள் அணைக்கப்பட்டுள்ளன. அதன் தலைப்புகளை இங்கே காண ஒன்றை இயக்கவும்.</string>
+    <string name="verse_discover_open_sources">மூலங்களைத் திற</string>
+    <string name="verse_discover_source_load_error">%1$s ஐ இப்போது ஏற்ற முடியவில்லை.</string>
+    <string name="verse_discover_search_unreachable">தேடலால் உங்கள் மூலங்களை அடைய முடியவில்லை.</string>
+    <string name="verse_discover_search_empty_sources">மற்ற %1$d மூலங்களில் முடிவுகள் இல்லை.</string>
+    <string name="verse_discover_found_in">%1$s இல் கண்டறியப்பட்டது — திறக்கிறது…</string>
+    <string name="verse_discover_popular_searches">பிரபலமான தேடல்கள்</string>
+    <string name="verse_discover_catalogue_error">இந்த மூலத்தை இப்போது ஏற்ற முடியவில்லை.</string>
+    <string name="verse_discover_catalogue_empty">இங்கே இன்னும் எதுவும் இல்லை.</string>
+    <string name="verse_discover_in_library">நூலகத்தில்</string>
+    <string name="verse_discover_search_sources_off">உங்கள் மூலங்கள் அணைக்கப்பட்டுள்ளன. ஒன்றை இயக்கி, இங்கே தேடவும்.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">உங்கள் மூலங்களைப் பெறுங்கள்</string>
+    <string name="verse_download_all_subtitle_count">%2$d கடைகளிலிருந்து %1$d மூலங்களைச் சேர்க்கிறது. கீழே உங்களுடையவற்றையும் தேர்வு செய்யலாம்.</string>
+    <string name="verse_sources_adding_stores">கடைகளைச் சேர்க்கிறது… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">இங்கு எதுவும் உங்கள் உள்ளடக்க அமைப்புடன் பொருந்தவில்லை.</string>
+    <string name="verse_store_change_content_setting">உள்ளடக்க அமைப்பை மாற்றவும்</string>
+    <string name="verse_store_load_failed">இந்தக் கடையை ஏற்ற முடியவில்லை.</string>
+    <string name="verse_store_loading">மூலங்களை ஏற்றுகிறது…</string>
+    <string name="verse_store_set_up">அமைக்கவும்</string>
+    <string name="verse_store_self_hosted_hint">உங்கள் சேவையக முகவரியை உள்ளிட மேலே உள்ள உங்கள் மூலங்களிலிருந்து திறக்கவும்.</string>
+    <string name="verse_stores_self_hosted_title">உங்கள் சொந்த சேவையகம்</string>
+    <string name="verse_stores_self_hosted_intro">இவை நீங்களே இயக்கும் சேவையகத்துடன் இணைகின்றன. இவை அனைத்தையும் பதிவிறக்கு என்பதன் பகுதி அல்ல.</string>
+    <string name="verse_store_backup_copy">காப்புப் பிரதி</string>
+    <string name="verse_tier_safe">பாதுகாப்பானது</string>
+    <string name="verse_tier_mixed">கலப்பு</string>
+    <string name="verse_tier_some_18plus">சில 18+</string>
+    <string name="verse_store_error_plain">இந்தக் கடையை அடைய முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_store_error_detail">பிழை விவரம்: %1$s</string>
+    <string name="verse_sources_no_search_results">எந்த மூலமும் “%1$s” உடன் பொருந்தவில்லை.</string>
+    <string name="verse_sources_clear_search">தேடலை அழிக்கவும்</string>
+    <string name="verse_sources_untrusted_plain">%1$d உங்கள் ஒப்புதலுக்காகக் காத்திருக்கின்றன</string>
+
+    
+    <string name="verse_work_clear_filters">வடிப்பான்களை அழிக்கவும்</string>
+    <string name="verse_work_continue_reading_plain">வாசிப்பைத் தொடரவும்</string>
+    <string name="verse_work_continue_season">தொடரவும் · பருவம் %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">உங்கள் வடிப்பான்கள் எல்லா அத்தியாயங்களையும் மறைக்கின்றன.</string>
+    <string name="verse_work_filtered_empty_episodes">உங்கள் வடிப்பான்கள் எல்லா அத்தியாயங்களையும் மறைக்கின்றன.</string>
+    <string name="verse_work_filtered_empty_seasons">உங்கள் வடிப்பான்கள் எல்லா பருவங்களையும் மறைக்கின்றன.</string>
+    <string name="verse_work_find_other_sources">மற்ற மூலங்களில் கண்டறியவும்</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">இலகு நாவல்</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">திரைப்படம்</string>
+    <string name="verse_work_format_music">இசை</string>
+    <string name="verse_work_format_novel">நாவல்</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">ஒற்றைக் கதை</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">சிறப்பு</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">குறுகிய TV</string>
+    <string name="verse_work_list_failed">இதைப் பட்டியலில் சேர்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_work_list_visibility">இந்தப் பட்டியலை யார் பார்க்க முடியும்?</string>
+    <string name="verse_work_migrate_plain">மற்றொரு மூலத்திற்கு நகர்த்தவும்</string>
+    <string name="verse_work_missing_items">இந்தப் பட்டியலில் %1$d எண்கள் இல்லை.</string>
+    <string name="verse_work_open_anilist">AniList இல் திறக்கவும்</string>
+    <string name="verse_work_open_season">பருவம் %1$s திறக்கவும்</string>
+    <string name="verse_work_open_source_page">மூலப் பக்கத்தைத் திறக்கவும்</string>
+    <string name="verse_work_rating_failed">உங்கள் மதிப்பீட்டைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_work_ratings_count">%1$d மதிப்பீடுகள்</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">நூலகத்திலிருந்து அகற்றவும்</string>
+    <string name="verse_work_role_background">பின்னணி</string>
+    <string name="verse_work_role_main">முக்கிய</string>
+    <string name="verse_work_role_supporting">துணை</string>
+    <string name="verse_work_select_hint">தேர்ந்தெடுக்க ஒரு உருப்படியை நீண்ட நேரம் அழுத்தவும்.</string>
+    <string name="verse_work_showing_of">%2$d இல் %1$d காட்டப்படுகிறது</string>
+    <string name="verse_work_sort_alpha">அகரவரிசை</string>
+    <string name="verse_work_sort_az">A முதல் Z வரை</string>
+    <string name="verse_work_sort_date">தேதியின்படி</string>
+    <string name="verse_work_sort_number">எண்ணின்படி</string>
+    <string name="verse_work_sort_source">மூல வரிசை</string>
+    <string name="verse_work_sort_za">Z முதல் A வரை</string>
+    <string name="verse_work_update_interval_plain">புதுப்பிப்பு சோதனை இடைவெளி</string>
+    <string name="verse_work_verse_average">Verse சராசரி</string>
+    <string name="verse_work_view_cover">அட்டையைக் காண்க</string>
+    <string name="verse_work_you_are_here">நீங்கள் இங்கே இருக்கிறீர்கள்</string>
+    <string name="verse_library_action_move">நகர்த்தவும்</string>
+    <string name="verse_library_action_read">படிக்கப்பட்டது</string>
+    <string name="verse_library_action_unread">படிக்கப்படவில்லை</string>
+    <string name="verse_library_continue">தொடரவும்</string>
+    <string name="verse_library_error_sentence">உங்கள் நூலகத்தை ஏற்றுவதில் ஏதோ தவறு ஏற்பட்டது.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">உங்கள் நூலகத்திலிருந்து %1$s தலைப்புகளை அகற்றவா? உங்கள் வாசிப்பு வரலாறு நிலைத்திருக்கும்.</string>
+    <string name="verse_library_remove_confirm_one">உங்கள் நூலகத்திலிருந்து 1 தலைப்பை அகற்றவா? உங்கள் வாசிப்பு வரலாறு நிலைத்திருக்கும்.</string>
+    <string name="verse_library_retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="verse_library_select_titles">தலைப்புகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="verse_library_show_all">அனைத்தையும் காட்டு</string>
+    <string name="verse_library_type_empty_sentence">இந்த வகை தலைப்புகள் இன்னும் இல்லை.</string>
+    <string name="verse_profile_advanced_title">மேம்பட்ட அமைப்புகள்</string>
+    <string name="verse_profile_back">பின்செல்</string>
+    <string name="verse_profile_backup_storage">காப்புப்பிரதி மற்றும் சேமிப்பு</string>
+    <string name="verse_profile_copy_debug">பிழைத்திருத்த தகவலை நகலெடுக்கவும்</string>
+    <string name="verse_profile_creating_list">பட்டியல் உருவாக்குகிறது…</string>
+    <string name="verse_profile_deleting_account">கணக்கை நீக்குகிறது…</string>
+    <string name="verse_profile_downloads_subtitle">சேமிக்கப்பட்ட அத்தியாயங்கள் மற்றும் பகுதிகள்</string>
+    <string name="verse_profile_follow_failed">பின்தொடர்தலைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_profile_go_to_sign_in">உள்நுழைவுக்குச் செல்லவும்</string>
+    <string name="verse_profile_list_empty_sentence">இந்த பட்டியல் காலியாக உள்ளது.</string>
+    <string name="verse_profile_list_error_sentence">இந்த பட்டியலை ஏற்றுவதில் ஏதோ தவறு ஏற்பட்டது.</string>
+    <string name="verse_profile_load_error_sentence">இந்த வாசகரை ஏற்றுவதில் ஏதோ தவறு ஏற்பட்டது.</string>
+    <string name="verse_profile_not_synced_yet">இன்னும் ஒத்திசைக்கப்படவில்லை</string>
+    <string name="verse_profile_open_profile">சுயவிவரத்தைத் திறக்கவும்</string>
+    <string name="verse_profile_open_reader">பயனர் பெயரால் வாசகரைத் திறக்கவும்</string>
+    <string name="verse_profile_saving">சேமிக்கிறது…</string>
+    <string name="verse_profile_sign_out_confirm">Verse இலிருந்து வெளியேறவா? இந்த சாதனத்தில் உங்கள் நூலகம் நிலைத்திருக்கும்.</string>
+    <string name="verse_profile_signing_in">உள்நுழைகிறது…</string>
+    <string name="verse_profile_unnamed_reader">Verse வாசகர்</string>
+    <string name="verse_profile_uploading_avatar">புகைப்படம் பதிவேற்றுகிறது…</string>
+
+    
+    <string name="verse_tier_lock_needed">உள்ளடக்க நிலையை உயர்த்த முதலில் சாதனத் திரைப் பூட்டை அமைக்கவும்.</string>
+
+    
+    <string name="verse_home_hero_view">காண்க</string>
+    <string name="verse_home_top_ten_trending">முதல் 10 டிரெண்டிங்</string>
+    <string name="verse_home_search_hint">கதைகளைத் தேடு</string>
+    <string name="verse_home_offline_note">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். உங்கள் நூலகம் காட்டப்படுகிறது.</string>
+
+    
+    <string name="verse_discover_filters">வடிப்பான்கள்</string>
+    <string name="verse_discover_more_genres">மேலும் வகைகள்</string>
+    <string name="verse_discover_genres">வகைகள்</string>
+    <string name="verse_discover_website">இணையதளம்</string>
+    <string name="verse_discover_languages">மொழிகள்</string>
+    <string name="verse_discover_search_partial">சில மூலங்களை அணுக முடியவில்லை. பதிலளித்தவை காட்டப்படுகின்றன.</string>
+    <string name="verse_discover_search_partial_empty">சில மூலங்களை அணுக முடியவில்லை, மீதமுள்ளவை \"%1$s\" க்கு எதையும் கண்டறியவில்லை.</string>
+
+    
+    <string name="verse_your_sources">உங்கள் மூலங்கள்</string>
+    <string name="verse_sources_see_stores">கீழே உள்ள கடைகளைப் பார்க்கவும்</string>
+    <string name="verse_sources_setup_needed">உங்கள் உள்ளடக்க அமைப்பு எல்லா மூலங்களையும் மறைக்கிறது. மூலங்களைப் பெற அதை மாற்றவும்.</string>
+    <string name="verse_download_stopped">நிறுத்தப்பட்டது. %1$d மூலங்கள் நிறுவப்பட்டன.</string>
+    <string name="verse_source_queued">வரிசையில்</string>
+    <string name="verse_source_hidden_by_tier">நிறுவப்பட்டது — உங்கள் உள்ளடக்க அமைப்பால் மறைக்கப்பட்டது</string>
+    <string name="verse_language_no_match">எந்த மொழியும் “%1$s” உடன் பொருந்தவில்லை.</string>
+    <string name="verse_tour_sources_hint">இந்தப் பொத்தான் உங்கள் மூலங்களைப் பெறுகிறது. சுற்றுப்பயணத்திற்குப் பிறகு அதைத் தொடவும் — அல்லது கீழே உங்களுடையதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="verse_store_search_hint">நீட்டிப்புகளைத் தேடவும்</string>
+    <string name="verse_store_no_extension_match">எந்த நீட்டிப்பும் “%1$s” உடன் பொருந்தவில்லை.</string>
+
+    
+    <string name="verse_theme_sentence">Verse எப்படி இருக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும். அது உடனடியாக மாறும்.</string>
+    <string name="verse_theme_system_subtitle">தொலைபேசியைப் பின்தொடரவும்</string>
+    <string name="verse_theme_light_subtitle">பிரகாசமான பின்னணி</string>
+    <string name="verse_theme_dark_subtitle">அடர் நீலப் பின்னணி</string>
+    <string name="verse_downloads_used">பதிவிறக்கங்கள் பயன்படுத்தியது</string>
+    <string name="verse_downloads_see_titles">பதிவிறக்கிய தலைப்புகளைக் காண்க</string>
+    <string name="verse_downloads_wifi_only">Wi-Fi இல் மட்டும் பதிவிறக்கவும்</string>
+    <string name="verse_downloads_wifi_only_subtitle">மொபைல் தரவைச் சேமிக்கவும்</string>
+    <string name="verse_downloads_location">பதிவிறக்கங்களின் இடம்</string>
+    <string name="verse_downloads_delete_all">அனைத்து பதிவிறக்கங்களையும் நீக்கவும்</string>
+    <string name="verse_downloads_delete_all_subtitle">இந்தத் தொலைபேசியில் இடத்தை விடுவிக்கவும்</string>
+    <string name="verse_downloads_delete_confirm">பதிவிறக்கிய அனைத்து அத்தியாயங்களும் பகுதிகளும் நீக்கப்படும். உங்கள் நூலகம் இருக்கும்.</string>
+    <string name="verse_downloads_deleted">பதிவிறக்கங்கள் நீக்கப்பட்டன</string>
+    <string name="verse_downloads_delete_failed">பதிவிறக்கங்களை நீக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_downloads_deleting">பதிவிறக்கங்களை நீக்குகிறது…</string>
+    <string name="verse_copied">நகலெடுக்கப்பட்டது</string>
+    <string name="verse_language_search_hint">மொழிகளைத் தேடவும்</string>
+    <string name="verse_language_clear_search">தேடலை அழிக்கவும்</string>
+    <string name="verse_language_no_results">உங்கள் தேடலுடன் எந்த மொழியும் பொருந்தவில்லை.</string>
+    <string name="verse_library_filter">வடிகட்டி</string>
+    <string name="verse_library_select">தேர்ந்தெடுக்கவும்</string>
+    <string name="verse_library_selected_hidden">%1$s தேர்ந்தெடுக்கப்பட்டு வடிகட்டியால் மறைக்கப்பட்டது</string>
+    <string name="verse_library_undo">செயல்தவிர்க்கவும்</string>
+    <string name="verse_library_action_failed">அது வேலை செய்யவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_library_category_gone">அந்தப் பட்டியல் இனி கிடைக்காது.</string>
+    <string name="verse_library_identifying">அடையாளம் காண்கிறது…</string>
+    <string name="verse_library_identify_failed">சில தலைப்புகளை அடையாளம் காண முடியவில்லை.</string>
+    <string name="verse_library_lists_title">பட்டியல்கள்</string>
+    <string name="verse_library_lists_showing">%2$s பட்டியல்களில் %1$s காட்டப்படுகிறது</string>
+    <string name="verse_library_list_hidden">மறைக்கப்பட்டது</string>
+    <string name="verse_library_list_show">காட்டவும்</string>
+    <string name="verse_library_new_list_hint">புதிய பட்டியலின் பெயர்</string>
+    <string name="verse_library_create_list">உருவாக்கவும்</string>
+    <string name="verse_library_unread_count">%1$s படிக்காதவை</string>
+    <string name="verse_list_add_titles">தலைப்புகளைச் சேர்க்கவும்</string>
+    <string name="verse_list_add_failed">அந்தத் தலைப்பைச் சேர்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_list_not_found">இந்தப் பட்டியல் இனி கிடைக்காது.</string>
+    <string name="verse_list_no_candidates">நூலகத்தில் சேமிக்கும் தலைப்புகள் இங்கே தோன்றும்.</string>
+    <string name="verse_list_already_added">ஏற்கனவே இந்தப் பட்டியலில் உள்ளது</string>
+    <string name="verse_profile_last_synced">கடைசியாக ஒத்திசைக்கப்பட்டது: %1$s</string>
+    <string name="verse_username_label">பயனர் பெயர்</string>
+    <string name="verse_advanced_appearance_subtitle">அனைத்து வண்ண தீம்களும் காட்சி விருப்பங்களும்</string>
+    <string name="verse_advanced_downloads_subtitle">வேகம், வடிவங்கள் மற்றும் தானியங்கி பதிவிறக்கங்கள்</string>
+    <string name="verse_advanced_library_subtitle">வரிசைப்படுத்துதல், வகைகள் மற்றும் புதுப்பிப்புகள்</string>
+    <string name="verse_advanced_reader_subtitle">பக்கங்கள், திசை மற்றும் வாசிப்பு வசதி</string>
+    <string name="verse_advanced_player_subtitle">பிளேபேக், வசனங்கள் மற்றும் சைகைகள்</string>
+    <string name="verse_advanced_tracking_subtitle">கண்காணிப்பு சேவைகளை இணைக்கவும்</string>
+    <string name="verse_advanced_browse_subtitle">மூலங்கள் மற்றும் நீட்டிப்புகளின் நடத்தை</string>
+    <string name="verse_advanced_security_subtitle">செயலியைப் பூட்டி அணுகலைப் பாதுகாக்கவும்</string>
+    <string name="verse_advanced_advanced_subtitle">நிபுணர்களுக்கான தொழில்நுட்ப விருப்பங்கள்</string>
+
+    
+    <string name="verse_work_airing_in">%1$s இல் ஒளிபரப்பாகும்</string>
+    <string name="verse_work_chapter_fallback">அத்தியாயம்</string>
+    <string name="verse_work_delete_chapters_count">%1$d அத்தியாயங்களை நீக்கவா?</string>
+    <string name="verse_work_delete_episodes_count">%1$d எபிசோடுகளை நீக்கவா?</string>
+    <string name="verse_work_episode_fallback">எபிசோட்</string>
+    <string name="verse_work_filter_any">எதுவும்</string>
+    <string name="verse_work_filter_exclude">விலக்கு</string>
+    <string name="verse_work_filter_include">சேர்</string>
+    <string name="verse_work_no_extra_info">இந்தப் படைப்பிற்கு கூடுதல் தகவல் இல்லை.</string>
+    <string name="verse_work_ratings_unavailable">இந்தத் தலைப்பிற்கு மதிப்பீடுகள் கிடைக்கவில்லை.</string>
+    <string name="verse_work_scanlator_hidden">மறைக்கப்பட்டது</string>
+    <string name="verse_work_scanlator_hidden_chapters">உங்கள் ஸ்கேன்லேட்டர் வடிகட்டி எல்லா அத்தியாயங்களையும் மறைக்கிறது.</string>
+    <string name="verse_work_scanlator_shown">காட்டப்பட்டது</string>
+    <string name="verse_work_selected_count">%1$d தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="verse_work_show_badges">பேட்ஜ்களைக் காட்டு</string>
+    <string name="verse_work_show_titles">தலைப்புகளைக் காட்டு</string>
+    <string name="verse_work_tap_again_remove">அகற்ற உங்கள் மதிப்பீட்டை மீண்டும் தட்டவும்.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 மூலம் உங்கள் உள்ளடக்க அமைப்பால் மறைக்கப்பட்டுள்ளது</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d மூலங்கள் உங்கள் உள்ளடக்க அமைப்பால் மறைக்கப்பட்டுள்ளன</string>
+
+    
+    <string name="verse_work_scanlator_show_all">அனைத்தையும் காட்டு</string>
+    <string name="verse_work_scanlator_hide_all">அனைத்தையும் மறை</string>
+
+    
+    <string name="verse_genre_dementia">டிமென்ஷியா</string>
+    <string name="verse_genre_demons">பேய்கள்</string>
+    <string name="verse_genre_game">விளையாட்டு</string>
+    <string name="verse_genre_harem">ஹரேம்</string>
+    <string name="verse_genre_historical">வரலாற்று</string>
+    <string name="verse_genre_isekai">இசெகாய்</string>
+    <string name="verse_genre_josei">ஜோசேய்</string>
+    <string name="verse_genre_magic">மந்திரம்</string>
+    <string name="verse_genre_martial_arts">தற்காப்புக் கலை</string>
+    <string name="verse_genre_military">இராணுவம்</string>
+    <string name="verse_genre_parody">பாரடி</string>
+    <string name="verse_genre_police">காவல்துறை</string>
+    <string name="verse_genre_samurai">சாமுராய்</string>
+    <string name="verse_genre_school_life">பள்ளி வாழ்க்கை</string>
+    <string name="verse_genre_seinen">செய்னன்</string>
+    <string name="verse_genre_shoujo">ஷோஜோ</string>
+    <string name="verse_genre_shounen">ஷோனன்</string>
+    <string name="verse_genre_space">விண்வெளி</string>
+    <string name="verse_genre_super_power">சூப்பர் சக்தி</string>
+    <string name="verse_genre_vampire">ரத்தக் காட்டேரி</string>
+    <string name="verse_search_genre_by_name">பெயரால் தேடப்பட்டது</string>
+    <string name="verse_search_genre_chip">வகை: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">உங்கள் நூலகம் மற்றும் அமைப்புகளின் நகலைச் சேமிக்கவும், அல்லது ஒன்றை மீட்டமைக்கவும்.</string>
+    <string name="verse_backup_now">இப்போது காப்புப்பிரதி எடுக்கவும்</string>
+    <string name="verse_backup_started">காப்புப்பிரதி தொடங்கியது</string>
+    <string name="verse_backup_last">கடைசி காப்புப்பிரதி: %1$s</string>
+    <string name="verse_backup_never">இந்தத் தொலைபேசியில் இன்னும் காப்புப்பிரதி இல்லை.</string>
+    <string name="verse_advanced_data_subtitle">காப்புப்பிரதி அட்டவணை, தற்காலிக சேமிப்பு மற்றும் நூலக ஏற்றுமதி</string>
+    <string name="verse_downloads_delete_partial">சில பதிவிறக்கங்களை நீக்க முடியவில்லை. %1$s இன்னும் உங்கள் தொலைபேசியில் உள்ளது.</string>
+    <string name="verse_downloads_location_app_folder">Verse செயலி கோப்புறை</string>
+    <string name="verse_library_identify_failed_soft">அடையாளம் காண முடியவில்லை — மீண்டும் முயற்சிக்கத் தட்டவும்</string>
+    <string name="verse_profile_sign_in_unavailable">இந்தப் பதிப்பில் உள்நுழைவு இன்னும் கிடைக்கவில்லை. மற்ற அனைத்தும் கணக்கு இல்லாமல் செயல்படும்.</string>
+    <string name="verse_theme_colors_on">Verse வண்ணங்கள் இயக்கத்தில் உள்ளன</string>
+    <string name="verse_theme_colors_off">மற்ற வண்ணங்கள் இயக்கத்தில் உள்ளன. Verse வண்ணங்களைப் பயன்படுத்த ஒளி, இருள் அல்லது கணினி என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="verse_list_candidates_loading">உங்கள் தலைப்புகள் ஏற்றப்படுகின்றன…</string>
+    <string name="verse_list_candidates_failed">உங்கள் தலைப்புகளை ஏற்ற முடியவில்லை.</string>
+
+    
+    <string name="verse_sources_all_off">உங்கள் மூலங்கள் அணைக்கப்பட்டுள்ளன. Extensions இல் அவற்றை மீண்டும் இயக்கலாம்.</string>
+    <string name="verse_sources_manage_extensions">Extensions ஐ நிர்வகிக்கவும்</string>
+
+    
+    <string name="verse_manual_match_action">இந்தத் தலைப்பைக் கண்டறியவும்</string>
+    <string name="verse_manual_match_explain">இந்தத் தலைப்பை எங்களால் தானாகப் பொருத்த முடியவில்லை. சரியானதைத் தேர்ந்தெடுக்கவும்:</string>
+    <string name="verse_manual_match_none">இவற்றில் எதுவும் இல்லை</string>
+    <string name="verse_manual_match_no_results">இந்தத் தலைப்பிற்கு எதையும் கண்டறியவில்லை.</string>
+    <string name="verse_manual_match_failed">பொருத்தங்களை ஏற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_manual_match_searching">தேடுகிறது…</string>
+    <string name="verse_work_scanlators_title">ஸ்கேன்லேட்டர்கள்</string>
+
+    
+    <string name="verse_manual_match_search_hint">தலைப்பை ஆங்கிலத்தில் அல்லது ரோமாஜியில் தட்டச்சு செய்யவும்</string>
+    <string name="verse_manual_match_search_action">தேடு</string>
+
+    
+    <string name="verse_restore_sentence">நீங்கள் தேர்ந்தெடுத்த காப்புப் பிரதி கோப்பிலிருந்து உங்கள் நூலகம், பட்டியல்கள் மற்றும் அமைப்புகளை இது திரும்பக் கொண்டுவரும். இந்தத் தொலைபேசியில் இப்போது உள்ளவை கோப்பில் உள்ளவற்றால் மாற்றப்படும்.</string>
+    <string name="verse_restore_chosen_file">நீங்கள் தேர்ந்தெடுத்த கோப்பு: %1$s</string>
+    <string name="verse_restore_unnamed_file">காப்புப் பிரதி கோப்பு</string>
+    <string name="verse_restore_checking">இந்தக் கோப்பைச் சரிபார்க்கிறது…</string>
+    <string name="verse_restore_working">உங்கள் காப்புப் பிரதியை மீட்டமைக்கிறது… இதற்கு சிறிது நேரம் ஆகலாம். இந்தத் திரையை விட்டு வெளியேறலாம் — முடிந்ததும் Verse உங்களுக்குத் தெரிவிக்கும்.</string>
+    <string name="verse_restore_done">உங்கள் நூலகம் திரும்பியுள்ளது. அமைப்புகள் கோப்புடன் பொருந்துகின்றன, உங்கள் உள்ளடக்க அமைப்பைத் தவிர — மீட்டமைப்பு அதை ஒருபோதும் உயர்த்தாது.</string>
+    <string name="verse_restore_failed">மீட்டமைப்பு முடியவில்லை. உங்கள் நூலகத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும் — அல்லது வேறு காப்புப் பிரதி கோப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="verse_restore_invalid_file">இந்தக் கோப்பை Verse காப்புப் பிரதியாகப் படிக்க முடியவில்லை. Verse உருவாக்கிய காப்புப் பிரதி கோப்பைத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_restore_missing_note">இந்தக் காப்புப் பிரதியில் உள்ள சிலவற்றுக்கு இந்தத் தொலைபேசியில் இன்னும் தயாராகாத மூலங்கள் அல்லது கணக்குகள் தேவை. இருந்தாலும் மீட்டமைக்கலாம்; அவற்றைச் சேர்க்கும் வரை அந்தப் பகுதிகள் திறக்காமல் போகலாம்.</string>
+    <string name="verse_restore_pick_other">வேறு கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="verse_downloads_location_loading">சரிபார்க்கிறது…</string>
+    <string name="verse_library_list_will_show">Done ஐத் தொடும்போது காட்டப்படும்</string>
+    <string name="verse_library_list_keep_hidden">மறைத்து வைக்கவும்</string>
+    <string name="verse_library_removed_count">உங்கள் நூலகத்திலிருந்து %1$d தலைப்புகள் அகற்றப்பட்டன</string>
+
+    
+    <string name="verse_genre_yaoi">யாவோயி</string>
+    <string name="verse_genre_yuri">யூரி</string>
+    <string name="verse_genre_shounen_ai">ஷோனென் ஐ</string>
+    <string name="verse_genre_shoujo_ai">ஷோஜோ ஐ</string>
+    <string name="verse_search_clear_genre">வகையை அழிக்கவும்</string>
+    <string name="verse_discover_sources_tier_hidden">உங்கள் உள்ளடக்க அமைப்பு உங்கள் மூலங்களை மறைக்கிறது. அவற்றை இங்கே காண அதை மாற்றவும்.</string>
+    <string name="verse_discover_change_content_setting">உள்ளடக்க அமைப்பை மாற்றவும்</string>
+    <string name="verse_discover_sources_language_hidden">உங்கள் மொழி அமைப்பு உங்கள் மூலங்களை மறைக்கிறது. அவற்றை இங்கே காண மூலங்களில் ஒரு மொழியை இயக்கவும்.</string>
+
+    
+    <string name="verse_restore_waiting">மற்றொரு மீட்டமைப்பு முதலில் முடிகிறது. உங்களுடையது தானாகவே தொடங்கும். இந்தத் திரையை விட்டு செல்லலாம் — Verse உங்களுக்காக அதைத் தொடங்கும்.</string>
+    <string name="verse_restore_background">பின்னணியில் இன்னும் மீட்டமைப்பு நடக்கிறது. நீங்கள் செல்லலாம் — முடிந்ததும் உங்கள் நூலகம் புதுப்பிக்கப்படும்.</string>
+    <string name="verse_library_selected_list_a11y">%1$s பட்டியல் தேர்ந்தெடுக்கப்பட்டது. உங்கள் முதன்மைப் பட்டியலைக் காட்ட தட்டவும்.</string>
+    <string name="verse_library_titles_in_list">இந்தப் பட்டியலில் %1$s தலைப்புகள்</string>
+    <string name="verse_library_titles_in_list_one">இந்தப் பட்டியலில் 1 தலைப்பு</string>
+    <string name="verse_library_titles_all_lists">எல்லாப் பட்டியல்களிலும் %1$s தலைப்புகள்</string>
+    <string name="verse_library_titles_all_lists_one">எல்லாப் பட்டியல்களிலும் 1 தலைப்பு</string>
+
+    
+    <string name="verse_home_badge_unread">நீங்கள் காணக்கூடிய மூலங்களில் படிக்காத அத்தியாயங்கள் மற்றும் எபிசோடுகள்: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">சேமிக்கிறது…</string>
+    <string name="verse_manual_match_confirm_failed">இந்தப் பொருத்தத்தைச் சேமிக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+
+    
+    <string name="verse_download_nothing_new">பதிவிறக்க புதியது எதுவும் இல்லை.</string>
+    <string name="verse_sources_extensions_off">உங்கள் நிறுவப்பட்ட மூலங்கள் அணைக்கப்பட்டுள்ளன. அவற்றை Extensions இல் மீண்டும் இயக்கவும்.</string>
+    <string name="verse_sources_only_local">இதுவரை உங்கள் உள்ளூர் கோப்புகள் மட்டுமே.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">உங்கள் உள்ளடக்க அமைப்பு இந்த மூலத்தை மறைக்கிறது. அதன் தலைப்புகளை இங்கே காண அதை மாற்றவும்.</string>
+    <string name="verse_discover_trending_tier_hidden">உங்கள் உள்ளடக்க அமைப்பு பிரபலமான தலைப்புகளை மறைக்கிறது. அவற்றை இங்கே காண அதை மாற்றவும்.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">முடிந்தது. %1$d ஆதாரங்கள் நிறுவப்பட்டன. %2$d உங்கள் உள்ளடக்க அமைப்பின் காரணமாகத் தவிர்க்கப்பட்டது.</string>
+    <string name="verse_download_done_skipped_failures">%2$d உங்கள் உள்ளடக்க அமைப்பின் காரணமாகத் தவிர்க்கப்பட்டது. %1$d நிறுவப்பட்டன, %3$d நிறுவ முடியவில்லை. கீழே மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_download_stopped_skipped">நிறுத்தப்பட்டது. %1$d மூலங்கள் நிறுவப்பட்டன. %2$d உங்கள் உள்ளடக்க அமைப்பின் காரணமாகத் தவிர்க்கப்பட்டது.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">தற்போது டிரெண்டிங் %1$s தலைப்புகள் எதுவும் இல்லை.</string>
+    <string name="verse_search_locals_only_tier_hidden">தற்போது உங்கள் உள்ளூர் கோப்புகளில் மட்டுமே தேட முடியும். உங்கள் பிற மூலங்கள் உங்கள் உள்ளடக்க அமைப்பால் மறைக்கப்பட்டுள்ளன.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">உங்கள் உள்ளடக்க அமைப்பு இந்தத் தலைப்பை மறைக்கிறது. இங்கே இதைப் பற்றி மேலும் பார்க்க அதை மாற்றவும்.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">மீட்டமைப்பு முடிவதற்கு முன்பே ரத்து செய்யப்பட்டது.</string>
+    <string name="verse_restore_foreign_running">ஒரு மீட்டமைப்பு ஏற்கனவே நடந்து கொண்டிருக்கிறது. அது முடிந்ததும் இந்தக் கோப்பை மீட்டமைக்கலாம்.</string>
+    <string name="verse_library_tier_hidden_count">%1$d தலைப்புகள் உங்கள் உள்ளடக்க அமைப்பால் மறைக்கப்பட்டுள்ளன</string>
+    <string name="verse_library_tier_hidden_one">1 தலைப்பு உங்கள் உள்ளடக்க அமைப்பால் மறைக்கப்பட்டுள்ளது</string>
+    <string name="verse_library_list_hidden_search">இந்தப் பட்டியலில் பொருத்தங்கள் இல்லை. உங்கள் பொருத்தங்கள் மற்ற பட்டியல்களில் உள்ளன.</string>
+    <string name="verse_library_list_hidden_filter">உங்கள் வகை வடிப்பான் இந்தப் பட்டியலை மறைக்கிறது.</string>
+    <string name="verse_library_search_type_hidden">உங்கள் வகை வடிப்பான் உங்கள் பொருத்தங்களை மறைக்கிறது.</string>
+    <string name="verse_library_see_your_titles">உங்கள் தலைப்புகளைக் காண்க</string>
+    <string name="verse_tier_auth_failed">அது நடக்கவில்லை. உங்கள் உள்ளடக்க அமைப்பு மாறவில்லை.</string>
+    <string name="verse_profile_avatar_too_large">அந்தப் படம் மிகப் பெரியது. சிறியதைத் தேர்ந்தெடுக்கவும்.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s-க்கான கூடுதல் விருப்பங்கள்</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">உங்கள் காட்டப்படும் பட்டியல்களில் பொருத்தங்கள் இல்லை. உங்கள் பொருத்தங்கள் மறைக்கப்பட்ட பட்டியல்களில் உள்ளன.</string>
+    <string name="verse_library_type_hidden_lists">உங்கள் காட்டப்படும் பட்டியல்களில் இந்த வகை தலைப்புகள் இல்லை. உங்களுடையவை மறைக்கப்பட்ட பட்டியல்களில் உள்ளன.</string>
+    <string name="verse_library_titles_hidden_lists">உங்கள் தலைப்புகள் மறைக்கப்பட்ட பட்டியல்களில் உள்ளன.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">மறைக்கப்பட்ட தலைப்பு</string>
+    <string name="verse_list_add_check_failed">இந்த தலைப்பை இப்போது சரிபார்க்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_downloads_delete_still_working">பதிவிறக்கங்கள் இன்னும் நீக்கப்படுகின்றன. இதற்கு சிறிது நேரம் ஆகலாம்.</string>
+    <string name="verse_downloads_deleting_hide">மறை</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">உங்கள் உள்ளூர் கோப்புகளில் \"%1$s\"-க்கான முடிவுகள் இல்லை. மேலும் தேட மூலங்களைச் சேர்க்கவும்.</string>
+    <string name="verse_work_tier_unchecked">இந்தத் தலைப்பை இன்னும் சரிபார்க்க முடியவில்லை, எனவே இப்போதைக்கு அது மறைக்கப்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும், அல்லது அதைப் பார்க்க உங்கள் உள்ளடக்க அமைப்பை மாற்றவும்.</string>
+    <string name="verse_list_add_hidden_by_tier">அந்த தலைப்பு உங்கள் உள்ளடக்க அமைப்பால் மறைக்கப்பட்டுள்ளது, எனவே அது சேர்க்கப்படவில்லை.</string>
+    <string name="verse_download_run_error">ஏதோ தவறு நடந்தது, எனவே பதிவிறக்கம் முன்கூட்டியே நின்றது. %1$d மூலங்கள் நிறுவப்பட்டன. கீழே மீண்டும் முயற்சிக்கவும்.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">தற்போது உங்கள் உள்ளூர் கோப்புகளில் மட்டுமே தேட முடியும். உங்கள் மூலங்கள் அணைக்கப்பட்டுள்ளன.</string>
+    <string name="verse_search_locals_only_language_hidden">தற்போது உங்கள் உள்ளூர் கோப்புகளில் மட்டுமே தேட முடியும். உங்கள் மொழி அமைப்பு உங்கள் மூலங்களை மறைக்கிறது.</string>
+    <string name="verse_work_tier_checking">இந்தத் தலைப்பைச் சரிபார்க்கிறது…</string>
+    <string name="verse_work_tier_unchecked_no_match">இந்தத் தலைப்பை இன்னும் சரிபார்க்க முடியவில்லை, எனவே இப்போதைக்கு அது மறைக்கப்பட்டுள்ளது. சரிபார்க்க சரியான தலைப்பைக் கண்டறியவும், அல்லது அதைப் பார்க்க உங்கள் உள்ளடக்க அமைப்பை மாற்றவும்.</string>
+    <string name="verse_profile_list_more_title_one">மேலும் 1 தலைப்பு</string>
+    <string name="verse_profile_list_more_titles">மேலும் %1$d தலைப்புகள்</string>
+    <string name="verse_language_results_count">மொழிகள்: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">உங்கள் உள்ளடக்க அமைப்பை மீட்டமைக்க முடியவில்லை, எனவே அது இருந்தபடியே இருக்கும். மற்ற அனைத்தும் திரும்பியுள்ளது.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 தலைப்பைச் சரிபார்க்கிறது…</string>
+    <string name="verse_profile_list_checking_count">%1$d தலைப்புகளைச் சரிபார்க்கிறது…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">மதிப்பீடுகளை ஏற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s இல் கண்டறியப்பட்டது — கீழே உள்ள முடிவுகளில் இருந்து திறக்கவும்</string>
 </resources>

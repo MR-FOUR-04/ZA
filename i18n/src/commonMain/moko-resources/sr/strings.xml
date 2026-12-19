@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Име</string>
     <string name="categories">Категорије</string>
@@ -800,21 +800,15 @@
     <string name="action_replace_repo">Zameniti</string>
     <string name="action_replace_repo_title">Otisak prsta za otključavanje već postoji</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Прикажи NSFW аниме изворе</string>
-    <string name="pref_manga_content_tier">Ниво садржаја за мангу</string>
-    <string name="pref_manga_content_tier_safe_only">Само безбедно</string>
-    <string name="pref_manga_content_tier_safe_mixed">Безбедно + мешовито</string>
+    
+    <string name="pref_manga_content_tier">Ниво садржаја</string>
+    <string name="pref_manga_content_tier_safe_only">Сакриј 18+</string>
     <string name="pref_manga_content_tier_all">Све, укључујући NSFW (18+)</string>
     <string name="unified_search_title">Обједињена претрага</string>
     <string name="unified_search_hint">Претражи све своје изворе…</string>
     <string name="unified_search_tab_all">Све</string>
-    <string name="unified_search_tab_arabic">Арапски извори</string>
-    <string name="unified_search_tab_english">Енглески извори</string>
     <string name="unified_search_show_more">Прикажи више</string>
     <string name="unified_search_exact_match">Тачно подударање</string>
-    <string name="unified_search_source_error">Овај извор није могао да се претражи</string>
-    <string name="unified_search_no_sources">Још нема инсталираних извора</string>
     <string name="work_type_anime">Аниме</string>
     <string name="work_type_manga">Манга</string>
     <string name="work_type_manhwa">Манхва</string>
@@ -835,10 +829,7 @@
     <string name="work_relation_summary">Резиме</string>
     <string name="work_relation_other">Повезано</string>
     <string name="verse_profile">Профил</string>
-    <string name="verse_profile_signed_out_title">Ваш Verse профил</string>
-    <string name="verse_profile_signed_out_summary">Пријавите се да бисте синхронизовали своју колекцију и напредак у читању између уређаја, оцењивали дела, правили јавне листе и пратили друге читаоце. Апликација остаје потпуно употребљива и без налога.</string>
     <string name="verse_sign_in_google">Пријава преко Google-а</string>
-    <string name="verse_sign_in_coming_soon">Пријава ускоро стиже</string>
     <string name="verse_sign_out">Одјава</string>
     <string name="verse_delete_account">Обриши налог</string>
     <string name="verse_delete_account_confirm">Обрисати ваш Verse налог и све синхронизоване податке? Ово не може да се поништи. Локална колекција на овом уређају остаје нетакнута.</string>
@@ -851,16 +842,10 @@
     <string name="verse_bio">Биографија</string>
     <string name="verse_edit_profile">Измени профил</string>
     <string name="verse_change_avatar">Промени аватар</string>
-    <string name="verse_privacy_note">Синхронизација чува ставке ваше колекције и напредак у читању и гледању, ваше оцене и листе, као и ваш профил. Док нисте пријављени, ништа се не отпрема. Брисање налога уклања све то са сервера.</string>
-    <string name="verse_stats_works">Дела</string>
-    <string name="verse_stats_completed">Завршено</string>
     <string name="verse_followers">Пратиоци</string>
     <string name="verse_following">Праћења</string>
     <string name="verse_follow">Запрати</string>
     <string name="verse_unfollow">Престани да пратиш</string>
-    <string name="verse_find_people">Пронађи људе</string>
-    <string name="verse_username_search_hint">Претрага по корисничком имену</string>
-    <string name="verse_user_not_found">Корисник није пронађен</string>
     <string name="verse_my_lists">Моје листе</string>
     <string name="verse_no_lists_yet">Још нема листа</string>
     <string name="verse_create_list">Направи листу</string>
@@ -870,8 +855,6 @@
     <string name="verse_add_to_list">Додај на листу</string>
     <string name="verse_added_to_list">Додато на листу</string>
     <string name="verse_ratings">Оцене</string>
-    <string name="verse_rate_this">Оцени ово дело</string>
-    <string name="verse_rating_average">%1$s у просеку од %2$d Verse оцена</string>
     <string name="verse_rating_anilist">Просек на AniList-у: %s</string>
     <string name="verse_reaction_love">Обожавам</string>
     <string name="verse_reaction_like">Свиђа ми се</string>
@@ -885,37 +868,16 @@
     <string name="verse_sync_failed">Синхронизација није успела, покушаће се поново</string>
     <string name="verse_generic_error">Нешто није у реду. Покушајте поново.</string>
     <string name="communityStores.title">Продавнице заједнице</string>
-    <string name="communityStores.settingsSubtitle">Опциона складишта трећих страна која сами укључујете</string>
-    <string name="communityStores.intro">Verse долази само са укљученим безбедним и легалним продавницама. Продавнице заједнице у наставку су складишта трећих страна: ништа се не додаје док не додирнете „Укључи“, а Verse не хостује нити подржава њихов садржај.</string>
     <string name="communityStores.sectionAnime">Аниме</string>
     <string name="communityStores.sectionManga">Манга, манхва и манхуа</string>
-    <string name="communityStores.enableAll">Укључи све</string>
-    <string name="communityStores.enable">Укључи</string>
-    <string name="communityStores.enabled">Укључено</string>
     <string name="communityStores.languages">Језици: %1$s</string>
     <string name="communityStores.arabicVerified">Укључује арапске изворе</string>
     <string name="communityStores.origin">Порекло: %1$s</string>
     <string name="communityStores.fingerprint">Кључ за потписивање: %1$s</string>
-    <string name="communityStores.tierSafe">Безбедно</string>
-    <string name="communityStores.tierMixed">Мешовито</string>
-    <string name="communityStores.tierMixed18">Мешовито +18</string>
     <string name="communityStores.thirdPartyWarning">Складиште треће стране, додато по вашем избору. Verse не хостује нити подржава његов садржај.</string>
     <string name="communityStores.selfHostedNote">Сопствени сервер: повезује се са сервером и колекцијом које сами покрећете. Нема јавног каталога.</string>
     <string name="communityStores.upgradeNote">Ова продавница користи савремени формат продавница. Њени додаци се инсталирају и раде директно.</string>
     <string name="communityStores.openMangaRepos">Отвори продавнице додатака за мангу</string>
-    <string name="communityStores.enableAllDialogTitle">Укључити све продавнице заједнице?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Ово додаје све продавнице заједнице за аниме у наставку као складишта трећих страна, по вашем сопственом избору.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Ово додаје све продавнице заједнице за мангу у наставку као складишта трећих страна, по вашем сопственом избору.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Извори за одрасле (+18) остају скривени док не укључите подешавање за NSFW изворе у подешавањима прегледања.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse није одговоран за садржај, доступност или безбедност трећих страна. Сваку продавницу можете уклонити у било ком тренутку.</string>
-    <string name="communityStores.enableAllConfirm">Укључи све</string>
-    <string name="communityStores.summaryTitle">Продавнице заједнице</string>
-    <string name="communityStores.summarySuccess">%1$s — укључено</string>
-    <string name="communityStores.summaryFailed">%1$s — није могло да се дода</string>
-    <string name="communityStores.errorNetwork">Није могло да се дода: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Није могло да се дода: складиште није могло да се провери.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Није могло да се дода: друго складиште већ користи овај кључ за потписивање.</string>
-    <string name="communityStores.errorNeedsUpgrade">Није могло да се дода: ова продавница није могла да се провери.</string>
     <string name="communityStores.descGeneric">Складиште додатака треће стране.</string>
     <string name="communityStores.descYuzonoAnime">Највећи каталог анимеа, са најбољом покривеношћу арапских извора, као и енглеским и глобалним изворима.</string>
     <string name="communityStores.descSecozzi">Гледајте из сопствене Jellyfin, Stremio или Torbox колекције. Укључено је подразумевано јер пружа само медије које сами хостујете.</string>
@@ -934,91 +896,39 @@
     <string name="verse_update_now">Ажурирај сада</string>
     <string name="verse_update_later">Касније</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">O Verse-u</string>
-    <string name="about_verse_disclaimer">Verse je čitač i plejer za izvore koje sami dodajete. Verse ne hostuje, ne skladišti i ne distribuira nikakve medije — vaša biblioteka, vaši izvori.</string>
     <string name="browse_clear_filters">Obriši filtere</string>
-    <string name="browse_empty_results_hint">Ovde ništa ne odgovara vašim filterima. Obrišite ih ili pretražite sve svoje izvore.</string>
-    <string name="browse_from_source">iz %1$s</string>
     <string name="browse_genre_all">Svi žanrovi</string>
-    <string name="browse_listing_latest">Najnovije</string>
     <string name="browse_listing_popular">Popularno</string>
-    <string name="browse_no_sources_message">Verse čita iz izvora koje dodajete. Dodajte svoj prvi izvor da biste počeli da pregledate.</string>
-    <string name="browse_no_sources_title">Još nema izvora</string>
-    <string name="browse_results_count">%1$s rezultata</string>
-    <string name="browse_search_all_sources">Pretraži sve izvore</string>
-    <string name="browse_source_error_title">Ovaj izvor nije mogao da se učita</string>
     <string name="ext_add_store_and_trust">Dodaj prodavnicu i veruj</string>
     <string name="ext_add_store_named_and_trust">Dodaj %1$s i veruj</string>
     <string name="ext_counts_available">%1$s dostupno</string>
     <string name="ext_counts_hidden_content">%1$s sakriveno filterom sadržaja</string>
     <string name="ext_counts_hidden_language">%1$s sakriveno po jeziku</string>
     <string name="ext_no_stores_message">Još nisu dodate prodavnice ekstenzija, pa nema odakle da se instalira. Dodajte prodavnicu da biste videli ekstenzije.</string>
-    <string name="home_because_section">Zato što ste čitali</string>
-    <string name="home_because_subtitle">Preporuke iz AniList metapodataka, na osnovu vaše biblioteke</string>
     <string name="home_because_title">Zato što ste čitali %1$s</string>
-    <string name="home_browse_all">Pregledaj sve izvore</string>
     <string name="home_continue_title">Nastavi</string>
-    <string name="home_customize">Prilagodi početnu</string>
     <string name="home_empty_add_sources">Dodaj izvore</string>
-    <string name="home_empty_browse">Pregledaj</string>
-    <string name="home_empty_message">Verse ovde prikazuje vašu biblioteku i vaše izvore. Dodajte izvore da biste počeli da čitate i gledate.</string>
     <string name="home_empty_title">Vaš Verse je prazan</string>
     <string name="home_hero_continue">Nastavi</string>
     <string name="home_hero_details">Detalji</string>
-    <string name="home_hero_read">Čitaj</string>
-    <string name="home_new_chapters_subtitle">Iz vaše biblioteke, u poslednjih 7 dana</string>
     <string name="home_new_chapters_title">Nova poglavlja i epizode</string>
     <string name="home_popular_on_source">Popularno na %1$s</string>
-    <string name="home_popular_section">Popularno na vašim izvorima</string>
-    <string name="home_popular_source_note">Uživo sa vašeg izvora — Verse ništa ne hostuje</string>
-    <string name="home_search_hint">Pretraži svoje izvore</string>
-    <string name="home_section_hidden">Sakriveno</string>
-    <string name="home_section_hide">Sakrij</string>
-    <string name="home_section_pin">Zakači na vrh</string>
-    <string name="home_section_pinned">Zakačeno</string>
-    <string name="home_section_visible">Prikazano</string>
     <string name="home_see_all">Vidi sve</string>
-    <string name="home_setup_choose">Izaberi prodavnice</string>
-    <string name="home_setup_enable_anime">Omogući sve anime prodavnice</string>
-    <string name="home_setup_enable_manga">Omogući sve manga prodavnice</string>
-    <string name="home_setup_message">Verse ništa ne hostuje — čita i reprodukuje iz izvora koje dodajete. Omogućite prodavnice zajednice da napunite police ili izaberite svoje.</string>
-    <string name="home_setup_title">Dodajte svoje izvore</string>
-    <string name="home_tier_chip">Sadržaj: %1$s</string>
-    <string name="home_tier_dialog_message">Verse prikazuje samo ekstenzije koje odgovaraju vašem nivou sadržaja. Snižavanje se primenjuje odmah; povećanje traži potvrdu u podešavanjima pregleda.</string>
-    <string name="home_top_ten_title">Top 10 danas</string>
-    <string name="home_trending_source_note">Informacije o trendovima iz AniList metapodataka — dodirnite da ih pronađete u svojim izvorima</string>
     <string name="home_trending_title">U trendu sada</string>
     <string name="label_home">Početna</string>
-    <string name="library_category_empty">U ovoj kategoriji još nema ničega. Dodajte naslove iz pregleda ili sa početne.</string>
-    <string name="library_empty_browse_sources">Dodaj izvore</string>
-    <string name="library_empty_discover">Otkrij</string>
-    <string name="library_empty_message">Naslovi koje sačuvate iz svojih izvora živeće ovde — manga, manhwa i anime zajedno.</string>
-    <string name="library_empty_title">Vaša biblioteka je prazna</string>
     <string name="library_filter_all">Sve</string>
-    <string name="library_progress_count">%1$s od %2$s</string>
-    <string name="library_remove_confirmation">Ukloniti izabrane naslove iz vaše biblioteke? Vaša istorija čitanja ostaje.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Rastuće</string>
     <string name="sort_direction_descending">Opadajuće</string>
     <string name="sources_add_extensions">Dodaj ekstenzije</string>
     <string name="sources_anime_extensions">Anime ekstenzije</string>
-    <string name="sources_anime_stores">Prodavnice anime ekstenzija</string>
-    <string name="sources_community_stores_subtitle">Opcione prodavnice trećih strana koje sami omogućavate</string>
     <string name="sources_disable_source">Onemogući izvor</string>
-    <string name="sources_intro">Verse ništa ne hostuje — sve ovde dolazi iz izvora koje dodajete. Instalirajte ekstenzije, a zatim čitajte i gledajte iz njih u pregledu.</string>
-    <string name="sources_manage_stores_subtitle">Repozitorijumi iz kojih se instaliraju vaše ekstenzije</string>
     <string name="sources_manga_extensions">Ekstenzije za mangu i manhwu</string>
-    <string name="sources_manga_stores">Prodavnice manga ekstenzija</string>
-    <string name="sources_more_subtitle">Vaši izvori, ekstenzije i prodavnice</string>
-    <string name="sources_my_sources">Moji izvori</string>
     <string name="sources_none_installed">Još nisu instalirani izvori. Dodajte ekstenziju u nastavku i njeni izvori će se odmah pojaviti ovde.</string>
     <string name="sources_open_source">Otvori izvor</string>
     <string name="sources_search_hint">Pretraži svoje izvore</string>
-    <string name="sources_stores">Prodavnice</string>
-    <string name="sources_tier_subtitle">Kontroliše koje se ekstenzije prikazuju</string>
-    <string name="sources_title">Izvori i ekstenzije</string>
-    <string name="sources_untrusted_count">%1$s nepouzdanih</string>
     <string name="sources_updates_count">%1$s ažuriranja</string>
     <string name="store_fetch_failed_title">Neke prodavnice nisu mogle da se dostignu</string>
     <string name="store_match_banner_message">Ove ekstenzije potpisuje prodavnica koju još niste dodali. Dodajte prodavnicu i postaće pouzdane.</string>
@@ -1031,6 +941,577 @@
     <string name="updates_filter_yesterday">Juče</string>
     <string name="work_find_in_sources">Pronađi u svojim izvorima</string>
     <string name="work_franchise_order">Redosled gledanja / čitanja</string>
-    <string name="work_metadata_source_note">Detalji i informacije o ilustracijama iz AniList metapodataka. Verse ništa ne hostuje — čitanje i gledanje dešavaju se u vašim izvorima.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Почетна страница није могла да се учита. Проверите везу и покушајте поново.</string>
+    <string name="verse_home_featured_page">Истакнуто %1$d од %2$d</string>
+
+    
+    <string name="verse_discover_title">Откриј</string>
+    <string name="verse_discover_trending">У тренду сада</string>
+    <string name="verse_discover_no_sources">Додајте извор да бисте почели да читате и гледате.</string>
+    <string name="verse_discover_no_results">Ништа не одговара вашим филтерима.</string>
+    <string name="verse_discover_search_prompt">Претражите аниме, мангу и манхву у својим изворима.</string>
+    <string name="verse_discover_no_match">Нема резултата за „%1$s“.</string>
+    <string name="verse_discover_search_no_sources">Прво додајте извор, затим претражите овде.</string>
+    <string name="verse_discover_clear_search">Обриши претрагу</string>
+    <string name="verse_discover_trending_error">У тренду се сада није могло учитати.</string>
+
+    
+    <string name="verse_work_about">О делу</string>
+    <string name="verse_work_read_more">Прочитај више</string>
+    <string name="verse_work_read_less">Прочитај мање</string>
+    <string name="verse_work_no_description">Још увек нема описа.</string>
+    <string name="verse_work_details">Детаљи</string>
+    <string name="verse_work_more">Више</string>
+    <string name="verse_work_load_error">Није могуће учитати додатне детаље о овом наслову.</string>
+    <string name="verse_work_start_reading">Почни да читаш</string>
+    <string name="verse_work_continue_reading">Настави · Поглавље %1$s</string>
+    <string name="verse_work_read_from_start">Читај од почетка</string>
+    <string name="verse_work_start_watching">Почни да гледаш</string>
+    <string name="verse_work_continue_watching">Настави · Епизода %1$s</string>
+    <string name="verse_work_continue_watching_plain">Настави да гледаш</string>
+    <string name="verse_work_watch_from_start">Гледај од почетка</string>
+    <string name="verse_work_tracking">Праћење</string>
+    <string name="verse_work_copy_link">Копирај везу</string>
+    <string name="verse_work_source_settings">Подешавања извора</string>
+    <string name="verse_work_sort_newest">Најновије прво</string>
+    <string name="verse_work_sort_oldest">Најстарије прво</string>
+    <string name="verse_work_no_chapters">Још увек нема поглавља.</string>
+    <string name="verse_work_no_episodes">Још увек нема епизода.</string>
+    <string name="verse_work_no_seasons">Још увек нема сезона.</string>
+    <string name="verse_work_read_state">Прочитано</string>
+    <string name="verse_work_watched_state">Погледано</string>
+    <string name="verse_work_next">Следеће</string>
+    <string name="verse_work_downloaded">Преузето</string>
+    <string name="verse_work_downloading">Преузимање</string>
+    <string name="verse_work_sign_in">Пријава</string>
+    <string name="verse_work_sign_in_prompt">Пријавите се да оцените овај наслов и сачувате га у своје листе.</string>
+    <string name="verse_work_your_rating">Ваша оцена</string>
+    <string name="verse_work_your_reaction">Ваша реакција</string>
+    <string name="verse_work_be_first">Оцените овај наслов први.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d оцена</string>
+    <string name="verse_work_average_rating">Просечна оцена</string>
+    <string name="verse_work_find_hint">Потражите овај наслов у својим изворима.</string>
+    <string name="verse_work_also_known_as">Познато и као</string>
+    <string name="verse_work_format">Формат</string>
+    <string name="verse_work_year">Година</string>
+    <string name="verse_work_next_update">Следеће ажурирање</string>
+    <string name="verse_work_related_on_source">Повезано у овом извору</string>
+    <string name="verse_work_type">Тип</string>
+    <string name="verse_work_source">Извор</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">На овој листи још нема ничега.</string>
+    <string name="verse_library_category_main">Главна</string>
+    <string name="verse_library_clear_search">Обриши претрагу</string>
+    <string name="verse_library_discover_titles">Откриј наслове</string>
+    <string name="verse_library_done">Готово</string>
+    <string name="verse_library_empty_sentence">Наслови које сачувате живеће овде.</string>
+    <string name="verse_library_more_options">Још опција</string>
+    <string name="verse_library_no_results_sentence">Ништа не одговара вашој претрази.</string>
+    <string name="verse_library_random_title">Отвори насумични наслов</string>
+    <string name="verse_library_remove">Уклони</string>
+    <string name="verse_library_search_hint">Претражи своју библиотеку</string>
+    <string name="verse_library_selected_count">Изабрано: %1$s</string>
+    <string name="verse_profile_about_anilist_credit">Детаљи о насловима и подаци о илустрацијама долазе са AniList-а.</string>
+    <string name="verse_profile_account">Налог</string>
+    <string name="verse_profile_following_empty">Када запратите читаоце, појавиће се овде.</string>
+    <string name="verse_profile_following_title">Људи које пратите</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Ваши подаци</string>
+    <string name="verse_profile_group_your_app">Ваша апликација</string>
+    <string name="verse_profile_no_followers_sentence">Још нема пратилаца.</string>
+    <string name="verse_profile_no_following_sentence">Још никога не пратите.</string>
+    <string name="verse_profile_no_lists_sentence">Још немате листе.</string>
+    <string name="verse_profile_replay_tour">Понови обилазак</string>
+    <string name="verse_profile_retry">Покушај поново</string>
+    <string name="verse_profile_sign_in_sentence">Пријавите се да синхронизујете библиотеку и пратите читаоце.</string>
+    <string name="verse_profile_sources">Извори</string>
+    <string name="verse_profile_stats_chapters">Прочитана поглавља</string>
+    <string name="verse_profile_stats_episodes">Погледане епизоде</string>
+    <string name="verse_profile_stats_titles">Праћени наслови</string>
+    <string name="verse_profile_updates">Ажурирања</string>
+    <string name="verse_profile_user_not_found_sentence">Нисмо могли да пронађемо овог читаоца.</string>
+    <string name="verse_profile_group_help">Помоћ и о апликацији</string>
+    <string name="verse_profile_advanced">Напредно</string>
+    <string name="verse_profile_advanced_subtitle">Читач, плејер и још</string>
+    <string name="verse_profile_content_tier_message">Скривање 18+ скрива наслове 18+ и изворе за одрасле. Мешовити извори остају видљиви. Приказ свега тражи потврду на вашем уређају.</string>
+
+    
+    <string name="verse_first_run_title">Izaberite jezik</string>
+    <string name="verse_first_run_subtitle">Možete ga kasnije promeniti u Podešavanjima.</string>
+    <string name="verse_first_run_continue">Nastavi</string>
+    <string name="verse_tour_home">Ovo je vaša početna stranica. Ovde se pojavljuju novi i popularni naslovi.</string>
+    <string name="verse_tour_browse">Ovde pronađite anime, mangu i manhwu.</string>
+    <string name="verse_tour_library">Sve što pratite nalazi se ovde.</string>
+    <string name="verse_tour_done_title">Spremni ste!</string>
+    <string name="verse_tour_done">Uživajte u Verse-u. Počnite preuzimanjem izvora.</string>
+    <string name="verse_tour_next">Dalje</string>
+    <string name="verse_tour_skip">Preskoči obilazak</string>
+    <string name="verse_tour_finish">Nabavi izvore</string>
+    <string name="verse_download_all_sources">Preuzmi sve izvore</string>
+    <string name="verse_download_all_subtitle">Додаје изворе једним додиром. Можете изабрати и своје испод.</string>
+    <string name="verse_downloading_sources">Preuzimanje izvora…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Gotovo. Instalirano izvora: %1$d.</string>
+    <string name="verse_download_done_failures">Инсталирано: %1$d, није успело: %2$d. Покушајте поново испод.</string>
+    <string name="verse_source_install">Instaliraj</string>
+    <string name="verse_source_installing">Instaliranje…</string>
+    <string name="verse_source_installed">Instalirano</string>
+    <string name="verse_details">Detalji</string>
+    <string name="verse_hide_details">Sakrij detalje</string>
+    <string name="verse_stores_intro_short">Izaberite prodavnicu da biste dodali njene izvore.</string>
+    <string name="verse_store_short_yuzono">Anime na arapskom, engleskom i drugim jezicima</string>
+    <string name="verse_store_short_secozzi">Vaša sopstvena biblioteka Jellyfin ili Stremio</string>
+    <string name="verse_store_short_salmanbappi">Izvori animea na mnogim jezicima</string>
+    <string name="verse_store_short_project_nox">Još izvora animea</string>
+    <string name="verse_store_short_amrkmn">Резервна копија Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Манга и манхва на многим језицима</string>
+    <string name="verse_store_short_bilalmesk">Manga i manhwa na arapskom i engleskom</string>
+    <string name="verse_store_short_kavita">Vaš sopstveni server Kavita</string>
+    <string name="verse_store_short_mhrepo">Izvori mange na mnogim jezicima</string>
+    <string name="verse_store_short_nyora">Još izvora mange</string>
+    <string name="verse_store_short_generic">Izvori za vašu biblioteku</string>
+    <string name="verse_sources_all_installed">Svi izvori su instalirani.</string>
+    <string name="verse_store_install_failed">Instaliranje nije uspelo. Dodirnite da biste pokušali ponovo.</string>
+    <string name="verse_sources_title">Извори</string>
+    <string name="verse_sources_preparing">Припрема…</string>
+    <string name="verse_sources_choose_extensions">Изаберите проширења</string>
+    <string name="verse_sources_installed_count">Инсталирано %1$d од %2$d</string>
+    <string name="verse_sources_load_failed">Извори нису могли да се учитају. Проверите везу и покушајте поново.</string>
+    <string name="verse_tour_start_reading">Почни да читаш</string>
+    <string name="verse_tour_step_progress">%1$d од %2$d</string>
+    <string name="verse_guide_title">Почетак</string>
+    <string name="verse_guide_subtitle">Неколико опционих корака. Све можете касније променити у Подешавањима.</string>
+
+    
+    <string name="verse_home_empty_message">Додајте извор и ваше приче ће се појавити овде.</string>
+    <string name="verse_home_progress_chapters">%1$s од %2$s поглавља</string>
+    <string name="verse_home_progress_episodes">%1$s од %2$s епизода</string>
+    <string name="verse_discover_sources">Извори</string>
+    <string name="verse_discover_no_genre_in_source">У %2$s још нема наслова %1$s.</string>
+    <string name="verse_discover_section_empty">Овде још нема ничега.</string>
+    <string name="verse_discover_nothing_loaded">Тренутно се ништа није могло учитати.</string>
+    <string name="verse_discover_offline_banner">Ништа се није учитало. Проверите везу и покушајте поново.</string>
+    <string name="verse_discover_see_all_trending">Прикажи све трендове</string>
+    <string name="verse_discover_show_less">Прикажи мање</string>
+    <string name="verse_discover_more_sources">Више извора</string>
+    <string name="verse_discover_sources_off">Ваши извори су искључени. Укључите један да овде видите његове наслове.</string>
+    <string name="verse_discover_open_sources">Отвори изворе</string>
+    <string name="verse_discover_source_load_error">%1$s се тренутно није могао учитати.</string>
+    <string name="verse_discover_search_unreachable">Претрага није могла да дође до ваших извора.</string>
+    <string name="verse_discover_search_empty_sources">Нема резултата у %1$d других извора.</string>
+    <string name="verse_discover_found_in">Пронађено у %1$s — отварање…</string>
+    <string name="verse_discover_popular_searches">Популарне претраге</string>
+    <string name="verse_discover_catalogue_error">Овај извор се тренутно није могао учитати.</string>
+    <string name="verse_discover_catalogue_empty">Овде још нема ничега.</string>
+    <string name="verse_discover_in_library">У библиотеци</string>
+    <string name="verse_discover_search_sources_off">Ваши извори су искључени. Укључите један, па претражите овде.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Набавите своје изворе</string>
+    <string name="verse_download_all_subtitle_count">Додаје %1$d извора из %2$d продавница. Испод можете изабрати и своје.</string>
+    <string name="verse_sources_adding_stores">Додавање продавница… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Ништа овде не одговара вашем подешавању садржаја.</string>
+    <string name="verse_store_change_content_setting">Промени подешавање садржаја</string>
+    <string name="verse_store_load_failed">Ову продавницу није могуће учитати.</string>
+    <string name="verse_store_loading">Учитавање извора…</string>
+    <string name="verse_store_set_up">Подеси</string>
+    <string name="verse_store_self_hosted_hint">Отворите то из Ваших извора изнад да бисте унели адресу свог сервера.</string>
+    <string name="verse_stores_self_hosted_title">Ваш сопствени сервер</string>
+    <string name="verse_stores_self_hosted_intro">Ови се повезују са сервером који сами одржавате. Нису део опције Преузми све.</string>
+    <string name="verse_store_backup_copy">Резервна копија</string>
+    <string name="verse_tier_safe">Безбедно</string>
+    <string name="verse_tier_mixed">Мешовито</string>
+    <string name="verse_tier_some_18plus">Неки 18+</string>
+    <string name="verse_store_error_plain">Није могуће доћи до ове продавнице. Проверите везу и покушајте поново.</string>
+    <string name="verse_store_error_detail">Детаљи грешке: %1$s</string>
+    <string name="verse_sources_no_search_results">Ниједан извор не одговара „%1$s“.</string>
+    <string name="verse_sources_clear_search">Обриши претрагу</string>
+    <string name="verse_sources_untrusted_plain">%1$d чека ваше одобрење</string>
+
+    
+    <string name="verse_work_clear_filters">Обриши филтере</string>
+    <string name="verse_work_continue_reading_plain">Настави читање</string>
+    <string name="verse_work_continue_season">Настави · Сезона %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Ваши филтери сакривају сва поглавља.</string>
+    <string name="verse_work_filtered_empty_episodes">Ваши филтери сакривају све епизоде.</string>
+    <string name="verse_work_filtered_empty_seasons">Ваши филтери сакривају све сезоне.</string>
+    <string name="verse_work_find_other_sources">Пронађи у другим изворима</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Лаки роман</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Филм</string>
+    <string name="verse_work_format_music">Музика</string>
+    <string name="verse_work_format_novel">Роман</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Једна прича</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Специјал</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Кратак TV</string>
+    <string name="verse_work_list_failed">Ово није додато на листу. Покушајте поново.</string>
+    <string name="verse_work_list_visibility">Ко може да види ову листу?</string>
+    <string name="verse_work_migrate_plain">Премести у други извор</string>
+    <string name="verse_work_missing_items">%1$d бројева недостаје на овој листи.</string>
+    <string name="verse_work_open_anilist">Отвори на AniList</string>
+    <string name="verse_work_open_season">Отвори сезону %1$s</string>
+    <string name="verse_work_open_source_page">Отвори страницу извора</string>
+    <string name="verse_work_rating_failed">Ваша оцена није сачувана. Покушајте поново.</string>
+    <string name="verse_work_ratings_count">%1$d оцена</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Уклони из библиотеке</string>
+    <string name="verse_work_role_background">Позадинска</string>
+    <string name="verse_work_role_main">Главна</string>
+    <string name="verse_work_role_supporting">Споредна</string>
+    <string name="verse_work_select_hint">Дуго притисните ставку да је изаберете.</string>
+    <string name="verse_work_showing_of">Приказано %1$d од %2$d</string>
+    <string name="verse_work_sort_alpha">Абецедно</string>
+    <string name="verse_work_sort_az">Од A до Z</string>
+    <string name="verse_work_sort_date">По датуму</string>
+    <string name="verse_work_sort_number">По броју</string>
+    <string name="verse_work_sort_source">Редослед извора</string>
+    <string name="verse_work_sort_za">Од Z до A</string>
+    <string name="verse_work_update_interval_plain">Интервал провере ажурирања</string>
+    <string name="verse_work_verse_average">Просек Verse</string>
+    <string name="verse_work_view_cover">Прикажи корицу</string>
+    <string name="verse_work_you_are_here">Овде сте</string>
+    <string name="verse_library_action_move">Премести</string>
+    <string name="verse_library_action_read">Прочитано</string>
+    <string name="verse_library_action_unread">Непрочитано</string>
+    <string name="verse_library_continue">Настави</string>
+    <string name="verse_library_error_sentence">Нешто није у реду при учитавању ваше библиотеке.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Уклонити %1$s наслова из ваше библиотеке? Ваша историја читања остаје.</string>
+    <string name="verse_library_remove_confirm_one">Уклонити 1 наслов из ваше библиотеке? Ваша историја читања остаје.</string>
+    <string name="verse_library_retry">Покушај поново</string>
+    <string name="verse_library_select_titles">Изабери наслове</string>
+    <string name="verse_library_show_all">Прикажи све</string>
+    <string name="verse_library_type_empty_sentence">Још нема наслова овог типа.</string>
+    <string name="verse_profile_advanced_title">Напредна подешавања</string>
+    <string name="verse_profile_back">Назад</string>
+    <string name="verse_profile_backup_storage">Резервна копија и складиште</string>
+    <string name="verse_profile_copy_debug">Копирај информације за отклањање грешака</string>
+    <string name="verse_profile_creating_list">Прављење листе…</string>
+    <string name="verse_profile_deleting_account">Брисање налога…</string>
+    <string name="verse_profile_downloads_subtitle">Сачувана поглавља и епизоде</string>
+    <string name="verse_profile_follow_failed">Праћење није ажурирано. Покушајте поново.</string>
+    <string name="verse_profile_go_to_sign_in">Иди на пријаву</string>
+    <string name="verse_profile_list_empty_sentence">Ова листа је празна.</string>
+    <string name="verse_profile_list_error_sentence">Нешто није у реду при учитавању ове листе.</string>
+    <string name="verse_profile_load_error_sentence">Нешто није у реду при учитавању овог читаоца.</string>
+    <string name="verse_profile_not_synced_yet">Још није синхронизовано</string>
+    <string name="verse_profile_open_profile">Отвори профил</string>
+    <string name="verse_profile_open_reader">Отвори читаоца по корисничком имену</string>
+    <string name="verse_profile_saving">Чување…</string>
+    <string name="verse_profile_sign_out_confirm">Одјавити се из Verse? Ваша библиотека на овом уређају остаје.</string>
+    <string name="verse_profile_signing_in">Пријава…</string>
+    <string name="verse_profile_unnamed_reader">Читалац Verse</string>
+    <string name="verse_profile_uploading_avatar">Отпремање фотографије…</string>
+
+    
+    <string name="verse_tier_lock_needed">Прво подесите закључавање екрана уређаја да бисте повећали ниво садржаја.</string>
+
+    
+    <string name="verse_home_hero_view">Погледај</string>
+    <string name="verse_home_top_ten_trending">Топ 10 у тренду</string>
+    <string name="verse_home_search_hint">Тражи приче</string>
+    <string name="verse_home_offline_note">Нисте на мрежи. Приказује се ваша библиотека.</string>
+
+    
+    <string name="verse_discover_filters">Филтери</string>
+    <string name="verse_discover_more_genres">Још жанрова</string>
+    <string name="verse_discover_genres">Жанрови</string>
+    <string name="verse_discover_website">Веб-сајт</string>
+    <string name="verse_discover_languages">Језици</string>
+    <string name="verse_discover_search_partial">Неке изворе није било могуће достићи. Приказујемо оне који су одговорили.</string>
+    <string name="verse_discover_search_partial_empty">Неке изворе није било могуће достићи, а остали нису пронашли ништа за \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Ваши извори</string>
+    <string name="verse_sources_see_stores">Погледајте продавнице испод</string>
+    <string name="verse_sources_setup_needed">Ваша поставка садржаја скрива све изворе. Промените је да бисте добили изворе.</string>
+    <string name="verse_download_stopped">Заустављено. Инсталирано извора: %1$d.</string>
+    <string name="verse_source_queued">У реду</string>
+    <string name="verse_source_hidden_by_tier">Инсталирано — сакривено вашом поставком садржаја</string>
+    <string name="verse_language_no_match">Ниједан језик не одговара „%1$s“.</string>
+    <string name="verse_tour_sources_hint">Ово дугме доноси ваше изворе. После обиласка додирните га — или изаберите своје испод.</string>
+    <string name="verse_store_search_hint">Претражи проширења</string>
+    <string name="verse_store_no_extension_match">Ниједно проширење не одговара „%1$s“.</string>
+
+    
+    <string name="verse_theme_sentence">Изаберите како ће Verse изгледати. Мења се одмах.</string>
+    <string name="verse_theme_system_subtitle">Прати телефон</string>
+    <string name="verse_theme_light_subtitle">Светла позадина</string>
+    <string name="verse_theme_dark_subtitle">Тамноплава позадина</string>
+    <string name="verse_downloads_used">заузимају преузимања</string>
+    <string name="verse_downloads_see_titles">Прикажи преузете наслове</string>
+    <string name="verse_downloads_wifi_only">Преузимај само преко Wi-Fi-ја</string>
+    <string name="verse_downloads_wifi_only_subtitle">Штеди мобилне податке</string>
+    <string name="verse_downloads_location">Локација преузимања</string>
+    <string name="verse_downloads_delete_all">Обриши сва преузимања</string>
+    <string name="verse_downloads_delete_all_subtitle">Ослободи простор на овом телефону</string>
+    <string name="verse_downloads_delete_confirm">Сва преузета поглавља и епизоде биће обрисани. Ваша библиотека остаје.</string>
+    <string name="verse_downloads_deleted">Преузимања обрисана</string>
+    <string name="verse_downloads_delete_failed">Преузимања се нису могла обрисати. Покушајте поново.</string>
+    <string name="verse_downloads_deleting">Брисање преузимања…</string>
+    <string name="verse_copied">Копирано</string>
+    <string name="verse_language_search_hint">Претражи језике</string>
+    <string name="verse_language_clear_search">Обриши претрагу</string>
+    <string name="verse_language_no_results">Ниједан језик не одговара претрази.</string>
+    <string name="verse_library_filter">Филтер</string>
+    <string name="verse_library_select">Изабери</string>
+    <string name="verse_library_selected_hidden">%1$s изабрано и скривено филтером</string>
+    <string name="verse_library_undo">Поништи</string>
+    <string name="verse_library_action_failed">Није успело. Покушајте поново.</string>
+    <string name="verse_library_category_gone">Тај списак више није доступан.</string>
+    <string name="verse_library_identifying">Препознавање…</string>
+    <string name="verse_library_identify_failed">Неки наслови се нису могли препознати.</string>
+    <string name="verse_library_lists_title">Спискови</string>
+    <string name="verse_library_lists_showing">Приказано %1$s од %2$s спискова</string>
+    <string name="verse_library_list_hidden">Скривено</string>
+    <string name="verse_library_list_show">Прикажи</string>
+    <string name="verse_library_new_list_hint">Назив новог списка</string>
+    <string name="verse_library_create_list">Направи</string>
+    <string name="verse_library_unread_count">%1$s непрочитано</string>
+    <string name="verse_list_add_titles">Додај наслове</string>
+    <string name="verse_list_add_failed">Наслов се није могао додати. Покушајте поново.</string>
+    <string name="verse_list_not_found">Овај списак више није доступан.</string>
+    <string name="verse_list_no_candidates">Наслови које сачувате у библиотеку појавиће се овде.</string>
+    <string name="verse_list_already_added">Већ је на овом списку</string>
+    <string name="verse_profile_last_synced">Последња синхронизација: %1$s</string>
+    <string name="verse_username_label">Корисничко име</string>
+    <string name="verse_advanced_appearance_subtitle">Све теме боја и опције приказа</string>
+    <string name="verse_advanced_downloads_subtitle">Брзина, формати и аутоматска преузимања</string>
+    <string name="verse_advanced_library_subtitle">Сортирање, категорије и ажурирања</string>
+    <string name="verse_advanced_reader_subtitle">Странице, смер и удобност читања</string>
+    <string name="verse_advanced_player_subtitle">Репродукција, титлови и гестови</string>
+    <string name="verse_advanced_tracking_subtitle">Повежите услуге праћења</string>
+    <string name="verse_advanced_browse_subtitle">Понашање извора и проширења</string>
+    <string name="verse_advanced_security_subtitle">Закључајте апликацију и заштитите приступ</string>
+    <string name="verse_advanced_advanced_subtitle">Техничке опције за стручњаке</string>
+
+    
+    <string name="verse_work_airing_in">Емитује се за %1$s</string>
+    <string name="verse_work_chapter_fallback">Поглавље</string>
+    <string name="verse_work_delete_chapters_count">Обрисати %1$d поглавља?</string>
+    <string name="verse_work_delete_episodes_count">Обрисати %1$d епизода?</string>
+    <string name="verse_work_episode_fallback">Епизода</string>
+    <string name="verse_work_filter_any">Све</string>
+    <string name="verse_work_filter_exclude">Искључи</string>
+    <string name="verse_work_filter_include">Укључи</string>
+    <string name="verse_work_no_extra_info">Нема додатних информација о овом делу.</string>
+    <string name="verse_work_ratings_unavailable">Оцене нису доступне за овај наслов.</string>
+    <string name="verse_work_scanlator_hidden">Скривено</string>
+    <string name="verse_work_scanlator_hidden_chapters">Ваш филтер сканлатора скрива сва поглавља.</string>
+    <string name="verse_work_scanlator_shown">Приказано</string>
+    <string name="verse_work_selected_count">Изабрано: %1$d</string>
+    <string name="verse_work_show_badges">Прикажи значке</string>
+    <string name="verse_work_show_titles">Прикажи наслове</string>
+    <string name="verse_work_tap_again_remove">Додирните своју оцену поново да је уклоните.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 извор је сакривен вашим подешавањем садржаја</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d извора је сакривено вашим подешавањем садржаја</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Прикажи све</string>
+    <string name="verse_work_scanlator_hide_all">Сакриј све</string>
+
+    
+    <string name="verse_genre_dementia">Деменција</string>
+    <string name="verse_genre_demons">Демони</string>
+    <string name="verse_genre_game">Игра</string>
+    <string name="verse_genre_harem">Харем</string>
+    <string name="verse_genre_historical">Историјски</string>
+    <string name="verse_genre_isekai">Исекай</string>
+    <string name="verse_genre_josei">Џосеи</string>
+    <string name="verse_genre_magic">Магија</string>
+    <string name="verse_genre_martial_arts">Боралачке вештине</string>
+    <string name="verse_genre_military">Војни</string>
+    <string name="verse_genre_parody">Пародија</string>
+    <string name="verse_genre_police">Полиција</string>
+    <string name="verse_genre_samurai">Самурај</string>
+    <string name="verse_genre_school_life">Школски живот</string>
+    <string name="verse_genre_seinen">Сеинен</string>
+    <string name="verse_genre_shoujo">Шоџо</string>
+    <string name="verse_genre_shounen">Шонен</string>
+    <string name="verse_genre_space">Свемир</string>
+    <string name="verse_genre_super_power">Супермоћ</string>
+    <string name="verse_genre_vampire">Вампир</string>
+    <string name="verse_search_genre_by_name">Претрага по имену</string>
+    <string name="verse_search_genre_chip">Жанр: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Сачувајте копију своје библиотеке и подешавања или вратите једну.</string>
+    <string name="verse_backup_now">Направи резервну копију сада</string>
+    <string name="verse_backup_started">Резервно копирање је почело</string>
+    <string name="verse_backup_last">Последња резервна копија: %1$s</string>
+    <string name="verse_backup_never">На овом телефону још нема резервне копије.</string>
+    <string name="verse_advanced_data_subtitle">Распоред резервних копија, кеш и извоз библиотеке</string>
+    <string name="verse_downloads_delete_partial">Нека преузимања није било могуће обрисати. %1$s је и даље на вашем телефону.</string>
+    <string name="verse_downloads_location_app_folder">Фасцикла апликације Verse</string>
+    <string name="verse_library_identify_failed_soft">Није могуће препознати — додирните за поновни покушај</string>
+    <string name="verse_profile_sign_in_unavailable">Пријава још није доступна у овој верзији. Све остало ради без налога.</string>
+    <string name="verse_theme_colors_on">Боје Verse су укључене</string>
+    <string name="verse_theme_colors_off">Укључене су друге боје. Изаберите Светла, Тамна или Систем да бисте користили боје Verse.</string>
+    <string name="verse_list_candidates_loading">Учитавање ваших наслова…</string>
+    <string name="verse_list_candidates_failed">Ваши наслови нису могли да се учитају.</string>
+
+    
+    <string name="verse_sources_all_off">Ваши извори су искључени. Можете их поново укључити у Extensions.</string>
+    <string name="verse_sources_manage_extensions">Управљање Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Пронађи овај наслов</string>
+    <string name="verse_manual_match_explain">Нисмо могли аутоматски да упаримо овај наслов. Изабери прави:</string>
+    <string name="verse_manual_match_none">Ниједан од ових</string>
+    <string name="verse_manual_match_no_results">Нисмо пронашли ништа за овај наслов.</string>
+    <string name="verse_manual_match_failed">Није могуће учитати подударања. Провери везу и покушај поново.</string>
+    <string name="verse_manual_match_searching">Претраживање…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Унесите наслов на енглеском или ромађију</string>
+    <string name="verse_manual_match_search_action">Претрага</string>
+
+    
+    <string name="verse_restore_sentence">Ово враћа вашу библиотеку, листе и подешавања из резервне датотеке коју сте изабрали. Оно што је сада на овом телефону биће замењено садржајем датотеке.</string>
+    <string name="verse_restore_chosen_file">Датотека коју сте изабрали: %1$s</string>
+    <string name="verse_restore_unnamed_file">Резервна датотека</string>
+    <string name="verse_restore_checking">Провера ове датотеке…</string>
+    <string name="verse_restore_working">Враћање ваше резервне копије… Ово може потрајати. Можете напустити овај екран — Verse ће вас обавестити када заврши.</string>
+    <string name="verse_restore_done">Ваша библиотека се вратила. Подешавања одговарају датотеци, осим вашег подешавања садржаја, које враћање никада не подиже.</string>
+    <string name="verse_restore_failed">Враћање није завршено. Проверите своју библиотеку и покушајте поново — или изаберите другу резервну датотеку.</string>
+    <string name="verse_restore_invalid_file">Ова датотека није могла да се прочита као Verse резервна копија. Изаберите резервну датотеку коју је направио Verse и покушајте поново.</string>
+    <string name="verse_restore_missing_note">Неким стварима у овој резервној копији потребни су извори или налози који још нису спремни на овом телефону. Ипак можете да вратите; ти делови се можда неће отворити док их не додате.</string>
+    <string name="verse_restore_pick_other">Изаберите другу датотеку</string>
+    <string name="verse_downloads_location_loading">Провера…</string>
+    <string name="verse_library_list_will_show">Приказаће се када додирнете Готово</string>
+    <string name="verse_library_list_keep_hidden">Задржи сакривено</string>
+    <string name="verse_library_removed_count">Уклоњено наслова из ваше библиотеке: %1$d</string>
+
+    
+    <string name="verse_genre_yaoi">Јаои</string>
+    <string name="verse_genre_yuri">Јури</string>
+    <string name="verse_genre_shounen_ai">Шонен аи</string>
+    <string name="verse_genre_shoujo_ai">Шоџо аи</string>
+    <string name="verse_search_clear_genre">Обриши жанр</string>
+    <string name="verse_discover_sources_tier_hidden">Ваше подешавање садржаја скрива ваше изворе. Промените га да бисте их видели овде.</string>
+    <string name="verse_discover_change_content_setting">Промени подешавање садржаја</string>
+    <string name="verse_discover_sources_language_hidden">Ваше подешавање језика скрива ваше изворе. Укључите језик у Изворима да бисте их видели овде.</string>
+
+    
+    <string name="verse_restore_waiting">Друго враћање се прво завршава. Ваше ће почети само. Можете напустити овај екран — Verse ће га покренути за вас.</string>
+    <string name="verse_restore_background">Враћање и даље траје у позадини. Можете отићи — ваша библиотека ће се ажурирати када се заврши.</string>
+    <string name="verse_library_selected_list_a11y">Листа %1$s је изабрана. Додирните да прикажете главну листу.</string>
+    <string name="verse_library_titles_in_list">%1$s наслова на овој листи</string>
+    <string name="verse_library_titles_in_list_one">1 наслов на овој листи</string>
+    <string name="verse_library_titles_all_lists">%1$s наслова на свим листама</string>
+    <string name="verse_library_titles_all_lists_one">1 наслов на свим листама</string>
+
+    
+    <string name="verse_home_badge_unread">Непрочитана поглавља и епизоде на изворима које можете да видите: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Чување…</string>
+    <string name="verse_manual_match_confirm_failed">Ово подударање није могуће сачувати. Проверите везу и покушајте поново.</string>
+
+    
+    <string name="verse_download_nothing_new">Нема ничег новог за преузимање.</string>
+    <string name="verse_sources_extensions_off">Ваши инсталирани извори су искључени. Укључите их поново у Extensions.</string>
+    <string name="verse_sources_only_local">За сада само ваше локалне датотеке.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Ваша поставка садржаја скрива овај извор. Промените је да бисте овде видели његове наслове.</string>
+    <string name="verse_discover_trending_tier_hidden">Ваша поставка садржаја скрива популарне наслове. Промените је да бисте их овде видели.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Gotovo. Instalirano izvora: %1$d. %2$d прескочено због вашег подешавања садржаја.</string>
+    <string name="verse_download_done_skipped_failures">%2$d прескочено због вашег подешавања садржаја. Инсталирано: %1$d, није успело: %3$d. Покушајте поново испод.</string>
+    <string name="verse_download_stopped_skipped">Заустављено. Инсталирано извора: %1$d. %2$d прескочено због вашег подешавања садржаја.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Тренутно нема популарних наслова %1$s.</string>
+    <string name="verse_search_locals_only_tier_hidden">Тренутно се може претраживати само у вашим локалним датотекама. Остали извори су скривени вашим подешавањем садржаја.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Ваша поставка садржаја крије овај наслов. Промените је да овде видите више о њему.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Враћање је отказано пре него што је завршено.</string>
+    <string name="verse_restore_foreign_running">Враћање је већ у току. Када се заврши, можете вратити ову датотеку.</string>
+    <string name="verse_library_tier_hidden_count">%1$d наслова је сакривено вашим подешавањем садржаја</string>
+    <string name="verse_library_tier_hidden_one">1 наслов је сакривен вашим подешавањем садржаја</string>
+    <string name="verse_library_list_hidden_search">Нема подударања на овој листи. Ваша подударања су на другим листама.</string>
+    <string name="verse_library_list_hidden_filter">Ваш филтер типа сакрива ову листу.</string>
+    <string name="verse_library_search_type_hidden">Ваш филтер типа сакрива ваша подударања.</string>
+    <string name="verse_library_see_your_titles">Погледајте своје наслове</string>
+    <string name="verse_tier_auth_failed">То није успело. Ваше подешавање садржаја није промењено.</string>
+    <string name="verse_profile_avatar_too_large">Та слика је превелика. Изаберите мању.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Више опција за %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Нема подударања на вашим приказаним листама. Ваша подударања су на скривеним листама.</string>
+    <string name="verse_library_type_hidden_lists">Нема наслова ове врсте на вашим приказаним листама. Ваши су на скривеним листама.</string>
+    <string name="verse_library_titles_hidden_lists">Ваши наслови су на скривеним листама.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Скривени наслов</string>
+    <string name="verse_list_add_check_failed">Овај наслов тренутно није могуће проверити. Покушајте поново за тренутак.</string>
+    <string name="verse_downloads_delete_still_working">Преузимања се и даље бришу. Ово може потрајати.</string>
+    <string name="verse_downloads_deleting_hide">Сакриј</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Нема резултата за „%1$s“ у вашим локалним датотекама. Додајте изворе да бисте претражили више.</string>
+    <string name="verse_work_tier_unchecked">Овај наслов још није проверен, па за сада остаје скривен. Покушајте поново или промените подешавање садржаја да бисте га видели.</string>
+    <string name="verse_list_add_hidden_by_tier">Тај наслов је скривен вашом поставком садржаја, па није додат.</string>
+    <string name="verse_download_run_error">Нешто није у реду, па се преузимање зауставило раније. Инсталирани извори: %1$d. Покушајте поново испод.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Тренутно се може претраживати само у вашим локалним датотекама. Ваши извори су искључени.</string>
+    <string name="verse_search_locals_only_language_hidden">Тренутно се може претраживати само у вашим локалним датотекама. Ваше подешавање језика скрива ваше изворе.</string>
+    <string name="verse_work_tier_checking">Проверавамо овај наслов…</string>
+    <string name="verse_work_tier_unchecked_no_match">Овај наслов још није проверен, па за сада остаје скривен. Пронађите прави наслов да бисте га проверили или промените подешавање садржаја да бисте га видели.</string>
+    <string name="verse_profile_list_more_title_one">још 1 наслов</string>
+    <string name="verse_profile_list_more_titles">још %1$d наслова</string>
+    <string name="verse_language_results_count">Језици: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Ваше подешавање садржаја није могло да се врати, па остаје како је било. Све остало се вратило.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Провера 1 наслова…</string>
+    <string name="verse_profile_list_checking_count">Провера %1$d наслова…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Оцене нису могле да се учитају. Проверите везу и покушајте поново.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Пронађено у %1$s — отворите га из резултата у наставку</string>
 </resources>
