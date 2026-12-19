@@ -3,7 +3,7 @@
 # AGP 8.5.2-9.3.1). Kotlin 2.5.0 lands with AGP 9.4.1 (Wave 2): AGP 8.13.2's
 # bundled R8 8.13.19 supports Kotlin 2.3 metadata per Google's R8 table, and
 # Kotlin 2.4+ requires R8 9.1.29+ (Wave 0 R8 override). Verified 2026-12-19.
-kotlin_version = "2.4.21"
+kotlin_version = "2.4.0"
 serialization_version = "1.13.0"
 xml_serialization_version = "0.90.3"
 coroutines_version = "1.10.2"
