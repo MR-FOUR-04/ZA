@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreTime
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -34,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.ui.player.PlayerViewModel.VideoTrack
 import kotlinx.collections.immutable.ImmutableList
 import tachiyomi.i18n.aniyomi.AYMR
@@ -57,7 +59,9 @@ fun AudioTracksSheet(
             TrackSheetTitle(
                 title = stringResource(AYMR.strings.pref_player_audio),
                 actions = {
-                    TextButton(onClick = onOpenDelayPanel) {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = onOpenDelayPanel) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),

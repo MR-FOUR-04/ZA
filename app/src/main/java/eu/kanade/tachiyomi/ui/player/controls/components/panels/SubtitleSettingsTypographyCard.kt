@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.FormatClear
 import androidx.compose.material.icons.filled.FormatColorText
 import androidx.compose.material.icons.filled.FormatItalic
 import androidx.compose.material.icons.filled.FormatSize
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -62,6 +63,7 @@ import eu.kanade.presentation.components.DropdownMenu
 import eu.kanade.presentation.player.components.ExpandableCard
 import eu.kanade.presentation.player.components.ExposedTextDropDownMenu
 import eu.kanade.presentation.player.components.SliderItem
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.player.controls.CARDS_MAX_WIDTH
 import eu.kanade.tachiyomi.ui.player.controls.panelCardsColors
@@ -213,7 +215,9 @@ fun SubtitleSettingsTypographyCard(
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                TextButton(onClick = {
+                TextButton(
+                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    onClick = {
                     resetTypography(preferences)
                     isBold = MPVLib.getPropertyBoolean("sub-bold")
                     isItalic = MPVLib.getPropertyBoolean("sub-italic")

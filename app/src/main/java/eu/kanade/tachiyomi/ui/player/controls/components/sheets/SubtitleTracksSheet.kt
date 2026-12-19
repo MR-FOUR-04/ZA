@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreTime
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.ui.player.PlayerViewModel.VideoTrack
 import kotlinx.collections.immutable.ImmutableList
 import tachiyomi.i18n.aniyomi.AYMR
@@ -62,7 +64,9 @@ fun SubtitlesSheet(
             TrackSheetTitle(
                 title = stringResource(AYMR.strings.pref_player_subtitle),
                 actions = {
-                    TextButton(onClick = onOpenSubtitleSettings) {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = onOpenSubtitleSettings) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
@@ -71,7 +75,9 @@ fun SubtitlesSheet(
                             Text(text = stringResource(AYMR.strings.player_sheets_track_palette))
                         }
                     }
-                    TextButton(onClick = onOpenSubtitleDelay) {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = onOpenSubtitleDelay) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),

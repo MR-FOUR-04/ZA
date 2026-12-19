@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -68,7 +69,7 @@ import eu.kanade.presentation.components.IncognitoModeBannerBackgroundColor
 import eu.kanade.presentation.components.IndexingBannerBackgroundColor
 import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
 import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
-import eu.kanade.presentation.more.settings.screen.data.RestoreBackupScreen
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.AssistContentScreen
 import eu.kanade.presentation.util.DefaultNavigatorScreenTransition
 import eu.kanade.tachiyomi.BuildConfig
@@ -88,17 +89,19 @@ import eu.kanade.tachiyomi.extension.anime.api.AnimeExtensionApi
 import eu.kanade.tachiyomi.extension.manga.api.MangaExtensionApi
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.browse.anime.source.browse.BrowseAnimeSourceScreen
-import eu.kanade.tachiyomi.ui.browse.anime.source.globalsearch.GlobalAnimeSearchScreen
 import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
-import eu.kanade.tachiyomi.ui.browse.manga.source.globalsearch.GlobalMangaSearchScreen
+import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import eu.kanade.tachiyomi.ui.deeplink.DeepLinkScreenType
 import eu.kanade.tachiyomi.ui.deeplink.anime.DeepLinkAnimeScreen
 import eu.kanade.tachiyomi.ui.deeplink.manga.DeepLinkMangaScreen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
+import eu.kanade.tachiyomi.ui.firstrun.LanguagePickerScreen
+import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
+import eu.kanade.tachiyomi.ui.firstrun.VerseTourOverlay
 import eu.kanade.tachiyomi.ui.home.HomeScreen
 import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
-import eu.kanade.tachiyomi.ui.more.OnboardingScreen
+import eu.kanade.tachiyomi.ui.more.VerseRestoreScreen
 import eu.kanade.tachiyomi.ui.player.ExternalIntents
 import eu.kanade.tachiyomi.ui.player.PlayerActivity
 import eu.kanade.tachiyomi.util.system.dpToPx
@@ -201,6 +204,16 @@ class MainActivity : BaseActivity() {
                 )
             }
 
+            // Update prompts and the changelog wait until the first-run
+            // language picker and tour are both done, so nothing stacks
+            // over them.
+            var firstRunDone by remember {
+                mutableStateOf(
+                    preferences.firstRunV2LanguageDone().get() &&
+                        preferences.firstRunV2TourDone().get(),
+                )
+            }
+
             Navigator(
                 screen = HomeScreen,
                 disposeBehavior = NavigatorDisposeBehavior(
@@ -291,9 +304,16 @@ class MainActivity : BaseActivity() {
 
                 HandleOnNewIntent(context = context, navigator = navigator)
 
-                CheckForUpdates()
-                CheckVerseForceUpdate()
-                ShowOnboarding()
+                CheckForUpdates(firstRunDone = firstRunDone)
+                CheckVerseForceUpdate(firstRunDone = firstRunDone)
+                ShowFirstRun()
+                VerseTourOverlay(
+                    navigator = navigator,
+                    onFinished = {
+                        preferences.firstRunV2TourDone().set(true)
+                        firstRunDone = preferences.firstRunV2LanguageDone().get()
+                    },
+                )
             }
 
             var showChangelog by remember {
@@ -306,7 +326,7 @@ class MainActivity : BaseActivity() {
                     ),
                 )
             }
-            if (showChangelog) {
+            if (showChangelog && firstRunDone) {
                 AlertDialog(
                     onDismissRequest = { showChangelog = false },
                     title = {
@@ -315,12 +335,16 @@ class MainActivity : BaseActivity() {
                         )
                     },
                     dismissButton = {
-                        TextButton(onClick = { openInBrowser(RELEASE_URL) }) {
+                        TextButton(
+                            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                            onClick = { openInBrowser(RELEASE_URL) }) {
                             Text(text = stringResource(MR.strings.whats_new))
                         }
                     },
                     confirmButton = {
-                        TextButton(onClick = { showChangelog = false }) {
+                        TextButton(
+                            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                            onClick = { showChangelog = false }) {
                             Text(text = stringResource(MR.strings.action_ok))
                         }
                     },
@@ -382,12 +406,13 @@ class MainActivity : BaseActivity() {
     }
 
     @Composable
-    private fun CheckForUpdates() {
+    private fun CheckForUpdates(firstRunDone: Boolean) {
         val context = LocalContext.current
         val navigator = LocalNavigator.currentOrThrow
 
-        // App updates
-        LaunchedEffect(Unit) {
+        // App updates wait until first-run is over.
+        LaunchedEffect(firstRunDone) {
+            if (!firstRunDone) return@LaunchedEffect
             if (updaterEnabled) {
                 try {
                     val result = AppUpdateChecker().checkForUpdate(context)
@@ -424,7 +449,7 @@ class MainActivity : BaseActivity() {
      * the backend is unconfigured or unreachable.
      */
     @Composable
-    private fun CheckVerseForceUpdate() {
+    private fun CheckVerseForceUpdate(firstRunDone: Boolean) {
         val context = LocalContext.current
         var updateState by remember { mutableStateOf<VerseUpdateState?>(null) }
         var softDismissed by remember { mutableStateOf(false) }
@@ -460,14 +485,18 @@ class MainActivity : BaseActivity() {
                         )
                     },
                     confirmButton = {
-                        TextButton(onClick = { context.openInBrowser(downloadUrl) }) {
+                        TextButton(
+                            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                            onClick = { context.openInBrowser(downloadUrl) }) {
                             Text(text = stringResource(MR.strings.verse_update_now))
                         }
                     },
                 )
             }
             VerseUpdateLogic.Decision.SOFT_PROMPT -> {
-                if (!softDismissed) {
+                // The soft prompt waits until first-run is over; the
+                // blocking gate above never does.
+                if (!softDismissed && firstRunDone) {
                     AlertDialog(
                         onDismissRequest = { softDismissed = true },
                         title = {
@@ -481,6 +510,7 @@ class MainActivity : BaseActivity() {
                         },
                         dismissButton = {
                             TextButton(
+                                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                                 onClick = {
                                     Injekt.get<VerseUpdateChecker>().snoozeSoftPrompt()
                                     softDismissed = true
@@ -490,7 +520,9 @@ class MainActivity : BaseActivity() {
                             }
                         },
                         confirmButton = {
-                            TextButton(onClick = { context.openInBrowser(downloadUrl) }) {
+                            TextButton(
+                                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                                onClick = { context.openInBrowser(downloadUrl) }) {
                                 Text(text = stringResource(MR.strings.verse_update_now))
                             }
                         },
@@ -501,13 +533,23 @@ class MainActivity : BaseActivity() {
         }
     }
 
+    /**
+     * Verse first-run v2: language picker first, then the guided tour.
+     * Shown once to every user of this version (new flags, independent
+     * of the old onboarding flag).
+     */
     @Composable
-    private fun ShowOnboarding() {
+    private fun ShowFirstRun() {
         val navigator = LocalNavigator.currentOrThrow
 
         LaunchedEffect(Unit) {
-            if (!preferences.shownOnboardingFlow().get() && navigator.lastItem !is OnboardingScreen) {
-                navigator.push(OnboardingScreen())
+            when {
+                !preferences.firstRunV2LanguageDone().get() -> {
+                    if (navigator.lastItem !is LanguagePickerScreen) {
+                        navigator.push(LanguagePickerScreen())
+                    }
+                }
+                !preferences.firstRunV2TourDone().get() -> VerseTourController.start()
             }
         }
     }
@@ -603,17 +645,24 @@ class MainActivity : BaseActivity() {
                 if (!query.isNullOrEmpty()) {
                     navigator.popUntilRoot()
 
+                    // A malformed extra from another app must
+                    // never crash the search: fall back to the
+                    // default screen type instead.
                     val screenType = intent.getStringExtra(INTENT_SEARCH_TYPE).orEmpty()
                         .ifBlank { "ANIME" }
-                        .let(DeepLinkScreenType::valueOf)
+                        .let { raw ->
+                            runCatching { DeepLinkScreenType.valueOf(raw) }
+                                .getOrDefault(DeepLinkScreenType.ANIME)
+                        }
 
+                    // The deep-link screen resolves to the entry
+                    // itself, or to unified search when nothing
+                    // matches exactly.
                     when (screenType) {
                         DeepLinkScreenType.MANGA -> {
-                            navigator.push(GlobalMangaSearchScreen(query))
                             navigator.push(DeepLinkMangaScreen(query))
                         }
                         DeepLinkScreenType.ANIME -> {
-                            navigator.push(GlobalAnimeSearchScreen(query))
                             navigator.push(DeepLinkAnimeScreen(query))
                         }
                     }
@@ -623,18 +672,16 @@ class MainActivity : BaseActivity() {
             INTENT_SEARCH -> { // Used by extensions (url intent handlers)
                 val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
                 if (!query.isNullOrEmpty()) {
-                    val filter = intent.getStringExtra(INTENT_SEARCH_FILTER)
                     navigator.popUntilRoot()
-                    navigator.push(GlobalMangaSearchScreen(query, filter))
+                    navigator.push(UnifiedSearchScreen(initialQuery = query))
                 }
                 null
             }
             INTENT_ANIMESEARCH -> { // Same as above
                 val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
                 if (!query.isNullOrEmpty()) {
-                    val filter = intent.getStringExtra(INTENT_SEARCH_FILTER)
                     navigator.popUntilRoot()
-                    navigator.push(GlobalAnimeSearchScreen(query, filter))
+                    navigator.push(UnifiedSearchScreen(initialQuery = query))
                 }
                 null
             }
@@ -642,7 +689,7 @@ class MainActivity : BaseActivity() {
                 // Handling opening of backup files
                 if (intent.data.toString().endsWith(".tachibk")) {
                     navigator.popUntilRoot()
-                    navigator.push(RestoreBackupScreen(intent.data.toString()))
+                    navigator.push(VerseRestoreScreen(intent.data.toString()))
                 }
                 // Deep link to add anime extension repo
                 else if (intent.isAddAnimeExtensionStoreIntent()) {

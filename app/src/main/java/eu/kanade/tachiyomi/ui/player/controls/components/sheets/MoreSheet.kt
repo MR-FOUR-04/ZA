@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.KeyboardAlt
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -64,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import eu.kanade.presentation.player.components.PlayerSheet
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.ui.player.Decoder
 import eu.kanade.tachiyomi.ui.player.execute
 import eu.kanade.tachiyomi.ui.player.executeLongPress
@@ -121,7 +123,9 @@ fun MoreSheet(
                     horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
                 ) {
                     var isSleepTimerDialogShown by remember { mutableStateOf(false) }
-                    TextButton(onClick = { isSleepTimerDialogShown = true }) {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = { isSleepTimerDialogShown = true }) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
@@ -147,7 +151,9 @@ fun MoreSheet(
                             }
                         }
                     }
-                    TextButton(onClick = onEnterFiltersPanel) {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = onEnterFiltersPanel) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
@@ -330,7 +336,9 @@ fun TimePickerDialog(
                     }
                     Row {
                         if (remainingTime > 0) {
-                            TextButton(onClick = {
+                            TextButton(
+                                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                                onClick = {
                                 onTimeSelect(0)
                                 onDismissRequest()
                             }) {
@@ -339,6 +347,7 @@ fun TimePickerDialog(
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         TextButton(
+                            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                             onClick = {
                                 onTimeSelect(state.hour * 3600 + state.minute * 60)
                                 onDismissRequest()
