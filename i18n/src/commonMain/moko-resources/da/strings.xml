@@ -1032,4 +1032,27 @@
     <!-- Verse -->
     <string name="not_selected">Ikke valgt</string>
     <string name="selected">Valgt</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Send problemrapporter</string>
+    <string name="pref_problem_reports_summary">Send automatisk anonyme nedbrudsrapporter for at hjælpe med at løse problemer. Kun tekniske detaljer sendes (fejltype, app- og enhedsversion) — aldrig dit bibliotek, din konto eller læseaktivitet</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Denne kopi af Verse er måske ikke ægte</string>
+    <string name="verse_tamper_message">Verse har kontrolleret sig selv og fundet, at denne kopi blev ændret, efter den blev lavet. Nogen kan have kopieret eller ændret den. For din sikkerhed skal du hente Verse igen fra den officielle downloadside. Opdateringer er slået fra i denne kopi.</string>
+    <string name="verse_tamper_get_official">Hent den officielle Verse</string>
+    <string name="verse_update_blocked_tamper">Opdateringer er slået fra, fordi denne kopi af Verse måske ikke er ægte.</string>
+    <string name="verse_update_check_code">Sikkerhedskode til opdatering: %1$s</string>
+    <string name="verse_update_copy_code">Kopiér hele koden</string>
+    <string name="verse_update_verify_failed_title">Opdateringen blev stoppet for din sikkerhed</string>
+    <string name="verse_update_verify_failed_message">Den downloadede opdatering stemmer ikke overens med sikkerhedskoden fra Verse, så den blev slettet og vil ikke blive installeret. Download venligst opdateringen igen fra den officielle side.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Lageret er fuldt</string>
+    <string name="verse_storage_full_body">Verse kunne ikke åbne sit bibliotek, fordi denne enhed er løbet tør for lagerplads. Frigør noget plads, og prøv igen.</string>
+    <string name="verse_storage_full_open_settings">Åbn lagerindstillinger</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Din lagermappe er ikke tilgængelig, så denne sikkerhedskopi blev gemt i app-mappen i stedet.</string>
+    <string name="verse_storage_fallback_in_use">Lagermappen er ikke tilgængelig — bruger app-mappen indtil videre</string>
 </resources>

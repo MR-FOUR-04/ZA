@@ -1568,4 +1568,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Gefunden in %1$s — öffne es aus den Ergebnissen unten</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Problemberichte senden</string>
+    <string name="pref_problem_reports_summary">Anonyme Absturzberichte automatisch senden, um Probleme zu beheben. Es werden nur technische Details gesendet (Fehlertyp, App- und Geräteversion) — niemals deine Bibliothek, dein Konto oder deine Leseaktivität</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Diese Kopie von Verse ist möglicherweise nicht echt</string>
+    <string name="verse_tamper_message">Verse hat sich selbst geprüft und festgestellt, dass diese Kopie nach ihrer Erstellung verändert wurde. Jemand könnte sie kopiert oder verändert haben. Laden Sie Verse zu Ihrer Sicherheit erneut von der offiziellen Downloadseite herunter. Updates sind in dieser Kopie ausgeschaltet.</string>
+    <string name="verse_tamper_get_official">Offizielles Verse holen</string>
+    <string name="verse_update_blocked_tamper">Updates sind ausgeschaltet, weil diese Kopie von Verse möglicherweise nicht echt ist.</string>
+    <string name="verse_update_check_code">Sicherheitscode des Updates: %1$s</string>
+    <string name="verse_update_copy_code">Gesamten Code kopieren</string>
+    <string name="verse_update_verify_failed_title">Update zu Ihrer Sicherheit gestoppt</string>
+    <string name="verse_update_verify_failed_message">Das heruntergeladene Update stimmt nicht mit dem Sicherheitscode von Verse überein, daher wurde es gelöscht und wird nicht installiert. Bitte laden Sie das Update erneut von der offiziellen Seite herunter.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Speicher ist voll</string>
+    <string name="verse_storage_full_body">Verse konnte seine Bibliothek nicht öffnen, weil auf diesem Gerät kein Speicherplatz mehr verfügbar ist. Geben Sie etwas Speicherplatz frei und versuchen Sie es erneut.</string>
+    <string name="verse_storage_full_open_settings">Speichereinstellungen öffnen</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Dein Speicherordner ist nicht verfügbar, daher wurde diese Sicherung stattdessen im App-Ordner gespeichert.</string>
+    <string name="verse_storage_fallback_in_use">Speicherordner nicht verfügbar — vorerst wird der App-Ordner verwendet</string>
 </resources>

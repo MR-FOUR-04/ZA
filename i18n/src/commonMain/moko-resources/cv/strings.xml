@@ -1321,4 +1321,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s-ра тупăннă — айăнчи результатсенчен уçăр</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Проблемăсем çинчен пĕлтерĕвсем яр</string>
+    <string name="pref_problem_reports_summary">Проблемăсене тӳрлетме пулăшма ятсăр çĕмĕрĕлӳ пĕлтерĕвĕсене хăй тĕллĕн яр. Техника паллисем çеç яраççĕ (йăнăш тĕсĕ, приложенипе хатĕр верси) — библиотеку, аккаунту е вулав ĕçне нихăçан та ямаççĕ</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse-ӑн ку копийӗ чӑн пулма пултараймасть</string>
+    <string name="verse_tamper_message">Verse хӑйне тӗрӗслерӗ те ку копине туса хунӑ хыҫҫӑн улӑштарнине тупрӗ. Кам та пулин ӑна копилеме е улӑштарма пултарнӑ. Сирӗн хӑрушсӑрлӑхшӑн Verse-а официаллӑ скачат тумалли страницӑран тепӗр хут илӗр. Ку копире ҫӗнетӳсем сӳнтернӗ.</string>
+    <string name="verse_tamper_get_official">Официаллӑ Verse илӗр</string>
+    <string name="verse_update_blocked_tamper">Ҫӗнетӳсем сӳнтернӗ, мӗншӗн тесен Verse-ӑн ку копийӗ чӑн пулма пултараймасть.</string>
+    <string name="verse_update_check_code">Ҫӗнетӳ хӑрушсӑрлӑх кочӗ: %1$s</string>
+    <string name="verse_update_copy_code">Тулли кода копиле</string>
+    <string name="verse_update_verify_failed_title">Ҫӗнетӗве сирӗн хӑрушсӑрлӑхшӑн чарнӑ</string>
+    <string name="verse_update_verify_failed_message">Скачат тунӑ ҫӗнетӳ Verse хӑрушсӑрлӑх кочӗпе килӗшмест, ҫавӑнпа ӑна кӑларса пӑрахнӑ та вырнаҫтармӗҫ. Тархасшӑн, ҫӗнетӗве официаллӑ страницӑран тепӗр хут скачат тӑвӑр.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Хранилище тулли</string>
+    <string name="verse_storage_full_body">Ку устройствора вырăн пĕтнĕрен Verse хăйĕн библиотекисене уҫаймарĕ. Кăшт вырăн ирĕклĕр те тепĕр хут тăрăшăр.</string>
+    <string name="verse_storage_full_open_settings">Хранилище настройкисене уҫ</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Сирĕн управа папки çук, çавăнпа ку резервлă копине приложени папкине упранă.</string>
+    <string name="verse_storage_fallback_in_use">Управа папки çук — хальлĕхе приложени папкипе усă куратпăр</string>
 </resources>
