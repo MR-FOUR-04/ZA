@@ -212,8 +212,7 @@ fun MangaChapterListItem(
                 ) {
                     val subtitleStyle = MaterialTheme.typography.bodySmall
                         .merge(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                ,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     ProvideTextStyle(value = subtitleStyle) {
                         if (read) {

@@ -92,7 +92,8 @@ class ClearDatabaseScreen : Screen() {
                         dismissButton = {
                             TextButton(
                                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                                onClick = model::hideConfirmation) {
+                                onClick = model::hideConfirmation,
+                            ) {
                                 Text(text = stringResource(MR.strings.action_cancel))
                             }
                         },

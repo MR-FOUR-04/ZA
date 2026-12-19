@@ -466,7 +466,8 @@ fun NsfwWarningDialog(
         confirmButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onClickConfirm) {
+                onClick = onClickConfirm,
+            ) {
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },

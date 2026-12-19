@@ -67,7 +67,8 @@ fun CategoryCreateDialog(
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -134,7 +135,8 @@ fun CategoryRenameDialog(
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -183,16 +185,18 @@ fun CategoryDeleteDialog(
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
-                onDelete()
-                onDismissRequest()
-            }) {
+                    onDelete()
+                    onDismissRequest()
+                },
+            ) {
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -243,15 +247,17 @@ fun ChangeCategoryDialog(
                 tachiyomi.presentation.core.components.material.TextButton(
                     colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                     onClick = {
-                    onDismissRequest()
-                    onEditCategories()
-                }) {
+                        onDismissRequest()
+                        onEditCategories()
+                    },
+                ) {
                     Text(text = stringResource(MR.strings.action_edit))
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 tachiyomi.presentation.core.components.material.TextButton(
                     colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                    onClick = onDismissRequest) {
+                    onClick = onDismissRequest,
+                ) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
                 tachiyomi.presentation.core.components.material.TextButton(

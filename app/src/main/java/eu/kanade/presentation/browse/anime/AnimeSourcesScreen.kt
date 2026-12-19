@@ -128,7 +128,8 @@ private fun AnimeSourceItem(
             if (source.supportsLatest) {
                 TextButton(
                     colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                    onClick = { onClickItem(source, Listing.Latest) }) {
+                    onClick = { onClickItem(source, Listing.Latest) },
+                ) {
                     Text(
                         text = stringResource(MR.strings.latest),
                         style = LocalTextStyle.current.copy(

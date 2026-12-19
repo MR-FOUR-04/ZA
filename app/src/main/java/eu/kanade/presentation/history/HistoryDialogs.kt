@@ -80,16 +80,18 @@ fun HistoryDeleteDialog(
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
-                onDelete(removeEverything)
-                onDismissRequest()
-            }) {
+                    onDelete(removeEverything)
+                    onDismissRequest()
+                },
+            ) {
                 Text(text = stringResource(MR.strings.action_remove))
             }
         },
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -124,16 +126,18 @@ fun HistoryDeleteAllDialog(
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
-                onDelete()
-                onDismissRequest()
-            }) {
+                    onDelete()
+                    onDismissRequest()
+                },
+            ) {
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },

@@ -323,26 +323,28 @@ class CommunityStoresScreenModel(
 
     private fun curatedMembersFor(entry: CommunityStore): List<StoreExtensionItem> {
         return when (entry.side) {
-            CommunityStore.Side.MANGA -> DownloadAllManager
-                .curatedMangaMembers(mangaAvailable, entry)
-                .map {
-                    StoreExtensionItem(
-                        pkgName = it.pkgName,
-                        name = it.name,
-                        iconUrl = it.iconUrl,
-                        installed = it.pkgName in mangaInstalledPkgs,
-                    )
-                }
-            CommunityStore.Side.ANIME -> DownloadAllManager
-                .curatedAnimeMembers(animeAvailable, entry)
-                .map {
-                    StoreExtensionItem(
-                        pkgName = it.pkgName,
-                        name = it.name,
-                        iconUrl = it.iconUrl,
-                        installed = it.pkgName in animeInstalledPkgs,
-                    )
-                }
+            CommunityStore.Side.MANGA ->
+                DownloadAllManager
+                    .curatedMangaMembers(mangaAvailable, entry)
+                    .map {
+                        StoreExtensionItem(
+                            pkgName = it.pkgName,
+                            name = it.name,
+                            iconUrl = it.iconUrl,
+                            installed = it.pkgName in mangaInstalledPkgs,
+                        )
+                    }
+            CommunityStore.Side.ANIME ->
+                DownloadAllManager
+                    .curatedAnimeMembers(animeAvailable, entry)
+                    .map {
+                        StoreExtensionItem(
+                            pkgName = it.pkgName,
+                            name = it.name,
+                            iconUrl = it.iconUrl,
+                            installed = it.pkgName in animeInstalledPkgs,
+                        )
+                    }
         }
     }
 

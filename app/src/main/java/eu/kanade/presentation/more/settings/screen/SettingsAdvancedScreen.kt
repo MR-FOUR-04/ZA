@@ -424,7 +424,8 @@ object SettingsAdvancedScreen : SearchableSettings {
                 dismissButton = {
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = dismiss) {
+                        onClick = dismiss,
+                    ) {
                         Text(text = stringResource(MR.strings.action_cancel))
                     }
                 },

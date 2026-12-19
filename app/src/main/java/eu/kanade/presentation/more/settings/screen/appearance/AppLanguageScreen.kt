@@ -140,26 +140,26 @@ class AppLanguageScreen : Screen() {
                 }
                 LazyColumn {
                     items(visibleLangs) {
-                    ListItem(
-                        modifier = Modifier.clickable {
-                            currentLanguage = it.langTag
-                        },
-                        headlineContent = { Text(it.displayName) },
-                        supportingContent = {
-                            it.localizedDisplayName?.let {
-                                Text(it)
-                            }
-                        },
-                        trailingContent = {
-                            if (currentLanguage == it.langTag) {
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = null,
-                                    tint = verseGoldTextColor(),
-                                )
-                            }
-                        },
-                    )
+                        ListItem(
+                            modifier = Modifier.clickable {
+                                currentLanguage = it.langTag
+                            },
+                            headlineContent = { Text(it.displayName) },
+                            supportingContent = {
+                                it.localizedDisplayName?.let {
+                                    Text(it)
+                                }
+                            },
+                            trailingContent = {
+                                if (currentLanguage == it.langTag) {
+                                    Icon(
+                                        imageVector = Icons.Default.Check,
+                                        contentDescription = null,
+                                        tint = verseGoldTextColor(),
+                                    )
+                                }
+                            },
+                        )
                     }
                 }
             }

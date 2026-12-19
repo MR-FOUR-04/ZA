@@ -1034,12 +1034,14 @@ private fun AnimeScreenSmallImpl(
                         // filters never invent or hide gaps.
                         val missingCount = remember(state) {
                             when (state.anime.fetchType) {
-                                FetchType.Seasons -> state.seasons
-                                    .map { it.seasonAnime.anime.seasonNumber }
-                                    .missingEntriesCount()
-                                FetchType.Episodes -> state.episodes
-                                    .map { it.episode.episodeNumber }
-                                    .missingEntriesCount()
+                                FetchType.Seasons ->
+                                    state.seasons
+                                        .map { it.seasonAnime.anime.seasonNumber }
+                                        .missingEntriesCount()
+                                FetchType.Episodes ->
+                                    state.episodes
+                                        .map { it.episode.episodeNumber }
+                                        .missingEntriesCount()
                             }
                         }
                         ItemHeader(
@@ -1578,12 +1580,14 @@ fun AnimeScreenLargeImpl(
                             ) {
                                 val missingCount = remember(state) {
                                     when (state.anime.fetchType) {
-                                        FetchType.Seasons -> state.seasons
-                                            .map { it.seasonAnime.anime.seasonNumber }
-                                            .missingEntriesCount()
-                                        FetchType.Episodes -> state.episodes
-                                            .map { it.episode.episodeNumber }
-                                            .missingEntriesCount()
+                                        FetchType.Seasons ->
+                                            state.seasons
+                                                .map { it.seasonAnime.anime.seasonNumber }
+                                                .missingEntriesCount()
+                                        FetchType.Episodes ->
+                                            state.episodes
+                                                .map { it.episode.episodeNumber }
+                                                .missingEntriesCount()
                                     }
                                 }
                                 ItemHeader(
@@ -1654,8 +1658,8 @@ fun AnimeScreenLargeImpl(
                                             contentType = EntryScreenItem.AIRING_TIME,
                                         ) {
                                             var timer by remember(state.airingTime) {
-                                        mutableLongStateOf(state.airingTime)
-                                    }
+                                                mutableLongStateOf(state.airingTime)
+                                            }
                                             LaunchedEffect(key1 = timer) {
                                                 if (timer > 0L) {
                                                     delay(1000L)

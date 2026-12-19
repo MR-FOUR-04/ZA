@@ -802,7 +802,8 @@ internal fun ExtensionCountsLine(
         if (hiddenByContentFilter > 0 || hiddenByLanguage > 0) {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onOpenSettings) {
+                onClick = onOpenSettings,
+            ) {
                 Text(text = stringResource(MR.strings.action_settings))
             }
         }

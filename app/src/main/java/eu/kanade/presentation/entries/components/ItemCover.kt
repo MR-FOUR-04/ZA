@@ -52,4 +52,3 @@ enum class ItemCover(val ratio: Float) {
         )
     }
 }
-
