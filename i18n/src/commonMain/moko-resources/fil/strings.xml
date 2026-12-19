@@ -1564,4 +1564,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Natagpuan sa %1$s — buksan ito mula sa mga resulta sa ibaba</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Magpadala ng mga ulat ng problema</string>
+    <string name="pref_problem_reports_summary">Awtomatikong magpadala ng anonymous na mga ulat ng pag-crash upang makatulong na ayusin ang mga problema. Mga teknikal na detalye lang ang ipinapadala (uri ng error, bersyon ng app at device) — hindi kailanman ang iyong library, account, o aktibidad sa pagbabasa</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Maaaring hindi tunay ang kopyang ito ng Verse</string>
+    <string name="verse_tamper_message">Sinuri ng Verse ang sarili nito at nakitang binago ang kopyang ito pagkatapos itong gawin. Maaaring may kumopya o nagbago nito. Para sa iyong kaligtasan, kunin muli ang Verse mula sa opisyal na pahina ng pag-download. Naka-off ang mga update sa kopyang ito.</string>
+    <string name="verse_tamper_get_official">Kunin ang opisyal na Verse</string>
+    <string name="verse_update_blocked_tamper">Naka-off ang mga update dahil maaaring hindi tunay ang kopyang ito ng Verse.</string>
+    <string name="verse_update_check_code">Safety code ng update: %1$s</string>
+    <string name="verse_update_copy_code">Kopyahin ang buong code</string>
+    <string name="verse_update_verify_failed_title">Itinigil ang update para sa iyong kaligtasan</string>
+    <string name="verse_update_verify_failed_message">Hindi tumutugma ang na-download na update sa safety code mula sa Verse, kaya ito ay binura at hindi mai-install. Pakidownload muli ang update mula sa opisyal na pahina.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Puno na ang storage</string>
+    <string name="verse_storage_full_body">Hindi mabuksan ng Verse ang library nito dahil naubusan ng storage space ang device na ito. Magbakante ng kaunting space, pagkatapos ay subukan muli.</string>
+    <string name="verse_storage_full_open_settings">Buksan ang storage settings</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Hindi available ang iyong storage folder, kaya ang backup na ito ay na-save sa folder ng app sa halip.</string>
+    <string name="verse_storage_fallback_in_use">Hindi available ang storage folder — ginagamit muna ang folder ng app</string>
 </resources>

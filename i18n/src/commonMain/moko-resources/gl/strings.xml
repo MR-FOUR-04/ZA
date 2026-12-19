@@ -1552,4 +1552,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Atopado en %1$s — ábreo desde os resultados de abaixo</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Enviar informes de problemas</string>
+    <string name="pref_problem_reports_summary">Enviar automaticamente informes de fallos anónimos para axudar a solucionar problemas. Só se envían detalles técnicos (tipo de erro, versión da aplicación e do dispositivo), nunca a túa biblioteca, a túa conta nin a túa actividade de lectura</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">É posible que esta copia de Verse non sexa xenuína</string>
+    <string name="verse_tamper_message">Verse comprobouse a si mesmo e detectou que esta copia se modificou despois de crearse. Alguén puido copiala ou alterala. Pola túa seguridade, obtén Verse de novo desde a páxina oficial de descarga. As actualizacións están desactivadas nesta copia.</string>
+    <string name="verse_tamper_get_official">Obter o Verse oficial</string>
+    <string name="verse_update_blocked_tamper">As actualizacións están desactivadas porque é posible que esta copia de Verse non sexa xenuína.</string>
+    <string name="verse_update_check_code">Código de seguridade da actualización: %1$s</string>
+    <string name="verse_update_copy_code">Copiar o código completo</string>
+    <string name="verse_update_verify_failed_title">Actualización detida pola túa seguridade</string>
+    <string name="verse_update_verify_failed_message">A actualización descargada non coincide co código de seguridade de Verse, así que se eliminou e non se instalará. Descarga a actualización de novo desde a páxina oficial.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">O almacenamento está cheo</string>
+    <string name="verse_storage_full_body">Verse non puido abrir a súa biblioteca porque este dispositivo quedou sen espazo de almacenamento. Libera algo de espazo e inténtao de novo.</string>
+    <string name="verse_storage_full_open_settings">Abrir axustes de almacenamento</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">O teu cartafol de almacenamento non está dispoñible, así que esta copia de seguridade gardouse no cartafol da aplicación.</string>
+    <string name="verse_storage_fallback_in_use">Cartafol de almacenamento non dispoñible — polo momento úsase o cartafol da aplicación</string>
 </resources>

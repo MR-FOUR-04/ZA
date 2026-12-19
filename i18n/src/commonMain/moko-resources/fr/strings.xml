@@ -1551,4 +1551,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Trouvé dans %1$s — ouvrez-le depuis les résultats ci-dessous</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Envoyer des rapports de problèmes</string>
+    <string name="pref_problem_reports_summary">Envoyer automatiquement des rapports de plantage anonymes pour aider à corriger les problèmes. Seuls des détails techniques sont envoyés (type d\'erreur, version de l\'application et de l\'appareil), jamais votre bibliothèque, votre compte ni votre activité de lecture</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Cette copie de Verse n’est peut-être pas authentique</string>
+    <string name="verse_tamper_message">Verse s’est vérifié et a constaté que cette copie a été modifiée après sa création. Quelqu’un a pu la copier ou l’altérer. Pour votre sécurité, téléchargez à nouveau Verse depuis la page de téléchargement officielle. Les mises à jour sont désactivées dans cette copie.</string>
+    <string name="verse_tamper_get_official">Obtenir le Verse officiel</string>
+    <string name="verse_update_blocked_tamper">Les mises à jour sont désactivées car cette copie de Verse n’est peut-être pas authentique.</string>
+    <string name="verse_update_check_code">Code de sécurité de la mise à jour : %1$s</string>
+    <string name="verse_update_copy_code">Copier le code complet</string>
+    <string name="verse_update_verify_failed_title">Mise à jour arrêtée pour votre sécurité</string>
+    <string name="verse_update_verify_failed_message">La mise à jour téléchargée ne correspond pas au code de sécurité de Verse ; elle a donc été supprimée et ne sera pas installée. Veuillez télécharger à nouveau la mise à jour depuis la page officielle.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Le stockage est plein</string>
+    <string name="verse_storage_full_body">Verse n\'a pas pu ouvrir sa bibliothèque car cet appareil n\'a plus d\'espace de stockage. Libérez de l\'espace, puis réessayez.</string>
+    <string name="verse_storage_full_open_settings">Ouvrir les paramètres de stockage</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Votre dossier de stockage est indisponible, cette sauvegarde a donc été enregistrée dans le dossier de l\'application.</string>
+    <string name="verse_storage_fallback_in_use">Dossier de stockage indisponible — le dossier de l\'application est utilisé pour le moment</string>
 </resources>
