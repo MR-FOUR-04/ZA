@@ -23,6 +23,9 @@ import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.tachiyomi.util.system.powerManager
 import eu.kanade.tachiyomi.util.system.toast
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.battery_optimization_setting_activity_not_found
+import tachiyomi.i18n.pref_disable_battery_optimization
+import tachiyomi.i18n.pref_disable_battery_optimization_summary
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**

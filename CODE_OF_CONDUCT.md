@@ -59,8 +59,9 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community moderators responsible for enforcement at
-the [Tachiyomi Discord server](https://discord.gg/tachiyomi).
+reported through [GitHub Issues on the Verse repository](https://github.com/MR-FOUR-04/ZA/issues),
+the project's one public channel. Verse has no chat server; reports sent
+anywhere else will not reach the maintainers.
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community moderators are obligated to respect the privacy and security of the

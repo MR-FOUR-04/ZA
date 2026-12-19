@@ -13,6 +13,11 @@ import eu.kanade.tachiyomi.ui.more.MoreTab
 import eu.kanade.tachiyomi.ui.updates.UpdatesTab
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.pref_bottom_nav_no_browse
+import tachiyomi.i18n.aniyomi.pref_bottom_nav_no_history
+import tachiyomi.i18n.aniyomi.pref_bottom_nav_no_manga
+import tachiyomi.i18n.aniyomi.pref_bottom_nav_no_updates
+import tachiyomi.i18n.nav_style_verse
 
 /**
  * Verse navigation is fixed: Home, Browse, Library, More. The legacy

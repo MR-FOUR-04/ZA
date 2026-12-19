@@ -7,6 +7,13 @@ import eu.kanade.tachiyomi.ui.home.HomeTab
 import eu.kanade.tachiyomi.ui.library.unified.UnifiedLibraryTab
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_anime
+import tachiyomi.i18n.aniyomi.manga
+import tachiyomi.i18n.label_home
+import tachiyomi.i18n.label_library
+import tachiyomi.i18n.label_recent_manga
+import tachiyomi.i18n.label_recent_updates
+import tachiyomi.i18n.verse_discover_title
 
 /**
  * Start destinations for the Verse shell. Legacy entries keep stored

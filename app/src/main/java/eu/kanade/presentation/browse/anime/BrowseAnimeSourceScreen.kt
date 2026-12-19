@@ -29,6 +29,11 @@ import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.library.model.LibraryDisplayMode
 import tachiyomi.domain.source.anime.model.StubAnimeSource
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_open_in_web_view
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.label_help
+import tachiyomi.i18n.local_source_help_guide
+import tachiyomi.i18n.source_not_installed
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
@@ -128,6 +133,7 @@ fun BrowseAnimeSourceContent(
                 onAnimeLongClick = onAnimeLongClick,
             )
         }
+
         LibraryDisplayMode.List -> {
             BrowseAnimeSourceList(
                 animeList = animeList,
@@ -138,6 +144,7 @@ fun BrowseAnimeSourceContent(
                 onAnimeLongClick = onAnimeLongClick,
             )
         }
+
         LibraryDisplayMode.CompactGrid, LibraryDisplayMode.CoverOnlyGrid -> {
             BrowseAnimeSourceCompactGrid(
                 animeList = animeList,

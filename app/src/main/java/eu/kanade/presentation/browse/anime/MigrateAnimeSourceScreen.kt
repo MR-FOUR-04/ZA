@@ -29,6 +29,13 @@ import eu.kanade.tachiyomi.util.system.copyToClipboard
 import kotlinx.collections.immutable.ImmutableList
 import tachiyomi.domain.source.anime.model.AnimeSource
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_asc
+import tachiyomi.i18n.action_desc
+import tachiyomi.i18n.action_sort_alpha
+import tachiyomi.i18n.action_sort_count
+import tachiyomi.i18n.information_empty_library
+import tachiyomi.i18n.migration_selection_prompt
+import tachiyomi.i18n.not_installed
 import tachiyomi.presentation.core.components.Badge
 import tachiyomi.presentation.core.components.BadgeGroup
 import tachiyomi.presentation.core.components.ScrollbarLazyColumn
@@ -53,10 +60,12 @@ fun MigrateAnimeSourceScreen(
     val context = LocalContext.current
     when {
         state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
+
         state.isEmpty -> EmptyScreen(
             stringRes = MR.strings.information_empty_library,
             modifier = Modifier.padding(contentPadding),
         )
+
         else ->
             MigrateAnimeSourceList(
                 list = state.items,
@@ -107,6 +116,7 @@ private fun MigrateAnimeSourceList(
                             Icons.Outlined.SortByAlpha,
                             contentDescription = stringResource(MR.strings.action_sort_alpha),
                         )
+
                         SetMigrateSorting.Mode.TOTAL -> Icon(
                             Icons.Outlined.Numbers,
                             contentDescription = stringResource(MR.strings.action_sort_count),
@@ -119,6 +129,7 @@ private fun MigrateAnimeSourceList(
                             Icons.Outlined.ArrowUpward,
                             contentDescription = stringResource(MR.strings.action_asc),
                         )
+
                         SetMigrateSorting.Direction.DESCENDING -> Icon(
                             Icons.Outlined.ArrowDownward,
                             contentDescription = stringResource(MR.strings.action_desc),

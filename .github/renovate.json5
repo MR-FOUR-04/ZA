@@ -2,6 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "labels": ["Dependencies"],
-  "includePaths": ["gradle/aniyomi.versions.toml"],
+  // Watch every version catalog, not just aniyomi.versions.toml. Watching a
+  // single catalog was the root cause of the 2026-12-19 freshness audit's
+  // dependency staleness: the other catalogs were never auto-watched.
+  "includePaths": [
+    "gradle/androidx.versions.toml",
+    "gradle/aniyomi.versions.toml",
+    "gradle/compose.versions.toml",
+    "gradle/kotlinx.versions.toml",
+    "gradle/libs.versions.toml",
+  ],
   "semanticCommits": "disabled",
 }

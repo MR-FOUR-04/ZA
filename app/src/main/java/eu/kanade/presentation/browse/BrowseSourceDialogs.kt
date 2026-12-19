@@ -7,6 +7,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_remove
+import tachiyomi.i18n.are_you_sure
+import tachiyomi.i18n.remove_manga
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable

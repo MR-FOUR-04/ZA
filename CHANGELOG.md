@@ -1,14 +1,111 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to Verse will be documented in this file.
 
-The format is a modified version of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is a modified version of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Verse builds are numbered by build number (the Android `versionCode`
+assigned in CI, e.g. v1188), newest first.
 - `Added` - for new features.
 - `Changed ` - for changes in existing functionality.
 - `Improved` - for enhancement or optimization in existing functionality.
 - `Removed` - for now removed features.
 - `Fixed` - for any bug fixes.
 - `Other` - for technical stuff.
+
+## [Unreleased]
+
+### Fixed
+
+- Corrected the FFmpeg library pin to ffmpegkit-maintained **7.1.7**
+  (16 KB-aligned and ABI-compatible with the bundled mpv player),
+  replacing the 8.1.9 pin shipped in v1188 — see the known issue under
+  v1188 below.
+
+## [Verse v1188] - 2026-12-19
+
+Crash-fix and protection build. Supersedes v1142.
+
+### Added
+
+- Anonymous problem reports: on a crash, Verse writes a sanitized
+  report (stack frames and cause classes only — no titles, URLs, or
+  user content) and uploads it on next launch so fatal crashes are not
+  lost. Can be turned off in settings; turning it off purges queued
+  reports.
+- App-integrity protection: Verse verifies its own signing certificate
+  and checks the update package hash before installing an update; a
+  tampered copy is refused updates and shown a warning instead.
+- A CI gate (`tools/check-init-order.py`) that fails the build if the
+  initialization-order crash class fixed in this release ever returns.
+
+### Fixed
+
+- The v1142 first-launch crash (an initialization-order race in the
+  home screen model), plus the full crash-audit program: extension
+  payloads are contained at the boundary, extension installs are atomic
+  and watchdog-guarded, download-all survives process death, and
+  deep links, sorting, hosters, and storage fallbacks no longer crash
+  on malformed state.
+- Native libraries aligned for 16 KB-page devices: 22 of 23 bundled
+  arm64 libraries now pass 16 KB alignment (`libtorrserver.so` still
+  needs an upstream rebuild and only loads for torrent playback).
+
+### Other
+
+- Built with compileSdk 37.0 (AGP 8.13.2) and published through the
+  in-app update channel and https://asgardverse.com.
+
+### Known issue
+
+- v1188 shipped with ffmpegkit-maintained 8.1.9, whose FFmpeg 8.1
+  symbol versions the bundled mpv player (built for FFmpeg 7.1) cannot
+  load — anime playback is broken in this build. Fixed by the 7.1.7
+  pin in Unreleased above; do not treat v1188 as the user-facing
+  release.
+
+## [Verse v1142] - 2026-12-19
+
+UI rebuild test build. Superseded the same day by v1188.
+
+### Changed
+
+- The whole interface was rebuilt beginner-first over the existing
+  engine: a labeled four-tab shell (Home | Discover | Library |
+  Profile), a first run that starts by asking your language and then
+  gives a short guided tour, and screens that decide automatically
+  whatever the app can decide silently instead of asking.
+- All new interface strings shipped in all 67 languages.
+
+### Known issue
+
+- v1142 crashed on first launch on the maintainer's device (the
+  initialization-order race fixed in v1188). It was a test build and
+  was never the user-facing release.
+
+## [Verse v1087] - 2026-12-18
+
+First Verse rebuild test build.
+
+### Added
+
+- First build under the Verse name and package (`com.asgardverse`),
+  signed with the fixed Verse release certificate and published
+  through the in-app update channel and https://asgardverse.com.
+- Verse download site and update configuration went live with this
+  build.
+
+### Other
+
+- Internal test build: on-device testing found the interface too
+  complex for a new user, which led directly to the v1142 UI rebuild.
+
+---
+
+## Upstream Aniyomi history
+
+Everything below this line is the changelog of Aniyomi, the upstream
+project Verse is based on, retained for reference. Verse's own history
+is above. Aniyomi was archived at v0.18.2.1, which is Verse's base.
 
 ## [v0.18.2.1] - 2026-09-14
 
