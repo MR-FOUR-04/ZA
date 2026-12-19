@@ -1505,4 +1505,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Dijumpai dalam %1$s — buka daripada hasil di bawah</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Hantar laporan masalah</string>
+    <string name="pref_problem_reports_summary">Hantar laporan ranap tanpa nama secara automatik untuk membantu membetulkan masalah. Hanya butiran teknikal dihantar (jenis ralat, versi aplikasi dan peranti) — tidak sekali-kali perpustakaan, akaun atau aktiviti bacaan anda</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Salinan Verse ini mungkin tidak tulen</string>
+    <string name="verse_tamper_message">Verse telah menyemak dirinya dan mendapati salinan ini diubah selepas ia dibuat. Seseorang mungkin menyalin atau mengubahnya. Demi keselamatan anda, dapatkan Verse sekali lagi daripada halaman muat turun rasmi. Kemas kini dimatikan dalam salinan ini.</string>
+    <string name="verse_tamper_get_official">Dapatkan Verse rasmi</string>
+    <string name="verse_update_blocked_tamper">Kemas kini dimatikan kerana salinan Verse ini mungkin tidak tulen.</string>
+    <string name="verse_update_check_code">Kod keselamatan kemas kini: %1$s</string>
+    <string name="verse_update_copy_code">Salin kod penuh</string>
+    <string name="verse_update_verify_failed_title">Kemas kini dihentikan demi keselamatan anda</string>
+    <string name="verse_update_verify_failed_message">Kemas kini yang dimuat turun tidak sepadan dengan kod keselamatan daripada Verse, jadi ia telah dipadam dan tidak akan dipasang. Sila muat turun kemas kini sekali lagi daripada halaman rasmi.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Storan penuh</string>
+    <string name="verse_storage_full_body">Verse tidak dapat membuka pustakanya kerana peranti ini kehabisan ruang storan. Kosongkan sedikit ruang, kemudian cuba lagi.</string>
+    <string name="verse_storage_full_open_settings">Buka tetapan storan</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Folder storan anda tidak tersedia, jadi sandaran ini disimpan dalam folder aplikasi.</string>
+    <string name="verse_storage_fallback_in_use">Folder storan tidak tersedia — menggunakan folder aplikasi buat masa ini</string>
 </resources>

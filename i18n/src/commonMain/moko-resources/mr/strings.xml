@@ -932,4 +932,27 @@
     <!-- Verse -->
     <string name="not_selected">निवडलेले नाही</string>
     <string name="selected">निवडलेले</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">समस्या अहवाल पाठवा</string>
+    <string name="pref_problem_reports_summary">समस्या दुरुस्त करण्यात मदत करण्यासाठी निनावी क्रॅश अहवाल आपोआप पाठवा. केवळ तांत्रिक तपशील पाठवले जातात (त्रुटीचा प्रकार, अॅप आणि डिव्हाइस आवृत्ती) — तुमची लायब्ररी, खाते किंवा वाचन क्रियाकलाप कधीही नाही</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse ची ही प्रत खरी नसू शकते</string>
+    <string name="verse_tamper_message">Verse ने स्वतःची तपासणी केली आणि ही प्रत तयार झाल्यानंतर बदलली गेल्याचे आढळले. कोणीतरी ती कॉपी केली किंवा बदलली असू शकते. तुमच्या सुरक्षिततेसाठी, अधिकृत डाउनलोड पेजवरून Verse पुन्हा घ्या. या प्रतीमध्ये अपडेट बंद आहेत.</string>
+    <string name="verse_tamper_get_official">अधिकृत Verse घ्या</string>
+    <string name="verse_update_blocked_tamper">Verse ची ही प्रत खरी नसू शकते म्हणून अपडेट बंद आहेत.</string>
+    <string name="verse_update_check_code">अपडेट सुरक्षा कोड: %1$s</string>
+    <string name="verse_update_copy_code">संपूर्ण कोड कॉपी करा</string>
+    <string name="verse_update_verify_failed_title">तुमच्या सुरक्षिततेसाठी अपडेट थांबवले</string>
+    <string name="verse_update_verify_failed_message">डाउनलोड केलेले अपडेट Verse च्या सुरक्षा कोडशी जुळत नाही, म्हणून ते हटवले गेले आणि इंस्टॉल केले जाणार नाही. कृपया अधिकृत पेजवरून अपडेट पुन्हा डाउनलोड करा.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">स्टोरेज भरले आहे</string>
+    <string name="verse_storage_full_body">या डिव्हाइसवर स्टोरेज जागा संपल्यामुळे Verse त्याची लायब्ररी उघडू शकला नाही. काही जागा मोकळी करा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="verse_storage_full_open_settings">स्टोरेज सेटिंग्ज उघडा</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">तुमचे स्टोरेज फोल्डर उपलब्ध नाही, म्हणून हा बॅकअप ॲप फोल्डरमध्ये जतन केला गेला.</string>
+    <string name="verse_storage_fallback_in_use">स्टोरेज फोल्डर उपलब्ध नाही — सध्या ॲप फोल्डर वापरले जात आहे</string>
 </resources>

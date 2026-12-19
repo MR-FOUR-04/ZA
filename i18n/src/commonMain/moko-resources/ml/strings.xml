@@ -910,4 +910,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s-ൽ കണ്ടെത്തി — താഴെയുള്ള ഫലങ്ങളിൽ നിന്ന് തുറക്കുക</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">പ്രശ്ന റിപ്പോർട്ടുകൾ അയയ്ക്കുക</string>
+    <string name="pref_problem_reports_summary">പ്രശ്നങ്ങൾ പരിഹരിക്കാൻ സഹായിക്കുന്നതിന് അജ്ഞാത ക്രാഷ് റിപ്പോർട്ടുകൾ സ്വയമേവ അയയ്ക്കുക. സാങ്കേതിക വിശദാംശങ്ങൾ മാത്രമേ അയയ്ക്കൂ (പിശകിന്റെ തരം, ആപ്പിന്റെയും ഉപകരണത്തിന്റെയും പതിപ്പ്) — നിങ്ങളുടെ ലൈബ്രറിയോ അക്കൗണ്ടോ വായനാ പ്രവർത്തനമോ ഒരിക്കലും അല്ല</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse-ന്റെ ഈ പകർപ്പ് യഥാർത്ഥമായിരിക്കില്ല</string>
+    <string name="verse_tamper_message">Verse സ്വയം പരിശോധിച്ച് ഈ പകർപ്പ് നിർമ്മിച്ചതിന് ശേഷം മാറ്റിയതായി കണ്ടെത്തി. ആരെങ്കിലും ഇത് പകർത്തുകയോ മാറ്റുകയോ ചെയ്തിരിക്കാം. നിങ്ങളുടെ സുരക്ഷയ്ക്കായി, ഔദ്യോഗിക ഡൗൺലോഡ് പേജിൽ നിന്ന് Verse വീണ്ടും നേടുക. ഈ പകർപ്പിൽ അപ്‌ഡേറ്റുകൾ ഓഫാണ്.</string>
+    <string name="verse_tamper_get_official">ഔദ്യോഗിക Verse നേടുക</string>
+    <string name="verse_update_blocked_tamper">Verse-ന്റെ ഈ പകർപ്പ് യഥാർത്ഥമായിരിക്കില്ല എന്നതിനാൽ അപ്‌ഡേറ്റുകൾ ഓഫാണ്.</string>
+    <string name="verse_update_check_code">അപ്‌ഡേറ്റ് സുരക്ഷാ കോഡ്: %1$s</string>
+    <string name="verse_update_copy_code">മുഴുവൻ കോഡും പകർത്തുക</string>
+    <string name="verse_update_verify_failed_title">നിങ്ങളുടെ സുരക്ഷയ്ക്കായി അപ്‌ഡേറ്റ് നിർത്തി</string>
+    <string name="verse_update_verify_failed_message">ഡൗൺലോഡ് ചെയ്ത അപ്‌ഡേറ്റ് Verse-ന്റെ സുരക്ഷാ കോഡുമായി പൊരുത്തപ്പെടുന്നില്ല, അതിനാൽ അത് ഇല്ലാതാക്കി, ഇൻസ്റ്റാൾ ചെയ്യില്ല. ഔദ്യോഗിക പേജിൽ നിന്ന് അപ്‌ഡേറ്റ് വീണ്ടും ഡൗൺലോഡ് ചെയ്യുക.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">സംഭരണം നിറഞ്ഞിരിക്കുന്നു</string>
+    <string name="verse_storage_full_body">ഈ ഉപകരണത്തിൽ സംഭരണ സ്ഥലം തീർന്നതിനാൽ Verse-ന് അതിന്റെ ലൈബ്രറി തുറക്കാൻ കഴിഞ്ഞില്ല. കുറച്ച് സ്ഥലം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="verse_storage_full_open_settings">സംഭരണ ക്രമീകരണങ്ങൾ തുറക്കുക</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">നിങ്ങളുടെ സ്റ്റോറേജ് ഫോൾഡർ ലഭ്യമല്ല, അതിനാൽ ഈ ബാക്കപ്പ് ആപ്പ് ഫോൾഡറിൽ സൂക്ഷിച്ചു.</string>
+    <string name="verse_storage_fallback_in_use">സ്റ്റോറേജ് ഫോൾഡർ ലഭ്യമല്ല — തൽക്കാലം ആപ്പ് ഫോൾഡർ ഉപയോഗിക്കുന്നു</string>
 </resources>
