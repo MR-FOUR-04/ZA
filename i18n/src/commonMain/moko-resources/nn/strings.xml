@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Namn</string>
     <string name="label_more">Meir</string>
@@ -267,21 +267,15 @@
     <string name="manga_cover">Omslag</string>
     <string name="manga_download">Last ned</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Vis NSFW-animekjelder</string>
-    <string name="pref_manga_content_tier">Manga-innhaldsnivå</string>
-    <string name="pref_manga_content_tier_safe_only">Berre trygt</string>
-    <string name="pref_manga_content_tier_safe_mixed">Trygt + blanda</string>
+    
+    <string name="pref_manga_content_tier">Innhaldsnivå</string>
+    <string name="pref_manga_content_tier_safe_only">Skjul 18+</string>
     <string name="pref_manga_content_tier_all">Alt, med NSFW (18+)</string>
     <string name="unified_search_title">Samla søk</string>
     <string name="unified_search_hint">Søk i alle kjeldene dine…</string>
     <string name="unified_search_tab_all">Alle</string>
-    <string name="unified_search_tab_arabic">Arabiske kjelder</string>
-    <string name="unified_search_tab_english">Engelske kjelder</string>
     <string name="unified_search_show_more">Vis meir</string>
     <string name="unified_search_exact_match">Eksakt treff</string>
-    <string name="unified_search_source_error">Denne kjelda kunne ikkje søkjast</string>
-    <string name="unified_search_no_sources">Ingen kjelder installerte enno</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -302,10 +296,7 @@
     <string name="work_relation_summary">Samandrag</string>
     <string name="work_relation_other">Relatert</string>
     <string name="verse_profile">Profil</string>
-    <string name="verse_profile_signed_out_title">Verse-profilen din</string>
-    <string name="verse_profile_signed_out_summary">Logg inn for å synkronisera biblioteket og leseframgangen din på tvers av einingar, vurdera verk, laga offentlege lister og følgja andre lesarar. Appen kan framleis brukast fullt ut utan konto.</string>
     <string name="verse_sign_in_google">Logg inn med Google</string>
-    <string name="verse_sign_in_coming_soon">Innlogging kjem snart</string>
     <string name="verse_sign_out">Logg ut</string>
     <string name="verse_delete_account">Slett konto</string>
     <string name="verse_delete_account_confirm">Sletta Verse-kontoen din og alle synkroniserte data? Dette kan ikkje angrast. Det lokale biblioteket ditt på denne eininga vert urørt.</string>
@@ -318,16 +309,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Endra profil</string>
     <string name="verse_change_avatar">Byt avatar</string>
-    <string name="verse_privacy_note">Synkronisering lagrar bibliotekoppføringane dine og lese- og sjåframgangen din, vurderingane og listene dine og profilen din. Ingenting vert lasta opp medan du er logga ut. Sletting av kontoen fjernar alt frå serveren.</string>
-    <string name="verse_stats_works">Verk</string>
-    <string name="verse_stats_completed">Fullførte</string>
     <string name="verse_followers">Følgjarar</string>
     <string name="verse_following">Følgjer</string>
     <string name="verse_follow">Følg</string>
     <string name="verse_unfollow">Slutt å følgja</string>
-    <string name="verse_find_people">Finn folk</string>
-    <string name="verse_username_search_hint">Søk etter brukarnamn</string>
-    <string name="verse_user_not_found">Brukaren vart ikkje funnen</string>
     <string name="verse_my_lists">Listene mine</string>
     <string name="verse_no_lists_yet">Ingen lister enno</string>
     <string name="verse_create_list">Opprett liste</string>
@@ -337,8 +322,6 @@
     <string name="verse_add_to_list">Legg til i liste</string>
     <string name="verse_added_to_list">Lagt til i liste</string>
     <string name="verse_ratings">Vurderingar</string>
-    <string name="verse_rate_this">Vurder dette verket</string>
-    <string name="verse_rating_average">%1$s i snitt frå %2$d Verse-vurderingar</string>
     <string name="verse_rating_anilist">AniList-snitt %s</string>
     <string name="verse_reaction_love">Elskar</string>
     <string name="verse_reaction_like">Likar</string>
@@ -352,37 +335,16 @@
     <string name="verse_sync_failed">Synkroniseringa mislukkast, prøver på nytt</string>
     <string name="verse_generic_error">Noko gjekk gale. Prøv på nytt.</string>
     <string name="communityStores.title">Fellesskapsbutikkar</string>
-    <string name="communityStores.settingsSubtitle">Valfrie tredjepartsrepository du aktiverer sjølv</string>
-    <string name="communityStores.intro">Verse vert berre levert med trygge, lovlege butikkar aktiverte. Fellesskapsbutikkane nedanfor er tredjepartsrepository: ingenting vert lagt til før du trykkjer på Aktiver, og Verse hostar eller tilrår ikkje innhaldet deira.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
-    <string name="communityStores.enableAll">Aktiver alle</string>
-    <string name="communityStores.enable">Aktiver</string>
-    <string name="communityStores.enabled">Aktivert</string>
     <string name="communityStores.languages">Språk: %1$s</string>
     <string name="communityStores.arabicVerified">Arabiske kjelder inkluderte</string>
     <string name="communityStores.origin">Opphav: %1$s</string>
     <string name="communityStores.fingerprint">Signeringsnøkkel: %1$s</string>
-    <string name="communityStores.tierSafe">Trygt</string>
-    <string name="communityStores.tierMixed">Blanda</string>
-    <string name="communityStores.tierMixed18">Blanda +18</string>
     <string name="communityStores.thirdPartyWarning">Tredjepartsrepository, lagt til etter valet ditt. Verse hostar eller tilrår ikkje innhaldet.</string>
     <string name="communityStores.selfHostedNote">Sjølvhosta: dette koplar til ein server og eit bibliotek du driv sjølv. Det finst ingen offentleg katalog.</string>
     <string name="communityStores.upgradeNote">Denne butikken brukar det moderne butikkformatet. Utvidingane vert installerte og køyrde direkte.</string>
     <string name="communityStores.openMangaRepos">Opna manga-utvidingsbutikkar</string>
-    <string name="communityStores.enableAllDialogTitle">Aktivera alle fellesskapsbutikkar?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Dette legg til kvar anime-fellesskapsbutikk nedanfor som tredjepartsrepository, etter ditt eige val.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Dette legg til kvar manga-fellesskapsbutikk nedanfor som tredjepartsrepository, etter ditt eige val.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Kjelder for vaksne (+18) vert verande skjulte med mindre du slår på innstillinga for NSFW-kjelder i Bla-innstillingane.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse er ikkje ansvarleg for tredjepartsinnhald, tilgjenge eller tryggleik. Du kan fjerna kva butikk som helst når som helst.</string>
-    <string name="communityStores.enableAllConfirm">Aktiver alle</string>
-    <string name="communityStores.summaryTitle">Fellesskapsbutikkar</string>
-    <string name="communityStores.summarySuccess">%1$s — aktivert</string>
-    <string name="communityStores.summaryFailed">%1$s — kunne ikkje leggjast til</string>
-    <string name="communityStores.errorNetwork">Kunne ikkje leggjast til: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Kunne ikkje leggjast til: repositoryet kunne ikkje verifiserast.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Kunne ikkje leggjast til: eit anna repository brukar allereie denne signeringsnøkkelen.</string>
-    <string name="communityStores.errorNeedsUpgrade">Kunne ikkje leggjast til: denne butikken kunne ikkje verifiserast.</string>
     <string name="communityStores.descGeneric">Tredjepartsrepository for utvidingar.</string>
     <string name="communityStores.descYuzonoAnime">Den største animekatalogen, med sterkast dekning av arabiske kjelder pluss engelske og globale kjelder.</string>
     <string name="communityStores.descSecozzi">Sjå frå ditt eige Jellyfin-, Stremio- eller Torbox-bibliotek. Aktivert som standard fordi det berre leverer media du sjølv hostar.</string>
@@ -401,91 +363,39 @@
     <string name="verse_update_now">Oppdater no</string>
     <string name="verse_update_later">Seinare</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Om Verse</string>
-    <string name="about_verse_disclaimer">Verse er ein lesar og spelar for kjelder du legg til sjølv. Verse hostar, lagrar eller distribuerer ingen medium — biblioteket ditt, kjeldene dine.</string>
     <string name="browse_clear_filters">Fjern filter</string>
-    <string name="browse_empty_results_hint">Ingenting her samsvarar med filtra dine. Fjern dei, eller søk på tvers av alle kjeldene dine.</string>
-    <string name="browse_from_source">frå %1$s</string>
     <string name="browse_genre_all">Alle sjangrar</string>
-    <string name="browse_listing_latest">Nyaste</string>
     <string name="browse_listing_popular">Populær</string>
-    <string name="browse_no_sources_message">Verse les frå kjelder du legg til. Legg til den første kjelda di for å byrje å bla.</string>
-    <string name="browse_no_sources_title">Ingen kjelder enno</string>
-    <string name="browse_results_count">%1$s resultat</string>
-    <string name="browse_search_all_sources">Søk i alle kjelder</string>
-    <string name="browse_source_error_title">Denne kjelda kunne ikkje lastast</string>
     <string name="ext_add_store_and_trust">Legg til butikk &amp; stol på</string>
     <string name="ext_add_store_named_and_trust">Legg til %1$s &amp; stol på</string>
     <string name="ext_counts_available">%1$s tilgjengelege</string>
     <string name="ext_counts_hidden_content">%1$s skjulte av innhaldsfilter</string>
     <string name="ext_counts_hidden_language">%1$s skjulte av språk</string>
     <string name="ext_no_stores_message">Ingen utvidingsbutikkar er lagde til enno, så det er ingenting å installere frå. Legg til ein butikk for å sjå utvidingar.</string>
-    <string name="home_because_section">Fordi du las</string>
-    <string name="home_because_subtitle">Tilrådingar frå AniList-metadata, basert på biblioteket ditt</string>
     <string name="home_because_title">Fordi du las %1$s</string>
-    <string name="home_browse_all">Bla i alle kjeldene dine</string>
     <string name="home_continue_title">Hald fram</string>
-    <string name="home_customize">Tilpass Heim</string>
     <string name="home_empty_add_sources">Legg til kjelder</string>
-    <string name="home_empty_browse">Bla</string>
-    <string name="home_empty_message">Verse viser biblioteket og kjeldene dine her. Legg til kjelder for å byrje å lese og sjå.</string>
     <string name="home_empty_title">Verse-et ditt er tomt</string>
     <string name="home_hero_continue">Hald fram</string>
     <string name="home_hero_details">Detaljar</string>
-    <string name="home_hero_read">Les</string>
-    <string name="home_new_chapters_subtitle">Frå biblioteket ditt, dei siste 7 dagane</string>
     <string name="home_new_chapters_title">Nye kapittel &amp; episodar</string>
     <string name="home_popular_on_source">Populær på %1$s</string>
-    <string name="home_popular_section">Populær på kjeldene dine</string>
-    <string name="home_popular_source_note">Live frå kjelda di — Verse hostar ingenting</string>
-    <string name="home_search_hint">Søk i kjeldene dine</string>
-    <string name="home_section_hidden">Skjult</string>
-    <string name="home_section_hide">Skjul</string>
-    <string name="home_section_pin">Fest øvst</string>
-    <string name="home_section_pinned">Fest</string>
-    <string name="home_section_visible">Vist</string>
     <string name="home_see_all">Sjå alle</string>
-    <string name="home_setup_choose">Vel butikkar</string>
-    <string name="home_setup_enable_anime">Aktiver alle anime-butikkar</string>
-    <string name="home_setup_enable_manga">Aktiver alle manga-butikkar</string>
-    <string name="home_setup_message">Verse hostar ingenting — det les og spelar frå kjelder du legg til. Aktiver fellesskapsbutikkar for å fylle hyllene dine, eller vel dine eigne.</string>
-    <string name="home_setup_title">Legg til kjeldene dine</string>
-    <string name="home_tier_chip">Innhald: %1$s</string>
-    <string name="home_tier_dialog_message">Verse viser berre utvidingar som samsvarar med innhaldsnivået ditt. Å senke det gjeld med ein gong; å heve det krev stadfesting i Bla-innstillingar.</string>
-    <string name="home_top_ten_title">Topp 10 i dag</string>
-    <string name="home_trending_source_note">Trending-info frå AniList-metadata — trykk for å finne det i kjeldene dine</string>
     <string name="home_trending_title">Trendar no</string>
     <string name="label_home">Heim</string>
-    <string name="library_category_empty">Ingenting i denne kategorien enno. Legg til titlar frå Bla eller Heim.</string>
-    <string name="library_empty_browse_sources">Legg til kjelder</string>
-    <string name="library_empty_discover">Oppdag</string>
-    <string name="library_empty_message">Titlar du lagrar frå kjeldene dine, vil bu her — manga, manhwa og anime saman.</string>
-    <string name="library_empty_title">Biblioteket ditt er tomt</string>
     <string name="library_filter_all">Alle</string>
-    <string name="library_progress_count">%1$s av %2$s</string>
-    <string name="library_remove_confirmation">Fjerne dei valde titlane frå biblioteket ditt? Lesehistorikken din vert verande.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Stigande</string>
     <string name="sort_direction_descending">Synkande</string>
     <string name="sources_add_extensions">Legg til utvidingar</string>
     <string name="sources_anime_extensions">Anime-utvidingar</string>
-    <string name="sources_anime_stores">Anime-utvidingsbutikkar</string>
-    <string name="sources_community_stores_subtitle">Valfrie tredjepartsbutikkar du aktiverer sjølv</string>
     <string name="sources_disable_source">Deaktiver kjelde</string>
-    <string name="sources_intro">Verse hostar ingenting — alt her kjem frå kjelder du legg til. Installer utvidingar, og les og sjå deretter frå dei i Bla.</string>
-    <string name="sources_manage_stores_subtitle">Lager som utvidingane dine installerast frå</string>
     <string name="sources_manga_extensions">Manga- &amp; manhwa-utvidingar</string>
-    <string name="sources_manga_stores">Manga-utvidingsbutikkar</string>
-    <string name="sources_more_subtitle">Kjeldene, utvidingane og butikkane dine</string>
-    <string name="sources_my_sources">Mine kjelder</string>
     <string name="sources_none_installed">Ingen kjelder installerte enno. Legg til ei utviding nedanfor, og kjeldene hennar visast her med ein gong.</string>
     <string name="sources_open_source">Opne kjelde</string>
     <string name="sources_search_hint">Søk i kjeldene dine</string>
-    <string name="sources_stores">Butikkar</string>
-    <string name="sources_tier_subtitle">Styrer kva utvidingar som visast</string>
-    <string name="sources_title">Kjelder &amp; utvidingar</string>
-    <string name="sources_untrusted_count">%1$s upålitelege</string>
     <string name="sources_updates_count">%1$s oppdateringar</string>
     <string name="store_fetch_failed_title">Nokre butikkar kunne ikkje nåast</string>
     <string name="store_match_banner_message">Desse utvidingane er signerte av ein butikk du enno ikkje har lagt til. Legg til butikken, og dei vert pålitelege.</string>
@@ -498,6 +408,581 @@
     <string name="updates_filter_yesterday">I går</string>
     <string name="work_find_in_sources">Finn i kjeldene dine</string>
     <string name="work_franchise_order">Sjå- / leserekkefølgje</string>
-    <string name="work_metadata_source_note">Detaljar og artwork-info frå AniList-metadata. Verse hostar ingenting — lesing og sjåing skjer i kjeldene dine.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Kunne ikkje lasta inn heimesida. Sjekk tilkoplinga og prøv igjen.</string>
+    <string name="verse_home_featured_page">Utvald %1$d av %2$d</string>
+
+    
+    <string name="verse_discover_title">Utforsk</string>
+    <string name="verse_discover_trending">Populært no</string>
+    <string name="verse_discover_no_sources">Legg til ei kjelde for å byrje å lese og sjå.</string>
+    <string name="verse_discover_no_results">Ingenting samsvarte med filtra dine.</string>
+    <string name="verse_discover_search_prompt">Søk etter anime, manga og manhwa i kjeldene dine.</string>
+    <string name="verse_discover_no_match">Ingen resultat for «%1$s».</string>
+    <string name="verse_discover_search_no_sources">Legg først til ei kjelde, søk deretter her.</string>
+    <string name="verse_discover_clear_search">Tøm søk</string>
+    <string name="verse_discover_trending_error">Populært kunne ikkje lastast no.</string>
+
+    
+    <string name="verse_work_about">Om</string>
+    <string name="verse_work_read_more">Les meir</string>
+    <string name="verse_work_read_less">Les mindre</string>
+    <string name="verse_work_no_description">Ingen skildring enno.</string>
+    <string name="verse_work_details">Detaljar</string>
+    <string name="verse_work_more">Meir</string>
+    <string name="verse_work_load_error">Kunne ikkje laste fleire detaljar om denne tittelen.</string>
+    <string name="verse_work_start_reading">Byrja å lesa</string>
+    <string name="verse_work_continue_reading">Hald fram · Kapittel %1$s</string>
+    <string name="verse_work_read_from_start">Les frå start</string>
+    <string name="verse_work_start_watching">Byrja å sjå</string>
+    <string name="verse_work_continue_watching">Hald fram · Episode %1$s</string>
+    <string name="verse_work_continue_watching_plain">Hald fram å sjå</string>
+    <string name="verse_work_watch_from_start">Sjå frå start</string>
+    <string name="verse_work_tracking">Sporing</string>
+    <string name="verse_work_copy_link">Kopier lenke</string>
+    <string name="verse_work_source_settings">Kjeldeinnstillingar</string>
+    <string name="verse_work_sort_newest">Nyaste først</string>
+    <string name="verse_work_sort_oldest">Eldste først</string>
+    <string name="verse_work_no_chapters">Ingen kapittel enno.</string>
+    <string name="verse_work_no_episodes">Ingen episodar enno.</string>
+    <string name="verse_work_no_seasons">Ingen sesongar enno.</string>
+    <string name="verse_work_read_state">Lese</string>
+    <string name="verse_work_watched_state">Sett</string>
+    <string name="verse_work_next">Neste</string>
+    <string name="verse_work_downloaded">Lasta ned</string>
+    <string name="verse_work_downloading">Lastar ned</string>
+    <string name="verse_work_sign_in">Logg inn</string>
+    <string name="verse_work_sign_in_prompt">Logg inn for å vurdera denne tittelen og lagra han i listene dine.</string>
+    <string name="verse_work_your_rating">Vurderinga di</string>
+    <string name="verse_work_your_reaction">Reaksjonen din</string>
+    <string name="verse_work_be_first">Vurder denne tittelen først.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d vurderingar</string>
+    <string name="verse_work_average_rating">Gjennomsnittleg vurdering</string>
+    <string name="verse_work_find_hint">Søk etter denne tittelen i kjeldene dine.</string>
+    <string name="verse_work_also_known_as">Også kjend som</string>
+    <string name="verse_work_format">Format</string>
+    <string name="verse_work_year">År</string>
+    <string name="verse_work_next_update">Neste oppdatering</string>
+    <string name="verse_work_related_on_source">Relatert i denne kjelda</string>
+    <string name="verse_work_type">Type</string>
+    <string name="verse_work_source">Kjelde</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Det er ingenting på denne lista enno.</string>
+    <string name="verse_library_category_main">Hovud</string>
+    <string name="verse_library_clear_search">Tøm søk</string>
+    <string name="verse_library_discover_titles">Oppdag titlar</string>
+    <string name="verse_library_done">Ferdig</string>
+    <string name="verse_library_empty_sentence">Titlar du lagrar, vil bu her.</string>
+    <string name="verse_library_more_options">Fleire alternativ</string>
+    <string name="verse_library_no_results_sentence">Ingenting samsvarer med søket ditt.</string>
+    <string name="verse_library_random_title">Opna ein tilfeldig tittel</string>
+    <string name="verse_library_remove">Fjern</string>
+    <string name="verse_library_search_hint">Søk i biblioteket ditt</string>
+    <string name="verse_library_selected_count">%1$s vald</string>
+    <string name="verse_profile_about_anilist_credit">Titteldetaljar og informasjon om illustrasjonar kjem frå AniList.</string>
+    <string name="verse_profile_account">Konto</string>
+    <string name="verse_profile_following_empty">Når du følgjer lesarar, visast dei her.</string>
+    <string name="verse_profile_following_title">Folk du følgjer</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Dataa dine</string>
+    <string name="verse_profile_group_your_app">Appen din</string>
+    <string name="verse_profile_no_followers_sentence">Ingen følgjarar enno.</string>
+    <string name="verse_profile_no_following_sentence">Du følgjer ingen enno.</string>
+    <string name="verse_profile_no_lists_sentence">Du har ingen lister enno.</string>
+    <string name="verse_profile_replay_tour">Spel av omvisinga på nytt</string>
+    <string name="verse_profile_retry">Prøv igjen</string>
+    <string name="verse_profile_sign_in_sentence">Logg inn for å synkronisere biblioteket ditt og følgje lesarar.</string>
+    <string name="verse_profile_sources">Kjelder</string>
+    <string name="verse_profile_stats_chapters">Leste kapittel</string>
+    <string name="verse_profile_stats_episodes">Sette episodar</string>
+    <string name="verse_profile_stats_titles">Følgde titlar</string>
+    <string name="verse_profile_updates">Oppdateringar</string>
+    <string name="verse_profile_user_not_found_sentence">Vi kunne ikkje finne denne lesaren.</string>
+    <string name="verse_profile_group_help">Hjelp og om</string>
+    <string name="verse_profile_advanced">Avansert</string>
+    <string name="verse_profile_advanced_subtitle">Lesar, spelar og meir</string>
+    <string name="verse_profile_content_tier_message">Å skjule 18+ skjuler 18+-titlar og vaksenkjelder. Blanda kjelder forblir synlege. Å vise alt ber om stadfesting på eininga di.</string>
+
+    
+    <string name="verse_first_run_title">Vel språk</string>
+    <string name="verse_first_run_subtitle">Du kan endre det seinare i Innstillingar.</string>
+    <string name="verse_first_run_continue">Hald fram</string>
+    <string name="verse_tour_home">Dette er heimen din. Nye og populære titlar visest her.</string>
+    <string name="verse_tour_browse">Finn anime, manga og manhwa her.</string>
+    <string name="verse_tour_library">Alt du følgjer, er her.</string>
+    <string name="verse_tour_done_title">Du er klar!</string>
+    <string name="verse_tour_done">Kos deg med Verse. Byrja med å laste ned kjeldene dine.</string>
+    <string name="verse_tour_next">Neste</string>
+    <string name="verse_tour_skip">Hopp over omvisinga</string>
+    <string name="verse_tour_finish">Få kjelder</string>
+    <string name="verse_download_all_sources">Last ned alle kjelder</string>
+    <string name="verse_download_all_subtitle">Legg til kjelder med eitt trykk. Du kan òg velje dine eigne nedanfor.</string>
+    <string name="verse_downloading_sources">Lastar ned kjelder…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Ferdig. %1$d kjelder installerte.</string>
+    <string name="verse_download_done_failures">%1$d installerte, %2$d kunne ikkje installerast. Prøv igjen nedanfor.</string>
+    <string name="verse_source_install">Installer</string>
+    <string name="verse_source_installing">Installerer…</string>
+    <string name="verse_source_installed">Installert</string>
+    <string name="verse_details">Detaljar</string>
+    <string name="verse_hide_details">Gøym detaljar</string>
+    <string name="verse_stores_intro_short">Vel ein butikk for å leggje til kjeldene hans.</string>
+    <string name="verse_store_short_yuzono">Anime på arabisk, engelsk og meir</string>
+    <string name="verse_store_short_secozzi">Ditt eige Jellyfin- eller Stremio-bibliotek</string>
+    <string name="verse_store_short_salmanbappi">Animekjelder på mange språk</string>
+    <string name="verse_store_short_project_nox">Fleire animekjelder</string>
+    <string name="verse_store_short_amrkmn">Tryggleikskopi av Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga og manhwa på mange språk</string>
+    <string name="verse_store_short_bilalmesk">Manga og manhwa på arabisk og engelsk</string>
+    <string name="verse_store_short_kavita">Din eigen Kavita-server</string>
+    <string name="verse_store_short_mhrepo">Manga-kjelder på mange språk</string>
+    <string name="verse_store_short_nyora">Fleire manga-kjelder</string>
+    <string name="verse_store_short_generic">Kjelder til biblioteket ditt</string>
+    <string name="verse_sources_all_installed">Alle kjelder er installerte.</string>
+    <string name="verse_store_install_failed">Kunne ikkje installere. Trykk for å prøve igjen.</string>
+    <string name="verse_sources_title">Kjelder</string>
+    <string name="verse_sources_preparing">Førebuing…</string>
+    <string name="verse_sources_choose_extensions">Vel utvidingar</string>
+    <string name="verse_sources_installed_count">%1$d av %2$d installert</string>
+    <string name="verse_sources_load_failed">Kunne ikkje lasta inn kjelder. Sjekk tilkoplinga og prøv igjen.</string>
+    <string name="verse_tour_start_reading">Byrja å lesa</string>
+    <string name="verse_tour_step_progress">%1$d av %2$d</string>
+    <string name="verse_guide_title">Kom i gang</string>
+    <string name="verse_guide_subtitle">Nokre valfrie steg. Du kan endra alt seinare i Innstillingar.</string>
+
+    
+    <string name="verse_home_empty_message">Legg til ei kjelde, så visest historiene dine her.</string>
+    <string name="verse_home_progress_chapters">%1$s av %2$s kapittel</string>
+    <string name="verse_home_progress_episodes">%1$s av %2$s episodar</string>
+    <string name="verse_discover_sources">Kjelder</string>
+    <string name="verse_discover_no_genre_in_source">Ingen %1$s-titlar i %2$s enno.</string>
+    <string name="verse_discover_section_empty">Ingenting her enno.</string>
+    <string name="verse_discover_nothing_loaded">Ingenting kunne lastast akkurat no.</string>
+    <string name="verse_discover_offline_banner">Ingenting vart lasta. Sjekk tilkoplinga og prøv igjen.</string>
+    <string name="verse_discover_see_all_trending">Sjå alle trendar</string>
+    <string name="verse_discover_show_less">Vis mindre</string>
+    <string name="verse_discover_more_sources">Fleire kjelder</string>
+    <string name="verse_discover_sources_off">Kjeldene dine er slått av. Slå på éi for å sjå titlane her.</string>
+    <string name="verse_discover_open_sources">Opne kjelder</string>
+    <string name="verse_discover_source_load_error">%1$s kunne ikkje lastast akkurat no.</string>
+    <string name="verse_discover_search_unreachable">Søket nådde ikkje kjeldene dine.</string>
+    <string name="verse_discover_search_empty_sources">Ingen treff i %1$d andre kjelder.</string>
+    <string name="verse_discover_found_in">Funnen i %1$s — opnar…</string>
+    <string name="verse_discover_popular_searches">Populære søk</string>
+    <string name="verse_discover_catalogue_error">Denne kjelda kunne ikkje lastast akkurat no.</string>
+    <string name="verse_discover_catalogue_empty">Ingenting her enno.</string>
+    <string name="verse_discover_in_library">I biblioteket</string>
+    <string name="verse_discover_search_sources_off">Kjeldene dine er slått av. Slå på éi og søk her.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Få kjeldene dine</string>
+    <string name="verse_download_all_subtitle_count">Legg til %1$d kjelder frå %2$d butikkar. Du kan òg velje dine eigne nedanfor.</string>
+    <string name="verse_sources_adding_stores">Legg til butikkar… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Ingenting her samsvarer med innhaldsinnstillinga di.</string>
+    <string name="verse_store_change_content_setting">Endre innhaldsinnstilling</string>
+    <string name="verse_store_load_failed">Kunne ikkje laste inn denne butikken.</string>
+    <string name="verse_store_loading">Lastar inn kjelder…</string>
+    <string name="verse_store_set_up">Set opp</string>
+    <string name="verse_store_self_hosted_hint">Opne han frå Kjeldene dine ovanfor for å skrive inn serveradressa di.</string>
+    <string name="verse_stores_self_hosted_title">Din eigen server</string>
+    <string name="verse_stores_self_hosted_intro">Desse koplar til ein server du køyrer sjølv. Dei er ikkje ein del av Last ned alle.</string>
+    <string name="verse_store_backup_copy">Tryggleikskopi</string>
+    <string name="verse_tier_safe">Trygg</string>
+    <string name="verse_tier_mixed">Blanda</string>
+    <string name="verse_tier_some_18plus">Nokre 18+</string>
+    <string name="verse_store_error_plain">Kunne ikkje nå denne butikken. Kontroller tilkoplinga og prøv igjen.</string>
+    <string name="verse_store_error_detail">Feildetalj: %1$s</string>
+    <string name="verse_sources_no_search_results">Ingen kjelder samsvarer med «%1$s».</string>
+    <string name="verse_sources_clear_search">Tøm søk</string>
+    <string name="verse_sources_untrusted_plain">%1$d ventar på godkjenninga di</string>
+
+    
+    <string name="verse_work_clear_filters">Fjern filter</string>
+    <string name="verse_work_continue_reading_plain">Hald fram med å lese</string>
+    <string name="verse_work_continue_season">Hald fram · Sesong %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Filtra dine gøymer alle kapittel.</string>
+    <string name="verse_work_filtered_empty_episodes">Filtra dine gøymer alle episodar.</string>
+    <string name="verse_work_filtered_empty_seasons">Filtra dine gøymer alle sesongar.</string>
+    <string name="verse_work_find_other_sources">Finn i andre kjelder</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Lett roman</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Musikk</string>
+    <string name="verse_work_format_novel">Roman</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Enkeltståande historie</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Spesial</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Kort TV</string>
+    <string name="verse_work_list_failed">Dette kunne ikkje leggjast til i lista. Prøv igjen.</string>
+    <string name="verse_work_list_visibility">Kven kan sjå denne lista?</string>
+    <string name="verse_work_migrate_plain">Flytt til ei anna kjelde</string>
+    <string name="verse_work_missing_items">%1$d nummer manglar i denne lista.</string>
+    <string name="verse_work_open_anilist">Opne på AniList</string>
+    <string name="verse_work_open_season">Opne sesong %1$s</string>
+    <string name="verse_work_open_source_page">Opne kjeldsida</string>
+    <string name="verse_work_rating_failed">Vurderinga di kunne ikkje lagrast. Prøv igjen.</string>
+    <string name="verse_work_ratings_count">%1$d vurderingar</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Fjern frå bibliotek</string>
+    <string name="verse_work_role_background">Bakgrunn</string>
+    <string name="verse_work_role_main">Hovudrolle</string>
+    <string name="verse_work_role_supporting">Birolle</string>
+    <string name="verse_work_select_hint">Trykk lenge på eit element for å velje det.</string>
+    <string name="verse_work_showing_of">Viser %1$d av %2$d</string>
+    <string name="verse_work_sort_alpha">Alfabetisk</string>
+    <string name="verse_work_sort_az">A til Z</string>
+    <string name="verse_work_sort_date">Etter dato</string>
+    <string name="verse_work_sort_number">Etter nummer</string>
+    <string name="verse_work_sort_source">Kjelda si rekkjefølgje</string>
+    <string name="verse_work_sort_za">Z til A</string>
+    <string name="verse_work_update_interval_plain">Intervall for oppdateringssjekk</string>
+    <string name="verse_work_verse_average">Verse-gjennomsnitt</string>
+    <string name="verse_work_view_cover">Sjå omslag</string>
+    <string name="verse_work_you_are_here">Du er her</string>
+    <string name="verse_library_action_move">Flytt</string>
+    <string name="verse_library_action_read">Lese</string>
+    <string name="verse_library_action_unread">Ulesen</string>
+    <string name="verse_library_continue">Hald fram</string>
+    <string name="verse_library_error_sentence">Noko gjekk gale under innlasting av biblioteket ditt.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Fjerne %1$s titlar frå biblioteket ditt? Lesehistorikken din vert bevart.</string>
+    <string name="verse_library_remove_confirm_one">Fjerne 1 tittel frå biblioteket ditt? Lesehistorikken din vert bevart.</string>
+    <string name="verse_library_retry">Prøv igjen</string>
+    <string name="verse_library_select_titles">Vel titlar</string>
+    <string name="verse_library_show_all">Vis alle</string>
+    <string name="verse_library_type_empty_sentence">Ingen titlar av denne typen enno.</string>
+    <string name="verse_profile_advanced_title">Avanserte innstillingar</string>
+    <string name="verse_profile_back">Tilbake</string>
+    <string name="verse_profile_backup_storage">Tryggingskopi og lagring</string>
+    <string name="verse_profile_copy_debug">Kopier feilsøkingsinfo</string>
+    <string name="verse_profile_creating_list">Opprettar liste…</string>
+    <string name="verse_profile_deleting_account">Slettar konto…</string>
+    <string name="verse_profile_downloads_subtitle">Lagra kapittel og episodar</string>
+    <string name="verse_profile_follow_failed">Kunne ikkje oppdatere følging. Prøv igjen.</string>
+    <string name="verse_profile_go_to_sign_in">Gå til innlogging</string>
+    <string name="verse_profile_list_empty_sentence">Denne lista er tom.</string>
+    <string name="verse_profile_list_error_sentence">Noko gjekk gale under innlasting av denne lista.</string>
+    <string name="verse_profile_load_error_sentence">Noko gjekk gale under innlasting av denne lesaren.</string>
+    <string name="verse_profile_not_synced_yet">Ikkje synkronisert enno</string>
+    <string name="verse_profile_open_profile">Opne profil</string>
+    <string name="verse_profile_open_reader">Opne ein lesar etter brukarnamn</string>
+    <string name="verse_profile_saving">Lagrar…</string>
+    <string name="verse_profile_sign_out_confirm">Logge ut av Verse? Biblioteket ditt på denne eininga vert bevart.</string>
+    <string name="verse_profile_signing_in">Loggar inn…</string>
+    <string name="verse_profile_unnamed_reader">Verse-lesar</string>
+    <string name="verse_profile_uploading_avatar">Lastar opp bilete…</string>
+
+    
+    <string name="verse_tier_lock_needed">Angi først ein skjermlås på eininga for å heve innhaldsnivået.</string>
+
+    
+    <string name="verse_home_hero_view">Sjå</string>
+    <string name="verse_home_top_ten_trending">Topp 10 trending</string>
+    <string name="verse_home_search_hint">Søk etter historiar</string>
+    <string name="verse_home_offline_note">Du er fråkopla. Viser biblioteket ditt.</string>
+
+    
+    <string name="verse_discover_filters">Filter</string>
+    <string name="verse_discover_more_genres">Fleire sjangrar</string>
+    <string name="verse_discover_genres">Sjangrar</string>
+    <string name="verse_discover_website">Nettstad</string>
+    <string name="verse_discover_languages">Språk</string>
+    <string name="verse_discover_search_partial">Nokre kjelder kunne ikkje nåast. Viser dei som svarte.</string>
+    <string name="verse_discover_search_partial_empty">Nokre kjelder kunne ikkje nåast, og resten fann ingenting for \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Kjeldene dine</string>
+    <string name="verse_sources_see_stores">Sjå butikkane nedanfor</string>
+    <string name="verse_sources_setup_needed">Innhaldsinnstillinga di gøymer alle kjelder. Endre henne for å få kjelder.</string>
+    <string name="verse_download_stopped">Stoppa. %1$d kjelder installerte.</string>
+    <string name="verse_source_queued">I kø</string>
+    <string name="verse_source_hidden_by_tier">Installert — gøymd av innhaldsinnstillinga di</string>
+    <string name="verse_language_no_match">Ingen språk samsvarar med «%1$s».</string>
+    <string name="verse_tour_sources_hint">Denne knappen hentar kjeldene dine. Etter omvisinga trykkjer du på han — eller vel dine eigne nedanfor.</string>
+    <string name="verse_store_search_hint">Søk etter utvidingar</string>
+    <string name="verse_store_no_extension_match">Ingen utvidingar samsvarar med «%1$s».</string>
+
+    
+    <string name="verse_theme_sentence">Vel korleis Verse skal sjå ut. Det endrar seg med ein gong.</string>
+    <string name="verse_theme_system_subtitle">Følg telefonen</string>
+    <string name="verse_theme_light_subtitle">Lys bakgrunn</string>
+    <string name="verse_theme_dark_subtitle">Mørkeblå bakgrunn</string>
+    <string name="verse_downloads_used">brukt av nedlastingar</string>
+    <string name="verse_downloads_see_titles">Sjå nedlasta titlar</string>
+    <string name="verse_downloads_wifi_only">Last ned berre på Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Spar mobildata</string>
+    <string name="verse_downloads_location">Plassering av nedlastingar</string>
+    <string name="verse_downloads_delete_all">Slett alle nedlastingar</string>
+    <string name="verse_downloads_delete_all_subtitle">Frigjer plass på denne telefonen</string>
+    <string name="verse_downloads_delete_confirm">Alle nedlasta kapittel og episodar vert sletta. Biblioteket ditt vert verande.</string>
+    <string name="verse_downloads_deleted">Nedlastingar sletta</string>
+    <string name="verse_downloads_delete_failed">Kunne ikkje slette nedlastingar. Prøv igjen.</string>
+    <string name="verse_downloads_deleting">Slettar nedlastingar…</string>
+    <string name="verse_copied">Kopiert</string>
+    <string name="verse_language_search_hint">Søk etter språk</string>
+    <string name="verse_language_clear_search">Tøm søk</string>
+    <string name="verse_language_no_results">Ingen språk samsvarer med søket ditt.</string>
+    <string name="verse_library_filter">Filter</string>
+    <string name="verse_library_select">Vel</string>
+    <string name="verse_library_selected_hidden">%1$s valt og skjult av filter</string>
+    <string name="verse_library_undo">Angre</string>
+    <string name="verse_library_action_failed">Det verka ikkje. Prøv igjen.</string>
+    <string name="verse_library_category_gone">Denne lista er ikkje lenger tilgjengeleg.</string>
+    <string name="verse_library_identifying">Identifiserer…</string>
+    <string name="verse_library_identify_failed">Nokre titlar kunne ikkje identifiserast.</string>
+    <string name="verse_library_lists_title">Lister</string>
+    <string name="verse_library_lists_showing">Viser %1$s av %2$s lister</string>
+    <string name="verse_library_list_hidden">Skjult</string>
+    <string name="verse_library_list_show">Vis</string>
+    <string name="verse_library_new_list_hint">Namn på ny liste</string>
+    <string name="verse_library_create_list">Opprett</string>
+    <string name="verse_library_unread_count">%1$s ulese</string>
+    <string name="verse_list_add_titles">Legg til titlar</string>
+    <string name="verse_list_add_failed">Kunne ikkje leggje til tittelen. Prøv igjen.</string>
+    <string name="verse_list_not_found">Denne lista er ikkje lenger tilgjengeleg.</string>
+    <string name="verse_list_no_candidates">Titlar du lagrar i biblioteket, visest her.</string>
+    <string name="verse_list_already_added">Allereie på denne lista</string>
+    <string name="verse_profile_last_synced">Sist synkronisert: %1$s</string>
+    <string name="verse_username_label">Brukarnamn</string>
+    <string name="verse_advanced_appearance_subtitle">Alle fargetema og skjermval</string>
+    <string name="verse_advanced_downloads_subtitle">Hastigheit, format og automatiske nedlastingar</string>
+    <string name="verse_advanced_library_subtitle">Sortering, kategoriar og oppdateringar</string>
+    <string name="verse_advanced_reader_subtitle">Sider, retning og lesekomfort</string>
+    <string name="verse_advanced_player_subtitle">Avspeling, undertekstar og rørsler</string>
+    <string name="verse_advanced_tracking_subtitle">Kopla til sporingstenester</string>
+    <string name="verse_advanced_browse_subtitle">Kjelder og utvidingar si åtferd</string>
+    <string name="verse_advanced_security_subtitle">Lås appen og verna tilgangen</string>
+    <string name="verse_advanced_advanced_subtitle">Tekniske val for ekspertar</string>
+
+    
+    <string name="verse_work_airing_in">Sendast om %1$s</string>
+    <string name="verse_work_chapter_fallback">Kapittel</string>
+    <string name="verse_work_delete_chapters_count">Slette %1$d kapittel?</string>
+    <string name="verse_work_delete_episodes_count">Slette %1$d episodar?</string>
+    <string name="verse_work_episode_fallback">Episode</string>
+    <string name="verse_work_filter_any">Alle</string>
+    <string name="verse_work_filter_exclude">Ekskluder</string>
+    <string name="verse_work_filter_include">Inkluder</string>
+    <string name="verse_work_no_extra_info">Ingen ekstra info om dette verket.</string>
+    <string name="verse_work_ratings_unavailable">Vurderingar er ikkje tilgjengelege for denne tittelen.</string>
+    <string name="verse_work_scanlator_hidden">Skjult</string>
+    <string name="verse_work_scanlator_hidden_chapters">Scanlator-filteret ditt skjuler alle kapittel.</string>
+    <string name="verse_work_scanlator_shown">Vist</string>
+    <string name="verse_work_selected_count">%1$d vald</string>
+    <string name="verse_work_show_badges">Vis merke</string>
+    <string name="verse_work_show_titles">Vis titlar</string>
+    <string name="verse_work_tap_again_remove">Trykk på vurderinga di igjen for å fjerne ho.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 kjelde er skjult av innhaldsinnstillinga di</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d kjelder er skjult av innhaldsinnstillinga di</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Vis alle</string>
+    <string name="verse_work_scanlator_hide_all">Skjul alle</string>
+
+    
+    <string name="verse_genre_dementia">Demens</string>
+    <string name="verse_genre_demons">Demonar</string>
+    <string name="verse_genre_game">Spel</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Historisk</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magi</string>
+    <string name="verse_genre_martial_arts">Kampsport</string>
+    <string name="verse_genre_military">Militær</string>
+    <string name="verse_genre_parody">Parodi</string>
+    <string name="verse_genre_police">Politi</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Skoleliv</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Rommet</string>
+    <string name="verse_genre_super_power">Superkraft</string>
+    <string name="verse_genre_vampire">Vampyr</string>
+    <string name="verse_search_genre_by_name">Søkt på namn</string>
+    <string name="verse_search_genre_chip">Sjanger: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Lagre ein kopi av biblioteket og innstillingane dine, eller hent ein tilbake.</string>
+    <string name="verse_backup_now">Sikkerheitskopier no</string>
+    <string name="verse_backup_started">Sikkerheitskopiering starta</string>
+    <string name="verse_backup_last">Siste sikkerheitskopi: %1$s</string>
+    <string name="verse_backup_never">Det er ingen sikkerheitskopi på denne telefonen enno.</string>
+    <string name="verse_advanced_data_subtitle">Sikkerheitskopiplan, buffer og biblioteks eksport</string>
+    <string name="verse_downloads_delete_partial">Nokre nedlastingar kunne ikkje slettast. %1$s er framleis på telefonen din.</string>
+    <string name="verse_downloads_location_app_folder">Verse-appmappe</string>
+    <string name="verse_library_identify_failed_soft">Kunne ikkje identifisere — trykk for å prøve igjen</string>
+    <string name="verse_profile_sign_in_unavailable">Innlogging er ikkje tilgjengeleg i denne versjonen enno. Alt anna fungerer utan konto.</string>
+    <string name="verse_theme_colors_on">Verse-fargar er på</string>
+    <string name="verse_theme_colors_off">Andre fargar er på. Vel Lys, Mørk eller System for å bruke Verse-fargar.</string>
+    <string name="verse_list_candidates_loading">Lastar inn titlane dine…</string>
+    <string name="verse_list_candidates_failed">Titlane dine kunne ikkje lastast inn.</string>
+
+    
+    <string name="verse_sources_all_off">Kjeldene dine er slått av. Du kan slå dei på att i Extensions.</string>
+    <string name="verse_sources_manage_extensions">Administrer Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Finn denne tittelen</string>
+    <string name="verse_manual_match_explain">Vi kunne ikkje matche denne tittelen automatisk. Vel den rette:</string>
+    <string name="verse_manual_match_none">Ingen av desse</string>
+    <string name="verse_manual_match_no_results">Vi fann ingenting for denne tittelen.</string>
+    <string name="verse_manual_match_failed">Kunne ikkje laste inn treff. Sjekk tilkoplinga og prøv igjen.</string>
+    <string name="verse_manual_match_searching">Søkjer…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Skriv tittelen på engelsk eller romaji</string>
+    <string name="verse_manual_match_search_action">Søk</string>
+
+    
+    <string name="verse_restore_sentence">Dette hentar tilbake biblioteket, listene og innstillingane dine frå tryggleikskopifila du valde. Det som er på denne telefonen no, blir erstatta med innhaldet i fila.</string>
+    <string name="verse_restore_chosen_file">Fila du valde: %1$s</string>
+    <string name="verse_restore_unnamed_file">Tryggleikskopifil</string>
+    <string name="verse_restore_checking">Kontrollerer denne fila…</string>
+    <string name="verse_restore_working">Gjenopprettar tryggleikskopien din… Dette kan ta litt tid. Du kan forlata denne skjermen — Verse gir deg melding når det er ferdig.</string>
+    <string name="verse_restore_done">Biblioteket ditt er tilbake. Innstillingane samsvarer med fila, unntatt innhaldsinnstillinga di, som ei gjenoppretting aldri hevar.</string>
+    <string name="verse_restore_failed">Gjenopprettinga vart ikkje ferdig. Sjekk biblioteket ditt, og prøv igjen — eller vel ei anna tryggleikskopifil.</string>
+    <string name="verse_restore_invalid_file">Denne fila kunne ikkje lesast som ein Verse-tryggleikskopi. Vel ei tryggleikskopifil laga av Verse, og prøv igjen.</string>
+    <string name="verse_restore_missing_note">Nokre ting i denne tryggleikskopien treng kjelder eller kontoar som ikkje er klare på denne telefonen enno. Du kan likevel gjenoppretta; dei delane kan kanskje ikkje opnast før du legg dei til.</string>
+    <string name="verse_restore_pick_other">Vel ei anna fil</string>
+    <string name="verse_downloads_location_loading">Kontrollerer…</string>
+    <string name="verse_library_list_will_show">Vert vist når du trykkjer på Ferdig</string>
+    <string name="verse_library_list_keep_hidden">Hald skjult</string>
+    <string name="verse_library_removed_count">Fjerna %1$d titlar frå biblioteket ditt</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Fjern sjanger</string>
+    <string name="verse_discover_sources_tier_hidden">Innhaldsinnstillinga di skjuler kjeldene dine. Endre henne for å sjå dei her.</string>
+    <string name="verse_discover_change_content_setting">Endre innhaldsinnstilling</string>
+    <string name="verse_discover_sources_language_hidden">Språkinnstillinga di skjuler kjeldene dine. Slå på eit språk i Kjelder for å sjå dei her.</string>
+
+    
+    <string name="verse_restore_waiting">Ei anna gjenoppretting blir fullført først. Di startar av seg sjølv. Du kan forlate denne skjermen — Verse startar henne for deg.</string>
+    <string name="verse_restore_background">Gjenopprettar framleis i bakgrunnen. Du kan gå — biblioteket ditt blir oppdatert når det er ferdig.</string>
+    <string name="verse_library_selected_list_a11y">%1$s-lista er vald. Trykk for å vise hovudlista di.</string>
+    <string name="verse_library_titles_in_list">%1$s titlar på denne lista</string>
+    <string name="verse_library_titles_in_list_one">1 tittel på denne lista</string>
+    <string name="verse_library_titles_all_lists">%1$s titlar på alle lister</string>
+    <string name="verse_library_titles_all_lists_one">1 tittel på alle lister</string>
+
+    
+    <string name="verse_home_badge_unread">Uleste kapittel og episodar på kjelder du kan sjå: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Lagrar…</string>
+    <string name="verse_manual_match_confirm_failed">Kunne ikkje lagra dette treffet. Sjekk tilkoplinga di, og prøv igjen.</string>
+
+    
+    <string name="verse_download_nothing_new">Det er ingenting nytt å laste ned.</string>
+    <string name="verse_sources_extensions_off">Dei installerte kjeldene dine er slått av. Slå dei på att i Extensions.</string>
+    <string name="verse_sources_only_local">Førebels berre dei lokale filene dine.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Innhaldsinnstillinga di skjuler denne kjelda. Endre henne for å sjå titlane hennar her.</string>
+    <string name="verse_discover_trending_tier_hidden">Innhaldsinnstillinga di skjuler populære titlar. Endre henne for å sjå dei her.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Ferdig. %1$d kjelder installerte. %2$d hoppa over på grunn av innhaldsinnstillinga di.</string>
+    <string name="verse_download_done_skipped_failures">%2$d hoppa over på grunn av innhaldsinnstillinga di. %1$d installerte, %3$d kunne ikkje installerast. Prøv igjen nedanfor.</string>
+    <string name="verse_download_stopped_skipped">Stoppa. %1$d kjelder installerte. %2$d hoppa over på grunn av innhaldsinnstillinga di.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Det er ingen populære %1$s-titlar akkurat no.</string>
+    <string name="verse_search_locals_only_tier_hidden">Akkurat no kan berre dine lokale filer søkjast i. Dei andre kjeldene dine er skjulte av innhaldsinnstillinga di.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Innhaldsinnstillinga di gøymer denne tittelen. Endre henne for å sjå meir om han her.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Gjenopprettinga vart avbroten før ho var ferdig.</string>
+    <string name="verse_restore_foreign_running">Ei gjenoppretting køyrer allereie. Når ho er ferdig, kan du gjenopprette denne fila.</string>
+    <string name="verse_library_tier_hidden_count">%1$d titlar er gøymde av innhaldsinnstillinga di</string>
+    <string name="verse_library_tier_hidden_one">1 tittel er gøymd av innhaldsinnstillinga di</string>
+    <string name="verse_library_list_hidden_search">Ingen treff i denne lista. Treffa dine er i dei andre listene dine.</string>
+    <string name="verse_library_list_hidden_filter">Typefilteret ditt gøymer denne lista.</string>
+    <string name="verse_library_search_type_hidden">Typefilteret ditt gøymer treffa dine.</string>
+    <string name="verse_library_see_your_titles">Sjå titlane dine</string>
+    <string name="verse_tier_auth_failed">Det gjekk ikkje gjennom. Innhaldsinnstillinga di er uendra.</string>
+    <string name="verse_profile_avatar_too_large">Det biletet er for stort. Vel eit mindre.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Fleire alternativ for %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Ingen treff på listene dine som blir viste. Treffa dine er på dei skjulte listene dine.</string>
+    <string name="verse_library_type_hidden_lists">Ingen titlar av denne typen på listene dine som blir viste. Dine er på dei skjulte listene dine.</string>
+    <string name="verse_library_titles_hidden_lists">Titlane dine er på dei skjulte listene dine.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Skjult tittel</string>
+    <string name="verse_list_add_check_failed">Kunne ikkje kontrollere denne tittelen no. Prøv igjen om litt.</string>
+    <string name="verse_downloads_delete_still_working">Slettar framleis nedlastingar. Dette kan ta litt tid.</string>
+    <string name="verse_downloads_deleting_hide">Skjul</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Ingen resultat for \"%1$s\" i dei lokale filene dine. Legg til kjelder for å søkje meir.</string>
+    <string name="verse_work_tier_unchecked">Denne tittelen kunne ikkje kontrollerast enno, så han forblir skjult inntil vidare. Prøv igjen, eller endre innhaldsinnstillinga di for å sjå han.</string>
+    <string name="verse_list_add_hidden_by_tier">Den tittelen er skjult av innhaldsinnstillinga di, så han vart ikkje lagt til.</string>
+    <string name="verse_download_run_error">Noko gjekk gale, så nedlastinga stoppa tidleg. %1$d kjelder vart installerte. Prøv igjen nedanfor.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Akkurat no kan berre dine lokale filer søkjast i. Kjeldene dine er slått av.</string>
+    <string name="verse_search_locals_only_language_hidden">Akkurat no kan berre dine lokale filer søkjast i. Språkinnstillinga di skjuler kjeldene dine.</string>
+    <string name="verse_work_tier_checking">Kontrollerer denne tittelen…</string>
+    <string name="verse_work_tier_unchecked_no_match">Denne tittelen kunne ikkje kontrollerast enno, så han forblir skjult inntil vidare. Finn den rette tittelen for å kontrollere han, eller endre innhaldsinnstillinga di for å sjå han.</string>
+    <string name="verse_profile_list_more_title_one">1 tittel til</string>
+    <string name="verse_profile_list_more_titles">%1$d titlar til</string>
+    <string name="verse_language_results_count">Språk: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Innhaldsinnstillinga di kunne ikkje gjenopprettast, så ho blir verande som ho var. Alt anna er tilbake.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Kontrollerer 1 tittel…</string>
+    <string name="verse_profile_list_checking_count">Kontrollerer %1$d titlar…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Vurderingar kunne ikkje lastast. Sjekk tilkoplinga og prøv igjen.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Funnen i %1$s — opne det frå resultata nedanfor</string>
+
+    <!-- Verse -->
+    <string name="not_selected">Ikkje vald</string>
+    <string name="selected">Vald</string>
 </resources>

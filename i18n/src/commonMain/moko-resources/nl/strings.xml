@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Naam</string>
     <string name="categories">Categorieën</string>
@@ -816,21 +816,15 @@
     <string name="manga_interval_expected_update">Nieuwe hoofdstukken zijn geschat om uit te komen in ongeveer %1$s. Word ongeveer elke %2$s gecontroleerd.</string>
     <string name="pref_incognito_mode_extension_summary">Pauseer leesgeschiedenis voor extensie</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW-animebronnen tonen</string>
-    <string name="pref_manga_content_tier">Manga-inhoudsniveau</string>
-    <string name="pref_manga_content_tier_safe_only">Alleen veilig</string>
-    <string name="pref_manga_content_tier_safe_mixed">Veilig + gemengd</string>
+    
+    <string name="pref_manga_content_tier">Inhoudsniveau</string>
+    <string name="pref_manga_content_tier_safe_only">18+ verbergen</string>
     <string name="pref_manga_content_tier_all">Alles, inclusief NSFW (18+)</string>
     <string name="unified_search_title">Uniform zoeken</string>
     <string name="unified_search_hint">Doorzoek al je bronnen…</string>
     <string name="unified_search_tab_all">Alles</string>
-    <string name="unified_search_tab_arabic">Arabische bronnen</string>
-    <string name="unified_search_tab_english">Engelse bronnen</string>
     <string name="unified_search_show_more">Meer tonen</string>
     <string name="unified_search_exact_match">Exacte overeenkomst</string>
-    <string name="unified_search_source_error">Deze bron kon niet worden doorzocht</string>
-    <string name="unified_search_no_sources">Nog geen bronnen geïnstalleerd</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -851,10 +845,7 @@
     <string name="work_relation_summary">Samenvatting</string>
     <string name="work_relation_other">Gerelateerd</string>
     <string name="verse_profile">Profiel</string>
-    <string name="verse_profile_signed_out_title">Je Verse-profiel</string>
-    <string name="verse_profile_signed_out_summary">Log in om je bibliotheek en leesvoortgang op al je apparaten te synchroniseren, werken te beoordelen, openbare lijsten te maken en andere lezers te volgen. De app blijft volledig bruikbaar zonder account.</string>
     <string name="verse_sign_in_google">Inloggen met Google</string>
-    <string name="verse_sign_in_coming_soon">Inloggen binnenkort beschikbaar</string>
     <string name="verse_sign_out">Uitloggen</string>
     <string name="verse_delete_account">Account verwijderen</string>
     <string name="verse_delete_account_confirm">Je Verse-account en alle gesynchroniseerde gegevens verwijderen? Dit kan niet ongedaan worden gemaakt. Je lokale bibliotheek op dit apparaat blijft ongewijzigd.</string>
@@ -867,16 +858,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Profiel bewerken</string>
     <string name="verse_change_avatar">Avatar wijzigen</string>
-    <string name="verse_privacy_note">Synchronisatie slaat je bibliotheekitems en je lees- en kijkvoortgang, je beoordelingen en lijsten en je profiel op. Er wordt niets geüpload zolang je bent uitgelogd. Het verwijderen van je account verwijdert alles van de server.</string>
-    <string name="verse_stats_works">Werken</string>
-    <string name="verse_stats_completed">Voltooid</string>
     <string name="verse_followers">Volgers</string>
     <string name="verse_following">Volgend</string>
     <string name="verse_follow">Volgen</string>
     <string name="verse_unfollow">Ontvolgen</string>
-    <string name="verse_find_people">Mensen vinden</string>
-    <string name="verse_username_search_hint">Zoeken op gebruikersnaam</string>
-    <string name="verse_user_not_found">Gebruiker niet gevonden</string>
     <string name="verse_my_lists">Mijn lijsten</string>
     <string name="verse_no_lists_yet">Nog geen lijsten</string>
     <string name="verse_create_list">Lijst maken</string>
@@ -886,8 +871,6 @@
     <string name="verse_add_to_list">Toevoegen aan lijst</string>
     <string name="verse_added_to_list">Toegevoegd aan lijst</string>
     <string name="verse_ratings">Beoordelingen</string>
-    <string name="verse_rate_this">Beoordeel dit werk</string>
-    <string name="verse_rating_average">%1$s gemiddeld uit %2$d Verse-beoordelingen</string>
     <string name="verse_rating_anilist">AniList-gemiddelde %s</string>
     <string name="verse_reaction_love">Geweldig</string>
     <string name="verse_reaction_like">Leuk</string>
@@ -901,37 +884,16 @@
     <string name="verse_sync_failed">Synchronisatie mislukt, nieuwe poging volgt</string>
     <string name="verse_generic_error">Er ging iets mis. Probeer het opnieuw.</string>
     <string name="communityStores.title">Community-stores</string>
-    <string name="communityStores.settingsSubtitle">Optionele repositories van derden die je zelf inschakelt</string>
-    <string name="communityStores.intro">Verse wordt alleen geleverd met veilige, legale stores ingeschakeld. De community-stores hieronder zijn repositories van derden: er wordt niets toegevoegd totdat je op Inschakelen tikt, en Verse host of onderschrijft hun inhoud niet.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
-    <string name="communityStores.enableAll">Alles inschakelen</string>
-    <string name="communityStores.enable">Inschakelen</string>
-    <string name="communityStores.enabled">Ingeschakeld</string>
     <string name="communityStores.languages">Talen: %1$s</string>
     <string name="communityStores.arabicVerified">Arabische bronnen inbegrepen</string>
     <string name="communityStores.origin">Herkomst: %1$s</string>
     <string name="communityStores.fingerprint">Handtekeningsleutel: %1$s</string>
-    <string name="communityStores.tierSafe">Veilig</string>
-    <string name="communityStores.tierMixed">Gemengd</string>
-    <string name="communityStores.tierMixed18">Gemengd +18</string>
     <string name="communityStores.thirdPartyWarning">Repository van een derde partij, toegevoegd naar jouw keuze. Verse host of onderschrijft de inhoud ervan niet.</string>
     <string name="communityStores.selfHostedNote">Zelf gehost: dit verbindt met een server en bibliotheek die je zelf beheert. Er is geen openbare catalogus.</string>
     <string name="communityStores.upgradeNote">Deze store gebruikt het moderne storeformaat. De extensies ervan worden direct geïnstalleerd en uitgevoerd.</string>
     <string name="communityStores.openMangaRepos">Manga-extensiestores openen</string>
-    <string name="communityStores.enableAllDialogTitle">Alle community-stores inschakelen?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Dit voegt elke anime-community-store hieronder toe als repository van een derde partij, naar jouw eigen keuze.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Dit voegt elke manga-community-store hieronder toe als repository van een derde partij, naar jouw eigen keuze.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Bronnen voor volwassenen (+18) blijven verborgen, tenzij je de voorkeur voor NSFW-bronnen inschakelt in de instellingen van Ontdekken.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse is niet verantwoordelijk voor inhoud, beschikbaarheid of veiligheid van derden. Je kunt elke store op elk moment verwijderen.</string>
-    <string name="communityStores.enableAllConfirm">Alles inschakelen</string>
-    <string name="communityStores.summaryTitle">Community-stores</string>
-    <string name="communityStores.summarySuccess">%1$s — ingeschakeld</string>
-    <string name="communityStores.summaryFailed">%1$s — kon niet worden toegevoegd</string>
-    <string name="communityStores.errorNetwork">Kon niet worden toegevoegd: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Kon niet worden toegevoegd: de repository kon niet worden geverifieerd.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Kon niet worden toegevoegd: een andere repository gebruikt deze handtekeningsleutel al.</string>
-    <string name="communityStores.errorNeedsUpgrade">Kon niet worden toegevoegd: deze store kon niet worden geverifieerd.</string>
     <string name="communityStores.descGeneric">Extensierepository van een derde partij.</string>
     <string name="communityStores.descYuzonoAnime">De grootste animecatalogus, met de sterkste dekking van Arabische bronnen plus Engelse en wereldwijde bronnen.</string>
     <string name="communityStores.descSecozzi">Kijk vanuit je eigen Jellyfin-, Stremio- of Torbox-bibliotheek. Standaard ingeschakeld omdat er alleen media wordt aangeboden die je zelf host.</string>
@@ -950,91 +912,39 @@
     <string name="verse_update_now">Nu bijwerken</string>
     <string name="verse_update_later">Later</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Over Verse</string>
-    <string name="about_verse_disclaimer">Verse is een lezer en speler voor bronnen die je zelf toevoegt. Verse host, bewaart of verspreidt geen media — jouw bibliotheek, jouw bronnen.</string>
     <string name="browse_clear_filters">Filters wissen</string>
-    <string name="browse_empty_results_hint">Niets hier voldoet aan je filters. Wis ze, of zoek in al je bronnen.</string>
-    <string name="browse_from_source">van %1$s</string>
     <string name="browse_genre_all">Alle genres</string>
-    <string name="browse_listing_latest">Nieuwste</string>
     <string name="browse_listing_popular">Populair</string>
-    <string name="browse_no_sources_message">Verse leest uit bronnen die je toevoegt. Voeg je eerste bron toe om te beginnen met bladeren.</string>
-    <string name="browse_no_sources_title">Nog geen bronnen</string>
-    <string name="browse_results_count">%1$s resultaten</string>
-    <string name="browse_search_all_sources">Alle bronnen doorzoeken</string>
-    <string name="browse_source_error_title">Deze bron kon niet worden geladen</string>
     <string name="ext_add_store_and_trust">Store toevoegen &amp; vertrouwen</string>
     <string name="ext_add_store_named_and_trust">%1$s toevoegen &amp; vertrouwen</string>
     <string name="ext_counts_available">%1$s beschikbaar</string>
     <string name="ext_counts_hidden_content">%1$s verborgen door inhoudsfilter</string>
     <string name="ext_counts_hidden_language">%1$s verborgen door taal</string>
     <string name="ext_no_stores_message">Er zijn nog geen extensie-stores toegevoegd, dus er is niets om van te installeren. Voeg een store toe om extensies te zien.</string>
-    <string name="home_because_section">Omdat je las</string>
-    <string name="home_because_subtitle">Aanbevelingen uit AniList-metadata, op basis van je bibliotheek</string>
     <string name="home_because_title">Omdat je %1$s las</string>
-    <string name="home_browse_all">Blader door al je bronnen</string>
     <string name="home_continue_title">Doorgaan</string>
-    <string name="home_customize">Home aanpassen</string>
     <string name="home_empty_add_sources">Bronnen toevoegen</string>
-    <string name="home_empty_browse">Bladeren</string>
-    <string name="home_empty_message">Verse toont hier je bibliotheek en je bronnen. Voeg bronnen toe om te beginnen met lezen en kijken.</string>
     <string name="home_empty_title">Je Verse is leeg</string>
     <string name="home_hero_continue">Doorgaan</string>
     <string name="home_hero_details">Details</string>
-    <string name="home_hero_read">Lezen</string>
-    <string name="home_new_chapters_subtitle">Uit je bibliotheek, in de afgelopen 7 dagen</string>
     <string name="home_new_chapters_title">Nieuwe hoofdstukken &amp; afleveringen</string>
     <string name="home_popular_on_source">Populair op %1$s</string>
-    <string name="home_popular_section">Populair in je bronnen</string>
-    <string name="home_popular_source_note">Live uit je bron — Verse host niets</string>
-    <string name="home_search_hint">Doorzoek je bronnen</string>
-    <string name="home_section_hidden">Verborgen</string>
-    <string name="home_section_hide">Verbergen</string>
-    <string name="home_section_pin">Bovenaan vastzetten</string>
-    <string name="home_section_pinned">Vastgezet</string>
-    <string name="home_section_visible">Getoond</string>
     <string name="home_see_all">Alles zien</string>
-    <string name="home_setup_choose">Stores kiezen</string>
-    <string name="home_setup_enable_anime">Alle anime-stores inschakelen</string>
-    <string name="home_setup_enable_manga">Alle manga-stores inschakelen</string>
-    <string name="home_setup_message">Verse host niets — het leest en speelt uit bronnen die je toevoegt. Schakel community-stores in om je schappen te vullen, of kies je eigen.</string>
-    <string name="home_setup_title">Voeg je bronnen toe</string>
-    <string name="home_tier_chip">Inhoud: %1$s</string>
-    <string name="home_tier_dialog_message">Verse toont alleen extensies die passen bij je inhoudsniveau. Verlagen geldt meteen; verhogen vraagt om bevestiging in de Blader-instellingen.</string>
-    <string name="home_top_ten_title">Top 10 vandaag</string>
-    <string name="home_trending_source_note">Trending-info uit AniList-metadata — tik om het in je bronnen te vinden</string>
     <string name="home_trending_title">Nu trending</string>
     <string name="label_home">Home</string>
-    <string name="library_category_empty">Nog niets in deze categorie. Voeg titels toe vanuit Bladeren of Home.</string>
-    <string name="library_empty_browse_sources">Bronnen toevoegen</string>
-    <string name="library_empty_discover">Ontdekken</string>
-    <string name="library_empty_message">Titels die je uit je bronnen opslaat, wonen hier — manga, manhwa en anime samen.</string>
-    <string name="library_empty_title">Je bibliotheek is leeg</string>
     <string name="library_filter_all">Alles</string>
-    <string name="library_progress_count">%1$s van %2$s</string>
-    <string name="library_remove_confirmation">De geselecteerde titels uit je bibliotheek verwijderen? Je leesgeschiedenis blijft.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Oplopend</string>
     <string name="sort_direction_descending">Aflopend</string>
     <string name="sources_add_extensions">Extensies toevoegen</string>
     <string name="sources_anime_extensions">Anime-extensies</string>
-    <string name="sources_anime_stores">Anime-extensie-stores</string>
-    <string name="sources_community_stores_subtitle">Optionele stores van derden die je zelf inschakelt</string>
     <string name="sources_disable_source">Bron uitschakelen</string>
-    <string name="sources_intro">Verse host niets — alles hier komt uit bronnen die je toevoegt. Installeer extensies en lees en kijk er dan uit in Bladeren.</string>
-    <string name="sources_manage_stores_subtitle">Repositories waaruit je extensies installeren</string>
     <string name="sources_manga_extensions">Manga- &amp; manhwa-extensies</string>
-    <string name="sources_manga_stores">Manga-extensie-stores</string>
-    <string name="sources_more_subtitle">Je bronnen, extensies en stores</string>
-    <string name="sources_my_sources">Mijn bronnen</string>
     <string name="sources_none_installed">Nog geen bronnen geïnstalleerd. Voeg hieronder een extensie toe en de bronnen ervan verschijnen hier meteen.</string>
     <string name="sources_open_source">Bron openen</string>
     <string name="sources_search_hint">Doorzoek je bronnen</string>
-    <string name="sources_stores">Stores</string>
-    <string name="sources_tier_subtitle">Bepaalt welke extensies worden getoond</string>
-    <string name="sources_title">Bronnen &amp; extensies</string>
-    <string name="sources_untrusted_count">%1$s niet vertrouwd</string>
     <string name="sources_updates_count">%1$s updates</string>
     <string name="store_fetch_failed_title">Sommige stores konden niet worden bereikt</string>
     <string name="store_match_banner_message">Deze extensies zijn ondertekend door een store die je nog niet hebt toegevoegd. Voeg de store toe en ze worden vertrouwd.</string>
@@ -1047,6 +957,577 @@
     <string name="updates_filter_yesterday">Gisteren</string>
     <string name="work_find_in_sources">Vind in je bronnen</string>
     <string name="work_franchise_order">Kijk- / leesvolgorde</string>
-    <string name="work_metadata_source_note">Details en artwork-info uit AniList-metadata. Verse host niets — lezen en kijken gebeuren in je bronnen.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Kon Home niet laden. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="verse_home_featured_page">Uitgelicht %1$d van %2$d</string>
+
+    
+    <string name="verse_discover_title">Ontdek</string>
+    <string name="verse_discover_trending">Nu trending</string>
+    <string name="verse_discover_no_sources">Voeg een bron toe om te beginnen met lezen en kijken.</string>
+    <string name="verse_discover_no_results">Niets komt overeen met je filters.</string>
+    <string name="verse_discover_search_prompt">Zoek anime, manga en manhwa in je bronnen.</string>
+    <string name="verse_discover_no_match">Geen resultaten voor \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Voeg eerst een bron toe en zoek daarna hier.</string>
+    <string name="verse_discover_clear_search">Zoekopdracht wissen</string>
+    <string name="verse_discover_trending_error">Trending kon nu niet worden geladen.</string>
+
+    
+    <string name="verse_work_about">Over</string>
+    <string name="verse_work_read_more">Meer lezen</string>
+    <string name="verse_work_read_less">Minder lezen</string>
+    <string name="verse_work_no_description">Nog geen beschrijving.</string>
+    <string name="verse_work_details">Details</string>
+    <string name="verse_work_more">Meer</string>
+    <string name="verse_work_load_error">Extra details over deze titel konden niet worden geladen.</string>
+    <string name="verse_work_start_reading">Begin met lezen</string>
+    <string name="verse_work_continue_reading">Verder · Hoofdstuk %1$s</string>
+    <string name="verse_work_read_from_start">Lees vanaf het begin</string>
+    <string name="verse_work_start_watching">Begin met kijken</string>
+    <string name="verse_work_continue_watching">Verder · Aflevering %1$s</string>
+    <string name="verse_work_continue_watching_plain">Verder kijken</string>
+    <string name="verse_work_watch_from_start">Kijk vanaf het begin</string>
+    <string name="verse_work_tracking">Tracking</string>
+    <string name="verse_work_copy_link">Link kopiëren</string>
+    <string name="verse_work_source_settings">Broninstellingen</string>
+    <string name="verse_work_sort_newest">Nieuwste eerst</string>
+    <string name="verse_work_sort_oldest">Oudste eerst</string>
+    <string name="verse_work_no_chapters">Nog geen hoofdstukken.</string>
+    <string name="verse_work_no_episodes">Nog geen afleveringen.</string>
+    <string name="verse_work_no_seasons">Nog geen seizoenen.</string>
+    <string name="verse_work_read_state">Gelezen</string>
+    <string name="verse_work_watched_state">Bekeken</string>
+    <string name="verse_work_next">Volgende</string>
+    <string name="verse_work_downloaded">Gedownload</string>
+    <string name="verse_work_downloading">Downloaden</string>
+    <string name="verse_work_sign_in">Inloggen</string>
+    <string name="verse_work_sign_in_prompt">Log in om deze titel te beoordelen en in je lijsten op te slaan.</string>
+    <string name="verse_work_your_rating">Jouw beoordeling</string>
+    <string name="verse_work_your_reaction">Jouw reactie</string>
+    <string name="verse_work_be_first">Beoordeel deze titel als eerste.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d beoordelingen</string>
+    <string name="verse_work_average_rating">Gemiddelde beoordeling</string>
+    <string name="verse_work_find_hint">Zoek deze titel in je bronnen.</string>
+    <string name="verse_work_also_known_as">Ook bekend als</string>
+    <string name="verse_work_format">Formaat</string>
+    <string name="verse_work_year">Jaar</string>
+    <string name="verse_work_next_update">Volgende update</string>
+    <string name="verse_work_related_on_source">Gerelateerd in deze bron</string>
+    <string name="verse_work_type">Type</string>
+    <string name="verse_work_source">Bron</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Er staat nog niets in deze lijst.</string>
+    <string name="verse_library_category_main">Hoofd</string>
+    <string name="verse_library_clear_search">Zoekopdracht wissen</string>
+    <string name="verse_library_discover_titles">Titels ontdekken</string>
+    <string name="verse_library_done">Klaar</string>
+    <string name="verse_library_empty_sentence">Titels die je opslaat, wonen hier.</string>
+    <string name="verse_library_more_options">Meer opties</string>
+    <string name="verse_library_no_results_sentence">Niets komt overeen met je zoekopdracht.</string>
+    <string name="verse_library_random_title">Een willekeurige titel openen</string>
+    <string name="verse_library_remove">Verwijderen</string>
+    <string name="verse_library_search_hint">Zoeken in je bibliotheek</string>
+    <string name="verse_library_selected_count">%1$s geselecteerd</string>
+    <string name="verse_profile_about_anilist_credit">Titelgegevens en informatie over illustraties komen van AniList.</string>
+    <string name="verse_profile_account">Account</string>
+    <string name="verse_profile_following_empty">Wanneer je lezers volgt, verschijnen ze hier.</string>
+    <string name="verse_profile_following_title">Mensen die je volgt</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Je gegevens</string>
+    <string name="verse_profile_group_your_app">Je app</string>
+    <string name="verse_profile_no_followers_sentence">Nog geen volgers.</string>
+    <string name="verse_profile_no_following_sentence">Je volgt nog niemand.</string>
+    <string name="verse_profile_no_lists_sentence">Je hebt nog geen lijsten.</string>
+    <string name="verse_profile_replay_tour">Rondleiding opnieuw afspelen</string>
+    <string name="verse_profile_retry">Opnieuw proberen</string>
+    <string name="verse_profile_sign_in_sentence">Log in om je bibliotheek te synchroniseren en lezers te volgen.</string>
+    <string name="verse_profile_sources">Bronnen</string>
+    <string name="verse_profile_stats_chapters">Gelezen hoofdstukken</string>
+    <string name="verse_profile_stats_episodes">Bekeken afleveringen</string>
+    <string name="verse_profile_stats_titles">Gevolgde titels</string>
+    <string name="verse_profile_updates">Updates</string>
+    <string name="verse_profile_user_not_found_sentence">We konden deze lezer niet vinden.</string>
+    <string name="verse_profile_group_help">Help en info</string>
+    <string name="verse_profile_advanced">Geavanceerd</string>
+    <string name="verse_profile_advanced_subtitle">Lezer, speler en meer</string>
+    <string name="verse_profile_content_tier_message">18+ verbergen verbergt 18+-titels en bronnen voor volwassenen. Gemengde bronnen blijven zichtbaar. Alles tonen vraagt om bevestiging op je apparaat.</string>
+
+    
+    <string name="verse_first_run_title">Kies je taal</string>
+    <string name="verse_first_run_subtitle">Je kunt dit later wijzigen in Instellingen.</string>
+    <string name="verse_first_run_continue">Doorgaan</string>
+    <string name="verse_tour_home">Dit is je startscherm. Nieuwe en populaire titels verschijnen hier.</string>
+    <string name="verse_tour_browse">Vind hier anime, manga en manhwa.</string>
+    <string name="verse_tour_library">Alles wat je volgt staat hier.</string>
+    <string name="verse_tour_done_title">Je bent klaar!</string>
+    <string name="verse_tour_done">Veel plezier met Verse. Begin met het downloaden van je bronnen.</string>
+    <string name="verse_tour_next">Volgende</string>
+    <string name="verse_tour_skip">Rondleiding overslaan</string>
+    <string name="verse_tour_finish">Bronnen ophalen</string>
+    <string name="verse_download_all_sources">Alle bronnen downloaden</string>
+    <string name="verse_download_all_subtitle">Voegt bronnen toe met één tik. Je kunt hieronder ook je eigen bronnen kiezen.</string>
+    <string name="verse_downloading_sources">Bronnen downloaden…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Klaar. %1$d bronnen geïnstalleerd.</string>
+    <string name="verse_download_done_failures">%1$d geïnstalleerd, %2$d konden niet worden geïnstalleerd. Probeer het hieronder opnieuw.</string>
+    <string name="verse_source_install">Installeren</string>
+    <string name="verse_source_installing">Installeren…</string>
+    <string name="verse_source_installed">Geïnstalleerd</string>
+    <string name="verse_details">Details</string>
+    <string name="verse_hide_details">Details verbergen</string>
+    <string name="verse_stores_intro_short">Kies een winkel om de bronnen ervan toe te voegen.</string>
+    <string name="verse_store_short_yuzono">Anime in het Arabisch, Engels en meer</string>
+    <string name="verse_store_short_secozzi">Je eigen Jellyfin- of Stremio-bibliotheek</string>
+    <string name="verse_store_short_salmanbappi">Animebronnen in veel talen</string>
+    <string name="verse_store_short_project_nox">Meer animebronnen</string>
+    <string name="verse_store_short_amrkmn">Reservekopie van Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga en manhwa in veel talen</string>
+    <string name="verse_store_short_bilalmesk">Manga en manhwa in het Arabisch en Engels</string>
+    <string name="verse_store_short_kavita">Je eigen Kavita-server</string>
+    <string name="verse_store_short_mhrepo">Mangabronnen in veel talen</string>
+    <string name="verse_store_short_nyora">Meer mangabronnen</string>
+    <string name="verse_store_short_generic">Bronnen voor je bibliotheek</string>
+    <string name="verse_sources_all_installed">Alle bronnen zijn geïnstalleerd.</string>
+    <string name="verse_store_install_failed">Installeren mislukt. Tik om het opnieuw te proberen.</string>
+    <string name="verse_sources_title">Bronnen</string>
+    <string name="verse_sources_preparing">Voorbereiden…</string>
+    <string name="verse_sources_choose_extensions">Extensies kiezen</string>
+    <string name="verse_sources_installed_count">%1$d van %2$d geïnstalleerd</string>
+    <string name="verse_sources_load_failed">Bronnen konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="verse_tour_start_reading">Begin met lezen</string>
+    <string name="verse_tour_step_progress">%1$d van %2$d</string>
+    <string name="verse_guide_title">Aan de slag</string>
+    <string name="verse_guide_subtitle">Enkele optionele stappen. Je kunt later alles wijzigen in Instellingen.</string>
+
+    
+    <string name="verse_home_empty_message">Voeg een bron toe en je verhalen verschijnen hier.</string>
+    <string name="verse_home_progress_chapters">%1$s van %2$s hoofdstukken</string>
+    <string name="verse_home_progress_episodes">%1$s van %2$s afleveringen</string>
+    <string name="verse_discover_sources">Bronnen</string>
+    <string name="verse_discover_no_genre_in_source">Nog geen %1$s-titels in %2$s.</string>
+    <string name="verse_discover_section_empty">Hier is nog niets.</string>
+    <string name="verse_discover_nothing_loaded">Er kon nu niets worden geladen.</string>
+    <string name="verse_discover_offline_banner">Er kon niets worden geladen. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="verse_discover_see_all_trending">Bekijk alle trends</string>
+    <string name="verse_discover_show_less">Minder tonen</string>
+    <string name="verse_discover_more_sources">Meer bronnen</string>
+    <string name="verse_discover_sources_off">Je bronnen staan uit. Zet er een aan om de titels hier te zien.</string>
+    <string name="verse_discover_open_sources">Bronnen openen</string>
+    <string name="verse_discover_source_load_error">%1$s kon nu niet worden geladen.</string>
+    <string name="verse_discover_search_unreachable">Zoeken kon je bronnen niet bereiken.</string>
+    <string name="verse_discover_search_empty_sources">Geen resultaten in %1$d andere bronnen.</string>
+    <string name="verse_discover_found_in">Gevonden in %1$s — openen…</string>
+    <string name="verse_discover_popular_searches">Populaire zoekopdrachten</string>
+    <string name="verse_discover_catalogue_error">Deze bron kon nu niet worden geladen.</string>
+    <string name="verse_discover_catalogue_empty">Hier is nog niets.</string>
+    <string name="verse_discover_in_library">In bibliotheek</string>
+    <string name="verse_discover_search_sources_off">Je bronnen staan uit. Zet er een aan en zoek dan hier.</string>
+    <string name="verse_genre_action">Actie</string>
+    <string name="verse_genre_adventure">Avontuur</string>
+    <string name="verse_genre_comedy">Komedie</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Muziek</string>
+    <string name="verse_genre_mystery">Mysterie</string>
+    <string name="verse_genre_psychological">Psychologisch</string>
+    <string name="verse_genre_romance">Romantiek</string>
+    <string name="verse_genre_sci_fi">Sciencefiction</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sport</string>
+    <string name="verse_genre_supernatural">Bovennatuurlijk</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Haal je bronnen op</string>
+    <string name="verse_download_all_subtitle_count">Voegt %1$d bronnen toe uit %2$d winkels. Je kunt hieronder ook je eigen bronnen kiezen.</string>
+    <string name="verse_sources_adding_stores">Winkels toevoegen… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Niets hier past bij je inhoudsinstelling.</string>
+    <string name="verse_store_change_content_setting">Inhoudsinstelling wijzigen</string>
+    <string name="verse_store_load_failed">Deze winkel kon niet worden geladen.</string>
+    <string name="verse_store_loading">Bronnen laden…</string>
+    <string name="verse_store_set_up">Instellen</string>
+    <string name="verse_store_self_hosted_hint">Open het via Jouw bronnen hierboven om je serveradres in te voeren.</string>
+    <string name="verse_stores_self_hosted_title">Je eigen server</string>
+    <string name="verse_stores_self_hosted_intro">Deze verbinden met een server die je zelf beheert. Ze maken geen deel uit van Alles downloaden.</string>
+    <string name="verse_store_backup_copy">Reservekopie</string>
+    <string name="verse_tier_safe">Veilig</string>
+    <string name="verse_tier_mixed">Gemengd</string>
+    <string name="verse_tier_some_18plus">Sommige 18+</string>
+    <string name="verse_store_error_plain">Deze winkel was niet bereikbaar. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="verse_store_error_detail">Foutdetail: %1$s</string>
+    <string name="verse_sources_no_search_results">Geen bronnen komen overeen met “%1$s”.</string>
+    <string name="verse_sources_clear_search">Zoekopdracht wissen</string>
+    <string name="verse_sources_untrusted_plain">%1$d wachten op je goedkeuring</string>
+
+    
+    <string name="verse_work_clear_filters">Filters wissen</string>
+    <string name="verse_work_continue_reading_plain">Verder lezen</string>
+    <string name="verse_work_continue_season">Ga verder · Seizoen %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Je filters verbergen alle hoofdstukken.</string>
+    <string name="verse_work_filtered_empty_episodes">Je filters verbergen alle afleveringen.</string>
+    <string name="verse_work_filtered_empty_seasons">Je filters verbergen alle seizoenen.</string>
+    <string name="verse_work_find_other_sources">Zoek in andere bronnen</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Lichte roman</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Muziek</string>
+    <string name="verse_work_format_novel">Roman</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Losstaand verhaal</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Special</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Korte TV</string>
+    <string name="verse_work_list_failed">Dit kon niet aan de lijst worden toegevoegd. Probeer het opnieuw.</string>
+    <string name="verse_work_list_visibility">Wie kan deze lijst zien?</string>
+    <string name="verse_work_migrate_plain">Verplaatsen naar een andere bron</string>
+    <string name="verse_work_missing_items">%1$d nummers ontbreken in deze lijst.</string>
+    <string name="verse_work_open_anilist">Openen op AniList</string>
+    <string name="verse_work_open_season">Open seizoen %1$s</string>
+    <string name="verse_work_open_source_page">Bronpagina openen</string>
+    <string name="verse_work_rating_failed">Je beoordeling kon niet worden opgeslagen. Probeer het opnieuw.</string>
+    <string name="verse_work_ratings_count">%1$d beoordelingen</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Verwijderen uit bibliotheek</string>
+    <string name="verse_work_role_background">Achtergrond</string>
+    <string name="verse_work_role_main">Hoofdrol</string>
+    <string name="verse_work_role_supporting">Bijrol</string>
+    <string name="verse_work_select_hint">Houd een item ingedrukt om het te selecteren.</string>
+    <string name="verse_work_showing_of">%1$d van %2$d weergegeven</string>
+    <string name="verse_work_sort_alpha">Alfabetisch</string>
+    <string name="verse_work_sort_az">A tot Z</string>
+    <string name="verse_work_sort_date">Op datum</string>
+    <string name="verse_work_sort_number">Op nummer</string>
+    <string name="verse_work_sort_source">Volgorde van bron</string>
+    <string name="verse_work_sort_za">Z tot A</string>
+    <string name="verse_work_update_interval_plain">Interval voor updatecontrole</string>
+    <string name="verse_work_verse_average">Verse-gemiddelde</string>
+    <string name="verse_work_view_cover">Cover bekijken</string>
+    <string name="verse_work_you_are_here">Je bent hier</string>
+    <string name="verse_library_action_move">Verplaatsen</string>
+    <string name="verse_library_action_read">Gelezen</string>
+    <string name="verse_library_action_unread">Ongelezen</string>
+    <string name="verse_library_continue">Doorgaan</string>
+    <string name="verse_library_error_sentence">Er ging iets mis bij het laden van je bibliotheek.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">%1$s titels uit je bibliotheek verwijderen? Je leesgeschiedenis blijft behouden.</string>
+    <string name="verse_library_remove_confirm_one">1 titel uit je bibliotheek verwijderen? Je leesgeschiedenis blijft behouden.</string>
+    <string name="verse_library_retry">Opnieuw proberen</string>
+    <string name="verse_library_select_titles">Titels selecteren</string>
+    <string name="verse_library_show_all">Alles tonen</string>
+    <string name="verse_library_type_empty_sentence">Nog geen titels van dit type.</string>
+    <string name="verse_profile_advanced_title">Geavanceerde instellingen</string>
+    <string name="verse_profile_back">Terug</string>
+    <string name="verse_profile_backup_storage">Back-up en opslag</string>
+    <string name="verse_profile_copy_debug">Foutopsporingsinfo kopiëren</string>
+    <string name="verse_profile_creating_list">Lijst maken…</string>
+    <string name="verse_profile_deleting_account">Account verwijderen…</string>
+    <string name="verse_profile_downloads_subtitle">Opgeslagen hoofdstukken en afleveringen</string>
+    <string name="verse_profile_follow_failed">Volgen kon niet worden bijgewerkt. Probeer het opnieuw.</string>
+    <string name="verse_profile_go_to_sign_in">Naar inloggen</string>
+    <string name="verse_profile_list_empty_sentence">Deze lijst is leeg.</string>
+    <string name="verse_profile_list_error_sentence">Er ging iets mis bij het laden van deze lijst.</string>
+    <string name="verse_profile_load_error_sentence">Er ging iets mis bij het laden van deze lezer.</string>
+    <string name="verse_profile_not_synced_yet">Nog niet gesynchroniseerd</string>
+    <string name="verse_profile_open_profile">Profiel openen</string>
+    <string name="verse_profile_open_reader">Lezer openen via gebruikersnaam</string>
+    <string name="verse_profile_saving">Opslaan…</string>
+    <string name="verse_profile_sign_out_confirm">Uitloggen bij Verse? Je bibliotheek op dit apparaat blijft behouden.</string>
+    <string name="verse_profile_signing_in">Inloggen…</string>
+    <string name="verse_profile_unnamed_reader">Verse-lezer</string>
+    <string name="verse_profile_uploading_avatar">Foto uploaden…</string>
+
+    
+    <string name="verse_tier_lock_needed">Stel eerst een schermvergrendeling op het apparaat in om het inhoudsniveau te verhogen.</string>
+
+    
+    <string name="verse_home_hero_view">Bekijken</string>
+    <string name="verse_home_top_ten_trending">Top 10 trending</string>
+    <string name="verse_home_search_hint">Verhalen zoeken</string>
+    <string name="verse_home_offline_note">Je bent offline. Je bibliotheek wordt weergegeven.</string>
+
+    
+    <string name="verse_discover_filters">Filters</string>
+    <string name="verse_discover_more_genres">Meer genres</string>
+    <string name="verse_discover_genres">Genres</string>
+    <string name="verse_discover_website">Website</string>
+    <string name="verse_discover_languages">Talen</string>
+    <string name="verse_discover_search_partial">Sommige bronnen konden niet worden bereikt. We tonen de bronnen die hebben geantwoord.</string>
+    <string name="verse_discover_search_partial_empty">Sommige bronnen konden niet worden bereikt en de rest vond niets voor \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Jouw bronnen</string>
+    <string name="verse_sources_see_stores">Bekijk de winkels hieronder</string>
+    <string name="verse_sources_setup_needed">Je inhoudsinstelling verbergt alle bronnen. Wijzig deze om bronnen te krijgen.</string>
+    <string name="verse_download_stopped">Gestopt. %1$d bronnen geïnstalleerd.</string>
+    <string name="verse_source_queued">In wachtrij</string>
+    <string name="verse_source_hidden_by_tier">Geïnstalleerd — verborgen door je inhoudsinstelling</string>
+    <string name="verse_language_no_match">Geen taal komt overeen met „%1$s”.</string>
+    <string name="verse_tour_sources_hint">Deze knop haalt je bronnen op. Tik er na de rondleiding op — of kies hieronder je eigen bronnen.</string>
+    <string name="verse_store_search_hint">Zoek extensies</string>
+    <string name="verse_store_no_extension_match">Geen extensies komen overeen met „%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">Kies hoe Verse eruitziet. Het verandert meteen.</string>
+    <string name="verse_theme_system_subtitle">Telefoon volgen</string>
+    <string name="verse_theme_light_subtitle">Lichte achtergrond</string>
+    <string name="verse_theme_dark_subtitle">Donkerblauwe achtergrond</string>
+    <string name="verse_downloads_used">gebruikt door downloads</string>
+    <string name="verse_downloads_see_titles">Gedownloade titels bekijken</string>
+    <string name="verse_downloads_wifi_only">Alleen downloaden via wifi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Mobiele data besparen</string>
+    <string name="verse_downloads_location">Downloadlocatie</string>
+    <string name="verse_downloads_delete_all">Alle downloads verwijderen</string>
+    <string name="verse_downloads_delete_all_subtitle">Ruimte vrijmaken op deze telefoon</string>
+    <string name="verse_downloads_delete_confirm">Alle gedownloade hoofdstukken en afleveringen worden verwijderd. Je bibliotheek blijft.</string>
+    <string name="verse_downloads_deleted">Downloads verwijderd</string>
+    <string name="verse_downloads_delete_failed">Downloads konden niet worden verwijderd. Probeer opnieuw.</string>
+    <string name="verse_downloads_deleting">Downloads verwijderen…</string>
+    <string name="verse_copied">Gekopieerd</string>
+    <string name="verse_language_search_hint">Talen zoeken</string>
+    <string name="verse_language_clear_search">Zoekopdracht wissen</string>
+    <string name="verse_language_no_results">Geen taal komt overeen met je zoekopdracht.</string>
+    <string name="verse_library_filter">Filter</string>
+    <string name="verse_library_select">Selecteren</string>
+    <string name="verse_library_selected_hidden">%1$s geselecteerd verborgen door filter</string>
+    <string name="verse_library_undo">Ongedaan maken</string>
+    <string name="verse_library_action_failed">Dat werkte niet. Probeer opnieuw.</string>
+    <string name="verse_library_category_gone">Deze lijst is niet meer beschikbaar.</string>
+    <string name="verse_library_identifying">Identificeren…</string>
+    <string name="verse_library_identify_failed">Sommige titels konden niet worden geïdentificeerd.</string>
+    <string name="verse_library_lists_title">Lijsten</string>
+    <string name="verse_library_lists_showing">%1$s van %2$s lijsten getoond</string>
+    <string name="verse_library_list_hidden">Verborgen</string>
+    <string name="verse_library_list_show">Tonen</string>
+    <string name="verse_library_new_list_hint">Naam nieuwe lijst</string>
+    <string name="verse_library_create_list">Maken</string>
+    <string name="verse_library_unread_count">%1$s ongelezen</string>
+    <string name="verse_list_add_titles">Titels toevoegen</string>
+    <string name="verse_list_add_failed">Die titel kon niet worden toegevoegd. Probeer opnieuw.</string>
+    <string name="verse_list_not_found">Deze lijst is niet meer beschikbaar.</string>
+    <string name="verse_list_no_candidates">Titels die je in je bibliotheek bewaart, verschijnen hier.</string>
+    <string name="verse_list_already_added">Al in deze lijst</string>
+    <string name="verse_profile_last_synced">Laatst gesynchroniseerd %1$s</string>
+    <string name="verse_username_label">Gebruikersnaam</string>
+    <string name="verse_advanced_appearance_subtitle">Alle kleurthema\'s en weergavekeuzes</string>
+    <string name="verse_advanced_downloads_subtitle">Snelheid, formaten en automatische downloads</string>
+    <string name="verse_advanced_library_subtitle">Sorteren, categorieën en updates</string>
+    <string name="verse_advanced_reader_subtitle">Pagina\'s, richting en leescomfort</string>
+    <string name="verse_advanced_player_subtitle">Afspelen, ondertitels en gebaren</string>
+    <string name="verse_advanced_tracking_subtitle">Trackingdiensten verbinden</string>
+    <string name="verse_advanced_browse_subtitle">Gedrag van bronnen en extensies</string>
+    <string name="verse_advanced_security_subtitle">App vergrendelen en toegang beschermen</string>
+    <string name="verse_advanced_advanced_subtitle">Technische opties voor experts</string>
+
+    
+    <string name="verse_work_airing_in">Uitzending over %1$s</string>
+    <string name="verse_work_chapter_fallback">Hoofdstuk</string>
+    <string name="verse_work_delete_chapters_count">%1$d hoofdstukken verwijderen?</string>
+    <string name="verse_work_delete_episodes_count">%1$d afleveringen verwijderen?</string>
+    <string name="verse_work_episode_fallback">Aflevering</string>
+    <string name="verse_work_filter_any">Alle</string>
+    <string name="verse_work_filter_exclude">Uitsluiten</string>
+    <string name="verse_work_filter_include">Opnemen</string>
+    <string name="verse_work_no_extra_info">Geen extra info over dit werk.</string>
+    <string name="verse_work_ratings_unavailable">Beoordelingen zijn niet beschikbaar voor deze titel.</string>
+    <string name="verse_work_scanlator_hidden">Verborgen</string>
+    <string name="verse_work_scanlator_hidden_chapters">Je scanlatorfilter verbergt alle hoofdstukken.</string>
+    <string name="verse_work_scanlator_shown">Zichtbaar</string>
+    <string name="verse_work_selected_count">%1$d geselecteerd</string>
+    <string name="verse_work_show_badges">Badges tonen</string>
+    <string name="verse_work_show_titles">Titels tonen</string>
+    <string name="verse_work_tap_again_remove">Tik opnieuw op je beoordeling om deze te verwijderen.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 bron is verborgen door je inhoudsinstelling</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d bronnen zijn verborgen door je inhoudsinstelling</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Alles weergeven</string>
+    <string name="verse_work_scanlator_hide_all">Alles verbergen</string>
+
+    
+    <string name="verse_genre_dementia">Dementie</string>
+    <string name="verse_genre_demons">Demonen</string>
+    <string name="verse_genre_game">Spel</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Historisch</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magie</string>
+    <string name="verse_genre_martial_arts">Vechtsport</string>
+    <string name="verse_genre_military">Militair</string>
+    <string name="verse_genre_parody">Parodie</string>
+    <string name="verse_genre_police">Politie</string>
+    <string name="verse_genre_samurai">Samoerai</string>
+    <string name="verse_genre_school_life">Schoolleven</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Ruimte</string>
+    <string name="verse_genre_super_power">Superkracht</string>
+    <string name="verse_genre_vampire">Vampier</string>
+    <string name="verse_search_genre_by_name">Op naam gezocht</string>
+    <string name="verse_search_genre_chip">Genre: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Bewaar een kopie van je bibliotheek en instellingen, of herstel er een.</string>
+    <string name="verse_backup_now">Nu back-uppen</string>
+    <string name="verse_backup_started">Back-up gestart</string>
+    <string name="verse_backup_last">Laatste back-up: %1$s</string>
+    <string name="verse_backup_never">Er is nog geen back-up op deze telefoon.</string>
+    <string name="verse_advanced_data_subtitle">Back-upschema, cache en bibliotheekexport</string>
+    <string name="verse_downloads_delete_partial">Sommige downloads konden niet worden verwijderd. %1$s staat nog op je telefoon.</string>
+    <string name="verse_downloads_location_app_folder">Verse-appmap</string>
+    <string name="verse_library_identify_failed_soft">Kon niet worden herkend — tik om opnieuw te proberen</string>
+    <string name="verse_profile_sign_in_unavailable">Inloggen is nog niet beschikbaar in deze versie. Al het andere werkt zonder account.</string>
+    <string name="verse_theme_colors_on">Verse-kleuren staan aan</string>
+    <string name="verse_theme_colors_off">Andere kleuren staan aan. Kies Licht, Donker of Systeem om Verse-kleuren te gebruiken.</string>
+    <string name="verse_list_candidates_loading">Je titels worden geladen…</string>
+    <string name="verse_list_candidates_failed">Je titels konden niet worden geladen.</string>
+
+    
+    <string name="verse_sources_all_off">Je bronnen zijn uitgeschakeld. Je kunt ze weer inschakelen in Extensions.</string>
+    <string name="verse_sources_manage_extensions">Extensions beheren</string>
+
+    
+    <string name="verse_manual_match_action">Vind deze titel</string>
+    <string name="verse_manual_match_explain">We konden deze titel niet automatisch koppelen. Kies de juiste:</string>
+    <string name="verse_manual_match_none">Geen van deze</string>
+    <string name="verse_manual_match_no_results">We hebben niets gevonden voor deze titel.</string>
+    <string name="verse_manual_match_failed">Kan overeenkomsten niet laden. Controleer je verbinding en probeer opnieuw.</string>
+    <string name="verse_manual_match_searching">Zoeken…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Typ de titel in het Engels of romaji</string>
+    <string name="verse_manual_match_search_action">Zoeken</string>
+
+    
+    <string name="verse_restore_sentence">Dit haalt je bibliotheek, lijsten en instellingen terug uit het back-upbestand dat je hebt gekozen. Wat nu op deze telefoon staat, wordt vervangen door de inhoud van het bestand.</string>
+    <string name="verse_restore_chosen_file">Bestand dat je hebt gekozen: %1$s</string>
+    <string name="verse_restore_unnamed_file">Back-upbestand</string>
+    <string name="verse_restore_checking">Dit bestand wordt gecontroleerd…</string>
+    <string name="verse_restore_working">Je back-up wordt hersteld… Dit kan even duren. Je kunt dit scherm verlaten — Verse laat het weten als het klaar is.</string>
+    <string name="verse_restore_done">Je bibliotheek is terug. De instellingen komen overeen met het bestand, behalve je inhoudsinstelling, die een herstel nooit verhoogt.</string>
+    <string name="verse_restore_failed">Het herstellen is niet voltooid. Controleer je bibliotheek en probeer het opnieuw — of kies een ander back-upbestand.</string>
+    <string name="verse_restore_invalid_file">Dit bestand kon niet worden gelezen als een Verse-back-up. Kies een back-upbestand dat door Verse is gemaakt en probeer het opnieuw.</string>
+    <string name="verse_restore_missing_note">Sommige dingen in deze back-up hebben bronnen of accounts nodig die nog niet klaar zijn op deze telefoon. Je kunt toch herstellen; die delen gaan mogelijk pas open als je ze toevoegt.</string>
+    <string name="verse_restore_pick_other">Kies een ander bestand</string>
+    <string name="verse_downloads_location_loading">Controleren…</string>
+    <string name="verse_library_list_will_show">Wordt getoond als je op Klaar tikt</string>
+    <string name="verse_library_list_keep_hidden">Verborgen houden</string>
+    <string name="verse_library_removed_count">%1$d titels verwijderd uit je bibliotheek</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Genre wissen</string>
+    <string name="verse_discover_sources_tier_hidden">Uw inhoudsinstelling verbergt uw bronnen. Wijzig deze om ze hier te zien.</string>
+    <string name="verse_discover_change_content_setting">Inhoudsinstelling wijzigen</string>
+    <string name="verse_discover_sources_language_hidden">Uw taalinstelling verbergt uw bronnen. Zet een taal aan in Bronnen om ze hier te zien.</string>
+
+    
+    <string name="verse_restore_waiting">Een ander herstel wordt eerst afgerond. Dat van jou start vanzelf. Je kunt dit scherm verlaten — Verse start het voor je.</string>
+    <string name="verse_restore_background">Herstel loopt nog op de achtergrond. U kunt gaan — uw bibliotheek wordt bijgewerkt als het klaar is.</string>
+    <string name="verse_library_selected_list_a11y">Lijst %1$s geselecteerd. Tik om je hoofdlijst te tonen.</string>
+    <string name="verse_library_titles_in_list">%1$s titels in deze lijst</string>
+    <string name="verse_library_titles_in_list_one">1 titel in deze lijst</string>
+    <string name="verse_library_titles_all_lists">%1$s titels in alle lijsten</string>
+    <string name="verse_library_titles_all_lists_one">1 titel in alle lijsten</string>
+
+    
+    <string name="verse_home_badge_unread">Ongelezen hoofdstukken en afleveringen in bronnen die je kunt zien: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Opslaan…</string>
+    <string name="verse_manual_match_confirm_failed">Kan deze match niet opslaan. Controleer je verbinding en probeer het opnieuw.</string>
+
+    
+    <string name="verse_download_nothing_new">Er is niets nieuws om te downloaden.</string>
+    <string name="verse_sources_extensions_off">Je geïnstalleerde bronnen zijn uitgeschakeld. Schakel ze weer in bij Extensions.</string>
+    <string name="verse_sources_only_local">Tot nu toe alleen je lokale bestanden.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Je inhoudsinstelling verbergt deze bron. Wijzig deze om de titels hier te zien.</string>
+    <string name="verse_discover_trending_tier_hidden">Je inhoudsinstelling verbergt trending titels. Wijzig deze om ze hier te zien.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Klaar. %1$d bronnen geïnstalleerd. %2$d overgeslagen vanwege je inhoudsinstelling.</string>
+    <string name="verse_download_done_skipped_failures">%2$d overgeslagen vanwege je inhoudsinstelling. %1$d geïnstalleerd, %3$d konden niet worden geïnstalleerd. Probeer het hieronder opnieuw.</string>
+    <string name="verse_download_stopped_skipped">Gestopt. %1$d bronnen geïnstalleerd. %2$d overgeslagen vanwege je inhoudsinstelling.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Er zijn momenteel geen populaire %1$s-titels.</string>
+    <string name="verse_search_locals_only_tier_hidden">Momenteel kan alleen in je lokale bestanden worden gezocht. Je andere bronnen zijn verborgen door je inhoudsinstelling.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Je inhoudsinstelling verbergt deze titel. Wijzig deze om hier meer erover te zien.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Het herstel is geannuleerd voordat het klaar was.</string>
+    <string name="verse_restore_foreign_running">Er loopt al een herstel. Als het klaar is, kun je dit bestand herstellen.</string>
+    <string name="verse_library_tier_hidden_count">%1$d titels zijn verborgen door je inhoudsinstelling</string>
+    <string name="verse_library_tier_hidden_one">1 titel is verborgen door je inhoudsinstelling</string>
+    <string name="verse_library_list_hidden_search">Geen resultaten in deze lijst. Je resultaten staan in je andere lijsten.</string>
+    <string name="verse_library_list_hidden_filter">Je typefilter verbergt deze lijst.</string>
+    <string name="verse_library_search_type_hidden">Je typefilter verbergt je resultaten.</string>
+    <string name="verse_library_see_your_titles">Bekijk je titels</string>
+    <string name="verse_tier_auth_failed">Dat is niet gelukt. Je inhoudsinstelling is ongewijzigd.</string>
+    <string name="verse_profile_avatar_too_large">Die afbeelding is te groot. Kies een kleinere.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Meer opties voor %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Geen overeenkomsten in je getoonde lijsten. Je overeenkomsten staan in je verborgen lijsten.</string>
+    <string name="verse_library_type_hidden_lists">Geen titels van dit type in je getoonde lijsten. Die van jou staan in je verborgen lijsten.</string>
+    <string name="verse_library_titles_hidden_lists">Je titels staan in je verborgen lijsten.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Verborgen titel</string>
+    <string name="verse_list_add_check_failed">Kon deze titel nu niet controleren. Probeer het over een moment opnieuw.</string>
+    <string name="verse_downloads_delete_still_working">Downloads worden nog verwijderd. Dit kan even duren.</string>
+    <string name="verse_downloads_deleting_hide">Verbergen</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Geen resultaten voor \"%1$s\" in je lokale bestanden. Voeg bronnen toe om meer te zoeken.</string>
+    <string name="verse_work_tier_unchecked">Deze titel kon nog niet worden gecontroleerd, dus blijft hij voorlopig verborgen. Probeer het opnieuw of wijzig je inhoudsinstelling om hem te zien.</string>
+    <string name="verse_list_add_hidden_by_tier">Die titel is verborgen door je inhoudsinstelling, dus hij is niet toegevoegd.</string>
+    <string name="verse_download_run_error">Er ging iets mis, dus de download stopte vroegtijdig. %1$d bronnen geïnstalleerd. Probeer het hieronder opnieuw.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Momenteel kan alleen in je lokale bestanden worden gezocht. Je bronnen staan uit.</string>
+    <string name="verse_search_locals_only_language_hidden">Momenteel kan alleen in je lokale bestanden worden gezocht. Uw taalinstelling verbergt uw bronnen.</string>
+    <string name="verse_work_tier_checking">Deze titel wordt gecontroleerd…</string>
+    <string name="verse_work_tier_unchecked_no_match">Deze titel kon nog niet worden gecontroleerd, dus blijft hij voorlopig verborgen. Zoek de juiste titel om hem te controleren of wijzig je inhoudsinstelling om hem te zien.</string>
+    <string name="verse_profile_list_more_title_one">nog 1 titel</string>
+    <string name="verse_profile_list_more_titles">nog %1$d titels</string>
+    <string name="verse_language_results_count">Talen: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Je inhoudsinstelling kon niet worden hersteld, dus die blijft zoals hij was. Al het andere is terug.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 titel controleren…</string>
+    <string name="verse_profile_list_checking_count">%1$d titels controleren…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Beoordelingen konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Gevonden in %1$s — open het vanuit de resultaten hieronder</string>
 </resources>
