@@ -25,6 +25,12 @@ jobs:
     steps:
       - name: Clone repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Diagnose sources
+        run: |
+          git rev-parse HEAD
+          wc -l core/common/src/main/java/eu/kanade/tachiyomi/core/security/SecurityPreferences.kt core/common/src/main/java/eu/kanade/tachiyomi/network/interceptor/UserAgentInterceptor.kt
+          sha256sum core/common/src/main/java/eu/kanade/tachiyomi/core/security/SecurityPreferences.kt
+          grep -rn "userAgentProvider" core/common/src || echo "NO userAgentProvider FOUND"
 
       - name: Fetch binary assets
         run: bash .github/scripts/fetch-binaries.sh
