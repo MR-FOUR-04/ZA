@@ -123,11 +123,13 @@ class PackageInstallerInstallerManga(private val service: Service) : InstallerMa
                         return
                     }
                 }
+
                 PackageInstaller.STATUS_FAILURE_ABORTED -> {
                     activeSession.compareAndSet(session, null)
                     LivePackageInstallerSessions.unregister(session.second)
                     continueQueue(InstallStep.Idle, entry)
                 }
+
                 PackageInstaller.STATUS_SUCCESS -> {
                     // Landed: from here the package cannot be
                     // recalled, which is the one window the
@@ -136,6 +138,7 @@ class PackageInstallerInstallerManga(private val service: Service) : InstallerMa
                     LivePackageInstallerSessions.unregister(session.second)
                     continueQueue(InstallStep.Installed, entry)
                 }
+
                 else -> {
                     activeSession.compareAndSet(session, null)
                     LivePackageInstallerSessions.unregister(session.second)

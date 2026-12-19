@@ -97,6 +97,43 @@ import tachiyomi.domain.entries.manga.model.asMangaCover
 import tachiyomi.domain.work.model.TrendingWork
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_retry
+import tachiyomi.i18n.browse_clear_filters
+import tachiyomi.i18n.browse_genre_all
+import tachiyomi.i18n.browse_listing_popular
+import tachiyomi.i18n.home_empty_add_sources
+import tachiyomi.i18n.home_see_all
+import tachiyomi.i18n.library_filter_all
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_discover_genres
+import tachiyomi.i18n.verse_discover_more_genres
+import tachiyomi.i18n.verse_discover_more_sources
+import tachiyomi.i18n.verse_discover_no_genre_in_source
+import tachiyomi.i18n.verse_discover_no_results
+import tachiyomi.i18n.verse_discover_no_sources
+import tachiyomi.i18n.verse_discover_nothing_loaded
+import tachiyomi.i18n.verse_discover_offline_banner
+import tachiyomi.i18n.verse_discover_open_sources
+import tachiyomi.i18n.verse_discover_section_empty
+import tachiyomi.i18n.verse_discover_see_all_trending
+import tachiyomi.i18n.verse_discover_show_less
+import tachiyomi.i18n.verse_discover_source_load_error
+import tachiyomi.i18n.verse_discover_sources
+import tachiyomi.i18n.verse_discover_sources_language_hidden
+import tachiyomi.i18n.verse_discover_sources_off
+import tachiyomi.i18n.verse_discover_sources_tier_hidden
+import tachiyomi.i18n.verse_discover_title
+import tachiyomi.i18n.verse_discover_trending
+import tachiyomi.i18n.verse_discover_trending_error
+import tachiyomi.i18n.verse_discover_trending_no_genre
+import tachiyomi.i18n.verse_discover_trending_tier_hidden
+import tachiyomi.i18n.verse_home_search_hint
+import tachiyomi.i18n.work_type_anime
+import tachiyomi.i18n.work_type_manga
+import tachiyomi.i18n.work_type_manhua
+import tachiyomi.i18n.work_type_manhwa
+import tachiyomi.i18n.work_type_novel
+import tachiyomi.i18n.work_type_other
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
@@ -478,6 +515,7 @@ private fun DiscoverGrid(
                     SkeletonGrid()
                 }
             }
+
             state.visibleTrending.isNotEmpty() -> {
                 item(span = { GridItemSpan(maxLineSpan) }, key = "trending-grid") {
                     TrendingGrid(
@@ -518,6 +556,7 @@ private fun DiscoverGrid(
                     }
                 }
             }
+
             state.trendingError -> {
                 item(span = { GridItemSpan(maxLineSpan) }, key = "trending-error") {
                     CompactErrorRow(
@@ -527,6 +566,7 @@ private fun DiscoverGrid(
                     )
                 }
             }
+
             state.trendingHiddenByTier -> {
                 // The fetch succeeded; the content setting alone
                 // emptied trending. The line names it with the
@@ -562,6 +602,7 @@ private fun DiscoverGrid(
                     }
                 }
             }
+
             trendingFilteredOut -> {
                 item(span = { GridItemSpan(maxLineSpan) }, key = "trending-filtered-out") {
                     Text(
@@ -636,6 +677,7 @@ private fun DiscoverGrid(
                             !state.isLoadingTrending &&
                             section.source.key == firstLoadingSectionKey,
                     )
+
                     BrowseScreenModel.SectionStatus.ERROR -> CompactErrorRow(
                         message = stringResource(
                             MR.strings.verse_discover_source_load_error,
@@ -644,6 +686,7 @@ private fun DiscoverGrid(
                         onRetry = { onRetrySection(section.source) },
                         modifier = Modifier.padding(horizontal = VerseSpacing.screen),
                     )
+
                     BrowseScreenModel.SectionStatus.RESULTS -> Column {
                         SourceCoverRow(
                             section = section,
@@ -669,6 +712,7 @@ private fun DiscoverGrid(
                             )
                         }
                     }
+
                     BrowseScreenModel.SectionStatus.EMPTY -> CompactEmptyRow(
                         message = if (state.selectedGenre != null) {
                             stringResource(
@@ -716,15 +760,18 @@ private fun DiscoverGrid(
                         actionLabel = stringResource(MR.strings.browse_clear_filters),
                         onAction = onClearFilters,
                     )
+
                     state.trendingError || state.hasSectionError -> ErrorState(
                         message = stringResource(MR.strings.verse_discover_nothing_loaded),
                         onRetry = onRefresh,
                     )
+
                     state.hasSources -> EmptyState(
                         message = stringResource(MR.strings.verse_discover_section_empty),
                         actionLabel = stringResource(MR.strings.action_retry),
                         onAction = onRefresh,
                     )
+
                     else -> Unit
                 }
             }

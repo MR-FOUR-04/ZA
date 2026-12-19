@@ -59,6 +59,13 @@ import tachiyomi.domain.track.anime.interactor.GetAnimeTracks
 import tachiyomi.domain.track.anime.interactor.InsertAnimeTrack
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.action_show_anime
+import tachiyomi.i18n.aniyomi.label_cant_migrate_episode
+import tachiyomi.i18n.aniyomi.label_cant_migrate_season
+import tachiyomi.i18n.aniyomi.label_show_seasons
+import tachiyomi.i18n.copy
+import tachiyomi.i18n.migrate
+import tachiyomi.i18n.migration_dialog_what_to_include
 import tachiyomi.presentation.core.components.LabeledCheckbox
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource

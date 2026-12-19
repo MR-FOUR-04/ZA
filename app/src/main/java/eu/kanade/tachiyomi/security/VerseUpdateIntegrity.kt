@@ -112,6 +112,7 @@ object VerseUpdateIntegrity {
     ): Verification {
         return when (signer) {
             AppSignatureGuard.SignerCheck.MISMATCH -> Verification.MISMATCH
+
             AppSignatureGuard.SignerCheck.MATCH,
             AppSignatureGuard.SignerCheck.UNREADABLE,
             -> hash

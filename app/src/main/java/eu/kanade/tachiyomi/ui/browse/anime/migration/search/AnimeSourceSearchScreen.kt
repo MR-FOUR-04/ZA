@@ -33,6 +33,7 @@ import kotlinx.coroutines.launch
 import mihon.presentation.core.util.collectAsLazyPagingItems
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_filter
 import tachiyomi.presentation.core.components.material.ExtendedFloatingActionButton
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
@@ -120,6 +121,7 @@ data class AnimeSourceSearchScreen(
                     onUpdate = screenModel::setFilters,
                 )
             }
+
             is BrowseAnimeSourceScreenModel.Dialog.Migrate -> {
                 MigrateAnimeDialog(
                     oldAnime = oldAnime,
@@ -137,6 +139,7 @@ data class AnimeSourceSearchScreen(
                     },
                 )
             }
+
             else -> {}
         }
     }

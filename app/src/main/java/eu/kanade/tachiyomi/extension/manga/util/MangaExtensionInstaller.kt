@@ -43,6 +43,7 @@ import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.ext_install_service_notif
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.io.File
@@ -176,11 +177,14 @@ internal class MangaExtensionInstaller(private val context: Context) {
             // Map to our model
             when (downloadStatus) {
                 DownloadManager.STATUS_PENDING -> InstallStep.Pending
+
                 DownloadManager.STATUS_RUNNING -> InstallStep.Downloading
+
                 // A failed download settles Error at once
                 // instead of wedging at Downloading until a
                 // receiver or watchdog notices.
                 DownloadManager.STATUS_FAILED -> InstallStep.Error
+
                 else -> null
             }
         }
@@ -251,10 +255,13 @@ internal class MangaExtensionInstaller(private val context: Context) {
                 }
                 installApk(downloadId, uri)
             }
+
             DownloadManager.STATUS_RUNNING,
             DownloadManager.STATUS_PENDING,
             DownloadManager.STATUS_PAUSED,
-            -> Unit // Receiver + poll carry it from here.
+            -> Unit
+
+            // Receiver + poll carry it from here.
             else -> {
                 // Failed, removed, or unreadable: nothing
                 // worth reattaching to.
@@ -434,6 +441,7 @@ internal class MangaExtensionInstaller(private val context: Context) {
 
                 launchLegacyInstallPrompt(intent, downloadId)
             }
+
             BasePreferences.ExtensionInstaller.PRIVATE -> {
                 // Registered synchronously, before the IO
                 // launch, so a cancel arriving at any point
@@ -443,6 +451,7 @@ internal class MangaExtensionInstaller(private val context: Context) {
                     installPrivate(downloadId, pkgName, uri)
                 }
             }
+
             else -> {
                 val intent =
                     MangaExtensionInstallService.getIntent(context, downloadId, uri, installer, pkgName)

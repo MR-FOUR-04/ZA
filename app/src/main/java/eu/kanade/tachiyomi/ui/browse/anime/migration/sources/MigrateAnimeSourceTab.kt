@@ -17,6 +17,8 @@ import eu.kanade.tachiyomi.ui.browse.anime.migration.anime.MigrateAnimeScreen
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_migration_anime
+import tachiyomi.i18n.migration_help_guide
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable

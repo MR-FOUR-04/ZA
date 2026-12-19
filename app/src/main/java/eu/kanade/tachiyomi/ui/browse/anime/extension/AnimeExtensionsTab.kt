@@ -24,7 +24,14 @@ import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import eu.kanade.tachiyomi.util.system.isPackageInstalled
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_filter
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.label_anime_extensions
+import tachiyomi.i18n.ext_confirm_remove
+import tachiyomi.i18n.ext_remove
+import tachiyomi.i18n.extensionStores
+import tachiyomi.i18n.remove_private_extension_message
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
@@ -65,6 +72,7 @@ fun animeExtensionsTab(
                         is AnimeExtension.Available -> extensionsScreenModel.installExtension(
                             extension,
                         )
+
                         else -> {
                             if (context.isPackageInstalled(extension.pkgName)) {
                                 extensionsScreenModel.uninstallExtension(extension)

@@ -10,6 +10,11 @@ import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadCache
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.custom_background
+import tachiyomi.i18n.aniyomi.episodes
+import tachiyomi.i18n.categories
+import tachiyomi.i18n.custom_cover
+import tachiyomi.i18n.delete_downloaded
 import uy.kohesive.injekt.injectLazy
 
 data class AnimeMigrationFlag(
