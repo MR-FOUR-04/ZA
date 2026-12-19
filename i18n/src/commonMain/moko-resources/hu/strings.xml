@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Név</string>
     <string name="categories">Kategóriák</string>
@@ -811,21 +811,15 @@
     <string name="pref_firebase">Analitika és összeomlási jelentések</string>
     <string name="onboarding_permission_crashlytics_description">Anonimizált összeomlási jelentés küldése a fejlesztőknek.</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW anime források megjelenítése</string>
-    <string name="pref_manga_content_tier">Manga tartalomszint</string>
-    <string name="pref_manga_content_tier_safe_only">Csak biztonságos</string>
-    <string name="pref_manga_content_tier_safe_mixed">Biztonságos + vegyes</string>
+    
+    <string name="pref_manga_content_tier">Tartalmi szint</string>
+    <string name="pref_manga_content_tier_safe_only">18+ elrejtése</string>
     <string name="pref_manga_content_tier_all">Minden, beleértve az NSFW-t (18+)</string>
     <string name="unified_search_title">Egyesített keresés</string>
     <string name="unified_search_hint">Keresés az összes forrásban…</string>
     <string name="unified_search_tab_all">Mind</string>
-    <string name="unified_search_tab_arabic">Arab források</string>
-    <string name="unified_search_tab_english">Angol források</string>
     <string name="unified_search_show_more">Több megjelenítése</string>
     <string name="unified_search_exact_match">Pontos egyezés</string>
-    <string name="unified_search_source_error">Ebben a forrásban nem sikerült keresni</string>
-    <string name="unified_search_no_sources">Még nincsenek telepített források</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -846,10 +840,7 @@
     <string name="work_relation_summary">Összefoglaló</string>
     <string name="work_relation_other">Kapcsolódó</string>
     <string name="verse_profile">Profil</string>
-    <string name="verse_profile_signed_out_title">Verse-profilod</string>
-    <string name="verse_profile_signed_out_summary">Jelentkezz be, hogy szinkronizáld a könyvtáradat és az olvasási előrehaladásodat az eszközök között, értékeld a műveket, hozz létre nyilvános listákat, és kövess más olvasókat. Az alkalmazás fiók nélkül is teljesen használható marad.</string>
     <string name="verse_sign_in_google">Bejelentkezés Google-fiókkal</string>
-    <string name="verse_sign_in_coming_soon">A bejelentkezés hamarosan érkezik</string>
     <string name="verse_sign_out">Kijelentkezés</string>
     <string name="verse_delete_account">Fiók törlése</string>
     <string name="verse_delete_account_confirm">Törlöd a Verse-fiókodat és az összes szinkronizált adatot? Ez nem vonható vissza. Az ezen az eszközön lévő helyi könyvtár érintetlen marad.</string>
@@ -862,16 +853,10 @@
     <string name="verse_bio">Bemutatkozás</string>
     <string name="verse_edit_profile">Profil szerkesztése</string>
     <string name="verse_change_avatar">Avatár cseréje</string>
-    <string name="verse_privacy_note">A szinkronizálás tárolja a könyvtárad elemeit, az olvasási és nézési előrehaladásodat, az értékeléseidet és listáidat, valamint a profilodat. Amíg ki vagy jelentkezve, semmi nem töltődik fel. A fiók törlése mindezt eltávolítja a szerverről.</string>
-    <string name="verse_stats_works">Művek</string>
-    <string name="verse_stats_completed">Befejezett</string>
     <string name="verse_followers">Követők</string>
     <string name="verse_following">Követések</string>
     <string name="verse_follow">Követés</string>
     <string name="verse_unfollow">Követés leállítása</string>
-    <string name="verse_find_people">Emberek keresése</string>
-    <string name="verse_username_search_hint">Keresés felhasználónév alapján</string>
-    <string name="verse_user_not_found">A felhasználó nem található</string>
     <string name="verse_my_lists">Listáim</string>
     <string name="verse_no_lists_yet">Még nincsenek listák</string>
     <string name="verse_create_list">Lista létrehozása</string>
@@ -881,8 +866,6 @@
     <string name="verse_add_to_list">Hozzáadás listához</string>
     <string name="verse_added_to_list">Hozzáadva a listához</string>
     <string name="verse_ratings">Értékelések</string>
-    <string name="verse_rate_this">Értékeld ezt a művet</string>
-    <string name="verse_rating_average">%1$s átlag %2$d Verse-értékelés alapján</string>
     <string name="verse_rating_anilist">AniList-átlag: %s</string>
     <string name="verse_reaction_love">Imádom</string>
     <string name="verse_reaction_like">Tetszik</string>
@@ -896,37 +879,16 @@
     <string name="verse_sync_failed">A szinkronizálás sikertelen, újrapróbáljuk</string>
     <string name="verse_generic_error">Valami hiba történt. Kérjük, próbáld újra.</string>
     <string name="communityStores.title">Közösségi áruházak</string>
-    <string name="communityStores.settingsSubtitle">Opcionális harmadik féltől származó tárolók, amelyeket magad kapcsolsz be</string>
-    <string name="communityStores.intro">A Verse csak biztonságos és legális áruházakkal, bekapcsolva érkezik. Az alábbi közösségi áruházak harmadik féltől származó tárolók: semmi sem adódik hozzá, amíg meg nem érinted a „Bekapcsolás” gombot, és a Verse nem tárolja és nem hagyja jóvá a tartalmukat.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa és manhua</string>
-    <string name="communityStores.enableAll">Mind bekapcsolása</string>
-    <string name="communityStores.enable">Bekapcsolás</string>
-    <string name="communityStores.enabled">Bekapcsolva</string>
     <string name="communityStores.languages">Nyelvek: %1$s</string>
     <string name="communityStores.arabicVerified">Arab forrásokat tartalmaz</string>
     <string name="communityStores.origin">Eredet: %1$s</string>
     <string name="communityStores.fingerprint">Aláírókulcs: %1$s</string>
-    <string name="communityStores.tierSafe">Biztonságos</string>
-    <string name="communityStores.tierMixed">Vegyes</string>
-    <string name="communityStores.tierMixed18">Vegyes +18</string>
     <string name="communityStores.thirdPartyWarning">Harmadik féltől származó tároló, a te választásod alapján hozzáadva. A Verse nem tárolja és nem hagyja jóvá a tartalmát.</string>
     <string name="communityStores.selfHostedNote">Saját üzemeltetésű: olyan szerverhez és könyvtárhoz csatlakozik, amelyet magad üzemeltetsz. Nincs nyilvános katalógus.</string>
     <string name="communityStores.upgradeNote">Ez az áruház a modern áruházformátumot használja. Bővítményei közvetlenül települnek és futnak.</string>
     <string name="communityStores.openMangaRepos">Manga-bővítményáruházak megnyitása</string>
-    <string name="communityStores.enableAllDialogTitle">Bekapcsolod az összes közösségi áruházat?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Ez az alábbi összes anime közösségi áruházat harmadik féltől származó tárolóként adja hozzá, a saját választásod alapján.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Ez az alábbi összes manga közösségi áruházat harmadik féltől származó tárolóként adja hozzá, a saját választásod alapján.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">A felnőtt (+18) források rejtve maradnak, amíg a böngészési beállításokban be nem kapcsolod az NSFW források opciót.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">A Verse nem felelős a harmadik felek tartalmáért, elérhetőségéért vagy biztonságáért. Bármely áruházat bármikor eltávolíthatsz.</string>
-    <string name="communityStores.enableAllConfirm">Mind bekapcsolása</string>
-    <string name="communityStores.summaryTitle">Közösségi áruházak</string>
-    <string name="communityStores.summarySuccess">%1$s — bekapcsolva</string>
-    <string name="communityStores.summaryFailed">%1$s — nem sikerült hozzáadni</string>
-    <string name="communityStores.errorNetwork">Nem sikerült hozzáadni: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Nem sikerült hozzáadni: a tárolót nem sikerült ellenőrizni.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Nem sikerült hozzáadni: egy másik tároló már használja ezt az aláírókulcsot.</string>
-    <string name="communityStores.errorNeedsUpgrade">Nem sikerült hozzáadni: ezt az áruházat nem sikerült ellenőrizni.</string>
     <string name="communityStores.descGeneric">Harmadik féltől származó bővítménytároló.</string>
     <string name="communityStores.descYuzonoAnime">A legnagyobb animekatalógus, a legjobb arab forráslefedettséggel, valamint angol és globális forrásokkal.</string>
     <string name="communityStores.descSecozzi">Nézd a saját Jellyfin-, Stremio- vagy Torbox-könyvtáradból. Alapértelmezés szerint be van kapcsolva, mert csak az általad tárolt médiát szolgáltatja.</string>
@@ -945,91 +907,39 @@
     <string name="verse_update_now">Frissítés most</string>
     <string name="verse_update_later">Később</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">A Verse-ről</string>
-    <string name="about_verse_disclaimer">A Verse egy olvasó és lejátszó a saját magad által hozzáadott forrásokhoz. A Verse nem tárol és nem terjeszt semmilyen médiát — a te könyvtárad, a te forrásaid.</string>
     <string name="browse_clear_filters">Szűrők törlése</string>
-    <string name="browse_empty_results_hint">Semmi sem felel meg a szűrőknek. Töröld őket, vagy keress az összes forrásodban.</string>
-    <string name="browse_from_source">innen: %1$s</string>
     <string name="browse_genre_all">Minden műfaj</string>
-    <string name="browse_listing_latest">Legújabb</string>
     <string name="browse_listing_popular">Népszerű</string>
-    <string name="browse_no_sources_message">A Verse az általad hozzáadott forrásokból olvas. Add hozzá az első forrásodat a böngészéshez.</string>
-    <string name="browse_no_sources_title">Még nincsenek források</string>
-    <string name="browse_results_count">%1$s találat</string>
-    <string name="browse_search_all_sources">Keresés minden forrásban</string>
-    <string name="browse_source_error_title">Ez a forrás nem tölthető be</string>
     <string name="ext_add_store_and_trust">Áruház hozzáadása és megbízás</string>
     <string name="ext_add_store_named_and_trust">%1$s hozzáadása és megbízás</string>
     <string name="ext_counts_available">%1$s elérhető</string>
     <string name="ext_counts_hidden_content">%1$s rejtve a tartalomszűrő miatt</string>
     <string name="ext_counts_hidden_language">%1$s rejtve a nyelv miatt</string>
     <string name="ext_no_stores_message">Még nincs hozzáadva bővítményáruház, így nincs honnan telepíteni. Adj hozzá egy áruházat a bővítmények megtekintéséhez.</string>
-    <string name="home_because_section">Mert olvastad</string>
-    <string name="home_because_subtitle">Ajánlások az AniList metaadatai alapján, a könyvtárad szerint</string>
     <string name="home_because_title">Mert olvastad: %1$s</string>
-    <string name="home_browse_all">Böngészd az összes forrásodat</string>
     <string name="home_continue_title">Folytatás</string>
-    <string name="home_customize">Kezdőlap testreszabása</string>
     <string name="home_empty_add_sources">Források hozzáadása</string>
-    <string name="home_empty_browse">Böngészés</string>
-    <string name="home_empty_message">Itt jelenik meg a könyvtárad és a forrásaid. Adj hozzá forrásokat az olvasáshoz és nézéshez.</string>
     <string name="home_empty_title">A Verse-ed üres</string>
     <string name="home_hero_continue">Folytatás</string>
     <string name="home_hero_details">Részletek</string>
-    <string name="home_hero_read">Olvasás</string>
-    <string name="home_new_chapters_subtitle">A könyvtáradból, az elmúlt 7 napban</string>
     <string name="home_new_chapters_title">Új fejezetek és epizódok</string>
     <string name="home_popular_on_source">Népszerű itt: %1$s</string>
-    <string name="home_popular_section">Népszerű a forrásaidban</string>
-    <string name="home_popular_source_note">Élőben a forrásodból — a Verse semmit sem tárol</string>
-    <string name="home_search_hint">Keresés a forrásaidban</string>
-    <string name="home_section_hidden">Rejtve</string>
-    <string name="home_section_hide">Elrejtés</string>
-    <string name="home_section_pin">Rögzítés felülre</string>
-    <string name="home_section_pinned">Rögzítve</string>
-    <string name="home_section_visible">Látható</string>
     <string name="home_see_all">Összes</string>
-    <string name="home_setup_choose">Áruházak kiválasztása</string>
-    <string name="home_setup_enable_anime">Minden anime-áruház engedélyezése</string>
-    <string name="home_setup_enable_manga">Minden mangaáruház engedélyezése</string>
-    <string name="home_setup_message">A Verse semmit sem tárol — az általad hozzáadott forrásokból olvas és játszik le. Engedélyezd a közösségi áruházakat a polcaid feltöltéséhez, vagy válassz sajátokat.</string>
-    <string name="home_setup_title">Add hozzá a forrásaidat</string>
-    <string name="home_tier_chip">Tartalom: %1$s</string>
-    <string name="home_tier_dialog_message">A Verse csak a tartalmi szintednek megfelelő bővítményeket mutatja. A szint csökkentése azonnal érvénybe lép; emeléséhez megerősítés kell a Böngészés beállításaiban.</string>
-    <string name="home_top_ten_title">Top 10 ma</string>
-    <string name="home_trending_source_note">Trending-információ az AniList metaadataiból — koppints, hogy megtaláld a forrásaidban</string>
     <string name="home_trending_title">Most trendel</string>
     <string name="label_home">Kezdőlap</string>
-    <string name="library_category_empty">Ebben a kategóriában még nincs semmi. Adj hozzá címeket a Böngészésből vagy a Kezdőlapról.</string>
-    <string name="library_empty_browse_sources">Források hozzáadása</string>
-    <string name="library_empty_discover">Felfedezés</string>
-    <string name="library_empty_message">A forrásaidból mentett címek itt lesznek — manga, manhwa és anime együtt.</string>
-    <string name="library_empty_title">A könyvtárad üres</string>
     <string name="library_filter_all">Mind</string>
-    <string name="library_progress_count">%1$s / %2$s</string>
-    <string name="library_remove_confirmation">Eltávolítod a kijelölt címeket a könyvtáradból? Az olvasási előzményeid megmaradnak.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Növekvő</string>
     <string name="sort_direction_descending">Csökkenő</string>
     <string name="sources_add_extensions">Bővítmények hozzáadása</string>
     <string name="sources_anime_extensions">Anime-bővítmények</string>
-    <string name="sources_anime_stores">Anime-bővítményáruházak</string>
-    <string name="sources_community_stores_subtitle">Opcionális külső áruházak, amelyeket magad engedélyezel</string>
     <string name="sources_disable_source">Forrás letiltása</string>
-    <string name="sources_intro">A Verse semmit sem tárol — minden itt az általad hozzáadott forrásokból származik. Telepíts bővítményeket, majd olvass és nézz belőlük a Böngészésben.</string>
-    <string name="sources_manage_stores_subtitle">Tárolók, ahonnan a bővítményeid települnek</string>
     <string name="sources_manga_extensions">Manga- és manhwa-bővítmények</string>
-    <string name="sources_manga_stores">Manga-bővítményáruházak</string>
-    <string name="sources_more_subtitle">Forrásaid, bővítményeid és áruházaid</string>
-    <string name="sources_my_sources">Forrásaim</string>
     <string name="sources_none_installed">Még nincs telepített forrás. Adj hozzá egy bővítményt alább, és a forrásai azonnal megjelennek itt.</string>
     <string name="sources_open_source">Forrás megnyitása</string>
     <string name="sources_search_hint">Keresés a forrásaidban</string>
-    <string name="sources_stores">Áruházak</string>
-    <string name="sources_tier_subtitle">Szabályozza, mely bővítmények jelennek meg</string>
-    <string name="sources_title">Források és bővítmények</string>
-    <string name="sources_untrusted_count">%1$s megbízhatatlan</string>
     <string name="sources_updates_count">%1$s frissítés</string>
     <string name="store_fetch_failed_title">Néhány áruház nem érhető el</string>
     <string name="store_match_banner_message">Ezeket a bővítményeket egy olyan áruház írta alá, amelyet még nem adtál hozzá. Add hozzá az áruházat, és megbízhatóvá válnak.</string>
@@ -1042,6 +952,577 @@
     <string name="updates_filter_yesterday">Tegnap</string>
     <string name="work_find_in_sources">Keresés a forrásaidban</string>
     <string name="work_franchise_order">Nézés / olvasási sorrend</string>
-    <string name="work_metadata_source_note">Részletek és borítóinformációk az AniList metaadataiból. A Verse semmit sem tárol — az olvasás és nézés a forrásaidban történik.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">A kezdőlapot nem sikerült betölteni. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="verse_home_featured_page">Kiemelt %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">Felfedezés</string>
+    <string name="verse_discover_trending">Most népszerű</string>
+    <string name="verse_discover_no_sources">Adj hozzá egy forrást az olvasás és nézés megkezdéséhez.</string>
+    <string name="verse_discover_no_results">Semmi sem felelt meg a szűrőidnek.</string>
+    <string name="verse_discover_search_prompt">Keress animét, mangát és manhvát a forrásaidban.</string>
+    <string name="verse_discover_no_match">Nincs találat erre: „%1$s”.</string>
+    <string name="verse_discover_search_no_sources">Előbb adj hozzá egy forrást, aztán keress itt.</string>
+    <string name="verse_discover_clear_search">Keresés törlése</string>
+    <string name="verse_discover_trending_error">A népszerűeket most nem sikerült betölteni.</string>
+
+    
+    <string name="verse_work_about">Névjegy</string>
+    <string name="verse_work_read_more">Tovább olvasom</string>
+    <string name="verse_work_read_less">Kevesebbet olvasok</string>
+    <string name="verse_work_no_description">Még nincs leírás.</string>
+    <string name="verse_work_details">Részletek</string>
+    <string name="verse_work_more">Továbbiak</string>
+    <string name="verse_work_load_error">Nem sikerült betölteni a cím további részleteit.</string>
+    <string name="verse_work_start_reading">Olvasás megkezdése</string>
+    <string name="verse_work_continue_reading">Folytatás · %1$s. fejezet</string>
+    <string name="verse_work_read_from_start">Olvasás elölről</string>
+    <string name="verse_work_start_watching">Nézés megkezdése</string>
+    <string name="verse_work_continue_watching">Folytatás · %1$s. epizód</string>
+    <string name="verse_work_continue_watching_plain">Nézés folytatása</string>
+    <string name="verse_work_watch_from_start">Nézés elölről</string>
+    <string name="verse_work_tracking">Követés</string>
+    <string name="verse_work_copy_link">Link másolása</string>
+    <string name="verse_work_source_settings">Forrásbeállítások</string>
+    <string name="verse_work_sort_newest">Legújabbak elöl</string>
+    <string name="verse_work_sort_oldest">Legrégebbiek elöl</string>
+    <string name="verse_work_no_chapters">Még nincsenek fejezetek.</string>
+    <string name="verse_work_no_episodes">Még nincsenek epizódok.</string>
+    <string name="verse_work_no_seasons">Még nincsenek évadok.</string>
+    <string name="verse_work_read_state">Elolvasva</string>
+    <string name="verse_work_watched_state">Megnézve</string>
+    <string name="verse_work_next">Következő</string>
+    <string name="verse_work_downloaded">Letöltve</string>
+    <string name="verse_work_downloading">Letöltés</string>
+    <string name="verse_work_sign_in">Bejelentkezés</string>
+    <string name="verse_work_sign_in_prompt">Jelentkezz be, értékeld ezt a címet, és mentsd el a listáidba.</string>
+    <string name="verse_work_your_rating">A te értékelésed</string>
+    <string name="verse_work_your_reaction">A te reakciód</string>
+    <string name="verse_work_be_first">Értékeld elsőként ezt a címet.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d értékelés</string>
+    <string name="verse_work_average_rating">Átlagos értékelés</string>
+    <string name="verse_work_find_hint">Keresd meg ezt a címet a forrásaidban.</string>
+    <string name="verse_work_also_known_as">Más néven</string>
+    <string name="verse_work_format">Formátum</string>
+    <string name="verse_work_year">Év</string>
+    <string name="verse_work_next_update">Következő frissítés</string>
+    <string name="verse_work_related_on_source">Kapcsolódó ebben a forrásban</string>
+    <string name="verse_work_type">Típus</string>
+    <string name="verse_work_source">Forrás</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Ebben a listában még nincs semmi.</string>
+    <string name="verse_library_category_main">Fő</string>
+    <string name="verse_library_clear_search">Keresés törlése</string>
+    <string name="verse_library_discover_titles">Címek felfedezése</string>
+    <string name="verse_library_done">Kész</string>
+    <string name="verse_library_empty_sentence">Az általad mentett címek itt fognak élni.</string>
+    <string name="verse_library_more_options">További lehetőségek</string>
+    <string name="verse_library_no_results_sentence">Semmi nem felel meg a keresésednek.</string>
+    <string name="verse_library_random_title">Véletlen cím megnyitása</string>
+    <string name="verse_library_remove">Eltávolítás</string>
+    <string name="verse_library_search_hint">Keresés a könyvtáradban</string>
+    <string name="verse_library_selected_count">%1$s kiválasztva</string>
+    <string name="verse_profile_about_anilist_credit">A címek adatai és az illusztrációk információi az AniListről származnak.</string>
+    <string name="verse_profile_account">Fiók</string>
+    <string name="verse_profile_following_empty">Amikor olvasókat követsz, itt jelennek meg.</string>
+    <string name="verse_profile_following_title">Emberek, akiket követsz</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Az adataid</string>
+    <string name="verse_profile_group_your_app">Az alkalmazásod</string>
+    <string name="verse_profile_no_followers_sentence">Még nincsenek követők.</string>
+    <string name="verse_profile_no_following_sentence">Még senkit nem követsz.</string>
+    <string name="verse_profile_no_lists_sentence">Még nincsenek listáid.</string>
+    <string name="verse_profile_replay_tour">Körút újrajátszása</string>
+    <string name="verse_profile_retry">Próbáld újra</string>
+    <string name="verse_profile_sign_in_sentence">Jelentkezz be a könyvtárad szinkronizálásához és olvasók követéséhez.</string>
+    <string name="verse_profile_sources">Források</string>
+    <string name="verse_profile_stats_chapters">Elolvasott fejezetek</string>
+    <string name="verse_profile_stats_episodes">Megnézett epizódok</string>
+    <string name="verse_profile_stats_titles">Követett címek</string>
+    <string name="verse_profile_updates">Frissítések</string>
+    <string name="verse_profile_user_not_found_sentence">Nem találtuk ezt az olvasót.</string>
+    <string name="verse_profile_group_help">Súgó és névjegy</string>
+    <string name="verse_profile_advanced">Speciális</string>
+    <string name="verse_profile_advanced_subtitle">Olvasó, lejátszó és egyebek</string>
+    <string name="verse_profile_content_tier_message">A 18+ elrejtése elrejti a 18+-os címeket és a felnőtt forrásokat. A vegyes források láthatók maradnak. Minden megjelenítéséhez eszközmegerősítés szükséges.</string>
+
+    
+    <string name="verse_first_run_title">Válassza ki a nyelvet</string>
+    <string name="verse_first_run_subtitle">Később módosíthatja a Beállításokban.</string>
+    <string name="verse_first_run_continue">Folytatás</string>
+    <string name="verse_tour_home">Ez a kezdőképernyő. Itt jelennek meg az új és népszerű címek.</string>
+    <string name="verse_tour_browse">Itt talál animét, mangát és manhwát.</string>
+    <string name="verse_tour_library">Minden, amit követ, itt található.</string>
+    <string name="verse_tour_done_title">Készen áll!</string>
+    <string name="verse_tour_done">Jó szórakozást a Verse-hez. Kezdje a források letöltésével.</string>
+    <string name="verse_tour_next">Tovább</string>
+    <string name="verse_tour_skip">Bemutató kihagyása</string>
+    <string name="verse_tour_finish">Források beszerzése</string>
+    <string name="verse_download_all_sources">Minden forrás letöltése</string>
+    <string name="verse_download_all_subtitle">Egy koppintással forrásokat ad hozzá. Lent sajátokat is választhatsz.</string>
+    <string name="verse_downloading_sources">Források letöltése…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Kész. %1$d forrás telepítve.</string>
+    <string name="verse_download_done_failures">%1$d telepítve, %2$d nem települt. Próbáld újra lent.</string>
+    <string name="verse_source_install">Telepítés</string>
+    <string name="verse_source_installing">Telepítés…</string>
+    <string name="verse_source_installed">Telepítve</string>
+    <string name="verse_details">Részletek</string>
+    <string name="verse_hide_details">Részletek elrejtése</string>
+    <string name="verse_stores_intro_short">Válasszon áruházat a forrásai hozzáadásához.</string>
+    <string name="verse_store_short_yuzono">Anime arabul, angolul és más nyelveken</string>
+    <string name="verse_store_short_secozzi">Saját Jellyfin- vagy Stremio-könyvtára</string>
+    <string name="verse_store_short_salmanbappi">Animeforrások sok nyelven</string>
+    <string name="verse_store_short_project_nox">További animeforrások</string>
+    <string name="verse_store_short_amrkmn">A Yūzōnō Anime biztonsági másolata</string>
+    <string name="verse_store_short_keiyoushi">Manga és manhwa sok nyelven</string>
+    <string name="verse_store_short_bilalmesk">Manga és manhwa arabul és angolul</string>
+    <string name="verse_store_short_kavita">Saját Kavita-szervere</string>
+    <string name="verse_store_short_mhrepo">Mangaforrások sok nyelven</string>
+    <string name="verse_store_short_nyora">További mangaforrások</string>
+    <string name="verse_store_short_generic">Források a könyvtárához</string>
+    <string name="verse_sources_all_installed">Minden forrás telepítve van.</string>
+    <string name="verse_store_install_failed">A telepítés nem sikerült. Koppintson az újrapróbáláshoz.</string>
+    <string name="verse_sources_title">Források</string>
+    <string name="verse_sources_preparing">Előkészítés…</string>
+    <string name="verse_sources_choose_extensions">Bővítmények kiválasztása</string>
+    <string name="verse_sources_installed_count">%1$d/%2$d telepítve</string>
+    <string name="verse_sources_load_failed">A forrásokat nem sikerült betölteni. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="verse_tour_start_reading">Olvasás megkezdése</string>
+    <string name="verse_tour_step_progress">%1$d/%2$d</string>
+    <string name="verse_guide_title">Első lépések</string>
+    <string name="verse_guide_subtitle">Néhány választható lépés. Később mindent módosíthatsz a Beállításokban.</string>
+
+    
+    <string name="verse_home_empty_message">Adj hozzá egy forrást, és a történeteid itt jelennek meg.</string>
+    <string name="verse_home_progress_chapters">%1$s / %2$s fejezet</string>
+    <string name="verse_home_progress_episodes">%1$s / %2$s epizód</string>
+    <string name="verse_discover_sources">Források</string>
+    <string name="verse_discover_no_genre_in_source">A(z) %2$s forrásban még nincsenek %1$s címek.</string>
+    <string name="verse_discover_section_empty">Itt még nincs semmi.</string>
+    <string name="verse_discover_nothing_loaded">Most semmit nem sikerült betölteni.</string>
+    <string name="verse_discover_offline_banner">Semmi nem töltődött be. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="verse_discover_see_all_trending">Összes trend megtekintése</string>
+    <string name="verse_discover_show_less">Kevesebb megjelenítése</string>
+    <string name="verse_discover_more_sources">Több forrás</string>
+    <string name="verse_discover_sources_off">A forrásaid ki vannak kapcsolva. Kapcsolj be egyet, hogy itt lásd a címeit.</string>
+    <string name="verse_discover_open_sources">Források megnyitása</string>
+    <string name="verse_discover_source_load_error">A(z) %1$s most nem töltődött be.</string>
+    <string name="verse_discover_search_unreachable">A keresés nem érte el a forrásaidat.</string>
+    <string name="verse_discover_search_empty_sources">Nincs találat %1$d további forrásban.</string>
+    <string name="verse_discover_found_in">Megtalálva itt: %1$s — megnyitás…</string>
+    <string name="verse_discover_popular_searches">Népszerű keresések</string>
+    <string name="verse_discover_catalogue_error">Ez a forrás most nem töltődött be.</string>
+    <string name="verse_discover_catalogue_empty">Itt még nincs semmi.</string>
+    <string name="verse_discover_in_library">A könyvtárban</string>
+    <string name="verse_discover_search_sources_off">A forrásaid ki vannak kapcsolva. Kapcsolj be egyet, majd keress itt.</string>
+    <string name="verse_genre_action">Akció</string>
+    <string name="verse_genre_adventure">Kaland</string>
+    <string name="verse_genre_comedy">Vígjáték</string>
+    <string name="verse_genre_drama">Dráma</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Zene</string>
+    <string name="verse_genre_mystery">Rejtély</string>
+    <string name="verse_genre_psychological">Pszichológiai</string>
+    <string name="verse_genre_romance">Romantika</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sport</string>
+    <string name="verse_genre_supernatural">Természetfeletti</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Szerezze meg forrásait</string>
+    <string name="verse_download_all_subtitle_count">%1$d forrást ad hozzá %2$d áruházból. Lent a sajátjait is kiválaszthatja.</string>
+    <string name="verse_sources_adding_stores">Áruházak hozzáadása… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Itt semmi sem felel meg a tartalombeállításának.</string>
+    <string name="verse_store_change_content_setting">Tartalombeállítás módosítása</string>
+    <string name="verse_store_load_failed">Ezt az áruházat nem sikerült betölteni.</string>
+    <string name="verse_store_loading">Források betöltése…</string>
+    <string name="verse_store_set_up">Beállítás</string>
+    <string name="verse_store_self_hosted_hint">Nyisd meg fent a Forrásaid közül a szervered címének megadásához.</string>
+    <string name="verse_stores_self_hosted_title">Saját szervere</string>
+    <string name="verse_stores_self_hosted_intro">Ezek egy ön által üzemeltetett szerverhez kapcsolódnak. Nem részei az Összes letöltése funkciónak.</string>
+    <string name="verse_store_backup_copy">Biztonsági másolat</string>
+    <string name="verse_tier_safe">Biztonságos</string>
+    <string name="verse_tier_mixed">Vegyes</string>
+    <string name="verse_tier_some_18plus">Néhány 18+</string>
+    <string name="verse_store_error_plain">Ezt az áruházat nem sikerült elérni. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
+    <string name="verse_store_error_detail">Hiba részletei: %1$s</string>
+    <string name="verse_sources_no_search_results">Egyetlen forrás sem felel meg ennek: „%1$s”.</string>
+    <string name="verse_sources_clear_search">Keresés törlése</string>
+    <string name="verse_sources_untrusted_plain">%1$d az ön jóváhagyására vár</string>
+
+    
+    <string name="verse_work_clear_filters">Szűrők törlése</string>
+    <string name="verse_work_continue_reading_plain">Olvasás folytatása</string>
+    <string name="verse_work_continue_season">Folytatás · %1$s. évad</string>
+    <string name="verse_work_filtered_empty_chapters">A szűrőid minden fejezetet elrejtenek.</string>
+    <string name="verse_work_filtered_empty_episodes">A szűrőid minden epizódot elrejtenek.</string>
+    <string name="verse_work_filtered_empty_seasons">A szűrőid minden évadot elrejtenek.</string>
+    <string name="verse_work_find_other_sources">Keresés más forrásokban</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Könnyű regény</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Zene</string>
+    <string name="verse_work_format_novel">Regény</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Egy történet</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Különkiadás</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Rövid TV</string>
+    <string name="verse_work_list_failed">Ezt nem sikerült hozzáadni a listához. Próbáld újra.</string>
+    <string name="verse_work_list_visibility">Ki láthatja ezt a listát?</string>
+    <string name="verse_work_migrate_plain">Áthelyezés másik forrásba</string>
+    <string name="verse_work_missing_items">%1$d szám hiányzik ebből a listából.</string>
+    <string name="verse_work_open_anilist">Megnyitás az AniListen</string>
+    <string name="verse_work_open_season">%1$s. évad megnyitása</string>
+    <string name="verse_work_open_source_page">Forrásoldal megnyitása</string>
+    <string name="verse_work_rating_failed">Az értékelésedet nem sikerült menteni. Próbáld újra.</string>
+    <string name="verse_work_ratings_count">%1$d értékelés</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Eltávolítás a könyvtárból</string>
+    <string name="verse_work_role_background">Háttér</string>
+    <string name="verse_work_role_main">Főszerep</string>
+    <string name="verse_work_role_supporting">Mellékszerep</string>
+    <string name="verse_work_select_hint">Tartsd lenyomva az elemet a kiválasztásához.</string>
+    <string name="verse_work_showing_of">%1$d / %2$d megjelenítve</string>
+    <string name="verse_work_sort_alpha">Betűrend</string>
+    <string name="verse_work_sort_az">A-tól Z-ig</string>
+    <string name="verse_work_sort_date">Dátum szerint</string>
+    <string name="verse_work_sort_number">Szám szerint</string>
+    <string name="verse_work_sort_source">Forrás sorrendje</string>
+    <string name="verse_work_sort_za">Z-től A-ig</string>
+    <string name="verse_work_update_interval_plain">Frissítésellenőrzés időköze</string>
+    <string name="verse_work_verse_average">Verse-átlag</string>
+    <string name="verse_work_view_cover">Borító megtekintése</string>
+    <string name="verse_work_you_are_here">Itt vagy</string>
+    <string name="verse_library_action_move">Áthelyezés</string>
+    <string name="verse_library_action_read">Elolvasva</string>
+    <string name="verse_library_action_unread">Olvasatlan</string>
+    <string name="verse_library_continue">Folytatás</string>
+    <string name="verse_library_error_sentence">Valami hiba történt a könyvtárad betöltésekor.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Eltávolítasz %1$s címet a könyvtáradból? Az olvasási előzményeid megmaradnak.</string>
+    <string name="verse_library_remove_confirm_one">Eltávolítasz 1 címet a könyvtáradból? Az olvasási előzményeid megmaradnak.</string>
+    <string name="verse_library_retry">Próbáld újra</string>
+    <string name="verse_library_select_titles">Címek kiválasztása</string>
+    <string name="verse_library_show_all">Összes megjelenítése</string>
+    <string name="verse_library_type_empty_sentence">Még nincsenek ilyen típusú címek.</string>
+    <string name="verse_profile_advanced_title">Speciális beállítások</string>
+    <string name="verse_profile_back">Vissza</string>
+    <string name="verse_profile_backup_storage">Biztonsági mentés és tárhely</string>
+    <string name="verse_profile_copy_debug">Hibakeresési adatok másolása</string>
+    <string name="verse_profile_creating_list">Lista létrehozása…</string>
+    <string name="verse_profile_deleting_account">Fiók törlése…</string>
+    <string name="verse_profile_downloads_subtitle">Mentett fejezetek és epizódok</string>
+    <string name="verse_profile_follow_failed">A követést nem sikerült frissíteni. Próbáld újra.</string>
+    <string name="verse_profile_go_to_sign_in">Ugrás a bejelentkezéshez</string>
+    <string name="verse_profile_list_empty_sentence">Ez a lista üres.</string>
+    <string name="verse_profile_list_error_sentence">Valami hiba történt ennek a listának a betöltésekor.</string>
+    <string name="verse_profile_load_error_sentence">Valami hiba történt ennek az olvasónak a betöltésekor.</string>
+    <string name="verse_profile_not_synced_yet">Még nincs szinkronizálva</string>
+    <string name="verse_profile_open_profile">Profil megnyitása</string>
+    <string name="verse_profile_open_reader">Olvasó megnyitása felhasználónév alapján</string>
+    <string name="verse_profile_saving">Mentés…</string>
+    <string name="verse_profile_sign_out_confirm">Kijelentkezel a Verse-ből? A könyvtárad ezen az eszközön megmarad.</string>
+    <string name="verse_profile_signing_in">Bejelentkezés…</string>
+    <string name="verse_profile_unnamed_reader">Verse-olvasó</string>
+    <string name="verse_profile_uploading_avatar">Fotó feltöltése…</string>
+
+    
+    <string name="verse_tier_lock_needed">A tartalomszint emeléséhez először állítson be képernyőzárat az eszközön.</string>
+
+    
+    <string name="verse_home_hero_view">Megtekintés</string>
+    <string name="verse_home_top_ten_trending">Top 10 trend</string>
+    <string name="verse_home_search_hint">Történetek keresése</string>
+    <string name="verse_home_offline_note">Offline vagy. A könyvtárad jelenik meg.</string>
+
+    
+    <string name="verse_discover_filters">Szűrők</string>
+    <string name="verse_discover_more_genres">Több műfaj</string>
+    <string name="verse_discover_genres">Műfajok</string>
+    <string name="verse_discover_website">Weboldal</string>
+    <string name="verse_discover_languages">Nyelvek</string>
+    <string name="verse_discover_search_partial">Néhány forrást nem sikerült elérni. A válaszolókat mutatjuk.</string>
+    <string name="verse_discover_search_partial_empty">Néhány forrást nem sikerült elérni, a többi pedig nem talált semmit a következőre: \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Forrásaid</string>
+    <string name="verse_sources_see_stores">Nézd meg a boltokat lent</string>
+    <string name="verse_sources_setup_needed">A tartalmi beállításod minden forrást elrejt. Változtasd meg, hogy forrásokat kapj.</string>
+    <string name="verse_download_stopped">Leállítva. %1$d forrás telepítve.</string>
+    <string name="verse_source_queued">Sorban áll</string>
+    <string name="verse_source_hidden_by_tier">Telepítve — a tartalmi beállításod elrejti</string>
+    <string name="verse_language_no_match">Egy nyelv sem felel meg ennek: „%1$s”.</string>
+    <string name="verse_tour_sources_hint">Ez a gomb hozza el a forrásaidat. A körút után koppints rá — vagy válassz sajátokat lent.</string>
+    <string name="verse_store_search_hint">Bővítmények keresése</string>
+    <string name="verse_store_no_extension_match">Egy bővítmény sem felel meg ennek: „%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">Válaszd ki, hogyan nézzen ki a Verse. Azonnal változik.</string>
+    <string name="verse_theme_system_subtitle">Kövesse a telefont</string>
+    <string name="verse_theme_light_subtitle">Világos háttér</string>
+    <string name="verse_theme_dark_subtitle">Sötétkék háttér</string>
+    <string name="verse_downloads_used">letöltések által használt</string>
+    <string name="verse_downloads_see_titles">Letöltött címek megtekintése</string>
+    <string name="verse_downloads_wifi_only">Csak Wi-Fi-n töltsön le</string>
+    <string name="verse_downloads_wifi_only_subtitle">Mobiladat megtakarítása</string>
+    <string name="verse_downloads_location">Letöltések helye</string>
+    <string name="verse_downloads_delete_all">Összes letöltés törlése</string>
+    <string name="verse_downloads_delete_all_subtitle">Szabadítson fel helyet ezen a telefonon</string>
+    <string name="verse_downloads_delete_confirm">Minden letöltött fejezet és epizód törlődik. A könyvtára megmarad.</string>
+    <string name="verse_downloads_deleted">Letöltések törölve</string>
+    <string name="verse_downloads_delete_failed">A letöltéseket nem sikerült törölni. Próbálja újra.</string>
+    <string name="verse_downloads_deleting">Letöltések törlése…</string>
+    <string name="verse_copied">Másolva</string>
+    <string name="verse_language_search_hint">Nyelvek keresése</string>
+    <string name="verse_language_clear_search">Keresés törlése</string>
+    <string name="verse_language_no_results">Egyetlen nyelv sem felel meg a keresésnek.</string>
+    <string name="verse_library_filter">Szűrő</string>
+    <string name="verse_library_select">Kiválasztás</string>
+    <string name="verse_library_selected_hidden">%1$s kiválasztva és a szűrő elrejti</string>
+    <string name="verse_library_undo">Visszavonás</string>
+    <string name="verse_library_action_failed">Nem sikerült. Próbálja újra.</string>
+    <string name="verse_library_category_gone">Ez a lista már nem érhető el.</string>
+    <string name="verse_library_identifying">Azonosítás…</string>
+    <string name="verse_library_identify_failed">Néhány címet nem sikerült azonosítani.</string>
+    <string name="verse_library_lists_title">Listák</string>
+    <string name="verse_library_lists_showing">%1$s / %2$s lista látható</string>
+    <string name="verse_library_list_hidden">Rejtett</string>
+    <string name="verse_library_list_show">Megjelenítés</string>
+    <string name="verse_library_new_list_hint">Új lista neve</string>
+    <string name="verse_library_create_list">Létrehozás</string>
+    <string name="verse_library_unread_count">%1$s olvasatlan</string>
+    <string name="verse_list_add_titles">Címek hozzáadása</string>
+    <string name="verse_list_add_failed">A címet nem sikerült hozzáadni. Próbálja újra.</string>
+    <string name="verse_list_not_found">Ez a lista már nem érhető el.</string>
+    <string name="verse_list_no_candidates">A könyvtárba mentett címek itt jelennek meg.</string>
+    <string name="verse_list_already_added">Már ezen a listán van</string>
+    <string name="verse_profile_last_synced">Utolsó szinkronizálás: %1$s</string>
+    <string name="verse_username_label">Felhasználónév</string>
+    <string name="verse_advanced_appearance_subtitle">Minden színtéma és megjelenítési beállítás</string>
+    <string name="verse_advanced_downloads_subtitle">Sebesség, formátumok és automatikus letöltések</string>
+    <string name="verse_advanced_library_subtitle">Rendezés, kategóriák és frissítések</string>
+    <string name="verse_advanced_reader_subtitle">Oldalak, irány és olvasási kényelem</string>
+    <string name="verse_advanced_player_subtitle">Lejátszás, feliratok és gesztusok</string>
+    <string name="verse_advanced_tracking_subtitle">Követőszolgáltatások csatlakoztatása</string>
+    <string name="verse_advanced_browse_subtitle">Források és bővítmények viselkedése</string>
+    <string name="verse_advanced_security_subtitle">Az alkalmazás zárolása és a hozzáférés védelme</string>
+    <string name="verse_advanced_advanced_subtitle">Technikai beállítások szakértőknek</string>
+
+    
+    <string name="verse_work_airing_in">Adás %1$s múlva</string>
+    <string name="verse_work_chapter_fallback">Fejezet</string>
+    <string name="verse_work_delete_chapters_count">Törli a(z) %1$d fejezetet?</string>
+    <string name="verse_work_delete_episodes_count">Törli a(z) %1$d epizódot?</string>
+    <string name="verse_work_episode_fallback">Epizód</string>
+    <string name="verse_work_filter_any">Mind</string>
+    <string name="verse_work_filter_exclude">Kizárás</string>
+    <string name="verse_work_filter_include">Belefoglalás</string>
+    <string name="verse_work_no_extra_info">Nincs további információ erről a műről.</string>
+    <string name="verse_work_ratings_unavailable">Az értékelések nem érhetők el ehhez a címhez.</string>
+    <string name="verse_work_scanlator_hidden">Rejtett</string>
+    <string name="verse_work_scanlator_hidden_chapters">A scanlator-szűrő minden fejezetet elrejt.</string>
+    <string name="verse_work_scanlator_shown">Látható</string>
+    <string name="verse_work_selected_count">%1$d kiválasztva</string>
+    <string name="verse_work_show_badges">Jelvények mutatása</string>
+    <string name="verse_work_show_titles">Címek mutatása</string>
+    <string name="verse_work_tap_again_remove">Koppintson újra az értékelésére az eltávolításhoz.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 forrás el van rejtve a tartalmi beállításod miatt</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d forrás el van rejtve a tartalmi beállításod miatt</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Összes megjelenítése</string>
+    <string name="verse_work_scanlator_hide_all">Összes elrejtése</string>
+
+    
+    <string name="verse_genre_dementia">Demencia</string>
+    <string name="verse_genre_demons">Démonok</string>
+    <string name="verse_genre_game">Játék</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Történelmi</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Varázslat</string>
+    <string name="verse_genre_martial_arts">Harcművészet</string>
+    <string name="verse_genre_military">Katonai</string>
+    <string name="verse_genre_parody">Paródia</string>
+    <string name="verse_genre_police">Rendőrség</string>
+    <string name="verse_genre_samurai">Szamuráj</string>
+    <string name="verse_genre_school_life">Iskolai élet</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Űr</string>
+    <string name="verse_genre_super_power">Szupererő</string>
+    <string name="verse_genre_vampire">Vámpír</string>
+    <string name="verse_search_genre_by_name">Név alapján keresve</string>
+    <string name="verse_search_genre_chip">Műfaj: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Mentsen másolatot a könyvtáráról és beállításairól, vagy állítson vissza egyet.</string>
+    <string name="verse_backup_now">Biztonsági mentés most</string>
+    <string name="verse_backup_started">A biztonsági mentés elindult</string>
+    <string name="verse_backup_last">Utolsó biztonsági mentés: %1$s</string>
+    <string name="verse_backup_never">Ezen a telefonon még nincs biztonsági mentés.</string>
+    <string name="verse_advanced_data_subtitle">Mentési ütemezés, gyorsítótár és könyvtárexport</string>
+    <string name="verse_downloads_delete_partial">Néhány letöltést nem sikerült törölni. %1$s még a telefonján van.</string>
+    <string name="verse_downloads_location_app_folder">Verse alkalmazásmappa</string>
+    <string name="verse_library_identify_failed_soft">Nem sikerült azonosítani — koppintson az újrapróbáláshoz</string>
+    <string name="verse_profile_sign_in_unavailable">A bejelentkezés ebben a verzióban még nem érhető el. Minden más fiók nélkül működik.</string>
+    <string name="verse_theme_colors_on">A Verse színek be vannak kapcsolva</string>
+    <string name="verse_theme_colors_off">Más színek vannak bekapcsolva. A Verse színek használatához válassza a Világos, Sötét vagy Rendszer lehetőséget.</string>
+    <string name="verse_list_candidates_loading">A címeid betöltése…</string>
+    <string name="verse_list_candidates_failed">A címeidet nem sikerült betölteni.</string>
+
+    
+    <string name="verse_sources_all_off">A forrásaid ki vannak kapcsolva. Az Extensionsben újra bekapcsolhatod őket.</string>
+    <string name="verse_sources_manage_extensions">Extensions kezelése</string>
+
+    
+    <string name="verse_manual_match_action">Cím keresése</string>
+    <string name="verse_manual_match_explain">Ezt a címet nem tudtuk automatikusan párosítani. Válaszd ki a megfelelőt:</string>
+    <string name="verse_manual_match_none">Egyik sem ezek közül</string>
+    <string name="verse_manual_match_no_results">Ehhez a címhez nem találtunk semmit.</string>
+    <string name="verse_manual_match_failed">Nem sikerült betölteni a találatokat. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="verse_manual_match_searching">Keresés…</string>
+    <string name="verse_work_scanlators_title">Scanlatorok</string>
+
+    
+    <string name="verse_manual_match_search_hint">Írja be a címet angolul vagy romaji írással</string>
+    <string name="verse_manual_match_search_action">Keresés</string>
+
+    
+    <string name="verse_restore_sentence">Ez visszaállítja a könyvtárát, listáit és beállításait a kiválasztott biztonsági mentési fájlból. Ami most ezen a telefonon van, azt a fájl tartalma váltja fel.</string>
+    <string name="verse_restore_chosen_file">A kiválasztott fájl: %1$s</string>
+    <string name="verse_restore_unnamed_file">Biztonsági mentési fájl</string>
+    <string name="verse_restore_checking">A fájl ellenőrzése…</string>
+    <string name="verse_restore_working">A biztonsági mentés visszaállítása… Ez eltarthat egy ideig. Elhagyhatja ezt a képernyőt — a Verse értesíti, amikor elkészül.</string>
+    <string name="verse_restore_done">A könyvtárad visszatért. A beállítások megfelelnek a fájlnak, kivéve a tartalombeállításodat, amelyet a visszaállítás soha nem emel.</string>
+    <string name="verse_restore_failed">A visszaállítás nem fejeződött be. Ellenőrizze a könyvtárát, majd próbálja újra — vagy válasszon másik biztonsági mentési fájlt.</string>
+    <string name="verse_restore_invalid_file">Ez a fájl nem olvasható Verse biztonsági mentésként. Válasszon egy Verse által készített biztonsági mentési fájlt, és próbálja újra.</string>
+    <string name="verse_restore_missing_note">Ebben a biztonsági mentésben néhány dolognak olyan forrásokra vagy fiókokra van szüksége, amelyek még nincsenek készen ezen a telefonon. Ennek ellenére visszaállíthat; azok a részek addig nem nyílhatnak meg, amíg hozzá nem adja őket.</string>
+    <string name="verse_restore_pick_other">Másik fájl választása</string>
+    <string name="verse_downloads_location_loading">Ellenőrzés…</string>
+    <string name="verse_library_list_will_show">Megjelenik, amikor a Kész gombra koppint</string>
+    <string name="verse_library_list_keep_hidden">Maradjon rejtve</string>
+    <string name="verse_library_removed_count">%1$d cím eltávolítva a könyvtárából</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Műfaj törlése</string>
+    <string name="verse_discover_sources_tier_hidden">A tartalmi beállítása elrejti a forrásait. Módosítsa, hogy itt lássa őket.</string>
+    <string name="verse_discover_change_content_setting">Tartalmi beállítás módosítása</string>
+    <string name="verse_discover_sources_language_hidden">A nyelvi beállítása elrejti a forrásait. Kapcsoljon be egy nyelvet a Források között, hogy itt lássa őket.</string>
+
+    
+    <string name="verse_restore_waiting">Egy másik visszaállítás fejeződik be előbb. Az öné magától elindul. Elhagyhatja ezt a képernyőt — a Verse elindítja ön helyett.</string>
+    <string name="verse_restore_background">A visszaállítás még fut a háttérben. Elmehet — könyvtára frissül, amikor befejeződik.</string>
+    <string name="verse_library_selected_list_a11y">A(z) %1$s lista ki van választva. Koppintson a fő listája megjelenítéséhez.</string>
+    <string name="verse_library_titles_in_list">%1$s cím ebben a listában</string>
+    <string name="verse_library_titles_in_list_one">1 cím ebben a listában</string>
+    <string name="verse_library_titles_all_lists">%1$s cím az összes listában</string>
+    <string name="verse_library_titles_all_lists_one">1 cím az összes listában</string>
+
+    
+    <string name="verse_home_badge_unread">Olvasatlan fejezetek és epizódok a látható forrásokban: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Mentés…</string>
+    <string name="verse_manual_match_confirm_failed">Nem sikerült menteni ezt az egyezést. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+
+    
+    <string name="verse_download_nothing_new">Nincs új letöltenivaló.</string>
+    <string name="verse_sources_extensions_off">A telepített forrásaid ki vannak kapcsolva. Kapcsold be őket újra az Extensions részben.</string>
+    <string name="verse_sources_only_local">Eddig csak a helyi fájljaid.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">A tartalmi beállítása elrejti ezt a forrást. Módosítsa, hogy itt lássa a címeit.</string>
+    <string name="verse_discover_trending_tier_hidden">A tartalmi beállítása elrejti a felkapott címeket. Módosítsa, hogy itt lássa őket.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Kész. %1$d forrás telepítve. %2$d a tartalmi beállításod miatt kihagyva.</string>
+    <string name="verse_download_done_skipped_failures">%2$d a tartalmi beállításod miatt kihagyva. %1$d telepítve, %3$d nem települt. Próbáld újra lent.</string>
+    <string name="verse_download_stopped_skipped">Leállítva. %1$d forrás telepítve. %2$d a tartalmi beállításod miatt kihagyva.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Jelenleg nincsenek felkapott %1$s címek.</string>
+    <string name="verse_search_locals_only_tier_hidden">Jelenleg csak a helyi fájljaidban lehet keresni. A többi forrásodat a tartalmi beállításod rejti el.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">A tartalmi beállításod elrejti ezt a címet. Módosítsd, hogy itt többet láthass róla.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">A visszaállítást befejezése előtt megszakították.</string>
+    <string name="verse_restore_foreign_running">Már folyamatban van egy visszaállítás. Amikor befejeződik, visszaállíthatja ezt a fájlt.</string>
+    <string name="verse_library_tier_hidden_count">%1$d címet rejt el a tartalombeállítása</string>
+    <string name="verse_library_tier_hidden_one">1 címet rejt el a tartalombeállítása</string>
+    <string name="verse_library_list_hidden_search">Nincs találat ezen a listán. A találatai a többi listáján vannak.</string>
+    <string name="verse_library_list_hidden_filter">A típus szűrője elrejti ezt a listát.</string>
+    <string name="verse_library_search_type_hidden">A típus szűrője elrejti a találatait.</string>
+    <string name="verse_library_see_your_titles">Címei megtekintése</string>
+    <string name="verse_tier_auth_failed">Ez nem sikerült. A tartalombeállítása változatlan.</string>
+    <string name="verse_profile_avatar_too_large">Ez a kép túl nagy. Válasszon kisebbet.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">További lehetőségek: %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Nincs találat a megjelenített listáiban. A találatai a rejtett listáiban vannak.</string>
+    <string name="verse_library_type_hidden_lists">Nincs ilyen típusú cím a megjelenített listáiban. Az önéi a rejtett listáiban vannak.</string>
+    <string name="verse_library_titles_hidden_lists">A címei a rejtett listáiban vannak.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Rejtett cím</string>
+    <string name="verse_list_add_check_failed">Ezt a címet most nem sikerült ellenőrizni. Próbáld újra egy pillanat múlva.</string>
+    <string name="verse_downloads_delete_still_working">A letöltések törlése még tart. Ez eltarthat egy ideig.</string>
+    <string name="verse_downloads_deleting_hide">Elrejtés</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Nincs találat a következőre: „%1$s” a helyi fájljaidban. Adj hozzá forrásokat a további kereséshez.</string>
+    <string name="verse_work_tier_unchecked">Ezt a címet még nem sikerült ellenőrizni, ezért egyelőre rejtve marad. Próbálja újra, vagy módosítsa a tartalombeállítását a megtekintéshez.</string>
+    <string name="verse_list_add_hidden_by_tier">Ezt a címet a tartalmi beállításod elrejti, ezért nem került hozzáadásra.</string>
+    <string name="verse_download_run_error">Valami hiba történt, ezért a letöltés idő előtt leállt. Telepített források: %1$d. Próbálja újra alább.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Jelenleg csak a helyi fájljaidban lehet keresni. A forrásaid ki vannak kapcsolva.</string>
+    <string name="verse_search_locals_only_language_hidden">Jelenleg csak a helyi fájljaidban lehet keresni. A nyelvi beállítása elrejti a forrásait.</string>
+    <string name="verse_work_tier_checking">Ennek a címnek az ellenőrzése…</string>
+    <string name="verse_work_tier_unchecked_no_match">Ezt a címet még nem sikerült ellenőrizni, ezért egyelőre rejtve marad. Keresse meg a helyes címet az ellenőrzéshez, vagy módosítsa a tartalombeállítását a megtekintéshez.</string>
+    <string name="verse_profile_list_more_title_one">még 1 cím</string>
+    <string name="verse_profile_list_more_titles">még %1$d cím</string>
+    <string name="verse_language_results_count">Nyelvek: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">A tartalombeállításodat nem sikerült visszaállítani, így marad, ahogy volt. Minden más visszatért.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 cím ellenőrzése…</string>
+    <string name="verse_profile_list_checking_count">%1$d cím ellenőrzése…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Az értékeléseket nem sikerült betölteni. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Megtalálva itt: %1$s — nyisd meg az alábbi eredményekből</string>
 </resources>
