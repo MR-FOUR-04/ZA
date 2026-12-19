@@ -2,13 +2,9 @@ package eu.kanade.domain.source.service
 
 import eu.kanade.domain.source.interactor.SetMigrateSorting
 import eu.kanade.tachiyomi.util.system.LocaleHelper
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import mihon.domain.extension.manga.model.MangaContentTier
 import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.preference.Preference
@@ -35,8 +31,9 @@ class SourcePreferences(
         LocaleHelper.getDefaultEnabledLanguages(),
     )
 
-    // Verse is clean by default: NSFW sources stay hidden until the user opts in.
-    // Drives anime discovery; manga discovery follows mangaContentTier() below.
+    // Legacy NSFW Boolean from pre-tier builds. Read only to migrate
+    // old installs into the content tier (see mangaContentTier); no
+    // UI writes it anymore — the tier dialog is the single control.
     fun showNsfwSource() = preferenceStore.getBoolean("show_nsfw_source", false)
 
     // Stored as an ordinal; -1 means unset, resolved from the legacy Boolean.
@@ -51,25 +48,6 @@ class SourcePreferences(
         mangaContentTierOrdinal().set(tier.ordinal)
     }
 
-    /**
-     * Tier as an Int preference for settings UI: reads resolve the legacy
-     * migration, writes store the ordinal.
-     */
-    fun mangaContentTierPreference(): Preference<Int> {
-        val ordinal = mangaContentTierOrdinal()
-        return object : Preference<Int> by ordinal {
-            override fun get(): Int = mangaContentTier().ordinal
-
-            override fun defaultValue(): Int = MangaContentTier.SAFE_ONLY.ordinal
-
-            override fun changes(): Flow<Int> = mangaContentTierChanges().map { it.ordinal }
-
-            override fun stateIn(scope: CoroutineScope): StateFlow<Int> {
-                return changes().stateIn(scope, SharingStarted.Eagerly, get())
-            }
-        }
-    }
-
     /** Emits the effective tier whenever the tier or its legacy source changes. */
     fun mangaContentTierChanges(): Flow<MangaContentTier> {
         return combine(
@@ -81,13 +59,40 @@ class SourcePreferences(
     }
 
     /**
-     * Manga content-warning tiers visible in discovery: SAFE only by
-     * default; the user can raise the tier to include MIXED and NSFW.
-     * Installed extensions are never filtered by tier.
+     * Whether explicit-adult (NSFW-warning / conf-3 adult) anime
+     * content is visible: only at the ALL tier, so lowering the
+     * single content setting hides 18+ everywhere at once. This
+     * Boolean governs adult-title filtering only; anime source
+     * and extension visibility is warning-aware through
+     * [enabledAnimeContentWarnings], so MIXED anime stays
+     * visible below ALL.
+     */
+    fun animeNsfwVisible(): Boolean = mangaContentTier() == MangaContentTier.ALL
+
+    fun animeNsfwVisibleChanges(): Flow<Boolean> =
+        mangaContentTierChanges().map { it == MangaContentTier.ALL }
+
+    /**
+     * Manga content-warning levels visible in discovery: SAFE and
+     * MIXED by default; the user can raise the tier to include
+     * NSFW. Installed extensions are never filtered by tier.
      */
     fun enabledMangaContentWarnings(): Set<MangaContentWarning> {
         return mangaContentTier().enabledWarnings()
     }
+
+    /**
+     * Anime content-warning levels visible in discovery and
+     * search: the same unified tier as manga, so a MIXED anime
+     * extension is discoverable below ALL and an NSFW one is
+     * not. Installed extensions are never filtered by tier.
+     */
+    fun enabledAnimeContentWarnings(): Set<MangaContentWarning> {
+        return mangaContentTier().enabledWarnings()
+    }
+
+    fun animeContentWarningsChanges(): Flow<Set<MangaContentWarning>> =
+        mangaContentTierChanges().map { it.enabledWarnings() }
 
     /**
      * Unified search language tab (phase 7). Defaults to ALL on first open;
@@ -96,6 +101,20 @@ class SourcePreferences(
     fun unifiedSearchLanguage() = preferenceStore.getEnum(
         "unified_search_language",
         UnifiedSearchLanguage.ALL,
+    )
+
+    /**
+     * Unified search language as a plain language code ("" = all).
+     * Every installed language persists under its own code; the
+     * default carries over the legacy All/Arabic/English choice.
+     */
+    fun unifiedSearchLanguageCode() = preferenceStore.getString(
+        "unified_search_language_code",
+        when (unifiedSearchLanguage().get()) {
+            UnifiedSearchLanguage.ALL -> ""
+            UnifiedSearchLanguage.ARABIC -> "ar"
+            UnifiedSearchLanguage.ENGLISH -> "en"
+        },
     )
 
     fun migrationSortingMode() = preferenceStore.getEnum(
@@ -163,7 +182,8 @@ class SourcePreferences(
 
     // fun sourcesTabCategoriesFilter() = preferenceStore.getBoolean("sources_tab_categories_filter", false)
 
-    // fun sourcesTabSourcesInCategories() = preferenceStore.getStringSet("sources_tab_source_categories", mutableSetOf())
+    // fun sourcesTabSourcesInCategories() =
+    //     preferenceStore.getStringSet("sources_tab_source_categories", mutableSetOf())
 
     fun dataSaver() = preferenceStore.getEnum("data_saver", DataSaver.NONE)
 

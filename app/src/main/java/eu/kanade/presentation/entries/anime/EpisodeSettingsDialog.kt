@@ -1,13 +1,17 @@
 package eu.kanade.presentation.entries.anime
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -17,11 +21,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import eu.kanade.domain.base.BasePreferences
 import eu.kanade.domain.entries.anime.model.downloadedFilter
 import eu.kanade.presentation.components.TabbedDialog
 import eu.kanade.presentation.components.TabbedDialogPaddings
+import eu.kanade.presentation.entries.components.VerseTriStateItem
+import eu.kanade.presentation.theme.verseGoldTextColor
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.domain.entries.anime.model.Anime
@@ -31,7 +39,6 @@ import tachiyomi.presentation.core.components.CheckboxItem
 import tachiyomi.presentation.core.components.LabeledCheckbox
 import tachiyomi.presentation.core.components.RadioItem
 import tachiyomi.presentation.core.components.SortItem
-import tachiyomi.presentation.core.components.TriStateItem
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -80,7 +87,7 @@ fun EpisodeSettingsDialog(
         Column(
             modifier = Modifier
                 .padding(vertical = TabbedDialogPaddings.Vertical)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }),
         ) {
             when (page) {
                 0 -> {
@@ -129,22 +136,22 @@ private fun ColumnScope.FilterPage(
     fillermarkedFilter: TriState,
     onFillermarkedFilterChanged: (TriState) -> Unit,
 ) {
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(MR.strings.label_downloaded),
         state = downloadFilter,
         onClick = onDownloadFilterChanged,
     )
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(AYMR.strings.action_filter_unseen),
         state = unseenFilter,
         onClick = onUnseenFilterChanged,
     )
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(MR.strings.action_filter_bookmarked),
         state = bookmarkedFilter,
         onClick = onBookmarkedFilterChanged,
     )
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(AYMR.strings.action_filter_fillermarked),
         state = fillermarkedFilter,
         onClick = onFillermarkedFilterChanged,
@@ -213,23 +220,31 @@ internal fun SetAsDefaultDialog(
     var optionalChecked by rememberSaveable { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        title = {
-            Text(
-                text = if (isEpisode) {
-                    stringResource(
-                        AYMR.strings.episode_settings,
-                    )
-                } else {
-                    stringResource(AYMR.strings.season_settings)
-                },
-            )
-        },
         text = {
+            // The title scrolls with the body instead of sitting
+            // in the dialog's title slot: at short heights and
+            // large font scales the fixed chrome squeezed the
+            // text slot and clipped the body and checkbox row.
+            // With the title as the first scroll item the
+            // buttons stay pinned and every line stays
+            // reachable; when everything fits there is no
+            // scroll range.
             Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.verticalScroll(rememberScrollState()),
             ) {
+                Text(
+                    text = if (isEpisode) {
+                        stringResource(AYMR.strings.episode_settings)
+                    } else {
+                        stringResource(AYMR.strings.season_settings)
+                    },
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Spacer(modifier = Modifier.height(16.dp))
                 Text(text = stringResource(MR.strings.confirm_set_chapter_settings))
-
+                Spacer(modifier = Modifier.height(12.dp))
                 LabeledCheckbox(
                     label = stringResource(AYMR.strings.also_set_episode_settings_for_library),
                     checked = optionalChecked,
@@ -238,12 +253,15 @@ internal fun SetAsDefaultDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
         confirmButton = {
             TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
                     onConfirmed(optionalChecked)
                     onDismissRequest()

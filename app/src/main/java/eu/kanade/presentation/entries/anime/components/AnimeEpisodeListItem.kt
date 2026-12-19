@@ -1,63 +1,74 @@
 package eu.kanade.presentation.entries.anime.components
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.automirrored.outlined.LabelOff
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkRemove
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Done
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.FileDownloadOff
 import androidx.compose.material.icons.outlined.NewLabel
 import androidx.compose.material.icons.outlined.RemoveDone
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import eu.kanade.presentation.entries.components.DotSeparatorText
 import eu.kanade.presentation.entries.components.ItemCover
+import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.data.download.anime.model.AnimeDownload
 import me.saket.swipe.SwipeableActionsBox
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
-import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
-import tachiyomi.presentation.core.components.material.SECONDARY_ALPHA
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 import tachiyomi.presentation.core.util.selectedBackground
@@ -85,6 +96,8 @@ fun AnimeEpisodeListItem(
     onDownloadClick: ((EpisodeDownloadAction) -> Unit)?,
     onEpisodeSwipe: (LibraryPreferences.EpisodeSwipeAction) -> Unit,
     modifier: Modifier = Modifier,
+    episodeNumberLabel: String? = null,
+    isNextUnseen: Boolean = false,
 ) {
     val start = getSwipeAction(
         action = episodeSwipeStartAction,
@@ -92,7 +105,7 @@ fun AnimeEpisodeListItem(
         bookmark = bookmark,
         fillermark = fillermark,
         downloadState = downloadStateProvider(),
-        background = MaterialTheme.colorScheme.primaryContainer,
+        background = MaterialTheme.colorScheme.surfaceContainerHigh,
         onSwipe = { onEpisodeSwipe(episodeSwipeStartAction) },
     )
     val end = getSwipeAction(
@@ -101,7 +114,7 @@ fun AnimeEpisodeListItem(
         bookmark = bookmark,
         fillermark = fillermark,
         downloadState = downloadStateProvider(),
-        background = MaterialTheme.colorScheme.primaryContainer,
+        background = MaterialTheme.colorScheme.surfaceContainerHigh,
         onSwipe = { onEpisodeSwipe(episodeSwipeEndAction) },
     )
 
@@ -116,12 +129,31 @@ fun AnimeEpisodeListItem(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .selectedBackground(selected)
+                .then(
+                    if (isNextUnseen && !selected) {
+                        Modifier.background(
+                            MaterialTheme.colorScheme.surfaceContainerHigh,
+                        )
+                    } else {
+                        Modifier
+                    },
+                )
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = onLongClick,
                 )
                 .padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 12.dp),
         ) {
+            // With a thumbnail the number badge would duplicate the episode
+            // title, so it only shows in the text-only layouts, where its
+            // slot is always reserved.
+            if (previewUrl.isNullOrBlank()) {
+                EpisodeNumberBadge(
+                    label = episodeNumberLabel ?: "–",
+                    isNextUnseen = isNextUnseen,
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+            }
             if (previewUrl.isNullOrBlank() && summary.isNullOrBlank()) {
                 SimpleEpisodeListItemImpl(
                     title = title,
@@ -131,6 +163,7 @@ fun AnimeEpisodeListItem(
                     scanlator = scanlator,
                     seen = seen,
                     bookmark = bookmark,
+                    isNextUnseen = isNextUnseen,
                     downloadIndicatorEnabled = downloadIndicatorEnabled,
                     downloadStateProvider = downloadStateProvider,
                     downloadProgressProvider = downloadProgressProvider,
@@ -139,7 +172,7 @@ fun AnimeEpisodeListItem(
                 return@Row
             }
 
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -155,13 +188,21 @@ fun AnimeEpisodeListItem(
                             val titleLines = if (previewUrl == null) 1 else 2
                             Text(
                                 text = title,
-                                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 14.sp),
+                                style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.weight(1f),
                                 maxLines = titleLines,
                                 minLines = titleLines,
                                 overflow = TextOverflow.Ellipsis,
-                                color = LocalContentColor.current.copy(alpha = if (seen) DISABLED_ALPHA else 1f),
+                                color = if (seen) {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
                             )
+
+                            if (isNextUnseen) {
+                                NextEpisodeChip()
+                            }
 
                             if (previewUrl == null) {
                                 BookmarkDownloadIcons(
@@ -211,6 +252,59 @@ fun AnimeEpisodeListItem(
 }
 
 @Composable
+private fun EpisodeNumberBadge(
+    label: String,
+    isNextUnseen: Boolean,
+) {
+    Box(
+        modifier = Modifier
+            .widthIn(min = 46.dp)
+            .height(46.dp)
+            .clip(RoundedCornerShape(VerseRadius.cover))
+            .background(
+                if (isNextUnseen) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            style = if (label.length >= 4) {
+                MaterialTheme.typography.labelMedium
+            } else {
+                MaterialTheme.typography.labelLarge
+            },
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            color = if (isNextUnseen) {
+                MaterialTheme.colorScheme.onPrimary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            modifier = Modifier.padding(horizontal = 6.dp),
+        )
+    }
+}
+
+@Composable
+private fun NextEpisodeChip() {
+    Text(
+        text = stringResource(MR.strings.verse_work_next),
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onPrimary,
+        modifier = Modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(MaterialTheme.colorScheme.primary)
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+    )
+}
+
+@Composable
 private fun RowScope.SimpleEpisodeListItemImpl(
     title: String,
     date: String?,
@@ -219,6 +313,7 @@ private fun RowScope.SimpleEpisodeListItemImpl(
     scanlator: String?,
     seen: Boolean,
     bookmark: Boolean,
+    isNextUnseen: Boolean,
     downloadIndicatorEnabled: Boolean,
     downloadStateProvider: () -> AnimeDownload.State,
     downloadProgressProvider: () -> Int,
@@ -227,15 +322,33 @@ private fun RowScope.SimpleEpisodeListItemImpl(
 ) {
     Column(
         modifier = modifier.weight(1f),
-        verticalArrangement = Arrangement.spacedBy(if (fillermark) 0.dp else 6.dp),
+        verticalArrangement = Arrangement.spacedBy(if (fillermark) 0.dp else 4.dp),
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            color = LocalContentColor.current.copy(alpha = if (seen) DISABLED_ALPHA else 1f),
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            if (!seen) {
+                Icon(
+                    imageVector = Icons.Filled.Circle,
+                    contentDescription = stringResource(MR.strings.unread),
+                    modifier = Modifier.height(8.dp),
+                    tint = verseGoldTextColor(),
+                )
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = if (seen) FontWeight.Normal else FontWeight.Medium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                color = if (seen) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            if (isNextUnseen) {
+                NextEpisodeChip()
+            }
+        }
 
         EpisodeInformation(
             seen = seen,
@@ -255,6 +368,7 @@ private fun RowScope.SimpleEpisodeListItemImpl(
     )
 }
 
+@Composable
 private fun getSwipeAction(
     action: LibraryPreferences.EpisodeSwipeAction,
     seen: Boolean,
@@ -267,18 +381,31 @@ private fun getSwipeAction(
     return when (action) {
         LibraryPreferences.EpisodeSwipeAction.ToggleSeen -> swipeAction(
             icon = if (!seen) Icons.Outlined.Done else Icons.Outlined.RemoveDone,
+            contentDescription = stringResource(
+                if (!seen) AYMR.strings.action_mark_as_seen else AYMR.strings.action_mark_as_unseen,
+            ),
             background = background,
             isUndo = seen,
             onSwipe = onSwipe,
         )
         LibraryPreferences.EpisodeSwipeAction.ToggleBookmark -> swipeAction(
             icon = if (!bookmark) Icons.Outlined.BookmarkAdd else Icons.Outlined.BookmarkRemove,
+            contentDescription = stringResource(
+                if (!bookmark) MR.strings.action_bookmark else MR.strings.action_remove_bookmark,
+            ),
             background = background,
             isUndo = bookmark,
             onSwipe = onSwipe,
         )
         LibraryPreferences.EpisodeSwipeAction.ToggleFillermark -> swipeAction(
             icon = if (!fillermark) Icons.Outlined.NewLabel else Icons.AutoMirrored.Outlined.LabelOff,
+            contentDescription = stringResource(
+                if (!fillermark) {
+                    AYMR.strings.action_fillermark_episode
+                } else {
+                    AYMR.strings.action_remove_fillermark_episode
+                },
+            ),
             background = background,
             isUndo = fillermark,
             onSwipe = onSwipe,
@@ -289,6 +416,13 @@ private fun getSwipeAction(
                 AnimeDownload.State.QUEUE, AnimeDownload.State.DOWNLOADING -> Icons.Outlined.FileDownloadOff
                 AnimeDownload.State.DOWNLOADED -> Icons.Outlined.Delete
             },
+            contentDescription = stringResource(
+                when (downloadState) {
+                    AnimeDownload.State.DOWNLOADED -> MR.strings.action_delete
+                    AnimeDownload.State.QUEUE, AnimeDownload.State.DOWNLOADING -> MR.strings.action_cancel
+                    else -> MR.strings.action_download
+                },
+            ),
             background = background,
             onSwipe = onSwipe,
         )
@@ -307,17 +441,18 @@ fun NextEpisodeAiringListItem(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                // Next airing episode: gold marks the upcoming item.
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 14.sp),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.alpha(SECONDARY_ALPHA),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = verseGoldTextColor(),
                 )
             }
             Spacer(modifier = Modifier.height(6.dp))
-            Row(modifier = Modifier.alpha(SECONDARY_ALPHA)) {
+            Row {
                 ProvideTextStyle(
                     value = MaterialTheme.typography.bodySmall,
                 ) {
@@ -325,7 +460,7 @@ fun NextEpisodeAiringListItem(
                         text = date,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -336,6 +471,7 @@ fun NextEpisodeAiringListItem(
 private fun swipeAction(
     onSwipe: () -> Unit,
     icon: ImageVector,
+    contentDescription: String,
     background: Color,
     isUndo: Boolean = false,
 ): me.saket.swipe.SwipeAction {
@@ -345,7 +481,7 @@ private fun swipeAction(
                 modifier = Modifier.padding(16.dp),
                 imageVector = icon,
                 tint = contentColorFor(background),
-                contentDescription = null,
+                contentDescription = contentDescription,
             )
         },
         background = background,
@@ -360,11 +496,12 @@ private val swipeActionThreshold = 56.dp
 private fun EpisodeThumbnail(
     previewUrl: String?,
 ) {
-    val targetWidth = ((LocalConfiguration.current.screenWidthDp * 0.4f).coerceAtMost(250f))
     if (previewUrl != null) {
+        // Fixed width: the row looks the same on every panel and never
+        // crowds the title on narrow phones.
         ItemCover.Thumb(
             modifier = Modifier
-                .width(targetWidth.dp)
+                .width(132.dp)
                 .padding(end = 8.dp),
             data = ImageRequest.Builder(LocalContext.current)
                 .data(previewUrl)
@@ -380,29 +517,53 @@ private fun EpisodeSummary(
     isAnyEpisodeSelected: Boolean,
     summary: String?,
 ) {
-    var expandSummary by remember { mutableStateOf(false) }
+    var expandSummary by rememberSaveable(summary) { mutableStateOf(false) }
+    var hasOverflow by remember { mutableStateOf(false) }
     if (summary != null) {
-        Text(
-            text = summary,
-            style = MaterialTheme.typography.labelMedium,
-            maxLines = if (expandSummary) Int.MAX_VALUE else 3,
-            minLines = 3,
-            fontWeight = FontWeight.Normal,
-            fontSize = 10.sp,
-            lineHeight = 11.sp,
-            overflow = TextOverflow.Ellipsis,
-            color = LocalContentColor.current.copy(
-                alpha = if (seen) DISABLED_ALPHA else SECONDARY_ALPHA,
-            ),
-            modifier = Modifier.padding(bottom = 4.dp, start = 4.dp, end = 4.dp)
-                .then(
-                    if (isAnyEpisodeSelected) {
-                        Modifier
-                    } else {
-                        Modifier.clickable { expandSummary = !expandSummary }
-                    },
-                ),
-        )
+        Column {
+            Text(
+                text = summary,
+                style = MaterialTheme.typography.bodySmall,
+                maxLines = if (expandSummary) Int.MAX_VALUE else 3,
+                overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                onTextLayout = { result ->
+                    if (!expandSummary) {
+                        hasOverflow = result.hasVisualOverflow
+                    }
+                },
+                // No clickable on the summary itself: tapping the row
+                // must always play the episode. Expanding lives on the
+                // dedicated chevron button below.
+                modifier = Modifier.padding(bottom = 4.dp, start = 4.dp, end = 4.dp),
+            )
+            if ((hasOverflow || expandSummary) && !isAnyEpisodeSelected) {
+                TextButton(
+                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    onClick = { expandSummary = !expandSummary },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        text = stringResource(
+                            if (expandSummary) {
+                                MR.strings.verse_work_read_less
+                            } else {
+                                MR.strings.verse_work_read_more
+                            },
+                        ),
+                    )
+                    Icon(
+                        imageVector = if (expandSummary) {
+                            Icons.Outlined.ExpandLess
+                        } else {
+                            Icons.Outlined.ExpandMore
+                        },
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -416,19 +577,37 @@ private fun EpisodeInformation(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         val subtitleStyle = MaterialTheme.typography.bodySmall
-            .merge(color = LocalContentColor.current.copy(alpha = if (seen) DISABLED_ALPHA else SECONDARY_ALPHA))
+            .merge(color = MaterialTheme.colorScheme.onSurfaceVariant)
         ProvideTextStyle(value = subtitleStyle) {
+            if (seen) {
+                Icon(
+                    imageVector = Icons.Filled.Check,
+                    contentDescription = stringResource(MR.strings.verse_work_watched_state),
+                    modifier = Modifier
+                        .size(14.dp)
+                        .padding(end = 2.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = stringResource(MR.strings.verse_work_watched_state),
+                    maxLines = 1,
+                    modifier = Modifier.padding(end = 4.dp),
+                )
+                if (date != null || watchProgress != null || scanlator != null || fillermark) {
+                    DotSeparatorText()
+                }
+            }
             if (fillermark) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Label,
                     contentDescription = stringResource(AYMR.strings.filler),
-                    tint = MaterialTheme.colorScheme.tertiary.copy(alpha = subtitleStyle.alpha),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = subtitleStyle.alpha),
                     modifier = Modifier.padding(end = 4.dp),
                 )
                 Text(
                     text = stringResource(AYMR.strings.filler),
                     maxLines = 1,
-                    color = MaterialTheme.colorScheme.tertiary.copy(alpha = subtitleStyle.alpha),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = subtitleStyle.alpha),
                     modifier = Modifier.padding(end = 4.dp),
                 )
             }
@@ -441,11 +620,12 @@ private fun EpisodeInformation(
                 if (watchProgress != null || scanlator != null) DotSeparatorText()
             }
             if (watchProgress != null) {
+                // Progress keeps the subtitle weight so it stays readable.
                 Text(
                     text = watchProgress,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = LocalContentColor.current.copy(alpha = DISABLED_ALPHA),
+                    fontWeight = FontWeight.Medium,
                 )
                 if (scanlator != null) DotSeparatorText()
             }
@@ -476,18 +656,21 @@ private fun BookmarkDownloadIcons(
                 modifier = Modifier
                     .secondaryItemAlpha()
                     .padding(start = 4.dp),
-                tint = MaterialTheme.colorScheme.primary,
+                tint = verseGoldTextColor(),
             )
         }
 
-        EpisodeDownloadIndicator(
-            enabled = downloadIndicatorEnabled,
-            modifier = Modifier
-                .padding(start = 4.dp),
-            downloadStateProvider = downloadStateProvider,
-            downloadProgressProvider = downloadProgressProvider,
-            onClick = { onDownloadClick?.invoke(it) },
-        )
+        // No download handler (local/stub source): no dead icon at all.
+        if (onDownloadClick != null) {
+            EpisodeDownloadIndicator(
+                enabled = downloadIndicatorEnabled,
+                modifier = Modifier
+                    .padding(start = 4.dp),
+                downloadStateProvider = downloadStateProvider,
+                downloadProgressProvider = downloadProgressProvider,
+                onClick = onDownloadClick,
+            )
+        }
     }
 }
 

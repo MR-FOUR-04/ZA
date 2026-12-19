@@ -26,11 +26,21 @@ class ExtensionInstallerPreference(
         }
     }
 
-    override fun defaultValue() = if (context.hasMiuiPackageInstaller) {
-        ExtensionInstaller.LEGACY
-    } else {
-        ExtensionInstaller.PACKAGEINSTALLER
-    }
+    /**
+     * Verse installs extensions silently in-app by default (PRIVATE), so
+     * "Download all sources" never fires a system installer prompt per
+     * extension. The system installers stay available in Advanced
+     * settings for users who explicitly want them.
+     */
+    override fun defaultValue() = ExtensionInstaller.PRIVATE
+
+    // One-time migration: only an unset installer moves to the
+    // PRIVATE default. Any stored value is an explicit choice —
+    // LEGACY included — and is always respected.
+    private val privateMigrationDone = preferenceStore.getBoolean(
+        "verse_installer_private_migrated",
+        false,
+    )
 
     private fun check(value: ExtensionInstaller): ExtensionInstaller {
         when (value) {
@@ -46,7 +56,14 @@ class ExtensionInstallerPreference(
     }
 
     override fun get(): ExtensionInstaller {
-        val value = basePref.get()
+        var value = basePref.get()
+        if (!privateMigrationDone.get()) {
+            privateMigrationDone.set(true)
+            if (!basePref.isSet()) {
+                value = ExtensionInstaller.PRIVATE
+                basePref.set(value)
+            }
+        }
         val checkedValue = check(value)
         if (value != checkedValue) {
             basePref.set(checkedValue)

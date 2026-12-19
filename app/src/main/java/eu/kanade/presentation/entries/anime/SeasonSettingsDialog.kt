@@ -1,9 +1,9 @@
 package eu.kanade.presentation.entries.anime
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -21,6 +21,7 @@ import eu.kanade.domain.base.BasePreferences
 import eu.kanade.domain.entries.anime.model.seasonDownloadedFilter
 import eu.kanade.presentation.components.TabbedDialog
 import eu.kanade.presentation.components.TabbedDialogPaddings
+import eu.kanade.presentation.entries.components.VerseTriStateItem
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.domain.entries.anime.model.Anime
@@ -33,7 +34,6 @@ import tachiyomi.presentation.core.components.SettingsChipRow
 import tachiyomi.presentation.core.components.SettingsItemsPaddings
 import tachiyomi.presentation.core.components.SliderItem
 import tachiyomi.presentation.core.components.SortItem
-import tachiyomi.presentation.core.components.TriStateItem
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -98,7 +98,7 @@ fun SeasonSettingsDialog(
         Column(
             modifier = Modifier
                 .padding(vertical = TabbedDialogPaddings.Vertical)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }),
         ) {
             when (page) {
                 0 -> {
@@ -165,32 +165,32 @@ private fun ColumnScope.SeasonFilterPage(
     fillermarkedFilter: TriState,
     onFillermarkedFilterChanged: (TriState) -> Unit,
 ) {
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(MR.strings.label_downloaded),
         state = downloadFilter,
         onClick = onDownloadFilterChanged,
     )
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(AYMR.strings.action_filter_unseen),
         state = unseenFilter,
         onClick = onUnseenFilterChanged,
     )
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(MR.strings.label_started),
         state = startedFilter,
         onClick = onStartedFilterChanged,
     )
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(MR.strings.completed),
         state = completedFilter,
         onClick = onCompletedFilterChanged,
     )
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(MR.strings.action_filter_bookmarked),
         state = bookmarkedFilter,
         onClick = onBookmarkedFilterChanged,
     )
-    TriStateItem(
+    VerseTriStateItem(
         label = stringResource(AYMR.strings.action_filter_fillermarked),
         state = fillermarkedFilter,
         onClick = onFillermarkedFilterChanged,
@@ -284,7 +284,7 @@ private fun ColumnScope.SeasonDisplayPage(
         )
     }
 
-    HeadingItem(MR.strings.overlay_header)
+    HeadingItem(MR.strings.verse_work_show_badges)
     LabeledCheckbox(
         label = stringResource(AYMR.strings.action_display_download_badge_anime),
         checked = overlayDownloaded,
@@ -326,7 +326,7 @@ private fun ColumnScope.SeasonDisplayPage(
         ),
     )
 
-    HeadingItem(AYMR.strings.action_display_grid_mode)
+    HeadingItem(MR.strings.verse_work_show_titles)
     listOf(
         MR.strings.show_title to Anime.SEASON_DISPLAY_MODE_SOURCE,
         AYMR.strings.show_season_number to Anime.SEASON_DISPLAY_MODE_NUMBER,

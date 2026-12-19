@@ -15,8 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.entries.components.ItemCover
+import eu.kanade.presentation.theme.VerseSpacing
 import tachiyomi.domain.entries.anime.model.Anime
-import tachiyomi.presentation.core.components.material.padding
 
 @Composable
 fun BaseAnimeListItem(
@@ -32,7 +32,7 @@ fun BaseAnimeListItem(
         modifier = modifier
             .clickable(onClick = onClickItem)
             .height(76.dp)
-            .padding(horizontal = MaterialTheme.padding.medium, vertical = 3.dp),
+            .padding(horizontal = VerseSpacing.screen, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         cover()
@@ -55,7 +55,7 @@ private val defaultContent: @Composable RowScope.(Anime) -> Unit = {
         Text(
             text = it.title,
             modifier = Modifier
-                .padding(start = MaterialTheme.padding.medium),
+                .padding(start = VerseSpacing.screen),
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.bodyMedium,
         )

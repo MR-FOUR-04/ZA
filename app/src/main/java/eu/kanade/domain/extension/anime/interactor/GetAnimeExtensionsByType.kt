@@ -15,11 +15,11 @@ class GetAnimeExtensionsByType(
     fun subscribe(): Flow<AnimeExtensions> {
         return combine(
             preferences.enabledLanguages().changes(),
-            preferences.showNsfwSource().changes(),
+            preferences.animeContentWarningsChanges(),
             extensionManager.installedExtensionsFlow,
             extensionManager.untrustedExtensionsFlow,
             extensionManager.availableExtensionsFlow,
-        ) { enabledLanguages, showNsfwSources, _installed, _untrusted, _available ->
+        ) { enabledLanguages, enabledWarnings, _installed, _untrusted, _available ->
             // Installed extensions always stay visible so users can manage or
             // uninstall what they chose to install. Only discovery is filtered.
             val (updates, installed) = _installed
@@ -32,34 +32,45 @@ class GetAnimeExtensionsByType(
             val untrusted = _untrusted
                 .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
 
+            // Discovery is warning-aware like manga: SAFE and MIXED
+            // show by default, NSFW only at the ALL tier.
             fun notInstalledOrUntrusted(extension: AnimeExtension.Available): Boolean {
                 return _installed.none { it.pkgName == extension.pkgName } &&
                     _untrusted.none { it.pkgName == extension.pkgName }
             }
+            // Language codes compare normalized (trimmed, lowercased) on
+            // both sides, matching the Discover/search gates: a store
+            // shipping "en " must be covered by enabling "en", and a
+            // legacy stored "en " must keep covering "en" sources.
+            val enabledLanguageKeys = enabledLanguages
+                .mapTo(mutableSetOf()) { it.trim().lowercase() }
+            fun isLanguageEnabled(lang: String): Boolean =
+                lang.trim().lowercase() in enabledLanguageKeys
+
             // Count what each filter hides so the UI can explain "missing"
             // sources instead of dropping them silently.
             val hiddenByContentFilter = _available.count { extension ->
-                notInstalledOrUntrusted(extension) && !showNsfwSources && extension.isNsfw
+                notInstalledOrUntrusted(extension) && extension.contentWarning !in enabledWarnings
             }
             val hiddenByLanguage = _available.count { extension ->
                 notInstalledOrUntrusted(extension) &&
-                    (showNsfwSources || !extension.isNsfw) &&
+                    extension.contentWarning in enabledWarnings &&
                     if (extension.sources.isEmpty()) {
-                        extension.lang !in enabledLanguages
+                        !isLanguageEnabled(extension.lang)
                     } else {
-                        extension.sources.none { it.lang in enabledLanguages }
+                        extension.sources.none { isLanguageEnabled(it.lang) }
                     }
             }
             val available = _available
                 .filter { extension ->
                     notInstalledOrUntrusted(extension) &&
-                        (showNsfwSources || !extension.isNsfw)
+                        extension.contentWarning in enabledWarnings
                 }
                 .flatMap { ext ->
                     if (ext.sources.isEmpty()) {
-                        return@flatMap if (ext.lang in enabledLanguages) listOf(ext) else emptyList()
+                        return@flatMap if (isLanguageEnabled(ext.lang)) listOf(ext) else emptyList()
                     }
-                    ext.sources.filter { it.lang in enabledLanguages }
+                    ext.sources.filter { isLanguageEnabled(it.lang) }
                         .map {
                             ext.copy(
                                 name = it.name,

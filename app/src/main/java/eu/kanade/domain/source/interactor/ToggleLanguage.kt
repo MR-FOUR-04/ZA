@@ -8,9 +8,14 @@ class ToggleLanguage(
 ) {
 
     fun await(language: String) {
-        val isEnabled = language in preferences.enabledLanguages().get()
+        // Normalize so a padded or differently-cased stored code ("en ")
+        // toggles the same row the filter screens show for "en".
+        val normalized = language.trim().lowercase()
+        val isEnabled = normalized in preferences.enabledLanguages().get()
+            .mapTo(mutableSetOf()) { it.trim().lowercase() }
         preferences.enabledLanguages().getAndSet { enabled ->
-            if (isEnabled) enabled.minus(language) else enabled.plus(language)
+            val normalizedEnabled = enabled.mapTo(mutableSetOf()) { it.trim().lowercase() }
+            if (isEnabled) normalizedEnabled.minus(normalized) else normalizedEnabled.plus(normalized)
         }
     }
 }

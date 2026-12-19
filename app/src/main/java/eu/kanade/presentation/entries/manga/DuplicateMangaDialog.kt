@@ -1,32 +1,28 @@
 package eu.kanade.presentation.entries.manga
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Book
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import eu.kanade.presentation.components.AdaptiveSheet
 import eu.kanade.presentation.components.TabbedDialogPaddings
-import eu.kanade.presentation.more.settings.LocalPreferenceMinHeight
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
+import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.presentation.core.i18n.stringResource
@@ -39,8 +35,6 @@ fun DuplicateMangaDialog(
     onMigrate: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val minHeight = LocalPreferenceMinHeight.current
-
     AdaptiveSheet(
         modifier = modifier,
         onDismissRequest = onDismissRequest,
@@ -53,70 +47,77 @@ fun DuplicateMangaDialog(
                 )
                 .fillMaxWidth(),
         ) {
-            Text(
-                modifier = Modifier.padding(TitlePadding),
-                text = stringResource(MR.strings.are_you_sure),
-                style = MaterialTheme.typography.headlineMedium,
-            )
-
-            Text(
-                text = stringResource(MR.strings.confirm_add_duplicate_manga),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-
-            Spacer(Modifier.height(PaddingSize))
-
-            TextPreferenceWidget(
-                title = stringResource(AYMR.strings.action_show_manga),
-                icon = Icons.Outlined.Book,
-                onPreferenceClick = {
-                    onDismissRequest()
-                    onOpenManga()
-                },
-            )
-
-            HorizontalDivider()
-
-            TextPreferenceWidget(
-                title = stringResource(MR.strings.action_migrate_duplicate),
-                icon = Icons.Outlined.SwapVert,
-                onPreferenceClick = {
-                    onDismissRequest()
-                    onMigrate()
-                },
-            )
-
-            HorizontalDivider()
-
-            TextPreferenceWidget(
-                title = stringResource(MR.strings.action_add_anyway),
-                icon = Icons.Outlined.Add,
-                onPreferenceClick = {
-                    onDismissRequest()
-                    onConfirm()
-                },
-            )
-
-            Row(
+            // The sheet bounds its height to the window but does
+            // not scroll its content, so the title, body, and
+            // choices scroll in this weighted region: every
+            // choice stays reachable by touch at any window
+            // height or font scale instead of being clipped
+            // past the sheet bound. Cancel sits below the
+            // region, outside the scroll, and is always
+            // reachable. With fill = false the region wraps
+            // its content when it fits, so the sheet keeps its
+            // old height and no phantom scroll appears.
+            // TalkBack order follows the composition: title,
+            // body, choices, then Cancel.
+            Column(
                 modifier = Modifier
-                    .sizeIn(minHeight = minHeight)
-                    .clickable { onDismissRequest.invoke() }
-                    .padding(ButtonPadding)
-                    .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
+                    .weight(1f, fill = false)
+                    .verticalScroll(
+                        rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) },
+                    ),
             ) {
-                OutlinedButton(onClick = onDismissRequest, modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        modifier = Modifier
-                            .padding(vertical = 8.dp),
-                        text = stringResource(MR.strings.action_cancel),
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontSize = 16.sp,
-                    )
-                }
+                Text(
+                    modifier = Modifier.padding(TitlePadding),
+                    text = stringResource(MR.strings.are_you_sure),
+                    style = MaterialTheme.typography.headlineMedium,
+                )
+
+                Text(
+                    text = stringResource(MR.strings.confirm_add_duplicate_manga),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+
+                Spacer(Modifier.height(PaddingSize))
+
+                TextPreferenceWidget(
+                    title = stringResource(AYMR.strings.action_show_manga),
+                    icon = Icons.Outlined.Book,
+                    onPreferenceClick = {
+                        onDismissRequest()
+                        onOpenManga()
+                    },
+                )
+
+                HorizontalDivider()
+
+                TextPreferenceWidget(
+                    title = stringResource(MR.strings.action_migrate_duplicate),
+                    icon = Icons.Outlined.SwapVert,
+                    onPreferenceClick = {
+                        onDismissRequest()
+                        onMigrate()
+                    },
+                )
+
+                HorizontalDivider()
+
+                TextPreferenceWidget(
+                    title = stringResource(MR.strings.action_add_anyway),
+                    icon = Icons.Outlined.Add,
+                    onPreferenceClick = {
+                        onDismissRequest()
+                        onConfirm()
+                    },
+                )
             }
+
+            VerseSecondaryButton(
+                text = stringResource(MR.strings.action_cancel),
+                onClick = onDismissRequest,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(ButtonPadding),
+            )
         }
     }
 }

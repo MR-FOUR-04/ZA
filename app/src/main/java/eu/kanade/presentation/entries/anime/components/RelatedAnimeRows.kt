@@ -24,14 +24,14 @@ import eu.kanade.presentation.browse.InLibraryBadge
 import eu.kanade.presentation.library.components.CommonEntryItemDefaults
 import eu.kanade.presentation.library.components.EntryComfortableGridItem
 import eu.kanade.presentation.library.components.EntryCompactGridItem
+import eu.kanade.presentation.theme.VerseSpacing
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.entries.anime.model.AnimeRelationGroup
 import tachiyomi.domain.entries.anime.model.asAnimeCover
 import tachiyomi.domain.library.model.LibraryDisplayMode
-import tachiyomi.presentation.core.components.material.padding
 import kotlin.math.ceil
 
-private val RELATED_ITEM_WIDTH = 96.dp
+private val RELATED_ITEM_WIDTH = 124.dp
 private const val MAX_ITEMS_PER_ROW = 3
 
 @Composable
@@ -46,16 +46,16 @@ fun RelatedAnimeRows(
 
     val (smalls, multis) = relations.partition { it.anime.size <= MAX_ITEMS_PER_ROW }
 
-    Column(modifier = modifier.padding(bottom = MaterialTheme.padding.medium)) {
+    Column(modifier = modifier.padding(bottom = VerseSpacing.screen)) {
         if (smalls.isNotEmpty()) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
-                        horizontal = MaterialTheme.padding.small,
-                        vertical = MaterialTheme.padding.small,
+                        horizontal = VerseSpacing.sm,
+                        vertical = VerseSpacing.sm,
                     ),
-                verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+                verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
             ) {
                 smalls.packRows(MAX_ITEMS_PER_ROW).forEach { rowRelations ->
                     val startSlots = rowRelations.runningFold(0) { acc, relation ->
@@ -83,10 +83,10 @@ fun RelatedAnimeRows(
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
-                                    Spacer(Modifier.height(MaterialTheme.padding.extraSmall))
+                                    Spacer(Modifier.height(VerseSpacing.xs))
                                     Row(
                                         horizontalArrangement = Arrangement.spacedBy(
-                                            MaterialTheme.padding.extraSmall,
+                                            VerseSpacing.xs,
                                         ),
                                     ) {
                                         relation.anime.forEach { anime ->
@@ -118,15 +118,15 @@ fun RelatedAnimeRows(
                 text = relation.name,
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.padding(
-                    start = MaterialTheme.padding.small,
-                    end = MaterialTheme.padding.small,
-                    top = MaterialTheme.padding.small,
+                    start = VerseSpacing.sm,
+                    end = VerseSpacing.sm,
+                    top = VerseSpacing.sm,
                 ),
             )
 
             LazyRow(
-                contentPadding = PaddingValues(MaterialTheme.padding.small),
-                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
+                contentPadding = PaddingValues(VerseSpacing.sm),
+                horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
             ) {
                 items(relation.anime, key = { it.id }) { anime ->
                     Box(modifier = Modifier.width(RELATED_ITEM_WIDTH)) {

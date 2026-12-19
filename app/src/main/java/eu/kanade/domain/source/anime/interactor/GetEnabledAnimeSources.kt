@@ -23,8 +23,18 @@ class GetEnabledAnimeSources(
             preferences.lastUsedAnimeSource().changes(),
             repository.getAnimeSources(),
         ) { pinnedSourceIds, enabledLanguages, disabledSources, lastUsedSource, sources ->
+            val enabledLanguageKeys = enabledLanguages
+                .map { it.trim().lowercase() }
+                .toSet()
             sources
-                .filter { it.lang in enabledLanguages || it.id == LocalAnimeSource.ID }
+                .filter {
+                    // Language codes compare trimmed and
+                    // case-insensitively: a source reporting
+                    // "en " or " EN" is an English source,
+                    // not a hidden one.
+                    it.lang.trim().lowercase() in enabledLanguageKeys ||
+                        it.id == LocalAnimeSource.ID
+                }
                 .filterNot { it.id.toString() in disabledSources }
                 .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
                 .flatMap {

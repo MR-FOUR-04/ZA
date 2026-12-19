@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -49,6 +50,7 @@ import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import cafe.adriel.voyager.core.screen.Screen
 import eu.kanade.presentation.components.TabbedDialogPaddings
+import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.tachiyomi.animesource.AnimeSource
 import eu.kanade.tachiyomi.animesource.model.Hoster
 import eu.kanade.tachiyomi.animesource.model.Video
@@ -79,7 +81,6 @@ import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
-import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
 import uy.kohesive.injekt.Injekt
@@ -413,10 +414,10 @@ fun EpisodeOptionsDialog(
         modifier = Modifier
             .animateContentSize()
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) })
             .padding(vertical = TabbedDialogPaddings.Vertical)
             .windowInsetsPadding(WindowInsets.systemBars),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+        verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
     ) {
         Text(
             text = episodeTitle,
@@ -664,7 +665,7 @@ private fun ClickableRow(
             .fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        var textPadding = MaterialTheme.padding.medium
+        var textPadding = VerseSpacing.screen
 
         if (icon != null) {
             Icon(
@@ -674,9 +675,9 @@ private fun ClickableRow(
                 tint = MaterialTheme.colorScheme.onSurface,
             )
 
-            Spacer(Modifier.width(MaterialTheme.padding.small))
+            Spacer(Modifier.width(VerseSpacing.sm))
 
-            textPadding = MaterialTheme.padding.small
+            textPadding = VerseSpacing.sm
         }
         Text(
             text = text,

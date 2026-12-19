@@ -24,10 +24,14 @@ class GetLanguagesWithAnimeSources(
                     .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name },
             )
 
+            // Group by normalized language code so a source reporting a padded
+            // or differently-cased lang ("en ", " EN") merges into the same row
+            // as "en" instead of showing a duplicate identically-labeled entry.
+            val enabledKeys = enabledLanguage.mapTo(mutableSetOf()) { it.trim().lowercase() }
             sortedSources
-                .groupBy { it.lang }
+                .groupBy { it.lang.trim().lowercase() }
                 .toSortedMap(
-                    compareBy<String> { it !in enabledLanguage }.then(LocaleHelper.comparator),
+                    compareBy<String> { it !in enabledKeys }.then(LocaleHelper.comparator),
                 )
         }
     }

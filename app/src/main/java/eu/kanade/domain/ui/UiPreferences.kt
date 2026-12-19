@@ -37,12 +37,6 @@ class UiPreferences(
 
     fun navStyle() = preferenceStore.getEnum("bottom_rail_nav_style", NavStyle.VERSE)
 
-    /** Home sections the user hid (SectionId names). */
-    fun homeHiddenSections() = preferenceStore.getStringSet("home_hidden_sections", emptySet())
-
-    /** Home sections the user pinned to the top (SectionId names). */
-    fun homePinnedSections() = preferenceStore.getStringSet("home_pinned_sections", emptySet())
-
     companion object {
         fun dateFormat(format: String): DateTimeFormatter = when (format) {
             "" -> DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT)

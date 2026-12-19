@@ -31,11 +31,11 @@ import eu.kanade.presentation.components.IndicatorModifier
 import eu.kanade.presentation.components.IndicatorSize
 import eu.kanade.presentation.components.IndicatorStrokeWidth
 import eu.kanade.presentation.components.commonClickable
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
-import tachiyomi.presentation.core.components.material.IconButtonTokens
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 
@@ -88,7 +88,7 @@ private fun NotDownloadedIndicator(
 ) {
     Box(
         modifier = modifier
-            .size(IconButtonTokens.StateLayerSize)
+            .size(48.dp)
             .commonClickable(
                 enabled = enabled,
                 hapticFeedback = LocalHapticFeedback.current,
@@ -118,7 +118,7 @@ private fun DownloadingIndicator(
     var isMenuExpanded by remember { mutableStateOf(false) }
     Box(
         modifier = modifier
-            .size(IconButtonTokens.StateLayerSize)
+            .size(48.dp)
             .commonClickable(
                 enabled = enabled,
                 hapticFeedback = LocalHapticFeedback.current,
@@ -180,7 +180,7 @@ private fun DownloadingIndicator(
         }
         Icon(
             imageVector = Icons.Outlined.ArrowDownward,
-            contentDescription = null,
+            contentDescription = stringResource(MR.strings.verse_work_downloading),
             modifier = ArrowModifier,
             tint = arrowColor,
         )
@@ -196,7 +196,7 @@ private fun DownloadedIndicator(
     var isMenuExpanded by remember { mutableStateOf(false) }
     Box(
         modifier = modifier
-            .size(IconButtonTokens.StateLayerSize)
+            .size(48.dp)
             .commonClickable(
                 enabled = enabled,
                 hapticFeedback = LocalHapticFeedback.current,
@@ -205,11 +205,12 @@ private fun DownloadedIndicator(
             ),
         contentAlignment = Alignment.Center,
     ) {
+        // Primary tint so "downloaded" reads at a glance, not as a grey hint.
         Icon(
             imageVector = Icons.Filled.CheckCircle,
-            contentDescription = null,
+            contentDescription = stringResource(MR.strings.verse_work_downloaded),
             modifier = Modifier.size(IndicatorSize),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = verseGoldTextColor(),
         )
         DropdownMenu(expanded = isMenuExpanded, onDismissRequest = { isMenuExpanded = false }) {
             DropdownMenuItem(
@@ -231,7 +232,7 @@ private fun ErrorIndicator(
 ) {
     Box(
         modifier = modifier
-            .size(IconButtonTokens.StateLayerSize)
+            .size(48.dp)
             .commonClickable(
                 enabled = enabled,
                 hapticFeedback = LocalHapticFeedback.current,

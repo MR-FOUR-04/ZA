@@ -32,7 +32,7 @@ class GetMangaExtensionsByType(
             val untrusted = _untrusted
                 .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
 
-            // Discovery shows SAFE only by default; MIXED/NSFW follow the
+            // Discovery shows SAFE and MIXED by default; NSFW follows the
             // user's content tier. An available entry is hidden when the same
             // package is installed from the same signing store (a copy from
             // another store stays installable, matching Mihon).
@@ -45,6 +45,15 @@ class GetMangaExtensionsByType(
                 } &&
                     _untrusted.none { it.pkgName == extension.pkgName }
             }
+            // Language codes compare normalized (trimmed, lowercased) on
+            // both sides, matching the Discover/search gates: a store
+            // shipping "en " must be covered by enabling "en", and a
+            // legacy stored "en " must keep covering "en" sources.
+            val enabledLanguageKeys = enabledLanguages
+                .mapTo(mutableSetOf()) { it.trim().lowercase() }
+            fun isLanguageEnabled(lang: String): Boolean =
+                lang.trim().lowercase() in enabledLanguageKeys
+
             // Count what each filter hides so the UI can explain "missing"
             // sources instead of dropping them silently.
             val hiddenByContentFilter = _available.count { extension ->
@@ -54,9 +63,9 @@ class GetMangaExtensionsByType(
                 notInstalledOrUntrusted(extension) &&
                     extension.contentWarning in enabledWarnings &&
                     if (extension.sources.isEmpty()) {
-                        extension.lang !in enabledLanguages
+                        !isLanguageEnabled(extension.lang)
                     } else {
-                        extension.sources.none { it.lang in enabledLanguages }
+                        extension.sources.none { isLanguageEnabled(it.lang) }
                     }
             }
             val available = _available
@@ -66,9 +75,9 @@ class GetMangaExtensionsByType(
                 }
                 .flatMap { ext ->
                     if (ext.sources.isEmpty()) {
-                        return@flatMap if (ext.lang in enabledLanguages) listOf(ext) else emptyList()
+                        return@flatMap if (isLanguageEnabled(ext.lang)) listOf(ext) else emptyList()
                     }
-                    ext.sources.filter { it.lang in enabledLanguages }
+                    ext.sources.filter { isLanguageEnabled(it.lang) }
                         .map {
                             ext.copy(
                                 name = it.name,

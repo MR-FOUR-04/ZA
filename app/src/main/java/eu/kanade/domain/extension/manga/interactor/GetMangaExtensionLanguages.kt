@@ -15,6 +15,7 @@ class GetMangaExtensionLanguages(
             preferences.enabledLanguages().changes(),
             extensionManager.availableExtensionsFlow,
         ) { enabledLanguage, availableExtensions ->
+            val enabled = enabledLanguage.mapTo(mutableSetOf()) { it.trim().lowercase() }
             availableExtensions
                 .flatMap { ext ->
                     if (ext.sources.isEmpty()) {
@@ -23,9 +24,16 @@ class GetMangaExtensionLanguages(
                         ext.sources.map { it.lang }
                     }
                 }
+                // One row per language: codes differing only
+                // by padding or case ("en " beside "en") are
+                // the same language, published under the
+                // normalized code the enabled set compares
+                // against — never two English rows, one of
+                // them unchecked.
+                .map { it.trim().lowercase() }
                 .distinct()
                 .sortedWith(
-                    compareBy<String> { it !in enabledLanguage }.then(LocaleHelper.comparator),
+                    compareBy<String> { it !in enabled }.then(LocaleHelper.comparator),
                 )
         }
     }

@@ -11,9 +11,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.GetApp
@@ -23,6 +26,7 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -53,6 +57,7 @@ import eu.kanade.presentation.entries.components.DotSeparatorNoSpaceText
 import eu.kanade.presentation.more.settings.screen.SettingsBrowseScreen
 import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresScreen
 import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.animateItemFastScroll
 import eu.kanade.presentation.util.rememberRequestPackageInstallsPermissionState
 import eu.kanade.tachiyomi.extension.InstallStep
@@ -616,7 +621,18 @@ fun ExtensionTrustDialog(
             Text(text = stringResource(MR.strings.untrusted_extension))
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small)) {
+            // The M3 AlertDialog text slot does not scroll: at
+            // fontScale 1.6 and above the store-match guidance
+            // fell below the slot and was clipped away. The
+            // slot's height is finite, so a scrolling column
+            // wraps when the text fits and scrolls when it does
+            // not; the guidance stays reachable. (Shared with
+            // the anime extensions screen, which imports this
+            // dialog.)
+            Column(
+                verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+            ) {
                 Text(text = stringResource(MR.strings.untrusted_extension_explanation))
                 if (matchedStore != null) {
                     Text(
@@ -630,11 +646,18 @@ fun ExtensionTrustDialog(
         },
         confirmButton = {
             if (matchedStore != null) {
-                Button(onClick = onClickAddStoreAndTrust) {
+                Button(
+                    onClick = onClickAddStoreAndTrust,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
                     Text(text = stringResource(MR.strings.ext_add_store_and_trust))
                 }
             } else {
-                TextButton(onClick = onClickConfirm) {
+                TextButton(
+                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    onClick = onClickConfirm,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
                     Text(text = stringResource(MR.strings.ext_trust))
                 }
             }
@@ -642,11 +665,19 @@ fun ExtensionTrustDialog(
         dismissButton = {
             Row {
                 if (matchedStore != null) {
-                    TextButton(onClick = onClickConfirm) {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = onClickConfirm,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
                         Text(text = stringResource(MR.strings.ext_trust))
                     }
                 }
-                TextButton(onClick = onClickDismiss) {
+                TextButton(
+                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    onClick = onClickDismiss,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
                     Text(text = stringResource(MR.strings.ext_uninstall))
                 }
             }
@@ -769,7 +800,9 @@ internal fun ExtensionCountsLine(
             modifier = Modifier.weight(1f),
         )
         if (hiddenByContentFilter > 0 || hiddenByLanguage > 0) {
-            TextButton(onClick = onOpenSettings) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onOpenSettings) {
                 Text(text = stringResource(MR.strings.action_settings))
             }
         }

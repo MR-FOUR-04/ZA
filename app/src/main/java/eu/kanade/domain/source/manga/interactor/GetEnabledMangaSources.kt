@@ -28,8 +28,18 @@ class GetEnabledMangaSources(
             ) { a, b, c -> Triple(a, b, c) },
             repository.getMangaSources(),
         ) { pinnedSourceIds, enabledLanguages, (disabledSources, lastUsedSource, excludedFromDataSaver), sources ->
+            val enabledLanguageKeys = enabledLanguages
+                .map { it.trim().lowercase() }
+                .toSet()
             sources
-                .filter { it.lang in enabledLanguages || it.id == LocalMangaSource.ID }
+                .filter {
+                    // Language codes compare trimmed and
+                    // case-insensitively: a source reporting
+                    // "en " or " EN" is an English source,
+                    // not a hidden one.
+                    it.lang.trim().lowercase() in enabledLanguageKeys ||
+                        it.id == LocalMangaSource.ID
+                }
                 .filterNot { it.id.toString() in disabledSources }
                 .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
                 .flatMap {

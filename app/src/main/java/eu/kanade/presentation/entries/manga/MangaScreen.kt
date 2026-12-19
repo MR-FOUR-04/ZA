@@ -5,9 +5,11 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
@@ -15,18 +17,32 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FilterListOff
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.TrackChanges
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -35,15 +51,17 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastMap
@@ -56,26 +74,40 @@ import eu.kanade.presentation.entries.components.EntryBottomActionMenu
 import eu.kanade.presentation.entries.components.EntryToolbar
 import eu.kanade.presentation.entries.components.ItemHeader
 import eu.kanade.presentation.entries.components.MissingItemCountListItem
+import eu.kanade.presentation.entries.components.entrySortLabel
 import eu.kanade.presentation.entries.manga.components.ChapterDownloadAction
-import eu.kanade.presentation.entries.manga.components.ExpandableMangaDescription
-import eu.kanade.presentation.entries.manga.components.MangaActionRow
 import eu.kanade.presentation.entries.manga.components.MangaChapterListItem
-import eu.kanade.presentation.entries.manga.components.MangaInfoBox
+import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.util.formatChapterNumber
 import eu.kanade.presentation.work.VerseSocialSection
-import eu.kanade.presentation.work.WorkMetadataSections
+import eu.kanade.presentation.work.WorkCharactersSection
+import eu.kanade.presentation.work.WorkEmptyState
+import eu.kanade.presentation.work.WorkFact
+import eu.kanade.presentation.work.WorkFactsCard
+import eu.kanade.presentation.work.WorkFranchiseSection
+import eu.kanade.presentation.work.WorkGenreChips
+import eu.kanade.presentation.work.WorkHeroHeader
+import eu.kanade.presentation.work.WorkManualMatchPrompt
+import eu.kanade.presentation.work.WorkMenuItem
+import eu.kanade.presentation.work.WorkPrimaryActions
+import eu.kanade.presentation.work.WorkRelatedSection
+import eu.kanade.presentation.work.WorkSynopsis
+import eu.kanade.presentation.work.rememberShowAdultContent
+import eu.kanade.presentation.work.workFormatLabel
+import eu.kanade.presentation.work.workHeroRating
+import eu.kanade.presentation.work.workProviderStatusLabel
+import eu.kanade.presentation.work.workStatusLabel
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import eu.kanade.tachiyomi.source.ConfigurableSource
 import eu.kanade.tachiyomi.source.manga.getNameForMangaInfo
 import eu.kanade.tachiyomi.ui.browse.manga.extension.details.MangaSourcePreferencesScreen
 import eu.kanade.tachiyomi.ui.entries.manga.ChapterList
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreenModel
-import eu.kanade.tachiyomi.util.system.copyToClipboard
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.items.chapter.model.Chapter
 import tachiyomi.domain.items.chapter.service.missingChaptersCount
 import tachiyomi.domain.library.service.LibraryPreferences
-import tachiyomi.domain.source.manga.model.StubMangaSource
 import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.TwoPanelBox
@@ -83,11 +115,20 @@ import tachiyomi.presentation.core.components.VerticalFastScroller
 import tachiyomi.presentation.core.components.material.ExtendedFloatingActionButton
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
+import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.shouldExpandFAB
 import tachiyomi.source.local.entries.manga.isLocal
 import java.time.Instant
 
+/**
+ * Manga work page. Within three seconds a beginner sees the cover, the
+ * title, the rating, and one big Read button — then synopsis, chapters,
+ * franchise order, characters, related works, and ratings. The primary
+ * button's label, the highlighted chapter, and the tap target all come
+ * from the same next-unread chapter the ScreenModel computed, so they can
+ * never disagree. Read starts immediately; no dialogs stand before content.
+ */
 @Composable
 fun MangaScreen(
     state: MangaScreenModel.State.Success,
@@ -103,52 +144,37 @@ fun MangaScreen(
     onWebViewClicked: (() -> Unit)?,
     onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: () -> Unit,
-
-    // For tags menu
     onTagSearch: (String) -> Unit,
-
     onFilterButtonClicked: () -> Unit,
     onRefresh: () -> Unit,
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
-
-    // For cover dialog
     onCoverClicked: () -> Unit,
-
-    // For top action menu
     onShareClicked: (() -> Unit)?,
     onDownloadActionClicked: ((DownloadAction) -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditFetchIntervalClicked: (() -> Unit)?,
     onMigrateClicked: (() -> Unit)?,
-
-    // For bottom action menu
     onMultiBookmarkClicked: (List<Chapter>, bookmarked: Boolean) -> Unit,
     onMultiMarkAsReadClicked: (List<Chapter>, markAsRead: Boolean) -> Unit,
     onMarkPreviousAsReadClicked: (Chapter) -> Unit,
     onMultiDeleteClicked: (List<Chapter>) -> Unit,
-
-    // For chapter swipe
     onChapterSwipe: (ChapterList.Item, LibraryPreferences.ChapterSwipeAction) -> Unit,
-
-    // Chapter selection
     onChapterSelected: (ChapterList.Item, Boolean, Boolean, Boolean) -> Unit,
     onAllChapterSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
-
-    // For related works (phase 7)
     onRelatedClick: (RelatedWork) -> Unit = {},
+    onFranchiseClick: (RelatedWork) -> Unit = {},
+    onSortToggle: () -> Unit = {},
+    onClearFilters: () -> Unit = {},
+    onFindInOtherSources: () -> Unit = {},
     onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
+    onVerseRetryRatings: () -> Unit = {},
     onVerseAddToList: (listId: String) -> Unit = {},
-    onVerseCreateListAndAdd: (title: String) -> Unit = {},
+    onVerseCreateListAndAdd: (title: String, visibility: String) -> Unit = { _, _ -> },
+    onVerseSignInClick: () -> Unit = {},
+    onManualMatchClick: () -> Unit = {},
 ) {
-    val context = LocalContext.current
-    val onCopyTagToClipboard: (tag: String) -> Unit = {
-        if (it.isNotEmpty()) {
-            context.copyToClipboard(it, it)
-        }
-    }
-
     val navigator = LocalNavigator.currentOrThrow
     val onSettingsClicked: (() -> Unit)? = {
         navigator.push(MangaSourcePreferencesScreen(state.source.id))
@@ -169,7 +195,6 @@ fun MangaScreen(
             onWebViewLongClicked = onWebViewLongClicked,
             onTrackingClicked = onTrackingClicked,
             onTagSearch = onTagSearch,
-            onCopyTagToClipboard = onCopyTagToClipboard,
             onFilterClicked = onFilterButtonClicked,
             onRefresh = onRefresh,
             onContinueReading = onContinueReading,
@@ -180,6 +205,7 @@ fun MangaScreen(
             onEditCategoryClicked = onEditCategoryClicked,
             onEditIntervalClicked = onEditFetchIntervalClicked,
             onMigrateClicked = onMigrateClicked,
+            onSettingsClicked = onSettingsClicked,
             onMultiBookmarkClicked = onMultiBookmarkClicked,
             onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
             onMarkPreviousAsReadClicked = onMarkPreviousAsReadClicked,
@@ -189,18 +215,24 @@ fun MangaScreen(
             onAllChapterSelected = onAllChapterSelected,
             onInvertSelection = onInvertSelection,
             onRelatedClick = onRelatedClick,
+            onFranchiseClick = onFranchiseClick,
+            onSortToggle = onSortToggle,
+            onClearFilters = onClearFilters,
+            onFindInOtherSources = onFindInOtherSources,
             onVerseRate = onVerseRate,
+            onVerseRetryRatings = onVerseRetryRatings,
             onVerseAddToList = onVerseAddToList,
             onVerseCreateListAndAdd = onVerseCreateListAndAdd,
-            onSettingsClicked = onSettingsClicked,
+            onVerseSignInClick = onVerseSignInClick,
+            onManualMatchClick = onManualMatchClick,
         )
     } else {
         MangaScreenLargeImpl(
             state = state,
             snackbarHostState = snackbarHostState,
+            nextUpdate = nextUpdate,
             chapterSwipeStartAction = chapterSwipeStartAction,
             chapterSwipeEndAction = chapterSwipeEndAction,
-            nextUpdate = nextUpdate,
             navigateUp = navigateUp,
             onChapterClicked = onChapterClicked,
             onDownloadChapter = onDownloadChapter,
@@ -209,7 +241,6 @@ fun MangaScreen(
             onWebViewLongClicked = onWebViewLongClicked,
             onTrackingClicked = onTrackingClicked,
             onTagSearch = onTagSearch,
-            onCopyTagToClipboard = onCopyTagToClipboard,
             onFilterButtonClicked = onFilterButtonClicked,
             onRefresh = onRefresh,
             onContinueReading = onContinueReading,
@@ -220,6 +251,7 @@ fun MangaScreen(
             onEditCategoryClicked = onEditCategoryClicked,
             onEditIntervalClicked = onEditFetchIntervalClicked,
             onMigrateClicked = onMigrateClicked,
+            onSettingsClicked = onSettingsClicked,
             onMultiBookmarkClicked = onMultiBookmarkClicked,
             onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
             onMarkPreviousAsReadClicked = onMarkPreviousAsReadClicked,
@@ -229,10 +261,346 @@ fun MangaScreen(
             onAllChapterSelected = onAllChapterSelected,
             onInvertSelection = onInvertSelection,
             onRelatedClick = onRelatedClick,
+            onFranchiseClick = onFranchiseClick,
+            onSortToggle = onSortToggle,
+            onClearFilters = onClearFilters,
+            onFindInOtherSources = onFindInOtherSources,
             onVerseRate = onVerseRate,
+            onVerseRetryRatings = onVerseRetryRatings,
             onVerseAddToList = onVerseAddToList,
             onVerseCreateListAndAdd = onVerseCreateListAndAdd,
-            onSettingsClicked = onSettingsClicked,
+            onVerseSignInClick = onVerseSignInClick,
+            onManualMatchClick = onManualMatchClick,
+        )
+    }
+}
+
+@Composable
+private fun MangaWorkHeader(
+    state: MangaScreenModel.State.Success,
+    nextUpdate: Instant?,
+    onCoverClicked: () -> Unit,
+    onTagSearch: (String) -> Unit,
+    onAddToLibraryClicked: () -> Unit,
+    primaryLabel: String,
+    primaryIcon: ImageVector,
+    onPrimary: () -> Unit,
+    moreItems: List<WorkMenuItem>,
+    onSearch: (query: String, global: Boolean) -> Unit,
+    onRefresh: (() -> Unit)?,
+    appBarPadding: Dp,
+) {
+    val manga = state.manga
+    val metadata = state.metadata
+    val sourceName = remember(state.source) { state.source.getNameForMangaInfo() }
+    val nextUpdateText = nextUpdate?.let { relativeDateTimeText(it.toEpochMilli()) }
+    // The opened work's own fields are primary. Metadata fills only
+    // what the source left empty, so a guarded (confidence 2) match
+    // can never replace this work's synopsis, genres, or status with
+    // a neighboring work's. Provider fill for an adult work follows
+    // the live content tier like the banner below: below ALL the
+    // provider synopsis, genres, and status disappear, while the
+    // source's own fields — the user's shelf — always stay.
+    val showAdult = rememberShowAdultContent()
+    // Fill keys its tier gate on this metadata's own adult flag. At
+    // confidence 2 that flag is a guarded neighbor's — the only
+    // adult signal available for fill — so it can over-hide fill
+    // for a non-adult work, never surface an adult work's own
+    // provider data (none was proven). Accepted residual:
+    // preferring a confidence-3 flag is impossible here, since
+    // confidence 2 is exactly when no exact metadata exists.
+    val providerMetadata = metadata?.takeIf { !it.isAdult || showAdult }
+    val statusText = workStatusLabel(manga.status, isAnime = false)
+        ?: workProviderStatusLabel(providerMetadata?.status)
+    val sourceGenres = manga.genre.orEmpty()
+    val genres = sourceGenres.takeIf { it.isNotEmpty() }
+        ?: providerMetadata?.genres.orEmpty()
+    val synopsis = manga.description?.takeIf { it.isNotBlank() }
+        ?: providerMetadata?.description
+    // Hero count is the pre-scanlator total; the list header shows the
+    // filtered count separately.
+    val totalChapters = state.rawChapterCount
+    // Hero identity fields (type, banner, year, format, AniList
+    // score) are identity claims: they come from metadata only at
+    // confidence 3. Below that the hero shows source data only —
+    // its cover as the banner fallback — never a guarded neighbor's
+    // facts. The type badge hides below confidence 3: guessing the
+    // type from the source language would label every manhwa on an
+    // Arabic or English source "Manga", presenting a guess as fact.
+    // Verse's own rating is safe either way: the model only loads
+    // it for a confidence-3 id.
+    val identityMetadata = metadata?.takeIf { it.matchConfidence == 3 }
+    // Provider identity facts (year, format, AniList score) follow
+    // the same tier gate as provider fill above: below ALL an
+    // adult work's provider facts hide, exactly like the work
+    // page. The type badge stays — it names the entry's own
+    // manga/anime kind, an honest source-side fact.
+    val identityProviderMetadata = identityMetadata?.takeIf { !it.isAdult || showAdult }
+    val heroRating = if (identityMetadata != null && identityProviderMetadata == null) {
+        null
+    } else {
+        workHeroRating(
+            // A stale aggregate predates the just-saved
+            // rating: drop it so the hero never presents
+            // its average as current (the AniList/metadata
+            // fallbacks inside stay honest).
+            state.verseRating?.let { if (it.aggregateStale) it.copy(aggregate = null) else it },
+            identityProviderMetadata?.averageScore,
+            // A Jikan-only identity's score is MyAnimeList's, not
+            // AniList's: label it by its real source.
+            metadataScoreIsMal = identityProviderMetadata?.let {
+                it.averageScore != null && it.anilistId == null && it.malId != null
+            } == true,
+        )
+    }
+    Column {
+        WorkHeroHeader(
+            title = manga.title,
+            type = identityMetadata?.type,
+            coverModel = manga,
+            // Provider artwork for an adult work never surfaces below
+            // the ALL tier; the hero falls back to the source cover.
+            bannerModel = identityProviderMetadata?.bannerUrl,
+            rating = heroRating?.first,
+            ratingLabel = heroRating?.second,
+            year = identityProviderMetadata?.year,
+            statusText = statusText,
+            formatText = workFormatLabel(identityProviderMetadata?.format),
+            countText = if (totalChapters > 0) {
+                pluralStringResource(MR.plurals.manga_num_chapters, count = totalChapters, totalChapters)
+            } else {
+                null
+            },
+            onCoverClick = onCoverClicked,
+            appBarPadding = appBarPadding,
+        )
+        // DESIGN.md §5 order: primary action first, then genres, then the
+        // short synopsis. Sections carry their own 24dp top gap.
+        Spacer(modifier = Modifier.height(VerseSpacing.screen))
+        WorkPrimaryActions(
+            primaryLabel = primaryLabel,
+            primaryIcon = primaryIcon,
+            onPrimary = onPrimary,
+            inLibrary = manga.favorite,
+            onToggleLibrary = onAddToLibraryClicked,
+            moreItems = moreItems,
+        )
+        if (genres.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(VerseSpacing.screen))
+            WorkGenreChips(
+                genres = genres,
+                onGenreClick = onTagSearch,
+            )
+        }
+        WorkSynopsis(
+            description = synopsis,
+            onRefresh = onRefresh,
+        )
+        WorkFactsCard(
+            facts = buildList {
+                add(
+                    WorkFact(
+                        label = stringResource(MR.strings.title),
+                        value = manga.title,
+                    ),
+                )
+                manga.author?.takeIf { it.isNotBlank() }?.let { author ->
+                    add(
+                        WorkFact(
+                            label = stringResource(MR.strings.author),
+                            value = author,
+                            onClick = { onSearch(author, false) },
+                        ),
+                    )
+                }
+                manga.artist?.takeIf { it.isNotBlank() }?.let { artist ->
+                    add(
+                        WorkFact(
+                            label = stringResource(MR.strings.artist),
+                            value = artist,
+                            onClick = { onSearch(artist, false) },
+                        ),
+                    )
+                }
+                // An "Unknown" status tells the user nothing; hide the row.
+                statusText?.let { status ->
+                    add(
+                        WorkFact(
+                            label = stringResource(MR.strings.status),
+                            value = status,
+                        ),
+                    )
+                }
+                add(
+                    WorkFact(
+                        label = stringResource(MR.strings.verse_work_source),
+                        value = sourceName,
+                    ),
+                )
+                if (state.trackingCount > 0) {
+                    add(
+                        WorkFact(
+                            label = stringResource(MR.strings.verse_work_tracking),
+                            value = state.trackingCount.toString(),
+                        ),
+                    )
+                }
+                nextUpdateText?.let { updateText ->
+                    add(
+                        WorkFact(
+                            label = stringResource(MR.strings.verse_work_next_update),
+                            value = updateText,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+}
+
+private data class MangaPrimary(
+    val label: String,
+    val icon: ImageVector,
+    val onClick: () -> Unit,
+)
+
+/**
+ * The primary action, driven by the ScreenModel's single next-unread
+ * computation: the label, the highlighted row, and the tap target agree.
+ * Empty states are honest: no chapters at all points to other sources,
+ * chapters hidden by filters point to clearing the filters.
+ */
+@Composable
+private fun rememberMangaPrimary(
+    state: MangaScreenModel.State.Success,
+    onContinueReading: () -> Unit,
+    onChapterClicked: (Chapter) -> Unit,
+    onRefresh: () -> Unit,
+    onClearFilters: () -> Unit,
+    onFindInOtherSources: () -> Unit,
+): MangaPrimary {
+    val rawEmpty = state.rawChapterCount == 0
+    // Chapters exist but the scanlator filter hides every one of them:
+    // the fix is clearing filters, never "find in other sources".
+    val scanlatorEmpty = !rawEmpty && state.chapters.isEmpty()
+    val filteredEmpty = scanlatorEmpty || (!rawEmpty && state.processedChapters.isEmpty())
+    val nextUnread = state.nextUnreadChapter
+    val firstChapter = state.firstChapter
+    val hasReadAny = state.hasReadAnyChapter
+
+    val label = when {
+        rawEmpty -> stringResource(MR.strings.verse_work_find_other_sources)
+        filteredEmpty -> stringResource(MR.strings.verse_work_clear_filters)
+        nextUnread != null && !hasReadAny && nextUnread.id == firstChapter?.id ->
+            stringResource(MR.strings.verse_work_start_reading)
+        nextUnread != null && nextUnread.isRecognizedNumber -> stringResource(
+            MR.strings.verse_work_continue_reading,
+            formatChapterNumber(nextUnread.chapterNumber),
+        )
+        nextUnread != null && hasReadAny -> stringResource(MR.strings.verse_work_continue_reading_plain)
+        nextUnread != null -> stringResource(MR.strings.verse_work_start_reading)
+        else -> stringResource(MR.strings.verse_work_read_from_start)
+    }
+    val icon = when {
+        rawEmpty -> Icons.Filled.Search
+        filteredEmpty -> Icons.Filled.FilterListOff
+        else -> Icons.Filled.MenuBook
+    }
+    val onClick: () -> Unit = {
+        when {
+            rawEmpty -> onFindInOtherSources()
+            filteredEmpty -> onClearFilters()
+            nextUnread != null -> onContinueReading()
+            firstChapter != null -> onChapterClicked(firstChapter)
+            else -> onRefresh()
+        }
+    }
+    return MangaPrimary(label = label, icon = icon, onClick = onClick)
+}
+
+@Composable
+private fun rememberMangaMoreItems(
+    onShareClicked: (() -> Unit)?,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
+    onTrackingClicked: () -> Unit,
+    onEditCategoryClicked: (() -> Unit)?,
+    onEditIntervalClicked: (() -> Unit)?,
+    onRefresh: () -> Unit,
+    onMigrateClicked: (() -> Unit)?,
+    onSettingsClicked: (() -> Unit)?,
+): List<WorkMenuItem> {
+    val shareLabel = stringResource(MR.strings.action_share)
+    val browserLabel = stringResource(MR.strings.verse_work_open_source_page)
+    val copyLinkLabel = stringResource(MR.strings.verse_work_copy_link)
+    val trackingLabel = stringResource(MR.strings.verse_work_tracking)
+    val categoriesLabel = stringResource(MR.strings.action_edit_categories)
+    val intervalLabel = stringResource(MR.strings.verse_work_update_interval_plain)
+    val refreshLabel = stringResource(MR.strings.action_webview_refresh)
+    val migrateLabel = stringResource(MR.strings.verse_work_migrate_plain)
+    val settingsLabel = stringResource(MR.strings.verse_work_source_settings)
+    return remember(
+        onShareClicked,
+        onWebViewClicked,
+        onWebViewLongClicked,
+        onTrackingClicked,
+        onEditCategoryClicked,
+        onEditIntervalClicked,
+        onRefresh,
+        onMigrateClicked,
+        onSettingsClicked,
+        shareLabel,
+        browserLabel,
+        copyLinkLabel,
+        trackingLabel,
+        categoriesLabel,
+        intervalLabel,
+        refreshLabel,
+        migrateLabel,
+        settingsLabel,
+    ) {
+        buildList {
+            onShareClicked?.let { add(WorkMenuItem(shareLabel, Icons.Outlined.Share, it)) }
+            onWebViewClicked?.let { add(WorkMenuItem(browserLabel, Icons.Outlined.Public, it)) }
+            onWebViewLongClicked?.let { add(WorkMenuItem(copyLinkLabel, Icons.Outlined.ContentCopy, it)) }
+            add(WorkMenuItem(trackingLabel, Icons.Outlined.TrackChanges, onTrackingClicked))
+            onEditCategoryClicked?.let { add(WorkMenuItem(categoriesLabel, Icons.Outlined.Folder, it)) }
+            onEditIntervalClicked?.let { add(WorkMenuItem(intervalLabel, Icons.Outlined.Schedule, it)) }
+            add(WorkMenuItem(refreshLabel, Icons.Filled.Refresh, onRefresh))
+            onMigrateClicked?.let { add(WorkMenuItem(migrateLabel, Icons.Outlined.SwapHoriz, it)) }
+            onSettingsClicked?.let { add(WorkMenuItem(settingsLabel, Icons.Outlined.Settings, it)) }
+        }
+    }
+}
+
+@Composable
+private fun MangaChaptersEmptyState(
+    state: MangaScreenModel.State.Success,
+    onRefresh: () -> Unit,
+    onClearFilters: () -> Unit,
+) {
+    if (state.rawChapterCount == 0) {
+        // The one Refresh on this page; the primary button above points to
+        // other sources instead of stacking more refresh buttons.
+        WorkEmptyState(
+            message = stringResource(MR.strings.verse_work_no_chapters),
+            actionLabel = stringResource(MR.strings.action_webview_refresh),
+            onAction = onRefresh,
+            actionEnabled = !state.isRefreshingData,
+        )
+    } else if (state.chapters.isEmpty()) {
+        WorkEmptyState(
+            message = stringResource(MR.strings.verse_work_scanlator_hidden_chapters),
+            actionLabel = stringResource(MR.strings.verse_work_clear_filters),
+            onAction = onClearFilters,
+            actionIcon = Icons.Filled.FilterListOff,
+        )
+    } else {
+        WorkEmptyState(
+            message = stringResource(MR.strings.verse_work_filtered_empty_chapters),
+            actionLabel = stringResource(MR.strings.verse_work_clear_filters),
+            onAction = onClearFilters,
+            actionIcon = Icons.Filled.FilterListOff,
         )
     }
 }
@@ -251,46 +619,52 @@ private fun MangaScreenSmallImpl(
     onWebViewClicked: (() -> Unit)?,
     onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: () -> Unit,
-
-    // For tags menu
     onTagSearch: (String) -> Unit,
-    onCopyTagToClipboard: (tag: String) -> Unit,
-
     onFilterClicked: () -> Unit,
     onRefresh: () -> Unit,
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
-
-    // For cover dialog
     onCoverClicked: () -> Unit,
-
-    // For top action menu
     onShareClicked: (() -> Unit)?,
     onDownloadActionClicked: ((DownloadAction) -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditIntervalClicked: (() -> Unit)?,
     onMigrateClicked: (() -> Unit)?,
     onSettingsClicked: (() -> Unit)?,
-
-    // For bottom action menu
     onMultiBookmarkClicked: (List<Chapter>, bookmarked: Boolean) -> Unit,
     onMultiMarkAsReadClicked: (List<Chapter>, markAsRead: Boolean) -> Unit,
     onMarkPreviousAsReadClicked: (Chapter) -> Unit,
     onMultiDeleteClicked: (List<Chapter>) -> Unit,
-
-    // For chapter swipe
     onChapterSwipe: (ChapterList.Item, LibraryPreferences.ChapterSwipeAction) -> Unit,
-
-    // Chapter selection
     onChapterSelected: (ChapterList.Item, Boolean, Boolean, Boolean) -> Unit,
     onAllChapterSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
     onRelatedClick: (RelatedWork) -> Unit = {},
+    onFranchiseClick: (RelatedWork) -> Unit = {},
+    onSortToggle: () -> Unit = {},
+    onClearFilters: () -> Unit = {},
+    onFindInOtherSources: () -> Unit = {},
     onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
+    onVerseRetryRatings: () -> Unit = {},
     onVerseAddToList: (listId: String) -> Unit = {},
-    onVerseCreateListAndAdd: (title: String) -> Unit = {},
+    onVerseCreateListAndAdd: (title: String, visibility: String) -> Unit = { _, _ -> },
+    onVerseSignInClick: () -> Unit = {},
+    onManualMatchClick: () -> Unit = {},
 ) {
-    val chapterListState = rememberLazyListState()
+    val chapterListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+
+    // Provider enrichment gates on the exact (confidence 3)
+    // identity and the live tier: below ALL a proven-adult entry
+    // shows no AniList score, no rating writes, and no related
+    // artwork, exactly like its characters row. The source's own
+    // fields (chapters, synopsis, genres, status) always stay.
+    // A Jikan-only identity (exact, but no AniList id) keeps
+    // ratings retryable: Retry re-runs identity resolution, which
+    // retries AniList once its cooldown has passed.
+    val showAdult = rememberShowAdultContent()
+    val identityMetadata = state.metadata?.takeIf { it.matchConfidence == 3 }
+    val adultEnrichmentHidden = identityMetadata?.isAdult == true && !showAdult
+    val jikanOnlyIdentity = identityMetadata != null && identityMetadata.anilistId == null
 
     val (chapters, listItem, isAnySelected) = remember(state) {
         Triple(
@@ -299,6 +673,25 @@ private fun MangaScreenSmallImpl(
             third = state.isAnySelected,
         )
     }
+    val primary = rememberMangaPrimary(
+        state = state,
+        onContinueReading = onContinueReading,
+        onChapterClicked = onChapterClicked,
+        onRefresh = onRefresh,
+        onClearFilters = onClearFilters,
+        onFindInOtherSources = onFindInOtherSources,
+    )
+    val moreItems = rememberMangaMoreItems(
+        onShareClicked = onShareClicked,
+        onWebViewClicked = onWebViewClicked,
+        onWebViewLongClicked = onWebViewLongClicked,
+        onTrackingClicked = onTrackingClicked,
+        onEditCategoryClicked = onEditCategoryClicked,
+        onEditIntervalClicked = onEditIntervalClicked,
+        onRefresh = onRefresh,
+        onMigrateClicked = onMigrateClicked,
+        onSettingsClicked = onSettingsClicked,
+    )
 
     BackHandler(onBack = {
         if (isAnySelected) {
@@ -329,23 +722,13 @@ private fun MangaScreenSmallImpl(
             )
             EntryToolbar(
                 title = state.manga.title,
-                hasFilters = state.filterActive,
                 navigateUp = navigateUp,
-                onClickFilter = onFilterClicked,
-                onClickShare = onShareClicked,
-                onClickDownload = onDownloadActionClicked,
-                onClickEditCategory = onEditCategoryClicked,
-                onClickRefresh = onRefresh,
-                onClickMigrate = onMigrateClicked,
-                onClickSettings = onSettingsClicked,
-                changeAnimeSkipIntro = null,
                 actionModeCounter = selectedChapterCount,
                 onCancelActionMode = { onAllChapterSelected(false) },
                 onSelectAll = { onAllChapterSelected(true) },
                 onInvertSelection = { onInvertSelection() },
                 titleAlphaProvider = { titleAlpha },
                 backgroundAlphaProvider = { backgroundAlpha },
-                isManga = true,
             )
         },
         bottomBar = {
@@ -364,9 +747,14 @@ private fun MangaScreenSmallImpl(
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         floatingActionButton = {
-            val isFABVisible = remember(chapters) {
-                chapters.fastAny { !it.chapter.read } && !isAnySelected
+            // The floating button only appears once the page's own Read
+            // button has scrolled away — never two primaries at once.
+            val primaryScrolledOff by remember {
+                derivedStateOf { chapterListState.firstVisibleItemIndex > 0 }
             }
+            val isFABVisible = primaryScrolledOff &&
+                state.nextUnreadChapter != null &&
+                !isAnySelected
             AnimatedVisibility(
                 visible = isFABVisible,
                 enter = fadeIn(),
@@ -374,15 +762,22 @@ private fun MangaScreenSmallImpl(
             ) {
                 ExtendedFloatingActionButton(
                     text = {
-                        val isReading = remember(state.chapters) {
-                            state.chapters.fastAny { it.chapter.read }
-                        }
                         Text(
-                            text = stringResource(if (isReading) MR.strings.action_resume else MR.strings.action_start),
+                            text = stringResource(
+                                if (state.hasReadAnyChapter) {
+                                    MR.strings.action_resume
+                                } else {
+                                    MR.strings.action_start
+                                },
+                            ),
                         )
                     },
                     icon = { Icon(imageVector = Icons.Filled.PlayArrow, contentDescription = null) },
                     onClick = onContinueReading,
+                    // The scrolled-off primary: gold pill (DESIGN.md §4).
+                    shape = RoundedCornerShape(VerseRadius.pill),
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     expanded = chapterListState.shouldExpandFAB(),
                 )
             }
@@ -415,69 +810,21 @@ private fun MangaScreenSmallImpl(
                         key = EntryScreenItem.INFO_BOX,
                         contentType = EntryScreenItem.INFO_BOX,
                     ) {
-                        MangaInfoBox(
-                            isTabletUi = false,
-                            appBarPadding = topPadding,
-                            manga = state.manga,
-                            sourceName = remember { state.source.getNameForMangaInfo() },
-                            isStubSource = remember { state.source is StubMangaSource },
-                            onCoverClick = onCoverClicked,
-                            doSearch = onSearch,
-                        )
-                    }
-
-                    item(
-                        key = EntryScreenItem.ACTION_ROW,
-                        contentType = EntryScreenItem.ACTION_ROW,
-                    ) {
-                        MangaActionRow(
-                            favorite = state.manga.favorite,
-                            trackingCount = state.trackingCount,
+                        MangaWorkHeader(
+                            state = state,
                             nextUpdate = nextUpdate,
-                            isUserIntervalMode = state.manga.fetchInterval < 0,
-                            onAddToLibraryClicked = onAddToLibraryClicked,
-                            onWebViewClicked = onWebViewClicked,
-                            onWebViewLongClicked = onWebViewLongClicked,
-                            onTrackingClicked = onTrackingClicked,
-                            onEditIntervalClicked = onEditIntervalClicked,
-                            onEditCategory = onEditCategoryClicked,
-                        )
-                    }
-
-                    item(
-                        key = EntryScreenItem.DESCRIPTION_WITH_TAG,
-                        contentType = EntryScreenItem.DESCRIPTION_WITH_TAG,
-                    ) {
-                        ExpandableMangaDescription(
-                            defaultExpandState = state.isFromSource,
-                            description = state.manga.description,
-                            tagsProvider = { state.manga.genre },
+                            onCoverClicked = onCoverClicked,
                             onTagSearch = onTagSearch,
-                            onCopyTagToClipboard = onCopyTagToClipboard,
-                        )
-                    }
-
-                    item(
-                        key = "work_metadata_sections",
-                        contentType = "work_metadata_sections",
-                    ) {
-                        WorkMetadataSections(
-                            metadata = state.metadata,
-                            onRelatedClick = onRelatedClick,
-                        )
-                    }
-
-                    item(
-                        key = "verse_social_section",
-                        contentType = "verse_social_section",
-                    ) {
-                        VerseSocialSection(
-                            ratingState = state.verseRating,
-                            isSignedIn = state.verseSignedIn,
-                            lists = state.verseLists,
-                            onRate = onVerseRate,
-                            onAddToList = onVerseAddToList,
-                            onCreateListAndAdd = onVerseCreateListAndAdd,
+                            onAddToLibraryClicked = onAddToLibraryClicked,
+                            primaryLabel = primary.label,
+                            primaryIcon = primary.icon,
+                            onPrimary = primary.onClick,
+                            moreItems = moreItems,
+                            onSearch = onSearch,
+                            // With zero chapters the empty state below owns
+                            // the single Refresh; the synopsis stays quiet.
+                            onRefresh = onRefresh.takeIf { state.chapters.isNotEmpty() },
+                            appBarPadding = topPadding,
                         )
                     }
 
@@ -485,29 +832,133 @@ private fun MangaScreenSmallImpl(
                         key = EntryScreenItem.ITEM_HEADER,
                         contentType = EntryScreenItem.ITEM_HEADER,
                     ) {
-                        val missingChaptersCount = remember(chapters) {
-                            chapters.map { it.chapter.chapterNumber }.missingChaptersCount()
+                        val missingChaptersCount = remember(state.chapters) {
+                            state.chapters.map { it.chapter.chapterNumber }.missingChaptersCount()
                         }
                         ItemHeader(
                             enabled = !isAnySelected,
                             itemCount = chapters.size,
+                            totalCount = state.rawChapterCount,
                             missingItemsCount = missingChaptersCount,
                             onClick = onFilterClicked,
                             isManga = true,
+                            sortLabel = entrySortLabel(
+                                sorting = state.manga.sorting,
+                                descending = state.manga.sortDescending(),
+                                isManga = true,
+                            ),
+                            onSortToggle = onSortToggle,
+                            onDownloadClicked = onDownloadActionClicked,
+                            showSelectHint = chapters.isNotEmpty() && !isAnySelected,
+                            modifier = Modifier.padding(top = VerseSpacing.sectionGap),
                         )
                     }
 
-                    sharedChapterItems(
-                        manga = state.manga,
-                        chapters = listItem,
-                        isAnyChapterSelected = chapters.fastAny { it.selected },
-                        chapterSwipeStartAction = chapterSwipeStartAction,
-                        chapterSwipeEndAction = chapterSwipeEndAction,
-                        onChapterClicked = onChapterClicked,
-                        onDownloadChapter = onDownloadChapter,
-                        onChapterSelected = onChapterSelected,
-                        onChapterSwipe = onChapterSwipe,
-                    )
+                    if (chapters.isEmpty()) {
+                        item(
+                            key = "chapters_empty",
+                            contentType = "chapters_empty",
+                        ) {
+                            MangaChaptersEmptyState(
+                                state = state,
+                                onRefresh = onRefresh,
+                                onClearFilters = onClearFilters,
+                            )
+                        }
+                    } else {
+                        sharedChapterItems(
+                            manga = state.manga,
+                            chapters = listItem,
+                            nextUnreadId = state.nextUnreadChapter?.id,
+                            isAnyChapterSelected = chapters.fastAny { it.selected },
+                            chapterSwipeStartAction = chapterSwipeStartAction,
+                            chapterSwipeEndAction = chapterSwipeEndAction,
+                            onChapterClicked = onChapterClicked,
+                            onDownloadChapter = onDownloadChapter,
+                            onChapterSelected = onChapterSelected,
+                            onChapterSwipe = onChapterSwipe,
+                        )
+                    }
+
+                    // Below the chapter list so late-arriving metadata never
+                    // shoves the chapters around while the user is reading.
+                    // Franchise, characters, and related are identity
+                    // claims: they render only for an exact (confidence
+                    // 3) match, never for a guarded neighbor, and each
+                    // section hides itself for a proven-adult entry
+                    // below ALL (see adultEnrichmentHidden above).
+                    if (identityMetadata?.related.orEmpty().isNotEmpty()) {
+                        item(
+                            key = "work_franchise_section",
+                            contentType = "work_franchise_section",
+                        ) {
+                            WorkFranchiseSection(
+                                metadata = identityMetadata,
+                                onFranchiseClick = onFranchiseClick,
+                                selfTitle = state.manga.title,
+                                selfCoverUrl = state.manga.thumbnailUrl,
+                            )
+                        }
+                    }
+
+                    if (identityMetadata?.characters.orEmpty().isNotEmpty()) {
+                        item(
+                            key = "work_characters_section",
+                            contentType = "work_characters_section",
+                        ) {
+                            WorkCharactersSection(
+                                metadata = identityMetadata,
+                            )
+                        }
+                    }
+
+                    if (identityMetadata?.related.orEmpty().isNotEmpty()) {
+                        item(
+                            key = "work_related_section",
+                            contentType = "work_related_section",
+                        ) {
+                            WorkRelatedSection(
+                                metadata = identityMetadata,
+                                onRelatedClick = onRelatedClick,
+                            )
+                        }
+                    }
+
+                    if (state.metadataUnmatched) {
+                        item(
+                            key = "manual_match_prompt",
+                            contentType = "manual_match_prompt",
+                        ) {
+                            WorkManualMatchPrompt(onFindClick = onManualMatchClick)
+                        }
+                    }
+
+                    // Ratings are provider enrichment too: a
+                    // proven-adult entry below ALL offers no AniList
+                    // score display and no rating or list writes.
+                    if (!adultEnrichmentHidden) {
+                        item(
+                            key = "verse_social_section",
+                            contentType = "verse_social_section",
+                        ) {
+                            VerseSocialSection(
+                                ratingState = state.verseRating,
+                                isSignedIn = state.verseSignedIn,
+                                lists = state.verseLists,
+                                ratingsAvailable = state.verseAnilistId != null ||
+                                    !state.verseSocialResolved,
+                                ratingsRetryable = state.verseMetadataFailed || jikanOnlyIdentity,
+                                ratingsLoadFailed = state.verseMetadataFailed,
+                                onRetryRatings = onVerseRetryRatings,
+                                loadGeneration = state.verseSocialGeneration,
+                                onRate = onVerseRate,
+                                onAddToList = onVerseAddToList,
+                                onCreateListAndAdd = onVerseCreateListAndAdd,
+                                onSignInClick = onVerseSignInClick,
+                                modifier = Modifier.padding(bottom = VerseSpacing.sectionGap),
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -528,44 +979,37 @@ fun MangaScreenLargeImpl(
     onWebViewClicked: (() -> Unit)?,
     onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: () -> Unit,
-
-    // For tags menu
     onTagSearch: (String) -> Unit,
-    onCopyTagToClipboard: (tag: String) -> Unit,
-
     onFilterButtonClicked: () -> Unit,
     onRefresh: () -> Unit,
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
-
-    // For cover dialog
     onCoverClicked: () -> Unit,
-
-    // For top action menu
     onShareClicked: (() -> Unit)?,
     onDownloadActionClicked: ((DownloadAction) -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditIntervalClicked: (() -> Unit)?,
     onMigrateClicked: (() -> Unit)?,
     onSettingsClicked: (() -> Unit)?,
-
-    // For bottom action menu
     onMultiBookmarkClicked: (List<Chapter>, bookmarked: Boolean) -> Unit,
     onMultiMarkAsReadClicked: (List<Chapter>, markAsRead: Boolean) -> Unit,
     onMarkPreviousAsReadClicked: (Chapter) -> Unit,
     onMultiDeleteClicked: (List<Chapter>) -> Unit,
-
-    // For swipe actions
     onChapterSwipe: (ChapterList.Item, LibraryPreferences.ChapterSwipeAction) -> Unit,
-
-    // Chapter selection
     onChapterSelected: (ChapterList.Item, Boolean, Boolean, Boolean) -> Unit,
     onAllChapterSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
     onRelatedClick: (RelatedWork) -> Unit = {},
+    onFranchiseClick: (RelatedWork) -> Unit = {},
+    onSortToggle: () -> Unit = {},
+    onClearFilters: () -> Unit = {},
+    onFindInOtherSources: () -> Unit = {},
     onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
+    onVerseRetryRatings: () -> Unit = {},
     onVerseAddToList: (listId: String) -> Unit = {},
-    onVerseCreateListAndAdd: (title: String) -> Unit = {},
+    onVerseCreateListAndAdd: (title: String, visibility: String) -> Unit = { _, _ -> },
+    onVerseSignInClick: () -> Unit = {},
+    onManualMatchClick: () -> Unit = {},
 ) {
     val layoutDirection = LocalLayoutDirection.current
     val density = LocalDensity.current
@@ -577,11 +1021,39 @@ fun MangaScreenLargeImpl(
             third = state.isAnySelected,
         )
     }
+    val primary = rememberMangaPrimary(
+        state = state,
+        onContinueReading = onContinueReading,
+        onChapterClicked = onChapterClicked,
+        onRefresh = onRefresh,
+        onClearFilters = onClearFilters,
+        onFindInOtherSources = onFindInOtherSources,
+    )
+    val moreItems = rememberMangaMoreItems(
+        onShareClicked = onShareClicked,
+        onWebViewClicked = onWebViewClicked,
+        onWebViewLongClicked = onWebViewLongClicked,
+        onTrackingClicked = onTrackingClicked,
+        onEditCategoryClicked = onEditCategoryClicked,
+        onEditIntervalClicked = onEditIntervalClicked,
+        onRefresh = onRefresh,
+        onMigrateClicked = onMigrateClicked,
+        onSettingsClicked = onSettingsClicked,
+    )
 
     val insetPadding = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal).asPaddingValues()
     var topBarHeight by remember { mutableIntStateOf(0) }
 
-    val chapterListState = rememberLazyListState()
+    val chapterListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+
+    // Same provider-enrichment gate as the phone layout: below
+    // ALL a proven-adult entry shows no ratings section and no
+    // related artwork; a Jikan-only identity keeps ratings
+    // retryable so AniList is retried after its cooldown.
+    val showAdult = rememberShowAdultContent()
+    val identityMetadata = state.metadata?.takeIf { it.matchConfidence == 3 }
+    val adultEnrichmentHidden = identityMetadata?.isAdult == true && !showAdult
+    val jikanOnlyIdentity = identityMetadata != null && identityMetadata.anilistId == null
 
     BackHandler(onBack = {
         if (isAnySelected) {
@@ -599,23 +1071,13 @@ fun MangaScreenLargeImpl(
             EntryToolbar(
                 modifier = Modifier.onSizeChanged { topBarHeight = it.height },
                 title = state.manga.title,
-                hasFilters = state.filterActive,
                 navigateUp = navigateUp,
-                onClickFilter = onFilterButtonClicked,
-                onClickShare = onShareClicked,
-                onClickDownload = onDownloadActionClicked,
-                onClickEditCategory = onEditCategoryClicked,
-                onClickRefresh = onRefresh,
-                onClickMigrate = onMigrateClicked,
                 onCancelActionMode = { onAllChapterSelected(false) },
-                onClickSettings = onSettingsClicked,
-                changeAnimeSkipIntro = null,
                 actionModeCounter = selectedChapterCount,
                 onSelectAll = { onAllChapterSelected(true) },
                 onInvertSelection = { onInvertSelection() },
                 titleAlphaProvider = { 1f },
                 backgroundAlphaProvider = { 1f },
-                isManga = true,
             )
         },
         bottomBar = {
@@ -638,32 +1100,8 @@ fun MangaScreenLargeImpl(
             }
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        floatingActionButton = {
-            val isFABVisible = remember(chapters) {
-                chapters.fastAny { !it.chapter.read } && !isAnySelected
-            }
-            AnimatedVisibility(
-                visible = isFABVisible,
-                enter = fadeIn(),
-                exit = fadeOut(),
-            ) {
-                ExtendedFloatingActionButton(
-                    text = {
-                        val isReading = remember(state.chapters) {
-                            state.chapters.fastAny { it.chapter.read }
-                        }
-                        Text(
-                            text = stringResource(
-                                if (isReading) MR.strings.action_resume else MR.strings.action_start,
-                            ),
-                        )
-                    },
-                    icon = { Icon(imageVector = Icons.Filled.PlayArrow, contentDescription = null) },
-                    onClick = onContinueReading,
-                    expanded = chapterListState.shouldExpandFAB(),
-                )
-            }
-        },
+        // No floating button on tablets: the Read button stays visible in
+        // the side panel, so a second primary would only duplicate it.
     ) { contentPadding ->
         PullRefresh(
             refreshing = state.isRefreshingData,
@@ -683,49 +1121,68 @@ fun MangaScreenLargeImpl(
                 startContent = {
                     Column(
                         modifier = Modifier
-                            .verticalScroll(rememberScrollState())
+                            .verticalScroll(
+                                rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) },
+                            )
                             .padding(bottom = contentPadding.calculateBottomPadding()),
                     ) {
-                        MangaInfoBox(
-                            isTabletUi = true,
-                            appBarPadding = contentPadding.calculateTopPadding(),
-                            manga = state.manga,
-                            sourceName = remember { state.source.getNameForMangaInfo() },
-                            isStubSource = remember { state.source is StubMangaSource },
-                            onCoverClick = onCoverClicked,
-                            doSearch = onSearch,
-                        )
-                        MangaActionRow(
-                            favorite = state.manga.favorite,
-                            trackingCount = state.trackingCount,
+                        MangaWorkHeader(
+                            state = state,
                             nextUpdate = nextUpdate,
-                            isUserIntervalMode = state.manga.fetchInterval < 0,
-                            onAddToLibraryClicked = onAddToLibraryClicked,
-                            onWebViewClicked = onWebViewClicked,
-                            onWebViewLongClicked = onWebViewLongClicked,
-                            onTrackingClicked = onTrackingClicked,
-                            onEditIntervalClicked = onEditIntervalClicked,
-                            onEditCategory = onEditCategoryClicked,
-                        )
-                        ExpandableMangaDescription(
-                            defaultExpandState = true,
-                            description = state.manga.description,
-                            tagsProvider = { state.manga.genre },
+                            onCoverClicked = onCoverClicked,
                             onTagSearch = onTagSearch,
-                            onCopyTagToClipboard = onCopyTagToClipboard,
+                            onAddToLibraryClicked = onAddToLibraryClicked,
+                            primaryLabel = primary.label,
+                            primaryIcon = primary.icon,
+                            onPrimary = primary.onClick,
+                            moreItems = moreItems,
+                            onSearch = onSearch,
+                            onRefresh = onRefresh.takeIf { state.chapters.isNotEmpty() },
+                            appBarPadding = contentPadding.calculateTopPadding(),
                         )
-                        WorkMetadataSections(
-                            metadata = state.metadata,
-                            onRelatedClick = onRelatedClick,
-                        )
-                        VerseSocialSection(
-                            ratingState = state.verseRating,
-                            isSignedIn = state.verseSignedIn,
-                            lists = state.verseLists,
-                            onRate = onVerseRate,
-                            onAddToList = onVerseAddToList,
-                            onCreateListAndAdd = onVerseCreateListAndAdd,
-                        )
+                        // Same section order as the phone layout:
+                        // franchise, characters, related, ratings.
+                        // Identity sections render only at confidence 3
+                        // and hide themselves for a proven-adult entry
+                        // below ALL.
+                        if (identityMetadata?.related.orEmpty().isNotEmpty()) {
+                            WorkFranchiseSection(
+                                metadata = identityMetadata,
+                                onFranchiseClick = onFranchiseClick,
+                                selfTitle = state.manga.title,
+                                selfCoverUrl = state.manga.thumbnailUrl,
+                            )
+                        }
+                        if (identityMetadata?.characters.orEmpty().isNotEmpty()) {
+                            WorkCharactersSection(metadata = identityMetadata)
+                        }
+                        if (identityMetadata?.related.orEmpty().isNotEmpty()) {
+                            WorkRelatedSection(
+                                metadata = identityMetadata,
+                                onRelatedClick = onRelatedClick,
+                            )
+                        }
+                        if (state.metadataUnmatched) {
+                            WorkManualMatchPrompt(onFindClick = onManualMatchClick)
+                        }
+                        if (!adultEnrichmentHidden) {
+                            VerseSocialSection(
+                                ratingState = state.verseRating,
+                                isSignedIn = state.verseSignedIn,
+                                lists = state.verseLists,
+                                ratingsAvailable = state.verseAnilistId != null ||
+                                    !state.verseSocialResolved,
+                                ratingsRetryable = state.verseMetadataFailed || jikanOnlyIdentity,
+                                ratingsLoadFailed = state.verseMetadataFailed,
+                                onRetryRatings = onVerseRetryRatings,
+                                loadGeneration = state.verseSocialGeneration,
+                                onRate = onVerseRate,
+                                onAddToList = onVerseAddToList,
+                                onCreateListAndAdd = onVerseCreateListAndAdd,
+                                onSignInClick = onVerseSignInClick,
+                                modifier = Modifier.padding(bottom = VerseSpacing.sectionGap),
+                            )
+                        }
                     }
                 },
                 endContent = {
@@ -745,29 +1202,52 @@ fun MangaScreenLargeImpl(
                                 key = EntryScreenItem.ITEM_HEADER,
                                 contentType = EntryScreenItem.ITEM_HEADER,
                             ) {
-                                val missingChaptersCount = remember(chapters) {
-                                    chapters.map { it.chapter.chapterNumber }.missingChaptersCount()
+                                val missingChaptersCount = remember(state.chapters) {
+                                    state.chapters.map { it.chapter.chapterNumber }.missingChaptersCount()
                                 }
                                 ItemHeader(
                                     enabled = !isAnySelected,
                                     itemCount = chapters.size,
+                                    totalCount = state.rawChapterCount,
                                     missingItemsCount = missingChaptersCount,
                                     onClick = onFilterButtonClicked,
                                     isManga = true,
+                                    sortLabel = entrySortLabel(
+                                        sorting = state.manga.sorting,
+                                        descending = state.manga.sortDescending(),
+                                        isManga = true,
+                                    ),
+                                    onSortToggle = onSortToggle,
+                                    onDownloadClicked = onDownloadActionClicked,
+                                    showSelectHint = chapters.isNotEmpty() && !isAnySelected,
                                 )
                             }
 
-                            sharedChapterItems(
-                                manga = state.manga,
-                                chapters = listItem,
-                                isAnyChapterSelected = chapters.fastAny { it.selected },
-                                chapterSwipeStartAction = chapterSwipeStartAction,
-                                chapterSwipeEndAction = chapterSwipeEndAction,
-                                onChapterClicked = onChapterClicked,
-                                onDownloadChapter = onDownloadChapter,
-                                onChapterSelected = onChapterSelected,
-                                onChapterSwipe = onChapterSwipe,
-                            )
+                            if (chapters.isEmpty()) {
+                                item(
+                                    key = "chapters_empty",
+                                    contentType = "chapters_empty",
+                                ) {
+                                    MangaChaptersEmptyState(
+                                        state = state,
+                                        onRefresh = onRefresh,
+                                        onClearFilters = onClearFilters,
+                                    )
+                                }
+                            } else {
+                                sharedChapterItems(
+                                    manga = state.manga,
+                                    chapters = listItem,
+                                    nextUnreadId = state.nextUnreadChapter?.id,
+                                    isAnyChapterSelected = chapters.fastAny { it.selected },
+                                    chapterSwipeStartAction = chapterSwipeStartAction,
+                                    chapterSwipeEndAction = chapterSwipeEndAction,
+                                    onChapterClicked = onChapterClicked,
+                                    onDownloadChapter = onDownloadChapter,
+                                    onChapterSelected = onChapterSelected,
+                                    onChapterSwipe = onChapterSwipe,
+                                )
+                            }
                         }
                     }
                 },
@@ -822,6 +1302,7 @@ private fun SharedMangaBottomActionMenu(
 private fun LazyListScope.sharedChapterItems(
     manga: Manga,
     chapters: List<ChapterList>,
+    nextUnreadId: Long?,
     isAnyChapterSelected: Boolean,
     chapterSwipeStartAction: LibraryPreferences.ChapterSwipeAction,
     chapterSwipeEndAction: LibraryPreferences.ChapterSwipeAction,
@@ -848,13 +1329,16 @@ private fun LazyListScope.sharedChapterItems(
             }
             is ChapterList.Item -> {
                 MangaChapterListItem(
-                    title = if (manga.displayMode == Manga.CHAPTER_DISPLAY_NUMBER) {
-                        stringResource(
-                            MR.strings.display_mode_chapter,
-                            formatChapterNumber(item.chapter.chapterNumber),
-                        )
-                    } else {
-                        item.chapter.name
+                    title = item.chapter.name.ifBlank {
+                        // Never render "Chapter -1" for unrecognized numbers.
+                        if (item.chapter.isRecognizedNumber) {
+                            stringResource(
+                                MR.strings.display_mode_chapter,
+                                formatChapterNumber(item.chapter.chapterNumber),
+                            )
+                        } else {
+                            stringResource(MR.strings.verse_work_chapter_fallback)
+                        }
                     },
                     date = relativeDateTimeText(item.chapter.dateUpload),
                     readProgress = item.chapter.lastPageRead
@@ -894,6 +1378,12 @@ private fun LazyListScope.sharedChapterItems(
                     onChapterSwipe = {
                         onChapterSwipe(item, it)
                     },
+                    chapterNumberLabel = if (item.chapter.isRecognizedNumber) {
+                        formatChapterNumber(item.chapter.chapterNumber)
+                    } else {
+                        null
+                    },
+                    isNextUnread = item.id == nextUnreadId,
                 )
             }
         }
