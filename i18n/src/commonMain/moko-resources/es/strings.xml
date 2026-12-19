@@ -1562,4 +1562,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Encontrado en %1$s — ábrelo desde los resultados de abajo</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Enviar informes de problemas</string>
+    <string name="pref_problem_reports_summary">Enviar automáticamente informes de fallos anónimos para ayudar a solucionar problemas. Solo se envían detalles técnicos (tipo de error, versión de la aplicación y del dispositivo), nunca tu biblioteca, tu cuenta ni tu actividad de lectura</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Es posible que esta copia de Verse no sea genuina</string>
+    <string name="verse_tamper_message">Verse se ha comprobado a sí mismo y ha detectado que esta copia se modificó después de crearse. Alguien puede haberla copiado o alterado. Por tu seguridad, vuelve a obtener Verse desde la página oficial de descarga. Las actualizaciones están desactivadas en esta copia.</string>
+    <string name="verse_tamper_get_official">Obtener el Verse oficial</string>
+    <string name="verse_update_blocked_tamper">Las actualizaciones están desactivadas porque es posible que esta copia de Verse no sea genuina.</string>
+    <string name="verse_update_check_code">Código de seguridad de la actualización: %1$s</string>
+    <string name="verse_update_copy_code">Copiar el código completo</string>
+    <string name="verse_update_verify_failed_title">Actualización detenida por tu seguridad</string>
+    <string name="verse_update_verify_failed_message">La actualización descargada no coincide con el código de seguridad de Verse, así que se eliminó y no se instalará. Vuelve a descargar la actualización desde la página oficial.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">El almacenamiento está lleno</string>
+    <string name="verse_storage_full_body">Verse no pudo abrir su biblioteca porque este dispositivo se quedó sin espacio de almacenamiento. Libera algo de espacio e inténtalo de nuevo.</string>
+    <string name="verse_storage_full_open_settings">Abrir ajustes de almacenamiento</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Tu carpeta de almacenamiento no está disponible, así que esta copia de seguridad se guardó en la carpeta de la aplicación.</string>
+    <string name="verse_storage_fallback_in_use">Carpeta de almacenamiento no disponible — por ahora se usa la carpeta de la aplicación</string>
 </resources>

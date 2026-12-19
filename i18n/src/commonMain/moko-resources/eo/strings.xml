@@ -1432,4 +1432,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Trovita en %1$s — malfermu ĝin el la rezultoj sube</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Sendi problemraportojn</string>
+    <string name="pref_problem_reports_summary">Aŭtomate sendi anonimajn kraŝraportojn por helpi ripari problemojn. Nur teknikaj detaloj estas sendataj (erartipo, versio de aplikaĵo kaj aparato) — neniam via biblioteko, konto aŭ lega agado</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Ĉi tiu kopio de Verse eble ne estas aŭtenta</string>
+    <string name="verse_tamper_message">Verse kontrolis sin kaj trovis, ke ĉi tiu kopio estis ŝanĝita post ĝia kreo. Iu eble kopiis aŭ modifis ĝin. Por via sekureco, elŝutu Verse denove de la oficiala elŝuta paĝo. Ĝisdatigoj estas malŝaltitaj en ĉi tiu kopio.</string>
+    <string name="verse_tamper_get_official">Akiri la oficialan Verse</string>
+    <string name="verse_update_blocked_tamper">Ĝisdatigoj estas malŝaltitaj, ĉar ĉi tiu kopio de Verse eble ne estas aŭtenta.</string>
+    <string name="verse_update_check_code">Sekureckodo de ĝisdatigo: %1$s</string>
+    <string name="verse_update_copy_code">Kopii la tutan kodon</string>
+    <string name="verse_update_verify_failed_title">Ĝisdatigo haltigita por via sekureco</string>
+    <string name="verse_update_verify_failed_message">La elŝutita ĝisdatigo ne kongruas kun la sekureckodo de Verse, do ĝi estis forigita kaj ne estos instalita. Bonvolu elŝuti la ĝisdatigon denove de la oficiala paĝo.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">La memoro estas plena</string>
+    <string name="verse_storage_full_body">Verse ne povis malfermi sian bibliotekon ĉar ĉi tiu aparato elĉerpis memorospacon. Liberigu iom da spaco, poste reprovu.</string>
+    <string name="verse_storage_full_open_settings">Malfermi memoragordojn</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Via stokada dosierujo ne haveblas, do ĉi tiu sekurkopio estis konservita en la aplikaĵa dosierujo anstataŭe.</string>
+    <string name="verse_storage_fallback_in_use">Stokada dosierujo ne haveblas — provizore oni uzas la aplikaĵan dosierujon</string>
 </resources>

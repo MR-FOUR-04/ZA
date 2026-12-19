@@ -1568,4 +1568,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Βρέθηκε στο %1$s — ανοίξτε το από τα αποτελέσματα παρακάτω</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Αποστολή αναφορών προβλημάτων</string>
+    <string name="pref_problem_reports_summary">Αυτόματη αποστολή ανώνυμων αναφορών σφαλμάτων για να βοηθήσουν στη διόρθωση προβλημάτων. Αποστέλλονται μόνο τεχνικές λεπτομέρειες (τύπος σφάλματος, έκδοση εφαρμογής και συσκευής) — ποτέ η βιβλιοθήκη, ο λογαριασμός ή η δραστηριότητα ανάγνωσής σας</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Αυτό το αντίγραφο του Verse μπορεί να μην είναι γνήσιο</string>
+    <string name="verse_tamper_message">Το Verse έλεγξε τον εαυτό του και διαπίστωσε ότι αυτό το αντίγραφο άλλαξε αφού δημιουργήθηκε. Κάποιος μπορεί να το αντέγραψε ή να το τροποποίησε. Για την ασφάλειά σας, κατεβάστε ξανά το Verse από την επίσημη σελίδα λήψης. Οι ενημερώσεις είναι απενεργοποιημένες σε αυτό το αντίγραφο.</string>
+    <string name="verse_tamper_get_official">Λήψη του επίσημου Verse</string>
+    <string name="verse_update_blocked_tamper">Οι ενημερώσεις είναι απενεργοποιημένες επειδή αυτό το αντίγραφο του Verse μπορεί να μην είναι γνήσιο.</string>
+    <string name="verse_update_check_code">Κωδικός ασφαλείας ενημέρωσης: %1$s</string>
+    <string name="verse_update_copy_code">Αντιγραφή ολόκληρου του κωδικού</string>
+    <string name="verse_update_verify_failed_title">Η ενημέρωση σταμάτησε για την ασφάλειά σας</string>
+    <string name="verse_update_verify_failed_message">Η ληφθείσα ενημέρωση δεν ταιριάζει με τον κωδικό ασφαλείας από το Verse, οπότε διαγράφηκε και δεν θα εγκατασταθεί. Κατεβάστε ξανά την ενημέρωση από την επίσημη σελίδα.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Ο χώρος αποθήκευσης είναι γεμάτος</string>
+    <string name="verse_storage_full_body">Το Verse δεν μπόρεσε να ανοίξει τη βιβλιοθήκη του επειδή εξαντλήθηκε ο χώρος αποθήκευσης σε αυτήν τη συσκευή. Ελευθερώστε λίγο χώρο και δοκιμάστε ξανά.</string>
+    <string name="verse_storage_full_open_settings">Άνοιγμα ρυθμίσεων αποθήκευσης</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Ο φάκελος αποθήκευσής σας δεν είναι διαθέσιμος, οπότε αυτό το αντίγραφο ασφαλείας αποθηκεύτηκε στον φάκελο της εφαρμογής.</string>
+    <string name="verse_storage_fallback_in_use">Ο φάκελος αποθήκευσης δεν είναι διαθέσιμος — προς το παρόν χρησιμοποιείται ο φάκελος της εφαρμογής</string>
 </resources>
