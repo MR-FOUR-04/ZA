@@ -110,6 +110,36 @@ import tachiyomi.domain.items.chapter.service.missingChaptersCount
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_edit_categories
+import tachiyomi.i18n.action_resume
+import tachiyomi.i18n.action_share
+import tachiyomi.i18n.action_start
+import tachiyomi.i18n.action_webview_refresh
+import tachiyomi.i18n.artist
+import tachiyomi.i18n.author
+import tachiyomi.i18n.chapter_progress
+import tachiyomi.i18n.display_mode_chapter
+import tachiyomi.i18n.manga_num_chapters
+import tachiyomi.i18n.status
+import tachiyomi.i18n.title
+import tachiyomi.i18n.verse_work_chapter_fallback
+import tachiyomi.i18n.verse_work_clear_filters
+import tachiyomi.i18n.verse_work_continue_reading
+import tachiyomi.i18n.verse_work_continue_reading_plain
+import tachiyomi.i18n.verse_work_copy_link
+import tachiyomi.i18n.verse_work_filtered_empty_chapters
+import tachiyomi.i18n.verse_work_find_other_sources
+import tachiyomi.i18n.verse_work_migrate_plain
+import tachiyomi.i18n.verse_work_next_update
+import tachiyomi.i18n.verse_work_no_chapters
+import tachiyomi.i18n.verse_work_open_source_page
+import tachiyomi.i18n.verse_work_read_from_start
+import tachiyomi.i18n.verse_work_scanlator_hidden_chapters
+import tachiyomi.i18n.verse_work_source
+import tachiyomi.i18n.verse_work_source_settings
+import tachiyomi.i18n.verse_work_start_reading
+import tachiyomi.i18n.verse_work_tracking
+import tachiyomi.i18n.verse_work_update_interval_plain
 import tachiyomi.presentation.core.components.TwoPanelBox
 import tachiyomi.presentation.core.components.VerticalFastScroller
 import tachiyomi.presentation.core.components.material.ExtendedFloatingActionButton
@@ -490,15 +520,21 @@ private fun rememberMangaPrimary(
 
     val label = when {
         rawEmpty -> stringResource(MR.strings.verse_work_find_other_sources)
+
         filteredEmpty -> stringResource(MR.strings.verse_work_clear_filters)
+
         nextUnread != null && !hasReadAny && nextUnread.id == firstChapter?.id ->
             stringResource(MR.strings.verse_work_start_reading)
+
         nextUnread != null && nextUnread.isRecognizedNumber -> stringResource(
             MR.strings.verse_work_continue_reading,
             formatChapterNumber(nextUnread.chapterNumber),
         )
+
         nextUnread != null && hasReadAny -> stringResource(MR.strings.verse_work_continue_reading_plain)
+
         nextUnread != null -> stringResource(MR.strings.verse_work_start_reading)
+
         else -> stringResource(MR.strings.verse_work_read_from_start)
     }
     val icon = when {
@@ -1327,6 +1363,7 @@ private fun LazyListScope.sharedChapterItems(
             is ChapterList.MissingCount -> {
                 MissingItemCountListItem(count = item.count)
             }
+
             is ChapterList.Item -> {
                 MangaChapterListItem(
                     title = item.chapter.name.ifBlank {

@@ -15,6 +15,7 @@ import eu.kanade.tachiyomi.ui.entries.anime.AnimeSeasonItem
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.entries.anime.model.AnimeCover
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.display_mode_season
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
@@ -68,6 +69,7 @@ fun AnimeSeasonListItem(
                 },
             )
         }
+
         SeasonDisplayMode.CompactGrid, SeasonDisplayMode.CoverOnlyGrid -> {
             EntryCompactGridItem(
                 title = title.takeIf { anime.seasonDisplayGridMode is SeasonDisplayMode.CompactGrid },
@@ -97,6 +99,7 @@ fun AnimeSeasonListItem(
                 },
             )
         }
+
         SeasonDisplayMode.List -> {
             EntryListItem(
                 title = title,

@@ -43,7 +43,27 @@ import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_display
+import tachiyomi.i18n.action_filter
+import tachiyomi.i18n.action_filter_bookmarked
+import tachiyomi.i18n.action_filter_unread
+import tachiyomi.i18n.action_ok
+import tachiyomi.i18n.action_reset
+import tachiyomi.i18n.action_sort
+import tachiyomi.i18n.action_sort_alpha
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.also_set_chapter_settings_for_library
+import tachiyomi.i18n.chapter_settings
+import tachiyomi.i18n.confirm_set_chapter_settings
+import tachiyomi.i18n.label_downloaded
+import tachiyomi.i18n.scanlator
+import tachiyomi.i18n.set_chapter_settings_as_default
+import tachiyomi.i18n.show_chapter_number
+import tachiyomi.i18n.show_title
+import tachiyomi.i18n.sort_by_number
+import tachiyomi.i18n.sort_by_source
+import tachiyomi.i18n.sort_by_upload_date
 import tachiyomi.presentation.core.components.LabeledCheckbox
 import tachiyomi.presentation.core.components.RadioItem
 import tachiyomi.presentation.core.components.SortItem
@@ -119,6 +139,7 @@ fun ChapterSettingsDialog(
                         onScanlatorFilterClicked = onScanlatorFilterClicked,
                     )
                 }
+
                 1 -> {
                     SortPage(
                         sortingMode = manga?.sorting ?: 0,
@@ -126,6 +147,7 @@ fun ChapterSettingsDialog(
                         onItemSelected = onSortModeChanged,
                     )
                 }
+
                 2 -> {
                     DisplayPage(
                         displayMode = manga?.displayMode ?: 0,

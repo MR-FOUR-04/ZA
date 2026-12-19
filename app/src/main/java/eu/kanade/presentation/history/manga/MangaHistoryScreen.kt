@@ -16,6 +16,8 @@ import eu.kanade.presentation.util.animateItemFastScroll
 import eu.kanade.tachiyomi.ui.history.manga.MangaHistoryScreenModel
 import tachiyomi.domain.history.manga.model.MangaHistoryWithRelations
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.information_no_recent_manga
+import tachiyomi.i18n.no_results_found
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
 import tachiyomi.presentation.core.components.ListGroupHeader
 import tachiyomi.presentation.core.components.material.Scaffold
@@ -92,6 +94,7 @@ private fun MangaHistoryScreenContent(
                         text = relativeDateText(item.date),
                     )
                 }
+
                 is MangaHistoryUiModel.Item -> {
                     val value = item.item
                     MangaHistoryItem(

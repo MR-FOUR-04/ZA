@@ -34,7 +34,29 @@ import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_display
+import tachiyomi.i18n.action_filter
+import tachiyomi.i18n.action_filter_bookmarked
+import tachiyomi.i18n.action_ok
+import tachiyomi.i18n.action_sort
+import tachiyomi.i18n.action_sort_alpha
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.action_filter_fillermarked
+import tachiyomi.i18n.aniyomi.action_filter_unseen
+import tachiyomi.i18n.aniyomi.also_set_episode_settings_for_library
+import tachiyomi.i18n.aniyomi.episode_settings
+import tachiyomi.i18n.aniyomi.season_settings
+import tachiyomi.i18n.aniyomi.show_episode_number
+import tachiyomi.i18n.aniyomi.show_episode_previews
+import tachiyomi.i18n.aniyomi.show_episode_summaries
+import tachiyomi.i18n.aniyomi.sort_by_episode_number
+import tachiyomi.i18n.confirm_set_chapter_settings
+import tachiyomi.i18n.label_downloaded
+import tachiyomi.i18n.set_chapter_settings_as_default
+import tachiyomi.i18n.show_title
+import tachiyomi.i18n.sort_by_source
+import tachiyomi.i18n.sort_by_upload_date
 import tachiyomi.presentation.core.components.CheckboxItem
 import tachiyomi.presentation.core.components.LabeledCheckbox
 import tachiyomi.presentation.core.components.RadioItem
@@ -103,6 +125,7 @@ fun EpisodeSettingsDialog(
                         onFillermarkedFilterChanged = onFillermarkedFilterChanged,
                     )
                 }
+
                 1 -> {
                     SortPage(
                         sortingMode = anime?.sorting ?: 0,
@@ -110,6 +133,7 @@ fun EpisodeSettingsDialog(
                         onItemSelected = onSortModeChanged,
                     )
                 }
+
                 2 -> {
                     DisplayPage(
                         displayMode = anime?.displayMode ?: 0,

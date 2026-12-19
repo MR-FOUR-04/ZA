@@ -68,7 +68,23 @@ import eu.kanade.tachiyomi.data.download.anime.model.AnimeDownload
 import me.saket.swipe.SwipeableActionsBox
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_bookmark
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_delete
+import tachiyomi.i18n.action_download
+import tachiyomi.i18n.action_filter_bookmarked
+import tachiyomi.i18n.action_remove_bookmark
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.action_fillermark_episode
+import tachiyomi.i18n.aniyomi.action_mark_as_seen
+import tachiyomi.i18n.aniyomi.action_mark_as_unseen
+import tachiyomi.i18n.aniyomi.action_remove_fillermark_episode
+import tachiyomi.i18n.aniyomi.filler
+import tachiyomi.i18n.unread
+import tachiyomi.i18n.verse_work_next
+import tachiyomi.i18n.verse_work_read_less
+import tachiyomi.i18n.verse_work_read_more
+import tachiyomi.i18n.verse_work_watched_state
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 import tachiyomi.presentation.core.util.selectedBackground
@@ -388,6 +404,7 @@ private fun getSwipeAction(
             isUndo = seen,
             onSwipe = onSwipe,
         )
+
         LibraryPreferences.EpisodeSwipeAction.ToggleBookmark -> swipeAction(
             icon = if (!bookmark) Icons.Outlined.BookmarkAdd else Icons.Outlined.BookmarkRemove,
             contentDescription = stringResource(
@@ -397,6 +414,7 @@ private fun getSwipeAction(
             isUndo = bookmark,
             onSwipe = onSwipe,
         )
+
         LibraryPreferences.EpisodeSwipeAction.ToggleFillermark -> swipeAction(
             icon = if (!fillermark) Icons.Outlined.NewLabel else Icons.AutoMirrored.Outlined.LabelOff,
             contentDescription = stringResource(
@@ -410,6 +428,7 @@ private fun getSwipeAction(
             isUndo = fillermark,
             onSwipe = onSwipe,
         )
+
         LibraryPreferences.EpisodeSwipeAction.Download -> swipeAction(
             icon = when (downloadState) {
                 AnimeDownload.State.NOT_DOWNLOADED, AnimeDownload.State.ERROR -> Icons.Outlined.Download
@@ -426,6 +445,7 @@ private fun getSwipeAction(
             background = background,
             onSwipe = onSwipe,
         )
+
         LibraryPreferences.EpisodeSwipeAction.Disabled -> null
     }
 }

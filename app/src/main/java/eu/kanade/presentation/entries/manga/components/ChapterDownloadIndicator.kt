@@ -35,7 +35,14 @@ import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_delete
+import tachiyomi.i18n.action_start_downloading_now
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.download_error
+import tachiyomi.i18n.manga_download
+import tachiyomi.i18n.verse_work_downloaded
+import tachiyomi.i18n.verse_work_downloading
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 
@@ -60,6 +67,7 @@ fun ChapterDownloadIndicator(
             modifier = modifier,
             onClick = onClick,
         )
+
         MangaDownload.State.QUEUE, MangaDownload.State.DOWNLOADING -> DownloadingIndicator(
             enabled = enabled,
             modifier = modifier,
@@ -67,11 +75,13 @@ fun ChapterDownloadIndicator(
             downloadProgressProvider = downloadProgressProvider,
             onClick = onClick,
         )
+
         MangaDownload.State.DOWNLOADED -> DownloadedIndicator(
             enabled = enabled,
             modifier = modifier,
             onClick = onClick,
         )
+
         MangaDownload.State.ERROR -> ErrorIndicator(
             enabled = enabled,
             modifier = modifier,

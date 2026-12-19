@@ -32,6 +32,14 @@ import androidx.compose.ui.window.DialogProperties
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_ok
+import tachiyomi.i18n.no_scanlators_found
+import tachiyomi.i18n.verse_work_scanlator_hidden
+import tachiyomi.i18n.verse_work_scanlator_hide_all
+import tachiyomi.i18n.verse_work_scanlator_show_all
+import tachiyomi.i18n.verse_work_scanlator_shown
+import tachiyomi.i18n.verse_work_scanlators_title
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable

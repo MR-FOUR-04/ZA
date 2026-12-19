@@ -26,7 +26,41 @@ import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_display
+import tachiyomi.i18n.action_display_comfortable_grid
+import tachiyomi.i18n.action_display_cover_only_grid
+import tachiyomi.i18n.action_display_grid
+import tachiyomi.i18n.action_display_language_badge
+import tachiyomi.i18n.action_display_list
+import tachiyomi.i18n.action_display_local_badge
+import tachiyomi.i18n.action_display_mode
+import tachiyomi.i18n.action_filter
+import tachiyomi.i18n.action_filter_bookmarked
+import tachiyomi.i18n.action_sort
+import tachiyomi.i18n.action_sort_alpha
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.action_display_download_badge_anime
+import tachiyomi.i18n.aniyomi.action_display_show_continue_watching_button
+import tachiyomi.i18n.aniyomi.action_display_unseen_badge
+import tachiyomi.i18n.aniyomi.action_filter_fillermarked
+import tachiyomi.i18n.aniyomi.action_filter_unseen
+import tachiyomi.i18n.aniyomi.action_sort_episode_fetch_date
+import tachiyomi.i18n.aniyomi.action_sort_last_seen
+import tachiyomi.i18n.aniyomi.action_sort_unseen_count
+import tachiyomi.i18n.aniyomi.pref_library_rows
+import tachiyomi.i18n.aniyomi.show_season_number
+import tachiyomi.i18n.aniyomi.sort_by_season_number
+import tachiyomi.i18n.completed
+import tachiyomi.i18n.label_auto
+import tachiyomi.i18n.label_downloaded
+import tachiyomi.i18n.label_started
+import tachiyomi.i18n.pref_library_columns
+import tachiyomi.i18n.set_chapter_settings_as_default
+import tachiyomi.i18n.show_title
+import tachiyomi.i18n.sort_by_source
+import tachiyomi.i18n.sort_by_upload_date
+import tachiyomi.i18n.verse_work_show_badges
+import tachiyomi.i18n.verse_work_show_titles
 import tachiyomi.presentation.core.components.HeadingItem
 import tachiyomi.presentation.core.components.LabeledCheckbox
 import tachiyomi.presentation.core.components.RadioItem
@@ -118,6 +152,7 @@ fun SeasonSettingsDialog(
                         onFillermarkedFilterChanged = onFillermarkedFilterChanged,
                     )
                 }
+
                 1 -> {
                     SeasonSortPage(
                         sortingMode = anime?.seasonSorting ?: 0,
@@ -125,6 +160,7 @@ fun SeasonSettingsDialog(
                         onItemSelected = onSortModeChanged,
                     )
                 }
+
                 2 -> {
                     SeasonDisplayPage(
                         displayGridMode = anime?.seasonDisplayGridMode ?: SeasonDisplayMode.CompactGrid,

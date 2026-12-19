@@ -35,7 +35,25 @@ import eu.kanade.tachiyomi.animesource.model.FetchType
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_download
+import tachiyomi.i18n.action_filter
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.anime_num_episodes
+import tachiyomi.i18n.aniyomi.anime_num_seasons
+import tachiyomi.i18n.aniyomi.episodes
+import tachiyomi.i18n.chapters
+import tachiyomi.i18n.manga_num_chapters
+import tachiyomi.i18n.verse_work_missing_items
+import tachiyomi.i18n.verse_work_select_hint
+import tachiyomi.i18n.verse_work_showing_of
+import tachiyomi.i18n.verse_work_sort_alpha
+import tachiyomi.i18n.verse_work_sort_az
+import tachiyomi.i18n.verse_work_sort_date
+import tachiyomi.i18n.verse_work_sort_newest
+import tachiyomi.i18n.verse_work_sort_number
+import tachiyomi.i18n.verse_work_sort_oldest
+import tachiyomi.i18n.verse_work_sort_source
+import tachiyomi.i18n.verse_work_sort_za
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -189,12 +207,14 @@ fun entrySortLabel(
             Anime.SEASON_SORT_ALPHABET -> MR.strings.verse_work_sort_alpha
             else -> MR.strings.verse_work_sort_source
         }
+
         isManga -> when (sorting) {
             Manga.CHAPTER_SORTING_NUMBER -> MR.strings.verse_work_sort_number
             Manga.CHAPTER_SORTING_UPLOAD_DATE -> MR.strings.verse_work_sort_date
             Manga.CHAPTER_SORTING_ALPHABET -> MR.strings.verse_work_sort_alpha
             else -> MR.strings.verse_work_sort_source
         }
+
         else -> when (sorting) {
             Anime.EPISODE_SORTING_NUMBER -> MR.strings.verse_work_sort_number
             Anime.EPISODE_SORTING_UPLOAD_DATE -> MR.strings.verse_work_sort_date

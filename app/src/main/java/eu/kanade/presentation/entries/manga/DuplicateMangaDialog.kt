@@ -24,7 +24,13 @@ import eu.kanade.presentation.components.TabbedDialogPaddings
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
 import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_add_anyway
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_migrate_duplicate
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.action_show_manga
+import tachiyomi.i18n.are_you_sure
+import tachiyomi.i18n.confirm_add_duplicate_manga
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable

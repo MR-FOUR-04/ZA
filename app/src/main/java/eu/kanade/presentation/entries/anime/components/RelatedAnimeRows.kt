@@ -166,6 +166,7 @@ private fun RelatedAnimeItem(
                 onLongClick = onLongClick,
             )
         }
+
         LibraryDisplayMode.CompactGrid -> {
             EntryCompactGridItem(
                 title = anime.title,
@@ -176,6 +177,7 @@ private fun RelatedAnimeItem(
                 onLongClick = onLongClick,
             )
         }
+
         LibraryDisplayMode.CoverOnlyGrid -> {
             EntryCompactGridItem(
                 coverData = anime.asAnimeCover(),

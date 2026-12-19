@@ -23,7 +23,14 @@ import dev.icerock.moko.resources.StringResource
 import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_ok
+import tachiyomi.i18n.action_remove
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.anime_from_library
+import tachiyomi.i18n.aniyomi.downloaded_episodes
+import tachiyomi.i18n.aniyomi.manga_from_library
+import tachiyomi.i18n.downloaded_chapters
 import tachiyomi.presentation.core.components.LabeledCheckbox
 import tachiyomi.presentation.core.i18n.stringResource
 

@@ -131,7 +131,44 @@ import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.domain.work.model.TitleNormalizer
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_edit_categories
+import tachiyomi.i18n.action_resume
+import tachiyomi.i18n.action_share
+import tachiyomi.i18n.action_start
+import tachiyomi.i18n.action_webview_refresh
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.anime_num_episodes
+import tachiyomi.i18n.aniyomi.anime_num_seasons
+import tachiyomi.i18n.aniyomi.display_mode_episode
+import tachiyomi.i18n.aniyomi.episode_progress
+import tachiyomi.i18n.aniyomi.pref_category_intro_skip
+import tachiyomi.i18n.artist
+import tachiyomi.i18n.author
+import tachiyomi.i18n.status
+import tachiyomi.i18n.title
+import tachiyomi.i18n.verse_work_airing_in
+import tachiyomi.i18n.verse_work_clear_filters
+import tachiyomi.i18n.verse_work_continue_season
+import tachiyomi.i18n.verse_work_continue_watching
+import tachiyomi.i18n.verse_work_continue_watching_plain
+import tachiyomi.i18n.verse_work_copy_link
+import tachiyomi.i18n.verse_work_episode_fallback
+import tachiyomi.i18n.verse_work_filtered_empty_episodes
+import tachiyomi.i18n.verse_work_filtered_empty_seasons
+import tachiyomi.i18n.verse_work_find_other_sources
+import tachiyomi.i18n.verse_work_migrate_plain
+import tachiyomi.i18n.verse_work_next_update
+import tachiyomi.i18n.verse_work_no_episodes
+import tachiyomi.i18n.verse_work_no_seasons
+import tachiyomi.i18n.verse_work_open_season
+import tachiyomi.i18n.verse_work_open_source_page
+import tachiyomi.i18n.verse_work_related_on_source
+import tachiyomi.i18n.verse_work_source
+import tachiyomi.i18n.verse_work_source_settings
+import tachiyomi.i18n.verse_work_start_watching
+import tachiyomi.i18n.verse_work_tracking
+import tachiyomi.i18n.verse_work_update_interval_plain
+import tachiyomi.i18n.verse_work_watch_from_start
 import tachiyomi.presentation.core.components.FastScrollLazyVerticalGrid
 import tachiyomi.presentation.core.components.TwoPanelBox
 import tachiyomi.presentation.core.components.material.ExtendedFloatingActionButton
@@ -423,6 +460,7 @@ private fun AnimeWorkHeader(
                         count = totalCount,
                         totalCount,
                     )
+
                     FetchType.Episodes -> pluralStringResource(
                         AYMR.plurals.anime_num_episodes,
                         count = totalCount,
@@ -573,16 +611,22 @@ private fun rememberAnimePrimary(
             val filteredEmpty = !rawEmpty && state.processedEpisodes.isEmpty()
             val label = when {
                 rawEmpty -> stringResource(MR.strings.verse_work_find_other_sources)
+
                 filteredEmpty -> stringResource(MR.strings.verse_work_clear_filters)
+
                 nextUnseen != null && !hasSeenAny && nextUnseen.id == firstEpisode?.id ->
                     stringResource(MR.strings.verse_work_start_watching)
+
                 nextUnseen != null && nextUnseen.isRecognizedNumber -> stringResource(
                     MR.strings.verse_work_continue_watching,
                     formatEpisodeNumber(nextUnseen.episodeNumber),
                 )
+
                 nextUnseen != null && hasSeenAny ->
                     stringResource(MR.strings.verse_work_continue_watching_plain)
+
                 nextUnseen != null -> stringResource(MR.strings.verse_work_start_watching)
+
                 else -> stringResource(MR.strings.verse_work_watch_from_start)
             }
             val icon = when {
@@ -601,31 +645,40 @@ private fun rememberAnimePrimary(
             }
             AnimePrimary(label = label, icon = icon, onClick = onClick)
         }
+
         FetchType.Seasons -> {
             val rawEmpty = state.seasons.isEmpty()
             val filteredEmpty = !rawEmpty && seasons.isEmpty()
             val label = when {
                 rawEmpty -> stringResource(MR.strings.verse_work_find_other_sources)
+
                 filteredEmpty -> stringResource(MR.strings.verse_work_clear_filters)
+
                 continueSeason != null && continueSeason.seasonAnime.anime.seasonNumber > 0 ->
                     stringResource(
                         MR.strings.verse_work_continue_season,
                         formatEpisodeNumber(continueSeason.seasonAnime.anime.seasonNumber),
                     )
+
                 continueSeason != null ->
                     stringResource(MR.strings.verse_work_continue_watching_plain)
+
                 nextSeason != null && nextSeason.seasonAnime.anime.seasonNumber > 0 ->
                     stringResource(
                         MR.strings.verse_work_open_season,
                         formatEpisodeNumber(nextSeason.seasonAnime.anime.seasonNumber),
                     )
+
                 nextSeason != null -> stringResource(MR.strings.verse_work_start_watching)
+
                 firstSeason != null && firstSeason.seasonAnime.anime.seasonNumber > 0 ->
                     stringResource(
                         MR.strings.verse_work_open_season,
                         formatEpisodeNumber(firstSeason.seasonAnime.anime.seasonNumber),
                     )
+
                 firstSeason != null -> stringResource(MR.strings.verse_work_start_watching)
+
                 else -> stringResource(MR.strings.verse_work_watch_from_start)
             }
             val icon = when {
@@ -636,13 +689,18 @@ private fun rememberAnimePrimary(
             val onClick: () -> Unit = {
                 when {
                     rawEmpty -> onFindInOtherSources()
+
                     filteredEmpty -> onClearFilters()
+
                     continueSeason != null -> {
                         onClickContinueWatching?.invoke(continueSeason.seasonAnime)
                             ?: onSeasonClicked(continueSeason.seasonAnime)
                     }
+
                     nextSeason != null -> onSeasonClicked(nextSeason.seasonAnime)
+
                     firstSeason != null -> onSeasonClicked(firstSeason.seasonAnime)
+
                     else -> onRefresh()
                 }
             }
@@ -1038,6 +1096,7 @@ private fun AnimeScreenSmallImpl(
                                     state.seasons
                                         .map { it.seasonAnime.anime.seasonNumber }
                                         .missingEntriesCount()
+
                                 FetchType.Episodes ->
                                     state.episodes
                                         .map { it.episode.episodeNumber }
@@ -1065,6 +1124,7 @@ private fun AnimeScreenSmallImpl(
                                     isManga = false,
                                     isSeasons = true,
                                 )
+
                                 FetchType.Episodes -> entrySortLabel(
                                     sorting = state.anime.sorting,
                                     descending = state.anime.sortDescending(),
@@ -1584,6 +1644,7 @@ fun AnimeScreenLargeImpl(
                                             state.seasons
                                                 .map { it.seasonAnime.anime.seasonNumber }
                                                 .missingEntriesCount()
+
                                         FetchType.Episodes ->
                                             state.episodes
                                                 .map { it.episode.episodeNumber }
@@ -1611,6 +1672,7 @@ fun AnimeScreenLargeImpl(
                                             isManga = false,
                                             isSeasons = true,
                                         )
+
                                         FetchType.Episodes -> entrySortLabel(
                                             sorting = state.anime.sorting,
                                             descending = state.anime.sortDescending(),
@@ -1846,6 +1908,7 @@ private fun LazyGridScope.sharedEpisodeItems(
                     modifier = itemModifier,
                 )
             }
+
             is EpisodeList.Item -> {
                 AnimeEpisodeListItem(
                     title = episodeItem.episode.name.ifBlank {
