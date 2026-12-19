@@ -134,86 +134,6 @@ class HomeScreenModel(
         return isEntryVisible(entry, currentEntryVisibility())
     }
 
-    init {
-        screenModelScope.launchIO {
-            combine(
-                getLibraryManga.subscribe(),
-                getLibraryAnime.subscribe(),
-            ) { libraryManga, libraryAnime ->
-                val entries = libraryManga.map {
-                    UnifiedLibraryLogic.mangaEntry(it)
-                } +
-                    libraryAnime.map { UnifiedLibraryLogic.animeEntry(it) }
-                entries
-            }.collect { entries ->
-                rawLibraryEntries = entries
-                // A library emission is also the manual-match
-                // signal: confirming a match on an entry page
-                // writes the stored AniList id, which emits
-                // here even when the id value is unchanged.
-                // Popular stamps keyed to the old proof must
-                // re-resolve on the same emission.
-                applyLibraryRows(retryPopular = true)
-            }
-        }
-
-        // Lowering the content tier must hide adult discovery
-        // immediately, not at the next manual refresh: re-filter
-        // every retained row (trending, popular, library rows,
-        // Because seeds) whenever the tier changes. Raising the
-        // tier restores rows the same way, refetching popular
-        // rows when trending is empty at the new tier.
-        screenModelScope.launchIO {
-            sourcePreferences.mangaContentTierChanges().collect {
-                refilterRowsForVisibilityChange()
-            }
-        }
-
-        // An extension update can flip a source's content
-        // warning and an uninstall removes its warning entirely;
-        // both change which Home rows are visible without any
-        // tier or library emission. Collect the installed-
-        // extension flows (as Discover does) and re-run the same
-        // re-filter on emission, so entries from a source that
-        // just turned NSFW leave Continue, New, and the Because
-        // seed titles at once instead of lingering until the
-        // next refresh. Manager initialization is collected
-        // too: until it completes a missing warning fails
-        // closed, and the flip to ready re-derives rows under
-        // the unknown-provenance rule Library applies.
-        screenModelScope.launchIO {
-            combine(
-                mangaExtensionManager.installedExtensionsFlow,
-                animeExtensionManager.installedExtensionsFlow,
-                mangaExtensionManager.isInitialized,
-                animeExtensionManager.isInitialized,
-            ) { mangaExtensions, animeExtensions, mangaReady, animeReady ->
-                ExtensionVisibility(
-                    warnings = mangaExtensions
-                        .flatMap { extension ->
-                            extension.sources.map { it.id to extension.contentWarning }
-                        }
-                        .toMap(),
-                    animeWarnings = animeExtensions
-                        .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
-                        .toMap(),
-                    mangaReady = mangaReady,
-                    animeReady = animeReady,
-                )
-            }.collect { visibility ->
-                // The flows also emit for changes that do not
-                // move any warning (installs of unrelated
-                // extensions, trust flips); only a changed
-                // visibility snapshot can change Home's rows.
-                if (visibility == lastExtensionVisibility) return@collect
-                lastExtensionVisibility = visibility
-                refilterRowsForVisibilityChange()
-            }
-        }
-
-        refresh()
-    }
-
     // Unfiltered provider rows, retained so a tier change can
     // re-filter without a network round trip. Volatile: the
     // library, tier, and refresh collectors run on parallel IO
@@ -321,6 +241,113 @@ class HomeScreenModel(
     // gates passive retries, the key's presence reports the
     // failure.
     private val adultFailureCooldownUntilMs = mutableMapOf<String, Long>()
+
+    // generation. Identity is entry key plus identity
+    // fingerprint per seed (see [becauseSeedIdentity]): a seed
+    // re-identified in-session (manual match to a different
+    // work, title edit, stored id landing) is a new seed set
+    // that refetches and relabels instead of serving the old
+    // work's picks under the old title. Only touched under
+    // [becauseMutex], which guards just the claim/publish
+    // bookkeeping: the network fetch runs outside the lock, so
+    // a slow fetch never blocks a tier-change refilter from
+    // claiming fresh seeds. A fetch that fails (a null
+    // recommendations result: offline, cooldown, transport)
+    // records its seed identity and a retry cooldown instead
+    // of marking it loaded, so library emissions do not hammer
+    // a failing endpoint while connectivity recovery and
+    // pull-refresh retry at once. A forced retry arriving
+    // during an in-flight fetch is recorded in
+    // [becausePendingForceRetry] and requeues immediately when
+    // that fetch publishes a failure, so one pull after
+    // reconnecting recovers the rows.
+    private var becauseSeedIdentityLoaded: List<String> = emptyList()
+    private var becauseInFlightIdentity: List<String>? = null
+    private var becauseFailedSeedIdentity: List<String>? = null
+    private var becausePendingForceRetry: Boolean = false
+    private var becauseRetryCooldownUntilMs: Long = 0L
+    private var becauseGeneration: Int = 0
+    private val becauseMutex = Mutex()
+
+    init {
+        screenModelScope.launchIO {
+            combine(
+                getLibraryManga.subscribe(),
+                getLibraryAnime.subscribe(),
+            ) { libraryManga, libraryAnime ->
+                val entries = libraryManga.map {
+                    UnifiedLibraryLogic.mangaEntry(it)
+                } +
+                    libraryAnime.map { UnifiedLibraryLogic.animeEntry(it) }
+                entries
+            }.collect { entries ->
+                rawLibraryEntries = entries
+                // A library emission is also the manual-match
+                // signal: confirming a match on an entry page
+                // writes the stored AniList id, which emits
+                // here even when the id value is unchanged.
+                // Popular stamps keyed to the old proof must
+                // re-resolve on the same emission.
+                applyLibraryRows(retryPopular = true)
+            }
+        }
+
+        // Lowering the content tier must hide adult discovery
+        // immediately, not at the next manual refresh: re-filter
+        // every retained row (trending, popular, library rows,
+        // Because seeds) whenever the tier changes. Raising the
+        // tier restores rows the same way, refetching popular
+        // rows when trending is empty at the new tier.
+        screenModelScope.launchIO {
+            sourcePreferences.mangaContentTierChanges().collect {
+                refilterRowsForVisibilityChange()
+            }
+        }
+
+        // An extension update can flip a source's content
+        // warning and an uninstall removes its warning entirely;
+        // both change which Home rows are visible without any
+        // tier or library emission. Collect the installed-
+        // extension flows (as Discover does) and re-run the same
+        // re-filter on emission, so entries from a source that
+        // just turned NSFW leave Continue, New, and the Because
+        // seed titles at once instead of lingering until the
+        // next refresh. Manager initialization is collected
+        // too: until it completes a missing warning fails
+        // closed, and the flip to ready re-derives rows under
+        // the unknown-provenance rule Library applies.
+        screenModelScope.launchIO {
+            combine(
+                mangaExtensionManager.installedExtensionsFlow,
+                animeExtensionManager.installedExtensionsFlow,
+                mangaExtensionManager.isInitialized,
+                animeExtensionManager.isInitialized,
+            ) { mangaExtensions, animeExtensions, mangaReady, animeReady ->
+                ExtensionVisibility(
+                    warnings = mangaExtensions
+                        .flatMap { extension ->
+                            extension.sources.map { it.id to extension.contentWarning }
+                        }
+                        .toMap(),
+                    animeWarnings = animeExtensions
+                        .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
+                        .toMap(),
+                    mangaReady = mangaReady,
+                    animeReady = animeReady,
+                )
+            }.collect { visibility ->
+                // The flows also emit for changes that do not
+                // move any warning (installs of unrelated
+                // extensions, trust flips); only a changed
+                // visibility snapshot can change Home's rows.
+                if (visibility == lastExtensionVisibility) return@collect
+                lastExtensionVisibility = visibility
+                refilterRowsForVisibilityChange()
+            }
+        }
+
+        refresh()
+    }
 
     /**
      * Side-safe cooldown/marker key: entry key (which names
@@ -1600,32 +1627,6 @@ class HomeScreenModel(
 
     // Seed identity the Because rows were last built from, the
     // identity a fetch is currently running for, and the claim
-    // generation. Identity is entry key plus identity
-    // fingerprint per seed (see [becauseSeedIdentity]): a seed
-    // re-identified in-session (manual match to a different
-    // work, title edit, stored id landing) is a new seed set
-    // that refetches and relabels instead of serving the old
-    // work's picks under the old title. Only touched under
-    // [becauseMutex], which guards just the claim/publish
-    // bookkeeping: the network fetch runs outside the lock, so
-    // a slow fetch never blocks a tier-change refilter from
-    // claiming fresh seeds. A fetch that fails (a null
-    // recommendations result: offline, cooldown, transport)
-    // records its seed identity and a retry cooldown instead
-    // of marking it loaded, so library emissions do not hammer
-    // a failing endpoint while connectivity recovery and
-    // pull-refresh retry at once. A forced retry arriving
-    // during an in-flight fetch is recorded in
-    // [becausePendingForceRetry] and requeues immediately when
-    // that fetch publishes a failure, so one pull after
-    // reconnecting recovers the rows.
-    private var becauseSeedIdentityLoaded: List<String> = emptyList()
-    private var becauseInFlightIdentity: List<String>? = null
-    private var becauseFailedSeedIdentity: List<String>? = null
-    private var becausePendingForceRetry: Boolean = false
-    private var becauseRetryCooldownUntilMs: Long = 0L
-    private var becauseGeneration: Int = 0
-    private val becauseMutex = Mutex()
 
     /** Because seed identity: entry key plus identity fingerprint per seed. */
     private fun becauseSeedIdentity(seeds: List<UnifiedLibraryLogic.Entry>): List<String> {
