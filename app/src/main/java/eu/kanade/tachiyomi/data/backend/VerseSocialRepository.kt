@@ -612,7 +612,8 @@ class VerseSocialRepository(
         val sequenceAtRead = currentRatingSequence(title, isAnime, anilistId)
         val accountAtRead = authManager.currentUser?.id
         val mine = localStore.myRating(workKey)
-        if (accountAtRead != null && ratingFetchClean(guardAtRead, title, isAnime, anilistId) &&
+        if (accountAtRead != null &&
+            ratingFetchClean(guardAtRead, title, isAnime, anilistId) &&
             currentRatingSequence(title, isAnime, anilistId) == sequenceAtRead &&
             authManager.currentUser?.id == accountAtRead
         ) {

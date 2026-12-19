@@ -259,14 +259,16 @@ object PlayerSettingsGesturesScreen : SearchableSettings {
             dismissButton = {
                 TextButton(
                     colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                    onClick = onDismissRequest) {
+                    onClick = onDismissRequest,
+                ) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
             },
             confirmButton = {
                 TextButton(
                     colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                    onClick = { onValueChanged(newLength) }) {
+                    onClick = { onValueChanged(newLength) },
+                ) {
                     Text(text = stringResource(MR.strings.action_ok))
                 }
             },

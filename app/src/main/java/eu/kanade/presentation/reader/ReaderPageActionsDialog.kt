@@ -100,14 +100,16 @@ private fun SetCoverDialog(
         confirmButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onConfirm) {
+                onClick = onConfirm,
+            ) {
                 Text(stringResource(MR.strings.action_ok))
             }
         },
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismiss) {
+                onClick = onDismiss,
+            ) {
                 Text(stringResource(MR.strings.action_cancel))
             }
         },

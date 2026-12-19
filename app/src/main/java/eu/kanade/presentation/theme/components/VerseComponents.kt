@@ -368,6 +368,7 @@ private fun sectionHeaderPlan(
     fun fits(text: String, style: TextStyle, widthPx: Int): Boolean {
         return sectionTextFits(measurer, density, layoutDirection, text, style, widthPx, 2)
     }
+
     // The subtitle renders under the title inside the same
     // column; more than two lines there stacks the header,
     // where the subtitle wraps unbounded at full width.
@@ -422,13 +423,14 @@ private fun sectionTextFits(
     if (layout.lineCount > maxLines) return false
     return text.split(SECTION_SEGMENT_REGEX).all { segment ->
         val word = segment.trimEnd()
-        word.isEmpty() || measurer.measure(
-            text = AnnotatedString(word),
-            style = style,
-            softWrap = false,
-            layoutDirection = layoutDirection,
-            density = density,
-        ).size.width <= maxWidthPx
+        word.isEmpty() ||
+            measurer.measure(
+                text = AnnotatedString(word),
+                style = style,
+                softWrap = false,
+                layoutDirection = layoutDirection,
+                density = density,
+            ).size.width <= maxWidthPx
     }
 }
 

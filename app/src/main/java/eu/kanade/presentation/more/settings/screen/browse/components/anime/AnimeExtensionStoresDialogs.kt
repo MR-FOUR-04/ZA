@@ -92,7 +92,8 @@ fun AnimeExtensionStoreCreateDialog(
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -124,16 +125,18 @@ fun AnimeExtensionStoreDeleteDialog(
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
-                onDelete()
-                onDismissRequest()
-            }) {
+                    onDelete()
+                    onDismissRequest()
+                },
+            ) {
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -182,7 +185,9 @@ fun AnimeExtensionStoreConfirmDialog(
         confirmButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onCreate, enabled = !storeAlreadyExists && !processing) {
+                onClick = onCreate,
+                enabled = !storeAlreadyExists && !processing,
+            ) {
                 Text(
                     text = stringResource(
                         resource = if (processing) {
@@ -197,7 +202,8 @@ fun AnimeExtensionStoreConfirmDialog(
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },

@@ -686,13 +686,14 @@ private fun workLabelFits(
     if (layout.lineCount > maxLines) return false
     return text.split(WORK_SEGMENT_REGEX).all { segment ->
         val word = segment.trimEnd()
-        word.isEmpty() || measurer.measure(
-            text = AnnotatedString(word),
-            style = style,
-            softWrap = false,
-            layoutDirection = layoutDirection,
-            density = density,
-        ).size.width <= maxWidthPx
+        word.isEmpty() ||
+            measurer.measure(
+                text = AnnotatedString(word),
+                style = style,
+                softWrap = false,
+                layoutDirection = layoutDirection,
+                density = density,
+            ).size.width <= maxWidthPx
     }
 }
 
@@ -1385,8 +1386,11 @@ fun isArabicScriptText(text: String): Boolean {
         if (!char.isLetter()) continue
         letters++
         val code = char.code
-        if (code in 0x0600..0x06FF || code in 0x0750..0x077F || code in 0x08A0..0x08FF ||
-            code in 0xFB50..0xFDFF || code in 0xFE70..0xFEFF
+        if (code in 0x0600..0x06FF ||
+            code in 0x0750..0x077F ||
+            code in 0x08A0..0x08FF ||
+            code in 0xFB50..0xFDFF ||
+            code in 0xFE70..0xFEFF
         ) {
             arabic++
         }

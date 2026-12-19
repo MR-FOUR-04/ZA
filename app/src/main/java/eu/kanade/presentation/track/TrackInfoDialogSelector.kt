@@ -179,19 +179,22 @@ fun TrackDateSelector(
                     if (onRemove != null) {
                         TextButton(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = onRemove) {
+                            onClick = onRemove,
+                        ) {
                             Text(text = stringResource(MR.strings.action_remove))
                         }
                         Spacer(modifier = Modifier.weight(1f))
                     }
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = onDismissRequest) {
+                        onClick = onDismissRequest,
+                    ) {
                         Text(text = stringResource(MR.strings.action_cancel))
                     }
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = { onConfirm(pickerState.selectedDateMillis!!) }) {
+                        onClick = { onConfirm(pickerState.selectedDateMillis!!) },
+                    ) {
                         Text(text = stringResource(MR.strings.action_ok))
                     }
                 }
@@ -231,12 +234,14 @@ fun BaseSelector(
                 }
                 TextButton(
                     colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                    onClick = onDismissRequest) {
+                    onClick = onDismissRequest,
+                ) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
                 TextButton(
                     colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                    onClick = onConfirm) {
+                    onClick = onConfirm,
+                ) {
                     Text(text = stringResource(MR.strings.action_ok))
                 }
             }

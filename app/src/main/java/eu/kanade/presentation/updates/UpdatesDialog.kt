@@ -26,16 +26,18 @@ fun UpdatesDeleteConfirmationDialog(
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
-                onConfirm()
-                onDismissRequest()
-            }) {
+                    onConfirm()
+                    onDismissRequest()
+                },
+            ) {
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },

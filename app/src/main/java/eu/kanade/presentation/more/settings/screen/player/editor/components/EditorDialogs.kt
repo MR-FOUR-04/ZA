@@ -67,7 +67,8 @@ fun FileCreateDialog(
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -123,16 +124,18 @@ fun FileDeleteDialog(
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
-                onDelete()
-                onDismissRequest()
-            }) {
+                    onDelete()
+                    onDismissRequest()
+                },
+            ) {
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -156,16 +159,18 @@ fun UnsavedChangesDialog(
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
-                onConfirm()
-                onDismissRequest()
-            }) {
+                    onConfirm()
+                    onDismissRequest()
+                },
+            ) {
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismissRequest) {
+                onClick = onDismissRequest,
+            ) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },

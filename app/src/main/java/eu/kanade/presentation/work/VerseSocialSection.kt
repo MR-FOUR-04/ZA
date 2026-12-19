@@ -783,7 +783,8 @@ private fun AddToListDialog(
         confirmButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = onDismiss) {
+                onClick = onDismiss,
+            ) {
                 Text(text = stringResource(MR.strings.verse_cancel))
             }
         },

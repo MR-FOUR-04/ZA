@@ -914,8 +914,10 @@ object DownloadAllManager {
                 return@synchronized ReleaseOutcome(
                     effectiveSuccess = settledSuccess,
                     tierBlockedRecorded = !settledSuccess &&
-                        (claim.tierWitness.get() ||
-                            settledTierBlocked[pkgName] == claim.generation),
+                        (
+                            claim.tierWitness.get() ||
+                                settledTierBlocked[pkgName] == claim.generation
+                            ),
                 )
             }
             inFlightInstalls.remove(pkgName)
@@ -1205,7 +1207,8 @@ object DownloadAllManager {
                 inFlightPkg?.let { pkgName ->
                     val target = synchronized(installLock) { downloadAllTarget }
                     val owned = target?.pkgName == pkgName &&
-                        target.runId == runId && target.owned
+                        target.runId == runId &&
+                        target.owned
                     if (owned && awaitSettledInstalled(pkgName)) installed++
                 }
                 _summary.value = DownloadSummary(
@@ -1335,7 +1338,9 @@ object DownloadAllManager {
                 // it even before its active-map entry lands.
                 // A foreign-owned target is left running.
                 val target = downloadAllTarget
-                if (target != null && target.runId == runId && target.owned &&
+                if (target != null &&
+                    target.runId == runId &&
+                    target.owned &&
                     result.none { it.first == target.pkgName }
                 ) {
                     result += target.pkgName to target.generation
@@ -1845,11 +1850,12 @@ object DownloadAllManager {
                 recommendedEntries.firstOrNull { entry ->
                     entry.side == CommunityStore.Side.MANGA && belongsTo(target.store, entry)
                 }?.id
-            } + animeTargets.mapNotNull { target ->
-                recommendedEntries.firstOrNull { entry ->
-                    entry.side == CommunityStore.Side.ANIME && belongsTo(target.store, entry)
-                }?.id
-            }
+            } +
+                animeTargets.mapNotNull { target ->
+                    recommendedEntries.firstOrNull { entry ->
+                        entry.side == CommunityStore.Side.ANIME && belongsTo(target.store, entry)
+                    }?.id
+                }
             ).toSet()
         return PlanCount(
             extensions = mangaTargets.size + animeTargets.size,
@@ -2120,7 +2126,9 @@ object DownloadAllManager {
             // a later tier rise that lets the entry land
             // shows on its row, as any landing after the
             // cap does.
-            if (tierGated && timedOut && !userCancelled &&
+            if (tierGated &&
+                timedOut &&
+                !userCancelled &&
                 InstallTierGate.hasActiveEntry(extension.pkgName)
             ) {
                 tierGate()
@@ -2135,7 +2143,8 @@ object DownloadAllManager {
             // nobody collected. Presence witnesses are
             // version-aware against the claim baseline, so an
             // update's old version never proves a landing.
-            val outcome = success || lastStep == InstallStep.Installed ||
+            val outcome = success ||
+                lastStep == InstallStep.Installed ||
                 Injekt.get<MangaExtensionManager>().installedExtensionsFlow.value
                     .any {
                         it.pkgName == extension.pkgName &&
@@ -2185,8 +2194,11 @@ object DownloadAllManager {
             // own check (or cancelled this job after the
             // active maps were read): its mark is cleared
             // here so a stopped install never keeps one.
-            if (!success && (isUserCancelled(extension.pkgName) ||
-                    !currentCoroutineContext().isActive)
+            if (!success &&
+                (
+                    isUserCancelled(extension.pkgName) ||
+                        !currentCoroutineContext().isActive
+                    )
             ) {
                 userCancelled = true
                 _failedPkgs.update { it - extension.pkgName }
@@ -2343,7 +2355,9 @@ object DownloadAllManager {
             // Stop landing during the release clears any
             // mark it recorded.
             userCancelled = isUserCancelled(extension.pkgName)
-            if (tierGated && timedOut && !userCancelled &&
+            if (tierGated &&
+                timedOut &&
+                !userCancelled &&
                 InstallTierGate.hasActiveEntry(extension.pkgName)
             ) {
                 tierGate()
@@ -2351,7 +2365,8 @@ object DownloadAllManager {
             // Same landed witnesses as runMangaInstall on
             // every settle, including the synchronous package
             // check and the version-aware claim baseline.
-            val outcome = success || lastStep == InstallStep.Installed ||
+            val outcome = success ||
+                lastStep == InstallStep.Installed ||
                 Injekt.get<AnimeExtensionManager>().installedExtensionsFlow.value
                     .any {
                         it.pkgName == extension.pkgName &&
@@ -2381,8 +2396,11 @@ object DownloadAllManager {
                     activeAnimeInstalls.remove(extension.pkgName)
                 }
             }
-            if (!success && (isUserCancelled(extension.pkgName) ||
-                    !currentCoroutineContext().isActive)
+            if (!success &&
+                (
+                    isUserCancelled(extension.pkgName) ||
+                        !currentCoroutineContext().isActive
+                    )
             ) {
                 userCancelled = true
                 _failedPkgs.update { it - extension.pkgName }

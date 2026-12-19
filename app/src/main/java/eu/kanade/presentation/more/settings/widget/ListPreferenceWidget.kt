@@ -100,7 +100,8 @@ fun <T> ListPreferenceWidget(
             confirmButton = {
                 TextButton(
                     colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                    onClick = { isDialogShown = false }) {
+                    onClick = { isDialogShown = false },
+                ) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
             },
