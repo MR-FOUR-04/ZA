@@ -3644,7 +3644,7 @@ class AnimeScreenModel(
             }
 
             val hasSeenAnyEpisode: Boolean by lazy {
-                episodes.fastAny { it.episode.seen }
+                episodes.any { it.episode.seen }
             }
 
             val episodeListItems by lazy {

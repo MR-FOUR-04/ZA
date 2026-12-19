@@ -1349,7 +1349,8 @@ private fun HeroScaffold(
         // meta row at the current font scale, so every page
         // (and the skeleton) is the same height and rows never
         // shift as the carousel rotates.
-        val heroHeight = maxOf(maxWidth * 9f / 16f, heroMinHeight(maxWidth))
+        val heroWidth = maxWidth
+        val heroHeight = maxOf(heroWidth * 9f / 16f, heroMinHeight(heroWidth))
         // Buttons stack below the stack row width or at any
         // enlarged font scale (see HERO_BUTTON_STACK_ROW_WIDTH
         // for the derivation): side by side, the unweighted
@@ -1433,7 +1434,7 @@ private fun HeroScaffold(
                     // Reserve the chip's height so the hero stays
                     // the same size whether the chip shows or not.
                     Spacer(
-                        modifier = Modifier.height(heroChipHeight(maxWidth) + VerseSpacing.sm),
+                        modifier = Modifier.height(heroChipHeight(heroWidth) + VerseSpacing.sm),
                     )
                 }
                 Text(
@@ -1486,7 +1487,7 @@ private fun HeroScaffold(
                     Spacer(
                         modifier = Modifier
                             .padding(top = VerseSpacing.xs)
-                            .height(heroMetaHeight(maxWidth)),
+                            .height(heroMetaHeight(heroWidth)),
                     )
                 }
                 if (progress <= 0f) {

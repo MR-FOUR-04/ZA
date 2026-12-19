@@ -344,7 +344,8 @@ fun VerseTourOverlay(
                     overlayMeasured = true
                 },
         ) {
-            val maxWidthPx = with(density) { maxWidth.toPx() }
+            val tourMaxWidth = maxWidth
+            val maxWidthPx = with(density) { tourMaxWidth.toPx() }
             val maxHeightPx = with(density) { maxHeight.toPx() }
             val holePadding = with(density) { 8.dp.toPx() }
             // Null until the overlay origin is first
@@ -560,7 +561,7 @@ fun VerseTourOverlay(
                         }
                         TourButtons(
                             isLastStep = isLastStep,
-                            textWidth = maxWidth -
+                            textWidth = tourMaxWidth -
                                 MaterialTheme.padding.medium *
                                 2 -
                                 MaterialTheme.padding.large *
