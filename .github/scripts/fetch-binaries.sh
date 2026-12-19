@@ -18,6 +18,7 @@ fetch() {
   echo "$expected  $path" | sha256sum -c -
 }
 
+# TorrServer 16 KB rebuild (MatriX.152, Go 1.27.5, NDK r30); GPL-3.0 source: libs/torrserver-16kb-src.tar.gz in AV
 fetch "libs/torrserver-16kb.aar" "148d1ee1a1e1202d1bf13a4b67690c7c1e1371eea751b9357037897223f34163"
 fetch ".github/assets/logo.png" "ecc6db7217cfde6e791d59f02699114b910dc4c2aa5c07d1d1c3b97916ddadb8"
 fetch ".idea/icon.png" "89706dd42584e4803bf80abe1878538604f55cdefc305b1a355bc432c97f0b45"
