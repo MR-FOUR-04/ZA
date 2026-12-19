@@ -332,7 +332,9 @@ abstract class InstallerAnime(private val service: Service) {
                     when (baseline) {
                         is BaselineRead.Present ->
                             nowVersionCode != baseline.versionCode
+
                         BaselineRead.Absent -> true
+
                         else -> false
                     }
             } == true

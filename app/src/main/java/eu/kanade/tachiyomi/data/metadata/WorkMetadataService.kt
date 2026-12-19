@@ -3,10 +3,14 @@ package eu.kanade.tachiyomi.data.metadata
 import android.content.Context
 import android.system.Os
 import android.system.OsConstants
+import eu.kanade.tachiyomi.network.AniListPacingTag
+import eu.kanade.tachiyomi.network.AniListRateBudget
+import eu.kanade.tachiyomi.network.HttpException
 import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.network.POST
 import eu.kanade.tachiyomi.network.awaitSuccess
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.SerialName
@@ -17,7 +21,9 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import logcat.LogPriority
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.work.model.ManualMatchIdentity
@@ -41,11 +47,14 @@ import java.util.concurrent.ConcurrentHashMap
  * fallback when AniList has no confident match.
  *
  * Responses are cached in memory and on disk (7-day TTL) so details
- * screens never block on the network and AniList's 90 requests/minute
- * budget is respected. HTTP 429 starts a cooldown during which only
- * cached data is served, and Jikan failures start a Jikan cooldown
- * with the same discipline. Every failure degrades to null: the
- * details sections simply stay hidden.
+ * screens never block on the network. AniList calls pace through
+ * the shared app-wide [AniListRateBudget] (live degraded limit
+ * 30 requests/minute, verified 2026-12-19; normal 90, adapted
+ * from `X-RateLimit-Limit` headers). HTTP 429 starts a cooldown
+ * from the server's `Retry-After` during which only cached data
+ * is served, and Jikan failures start a Jikan cooldown with the
+ * same discipline. Every failure degrades to null: the details
+ * sections simply stay hidden.
  */
 class WorkMetadataService(
     context: Context,
@@ -194,8 +203,25 @@ class WorkMetadataService(
     private val negativeCache = ConcurrentHashMap<String, Long>()
     private val mutex = Mutex()
 
-    @Volatile
-    private var cooldownUntilMs: Long = 0L
+    /**
+     * AniList calls go through the shared client, whose
+     * interceptor paces them through the shared app-wide
+     * budget. Requests are tagged in [executeAniList] with a
+     * short pacing bound: a details load that would queue
+     * behind a long cooldown fails fast to cache/Jikan instead
+     * of hanging the screen.
+     */
+    private val aniListClient = network.client
+
+    /**
+     * AniList cooldown deadline (wall clock), owned by the
+     * shared [AniListRateBudget]: set from `Retry-After` /
+     * `X-RateLimit-Reset` headers by the pacing interceptor,
+     * never by a fixed local guess. While it runs, AniList
+     * calls short-circuit and only cached data is served.
+     */
+    private val cooldownUntilMs: Long
+        get() = AniListRateBudget.cooldownUntilWallMs()
 
     /**
      * Jikan's own cooldown, same discipline as AniList's: a Jikan
@@ -389,11 +415,13 @@ class WorkMetadataService(
                                 fetchAniListSearch(title, isAnime)
                             }
                         }
+
                         AniListById.NotFound -> {
                             storedIdRejected = true
                             rejectedAnilistId = storedId
                             fetchAniListSearch(title, isAnime)
                         }
+
                         // No usable answer (cooldown): not a rejection.
                         AniListById.NoAnswer -> fetchAniListSearch(title, isAnime)
                     }
@@ -445,9 +473,11 @@ class WorkMetadataService(
         // not to trade proven enrichment for a guess.
         val metadata = when {
             fetchedMetadata == null -> staleFallback?.also { fromFallback = true }
+
             staleFallback != null &&
                 fetchedMetadata.matchConfidence < 3 &&
                 staleFallback.matchConfidence == 3 -> staleFallback.also { fromFallback = true }
+
             else -> fetchedMetadata
         }
         if (metadata == null) {
@@ -538,7 +568,9 @@ class WorkMetadataService(
                 writeCache(cacheKeyFor(title, isAnime, null), confirmed)
                 MetadataResult.Success(confirmed)
             }
+
             AniListById.NotFound -> MetadataResult.NoMatch()
+
             else -> MetadataResult.Failure()
         }
     }
@@ -1863,15 +1895,10 @@ class WorkMetadataService(
             GraphQlRequest(query = TRENDING_QUERY, variables = emptyMap<String, Any>().toJsonObject()),
         )
         val request = POST(ANILIST_URL, body = payload.toRequestBody(JSON_MEDIA_TYPE))
-        val response = try {
-            network.client.newCall(request).awaitSuccess()
-        } catch (e: Exception) {
-            val code = (e as? eu.kanade.tachiyomi.network.HttpException)?.code
-            if (code == 429) {
-                cooldownUntilMs = System.currentTimeMillis() + RATE_LIMIT_COOLDOWN_MS
-            }
-            throw e
-        }
+        // A 429's cooldown is already recorded in the shared
+        // budget by the pacing interceptor (from Retry-After);
+        // the failure itself just propagates to the caller.
+        val response = executeAniList(request)
         return response.use { json.decodeFromString<AniListTrendingResponse>(it.body.string()) }
     }
 
@@ -1933,15 +1960,7 @@ class WorkMetadataService(
             ),
         )
         val request = POST(ANILIST_URL, body = payload.toRequestBody(JSON_MEDIA_TYPE))
-        val response = try {
-            network.client.newCall(request).awaitSuccess()
-        } catch (e: Exception) {
-            val code = (e as? eu.kanade.tachiyomi.network.HttpException)?.code
-            if (code == 429) {
-                cooldownUntilMs = System.currentTimeMillis() + RATE_LIMIT_COOLDOWN_MS
-            }
-            throw e
-        }
+        val response = executeAniList(request)
         val parsed = response.use { json.decodeFromString<AniListRecommendationsResponse>(it.body.string()) }
         return parsed.data?.media?.recommendations?.nodes.orEmpty()
             .mapNotNull { it.mediaRecommendation?.toTrendingWork() }
@@ -1991,13 +2010,9 @@ class WorkMetadataService(
         )
         val request = POST(ANILIST_URL, body = payload.toRequestBody(JSON_MEDIA_TYPE))
         val response = try {
-            network.client.newCall(request).awaitSuccess()
+            executeAniList(request)
         } catch (e: Exception) {
-            val code = (e as? eu.kanade.tachiyomi.network.HttpException)?.code
-            if (code == 429) {
-                cooldownUntilMs = System.currentTimeMillis() + RATE_LIMIT_COOLDOWN_MS
-            }
-            if (code == 404) return emptyList()
+            if ((e as? HttpException)?.code == 404) return emptyList()
             throw e
         }
         val parsed = response.use { json.decodeFromString<AniListCandidateResponse>(it.body.string()) }
@@ -2022,6 +2037,31 @@ class WorkMetadataService(
         return metadata.copy(matchConfidence = confidence)
     }
 
+    /**
+     * One AniList call through the shared-budget client. A 429
+     * whose `Retry-After` is short (the burst limiter) is
+     * waited out and retried once inline; a long one (the
+     * documented one-minute timeout) throws at once — the
+     * pacing interceptor has already recorded the cooldown in
+     * [AniListRateBudget], so callers degrade to cache/Jikan
+     * and [cooldownUntilMs] gates the next attempt. Details
+     * screens must never hang on a minute-long server timeout.
+     */
+    private suspend fun executeAniList(request: Request): Response {
+        val taggedRequest = request.newBuilder()
+            .tag(AniListPacingTag::class.java, AniListPacingTag(METADATA_MAX_PACING_WAIT_MS))
+            .build()
+        try {
+            return aniListClient.newCall(taggedRequest).awaitSuccess()
+        } catch (e: HttpException) {
+            if (e.code != 429) throw e
+            val retryMs = AniListRateBudget.retryAfterMs(e.retryAfterSeconds)
+            if (retryMs > MAX_INLINE_RETRY_MS) throw e
+            delay(retryMs)
+            return aniListClient.newCall(taggedRequest).awaitSuccess()
+        }
+    }
+
     private suspend fun aniListQuery(query: String, variables: Map<String, Any>): AniListResponse? {
         if (System.currentTimeMillis() < cooldownUntilMs) return null
         val payload = json.encodeToString(
@@ -2029,16 +2069,12 @@ class WorkMetadataService(
         )
         val request = POST(ANILIST_URL, body = payload.toRequestBody(JSON_MEDIA_TYPE))
         val response = try {
-            network.client.newCall(request).awaitSuccess()
+            executeAniList(request)
         } catch (e: Exception) {
-            val code = (e as? eu.kanade.tachiyomi.network.HttpException)?.code
-            if (code == 429) {
-                cooldownUntilMs = System.currentTimeMillis() + RATE_LIMIT_COOLDOWN_MS
-            }
             // Media(search:) and Media(id:) answer 404 for works AniList
             // does not have. That is NoMatch, not Failure: only
             // transport errors, 5xx, and exhausted 429s may fail.
-            if (code == 404) throw AniListNotFoundException()
+            if ((e as? HttpException)?.code == 404) throw AniListNotFoundException()
             throw e
         }
         return response.use { json.decodeFromString<AniListResponse>(it.body.string()) }
@@ -2152,11 +2188,18 @@ class WorkMetadataService(
             throw e
         } catch (e: Exception) {
             // A Jikan 404 means the work is absent there, not a failure.
-            val code = (e as? eu.kanade.tachiyomi.network.HttpException)?.code
-            if (code == 404) return null
+            val httpException = e as? HttpException
+            if (httpException?.code == 404) return null
             // 429 and transport failures start the Jikan cooldown,
-            // mirroring AniList's rate-limit discipline.
-            jikanCooldownUntilMs = System.currentTimeMillis() + RATE_LIMIT_COOLDOWN_MS
+            // mirroring AniList's rate-limit discipline: a 429
+            // waits the server's bounded Retry-After, other
+            // failures the fixed cooldown.
+            val cooldownMs = if (httpException?.code == 429) {
+                AniListRateBudget.retryAfterMs(httpException.retryAfterSeconds)
+            } else {
+                RATE_LIMIT_COOLDOWN_MS
+            }
+            jikanCooldownUntilMs = System.currentTimeMillis() + cooldownMs
             throw e
         }
         return try {
@@ -2285,7 +2328,18 @@ class WorkMetadataService(
         // this bounds how long the fallback file alone is served.
         private const val FALLBACK_TTL_MS = 30L * 60 * 1000
         private const val NEGATIVE_TTL_MS = 10L * 60 * 1000
+
+        // Jikan's fixed cooldown for non-429 failures; AniList's
+        // cooldown is header-driven in AniListRateBudget.
         private const val RATE_LIMIT_COOLDOWN_MS = 60_000L
+
+        // Longest pacing wait an AniList metadata call queues
+        // for before failing fast to cache/Jikan.
+        private const val METADATA_MAX_PACING_WAIT_MS = 15_000L
+
+        // Longest Retry-After a metadata call waits out inline
+        // for one retry; longer 429s degrade immediately.
+        private const val MAX_INLINE_RETRY_MS = 15_000L
         private const val MAX_CHARACTERS = 12
         private val JSON_MEDIA_TYPE = "application/json".toMediaType()
 

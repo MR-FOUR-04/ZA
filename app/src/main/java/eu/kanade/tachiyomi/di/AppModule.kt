@@ -224,6 +224,7 @@ class AppModule(val app: Application) : InjektModule {
         addSingletonFactory { VerseBackendApi(get(), get(), get(), get()) }
         addSingletonFactory {
             VerseAuthManager(
+                context = app,
                 config = get(),
                 api = get(),
                 tokenStore = get(),

@@ -20,6 +20,8 @@ import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.system.ImageUtil
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.app_name
+import tachiyomi.i18n.error_saving_picture
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -176,6 +178,7 @@ sealed class Image(
                         ByteArrayInputStream(baos.toByteArray())
                     }
                 }
+
                 is Page -> inputStream
             }
         }
@@ -196,6 +199,7 @@ sealed interface Location {
     fun directory(context: Context): File {
         return when (this) {
             Cache -> context.cacheImageDir
+
             is Pictures -> {
                 // App-specific Pictures: writable on every API level
                 // without WRITE_EXTERNAL_STORAGE (the public Pictures

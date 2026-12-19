@@ -14,6 +14,11 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.not_interesting
+import tachiyomi.i18n.aniyomi.plan_to_watch
+import tachiyomi.i18n.aniyomi.watching
+import tachiyomi.i18n.completed
+import tachiyomi.i18n.on_hold
 import uy.kohesive.injekt.injectLazy
 import tachiyomi.domain.track.anime.model.AnimeTrack as DomainAnimeTrack
 

@@ -39,6 +39,7 @@ import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.app_name
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import uy.kohesive.injekt.injectLazy
@@ -167,6 +168,7 @@ class AppUpdateDownloadJob(private val context: Context, workerParams: WorkerPar
                     notifier.cancelInstallPrompt()
                     notifier.onVerificationFailed(url)
                 }
+
                 VerseUpdateIntegrity.Verification.MATCH,
                 VerseUpdateIntegrity.Verification.UNVERIFIABLE,
                 -> {
@@ -301,11 +303,13 @@ class AppUpdateDownloadJob(private val context: Context, workerParams: WorkerPar
             val blocked = withIOContext {
                 when {
                     AppSignatureGuard.isTampered(context) -> InstallResult.BLOCKED_TAMPERED
+
                     verifyDownloadedApk(context, update.file, update.versionCode) ==
                         VerseUpdateIntegrity.Verification.MISMATCH -> {
                         deleteQuietly(update.file)
                         InstallResult.VERIFICATION_FAILED
                     }
+
                     else -> null
                 }
             }
@@ -411,6 +415,7 @@ class AppUpdateDownloadJob(private val context: Context, workerParams: WorkerPar
                         checker?.expectedApkSha256(downloadedVersionCode).orEmpty(),
                     )
                 }
+
                 VerseUpdateIntegrity.HashBinding.REFETCH_CONFIG,
                 VerseUpdateIntegrity.HashBinding.UNVERIFIABLE,
                 -> VerseUpdateIntegrity.Verification.UNVERIFIABLE

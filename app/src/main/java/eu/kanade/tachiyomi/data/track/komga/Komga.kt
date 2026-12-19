@@ -15,6 +15,9 @@ import okhttp3.Dns
 import okhttp3.OkHttpClient
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.completed
+import tachiyomi.i18n.reading
+import tachiyomi.i18n.unread
 import tachiyomi.domain.track.manga.model.MangaTrack as DomainTrack
 
 class Komga(id: Long) : BaseTracker(id, "Komga"), EnhancedMangaTracker, MangaTracker {

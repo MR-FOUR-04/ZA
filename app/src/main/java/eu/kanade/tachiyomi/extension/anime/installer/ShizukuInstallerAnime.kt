@@ -17,6 +17,7 @@ import logcat.LogPriority
 import rikka.shizuku.Shizuku
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.ext_installer_shizuku_stopped
 import java.io.BufferedReader
 import java.io.InputStream
 import java.util.Collections

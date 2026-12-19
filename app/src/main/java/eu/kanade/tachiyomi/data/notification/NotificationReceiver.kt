@@ -44,6 +44,8 @@ import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.download_error
+import tachiyomi.i18n.unknown_error
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import uy.kohesive.injekt.injectLazy
@@ -72,23 +74,31 @@ class NotificationReceiver : BroadcastReceiver() {
                 context,
                 intent.getIntExtra(EXTRA_NOTIFICATION_ID, -1),
             )
+
             // Resume the download service
             ACTION_RESUME_DOWNLOADS -> mangaDownloadManager.startDownloads()
+
             // Pause the download service
             ACTION_PAUSE_DOWNLOADS -> mangaDownloadManager.pauseDownloads()
+
             // Clear the download queue
             ACTION_CLEAR_DOWNLOADS -> mangaDownloadManager.clearQueue()
+
             ACTION_RESUME_ANIME_DOWNLOADS -> animeDownloadManager.startDownloads()
+
             // Pause the download service
             ACTION_PAUSE_ANIME_DOWNLOADS -> animeDownloadManager.pauseDownloads()
+
             // Clear the download queue
             ACTION_CLEAR_ANIME_DOWNLOADS -> animeDownloadManager.clearQueue()
+
             // Launch share activity and dismiss notification
             ACTION_SHARE_IMAGE ->
                 shareImage(
                     context,
                     intent.getStringExtra(EXTRA_URI)!!.toUri(),
                 )
+
             // Share backup file
             ACTION_SHARE_BACKUP ->
                 shareFile(
@@ -96,16 +106,23 @@ class NotificationReceiver : BroadcastReceiver() {
                     intent.getParcelableExtraCompat(EXTRA_URI)!!,
                     "application/x-protobuf+gzip",
                 )
+
             ACTION_CANCEL_RESTORE -> cancelRestore(context)
+
             // Cancel library update and dismiss notification
             ACTION_CANCEL_LIBRARY_UPDATE -> cancelLibraryUpdate(context)
+
             ACTION_CANCEL_ANIMELIB_UPDATE -> cancelAnimelibUpdate(context)
+
             // Start downloading app update
             ACTION_START_APP_UPDATE -> startDownloadAppUpdate(context, intent)
+
             // Install downloaded app update (re-verified before installing)
             ACTION_INSTALL_APP_UPDATE -> installAppUpdate(context)
+
             // Cancel downloading app update
             ACTION_CANCEL_APP_UPDATE_DOWNLOAD -> cancelDownloadAppUpdate(context)
+
             // Open reader activity
             ACTION_OPEN_CHAPTER -> {
                 openChapter(
@@ -114,6 +131,7 @@ class NotificationReceiver : BroadcastReceiver() {
                     intent.getLongExtra(EXTRA_CHAPTER_ID, -1),
                 )
             }
+
             // Open player activity
             ACTION_OPEN_EPISODE -> {
                 openEpisode(
@@ -122,6 +140,7 @@ class NotificationReceiver : BroadcastReceiver() {
                     intent.getLongExtra(EXTRA_CHAPTER_ID, -1),
                 )
             }
+
             // Mark updated manga chapters as read
             ACTION_MARK_AS_READ -> {
                 val notificationId = intent.getIntExtra(EXTRA_NOTIFICATION_ID, -1)
@@ -138,6 +157,7 @@ class NotificationReceiver : BroadcastReceiver() {
                     markAsRead(urls, mangaId)
                 }
             }
+
             // Mark updated anime episodes as seen
             ACTION_MARK_AS_SEEN -> {
                 val notificationId = intent.getIntExtra(EXTRA_NOTIFICATION_ID, -1)
@@ -154,6 +174,7 @@ class NotificationReceiver : BroadcastReceiver() {
                     markAsSeen(urls, animeId)
                 }
             }
+
             // Download manga chapters
             ACTION_DOWNLOAD_CHAPTER -> {
                 val notificationId = intent.getIntExtra(EXTRA_NOTIFICATION_ID, -1)
@@ -170,6 +191,7 @@ class NotificationReceiver : BroadcastReceiver() {
                     downloadChapters(urls, mangaId)
                 }
             }
+
             // Download anime episodes
             ACTION_DOWNLOAD_EPISODE -> {
                 val notificationId = intent.getIntExtra(EXTRA_NOTIFICATION_ID, -1)
@@ -316,6 +338,7 @@ class NotificationReceiver : BroadcastReceiver() {
                 when (AppUpdateDownloadJob.install(context, update)) {
                     AppUpdateDownloadJob.InstallResult.STARTED ->
                         context.cancelNotification(Notifications.ID_APP_UPDATE_PROMPT)
+
                     AppUpdateDownloadJob.InstallResult.VERIFICATION_FAILED -> {
                         // install() already cancelled the prompt and
                         // deleted the file; offer a fresh download.
@@ -324,8 +347,10 @@ class NotificationReceiver : BroadcastReceiver() {
                         }.getOrNull().orEmpty()
                         AppUpdateNotifier(context).onVerificationFailed(url)
                     }
+
                     AppUpdateDownloadJob.InstallResult.BLOCKED_TAMPERED ->
                         AppUpdateNotifier(context).onUpdateBlocked()
+
                     AppUpdateDownloadJob.InstallResult.FAILED ->
                         withUIContext { context.toast(MR.strings.unknown_error) }
                 }

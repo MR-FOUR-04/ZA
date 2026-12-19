@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.data.track.anilist
 
 import android.net.Uri
+import android.os.SystemClock
 import androidx.core.net.toUri
 import eu.kanade.tachiyomi.data.database.models.anime.AnimeTrack
 import eu.kanade.tachiyomi.data.database.models.manga.MangaTrack
@@ -11,11 +12,14 @@ import eu.kanade.tachiyomi.data.track.anilist.dto.ALSearchResult
 import eu.kanade.tachiyomi.data.track.anilist.dto.ALUserListEntryQueryResult
 import eu.kanade.tachiyomi.data.track.model.AnimeTrackSearch
 import eu.kanade.tachiyomi.data.track.model.MangaTrackSearch
+import eu.kanade.tachiyomi.network.AniListRateBudget
+import eu.kanade.tachiyomi.network.AniListRateLimitException
+import eu.kanade.tachiyomi.network.HttpException
 import eu.kanade.tachiyomi.network.POST
 import eu.kanade.tachiyomi.network.awaitSuccess
-import eu.kanade.tachiyomi.network.interceptor.rateLimit
 import eu.kanade.tachiyomi.network.jsonMime
 import eu.kanade.tachiyomi.network.parseAs
+import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -23,13 +27,15 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import okhttp3.OkHttpClient
+import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
 import tachiyomi.core.common.util.lang.withIOContext
 import uy.kohesive.injekt.injectLazy
+import java.io.IOException
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import kotlin.time.Duration.Companion.minutes
 import tachiyomi.domain.track.anime.model.AnimeTrack as DomainAnimeTrack
 import tachiyomi.domain.track.manga.model.MangaTrack as DomainMangaTrack
 
@@ -37,10 +43,92 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
 
     private val json: Json by injectLazy()
 
+    // Paced by the shared app-wide AniList budget (degraded
+    // 30/min verified 2026-12-19, adapting to X-RateLimit-Limit)
+    // via the interceptor on NetworkHelper's shared client,
+    // which [client] derives from: AniList limits per IP, so
+    // tracker, metadata, player and extension lookups share
+    // one budget. Tracker requests carry no pacing tag, so
+    // they get the default bound (110 s, under the 120 s call
+    // timeout): background sync may wait out a full AniList
+    // one-minute timeout plus window slack.
     private val authClient = client.newBuilder()
         .addInterceptor(interceptor)
-        .rateLimit(permits = 85, period = 1.minutes)
         .build()
+
+    // Circuit breaker for sequential tracker sync: per-request
+    // retry bounds do not bound a sync run in aggregate, so
+    // after [MAX_CONSECUTIVE_RATE_LIMIT_FAILURES] consecutive
+    // rate-limit failures (429 after retries, or a pacing
+    // fail-fast) calls throw immediately until the circuit
+    // half-opens, letting WorkManager reschedule the sync
+    // instead of grinding entry by entry for hours. Any
+    // success closes the circuit and resets the counter.
+    private val circuitLock = Any()
+    private var consecutiveRateLimitFailures = 0
+    private var circuitOpenUntilElapsedMs = 0L
+
+    /**
+     * Executes one AniList request, honoring a 429's
+     * `Retry-After`: waits the bounded server-asked delay and
+     * retries, at most [MAX_RATE_LIMIT_RETRIES] times. A 429
+     * means AniList did not process the request, so retrying a
+     * mutation is safe. The pacing interceptor additionally
+     * holds every attempt inside the shared budget and its
+     * cooldown.
+     */
+    private suspend fun executeAniList(request: Request): Response {
+        synchronized(circuitLock) {
+            if (SystemClock.elapsedRealtime() < circuitOpenUntilElapsedMs) {
+                throw AniListRateLimitException(
+                    "AniList rate limit circuit open after " +
+                        "$consecutiveRateLimitFailures consecutive failures",
+                )
+            }
+        }
+        var attempt = 0
+        while (true) {
+            try {
+                val response = authClient.newCall(request).awaitSuccess()
+                synchronized(circuitLock) {
+                    consecutiveRateLimitFailures = 0
+                    circuitOpenUntilElapsedMs = 0L
+                }
+                return response
+            } catch (e: HttpException) {
+                if (e.code != 429 || attempt >= MAX_RATE_LIMIT_RETRIES) {
+                    if (e.code == 429) onRateLimitFailure()
+                    throw e
+                }
+                attempt++
+                delay(AniListRateBudget.retryAfterMs(e.retryAfterSeconds))
+            } catch (e: IOException) {
+                // The coroutine bridge wraps interceptor
+                // IOExceptions, so a pacing fail-fast arrives
+                // with AniListRateLimitException in its cause
+                // chain. Cancellations ("Canceled") do not
+                // count: a dead call is not a rate limit.
+                if (e.isAniListRateLimitFailure()) onRateLimitFailure()
+                throw e
+            }
+        }
+    }
+
+    private fun onRateLimitFailure() {
+        synchronized(circuitLock) {
+            consecutiveRateLimitFailures++
+            if (consecutiveRateLimitFailures >= MAX_CONSECUTIVE_RATE_LIMIT_FAILURES) {
+                val openMs = maxOf(
+                    AniListRateBudget.cooldownRemainingMs(),
+                    CIRCUIT_OPEN_MIN_MS,
+                )
+                circuitOpenUntilElapsedMs = SystemClock.elapsedRealtime() + openMs
+            }
+        }
+    }
+
+    private fun Throwable.isAniListRateLimitFailure(): Boolean =
+        generateSequence(this) { it.cause }.any { it is AniListRateLimitException }
 
     suspend fun addLibManga(track: MangaTrack): MangaTrack {
         return withIOContext {
@@ -63,13 +151,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                 }
             }
             with(json) {
-                authClient.newCall(
-                    POST(
-                        API_URL,
-                        body = payload.toString().toRequestBody(jsonMime),
-                    ),
-                )
-                    .awaitSuccess()
+                executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
                     .parseAs<ALAddEntryResult>()
                     .let {
                         track
@@ -108,8 +190,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                     put("private", track.private)
                 }
             }
-            authClient.newCall(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
-                .awaitSuccess()
+            executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
             track
         }
     }
@@ -130,8 +211,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                     put("listId", track.libraryId)
                 }
             }
-            authClient.newCall(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
-                .awaitSuccess()
+            executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
         }
     }
 
@@ -156,13 +236,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                 }
             }
             with(json) {
-                authClient.newCall(
-                    POST(
-                        API_URL,
-                        body = payload.toString().toRequestBody(jsonMime),
-                    ),
-                )
-                    .awaitSuccess()
+                executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
                     .parseAs<ALAddEntryResult>()
                     .let {
                         track
@@ -201,8 +275,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                     put("private", track.private)
                 }
             }
-            authClient.newCall(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
-                .awaitSuccess()
+            executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
             track
         }
     }
@@ -223,8 +296,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                     put("listId", track.libraryId)
                 }
             }
-            authClient.newCall(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
-                .awaitSuccess()
+            executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
         }
     }
 
@@ -276,13 +348,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                 }
             }
             with(json) {
-                authClient.newCall(
-                    POST(
-                        API_URL,
-                        body = payload.toString().toRequestBody(jsonMime),
-                    ),
-                )
-                    .awaitSuccess()
+                executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
                     .parseAs<ALSearchResult>()
                     .data.page.media
                     .map { it.toALManga().toTrack() }
@@ -333,13 +399,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                 }
             }
             with(json) {
-                authClient.newCall(
-                    POST(
-                        API_URL,
-                        body = payload.toString().toRequestBody(jsonMime),
-                    ),
-                )
-                    .awaitSuccess()
+                executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
                     .parseAs<ALSearchResult>()
                     .data.page.media
                     .map { it.toALAnime().toTrack() }
@@ -412,13 +472,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                 }
             }
             with(json) {
-                authClient.newCall(
-                    POST(
-                        API_URL,
-                        body = payload.toString().toRequestBody(jsonMime),
-                    ),
-                )
-                    .awaitSuccess()
+                executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
                     .parseAs<ALUserListEntryQueryResult>()
                     .data.page.mediaList
                     .map { it.toALUserManga() }
@@ -488,13 +542,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                 }
             }
             with(json) {
-                authClient.newCall(
-                    POST(
-                        API_URL,
-                        body = payload.toString().toRequestBody(jsonMime),
-                    ),
-                )
-                    .awaitSuccess()
+                executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
                     .parseAs<ALUserListEntryQueryResult>()
                     .data.page.mediaList
                     .map { it.toALUserAnime() }
@@ -533,13 +581,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                 put("query", query)
             }
             with(json) {
-                authClient.newCall(
-                    POST(
-                        API_URL,
-                        body = payload.toString().toRequestBody(jsonMime),
-                    ),
-                )
-                    .awaitSuccess()
+                executeAniList(POST(API_URL, body = payload.toString().toRequestBody(jsonMime)))
                     .parseAs<ALCurrentUserResult>()
                     .let {
                         val viewer = it.data.viewer
@@ -567,6 +609,17 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
     }
 
     companion object {
+        // Bounded 429 retries per request (each waits Retry-After).
+        private const val MAX_RATE_LIMIT_RETRIES = 2
+
+        // Consecutive rate-limit failures that open the sync
+        // circuit breaker (see [circuitLock]).
+        private const val MAX_CONSECUTIVE_RATE_LIMIT_FAILURES = 3
+
+        // Minimum circuit-open duration; the server cooldown
+        // wins when it runs longer.
+        private const val CIRCUIT_OPEN_MIN_MS = 60_000L
+
         private const val CLIENT_ID = "5338"
         private const val API_URL = "https://graphql.anilist.co/"
         private const val BASE_URL = "https://anilist.co/api/v2/"

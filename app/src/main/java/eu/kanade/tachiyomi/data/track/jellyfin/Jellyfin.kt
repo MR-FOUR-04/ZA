@@ -15,6 +15,9 @@ import okhttp3.Dns
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.unseen
+import tachiyomi.i18n.aniyomi.watching
+import tachiyomi.i18n.completed
 import tachiyomi.domain.track.anime.model.AnimeTrack as DomainTrack
 
 class Jellyfin(id: Long) : BaseTracker(id, "Jellyfin"), EnhancedAnimeTracker, AnimeTracker {

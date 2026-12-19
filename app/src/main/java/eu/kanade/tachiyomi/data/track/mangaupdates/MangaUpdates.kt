@@ -15,6 +15,11 @@ import eu.kanade.tachiyomi.data.track.model.MangaTrackSearch
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.complete_list
+import tachiyomi.i18n.on_hold_list
+import tachiyomi.i18n.reading_list
+import tachiyomi.i18n.unfinished_list
+import tachiyomi.i18n.wish_list
 import tachiyomi.domain.track.manga.model.MangaTrack as DomainTrack
 
 class MangaUpdates(id: Long) : BaseTracker(id, "MangaUpdates"), MangaTracker, DeletableMangaTracker {
@@ -30,7 +35,9 @@ class MangaUpdates(id: Long) : BaseTracker(id, "MangaUpdates"), MangaTracker, De
             .flatMap { decimal ->
                 when (decimal) {
                     0 -> listOf("-")
+
                     10 -> listOf("10.0")
+
                     else -> (0..9).map { fraction ->
                         "$decimal.$fraction"
                     }
