@@ -34,9 +34,14 @@ fun Pill(
                 .padding(6.dp, 1.dp),
             contentAlignment = Alignment.Center,
         ) {
+            // No line cap: a capped single line clips glyphs
+            // whenever the text is wider than the space its
+            // host leaves the pill (a slider value like
+            // "10 pages" in a narrow row). Wrapping keeps
+            // every glyph; short texts (the count pills)
+            // still render on one line exactly as before.
             Text(
                 text = text,
-                maxLines = 1,
                 style = style,
             )
         }

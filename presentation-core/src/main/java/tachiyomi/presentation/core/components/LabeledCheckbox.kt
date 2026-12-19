@@ -13,6 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import tachiyomi.presentation.core.components.material.padding
 
@@ -29,13 +32,18 @@ fun LabeledCheckbox(
             .clip(MaterialTheme.shapes.small)
             .fillMaxWidth()
             .heightIn(min = 48.dp)
+            // The checkbox itself takes no callback (the row
+            // owns the click), so merge the row into one
+            // TalkBack stop that states the checked state
+            // explicitly instead of leaving the state on a
+            // separate widget node.
+            .semantics(mergeDescendants = true) {
+                toggleableState = ToggleableState(checked)
+            }
             .clickable(
+                enabled = enabled,
                 role = Role.Checkbox,
-                onClick = {
-                    if (enabled) {
-                        onCheckedChange(!checked)
-                    }
-                },
+                onClick = { onCheckedChange(!checked) },
             ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
@@ -46,6 +54,16 @@ fun LabeledCheckbox(
             enabled = enabled,
         )
 
-        Text(text = label)
+        // Weighted so the label wraps inside the width the
+        // checkbox leaves it. Unweighted, it was measured at
+        // the full row width and painted past the row edge,
+        // losing glyphs at the dialog or screen edge on long
+        // labels (the MultiSelect dialog rows clipped up to
+        // 32dp of text). The row grows instead; every host
+        // scrolls or fits the taller row.
+        Text(
+            text = label,
+            modifier = Modifier.weight(1f),
+        )
     }
 }

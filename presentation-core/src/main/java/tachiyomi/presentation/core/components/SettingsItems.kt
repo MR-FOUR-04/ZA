@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.FlowRowScope
@@ -12,12 +13,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
@@ -55,16 +58,34 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInteropFilter
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsPropertyReceiver
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isFinite
 import dev.icerock.moko.resources.StringResource
 import kotlinx.coroutines.delay
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.core.common.preference.toggle
+import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
 import tachiyomi.presentation.core.components.material.Slider
 import tachiyomi.presentation.core.components.material.padding
@@ -130,16 +151,38 @@ fun SortItem(
         false -> Icons.Default.ArrowUpward
         null -> null
     }
+    // The arrow alone cannot tell a TalkBack user ascending
+    // from descending from not sorted, so the row carries
+    // the direction in words; the icon stays decorative.
+    val stateText = stringResource(
+        when (sortDescending) {
+            true -> MR.strings.sort_direction_descending
+            false -> MR.strings.sort_direction_ascending
+            null -> MR.strings.not_selected
+        },
+    )
 
     BaseSortItem(
         label = label,
         icon = arrowIcon,
         onClick = onClick,
+        stateDescription = stateText,
     )
 }
 
 @Composable
-fun BaseSortItem(label: String, icon: ImageVector?, onClick: () -> Unit) {
+fun BaseSortItem(
+    label: String,
+    icon: ImageVector?,
+    onClick: () -> Unit,
+    stateDescription: String? = null,
+) {
+    // Direct callers (the library Random row) show state by
+    // icon presence alone, so default to Selected/Not
+    // selected words; SortItem passes its direction words.
+    val stateText = stateDescription ?: stringResource(
+        if (icon != null) MR.strings.selected else MR.strings.not_selected,
+    )
     BaseSettingsItem(
         label = label,
         widget = {
@@ -154,6 +197,7 @@ fun BaseSortItem(label: String, icon: ImageVector?, onClick: () -> Unit) {
             }
         },
         onClick = onClick,
+        stateSemantics = { this.stateDescription = stateText },
     )
 }
 
@@ -185,6 +229,12 @@ fun CheckboxItem(
             )
         },
         onClick = onClick,
+        // The checkbox itself takes no callback (the row owns
+        // the click), so the row states the checked state
+        // explicitly for TalkBack instead of relying on the
+        // widget's null-callback semantics surviving the merge.
+        role = Role.Checkbox,
+        stateSemantics = { toggleableState = ToggleableState(checked) },
     )
 }
 
@@ -203,6 +253,10 @@ fun RadioItem(
             )
         },
         onClick = onClick,
+        // Same null-callback shape as CheckboxItem: the row
+        // states the selected state explicitly for TalkBack.
+        role = Role.RadioButton,
+        stateSemantics = { this.selected = selected },
     )
 }
 
@@ -252,20 +306,76 @@ fun BaseSliderItem(
             .then(modifier),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
-        ) {
-            Text(
-                text = label,
-                style = labelStyle,
-                modifier = Modifier.weight(1f),
-            )
-            Pill(
-                text = valueText,
-                style = MaterialTheme.typography.bodyMedium,
-                color = pillColor,
-            )
+        // The pill text is measured against the real row:
+        // uncapped beside the weighted label, a long value
+        // ("10 pages" in some locales) was squeezed into
+        // what the row left it and clipped glyphs on its
+        // single capped line. The plan keeps the pill whole
+        // beside a label column of at least 140dp, capping
+        // the pill so its text wraps, and stacks the pill
+        // under the label where even the capped split
+        // breaks a word. TalkBack order is label, then
+        // pill, in both shapes.
+        BoxWithConstraints {
+            val pillStyle = MaterialTheme.typography.bodyMedium
+            val density = LocalDensity.current
+            val layoutDirection = LocalLayoutDirection.current
+            val measurer = rememberTextMeasurer()
+            val plan = remember(
+                label,
+                valueText,
+                labelStyle,
+                pillStyle,
+                maxWidth,
+                measurer,
+                density.density,
+                density.fontScale,
+                layoutDirection,
+            ) {
+                sliderHeaderPlan(
+                    measurer = measurer,
+                    density = density,
+                    layoutDirection = layoutDirection,
+                    label = label,
+                    labelStyle = labelStyle,
+                    valueText = valueText,
+                    pillStyle = pillStyle,
+                    rowWidth = maxWidth,
+                )
+            }
+            if (plan.stacked) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        text = label,
+                        style = labelStyle,
+                    )
+                    Pill(
+                        text = valueText,
+                        modifier = Modifier.widthIn(max = plan.pillMaxWidth),
+                        style = pillStyle,
+                        color = pillColor,
+                    )
+                }
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+                ) {
+                    Text(
+                        text = label,
+                        style = labelStyle,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Pill(
+                        text = valueText,
+                        modifier = Modifier.widthIn(max = plan.pillMaxWidth),
+                        style = pillStyle,
+                        color = pillColor,
+                    )
+                }
+            }
         }
 
         Slider(
@@ -280,6 +390,125 @@ fun BaseSliderItem(
         )
     }
 }
+
+/** How a slider header lays out: stacked, or side by side under a pill cap. */
+private class SliderHeaderPlan(
+    val stacked: Boolean,
+    val pillMaxWidth: Dp,
+)
+
+/**
+ * Measures the real label and pill text and picks the
+ * shape where both stay intact: side by side with the
+ * pill at natural width when the label still fits whole
+ * beside it, side by side with the pill capped so the
+ * label keeps a 140dp column when the capped split keeps
+ * both whole, stacked otherwise. The pill wraps under
+ * its cap, so no glyph is clipped in any shape; an
+ * unbounded row (no call site has one) keeps the old
+ * uncapped shape.
+ */
+private fun sliderHeaderPlan(
+    measurer: TextMeasurer,
+    density: Density,
+    layoutDirection: LayoutDirection,
+    label: String,
+    labelStyle: TextStyle,
+    valueText: String,
+    pillStyle: TextStyle,
+    rowWidth: Dp,
+): SliderHeaderPlan {
+    if (!rowWidth.isFinite) {
+        return SliderHeaderPlan(stacked = false, pillMaxWidth = Dp.Infinity)
+    }
+    val rowPx = with(density) { rowWidth.roundToPx() }
+    val spacingPx = with(density) { 8.dp.roundToPx() }
+    // Pill chrome around its text: the 4dp start padding
+    // plus 6dp of box padding on both sides.
+    val chromePx = with(density) { 16.dp.roundToPx() }
+    val labelFloorPx = with(density) { 140.dp.roundToPx() }
+    val pillTextPx = measurer.measure(
+        text = AnnotatedString(valueText),
+        style = pillStyle,
+        softWrap = false,
+        layoutDirection = layoutDirection,
+        density = density,
+    ).size.width
+    val labelPx = measurer.measure(
+        text = AnnotatedString(label),
+        style = labelStyle,
+        softWrap = false,
+        layoutDirection = layoutDirection,
+        density = density,
+    ).size.width
+    fun fits(text: String, style: TextStyle, widthPx: Int): Boolean {
+        return sliderTextFits(measurer, density, layoutDirection, text, style, widthPx, 3)
+    }
+    // A label that fits on one line needs no floor: the
+    // floor only guards a label forced to wrap.
+    fun labelFits(widthPx: Int): Boolean {
+        val floorOk = widthPx >= labelFloorPx || labelPx <= widthPx
+        return floorOk && fits(label, labelStyle, widthPx)
+    }
+    val naturalLabelPx = rowPx - spacingPx - (pillTextPx + chromePx)
+    if (naturalLabelPx > 0 && labelFits(naturalLabelPx)) {
+        return SliderHeaderPlan(stacked = false, pillMaxWidth = Dp.Infinity)
+    }
+    val capPx = rowPx - spacingPx - labelFloorPx
+    val cappedFits = capPx > chromePx &&
+        fits(valueText, pillStyle, capPx - chromePx) &&
+        labelFits(labelFloorPx)
+    return if (cappedFits) {
+        SliderHeaderPlan(
+            stacked = false,
+            pillMaxWidth = with(density) { capPx.toDp() },
+        )
+    } else {
+        SliderHeaderPlan(stacked = true, pillMaxWidth = rowWidth)
+    }
+}
+
+/**
+ * True when [text] fits [maxWidthPx] in at most [maxLines]
+ * lines with no word broken: the wrapped line count covers
+ * overflow, and the widest unbreakable segment (split after
+ * spaces, hyphens and slashes, where line breaking may
+ * split) covers mid-word breaks the line count hides.
+ * Scripts without spaces read as one segment and fail safe
+ * toward stacking.
+ */
+private fun sliderTextFits(
+    measurer: TextMeasurer,
+    density: Density,
+    layoutDirection: LayoutDirection,
+    text: String,
+    style: TextStyle,
+    maxWidthPx: Int,
+    maxLines: Int,
+): Boolean {
+    if (maxWidthPx <= 0) return false
+    val layout = measurer.measure(
+        text = AnnotatedString(text),
+        style = style,
+        constraints = Constraints(maxWidth = maxWidthPx),
+        layoutDirection = layoutDirection,
+        density = density,
+    )
+    if (layout.lineCount > maxLines) return false
+    return text.split(SLIDER_SEGMENT_REGEX).all { segment ->
+        val word = segment.trimEnd()
+        word.isEmpty() || measurer.measure(
+            text = AnnotatedString(word),
+            style = style,
+            softWrap = false,
+            layoutDirection = layoutDirection,
+            density = density,
+        ).size.width <= maxWidthPx
+    }
+}
+
+/** Split points for unbreakable segments: after space, hyphen, slash. */
+private val SLIDER_SEGMENT_REGEX = Regex("(?<=[\\s\\-/])")
 
 @Composable
 @PreviewLightDark
@@ -358,10 +587,27 @@ fun TriStateItem(
     enabled: Boolean = true,
     onClick: ((TriState) -> Unit)?,
 ) {
+    // The icon alone cannot tell a TalkBack user include from
+    // exclude from off, so the row carries the state in words:
+    // the same Include/Exclude/Not selected triad the
+    // TriStateListDialog rows announce.
+    val stateText = stringResource(
+        when (state) {
+            TriState.DISABLED -> MR.strings.not_selected
+            TriState.ENABLED_IS -> MR.strings.verse_work_filter_include
+            TriState.ENABLED_NOT -> MR.strings.verse_work_filter_exclude
+        },
+    )
     Row(
         modifier = Modifier
-            .clickable(
+            .triStateToggleable(
+                state = when (state) {
+                    TriState.DISABLED -> ToggleableState.Off
+                    TriState.ENABLED_IS -> ToggleableState.On
+                    TriState.ENABLED_NOT -> ToggleableState.Indeterminate
+                },
                 enabled = enabled && onClick != null,
+                role = Role.Checkbox,
                 onClick = {
                     when (state) {
                         TriState.DISABLED -> onClick?.invoke(TriState.ENABLED_IS)
@@ -370,7 +616,11 @@ fun TriStateItem(
                     }
                 },
             )
+            .semantics { stateDescription = stateText }
             .fillMaxWidth()
+            // Floor at the 48dp touch target: icon + one
+            // 21dp line + padding measured only 44dp.
+            .heightIn(min = 48.dp)
             .padding(
                 horizontal = SettingsItemsPaddings.Horizontal,
                 vertical = SettingsItemsPaddings.Vertical,
@@ -396,10 +646,14 @@ fun TriStateItem(
                 }
             },
         )
+        // Weighted so the label wraps inside the width the
+        // icon leaves it instead of painting past the row
+        // edge and losing glyphs in filter dialogs.
         Text(
             text = label,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = stateAlpha),
             style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
         )
     }
 }
@@ -612,11 +866,25 @@ private fun BaseSettingsItem(
     label: String,
     widget: @Composable RowScope.() -> Unit,
     onClick: () -> Unit,
+    role: Role? = null,
+    stateSemantics: (SemanticsPropertyReceiver.() -> Unit)? = null,
 ) {
     Row(
         modifier = Modifier
-            .clickable(onClick = onClick)
+            .then(
+                if (stateSemantics != null) {
+                    Modifier.semantics(mergeDescendants = true, properties = stateSemantics)
+                } else {
+                    Modifier
+                },
+            )
+            .clickable(role = role, onClick = onClick)
             .fillMaxWidth()
+            // Floor at the 48dp touch target: a 24dp icon
+            // widget + one 21dp line + padding measured
+            // only 44dp (Checkbox/Radio widgets are 48dp
+            // and already pass).
+            .heightIn(min = 48.dp)
             .padding(
                 horizontal = SettingsItemsPaddings.Horizontal,
                 vertical = SettingsItemsPaddings.Vertical,
@@ -625,9 +893,16 @@ private fun BaseSettingsItem(
         horizontalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         widget(this)
+        // Weighted so the label wraps inside the width the
+        // widget leaves it. Unweighted, it was measured at
+        // the full row width and painted past the row edge,
+        // losing glyphs at the dialog edge on long labels.
+        // The row grows instead; every host scrolls or fits
+        // the taller row.
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
         )
     }
 }
