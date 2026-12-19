@@ -328,20 +328,42 @@ class UnifiedLibraryScreenModel(
                     mangaExtensionManager.isInitialized,
                     animeExtensionManager.isInitialized,
                 ) { tier, mangaExtensions, animeExtensions, mangaReady, animeReady ->
+                    // Per-source id guards keep an id-throwing
+                    // source from killing this derivation, and
+                    // the failure holds readiness down: absent
+                    // from the map would otherwise read as
+                    // uninstalled (visible) once ready, leaking
+                    // a broken installed extension's titles.
+                    var mangaIdFailure = false
+                    val mangaWarnings = mangaExtensions
+                        .flatMap { extension ->
+                            extension.sources.mapNotNull { source ->
+                                val id = runCatching { source.id }.getOrNull()
+                                if (id == null) {
+                                    mangaIdFailure = true
+                                }
+                                id?.let { it to extension.contentWarning }
+                            }
+                        }
+                        .toMap()
+                    var animeIdFailure = false
+                    val animeWarnings = animeExtensions
+                        .flatMap { extension ->
+                            extension.sources.mapNotNull { source ->
+                                val id = runCatching { source.id }.getOrNull()
+                                if (id == null) {
+                                    animeIdFailure = true
+                                }
+                                id?.let { it to extension.contentWarning }
+                            }
+                        }
+                        .toMap()
                     TierInputs(
                         tier = tier,
-                        mangaWarnings = mangaExtensions
-                            .flatMap { extension ->
-                                extension.sources.map { it.id to extension.contentWarning }
-                            }
-                            .toMap(),
-                        animeWarnings = animeExtensions
-                            .flatMap { extension ->
-                                extension.sources.map { it.id to extension.contentWarning }
-                            }
-                            .toMap(),
-                        mangaReady = mangaReady,
-                        animeReady = animeReady,
+                        mangaWarnings = mangaWarnings,
+                        animeWarnings = animeWarnings,
+                        mangaReady = mangaReady && !mangaIdFailure,
+                        animeReady = animeReady && !animeIdFailure,
                     )
                 },
             ) { inputs, sortAndSeed, tierInputs ->

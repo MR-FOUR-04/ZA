@@ -22,6 +22,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
@@ -33,6 +34,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import logcat.LogPriority
 import mihon.domain.communitystore.CommunityStoreCatalog
 import mihon.domain.communitystore.CommunityStoreMatcher
 import mihon.domain.extension.anime.interactor.GetAnimeExtensionStores
@@ -40,6 +42,7 @@ import mihon.domain.extension.manga.interactor.GetMangaExtensionStores
 import mihon.domain.extension.manga.model.MangaContentTier
 import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.anime.interactor.GetLibraryAnime
 import tachiyomi.domain.entries.anime.interactor.NetworkToLocalAnime
 import tachiyomi.domain.entries.anime.model.Anime
@@ -280,15 +283,28 @@ class HomeScreenModel(
                 } +
                     libraryAnime.map { UnifiedLibraryLogic.animeEntry(it) }
                 entries
+            }.catch { e ->
+                // A derivation failure (library mapping) must
+                // not kill Home: keep the last good rows.
+                logcat(LogPriority.ERROR, e) { "Home library collector failed" }
             }.collect { entries ->
-                rawLibraryEntries = entries
-                // A library emission is also the manual-match
-                // signal: confirming a match on an entry page
-                // writes the stored AniList id, which emits
-                // here even when the id value is unchanged.
-                // Popular stamps keyed to the old proof must
-                // re-resolve on the same emission.
-                applyLibraryRows(retryPopular = true)
+                // Per-emission guard: .catch above covers only
+                // upstream failures; a throw in this body must
+                // keep the last good rows, not kill Home.
+                try {
+                    rawLibraryEntries = entries
+                    // A library emission is also the manual-match
+                    // signal: confirming a match on an entry page
+                    // writes the stored AniList id, which emits
+                    // here even when the id value is unchanged.
+                    // Popular stamps keyed to the old proof must
+                    // re-resolve on the same emission.
+                    applyLibraryRows(retryPopular = true)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Home library emission handling failed" }
+                }
             }
         }
 
@@ -299,9 +315,19 @@ class HomeScreenModel(
         // tier restores rows the same way, refetching popular
         // rows when trending is empty at the new tier.
         screenModelScope.launchIO {
-            sourcePreferences.mangaContentTierChanges().collect {
-                refilterRowsForVisibilityChange()
-            }
+            sourcePreferences.mangaContentTierChanges()
+                .catch { e ->
+                    logcat(LogPriority.ERROR, e) { "Home tier collector failed" }
+                }
+                .collect {
+                    try {
+                        refilterRowsForVisibilityChange()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Home tier emission handling failed" }
+                    }
+                }
         }
 
         // An extension update can flip a source's content
@@ -323,26 +349,70 @@ class HomeScreenModel(
                 mangaExtensionManager.isInitialized,
                 animeExtensionManager.isInitialized,
             ) { mangaExtensions, animeExtensions, mangaReady, animeReady ->
-                ExtensionVisibility(
-                    warnings = mangaExtensions
-                        .flatMap { extension ->
-                            extension.sources.map { it.id to extension.contentWarning }
+                // Per-source id guards: an id-throwing
+                // source is skipped instead of killing the
+                // visibility watch (a .catch would end it).
+                // The skip alone would leak: absent from the
+                // map after initialization reads as unknown
+                // provenance (visible), so an id failure
+                // holds readiness down and absent fails
+                // closed while the broken source is
+                // installed. The readiness flip also makes
+                // the snapshot compare unequal, so the
+                // re-filter runs when a source breaks or is
+                // fixed.
+                var mangaIdFailure = false
+                val warnings = mangaExtensions
+                    .flatMap { extension ->
+                        extension.sources.mapNotNull { source ->
+                            val id = runCatching { source.id }.getOrNull()
+                            if (id == null) {
+                                mangaIdFailure = true
+                            }
+                            id?.let { it to extension.contentWarning }
                         }
-                        .toMap(),
-                    animeWarnings = animeExtensions
-                        .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
-                        .toMap(),
-                    mangaReady = mangaReady,
-                    animeReady = animeReady,
+                    }
+                    .toMap()
+                var animeIdFailure = false
+                val animeWarnings = animeExtensions
+                    .flatMap { extension ->
+                        extension.sources.mapNotNull { source ->
+                            val id = runCatching { source.id }.getOrNull()
+                            if (id == null) {
+                                animeIdFailure = true
+                            }
+                            id?.let { it to extension.contentWarning }
+                        }
+                    }
+                    .toMap()
+                ExtensionVisibility(
+                    warnings = warnings,
+                    animeWarnings = animeWarnings,
+                    mangaReady = mangaReady && !mangaIdFailure,
+                    animeReady = animeReady && !animeIdFailure,
                 )
+            }.catch { e ->
+                // Extension identity reads (source.id) feed
+                // this derivation: a throwing extension must
+                // not kill Home's visibility watch.
+                logcat(LogPriority.ERROR, e) { "Home extension-visibility collector failed" }
             }.collect { visibility ->
-                // The flows also emit for changes that do not
-                // move any warning (installs of unrelated
-                // extensions, trust flips); only a changed
-                // visibility snapshot can change Home's rows.
-                if (visibility == lastExtensionVisibility) return@collect
-                lastExtensionVisibility = visibility
-                refilterRowsForVisibilityChange()
+                try {
+                    // The flows also emit for changes that do not
+                    // move any warning (installs of unrelated
+                    // extensions, trust flips); only a changed
+                    // visibility snapshot can change Home's rows.
+                    if (visibility == lastExtensionVisibility) return@collect
+                    refilterRowsForVisibilityChange()
+                    // Claim the snapshot only after the refilter
+                    // succeeds: a throw above must not dedupe
+                    // away the retry on the next emission.
+                    lastExtensionVisibility = visibility
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Home visibility emission handling failed" }
+                }
             }
         }
 
@@ -452,16 +522,53 @@ class HomeScreenModel(
 
     /** Source-id to extension content warning, mirroring Discover. */
     private fun mangaWarnings(): Map<Long, MangaContentWarning> {
-        return mangaExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
-            .toMap()
+        return mangaWarningsWithFailure().first
     }
 
     /** Source-id to extension content warning, mirroring Discover. */
     private fun animeWarnings(): Map<Long, MangaContentWarning> {
-        return animeExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
+        return animeWarningsWithFailure().first
+    }
+
+    /**
+     * Warnings plus whether any installed source's id read
+     * threw while building them. An id-throwing source drops
+     * out of the map; callers that resolve a missing warning
+     * through readiness must hold readiness down on failure,
+     * or the broken source's entries read as unknown
+     * provenance (visible) below ALL.
+     */
+    private fun mangaWarningsWithFailure(): Pair<Map<Long, MangaContentWarning>, Boolean> {
+        var anyIdFailure = false
+        val warnings = mangaExtensionManager.installedExtensionsFlow.value
+            .flatMap { extension ->
+                extension.sources.mapNotNull { source ->
+                    val id = runCatching { source.id }.getOrNull()
+                    if (id == null) {
+                        anyIdFailure = true
+                    }
+                    id?.let { it to extension.contentWarning }
+                }
+            }
             .toMap()
+        return warnings to anyIdFailure
+    }
+
+    /** Anime twin of [mangaWarningsWithFailure]. */
+    private fun animeWarningsWithFailure(): Pair<Map<Long, MangaContentWarning>, Boolean> {
+        var anyIdFailure = false
+        val warnings = animeExtensionManager.installedExtensionsFlow.value
+            .flatMap { extension ->
+                extension.sources.mapNotNull { source ->
+                    val id = runCatching { source.id }.getOrNull()
+                    if (id == null) {
+                        anyIdFailure = true
+                    }
+                    id?.let { it to extension.contentWarning }
+                }
+            }
+            .toMap()
+        return warnings to anyIdFailure
     }
 
     /**
@@ -502,12 +609,17 @@ class HomeScreenModel(
      * is correct whichever collector ran.
      */
     private fun currentEntryVisibility(): EntryVisibility {
+        val (warnings, mangaIdFailure) = mangaWarningsWithFailure()
+        val (animeWarnings, animeIdFailure) = animeWarningsWithFailure()
         return EntryVisibility(
             tier = sourcePreferences.mangaContentTier(),
-            warnings = mangaWarnings(),
-            animeWarnings = animeWarnings(),
-            mangaReady = mangaExtensionManager.isInitialized.value,
-            animeReady = animeExtensionManager.isInitialized.value,
+            warnings = warnings,
+            animeWarnings = animeWarnings,
+            // Readiness holds down while an installed
+            // source's id read fails, so its entries fail
+            // closed instead of reading as uninstalled.
+            mangaReady = mangaExtensionManager.isInitialized.value && !mangaIdFailure,
+            animeReady = animeExtensionManager.isInitialized.value && !animeIdFailure,
             adult = synchronized(adultLock) { resolvedAdult.toMap() },
         )
     }
@@ -1610,6 +1722,14 @@ class HomeScreenModel(
                         popularRows = writePopular,
                     )
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A derivation failure mid-load (tier reads,
+                // row filtering) settles as a failed load the
+                // UI can retry, never as a crash.
+                logcat(LogPriority.ERROR, e) { "Home refresh failed" }
+                mutableState.update { it.copy(loadFailed = true, hasLoadedOnce = true) }
             } finally {
                 mutableState.update { it.copy(isLoading = false) }
                 // Run a forced refresh queued during this load

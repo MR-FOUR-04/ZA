@@ -23,12 +23,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -2149,18 +2151,30 @@ private fun SelectionBottomBar(
     // capping the top bar and scrolling its actions where
     // the minimum chrome leaves less — so this cap never
     // goes to zero and the actions stay touch-reachable.
+    // The content also insets itself for the navigation
+    // bar: on phones the home shell's NavigationBar already
+    // consumed that inset, so this adds nothing there, but
+    // the tablet rail layout leaves the bar on the physical
+    // bottom, where its labels would sit under a 3-button
+    // nav bar. The inset stays outside the height cap so
+    // the plan's action viewport keeps its floor, and the
+    // measured height reported above includes it.
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier.onSizeChanged { onHeightChanged(it.height) },
     ) {
         Box(
-            modifier = if (maxHeight != null) {
-                Modifier
-                    .heightIn(max = maxHeight)
-                    .verticalScroll(rememberScrollState())
-            } else {
-                Modifier
-            },
+            modifier = Modifier
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .then(
+                    if (maxHeight != null) {
+                        Modifier
+                            .heightIn(max = maxHeight)
+                            .verticalScroll(rememberScrollState())
+                    } else {
+                        Modifier
+                    },
+                ),
         ) {
             if (stacked) {
                 Column(
