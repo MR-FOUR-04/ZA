@@ -3,8 +3,11 @@ package eu.kanade.tachiyomi.ui.browse.anime.migration.search
 import androidx.compose.runtime.Immutable
 import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import logcat.LogPriority
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.anime.interactor.GetAnime
 import tachiyomi.domain.entries.anime.model.Anime
 import uy.kohesive.injekt.Injekt
@@ -17,7 +20,16 @@ class AnimeMigrateSearchScreenDialogScreenModel(
 
     init {
         screenModelScope.launch {
-            val anime = getAnime.await(animeId)!!
+            // A deleted entry leaves anime null; the screen's
+            // click handlers guard on it instead of crashing.
+            val anime = try {
+                getAnime.await(animeId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Migration dialog anime read failed for $animeId" }
+                null
+            }
 
             mutableState.update {
                 it.copy(anime = anime)

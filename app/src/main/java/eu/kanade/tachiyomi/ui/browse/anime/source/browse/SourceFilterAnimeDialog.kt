@@ -543,9 +543,9 @@ private fun FilterItem(filter: AnimeFilter<*>, onUpdate: () -> Unit) {
                                 ?.takeIf { index == filter.state?.index },
                         ) {
                             val ascending = if (index == filter.state?.index) {
-                                !filter.state!!.ascending
+                                !(filter.state?.ascending ?: true)
                             } else {
-                                filter.state!!.ascending
+                                true
                             }
                             filter.state = AnimeFilter.Sort.Selection(
                                 index = index,

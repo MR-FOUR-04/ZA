@@ -29,11 +29,13 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import logcat.LogPriority
 import mihon.domain.communitystore.StoreTrustMatcher
 import mihon.domain.communitystore.model.CommunityStore
 import mihon.domain.extension.StoreFetchFailure
 import mihon.domain.extension.anime.interactor.AddAnimeExtensionStore
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -86,27 +88,31 @@ class AnimeExtensionsScreenModel(
                 query.split(",").any { _input ->
                     val input = _input.trim()
                     if (input.isEmpty()) return@any false
+                    // Source name/url/id reads are extension
+                    // code (the home URL can be computed): an
+                    // unreadable source simply does not match
+                    // instead of crashing the extensions screen.
+                    fun sourceMatches(name: () -> String, url: () -> String?, id: () -> Long): Boolean {
+                        return runCatching {
+                            name().contains(input, ignoreCase = true) ||
+                                url()?.contains(input, ignoreCase = true) == true ||
+                                id() == input.toLongOrNull()
+                        }.getOrDefault(false)
+                    }
                     when (extension) {
                         is AnimeExtension.Available -> {
                             extension.sources.any {
-                                it.name.contains(input, ignoreCase = true) ||
-                                    it.baseUrl.contains(input, ignoreCase = true) ||
-                                    it.id == input.toLongOrNull()
+                                sourceMatches({ it.name }, { it.baseUrl }, { it.id })
                             } ||
                                 extension.name.contains(input, ignoreCase = true)
                         }
                         is AnimeExtension.Installed -> {
-                            extension.sources.any {
-                                it.name.contains(input, ignoreCase = true) ||
-                                    it.id == input.toLongOrNull() ||
-                                    if (it is AnimeHttpSource) {
-                                        it.getHomeUrl().contains(
-                                            input,
-                                            ignoreCase = true,
-                                        )
-                                    } else {
-                                        false
-                                    }
+                            extension.sources.any { source ->
+                                sourceMatches(
+                                    { source.name },
+                                    { (source as? AnimeHttpSource)?.getHomeUrl() },
+                                    { source.id },
+                                )
                             } ||
                                 extension.name.contains(input, ignoreCase = true)
                         }
@@ -120,68 +126,77 @@ class AnimeExtensionsScreenModel(
         }
 
         screenModelScope.launchIO {
-            combine(
-                state.map { it.searchQuery }.distinctUntilChanged().debounce(SEARCH_DEBOUNCE_MILLIS),
-                currentDownloads,
-                getExtensions.subscribe(),
-                extensionManager.storeFetchFailures,
-            ) { query, downloads, extensions, storeFailures ->
-                val (_updates, _installed, _available, _untrusted) = extensions
-                val searchQuery = query ?: ""
+            try {
+                combine(
+                    state.map { it.searchQuery }.distinctUntilChanged().debounce(SEARCH_DEBOUNCE_MILLIS),
+                    currentDownloads,
+                    getExtensions.subscribe(),
+                    extensionManager.storeFetchFailures,
+                ) { query, downloads, extensions, storeFailures ->
+                    val (_updates, _installed, _available, _untrusted) = extensions
+                    val searchQuery = query ?: ""
 
-                val itemsGroups: ItemGroups = mutableMapOf()
+                    val itemsGroups: ItemGroups = mutableMapOf()
 
-                val updates = _updates.filter(queryFilter(searchQuery)).map(
-                    extensionMapper(downloads),
-                )
-                if (updates.isNotEmpty()) {
-                    itemsGroups[AnimeExtensionUiModel.Header.Resource(MR.strings.ext_updates_pending)] = updates
-                }
-
-                val installed = _installed.filter(queryFilter(searchQuery)).map(
-                    extensionMapper(downloads),
-                )
-                val untrusted = _untrusted.filter(queryFilter(searchQuery)).map(
-                    extensionMapper(downloads),
-                )
-                if (installed.isNotEmpty() || untrusted.isNotEmpty()) {
-                    itemsGroups[AnimeExtensionUiModel.Header.Resource(MR.strings.ext_installed)] = installed + untrusted
-                }
-
-                val languagesWithExtensions = _available
-                    .filter(queryFilter(searchQuery))
-                    // Group by the normalized code so "en " and "en"
-                    // share one section instead of two "English" rows.
-                    .groupBy { it.lang.trim().lowercase() }
-                    .toSortedMap(LocaleHelper.comparator)
-                    .map { (lang, exts) ->
-                        AnimeExtensionUiModel.Header.Text(
-                            LocaleHelper.getSourceDisplayName(lang, context),
-                        ) to exts.map(extensionMapper(downloads))
+                    val updates = _updates.filter(queryFilter(searchQuery)).map(
+                        extensionMapper(downloads),
+                    )
+                    if (updates.isNotEmpty()) {
+                        itemsGroups[AnimeExtensionUiModel.Header.Resource(MR.strings.ext_updates_pending)] = updates
                     }
 
-                if (languagesWithExtensions.isNotEmpty()) {
-                    itemsGroups.putAll(languagesWithExtensions)
-                }
+                    val installed = _installed.filter(queryFilter(searchQuery)).map(
+                        extensionMapper(downloads),
+                    )
+                    val untrusted = _untrusted.filter(queryFilter(searchQuery)).map(
+                        extensionMapper(downloads),
+                    )
+                    if (installed.isNotEmpty() || untrusted.isNotEmpty()) {
+                        val installedHeader =
+                            AnimeExtensionUiModel.Header.Resource(MR.strings.ext_installed)
+                        itemsGroups[installedHeader] = installed + untrusted
+                    }
 
-                Triple(itemsGroups, extensions, storeFailures)
+                    val languagesWithExtensions = _available
+                        .filter(queryFilter(searchQuery))
+                        // Group by the normalized code so "en " and "en"
+                        // share one section instead of two "English" rows.
+                        .groupBy { it.lang.trim().lowercase() }
+                        .toSortedMap(LocaleHelper.comparator)
+                        .map { (lang, exts) ->
+                            AnimeExtensionUiModel.Header.Text(
+                                LocaleHelper.getSourceDisplayName(lang, context),
+                            ) to exts.map(extensionMapper(downloads))
+                        }
+
+                    if (languagesWithExtensions.isNotEmpty()) {
+                        itemsGroups.putAll(languagesWithExtensions)
+                    }
+
+                    Triple(itemsGroups, extensions, storeFailures)
+                }
+                    .collectLatest { (itemsGroups, extensions, storeFailures) ->
+                        mutableState.update { state ->
+                            state.copy(
+                                isLoading = false,
+                                items = itemsGroups,
+                                availableCount = extensions.available.size,
+                                hiddenByContentFilter = extensions.hiddenByContentFilter,
+                                hiddenByLanguage = extensions.hiddenByLanguage,
+                                storeFailures = storeFailures,
+                                storeMatches = StoreTrustMatcher.matches(
+                                    untrusted = extensions.untrusted.map { it.pkgName to it.signatureHash },
+                                    side = CommunityStore.Side.ANIME,
+                                ).associate { it.pkgName to it.store },
+                            )
+                        }
+                    }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Extensions derivation failed" }
+                mutableState.update { it.copy(isLoading = false) }
             }
-                .collectLatest { (itemsGroups, extensions, storeFailures) ->
-                    mutableState.update { state ->
-                        state.copy(
-                            isLoading = false,
-                            items = itemsGroups,
-                            availableCount = extensions.available.size,
-                            hiddenByContentFilter = extensions.hiddenByContentFilter,
-                            hiddenByLanguage = extensions.hiddenByLanguage,
-                            storeFailures = storeFailures,
-                            storeMatches = StoreTrustMatcher.matches(
-                                untrusted = extensions.untrusted.map { it.pkgName to it.signatureHash },
-                                side = CommunityStore.Side.ANIME,
-                            ).associate { it.pkgName to it.store },
-                        )
-                    }
-                }
         }
         screenModelScope.launchIO { findAvailableExtensions() }
 
@@ -520,13 +535,27 @@ class AnimeExtensionsScreenModel(
     }
 
     fun uninstallExtension(extension: AnimeExtension) {
-        extensionManager.uninstallExtension(extension)
+        // Synchronous tap path: a missing uninstaller activity
+        // degrades to a logged no-op (the installer itself also
+        // guards its startActivity with the private fallback).
+        runCatching { extensionManager.uninstallExtension(extension) }
+            .onFailure { e ->
+                if (e is CancellationException) throw e
+                logcat(LogPriority.ERROR, e) { "Uninstall failed for ${extension.pkgName}" }
+            }
     }
 
     fun findAvailableExtensions() {
         screenModelScope.launchIO {
             mutableState.update { it.copy(isRefreshing = true) }
-            extensionManager.findAvailableExtensions()
+
+            try {
+                extensionManager.findAvailableExtensions()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Extension refresh failed" }
+            }
 
             // Fake slower refresh so it doesn't seem like it's not doing anything
             delay(1.seconds)
@@ -537,7 +566,13 @@ class AnimeExtensionsScreenModel(
 
     fun trustExtension(extension: AnimeExtension.Untrusted) {
         screenModelScope.launch {
-            extensionManager.trust(extension)
+            try {
+                extensionManager.trust(extension)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Trust failed for ${extension.pkgName}" }
+            }
         }
     }
 
@@ -549,9 +584,15 @@ class AnimeExtensionsScreenModel(
     fun addStoreAndTrust(extension: AnimeExtension.Untrusted) {
         val store = state.value.storeMatches[extension.pkgName] ?: return
         screenModelScope.launchIO {
-            addExtensionStore(store.storeUrl)
-            extensionManager.trust(extension)
-            extensionManager.findAvailableExtensions()
+            try {
+                addExtensionStore(store.storeUrl)
+                extensionManager.trust(extension)
+                extensionManager.findAvailableExtensions()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Add-store-and-trust failed for ${extension.pkgName}" }
+            }
         }
     }
 

@@ -3,13 +3,16 @@ package eu.kanade.tachiyomi.extension.manga.util
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.net.Uri
+import android.os.Build
 import android.os.IBinder
 import eu.kanade.domain.base.BasePreferences
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.extension.InstallStep
 import eu.kanade.tachiyomi.extension.InstallTierGate
+import eu.kanade.tachiyomi.extension.LivePackageInstallerSessions
 import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.extension.manga.installer.InstallerManga
 import eu.kanade.tachiyomi.extension.manga.installer.PackageInstallerInstallerManga
@@ -37,7 +40,46 @@ class MangaExtensionInstallService : Service() {
             setContentTitle(stringResource(MR.strings.ext_install_service_notif))
             setProgress(100, 100, true)
         }.build()
-        startForeground(Notifications.ID_EXTENSION_INSTALLER, notification)
+        // dataSync (manifest): the queue and the Shizuku
+        // permission wait legitimately outlive
+        // shortService's ~3-minute budget.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(
+                Notifications.ID_EXTENSION_INSTALLER,
+                notification,
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+            )
+        } else {
+            startForeground(Notifications.ID_EXTENSION_INSTALLER, notification)
+        }
+        // Sessions a dead process or service left staged
+        // are abandoned now, before this service creates
+        // any of its own; the other side's live session is
+        // registered and never touched.
+        LivePackageInstallerSessions.abandonOrphans(packageManager.packageInstaller)
+    }
+
+    // API 34 timeout callback. Settles the installer's
+    // entries and stops instead of letting the system
+    // kill the process with sessions orphaned.
+    override fun onTimeout(startId: Int) {
+        handleTimeout()
+    }
+
+    // API 35+ timeout callback (dataSync budget): same
+    // settle-and-stop as the API 34 form.
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        handleTimeout()
+    }
+
+    private fun handleTimeout() {
+        logcat(LogPriority.ERROR) { "Install service timed out by the system; settling" }
+        val current = installer
+        if (current != null) {
+            current.settleAllAndStop()
+        } else {
+            stopSelf()
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

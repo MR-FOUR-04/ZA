@@ -30,6 +30,7 @@ import eu.kanade.tachiyomi.util.removeBackgrounds
 import eu.kanade.tachiyomi.util.removeCovers
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -40,10 +41,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import logcat.LogPriority
 import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.core.common.preference.mapAsCheckboxState
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.category.anime.interactor.GetAnimeCategories
 import tachiyomi.domain.category.anime.interactor.SetAnimeCategories
 import tachiyomi.domain.category.model.Category
@@ -88,11 +91,27 @@ class BrowseAnimeSourceScreenModel(
 
     val source = sourceManager.getOrStub(sourceId)
 
+    /**
+     * The source's fresh filter list. `getFilterList` is
+     * extension code: a throwing implementation (broken
+     * extension, null values from Java) degrades to an empty
+     * filter list instead of crashing catalogue construction
+     * or any later filter read.
+     */
+    private fun freshFilterList(): AnimeFilterList {
+        return runCatching { source.getFilterList() }
+            .getOrElse { e ->
+                if (e is CancellationException) throw e
+                logcat(LogPriority.ERROR, e) { "getFilterList failed for source $sourceId" }
+                AnimeFilterList()
+            }
+    }
+
     init {
         mutableState.update {
             var query: String? = null
             var listing = it.listing
-            val freshFilters = source.getFilterList()
+            val freshFilters = freshFilterList()
 
             if (listing is Listing.Search) {
                 query = listing.query
@@ -125,8 +144,21 @@ class BrowseAnimeSourceScreenModel(
             )
         }
 
-        if (!getIncognitoState.await(source.id)) {
-            sourcePreferences.lastUsedAnimeSource().set(source.id)
+        // Fail closed: an unreadable incognito state (extension
+        // identity read, preference failure) records no last-used
+        // source instead of crashing construction.
+        val incognito = runCatching { getIncognitoState.await(source.id) }
+            .getOrElse { e ->
+                if (e is CancellationException) throw e
+                logcat(LogPriority.ERROR, e) { "Incognito state read failed for source $sourceId" }
+                true
+            }
+        if (!incognito) {
+            runCatching { sourcePreferences.lastUsedAnimeSource().set(source.id) }
+                .onFailure { e ->
+                    if (e is CancellationException) throw e
+                    logcat(LogPriority.ERROR, e) { "Last-used source write failed for $sourceId" }
+                }
         }
 
         // The tier gate follows this catalogue for its whole
@@ -147,18 +179,33 @@ class BrowseAnimeSourceScreenModel(
             )
         }
         screenModelScope.launch {
-            combine(
-                sourcePreferences.mangaContentTierChanges(),
-                animeExtensionManager.installedExtensionsFlow,
-                animeExtensionManager.isInitialized,
-            ) { tier, _, _ -> tier }.collect { tier ->
-                mutableState.update {
-                    val missing = isSourceMissing()
-                    it.copy(
-                        sourceMissing = missing,
-                        tierHidden = !missing && isTierHidden(tier),
-                    )
+            try {
+                combine(
+                    sourcePreferences.mangaContentTierChanges(),
+                    animeExtensionManager.installedExtensionsFlow,
+                    animeExtensionManager.isInitialized,
+                ) { tier, _, _ -> tier }.collect { tier ->
+                    // Extension identity reads inside the gate
+                    // checks are guarded per emission so one
+                    // bad read neither crashes nor kills the
+                    // tier collector.
+                    runCatching {
+                        mutableState.update {
+                            val missing = isSourceMissing()
+                            it.copy(
+                                sourceMissing = missing,
+                                tierHidden = !missing && isTierHidden(tier),
+                            )
+                        }
+                    }.onFailure { e ->
+                        if (e is CancellationException) throw e
+                        logcat(LogPriority.ERROR, e) { "Tier gate update failed for source $sourceId" }
+                    }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Tier gate collector failed for source $sourceId" }
             }
         }
 
@@ -188,19 +235,35 @@ class BrowseAnimeSourceScreenModel(
     private fun isSourceMissing(): Boolean {
         if (sourceId == LocalAnimeSource.ID) return false
         if (!animeExtensionManager.isInitialized.value) return false
-        return animeExtensionManager.installedExtensionsFlow.value
-            .none { extension -> extension.sources.any { it.id == sourceId } }
+        // An unreadable source identity proves nothing about
+        // presence: fail closed as missing rather than crash.
+        return runCatching {
+            animeExtensionManager.installedExtensionsFlow.value
+                .none { extension -> extension.sources.any { it.id == sourceId } }
+        }.getOrElse { e ->
+            if (e is CancellationException) throw e
+            logcat(LogPriority.ERROR, e) { "Source presence check failed for $sourceId" }
+            true
+        }
     }
 
     private fun isTierHidden(tier: MangaContentTier): Boolean {
-        val warning = animeExtensionManager.installedExtensionsFlow.value
-            .firstOrNull { extension -> extension.sources.any { it.id == sourceId } }
-            ?.contentWarning
-        return !UnifiedSearchRules.isAnimeSourceVisible(
-            warning = warning,
-            tier = tier,
-            isLocalSource = sourceId == LocalAnimeSource.ID,
-        )
+        // Fail closed: an unreadable warning lookup hides the
+        // catalogue instead of crashing or flashing it.
+        return runCatching {
+            val warning = animeExtensionManager.installedExtensionsFlow.value
+                .firstOrNull { extension -> extension.sources.any { it.id == sourceId } }
+                ?.contentWarning
+            !UnifiedSearchRules.isAnimeSourceVisible(
+                warning = warning,
+                tier = tier,
+                isLocalSource = sourceId == LocalAnimeSource.ID,
+            )
+        }.getOrElse { e ->
+            if (e is CancellationException) throw e
+            logcat(LogPriority.ERROR, e) { "Tier visibility check failed for $sourceId" }
+            true
+        }
     }
 
     /**
@@ -260,7 +323,7 @@ class BrowseAnimeSourceScreenModel(
 
     fun resetFilters() {
         mutableState.update {
-            it.copy(filters = source.getFilterList(), selectedGenre = null, sheetFilters = null)
+            it.copy(filters = freshFilterList(), selectedGenre = null, sheetFilters = null)
         }
     }
 
@@ -341,11 +404,21 @@ class BrowseAnimeSourceScreenModel(
         // literally named "all" or "more" must not
         // collide with the row's sentinel keys or render
         // a second All chip.
-        val genreFilter = genreFilterOf(filters) ?: return emptyList()
-        val primaryOrNamed = isPrimaryOrNamedGenreFilter(genreFilter, filters)
-        return genreOptionNames(genreFilter)
-            .filter { VerseGenres.isGenreSpeakingOption(it, primaryOrNamed) }
-            .distinctBy { VerseGenres.genreOptionKey(it) }
+        // Filter content is extension data: a malformed filter
+        // (null name/state from Java, a throwing toString)
+        // degrades to no genre chips instead of crashing
+        // catalogue construction.
+        return runCatching {
+            val genreFilter = genreFilterOf(filters) ?: return@runCatching emptyList()
+            val primaryOrNamed = isPrimaryOrNamedGenreFilter(genreFilter, filters)
+            genreOptionNames(genreFilter)
+                .filter { VerseGenres.isGenreSpeakingOption(it, primaryOrNamed) }
+                .distinctBy { VerseGenres.genreOptionKey(it) }
+        }.getOrElse { e ->
+            if (e is CancellationException) throw e
+            logcat(LogPriority.ERROR, e) { "Genre options derivation failed for source $sourceId" }
+            emptyList()
+        }
     }
 
     private fun genreOptionNames(filter: AnimeFilter<*>): List<String> {
@@ -463,6 +536,17 @@ class BrowseAnimeSourceScreenModel(
      * genre filter's spelling of it when offered.
      */
     private fun genreSelectionOf(filters: AnimeFilterList): String? {
+        // Same malformed-filter guard as genreOptionsOf: an
+        // unreadable derivation claims no genre.
+        return runCatching { genreSelectionOfInternal(filters) }
+            .getOrElse { e ->
+                if (e is CancellationException) throw e
+                logcat(LogPriority.ERROR, e) { "Genre selection derivation failed for source $sourceId" }
+                null
+            }
+    }
+
+    private fun genreSelectionOfInternal(filters: AnimeFilterList): String? {
         // Enforced genres by key, each keeping the
         // spelling that first enforced it, so the claim
         // carries a real source spelling even when the
@@ -554,7 +638,7 @@ class BrowseAnimeSourceScreenModel(
 
     fun search(query: String? = null, filters: AnimeFilterList? = null) {
         val input = state.value.listing as? Listing.Search
-            ?: Listing.Search(query = null, filters = source.getFilterList())
+            ?: Listing.Search(query = null, filters = freshFilterList())
 
         // An identical text search never restarts: the IME action
         // on an already-searched query keeps the current results.
@@ -615,7 +699,7 @@ class BrowseAnimeSourceScreenModel(
     }
 
     fun searchGenre(genreName: String) {
-        val defaultFilters = source.getFilterList()
+        val defaultFilters = freshFilterList()
         // The genre-named filter speaks first; any other filter
         // offering the genre is the fallback. Either way the genre
         // is set on a filter that actually offers it — the same
@@ -762,56 +846,72 @@ class BrowseAnimeSourceScreenModel(
      */
     fun changeAnimeFavorite(anime: Anime) {
         screenModelScope.launch {
-            var new = anime.copy(
-                favorite = !anime.favorite,
-                dateAdded = when (anime.favorite) {
-                    true -> 0
-                    false -> Instant.now().toEpochMilli()
-                },
-            )
+            try {
+                var new = anime.copy(
+                    favorite = !anime.favorite,
+                    dateAdded = when (anime.favorite) {
+                        true -> 0
+                        false -> Instant.now().toEpochMilli()
+                    },
+                )
 
-            if (!new.favorite) {
-                new = new.removeCovers(coverCache)
-                new = new.removeBackgrounds(backgroundCache)
-            } else {
-                setAnimeDefaultEpisodeFlags.await(anime)
-                addTracks.bindEnhancedTrackers(anime, source)
+                if (!new.favorite) {
+                    new = new.removeCovers(coverCache)
+                    new = new.removeBackgrounds(backgroundCache)
+                } else {
+                    setAnimeDefaultEpisodeFlags.await(anime)
+                    addTracks.bindEnhancedTrackers(anime, source)
+                }
+
+                updateAnime.await(new.toAnimeUpdate())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Favorite toggle failed for anime ${anime.id}" }
             }
-
-            updateAnime.await(new.toAnimeUpdate())
         }
     }
 
     fun addFavorite(anime: Anime) {
         screenModelScope.launch {
-            val categories = getCategories()
-            val defaultCategoryId = libraryPreferences.defaultAnimeCategory().get()
-            val defaultCategory = categories.find { it.id == defaultCategoryId.toLong() }
+            try {
+                addFavoriteInternal(anime)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Add favorite failed for anime ${anime.id}" }
+            }
+        }
+    }
 
-            when {
-                // Default category set
-                defaultCategory != null -> {
-                    moveAnimeToCategories(anime, defaultCategory)
+    private suspend fun addFavoriteInternal(anime: Anime) {
+        val categories = getCategories()
+        val defaultCategoryId = libraryPreferences.defaultAnimeCategory().get()
+        val defaultCategory = categories.find { it.id == defaultCategoryId.toLong() }
 
-                    changeAnimeFavorite(anime)
-                }
-                // Automatic 'Default' or no categories
-                defaultCategoryId == 0 || categories.isEmpty() -> {
-                    moveAnimeToCategories(anime)
+        when {
+            // Default category set
+            defaultCategory != null -> {
+                moveAnimeToCategories(anime, defaultCategory)
 
-                    changeAnimeFavorite(anime)
-                }
+                changeAnimeFavorite(anime)
+            }
+            // Automatic 'Default' or no categories
+            defaultCategoryId == 0 || categories.isEmpty() -> {
+                moveAnimeToCategories(anime)
 
-                // Choose a category
-                else -> {
-                    val preselectedIds = getCategories.await(anime.id).map { it.id }
-                    setDialog(
-                        Dialog.ChangeAnimeCategory(
-                            anime,
-                            categories.mapAsCheckboxState { it.id in preselectedIds }.toImmutableList(),
-                        ),
-                    )
-                }
+                changeAnimeFavorite(anime)
+            }
+
+            // Choose a category
+            else -> {
+                val preselectedIds = getCategories.await(anime.id).map { it.id }
+                setDialog(
+                    Dialog.ChangeAnimeCategory(
+                        anime,
+                        categories.mapAsCheckboxState { it.id in preselectedIds }.toImmutableList(),
+                    ),
+                )
             }
         }
     }
@@ -838,10 +938,16 @@ class BrowseAnimeSourceScreenModel(
 
     fun moveAnimeToCategories(anime: Anime, categoryIds: List<Long>) {
         screenModelScope.launchIO {
-            setAnimeCategories.await(
-                animeId = anime.id,
-                categoryIds = categoryIds.toList(),
-            )
+            try {
+                setAnimeCategories.await(
+                    animeId = anime.id,
+                    categoryIds = categoryIds.toList(),
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Category move failed for anime ${anime.id}" }
+            }
         }
     }
 
@@ -860,9 +966,9 @@ class BrowseAnimeSourceScreenModel(
             it.copy(
                 dialog = Dialog.Filter,
                 sheetFilters = if (it.listing is Listing.Search) {
-                    copyFilterStates(it.filters, source.getFilterList())
+                    copyFilterStates(it.filters, freshFilterList())
                 } else {
-                    unfilteredSheetFilters(source.getFilterList())
+                    unfilteredSheetFilters(freshFilterList())
                 },
             )
         }
@@ -940,9 +1046,9 @@ class BrowseAnimeSourceScreenModel(
         mutableState.update {
             it.copy(
                 sheetFilters = if (it.listing is Listing.Search) {
-                    source.getFilterList()
+                    freshFilterList()
                 } else {
-                    unfilteredSheetFilters(source.getFilterList())
+                    unfilteredSheetFilters(freshFilterList())
                 },
             )
         }
@@ -967,8 +1073,22 @@ class BrowseAnimeSourceScreenModel(
             is AnimeFilter.CheckBox -> if (from is AnimeFilter.CheckBox) to.state = from.state
             is AnimeFilter.TriState -> if (from is AnimeFilter.TriState) to.state = from.state
             is AnimeFilter.Text -> if (from is AnimeFilter.Text) to.state = from.state
-            is AnimeFilter.Select<*> -> if (from is AnimeFilter.Select<*>) to.state = from.state
-            is AnimeFilter.Sort -> if (from is AnimeFilter.Sort) to.state = from.state
+            // Indices clamp to the fresh list's bounds: a source
+            // whose filter values shrank between the applied list
+            // and the sheet list must not carry an out-of-range
+            // index into the dialog or the extension's search.
+            is AnimeFilter.Select<*> -> if (from is AnimeFilter.Select<*>) {
+                to.state = if (to.values.isEmpty()) 0 else from.state.coerceIn(to.values.indices)
+            }
+            is AnimeFilter.Sort -> if (from is AnimeFilter.Sort) {
+                to.state = from.state?.let { selection ->
+                    if (to.values.isEmpty()) {
+                        null
+                    } else {
+                        selection.copy(index = selection.index.coerceIn(to.values.indices))
+                    }
+                }
+            }
             is AnimeFilter.Group<*> -> if (from is AnimeFilter.Group<*>) {
                 val fromChildren = from.state.filterIsInstance<AnimeFilter<*>>()
                 val toChildren = to.state.filterIsInstance<AnimeFilter<*>>()

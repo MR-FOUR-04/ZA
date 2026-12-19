@@ -103,9 +103,31 @@ class AnimeExtensionDetailsScreenModel(
     fun clearCookies() {
         val extension = state.value.extension ?: return
 
+        // baseUrl and getHomeUrl run extension code; a
+        // throwing source skips cookie clearing instead of
+        // crashing the tap. Each read is guarded separately
+        // so one throw does not lose the other URL.
         val urls = extension.sources
             .filterIsInstance<AnimeHttpSource>()
-            .flatMap { listOf(it.baseUrl, it.getHomeUrl()) }
+            .flatMap { source ->
+                listOf(
+                    runCatching { source.baseUrl }
+                        .onFailure {
+                            logcat(LogPriority.ERROR, it) {
+                                "Failed to read baseUrl for cookie clearing"
+                            }
+                        }
+                        .getOrNull(),
+                    runCatching { source.getHomeUrl() }
+                        .onFailure {
+                            logcat(LogPriority.ERROR, it) {
+                                "Failed to read home URL for cookie clearing"
+                            }
+                        }
+                        .getOrNull(),
+                )
+            }
+            .filterNotNull()
             .filter { it.isNotEmpty() }
             .distinct()
 
@@ -131,8 +153,11 @@ class AnimeExtensionDetailsScreenModel(
     }
 
     fun toggleSources(enable: Boolean) {
+        // Id reads run extension code; an id-throwing source
+        // cannot be toggled and drops out instead of
+        // crashing the tap.
         state.value.extension?.sources
-            ?.map { it.id }
+            ?.mapNotNull { runCatching { it.id }.getOrNull() }
             ?.let { toggleSource.await(it, enable) }
     }
 

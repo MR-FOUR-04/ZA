@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.extension.anime.util
 
 import android.app.DownloadManager
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -10,7 +11,11 @@ import android.os.Environment
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
 import eu.kanade.domain.base.BasePreferences
+import eu.kanade.tachiyomi.R
+import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.extension.InstallStep
 import eu.kanade.tachiyomi.extension.InstallTierGate
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
@@ -18,6 +23,8 @@ import eu.kanade.tachiyomi.extension.anime.installer.InstallerAnime
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import eu.kanade.tachiyomi.util.storage.getUriCompat
 import eu.kanade.tachiyomi.util.system.isPackageInstalled
+import eu.kanade.tachiyomi.util.system.notify
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -32,8 +39,10 @@ import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.transformWhile
 import kotlinx.coroutines.launch
 import logcat.LogPriority
+import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.i18n.MR
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.io.File
@@ -104,7 +113,11 @@ internal class AnimeExtensionInstaller(private val context: Context) {
      * @param url The url of the apk.
      * @param extension The extension to install.
      */
-    fun downloadAndInstall(url: String, extension: AnimeExtension): Flow<InstallStep> {
+    fun downloadAndInstall(
+        url: String,
+        extension: AnimeExtension,
+        onDownloadEnqueued: (Long) -> Unit = {},
+    ): Flow<InstallStep> {
         val pkgName = extension.pkgName
 
         val oldDownload = activeDownloads[pkgName]
@@ -128,9 +141,35 @@ internal class AnimeExtensionInstaller(private val context: Context) {
 
         val id = downloadManager.enqueue(request)
         activeDownloads[pkgName] = id
+        // Lets a durable caller (a download-all run) persist
+        // the system download id before anything can die:
+        // after a process death the download itself lives
+        // on in DownloadManager, and the persisted id is
+        // what resumeDownload reattaches to. A failing
+        // callback must never break the install it observes.
+        try {
+            onDownloadEnqueued(id)
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Download-enqueued callback failed for $pkgName" }
+        }
 
         val downloadStateFlow = MutableStateFlow(InstallStep.Pending)
         downloadsStateFlows[id] = downloadStateFlow
+
+        return installFlow(id, downloadStateFlow)
+    }
+
+    /**
+     * The step flow for one registered download: the
+     * installer's own step state merged with DownloadManager
+     * status polling. Shared by fresh downloads and resumed
+     * ones so both settle, complete, and clean up alike.
+     */
+    private fun installFlow(
+        id: Long,
+        downloadStateFlow: MutableStateFlow<InstallStep>,
+    ): Flow<InstallStep> {
+        val pkgName = activeDownloads.entries.firstOrNull { it.value == id }?.key
 
         // Poll download status
         val pollStatusFlow = downloadStatusFlow(id).mapNotNull { downloadStatus ->
@@ -138,6 +177,10 @@ internal class AnimeExtensionInstaller(private val context: Context) {
             when (downloadStatus) {
                 DownloadManager.STATUS_PENDING -> InstallStep.Pending
                 DownloadManager.STATUS_RUNNING -> InstallStep.Downloading
+                // A failed download settles Error at once
+                // instead of wedging at Downloading until a
+                // receiver or watchdog notices.
+                DownloadManager.STATUS_FAILED -> InstallStep.Error
                 else -> null
             }
         }
@@ -150,8 +193,99 @@ internal class AnimeExtensionInstaller(private val context: Context) {
             // Always notify on main thread
             withUIContext {
                 // Always remove the download when unsubscribed
-                deleteDownload(pkgName)
+                if (pkgName != null) deleteDownload(pkgName)
             }
+        }
+    }
+
+    /**
+     * Reattaches to a DownloadManager download a dead
+     * process left behind, for a resumed durable run: the
+     * download (and its file) survived in the system
+     * service even though this installer's registrations
+     * did not. A download that already succeeded installs
+     * from its file at once — its completion broadcast
+     * fired into a dead process and will never re-fire; a
+     * download still running re-registers the completion
+     * receiver and the status poll. Returns null when the
+     * download is gone, failed, or its file is missing:
+     * the caller falls back to a fresh download.
+     */
+    fun resumeDownload(extension: AnimeExtension, downloadId: Long): Flow<InstallStep>? {
+        val pkgName = extension.pkgName
+        // Register before querying: a completion landing
+        // between the status read and registration would
+        // otherwise fire into no receiver and wedge the
+        // resumed install at Downloading forever. The
+        // installApk re-entry guard makes a broadcast and
+        // the direct successful-install below idempotent.
+        downloadReceiver.register()
+        val oldDownload = activeDownloads[pkgName]
+        if (oldDownload != null && oldDownload != downloadId) {
+            deleteDownload(pkgName)
+            downloadReceiver.register()
+        }
+        activeDownloads[pkgName] = downloadId
+        val downloadStateFlow = MutableStateFlow(InstallStep.Pending)
+        downloadsStateFlows[downloadId] = downloadStateFlow
+
+        val status = try {
+            val query = DownloadManager.Query().setFilterById(downloadId)
+            downloadManager.query(query).use { cursor ->
+                if (!cursor.moveToFirst()) {
+                    null
+                } else {
+                    cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+                }
+            }
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to query resumed download $downloadId" }
+            null
+        }
+        when (status) {
+            DownloadManager.STATUS_SUCCESSFUL -> {
+                val uri = downloadedFileUri(downloadId)
+                if (uri == null) {
+                    deleteDownload(pkgName)
+                    return null
+                }
+                installApk(downloadId, uri)
+            }
+            DownloadManager.STATUS_RUNNING,
+            DownloadManager.STATUS_PENDING,
+            DownloadManager.STATUS_PAUSED,
+            -> Unit // Receiver + poll carry it from here.
+            else -> {
+                // Failed, removed, or unreadable: nothing
+                // worth reattaching to.
+                deleteDownload(pkgName)
+                return null
+            }
+        }
+        return installFlow(downloadId, downloadStateFlow)
+    }
+
+    /**
+     * The local file URI of a succeeded download, or null
+     * when the row or the file itself is gone (system
+     * cleanup, storage cleared): resuming must fall back
+     * to a fresh download, never install from a dangling
+     * URI.
+     */
+    private fun downloadedFileUri(downloadId: Long): Uri? {
+        return try {
+            val query = DownloadManager.Query().setFilterById(downloadId)
+            downloadManager.query(query).use { cursor ->
+                if (!cursor.moveToFirst()) return@use null
+                val localUri = cursor.getString(
+                    cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_LOCAL_URI),
+                )?.removePrefix(FILE_SCHEME) ?: return@use null
+                val file = File(localUri)
+                if (file.isFile) file.getUriCompat(context) else null
+            }
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to locate resumed download $downloadId" }
+            null
         }
     }
 
@@ -163,13 +297,46 @@ internal class AnimeExtensionInstaller(private val context: Context) {
      */
     private fun downloadStatusFlow(id: Long): Flow<Int> = flow {
         val query = DownloadManager.Query().setFilterById(id)
+        var consecutiveQueryFailures = 0
 
         while (true) {
-            // Get the current download status
-            val downloadStatus = downloadManager.query(query).use { cursor ->
-                if (!cursor.moveToFirst()) return@flow
-                cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+            // Get the current download status. A vanished row
+            // (moveToFirst false) settles the install as
+            // failed at once. A null cursor or a query
+            // exception is a provider transient: keep polling
+            // through a bounded run of consecutive failures
+            // before settling failed, so a restarting
+            // provider never fails a healthy download.
+            val downloadStatus = try {
+                val cursor = downloadManager.query(query)
+                if (cursor == null) {
+                    null
+                } else {
+                    cursor.use {
+                        if (!it.moveToFirst()) {
+                            DownloadManager.STATUS_FAILED
+                        } else {
+                            it.getInt(it.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Download status query failed for $id" }
+                null
             }
+
+            if (downloadStatus == null) {
+                consecutiveQueryFailures++
+                if (consecutiveQueryFailures >= MAX_CONSECUTIVE_QUERY_FAILURES) {
+                    emit(DownloadManager.STATUS_FAILED)
+                    return@flow
+                }
+                delay(1.seconds)
+                continue
+            }
+            consecutiveQueryFailures = 0
 
             emit(downloadStatus)
 
@@ -222,7 +389,16 @@ internal class AnimeExtensionInstaller(private val context: Context) {
         // (its entry still queued) captures the permissive
         // manual record and is never refused by the dead
         // run's gate.
-        gateEntryDownloads[downloadId] = pkgName
+        // One dispatch per download: a resumed download
+        // can reach here twice (the direct
+        // already-succeeded install and a completion
+        // broadcast racing it), and a second dispatch
+        // would double-start the installer entry — two
+        // PRIVATE copies writing one temp file, two
+        // service entries for one claim.
+        if (gateEntryDownloads.putIfAbsent(downloadId, pkgName) != null) {
+            return
+        }
         val installer = extensionInstaller.get()
         InstallTierGate.onInstallerEntryStarted(
             pkgName,
@@ -256,7 +432,7 @@ internal class AnimeExtensionInstaller(private val context: Context) {
                         Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION,
                     )
 
-                context.startActivity(intent)
+                launchLegacyInstallPrompt(intent, downloadId)
             }
             BasePreferences.ExtensionInstaller.PRIVATE -> {
                 // Registered synchronously, before the IO
@@ -280,6 +456,47 @@ internal class AnimeExtensionInstaller(private val context: Context) {
                     updateInstallStep(downloadId, InstallStep.Error)
                 }
             }
+        }
+    }
+
+    /**
+     * Launches the LEGACY install prompt. In the foreground the prompt
+     * activity starts directly; in the background, Android 10+
+     * background-activity-launch restrictions silently drop
+     * startActivity (no exception), which used to stall the entry
+     * until the gate expiry — so the prompt is surfaced through a
+     * notification whose PendingIntent is exempt from those
+     * restrictions. The activity re-checks the tier gate before
+     * showing the system prompt, so a stale tap after the entry
+     * settled installs nothing.
+     */
+    private fun launchLegacyInstallPrompt(intent: Intent, downloadId: Long) {
+        val appInForeground = ProcessLifecycleOwner.get().lifecycle.currentState
+            .isAtLeast(Lifecycle.State.STARTED)
+        if (appInForeground) {
+            try {
+                context.startActivity(intent)
+            } catch (e: Exception) {
+                // The prompt activity cannot start (missing activity):
+                // settle Error like the service arm instead of
+                // crashing onReceive.
+                logcat(LogPriority.ERROR, e) { "Failed to start install prompt" }
+                updateInstallStep(downloadId, InstallStep.Error)
+            }
+            return
+        }
+
+        val pendingIntent = PendingIntent.getActivity(
+            context,
+            downloadId.toInt(),
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        context.notify(downloadId.toInt(), Notifications.CHANNEL_EXTENSIONS_UPDATE) {
+            setSmallIcon(R.drawable.ic_ani)
+            setContentTitle(context.stringResource(MR.strings.ext_install_service_notif))
+            setContentIntent(pendingIntent)
+            setAutoCancel(true)
         }
     }
 
@@ -409,7 +626,16 @@ internal class AnimeExtensionInstaller(private val context: Context) {
             @Suppress("DEPRECATION")
             val intent = Intent(Intent.ACTION_UNINSTALL_PACKAGE, "package:$pkgName".toUri())
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.startActivity(intent)
+            try {
+                context.startActivity(intent)
+            } catch (e: Exception) {
+                // No uninstaller activity on this build: fall back
+                // to the private removal path instead of crashing
+                // the tap's main thread.
+                logcat(LogPriority.ERROR, e) { "Uninstall prompt failed for $pkgName" }
+                AnimeExtensionLoader.uninstallPrivateExtension(context, pkgName)
+                AnimeExtensionInstallReceiver.notifyRemoved(context, pkgName)
+            }
         } else {
             AnimeExtensionLoader.uninstallPrivateExtension(context, pkgName)
             AnimeExtensionInstallReceiver.notifyRemoved(context, pkgName)
@@ -493,24 +719,45 @@ internal class AnimeExtensionInstaller(private val context: Context) {
             // Avoid events for downloads we didn't request
             if (id !in activeDownloads.values) return
 
-            val uri = downloadManager.getUriForDownloadedFile(id)
+            // The URI probe, null cursor / null local URI and
+            // a vanished row all settle Error: provider
+            // transients must never throw inside onReceive or
+            // leave the install unsettled.
+            try {
+                val uri = downloadManager.getUriForDownloadedFile(id)
+                if (uri == null) {
+                    logcat(LogPriority.ERROR) { "Couldn't locate downloaded APK" }
+                    updateInstallStep(id, InstallStep.Error)
+                    return
+                }
 
-            // Set next installation step
-            if (uri == null) {
-                logcat(LogPriority.ERROR) { "Couldn't locate downloaded APK" }
-                updateInstallStep(id, InstallStep.Error)
-                return
-            }
-
-            val query = DownloadManager.Query().setFilterById(id)
-            downloadManager.query(query).use { cursor ->
-                if (cursor.moveToFirst()) {
-                    val localUri = cursor.getString(
-                        cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_LOCAL_URI),
-                    ).removePrefix(FILE_SCHEME)
+                val query = DownloadManager.Query().setFilterById(id)
+                val cursor = downloadManager.query(query)
+                if (cursor == null) {
+                    logcat(LogPriority.ERROR) { "Download query returned no cursor for $id" }
+                    updateInstallStep(id, InstallStep.Error)
+                    return
+                }
+                cursor.use {
+                    if (!it.moveToFirst()) {
+                        logcat(LogPriority.ERROR) { "Download row missing for $id" }
+                        updateInstallStep(id, InstallStep.Error)
+                        return@use
+                    }
+                    val localUri = it.getString(
+                        it.getColumnIndexOrThrow(DownloadManager.COLUMN_LOCAL_URI),
+                    )?.removePrefix(FILE_SCHEME)
+                    if (localUri == null) {
+                        logcat(LogPriority.ERROR) { "Download local URI missing for $id" }
+                        updateInstallStep(id, InstallStep.Error)
+                        return@use
+                    }
 
                     installApk(id, File(localUri).getUriCompat(context))
                 }
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Download completion handling failed for $id" }
+                updateInstallStep(id, InstallStep.Error)
             }
         }
     }
@@ -520,5 +767,6 @@ internal class AnimeExtensionInstaller(private val context: Context) {
         const val EXTRA_DOWNLOAD_ID = "AnimeExtensionInstaller.extra.DOWNLOAD_ID"
         const val EXTRA_PKG_NAME = "AnimeExtensionInstaller.extra.PKG_NAME"
         const val FILE_SCHEME = "file://"
+        private const val MAX_CONSECUTIVE_QUERY_FAILURES = 10
     }
 }

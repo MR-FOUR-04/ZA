@@ -103,9 +103,19 @@ class MangaExtensionDetailsScreenModel(
     fun clearCookies() {
         val extension = state.value.extension ?: return
 
+        // baseUrl runs extension code; a throwing source
+        // skips cookie clearing instead of crashing the tap.
         val urls = extension.sources
             .filterIsInstance<HttpSource>()
-            .mapNotNull { it.baseUrl.takeUnless { url -> url.isEmpty() } }
+            .mapNotNull { source ->
+                runCatching { source.baseUrl.takeUnless { url -> url.isEmpty() } }
+                    .onFailure {
+                        logcat(LogPriority.ERROR, it) {
+                            "Failed to read baseUrl for cookie clearing"
+                        }
+                    }
+                    .getOrNull()
+            }
             .distinct()
 
         val cleared = urls.sumOf {
@@ -130,8 +140,11 @@ class MangaExtensionDetailsScreenModel(
     }
 
     fun toggleSources(enable: Boolean) {
+        // Id reads run extension code; an id-throwing source
+        // cannot be toggled and drops out instead of
+        // crashing the tap.
         state.value.extension?.sources
-            ?.map { it.id }
+            ?.mapNotNull { runCatching { it.id }.getOrNull() }
             ?.let { toggleSource.await(it, enable) }
     }
 

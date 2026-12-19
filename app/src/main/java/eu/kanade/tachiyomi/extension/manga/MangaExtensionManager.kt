@@ -13,6 +13,7 @@ import eu.kanade.tachiyomi.extension.manga.util.MangaExtensionInstallReceiver
 import eu.kanade.tachiyomi.extension.manga.util.MangaExtensionInstaller
 import eu.kanade.tachiyomi.extension.manga.util.MangaExtensionLoader
 import eu.kanade.tachiyomi.util.system.toast
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
@@ -85,7 +86,9 @@ class MangaExtensionManager(
 
     fun getExtensionPackage(sourceId: Long): String? {
         return installedExtensionsFlow.value.find { extension ->
-            extension.sources.any { it.id == sourceId }
+            // Per-source guard: an id-throwing source never
+            // matches instead of crashing the lookup.
+            extension.sources.any { runCatching { it.id == sourceId }.getOrDefault(false) }
         }
             ?.pkgName
     }
@@ -93,7 +96,7 @@ class MangaExtensionManager(
     fun getExtensionPackageAsFlow(sourceId: Long): Flow<String?> {
         return installedExtensionsFlow.map { extensions ->
             extensions.find { extension ->
-                extension.sources.any { it.id == sourceId }
+                extension.sources.any { runCatching { it.id == sourceId }.getOrDefault(false) }
             }
                 ?.pkgName
         }
@@ -102,15 +105,24 @@ class MangaExtensionManager(
     fun getAppIconForSource(sourceId: Long): Drawable? {
         val pkgName = installedExtensionsMapFlow.value.values
             .find { ext ->
-                ext.sources.any { it.id == sourceId }
+                ext.sources.any { runCatching { it.id == sourceId }.getOrDefault(false) }
             }
             ?.pkgName
             ?: return null
 
-        return iconMap[pkgName] ?: iconMap.getOrPut(pkgName) {
-            MangaExtensionLoader.getMangaExtensionPackageInfoFromPkgName(context, pkgName)!!.applicationInfo!!
-                .loadIcon(context.packageManager)
-        }
+        iconMap[pkgName]?.let { return it }
+        // The package can vanish between the map read and the
+        // package lookup (uninstalled mid-compose, corrupted
+        // private archive): a missing icon degrades to the
+        // default icon the composable already handles, never a
+        // composition crash.
+        val appInfo = runCatching {
+            MangaExtensionLoader.getMangaExtensionPackageInfoFromPkgName(context, pkgName)
+        }.getOrNull()?.applicationInfo ?: return null
+        val icon = runCatching { appInfo.loadIcon(context.packageManager) }.getOrNull()
+            ?: return null
+        iconMap[pkgName] = icon
+        return icon
     }
 
     private var availableExtensionsSourcesData: Map<Long, StubMangaSource> = emptyMap()
@@ -128,15 +140,25 @@ class MangaExtensionManager(
      * Loads and registers the installed extensions.
      */
     private fun initExtensions() {
-        val extensions = MangaExtensionLoader.loadMangaExtensions(context)
+        // Belt-and-braces behind the loader's per-extension
+        // guards: a loader-level failure (package scan, store
+        // DB) degrades to "no extensions" instead of failing
+        // construction on the main thread at cold start.
+        try {
+            val extensions = MangaExtensionLoader.loadMangaExtensions(context)
 
-        installedExtensionsMapFlow.value = extensions
-            .filterIsInstance<MangaLoadResult.Success>()
-            .associate { it.extension.pkgName to it.extension }
+            installedExtensionsMapFlow.value = extensions
+                .filterIsInstance<MangaLoadResult.Success>()
+                .associate { it.extension.pkgName to it.extension }
 
-        untrustedExtensionsMapFlow.value = extensions
-            .filterIsInstance<MangaLoadResult.Untrusted>()
-            .associate { it.extension.pkgName to it.extension }
+            untrustedExtensionsMapFlow.value = extensions
+                .filterIsInstance<MangaLoadResult.Untrusted>()
+                .associate { it.extension.pkgName to it.extension }
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to load extensions" }
+            installedExtensionsMapFlow.value = emptyMap()
+            untrustedExtensionsMapFlow.value = emptyMap()
+        }
 
         _isInitialized.value = true
     }
@@ -155,11 +177,21 @@ class MangaExtensionManager(
         val extensions: List<MangaExtension.Available> = report?.extensions ?: emptyList()
         _storeFetchFailures.value = report?.failures ?: emptyList()
 
-        enableAdditionalSubLanguages(extensions)
+        // Post-processing runs outside the fetch catch above: a
+        // failure here degrades to the fetched list as-is
+        // instead of escaping into refresh/trust launches.
+        try {
+            enableAdditionalSubLanguages(extensions)
 
-        availableExtensionsMapFlow.value = extensions.associateBy { it.pkgName }
-        updatedInstalledExtensionsStatuses(extensions)
-        setupAvailableExtensionsSourcesDataMap(extensions)
+            availableExtensionsMapFlow.value = extensions.associateBy { it.pkgName }
+            updatedInstalledExtensionsStatuses(extensions)
+            setupAvailableExtensionsSourcesDataMap(extensions)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Available-extensions post-processing failed" }
+            availableExtensionsMapFlow.value = extensions.associateBy { it.pkgName }
+        }
     }
 
     /**
@@ -242,8 +274,24 @@ class MangaExtensionManager(
      *
      * @param extension The extension to be installed.
      */
-    fun installExtension(extension: MangaExtension.Available): Flow<InstallStep> {
-        return installer.downloadAndInstall(api.getApkUrl(extension), extension)
+    fun installExtension(
+        extension: MangaExtension.Available,
+        onDownloadEnqueued: (Long) -> Unit = {},
+    ): Flow<InstallStep> {
+        return installer.downloadAndInstall(api.getApkUrl(extension), extension, onDownloadEnqueued)
+    }
+
+    /**
+     * Reattaches to the DownloadManager download a dead
+     * process left for [extension] (see the installer's
+     * resumeDownload), or null when there is nothing worth
+     * reattaching to and the caller must download fresh.
+     */
+    fun resumeInstallExtension(
+        extension: MangaExtension.Available,
+        downloadId: Long,
+    ): Flow<InstallStep>? {
+        return installer.resumeDownload(extension, downloadId)
     }
 
     /**

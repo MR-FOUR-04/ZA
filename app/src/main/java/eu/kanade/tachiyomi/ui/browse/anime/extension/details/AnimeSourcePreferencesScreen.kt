@@ -39,6 +39,9 @@ import eu.kanade.tachiyomi.animesource.ConfigurableAnimeSource
 import eu.kanade.tachiyomi.animesource.sourcePreferences
 import eu.kanade.tachiyomi.data.preference.SharedPreferencesDataStore
 import eu.kanade.tachiyomi.widget.TachiyomiTextInputEditText.Companion.setIncognito
+import kotlinx.coroutines.CancellationException
+import logcat.LogPriority
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.screens.LoadingScreen
@@ -137,10 +140,21 @@ class SourcePreferencesFragment : PreferenceFragmentCompat() {
         val sourceScreen = preferenceManager.createPreferenceScreen(requireContext())
 
         if (source is ConfigurableAnimeSource) {
-            val dataStore = SharedPreferencesDataStore(source.sourcePreferences())
-            preferenceManager.preferenceDataStore = dataStore
-
-            source.setupPreferenceScreen(sourceScreen)
+            // sourcePreferences() and setupPreferenceScreen are
+            // extension code: a throwing implementation (including
+            // an Error) degrades to an empty settings screen with
+            // no data store installed instead of crashing
+            // onCreatePreferences.
+            runCatching {
+                preferenceManager.preferenceDataStore =
+                    SharedPreferencesDataStore(source.sourcePreferences())
+                source.setupPreferenceScreen(sourceScreen)
+            }.onFailure { e ->
+                if (e is CancellationException) throw e
+                logcat(LogPriority.ERROR, e) { "Source preferences failed for source $sourceId" }
+                preferenceManager.preferenceDataStore = null
+                return preferenceManager.createPreferenceScreen(requireContext())
+            }
             sourceScreen.forEach { pref ->
                 pref.isIconSpaceReserved = false
                 pref.isSingleLineTitle = false

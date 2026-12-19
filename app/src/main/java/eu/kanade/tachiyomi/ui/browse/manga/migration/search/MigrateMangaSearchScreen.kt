@@ -36,9 +36,11 @@ class MigrateMangaSearchScreen(private val mangaId: Long) : Screen() {
             onChangeSearchFilter = screenModel::setSourceFilter,
             onToggleResults = screenModel::toggleFilterResults,
             onClickSource = {
-                navigator.push(
-                    MangaSourceSearchScreen(dialogState.manga!!, it.id, state.searchQuery),
-                )
+                dialogState.manga?.let { manga ->
+                    navigator.push(
+                        MangaSourceSearchScreen(manga, it.id, state.searchQuery),
+                    )
+                }
             },
             onClickItem = {
                 dialogScreenModel.setDialog(
@@ -50,24 +52,27 @@ class MigrateMangaSearchScreen(private val mangaId: Long) : Screen() {
 
         when (val dialog = dialogState.dialog) {
             is MangaMigrateSearchScreenDialogScreenModel.Dialog.Migrate -> {
-                MigrateMangaDialog(
-                    oldManga = dialogState.manga!!,
-                    newManga = dialog.manga,
-                    screenModel = rememberScreenModel { MigrateMangaDialogScreenModel() },
-                    onDismissRequest = { dialogScreenModel.setDialog(null) },
-                    onClickTitle = {
-                        navigator.push(MangaScreen(dialog.manga.id, true))
-                    },
-                    onPopScreen = {
-                        if (navigator.lastItem is MangaScreen) {
-                            val lastItem = navigator.lastItem
-                            navigator.popUntil { navigator.items.contains(lastItem) }
-                            navigator.push(MangaScreen(dialog.manga.id))
-                        } else {
-                            navigator.replace(MangaScreen(dialog.manga.id))
-                        }
-                    },
-                )
+                val oldManga = dialogState.manga
+                if (oldManga != null) {
+                    MigrateMangaDialog(
+                        oldManga = oldManga,
+                        newManga = dialog.manga,
+                        screenModel = rememberScreenModel { MigrateMangaDialogScreenModel() },
+                        onDismissRequest = { dialogScreenModel.setDialog(null) },
+                        onClickTitle = {
+                            navigator.push(MangaScreen(dialog.manga.id, true))
+                        },
+                        onPopScreen = {
+                            if (navigator.lastItem is MangaScreen) {
+                                val lastItem = navigator.lastItem
+                                navigator.popUntil { navigator.items.contains(lastItem) }
+                                navigator.push(MangaScreen(dialog.manga.id))
+                            } else {
+                                navigator.replace(MangaScreen(dialog.manga.id))
+                            }
+                        },
+                    )
+                }
             }
             else -> {}
         }

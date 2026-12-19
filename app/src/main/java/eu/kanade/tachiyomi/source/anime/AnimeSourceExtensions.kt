@@ -38,7 +38,8 @@ fun AnimeSource.isLocalOrStub(): Boolean = isLocal() || this is StubAnimeSource
 
 fun AnimeSource?.isSourceForTorrents(): Boolean {
     if (this == null || this.isLocalOrStub()) return false
-    val sourceUsed = Injekt.get<AnimeExtensionManager>().installedExtensionsFlow.value
-        .find { ext -> ext.sources.any { it.id == this.id } }!!
-    return sourceUsed.isTorrent
+    // The extension may have been uninstalled or become untrusted
+    // while this source snapshot was on screen.
+    return Injekt.get<AnimeExtensionManager>().installedExtensionsFlow.value
+        .find { ext -> ext.sources.any { it.id == this.id } }?.isTorrent ?: false
 }

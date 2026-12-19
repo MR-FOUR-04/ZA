@@ -16,6 +16,7 @@ import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.SourceFactory
 import eu.kanade.tachiyomi.util.lang.Hash
 import eu.kanade.tachiyomi.util.system.ChildFirstPathClassLoader
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
@@ -25,6 +26,10 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.source.model.legacyLangOf
 import uy.kohesive.injekt.injectLazy
 import java.io.File
+import java.io.FileOutputStream
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.util.UUID
 
 /**
  * Class that handles the loading of the extensions. Supports two kinds of extensions:
@@ -114,24 +119,41 @@ internal object MangaExtensionLoader {
             }
         }
 
+        val dir = getPrivateExtensionDir(context)
         val target = File(
-            getPrivateExtensionDir(context),
+            dir,
             "${extension.packageName}.$PRIVATE_EXTENSION_EXTENSION",
         )
+        // Atomic replace: the new archive is copied to a
+        // temp file in the same directory, fsynced, marked
+        // read-only, then renamed over the target. The old
+        // working archive is never deleted or truncated
+        // first, so process death, an OEM kill, a full
+        // disk, or a cancel mid-copy leaves the old version
+        // fully intact — the rename is the single instant
+        // the new version becomes visible, whole or not at
+        // all. Every failure path deletes only the temp.
+        // Unique per invocation: two concurrent installs
+        // of the same package (e.g. a resumed run racing
+        // a manual one, possibly across processes) must
+        // never share a temp file — with a fixed name
+        // they would truncate and rename each other's
+        // half-copied archive. A stale temp from a dead
+        // process is simply never reused; no sweep is
+        // needed (and none is safe cross-process).
+        val temp = File(
+            dir,
+            "${extension.packageName}.$PRIVATE_EXTENSION_EXTENSION.${UUID.randomUUID()}.tmp",
+        )
         return try {
-            // Cancel checks bracket the final move: before
-            // it starts, between copy chunks, and before
-            // the added/replaced notification — a cancelled
-            // install leaves no partial target behind.
+            // Cancel checks bracket the copy: before it
+            // starts, between chunks, and before the
+            // rename — a cancelled install leaves the old
+            // archive untouched and no temp behind.
             if (isCancelled()) return false
-            target.delete()
-            target.parentFile?.mkdirs()
-            val copied = file.inputStream().use { input ->
-                target.outputStream().use { output ->
-                    // Same read-only marking as
-                    // copyAndSetReadOnlyTo: after the
-                    // stream opens, before the bytes land.
-                    target.setReadOnly()
+            dir.mkdirs()
+            val copied = FileOutputStream(temp).use { output ->
+                file.inputStream().use { input ->
                     val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
                     var cancelled = false
                     while (true) {
@@ -144,15 +166,45 @@ internal object MangaExtensionLoader {
                         output.write(buffer, 0, read)
                     }
                     !cancelled
+                }.also { completed ->
+                    if (completed) {
+                        output.flush()
+                        output.fd.sync()
+                    }
                 }
             }
             if (!copied || isCancelled()) {
-                target.delete()
+                temp.delete()
                 return false
             }
+            // Read-only before the rename: Android 14+
+            // refuses to load writable dex, and the rename
+            // carries the temp's permissions onto the
+            // target atomically with its bytes.
+            temp.setReadOnly()
+            try {
+                Files.move(
+                    temp.toPath(),
+                    target.toPath(),
+                    StandardCopyOption.ATOMIC_MOVE,
+                    StandardCopyOption.REPLACE_EXISTING,
+                )
+            } catch (_: java.nio.file.AtomicMoveNotSupportedException) {
+                // Same-directory move without the atomic
+                // flag is still a single rename(2) on
+                // Android's filesystems: the target is
+                // replaced whole, never truncated first.
+                Files.move(
+                    temp.toPath(),
+                    target.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING,
+                )
+            }
+            syncDirectory(dir)
             // Accepted residual: a cancel landing after
-            // this final check (the file fully copied)
-            // still installs — honest accounting, the same
+            // the rename still installs — the window is
+            // now the rename itself, and honest accounting
+            // counts the landed package installed, the same
             // accepted class as the commit-exec residual.
             if (currentExtension != null) {
                 MangaExtensionInstallReceiver.notifyReplaced(context, extension.packageName)
@@ -162,13 +214,38 @@ internal object MangaExtensionLoader {
             true
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e) { "Failed to copy extension file." }
-            target.delete()
+            temp.delete()
             false
         }
     }
 
     fun uninstallPrivateExtension(context: Context, pkgName: String) {
         File(getPrivateExtensionDir(context), "$pkgName.$PRIVATE_EXTENSION_EXTENSION").delete()
+    }
+
+    /**
+     * Best-effort fsync of [dir] after a rename, so the
+     * rename itself — not only the file's bytes — survives
+     * a power loss. Process death never needed it (the
+     * page cache outlives the process); a failure here
+     * leaves the rename correct, just not power-loss
+     * durable, so it is logged and ignored.
+     */
+    private fun syncDirectory(dir: File) {
+        try {
+            val fd = android.system.Os.open(
+                dir.absolutePath,
+                android.system.OsConstants.O_RDONLY,
+                0,
+            )
+            try {
+                android.system.Os.fsync(fd)
+            } finally {
+                android.system.Os.close(fd)
+            }
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to sync private extension directory" }
+        }
     }
 
     /**
@@ -223,10 +300,24 @@ internal object MangaExtensionLoader {
 
         if (extPkgs.isEmpty()) return emptyList()
 
-        // Load each extension concurrently and wait for completion
+        // Load each extension concurrently and wait for completion.
+        // Per-extension loading is total: one malformed extension
+        // (a null/throwing language getter, a store DB failure, a
+        // broken icon) degrades to a load error for that package
+        // alone instead of failing the whole batch and crashing
+        // cold start before any UI could uninstall it.
         return runBlocking {
-            val deferred = extPkgs.map {
-                async { loadMangaExtension(context, it) }
+            val deferred = extPkgs.map { extPkg ->
+                async {
+                    runCatching { loadMangaExtension(context, extPkg) }
+                        .getOrElse { e ->
+                            if (e is CancellationException) throw e
+                            logcat(LogPriority.ERROR, e) {
+                                "Extension load error: ${extPkg.packageInfo.packageName}"
+                            }
+                            MangaLoadResult.Error
+                        }
+                }
             }
             deferred.awaitAll()
         }
@@ -237,12 +328,26 @@ internal object MangaExtensionLoader {
      * contains the required feature flag before trying to load it.
      */
     suspend fun loadMangaExtensionFromPkgName(context: Context, pkgName: String): MangaLoadResult {
-        val extensionPackage = getMangaExtensionInfoFromPkgName(context, pkgName)
+        // Total like the batch loader: the install receiver and
+        // the trust flow reach the same throw sites through here,
+        // and a malformed extension must degrade to a load error
+        // instead of crashing the receiver or the trust tap.
+        val extensionPackage = runCatching { getMangaExtensionInfoFromPkgName(context, pkgName) }
+            .getOrElse { e ->
+                if (e is CancellationException) throw e
+                logcat(LogPriority.ERROR, e) { "Extension load error: $pkgName" }
+                null
+            }
         if (extensionPackage == null) {
             logcat(LogPriority.ERROR) { "Extension package is not found ($pkgName)" }
             return MangaLoadResult.Error
         }
-        return loadMangaExtension(context, extensionPackage)
+        return runCatching { loadMangaExtension(context, extensionPackage) }
+            .getOrElse { e ->
+                if (e is CancellationException) throw e
+                logcat(LogPriority.ERROR, e) { "Extension load error: $pkgName" }
+                MangaLoadResult.Error
+            }
     }
 
     fun getMangaExtensionPackageInfoFromPkgName(context: Context, pkgName: String): PackageInfo? {

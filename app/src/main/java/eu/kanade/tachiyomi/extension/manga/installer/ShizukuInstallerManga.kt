@@ -130,11 +130,11 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
                     // entry is already settled, so nothing is
                     // emitted again.
                     if (getActiveEntry() != entry) {
-                        exec("pm install-abandon $sessionId")
+                        abandonSessionQuietly(sessionId)
                         return@launch
                     }
                     if (!tierPermitted(entry) || entry.downloadId in cancelledDownloads) {
-                        exec("pm install-abandon $sessionId")
+                        abandonSessionQuietly(sessionId)
                         continueQueue(InstallStep.Idle, entry)
                         return@launch
                     }
@@ -152,7 +152,7 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
                     // abandons the session here without
                     // committing (and without re-settling).
                     if (getActiveEntry() != entry) {
-                        exec("pm install-abandon $sessionId")
+                        abandonSessionQuietly(sessionId)
                         return@launch
                     }
                     // Tier gate again immediately before the
@@ -162,7 +162,7 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
                     // as Idle so the bulk run counts it skipped
                     // by the setting or stopped, never failed.
                     if (!tierPermitted(entry) || entry.downloadId in cancelledDownloads) {
-                        exec("pm install-abandon $sessionId")
+                        abandonSessionQuietly(sessionId)
                         continueQueue(InstallStep.Idle, entry)
                         return@launch
                     }
@@ -179,14 +179,14 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
                 // session so nothing lands, settle the entry,
                 // then let the cancellation propagate.
                 if (sessionId != null) {
-                    exec("pm install-abandon $sessionId")
+                    abandonSessionQuietly(sessionId)
                 }
                 continueQueue(InstallStep.Error, entry)
                 throw e
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e) { "Failed to install extension ${entry.downloadId} ${entry.uri}" }
                 if (sessionId != null) {
-                    exec("pm install-abandon $sessionId")
+                    abandonSessionQuietly(sessionId)
                 }
                 continueQueue(InstallStep.Error, entry)
             } finally {
@@ -215,7 +215,7 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
         cancelledDownloads += entry.downloadId
         val session = activeSession ?: return
         if (session.first != entry) return
-        exec("pm install-abandon ${session.second}")
+        abandonSessionQuietly(session.second)
     }
 
     // An active entry cannot be cancelled through the queue —
@@ -246,6 +246,23 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
         super.onDestroy()
     }
 
+    /**
+     * Abandons [sessionId] without ever throwing: abandon
+     * runs inside catch arms and the watchdog, where a
+     * Shizuku binder that died mid-install makes exec()
+     * itself throw — and a throw there escapes the catch
+     * and kills the process instead of settling the entry
+     * Error. A failed abandon leaves a shell session the
+     * system reaps on its own; the entry still settles.
+     */
+    private fun abandonSessionQuietly(sessionId: String) {
+        try {
+            exec("pm install-abandon $sessionId")
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to abandon Shizuku session $sessionId" }
+        }
+    }
+
     private fun exec(command: String, stdin: InputStream? = null): ShellResult {
         @Suppress("DEPRECATION")
         val process = Shizuku.newProcess(arrayOf("sh", "-c", command), null, null)
@@ -260,18 +277,31 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
     private data class ShellResult(val resultCode: Int, val out: String)
 
     init {
-        Shizuku.addBinderDeadListener(shizukuDeadListener)
-        ready = if (Shizuku.pingBinder()) {
-            if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
-                true
+        // pingBinder → checkSelfPermission is a race: the
+        // binder can die between the two calls, and every
+        // Shizuku call here throws when it does. Any throw
+        // settles this installer not-ready and stops the
+        // service (whose destroy settles the queued
+        // entries) instead of crashing out of the service
+        // start that constructed it.
+        ready = try {
+            Shizuku.addBinderDeadListener(shizukuDeadListener)
+            if (Shizuku.pingBinder()) {
+                if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
+                    true
+                } else {
+                    Shizuku.addRequestPermissionResultListener(shizukuPermissionListener)
+                    Shizuku.requestPermission(SHIZUKU_PERMISSION_REQUEST_CODE)
+                    false
+                }
             } else {
-                Shizuku.addRequestPermissionResultListener(shizukuPermissionListener)
-                Shizuku.requestPermission(SHIZUKU_PERMISSION_REQUEST_CODE)
+                logcat(LogPriority.ERROR) { "Shizuku is not ready to use" }
+                service.toast(MR.strings.ext_installer_shizuku_stopped)
+                service.stopSelf()
                 false
             }
-        } else {
-            logcat(LogPriority.ERROR) { "Shizuku is not ready to use" }
-            service.toast(MR.strings.ext_installer_shizuku_stopped)
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Shizuku init failed" }
             service.stopSelf()
             false
         }
