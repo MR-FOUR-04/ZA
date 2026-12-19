@@ -32,8 +32,10 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import java.io.File
 import java.text.SimpleDateFormat
+import java.util.Collections
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicInteger
 
 class BackupRestorer(
     private val context: Context,
@@ -52,12 +54,18 @@ class BackupRestorer(
 ) {
 
     private var restoreAmount = 0
-    private var restoreProgress = 0
+
+    // Incremented from parallel restore launches.
+    private val restoreProgress = AtomicInteger(0)
 
     /** The clamped content-tier write failed; tier unchanged. */
     @Volatile
     private var tierWriteFailed = false
-    private val errors = mutableListOf<Pair<Date, String>>()
+
+    // Appended from parallel restore launches: anime, manga and
+    // extension-store entries fail concurrently (e.g. full
+    // storage), and a corrupted list would abort the whole restore.
+    private val errors = Collections.synchronizedList(mutableListOf<Pair<Date, String>>())
 
     /**
      * Mapping of source ID to source name from backup data
@@ -96,7 +104,7 @@ class BackupRestorer(
 
         // Store source mapping for error messages
         val backupAnimeMaps = backup.backupAnimeSources
-        mangaSourceMapping = backupAnimeMaps.associate { it.sourceId to it.name }
+        animeSourceMapping = backupAnimeMaps.associate { it.sourceId to it.name }
         val backupMangaMaps = backup.backupSources
         mangaSourceMapping = backupMangaMaps.associate { it.sourceId to it.name }
 
@@ -167,10 +175,10 @@ class BackupRestorer(
         animeCategoriesRestorer(backupAnimeCategories)
         mangaCategoriesRestorer(backupMangaCategories)
 
-        restoreProgress += 1
+        val progress = restoreProgress.incrementAndGet()
         notifier.showRestoreProgress(
             context.stringResource(MR.strings.categories),
-            restoreProgress,
+            progress,
             restoreAmount,
             isSync,
         )
@@ -192,8 +200,8 @@ class BackupRestorer(
                     errors.add(Date() to "${it.title} [$sourceName]: ${e.message}")
                 }
 
-                restoreProgress += 1
-                notifier.showRestoreProgress(it.title, restoreProgress, restoreAmount, isSync)
+                val progress = restoreProgress.incrementAndGet()
+                notifier.showRestoreProgress(it.title, progress, restoreAmount, isSync)
             }
     }
 
@@ -212,8 +220,8 @@ class BackupRestorer(
                     errors.add(Date() to "${it.title} [$sourceName]: ${e.message}")
                 }
 
-                restoreProgress += 1
-                notifier.showRestoreProgress(it.title, restoreProgress, restoreAmount, isSync)
+                val progress = restoreProgress.incrementAndGet()
+                notifier.showRestoreProgress(it.title, progress, restoreAmount, isSync)
             }
     }
 
@@ -226,10 +234,10 @@ class BackupRestorer(
             tierWriteFailed = true
         }
 
-        restoreProgress += 1
+        val progress = restoreProgress.incrementAndGet()
         notifier.showRestoreProgress(
             context.stringResource(MR.strings.app_settings),
-            restoreProgress,
+            progress,
             restoreAmount,
             isSync,
         )
@@ -239,10 +247,10 @@ class BackupRestorer(
         ensureActive()
         preferenceRestorer.restoreSource(preferences)
 
-        restoreProgress += 1
+        val progress = restoreProgress.incrementAndGet()
         notifier.showRestoreProgress(
             context.stringResource(MR.strings.source_settings),
-            restoreProgress,
+            progress,
             restoreAmount,
             isSync,
         )
@@ -263,10 +271,10 @@ class BackupRestorer(
                     errors.add(Date() to "Error Adding Anime Repo: ${it.name} : ${e.message}")
                 }
 
-                restoreProgress += 1
+                val progress = restoreProgress.incrementAndGet()
                 notifier.showRestoreProgress(
                     context.stringResource(MR.strings.extensionStores),
-                    restoreProgress,
+                    progress,
                     restoreAmount,
                     isSync,
                 )
@@ -282,10 +290,10 @@ class BackupRestorer(
                     errors.add(Date() to "Error Adding Manga Repo: ${it.name} : ${e.message}")
                 }
 
-                restoreProgress += 1
+                val progress = restoreProgress.incrementAndGet()
                 notifier.showRestoreProgress(
                     context.stringResource(MR.strings.extensionStores),
-                    restoreProgress,
+                    progress,
                     restoreAmount,
                     isSync,
                 )
@@ -302,10 +310,10 @@ class BackupRestorer(
                     errors.add(Date() to "Error Adding Manga Repo: ${it.name} : ${e.message}")
                 }
 
-                restoreProgress += 1
+                val progress = restoreProgress.incrementAndGet()
                 notifier.showRestoreProgress(
                     context.stringResource(MR.strings.extensionStores),
-                    restoreProgress,
+                    progress,
                     restoreAmount,
                     isSync,
                 )
@@ -316,10 +324,10 @@ class BackupRestorer(
         ensureActive()
         customButtonRestorer(customButtons)
 
-        restoreProgress += 1
+        val progress = restoreProgress.incrementAndGet()
         notifier.showRestoreProgress(
             context.stringResource(AYMR.strings.custom_button_settings),
-            restoreProgress,
+            progress,
             restoreAmount,
             isSync,
         )
@@ -329,10 +337,10 @@ class BackupRestorer(
         ensureActive()
         extensionsRestorer.restoreExtensions(extensions)
 
-        restoreProgress += 1
+        val progress = restoreProgress.incrementAndGet()
         notifier.showRestoreProgress(
             context.stringResource(MR.strings.source_settings),
-            restoreProgress,
+            progress,
             restoreAmount,
             isSync,
         )

@@ -29,7 +29,9 @@ import eu.kanade.domain.SYDomainModule
 import eu.kanade.domain.base.BasePreferences
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.domain.ui.model.setAppCompatDelegateThemeMode
+import eu.kanade.presentation.more.settings.screen.browse.DownloadAllManager
 import eu.kanade.tachiyomi.crash.CrashActivity
+import eu.kanade.tachiyomi.crash.CrashReporter
 import eu.kanade.tachiyomi.crash.GlobalExceptionHandler
 import eu.kanade.tachiyomi.data.backend.VerseSyncManager
 import eu.kanade.tachiyomi.data.backup.restore.PendingRestoreResumer
@@ -46,6 +48,7 @@ import eu.kanade.tachiyomi.di.AppModule
 import eu.kanade.tachiyomi.di.PreferenceModule
 import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.network.NetworkPreferences
+import eu.kanade.tachiyomi.security.AppSignatureGuard
 import eu.kanade.tachiyomi.ui.base.delegate.SecureActivityDelegate
 import eu.kanade.tachiyomi.util.system.DeviceUtil
 import eu.kanade.tachiyomi.util.system.GLUtil
@@ -53,7 +56,9 @@ import eu.kanade.tachiyomi.util.system.WebViewUtil
 import eu.kanade.tachiyomi.util.system.animatorDurationScale
 import eu.kanade.tachiyomi.util.system.cancelNotification
 import eu.kanade.tachiyomi.util.system.notify
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import logcat.AndroidLogcatLogger
@@ -65,6 +70,7 @@ import org.conscrypt.Conscrypt
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.PreferenceStore
+import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.system.ImageUtil
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
@@ -88,6 +94,7 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         patchInjekt()
 
         GlobalExceptionHandler.initialize(applicationContext, CrashActivity::class.java)
+        CrashReporter.uploadPendingAsync(applicationContext)
 
         // TLS 1.3 support for Android < 10
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
@@ -109,9 +116,21 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
 
         setupNotificationChannels()
 
+        // Warm the signing-certificate self-check off the main thread,
+        // so the tamper warning and the update gates read a ready
+        // result. The check itself is fail-safe and never blocks startup.
+        ProcessLifecycleOwner.get().lifecycleScope.launchIO {
+            AppSignatureGuard.status(applicationContext)
+        }
+
         // A restore queued before a process death resumes here:
         // the pending record survives, the wait does not.
         PendingRestoreResumer.resume(this)
+
+        // A download-all run interrupted by process death
+        // resumes here from its persisted record, reconciling
+        // the system downloads the dead process left behind.
+        DownloadAllManager.resumeInterruptedRun()
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
 
@@ -120,29 +139,16 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         // Show notification to disable Incognito Mode when it's enabled
         basePreferences.incognitoMode().changes()
             .onEach { enabled ->
-                if (enabled) {
-                    disableIncognitoReceiver.register()
-                    notify(
-                        Notifications.ID_INCOGNITO_MODE,
-                        Notifications.CHANNEL_INCOGNITO_MODE,
-                    ) {
-                        setContentTitle(stringResource(MR.strings.pref_incognito_mode))
-                        setContentText(stringResource(MR.strings.notification_incognito_text))
-                        setSmallIcon(R.drawable.ic_glasses_24dp)
-                        setOngoing(true)
-
-                        val pendingIntent = PendingIntent.getBroadcast(
-                            this@App,
-                            0,
-                            Intent(ACTION_DISABLE_INCOGNITO_MODE),
-                            PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE,
-                        )
-                        setContentIntent(pendingIntent)
-                    }
-                } else {
-                    disableIncognitoReceiver.unregister()
-                    cancelNotification(Notifications.ID_INCOGNITO_MODE)
+                try {
+                    onIncognitoModeChanged(enabled)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Incognito notification update failed" }
                 }
+            }
+            .catch { e ->
+                logcat(LogPriority.ERROR, e) { "Incognito mode flow failed" }
             }
             .launchIn(ProcessLifecycleOwner.get().lifecycleScope)
 
@@ -152,6 +158,9 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
 
         basePreferences.hardwareBitmapThreshold().changes()
             .onEach { ImageUtil.hardwareBitmapThreshold = it }
+            .catch { e ->
+                logcat(LogPriority.ERROR, e) { "Hardware bitmap threshold flow failed" }
+            }
             .launchIn(scope)
 
         setAppCompatDelegateThemeMode(Injekt.get<UiPreferences>().themeMode().get())
@@ -180,6 +189,32 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         }
 
         initializeMigrator()
+    }
+
+    private fun onIncognitoModeChanged(enabled: Boolean) {
+        if (enabled) {
+            disableIncognitoReceiver.register()
+            notify(
+                Notifications.ID_INCOGNITO_MODE,
+                Notifications.CHANNEL_INCOGNITO_MODE,
+            ) {
+                setContentTitle(stringResource(MR.strings.pref_incognito_mode))
+                setContentText(stringResource(MR.strings.notification_incognito_text))
+                setSmallIcon(R.drawable.ic_glasses_24dp)
+                setOngoing(true)
+
+                val pendingIntent = PendingIntent.getBroadcast(
+                    this@App,
+                    0,
+                    Intent(ACTION_DISABLE_INCOGNITO_MODE),
+                    PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE,
+                )
+                setContentIntent(pendingIntent)
+            }
+        } else {
+            disableIncognitoReceiver.unregister()
+            cancelNotification(Notifications.ID_INCOGNITO_MODE)
+        }
     }
 
     private fun initializeMigrator() {

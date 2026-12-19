@@ -1,8 +1,12 @@
 package eu.kanade.presentation.more.settings.screen.browse
 
 import android.app.Application
+import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
 import androidx.core.content.pm.PackageInfoCompat
+import eu.kanade.domain.base.BasePreferences
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.InstallStep
 import eu.kanade.tachiyomi.extension.InstallTierGate
@@ -12,6 +16,7 @@ import eu.kanade.tachiyomi.extension.anime.util.AnimeExtensionLoader
 import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.extension.manga.model.MangaExtension
 import eu.kanade.tachiyomi.extension.manga.util.MangaExtensionLoader
+import eu.kanade.tachiyomi.util.system.isMainProcess
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -23,6 +28,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,18 +39,23 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import logcat.LogPriority
 import mihon.data.extension.anime.service.AnimeExtensionStoreService
 import mihon.data.extension.manga.service.MangaExtensionStoreService
 import mihon.domain.communitystore.CommunityStoreCatalog
 import mihon.domain.communitystore.CommunityStoreMatcher
 import mihon.domain.communitystore.model.CommunityStore
 import mihon.domain.extension.anime.interactor.AddAnimeExtensionStore
+import mihon.domain.extension.anime.interactor.GetAnimeExtensionStores
 import mihon.domain.extension.manga.interactor.AddMangaExtensionStore
+import mihon.domain.extension.manga.interactor.GetMangaExtensionStores
 import mihon.domain.extension.manga.model.MangaContentTier
+import tachiyomi.core.common.util.system.logcat
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * App-scoped runner for every sources-room install: "Download all
@@ -125,9 +136,81 @@ object DownloadAllManager {
     /** One prefetch index read may take at most this long before the count degrades. */
     private const val PREFETCH_TIMEOUT_MS = 60 * 1000L
 
+    /**
+     * How many times an interrupted download-all run may
+     * auto-resume after process death before its record is
+     * dropped: each resume settles at least the target it
+     * died on (or dies on it again), so the cap only ever
+     * fires on a target that kills the process repeatedly.
+     * The user can always re-tap Download All.
+     */
+    private const val MAX_RUN_RESUME_ATTEMPTS = 5
+
+    /** A run record older than this is abandoned, not resumed. */
+    private const val RUN_RECORD_MAX_AGE_MS = 7L * 24 * 60 * 60 * 1000
+
+    private const val RUN_RECORD_PREFS = "verse_download_all_run"
+    private const val KEY_RUN_STARTED_AT = "started_at_ms"
+    private const val KEY_RUN_ENABLED_IDS = "enabled_ids"
+    private const val KEY_RUN_PLAN_READY = "plan_ready"
+    private const val KEY_RUN_REMAINING_MANGA = "remaining_manga"
+    private const val KEY_RUN_REMAINING_ANIME = "remaining_anime"
+    private const val KEY_RUN_DOWNLOAD_IDS = "download_ids"
+    private const val KEY_RUN_INSTALLED = "installed"
+    private const val KEY_RUN_FAILED = "failed"
+    private const val KEY_RUN_SKIPPED = "skipped_by_content_setting"
+    private const val KEY_RUN_RESUME_ATTEMPTS = "resume_attempts"
+    private const val KEY_RUN_ENABLING_FAILED = "enabling_failed_ids"
+    private const val KEY_RUN_TOKEN = "run_token"
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private var downloadJob: Job? = null
+
+    // Bulk runs currently holding the foreground-service
+    // guard (download-all + store runs): the service
+    // starts with the first and stops with the last.
+    private val foregroundRefs = AtomicInteger(0)
+
+    // The live download-all run's persisted record, for
+    // process-death resume. Guarded by [recordLock];
+    // every mutation persists with commit() before
+    // returning, so the record on disk always trails the
+    // run by at most the in-flight target.
+    private val recordLock = Any()
+    private var activeRunRecord: DownloadAllRunRecord? = null
+
+    /**
+     * One download-all run, persisted from the tap until
+     * the run settles: what remains, what already counted,
+     * and the system download ids of targets whose APK
+     * download may outlive this process. A user Stop or a
+     * finished run clears it; only process death leaves it
+     * behind, and the next app start resumes from it.
+     */
+    private data class DownloadAllRunRecord(
+        val runToken: Long,
+        val startedAtMs: Long,
+        val enabledIds: Set<String>,
+        val planReady: Boolean = false,
+        val remainingManga: List<String> = emptyList(),
+        val remainingAnime: List<String> = emptyList(),
+        /** System download ids by "m:<pkg>" / "a:<pkg>". */
+        val downloadIds: Map<String, Long> = emptyMap(),
+        val installed: Int = 0,
+        val failed: Int = 0,
+        val skippedByContentSetting: Int = 0,
+        val resumeAttempts: Int = 0,
+        /**
+         * Stores whose enabling failed and has not since
+         * succeeded. Kept apart from [failed] (install
+         * failures) so a resumed run retrying a store
+         * counts it once, and a retry that succeeds
+         * un-counts it — the whole interrupted run's
+         * accounting, not per-attempt accounting.
+         */
+        val enablingFailedIds: Set<String> = emptySet(),
+    )
 
     private val _progress = MutableStateFlow<DownloadAllProgress?>(null)
     val progress: StateFlow<DownloadAllProgress?> = _progress.asStateFlow()
@@ -1045,15 +1128,212 @@ object DownloadAllManager {
         _summary.value = null
     }
 
-    fun start(enabledIds: Set<String>) {
-        if (_progress.value != null) return
-        _summary.value = null
-        _progress.value = DownloadAllProgress(
-            phase = DownloadAllProgress.Phase.ENABLING,
-            total = 0,
-            done = 0,
-            currentName = null,
+    /**
+     * Whether the selected installer needs the
+     * install-unknown-apps grant and does not have it.
+     * Bulk runs check this before starting: with LEGACY or
+     * PackageInstaller selected, starting without the grant
+     * fires a system prompt per extension (or fails the
+     * run entry by entry on MIUI/API 26-30) instead of one
+     * grant flow up front. PRIVATE (the default) and
+     * Shizuku never need it.
+     */
+    fun installPermissionMissing(): Boolean {
+        val installer = Injekt.get<BasePreferences>().extensionInstaller().get()
+        if (!installer.requiresSystemPermission) return false
+        return !Injekt.get<Application>().packageManager.canRequestPackageInstalls()
+    }
+
+    /**
+     * Whether LEGACY is the effective installer (the preference
+     * check maps a stored PACKAGEINSTALLER to LEGACY on MIUI, so
+     * this reads the mode installs will actually use). LEGACY
+     * surfaces its install prompt through a notification when the
+     * app is backgrounded, so a bulk-run start asks for the
+     * notification permission contextually first (see
+     * SourcesScreen); the run proceeds either way, since the
+     * foreground prompt path needs no notification.
+     */
+    fun legacyInstallerSelected(): Boolean {
+        return Injekt.get<BasePreferences>().extensionInstaller().get() ==
+            BasePreferences.ExtensionInstaller.LEGACY
+    }
+
+    /**
+     * Holds the process in the foreground for a bulk run
+     * (see [DownloadAllService]). Refcounted across the
+     * download-all and store runs. A start the system
+     * refuses (a resume from a background-started
+     * process) is logged, never fatal: the run proceeds
+     * unguarded and its persisted record covers a death.
+     */
+    private fun acquireRunForeground() {
+        if (foregroundRefs.incrementAndGet() != 1) return
+        val context = Injekt.get<Application>()
+        try {
+            ContextCompat.startForegroundService(
+                context,
+                Intent(context, DownloadAllService::class.java),
+            )
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to start download-all foreground service" }
+        }
+    }
+
+    private fun releaseRunForeground() {
+        if (foregroundRefs.decrementAndGet() > 0) return
+        foregroundRefs.set(0)
+        val context = Injekt.get<Application>()
+        try {
+            context.stopService(Intent(context, DownloadAllService::class.java))
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to stop download-all foreground service" }
+        }
+    }
+
+    private fun runRecordPrefs() =
+        Injekt.get<Application>().getSharedPreferences(RUN_RECORD_PREFS, Context.MODE_PRIVATE)
+
+    /**
+     * Persists [record] synchronously: the record must be
+     * on disk before the run moves on, or a process death
+     * could still lose the target it just settled.
+     */
+    private fun persistRunRecord(record: DownloadAllRunRecord) {
+        runRecordPrefs().edit()
+            .putLong(KEY_RUN_TOKEN, record.runToken)
+            .putLong(KEY_RUN_STARTED_AT, record.startedAtMs)
+            .putString(KEY_RUN_ENABLED_IDS, record.enabledIds.joinToString(","))
+            .putBoolean(KEY_RUN_PLAN_READY, record.planReady)
+            .putString(KEY_RUN_REMAINING_MANGA, record.remainingManga.joinToString(","))
+            .putString(KEY_RUN_REMAINING_ANIME, record.remainingAnime.joinToString(","))
+            .putString(
+                KEY_RUN_DOWNLOAD_IDS,
+                record.downloadIds.entries.joinToString(";") { "${it.key}|${it.value}" },
+            )
+            .putInt(KEY_RUN_INSTALLED, record.installed)
+            .putInt(KEY_RUN_FAILED, record.failed)
+            .putInt(KEY_RUN_SKIPPED, record.skippedByContentSetting)
+            .putInt(KEY_RUN_RESUME_ATTEMPTS, record.resumeAttempts)
+            .putString(KEY_RUN_ENABLING_FAILED, record.enablingFailedIds.joinToString(","))
+            .commit()
+    }
+
+    private fun loadRunRecord(): DownloadAllRunRecord? {
+        val prefs = runRecordPrefs()
+        if (!prefs.contains(KEY_RUN_STARTED_AT)) return null
+        fun stringList(key: String): List<String> =
+            prefs.getString(key, null)
+                ?.split(",")
+                ?.filter { it.isNotBlank() }
+                ?: emptyList()
+        val downloadIds = prefs.getString(KEY_RUN_DOWNLOAD_IDS, null)
+            ?.split(";")
+            ?.mapNotNull { entry ->
+                val parts = entry.split("|")
+                val id = parts.getOrNull(1)?.toLongOrNull()
+                if (parts.size == 2 && id != null) parts[0] to id else null
+            }
+            ?.toMap()
+            ?: emptyMap()
+        return DownloadAllRunRecord(
+            runToken = prefs.getLong(KEY_RUN_TOKEN, 0L),
+            startedAtMs = prefs.getLong(KEY_RUN_STARTED_AT, 0L),
+            enabledIds = stringList(KEY_RUN_ENABLED_IDS).toSet(),
+            planReady = prefs.getBoolean(KEY_RUN_PLAN_READY, false),
+            remainingManga = stringList(KEY_RUN_REMAINING_MANGA),
+            remainingAnime = stringList(KEY_RUN_REMAINING_ANIME),
+            downloadIds = downloadIds,
+            installed = prefs.getInt(KEY_RUN_INSTALLED, 0),
+            failed = prefs.getInt(KEY_RUN_FAILED, 0),
+            skippedByContentSetting = prefs.getInt(KEY_RUN_SKIPPED, 0),
+            resumeAttempts = prefs.getInt(KEY_RUN_RESUME_ATTEMPTS, 0),
+            enablingFailedIds = stringList(KEY_RUN_ENABLING_FAILED).toSet(),
         )
+    }
+
+    private fun clearPersistedRunRecord() {
+        runRecordPrefs().edit().clear().commit()
+    }
+
+    /**
+     * Applies [transform] to the live run's record and
+     * persists the result before returning. No-ops when
+     * no download-all run is live (store and manual
+     * installs share the install runners but own no
+     * record).
+     */
+    private fun updateRunRecord(transform: (DownloadAllRunRecord) -> DownloadAllRunRecord) {
+        synchronized(recordLock) {
+            val current = activeRunRecord ?: return
+            val next = transform(current)
+            activeRunRecord = next
+            persistRunRecord(next)
+        }
+    }
+
+    /** Store ids enabled right now, for a resumed run's enabling plan. */
+    private suspend fun currentEnabledIds(): Set<String> {
+        val animeStores = Injekt.get<GetAnimeExtensionStores>().subscribe().first()
+        val mangaStores = Injekt.get<GetMangaExtensionStores>().subscribe().first()
+        return CommunityStoreMatcher.enabledIds(
+            CommunityStoreCatalog.entries,
+            animeStores,
+            mangaStores,
+        )
+    }
+
+    /**
+     * Resumes a download-all run a dead process left
+     * behind. Called on app start: a record still on disk
+     * means the run neither finished nor was stopped (both
+     * clear it), so the user's tap is still owed its
+     * completion. Resuming re-runs the run from its
+     * persisted remainder — targets that landed while the
+     * process was dead count installed, targets whose
+     * system download survived reattach to it, the rest
+     * download fresh. A record that is stale, or that has
+     * already resumed [MAX_RUN_RESUME_ATTEMPTS] times, is
+     * dropped instead of looping.
+     */
+    fun resumeInterruptedRun() {
+        // Main process only: App.onCreate also runs in
+        // the :error_handler process, and a resume from
+        // both processes at once would run the same run
+        // twice and double-install.
+        if (!Injekt.get<Application>().isMainProcess()) return
+        if (_progress.value != null) return
+        val record = loadRunRecord() ?: return
+        val ageMs = System.currentTimeMillis() - record.startedAtMs
+        if (ageMs > RUN_RECORD_MAX_AGE_MS || record.resumeAttempts >= MAX_RUN_RESUME_ATTEMPTS) {
+            logcat(LogPriority.ERROR) {
+                "Dropping stale download-all run record (ageMs=$ageMs, attempts=${record.resumeAttempts})"
+            }
+            clearPersistedRunRecord()
+            return
+        }
+        startInternal(
+            record.enabledIds,
+            record.copy(resumeAttempts = record.resumeAttempts + 1),
+        )
+    }
+
+    fun start(enabledIds: Set<String>) {
+        startInternal(enabledIds, resume = null)
+    }
+
+    /**
+     * One download-all run, fresh or resumed. The run is
+     * persisted from its first moment ([DownloadAllRunRecord])
+     * and guarded by the foreground service, so neither
+     * screen-off background limits nor a process death can
+     * silently abort it: death leaves the record behind
+     * and [resumeInterruptedRun] continues from it. A
+     * finished or user-stopped run clears its record in
+     * the finally below — only death leaves one.
+     */
+    private fun startInternal(enabledIds: Set<String>, resume: DownloadAllRunRecord?) {
+        if (_progress.value != null) return
         // This run's identity: its claims carry it, and its
         // Stop cancels only claims tagged with it.
         val runId = synchronized(installLock) {
@@ -1061,11 +1341,70 @@ object DownloadAllManager {
             downloadAllRunId = id
             id
         }
+        // Install-permission pre-flight, before any
+        // enabling or downloading: without the grant, a
+        // system-installer run prompts (or fails) per
+        // extension instead of asking once up front. The
+        // sources room gates the tap with the grant flow;
+        // this belt keeps every other caller honest. A
+        // resumed run keeps its record (attempt already
+        // counted) so a later relaunch after the grant
+        // still resumes it.
+        if (resume == null && installPermissionMissing()) {
+            _summary.value = DownloadSummary(
+                installed = 0,
+                failed = 0,
+                runError = true,
+            )
+            return
+        }
+        val record = (
+            resume ?: DownloadAllRunRecord(
+                runToken = runId,
+                startedAtMs = System.currentTimeMillis(),
+                enabledIds = enabledIds,
+            )
+            ).copy(runToken = runId)
+        synchronized(recordLock) {
+            activeRunRecord = record
+            persistRunRecord(record)
+        }
+        if (installPermissionMissing()) {
+            synchronized(recordLock) {
+                if (activeRunRecord?.runToken == runId) activeRunRecord = null
+            }
+            _summary.value = DownloadSummary(
+                installed = record.installed,
+                failed = record.failed + record.enablingFailedIds.size,
+                runError = true,
+                skippedByContentSetting = record.skippedByContentSetting,
+            )
+            return
+        }
+        _summary.value = null
+        _progress.value = DownloadAllProgress(
+            phase = DownloadAllProgress.Phase.ENABLING,
+            total = 0,
+            done = 0,
+            currentName = null,
+        )
+        acquireRunForeground()
         downloadJob = scope.launch {
-            var installed = 0
-            var failed = 0
-            var skippedByContentSetting = 0
-            var installAttempted = false
+            var installed = record.installed
+            var failed = record.failed
+            var skippedByContentSetting = record.skippedByContentSetting
+            val enablingFailed = record.enablingFailedIds.toMutableSet()
+            // A resumed run whose installs already began
+            // before the death keeps its run-error
+            // semantics: a fetch failure now is not a
+            // pre-install failure.
+            var installAttempted = record.planReady &&
+                (
+                    record.installed +
+                        record.failed +
+                        record.skippedByContentSetting > 0 ||
+                        record.downloadIds.isNotEmpty()
+                    )
             // The package whose install is in flight right
             // now, so a Stop landing mid-commit can carry its
             // witness outcome into the stopped summary.
@@ -1074,7 +1413,22 @@ object DownloadAllManager {
                 val mangaManager = Injekt.get<MangaExtensionManager>()
                 val animeManager = Injekt.get<AnimeExtensionManager>()
 
-                val plan = CommunityStoreMatcher.planEnableAll(recommendedEntries, enabledIds)
+                // A resumed run re-plans enabling against
+                // the stores enabled right now: stores the
+                // dead attempt already enabled are not
+                // re-added, and a store whose enabling
+                // failed then is retried — counted once
+                // across the whole run, and un-counted if
+                // the retry succeeds.
+                val effectiveEnabledIds = if (resume != null) {
+                    currentEnabledIds()
+                } else {
+                    enabledIds
+                }
+                val plan = CommunityStoreMatcher.planEnableAll(
+                    recommendedEntries,
+                    effectiveEnabledIds,
+                )
                 plan.forEachIndexed { index, entry ->
                     ensureActive()
                     _progress.value = DownloadAllProgress(
@@ -1083,7 +1437,14 @@ object DownloadAllManager {
                         done = index,
                         currentName = entry.name,
                     )
-                    if (enable(entry) != null) failed++
+                    if (enable(entry) != null) {
+                        enablingFailed += entry.id
+                    } else {
+                        enablingFailed -= entry.id
+                    }
+                    updateRunRecord {
+                        it.copy(enablingFailedIds = enablingFailed.toSet())
+                    }
                 }
 
                 fetchSide(CommunityStore.Side.MANGA)
@@ -1092,18 +1453,77 @@ object DownloadAllManager {
                 prefetchedAnime.clear()
                 prefetchFailed.clear()
 
-                val mangaTargets = curatedMangaTargets(
-                    available = mangaManager.availableExtensionsFlow.first(),
-                    installedPkgs = mangaManager.installedExtensionsFlow.first()
+                // Fresh run: curate the plan. Resumed run:
+                // the persisted remainder is the plan —
+                // targets that landed while the process was
+                // dead count installed, targets the store
+                // no longer offers count failed, and the
+                // rest install in their original order.
+                // Re-curating instead would silently swap
+                // the user's interrupted plan for a new one.
+                val mangaTargets: List<MangaExtension.Available>
+                val animeTargets: List<AnimeExtension.Available>
+                if (record.planReady) {
+                    val mangaInstalledPkgs = mangaManager.installedExtensionsFlow.first()
                         .map { it.pkgName }
-                        .toSet(),
-                )
-                val animeTargets = curatedAnimeTargets(
-                    available = animeManager.availableExtensionsFlow.first(),
-                    installedPkgs = animeManager.installedExtensionsFlow.first()
+                        .toSet()
+                    val mangaByPkg = mangaManager.availableExtensionsFlow.first()
+                        .associateBy { it.pkgName }
+                    mangaTargets = record.remainingManga.mapNotNull { pkgName ->
+                        when {
+                            pkgName in mangaInstalledPkgs -> {
+                                installed++
+                                null
+                            }
+                            mangaByPkg[pkgName] != null -> mangaByPkg.getValue(pkgName)
+                            else -> {
+                                failed++
+                                null
+                            }
+                        }
+                    }
+                    val animeInstalledPkgs = animeManager.installedExtensionsFlow.first()
                         .map { it.pkgName }
-                        .toSet(),
-                )
+                        .toSet()
+                    val animeByPkg = animeManager.availableExtensionsFlow.first()
+                        .associateBy { it.pkgName }
+                    animeTargets = record.remainingAnime.mapNotNull { pkgName ->
+                        when {
+                            pkgName in animeInstalledPkgs -> {
+                                installed++
+                                null
+                            }
+                            animeByPkg[pkgName] != null -> animeByPkg.getValue(pkgName)
+                            else -> {
+                                failed++
+                                null
+                            }
+                        }
+                    }
+                } else {
+                    mangaTargets = curatedMangaTargets(
+                        available = mangaManager.availableExtensionsFlow.first(),
+                        installedPkgs = mangaManager.installedExtensionsFlow.first()
+                            .map { it.pkgName }
+                            .toSet(),
+                    )
+                    animeTargets = curatedAnimeTargets(
+                        available = animeManager.availableExtensionsFlow.first(),
+                        installedPkgs = animeManager.installedExtensionsFlow.first()
+                            .map { it.pkgName }
+                            .toSet(),
+                    )
+                }
+                updateRunRecord {
+                    it.copy(
+                        planReady = true,
+                        remainingManga = mangaTargets.map { target -> target.pkgName },
+                        remainingAnime = animeTargets.map { target -> target.pkgName },
+                        installed = installed,
+                        failed = failed,
+                        skippedByContentSetting = skippedByContentSetting,
+                    )
+                }
                 val total = mangaTargets.size + animeTargets.size
                 _plannedPkgs.value = mangaTargets.map { it.pkgName }.toSet() +
                     animeTargets.map { it.pkgName }.toSet()
@@ -1157,6 +1577,19 @@ object DownloadAllManager {
                         inFlightPkg = null
                         clearDownloadAllTarget(extension.pkgName, runId)
                     }
+                    // The settle is durable before the run
+                    // moves on: a death after this line
+                    // resumes past this target, never
+                    // re-installs or re-counts it.
+                    updateRunRecord {
+                        it.copy(
+                            remainingManga = it.remainingManga - extension.pkgName,
+                            downloadIds = it.downloadIds - "m:${extension.pkgName}",
+                            installed = installed,
+                            failed = failed,
+                            skippedByContentSetting = skippedByContentSetting,
+                        )
+                    }
                     done++
                     report(extension.name)
                 }
@@ -1178,6 +1611,15 @@ object DownloadAllManager {
                         inFlightPkg = null
                         clearDownloadAllTarget(extension.pkgName, runId)
                     }
+                    updateRunRecord {
+                        it.copy(
+                            remainingAnime = it.remainingAnime - extension.pkgName,
+                            downloadIds = it.downloadIds - "a:${extension.pkgName}",
+                            installed = installed,
+                            failed = failed,
+                            skippedByContentSetting = skippedByContentSetting,
+                        )
+                    }
                     done++
                     report(extension.name)
                 }
@@ -1187,7 +1629,7 @@ object DownloadAllManager {
                 // does not.
                 _summary.value = DownloadSummary(
                     installed = installed,
-                    failed = failed,
+                    failed = failed + enablingFailed.size,
                     skippedByContentSetting = skippedByContentSetting,
                 )
             } catch (e: CancellationException) {
@@ -1213,7 +1655,7 @@ object DownloadAllManager {
                 }
                 _summary.value = DownloadSummary(
                     installed = installed,
-                    failed = failed,
+                    failed = failed + enablingFailed.size,
                     stopped = true,
                     skippedByContentSetting = skippedByContentSetting,
                 )
@@ -1227,11 +1669,23 @@ object DownloadAllManager {
                 // is a run error, not a failed package.
                 _summary.value = DownloadSummary(
                     installed = installed,
-                    failed = if (installAttempted) failed + 1 else failed,
+                    failed = (if (installAttempted) failed + 1 else failed) +
+                        enablingFailed.size,
                     runError = !installAttempted,
                     skippedByContentSetting = skippedByContentSetting,
                 )
             } finally {
+                // The run settled (finished, stopped, or
+                // errored): its record dies with it, so
+                // only a process death — which never runs
+                // this finally — leaves a record to resume.
+                synchronized(recordLock) {
+                    if (activeRunRecord?.runToken == runId) {
+                        activeRunRecord = null
+                        clearPersistedRunRecord()
+                    }
+                }
+                releaseRunForeground()
                 _progress.value = null
                 // Installing flags are released per package by
                 // their claim owners, never cleared wholesale: a
@@ -1364,6 +1818,15 @@ object DownloadAllManager {
      */
     fun installStore(entry: CommunityStore, enabledIds: Set<String>) {
         if (entry.id in _installingStoreIds.value || _progress.value != null) return
+        // Same pre-flight as download-all: a store run
+        // without the install grant would prompt (or fail)
+        // per extension instead of asking once up front.
+        // The sources room gates the tap with the grant
+        // flow; this belt records the failure honestly.
+        if (installPermissionMissing()) {
+            _failures.update { it + (entry.id to EnableFailure.InstallFailed) }
+            return
+        }
         _installingStoreIds.update { it + entry.id }
         // This run's identity: its claims carry it, and its
         // Stop cancels only claims tagged with it.
@@ -1492,6 +1955,10 @@ object DownloadAllManager {
         // running it after the finally is harmless and can
         // never unregister a newer run.
         job.invokeOnCompletion {
+            // The foreground guard releases with the job,
+            // started or not: the acquire below pairs with
+            // exactly this completion.
+            releaseRunForeground()
             // Only the still-registered job cleans up: if
             // the body's finally already unregistered this
             // job (and a newer run registered in its
@@ -1513,6 +1980,7 @@ object DownloadAllManager {
                 _installingStoreIds.update { it - entry.id }
             }
         }
+        acquireRunForeground()
         job.start()
     }
 
@@ -1942,6 +2410,76 @@ object DownloadAllManager {
         Cancelled,
     }
 
+    /**
+     * The install flow for one manga target. A
+     * download-all (Bulk) claim first reattaches to the
+     * system download its persisted record names — the
+     * download a dead process left in DownloadManager —
+     * and only downloads fresh when there is nothing to
+     * reattach to; the fresh download's id is persisted
+     * at enqueue, before anything can die. Store and
+     * manual claims own no record and always download
+     * fresh, exactly as before.
+     */
+    private fun mangaInstallFlow(
+        manager: MangaExtensionManager,
+        extension: MangaExtension.Available,
+        claim: InstallClaim,
+    ): Flow<InstallStep> {
+        val bulk = claim.ownerKind is ClaimOwner.Bulk
+        if (bulk) {
+            val resumeId = synchronized(recordLock) {
+                activeRunRecord?.downloadIds?.get("m:${extension.pkgName}")
+            }
+            if (resumeId != null) {
+                manager.resumeInstallExtension(extension, resumeId)?.let { return it }
+                updateRunRecord {
+                    it.copy(downloadIds = it.downloadIds - "m:${extension.pkgName}")
+                }
+            }
+        }
+        return manager.installExtension(extension) { downloadId ->
+            if (bulk) {
+                updateRunRecord {
+                    it.copy(
+                        downloadIds = it.downloadIds +
+                            ("m:${extension.pkgName}" to downloadId),
+                    )
+                }
+            }
+        }
+    }
+
+    /** Anime twin of [mangaInstallFlow]. */
+    private fun animeInstallFlow(
+        manager: AnimeExtensionManager,
+        extension: AnimeExtension.Available,
+        claim: InstallClaim,
+    ): Flow<InstallStep> {
+        val bulk = claim.ownerKind is ClaimOwner.Bulk
+        if (bulk) {
+            val resumeId = synchronized(recordLock) {
+                activeRunRecord?.downloadIds?.get("a:${extension.pkgName}")
+            }
+            if (resumeId != null) {
+                manager.resumeInstallExtension(extension, resumeId)?.let { return it }
+                updateRunRecord {
+                    it.copy(downloadIds = it.downloadIds - "a:${extension.pkgName}")
+                }
+            }
+        }
+        return manager.installExtension(extension) { downloadId ->
+            if (bulk) {
+                updateRunRecord {
+                    it.copy(
+                        downloadIds = it.downloadIds +
+                            ("a:${extension.pkgName}" to downloadId),
+                    )
+                }
+            }
+        }
+    }
+
     private suspend fun installManga(
         extension: MangaExtension.Available,
         ownerKind: ClaimOwner,
@@ -2068,7 +2606,7 @@ object DownloadAllManager {
             if (dispatch) {
                 val manager = Injekt.get<MangaExtensionManager>()
                 val finished = withTimeoutOrNull(INSTALL_TIMEOUT_MS) {
-                    manager.installExtension(extension).collect { step ->
+                    mangaInstallFlow(manager, extension, claim).collect { step ->
                         lastStep = step
                         if (step == InstallStep.Installed) success = true
                         // No collector-side belt: the installer's
@@ -2317,7 +2855,7 @@ object DownloadAllManager {
             if (dispatch) {
                 val manager = Injekt.get<AnimeExtensionManager>()
                 val finished = withTimeoutOrNull(INSTALL_TIMEOUT_MS) {
-                    manager.installExtension(extension).collect { step ->
+                    animeInstallFlow(manager, extension, claim).collect { step ->
                         lastStep = step
                         if (step == InstallStep.Installed) success = true
                         // No collector-side belt: see runMangaInstall.

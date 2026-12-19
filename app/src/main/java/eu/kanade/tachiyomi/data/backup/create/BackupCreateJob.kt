@@ -23,12 +23,14 @@ import eu.kanade.tachiyomi.util.system.cancelNotification
 import eu.kanade.tachiyomi.util.system.isRunning
 import eu.kanade.tachiyomi.util.system.setForegroundSafely
 import eu.kanade.tachiyomi.util.system.workManager
+import kotlinx.coroutines.CancellationException
 import logcat.LogPriority
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.backup.service.BackupPreferences
 import tachiyomi.domain.storage.service.StorageManager
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
+import uy.kohesive.injekt.injectLazy
 import java.util.concurrent.TimeUnit
 
 class BackupCreateJob(private val context: Context, workerParams: WorkerParameters) :
@@ -36,29 +38,67 @@ class BackupCreateJob(private val context: Context, workerParams: WorkerParamete
 
     private val notifier = BackupNotifier(context)
 
+    private val storageManager: StorageManager by injectLazy()
+
     override suspend fun doWork(): Result {
         val isAutoBackup = inputData.getBoolean(IS_AUTO_BACKUP_KEY, true)
 
         if (isAutoBackup && BackupRestoreJob.isRunning(context)) return Result.retry()
 
-        val uri = inputData.getString(LOCATION_URI_KEY)?.toUri()
-            ?: getAutomaticBackupLocation()
-            ?: return Result.failure()
+        val inputUri = inputData.getString(LOCATION_URI_KEY)?.toUri()
+        // Resolve the automatic location once, together with
+        // whether it is the app-folder fallback: resolving a
+        // second time for the flag could land after the
+        // chosen folder recovers and describe a different
+        // folder than the one the backup writes to. A manual
+        // backup carries an explicit URI, resolves nothing
+        // here, and never raises the fallback notice.
+        val automaticLocation = if (inputUri == null) {
+            storageManager.getAutomaticBackupLocation()
+        } else {
+            null
+        }
+        val uri = inputUri
+            ?: automaticLocation?.uri
+            ?: run {
+                // Never fail silently: an unreachable storage folder
+                // must surface, or auto-backups stop without a trace.
+                logcat(LogPriority.ERROR) { "Automatic backup location unavailable" }
+                notifier.showBackupError(null)
+                return Result.failure()
+            }
+
+        // From the same resolution that produced the write
+        // location above: if the chosen folder is unreachable
+        // that location is the app-folder fallback, and a
+        // successful backup there must not pass silently.
+        val usedFallbackStorage = isAutoBackup && automaticLocation?.isFallback == true
 
         setForegroundSafely()
 
-        val options = inputData.getBooleanArray(OPTIONS_KEY)?.let { BackupOptions.fromBooleanArray(it) }
-            ?: BackupOptions()
-
         return try {
+            // Decoded inside the try: persisted input can be malformed or
+            // from an older build, and a decode failure must reach the
+            // error notification below instead of failing silently.
+            val options = inputData.getBooleanArray(OPTIONS_KEY)
+                ?.let { BackupOptions.fromBooleanArray(it) }
+                ?: BackupOptions()
             val location = BackupCreator(context, isAutoBackup).backup(uri, options)
             if (!isAutoBackup) {
                 notifier.showBackupComplete(UniFile.fromUri(context, location.toUri())!!)
+            } else if (usedFallbackStorage) {
+                notifier.showBackupSavedToFallback()
             }
             Result.success()
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             logcat(LogPriority.ERROR, e)
-            if (!isAutoBackup) notifier.showBackupError(e.message)
+            // Auto-backups notify too: a write failure (e.g.
+            // the SAF grant dies mid-write) must not stop
+            // scheduled backups silently. The error shares
+            // the backup-complete notification id, so a
+            // later success replaces it instead of stacking.
+            notifier.showBackupError(e.message)
             Result.failure()
         } finally {
             context.cancelNotification(Notifications.ID_BACKUP_PROGRESS)
@@ -75,11 +115,6 @@ class BackupCreateJob(private val context: Context, workerParams: WorkerParamete
                 0
             },
         )
-    }
-
-    private fun getAutomaticBackupLocation(): Uri? {
-        val storageManager = Injekt.get<StorageManager>()
-        return storageManager.getAutomaticBackupsDirectory()?.uri
     }
 
     companion object {

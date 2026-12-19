@@ -4,14 +4,17 @@ import androidx.compose.runtime.Immutable
 import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
+import logcat.LogPriority
 import mihon.domain.extension.manga.interactor.AddMangaExtensionStore
 import mihon.domain.extension.manga.interactor.GetMangaExtensionStores
 import mihon.domain.extension.manga.interactor.RemoveMangaExtensionStore
 import mihon.domain.extension.manga.interactor.UpdateMangaExtensionStores
 import mihon.domain.extension.manga.model.MangaExtensionStore
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
@@ -36,17 +39,26 @@ class MangaExtensionStoresScreenModel(
 
     init {
         screenModelScope.launchIO {
-            getExtensionStores.subscribe()
-                .collectLatest { stores ->
-                    mutableState.update {
-                        when (it) {
-                            MangaExtensionStoreScreenState.Loading -> MangaExtensionStoreScreenState.Success(
-                                stores = stores,
-                            )
-                            is MangaExtensionStoreScreenState.Success -> it.copy(stores = stores)
+            try {
+                getExtensionStores.subscribe()
+                    .collectLatest { stores ->
+                        mutableState.update {
+                            when (it) {
+                                MangaExtensionStoreScreenState.Loading -> MangaExtensionStoreScreenState.Success(
+                                    stores = stores,
+                                )
+                                is MangaExtensionStoreScreenState.Success -> it.copy(stores = stores)
+                            }
                         }
                     }
-                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // No dedicated error state on this screen; a
+                // dead collector leaves Loading instead of
+                // crashing the settings screen.
+                logcat(LogPriority.ERROR, e) { "Stores list collector failed" }
+            }
         }
     }
 
@@ -68,7 +80,33 @@ class MangaExtensionStoresScreenModel(
             }
             addExtensionStore(baseUrl)
                 .onSuccess {
-                    extensionManager.findAvailableExtensions()
+                    // The refresh runs store-index fetch and
+                    // derivations: a failure must land in
+                    // the dialog error, never escape the
+                    // launch.
+                    try {
+                        extensionManager.findAvailableExtensions()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Store refresh after add failed" }
+                        updateSuccessState {
+                            it.copy(
+                                dialog = when (it.dialog) {
+                                    is MangaExtensionStoreDialog.Create -> it.dialog.copy(
+                                        processing = false,
+                                        errorMessage = e.message ?: "unknown error",
+                                    )
+                                    is MangaExtensionStoreDialog.Confirm -> it.dialog.copy(
+                                        processing = false,
+                                        errorMessage = e.message ?: "unknown error",
+                                    )
+                                    else -> it.dialog
+                                },
+                            )
+                        }
+                        return@onSuccess
+                    }
                     dismissDialog()
                 }
                 .onFailure { throwable ->
@@ -99,7 +137,13 @@ class MangaExtensionStoresScreenModel(
 
         if (status is MangaExtensionStoreScreenState.Success) {
             screenModelScope.launchIO {
-                updateExtensionStores()
+                try {
+                    updateExtensionStores()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Stores refresh failed" }
+                }
             }
         }
     }
@@ -109,8 +153,14 @@ class MangaExtensionStoresScreenModel(
      */
     fun deleteRepo(baseUrl: String) {
         screenModelScope.launchIO {
-            removeExtensionStore(baseUrl)
-            extensionManager.findAvailableExtensions()
+            try {
+                removeExtensionStore(baseUrl)
+                extensionManager.findAvailableExtensions()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Store removal failed" }
+            }
         }
     }
 

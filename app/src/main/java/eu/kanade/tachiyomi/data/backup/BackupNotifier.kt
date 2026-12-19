@@ -68,6 +68,25 @@ class BackupNotifier(private val context: Context) {
         }
     }
 
+    /**
+     * An automatic backup succeeded, but only because the
+     * chosen storage folder was unreachable and the app
+     * folder stood in for it. Say so: a silent relocation
+     * leaves the user restoring from stale backups in the
+     * folder they actually picked.
+     */
+    fun showBackupSavedToFallback() {
+        context.cancelNotification(Notifications.ID_BACKUP_PROGRESS)
+
+        with(completeNotificationBuilder) {
+            setContentTitle(context.stringResource(MR.strings.backup_created))
+            setContentText(context.stringResource(MR.strings.verse_backup_saved_fallback))
+
+            clearActions()
+            show(Notifications.ID_BACKUP_COMPLETE)
+        }
+    }
+
     fun showBackupComplete(file: UniFile) {
         context.cancelNotification(Notifications.ID_BACKUP_PROGRESS)
 

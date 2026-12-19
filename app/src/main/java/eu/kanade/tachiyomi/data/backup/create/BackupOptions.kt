@@ -117,19 +117,23 @@ data class BackupOptions(
             ),
         )
 
+        // WorkManager input persists across app updates: an array written
+        // by an older build can be shorter than this decoder expects.
+        // Missing entries fall back to the constructor defaults instead
+        // of throwing IndexOutOfBoundsException.
         fun fromBooleanArray(array: BooleanArray) = BackupOptions(
-            libraryEntries = array[0],
-            categories = array[1],
-            chapters = array[2],
-            tracking = array[3],
-            history = array[4],
-            readEntries = array[5],
-            appSettings = array[6],
-            extensionStores = array[7],
-            customButton = array[8],
-            sourceSettings = array[9],
-            privateSettings = array[10],
-            extensions = array[11],
+            libraryEntries = array.getOrElse(0) { true },
+            categories = array.getOrElse(1) { true },
+            chapters = array.getOrElse(2) { true },
+            tracking = array.getOrElse(3) { true },
+            history = array.getOrElse(4) { true },
+            readEntries = array.getOrElse(5) { true },
+            appSettings = array.getOrElse(6) { true },
+            extensionStores = array.getOrElse(7) { true },
+            customButton = array.getOrElse(8) { true },
+            sourceSettings = array.getOrElse(9) { true },
+            privateSettings = array.getOrElse(10) { false },
+            extensions = array.getOrElse(11) { false },
         )
     }
 

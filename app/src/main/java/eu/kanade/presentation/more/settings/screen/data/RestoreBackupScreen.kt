@@ -1,18 +1,32 @@
 package eu.kanade.presentation.more.settings.screen.data
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
+import android.text.format.Formatter
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
@@ -22,16 +36,26 @@ import androidx.compose.ui.text.withStyle
 import androidx.core.net.toUri
 import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.rememberScreenModel
+import cafe.adriel.voyager.core.model.screenModelScope
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.WarningBanner
 import eu.kanade.presentation.util.Screen
+import eu.kanade.tachiyomi.data.backup.AutomaticBackupFile
 import eu.kanade.tachiyomi.data.backup.BackupFileValidator
+import eu.kanade.tachiyomi.data.backup.knownAutomaticBackupFiles
 import eu.kanade.tachiyomi.data.backup.restore.BackupRestoreJob
 import eu.kanade.tachiyomi.data.backup.restore.RestoreOptions
 import eu.kanade.tachiyomi.util.system.DeviceUtil
+import eu.kanade.tachiyomi.util.system.toast
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.update
+import logcat.LogPriority
+import tachiyomi.core.common.i18n.stringResource
+import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.LabeledCheckbox
 import tachiyomi.presentation.core.components.LazyColumnWithAction
@@ -39,7 +63,22 @@ import tachiyomi.presentation.core.components.SectionCard
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
+import uy.kohesive.injekt.Injekt
+import uy.kohesive.injekt.api.get
+import java.text.DateFormat
+import java.util.Date
 
+/**
+ * Restore from a backup file. [uri] is the file the
+ * manual picker already chose, or blank when the screen
+ * opens first: either way the automatic backups Verse
+ * can still reach are listed for direct selection,
+ * because the picker cannot browse the app folder where
+ * fallback backups land while the chosen storage folder
+ * is unreachable. Selecting any file — listed or picked —
+ * runs the same validation, and Restore feeds the same
+ * restore job.
+ */
 class RestoreBackupScreen(
     private val uri: String,
 ) : Screen() {
@@ -50,6 +89,33 @@ class RestoreBackupScreen(
         val navigator = LocalNavigator.currentOrThrow
         val model = rememberScreenModel { RestoreBackupScreenModel(context, uri) }
         val state by model.state.collectAsState()
+
+        // OpenDocument (not GetContent): the restore runs later in
+        // WorkManager from the persisted URI, so the grant must be
+        // persistable to survive a reboot in between.
+        val chooseBackup = rememberLauncherForActivityResult(
+            object : ActivityResultContracts.OpenDocument() {
+                override fun createIntent(context: Context, input: Array<String>): Intent {
+                    val intent = super.createIntent(context, input)
+                    return Intent.createChooser(intent, context.stringResource(MR.strings.file_select_backup))
+                }
+            },
+        ) { picked ->
+            if (picked == null) {
+                context.toast(MR.strings.file_null_uri_error)
+                return@rememberLauncherForActivityResult
+            }
+            try {
+                context.contentResolver.takePersistableUriPermission(
+                    picked,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                )
+            } catch (e: SecurityException) {
+                logcat(LogPriority.ERROR, e)
+                context.toast(MR.strings.file_picker_uri_permission_unsupported)
+            }
+            model.selectBackup(picked.toString())
+        }
 
         Scaffold(
             topBar = {
@@ -75,6 +141,47 @@ class RestoreBackupScreen(
                     }
                 }
 
+                item {
+                    SectionCard(titleRes = MR.strings.pref_restore_backup) {
+                        if (state.isLoadingBackups) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(MaterialTheme.padding.medium),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                CircularProgressIndicator()
+                            }
+                        }
+                        state.automaticBackups.forEach { backup ->
+                            AutomaticBackupRow(
+                                backup = backup,
+                                selected = backup.uri.toString() == state.selectedUri,
+                                onClick = { model.selectBackup(backup.uri.toString()) },
+                            )
+                        }
+                        TextButton(
+                            onClick = { chooseBackup.launch(arrayOf("*/*")) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(MR.strings.file_select_backup))
+                        }
+                    }
+                }
+
+                if (state.isValidating) {
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(MaterialTheme.padding.large),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    }
+                }
+
                 if (state.canRestore) {
                     item {
                         SectionCard {
@@ -94,6 +201,47 @@ class RestoreBackupScreen(
                 if (state.error != null) {
                     errorMessageItem(state.error)
                 }
+            }
+        }
+    }
+
+    @Composable
+    private fun AutomaticBackupRow(
+        backup: AutomaticBackupFile,
+        selected: Boolean,
+        onClick: () -> Unit,
+    ) {
+        val context = LocalContext.current
+        val details = listOfNotNull(
+            backup.lastModified.takeIf { it > 0L }?.let {
+                DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(it))
+            },
+            Formatter.formatFileSize(context, backup.sizeBytes),
+        ).joinToString(" · ")
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(vertical = MaterialTheme.padding.small),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = backup.name,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text(
+                    text = details,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (selected) {
+                Icon(
+                    imageVector = Icons.Filled.CheckCircle,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
             }
         }
     }
@@ -166,11 +314,50 @@ class RestoreBackupScreen(
 
 private class RestoreBackupScreenModel(
     private val context: Context,
-    private val uri: String,
-) : StateScreenModel<RestoreBackupScreenModel.State>(State()) {
+    initialUri: String,
+    private val storageManager: StorageManager = Injekt.get(),
+) : StateScreenModel<RestoreBackupScreenModel.State>(
+    State(
+        selectedUri = initialUri.takeIf { it.isNotBlank() },
+        isValidating = initialUri.isNotBlank(),
+    ),
+) {
 
     init {
-        validate(uri.toUri())
+        screenModelScope.launchIO {
+            val backups = runCatching { storageManager.knownAutomaticBackupFiles() }
+                .getOrDefault(emptyList())
+            mutableState.update {
+                it.copy(
+                    automaticBackups = backups,
+                    isLoadingBackups = false,
+                )
+            }
+        }
+        if (initialUri.isNotBlank()) {
+            // Validation fully decodes the backup (SAF read + gzip +
+            // protobuf decode, bounded at 128 MB decompressed). Running it
+            // synchronously here blocked the main thread during
+            // composition and could ANR on large backups; decode on IO
+            // behind the loading state instead.
+            screenModelScope.launchIO {
+                validate(initialUri)
+            }
+        }
+    }
+
+    fun selectBackup(uriString: String) {
+        mutableState.update {
+            it.copy(
+                selectedUri = uriString,
+                error = null,
+                canRestore = false,
+                isValidating = true,
+            )
+        }
+        screenModelScope.launchIO {
+            validate(uriString)
+        }
     }
 
     fun toggle(setter: (RestoreOptions, Boolean) -> RestoreOptions, enabled: Boolean) {
@@ -182,18 +369,23 @@ private class RestoreBackupScreenModel(
     }
 
     fun startRestore() {
+        val target = state.value.selectedUri ?: return
         BackupRestoreJob.start(
             context = context,
-            uri = uri.toUri(),
+            uri = target.toUri(),
             options = state.value.options,
         )
     }
 
-    private fun validate(uri: Uri) {
+    private fun validate(uriString: String) {
+        val uri = uriString.toUri()
         val results = try {
             BackupFileValidator(context).validate(uri)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             setError(
+                uriString = uriString,
                 error = InvalidRestore(uri, e.message.toString()),
                 canRestore = false,
             )
@@ -202,28 +394,41 @@ private class RestoreBackupScreenModel(
 
         if (results.missingSources.isNotEmpty() || results.missingTrackers.isNotEmpty()) {
             setError(
+                uriString = uriString,
                 error = MissingRestoreComponents(uri, results.missingSources, results.missingTrackers),
                 canRestore = true,
             )
             return
         }
 
-        setError(error = null, canRestore = true)
+        setError(uriString = uriString, error = null, canRestore = true)
     }
 
-    private fun setError(error: Any?, canRestore: Boolean) {
+    private fun setError(uriString: String, error: Any?, canRestore: Boolean) {
         mutableState.update {
-            it.copy(
-                error = error,
-                canRestore = canRestore,
-            )
+            // A slower validation for a file the user has
+            // since replaced must not overwrite the newer
+            // selection's state.
+            if (it.selectedUri != uriString) {
+                it
+            } else {
+                it.copy(
+                    error = error,
+                    canRestore = canRestore,
+                    isValidating = false,
+                )
+            }
         }
     }
 
     @Immutable
     data class State(
+        val selectedUri: String? = null,
+        val automaticBackups: List<AutomaticBackupFile> = emptyList(),
+        val isLoadingBackups: Boolean = true,
         val error: Any? = null,
         val canRestore: Boolean = false,
+        val isValidating: Boolean = false,
         val options: RestoreOptions = RestoreOptions(),
     )
 }

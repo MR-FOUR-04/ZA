@@ -31,9 +31,8 @@ class BackupRestoreJob(private val context: Context, workerParams: WorkerParamet
 
     override suspend fun doWork(): Result {
         val uri = inputData.getString(LOCATION_URI_KEY)?.toUri()
-        val options = inputData.getBooleanArray(OPTIONS_KEY)?.let { RestoreOptions.fromBooleanArray(it) }
 
-        if (uri == null || options == null) {
+        if (uri == null) {
             return Result.failure()
         }
 
@@ -46,6 +45,12 @@ class BackupRestoreJob(private val context: Context, workerParams: WorkerParamet
         }
 
         return try {
+            // Decoded inside the try: persisted input can be malformed or
+            // from an older build, and a decode failure must reach the
+            // error notification below instead of failing silently.
+            val options = inputData.getBooleanArray(OPTIONS_KEY)
+                ?.let { RestoreOptions.fromBooleanArray(it) }
+                ?: return Result.failure()
             val tierWriteFailed = BackupRestorer(context, notifier, isSync)
                 .restore(uri, options)
             // The partial flag rides the work's output

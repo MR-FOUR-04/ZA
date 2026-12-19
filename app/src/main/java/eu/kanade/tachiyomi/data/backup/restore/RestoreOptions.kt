@@ -72,14 +72,18 @@ data class RestoreOptions(
             ),
         )
 
+        // WorkManager input persists across app updates: an array written
+        // by an older build can be shorter than this decoder expects.
+        // Missing entries fall back to the constructor defaults instead
+        // of throwing IndexOutOfBoundsException.
         fun fromBooleanArray(array: BooleanArray) = RestoreOptions(
-            libraryEntries = array[0],
-            categories = array[1],
-            appSettings = array[2],
-            extensionStores = array[3],
-            customButtons = array[4],
-            sourceSettings = array[5],
-            extensions = array[6],
+            libraryEntries = array.getOrElse(0) { true },
+            categories = array.getOrElse(1) { true },
+            appSettings = array.getOrElse(2) { true },
+            extensionStores = array.getOrElse(3) { true },
+            customButtons = array.getOrElse(4) { true },
+            sourceSettings = array.getOrElse(5) { true },
+            extensions = array.getOrElse(6) { false },
         )
     }
 

@@ -128,19 +128,59 @@ class BackupCreator(
                 backupCustomButton = backupCustomButtons(options),
             )
 
-            val byteArray = parser.encodeToByteArray(Backup.serializer(), backup)
-            if (byteArray.isEmpty()) {
-                throw IllegalStateException(context.stringResource(MR.strings.empty_backup_error))
-            }
-
+            // Stream the backup into the gzip file sink entry by entry
+            // instead of materializing the whole backup as one ByteArray
+            // next to the full object graph (OOM on low-RAM devices with
+            // large libraries). ProtoBuf has no encodeToSink, so each
+            // chunk is a Backup carrying a single list entry; protobuf
+            // parsing merges concatenated chunks (repeated fields
+            // append in order), decoding to exactly the same Backup as
+            // one whole-message encode. Peak extra memory is one
+            // entry's bytes instead of the whole decompressed backup.
+            var writtenBytes = 0L
             file.openOutputStream()
                 .also {
                     // Force overwrite old file
                     (it as? FileOutputStream)?.channel?.truncate(0)
                 }
-                .sink().gzip().buffer().use {
-                    it.write(byteArray)
+                .sink().gzip().buffer().use { sink ->
+                    fun writeChunk(chunk: Backup) {
+                        val bytes = parser.encodeToByteArray(Backup.serializer(), chunk)
+                        writtenBytes += bytes.size
+                        sink.write(bytes)
+                    }
+
+                    // isLegacy is the only singular field; write it once.
+                    // Chunk Backups keep its default (true), which the
+                    // encoder elides, so it is never repeated.
+                    writeChunk(Backup(isLegacy = false))
+                    backup.backupManga.forEach { writeChunk(Backup(backupManga = listOf(it))) }
+                    backup.backupCategories.forEach { writeChunk(Backup(backupCategories = listOf(it))) }
+                    backup.backupSources.forEach { writeChunk(Backup(backupSources = listOf(it))) }
+                    backup.backupPreferences.forEach { writeChunk(Backup(backupPreferences = listOf(it))) }
+                    backup.backupSourcePreferences.forEach {
+                        writeChunk(Backup(backupSourcePreferences = listOf(it)))
+                    }
+                    backup.backupMangaExtensionRepo.forEach {
+                        writeChunk(Backup(backupMangaExtensionRepo = listOf(it)))
+                    }
+                    backup.backupAnime.forEach { writeChunk(Backup(backupAnime = listOf(it))) }
+                    backup.backupAnimeCategories.forEach {
+                        writeChunk(Backup(backupAnimeCategories = listOf(it)))
+                    }
+                    backup.backupAnimeSources.forEach { writeChunk(Backup(backupAnimeSources = listOf(it))) }
+                    backup.backupExtensions.forEach { writeChunk(Backup(backupExtensions = listOf(it))) }
+                    backup.backupAnimeExtensionStores.forEach {
+                        writeChunk(Backup(backupAnimeExtensionStores = listOf(it)))
+                    }
+                    backup.backupCustomButton.forEach { writeChunk(Backup(backupCustomButton = listOf(it))) }
+                    backup.backupMangaExtensionStores.forEach {
+                        writeChunk(Backup(backupMangaExtensionStores = listOf(it)))
+                    }
                 }
+            if (writtenBytes == 0L) {
+                throw IllegalStateException(context.stringResource(MR.strings.empty_backup_error))
+            }
             val fileUri = file.uri
 
             // Make sure it's a valid backup file

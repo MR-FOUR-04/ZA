@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.SystemClock
 import androidx.core.net.toUri
 import androidx.work.WorkInfo
+import eu.kanade.tachiyomi.util.system.isMainProcess
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -168,6 +169,13 @@ object PendingRestoreResumer {
 
     fun resume(context: Context) {
         val appContext = context.applicationContext
+        // Main process only, like the download-all
+        // resume: App.onCreate also runs in the
+        // :error_handler process, and two orchestrations
+        // from two processes could enqueue the restore
+        // twice. The synchronized check below only
+        // dedupes within one process.
+        if (!appContext.isMainProcess()) return
         // Check-and-set is atomic: screen entry and app start
         // can call resume() at the same moment, and two
         // orchestrations must never run side by side.

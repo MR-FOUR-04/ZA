@@ -32,6 +32,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.decodeFromByteArray
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
@@ -110,7 +111,11 @@ class AnimeDownloadCache(
                             ProtoBuf.decodeFromByteArray<RootDirectory>(it.readBytes())
                         }
                         rootDownloadsDir = diskCache
-                        lastRenew = System.currentTimeMillis()
+                        // An empty persisted index must not suppress the
+                        // next renew for a whole interval.
+                        if (diskCache.sourceDirs.isNotEmpty()) {
+                            lastRenew = System.currentTimeMillis()
+                        }
                     }
                 } catch (e: Throwable) {
                     logcat(LogPriority.ERROR, e) { "Failed to initialize disk cache" }
@@ -197,7 +202,7 @@ class AnimeDownloadCache(
         renewCache()
 
         return rootDownloadsDir.sourceDirs.values.sumOf { sourceDir ->
-            sourceDir.dir?.size() ?: 0L
+            (sourceDir.dir?.size() ?: 0L) + sourceDir.extraDirs.sumOf { it.size() }
         }
     }
 
@@ -209,11 +214,12 @@ class AnimeDownloadCache(
     fun getDownloadSize(anime: Anime): Long {
         renewCache()
 
-        return rootDownloadsDir.sourceDirs[anime.source]?.animeDirs?.get(
+        val animeDir = rootDownloadsDir.sourceDirs[anime.source]?.animeDirs?.get(
             provider.getAnimeDirName(
                 anime.title,
             ),
-        )?.dir?.size() ?: 0
+        ) ?: return 0
+        return (animeDir.dir?.size() ?: 0L) + animeDir.extraDirs.sumOf { it.size() }
     }
 
     /**
@@ -332,18 +338,31 @@ class AnimeDownloadCache(
             return
         }
 
+        var renewed = false
         renewalJob = scope.launchIO {
             if (lastRenew == 0L) {
                 _isInitializing.emit(true)
             }
 
             // Try to wait until extensions and sources have loaded
+            var sourcesLoaded = false
             var sources = emptyList<AnimeSource>()
             withTimeoutOrNull(30.seconds) {
                 extensionManager.isInitialized.first { it }
                 sourceManager.isInitialized.first { it }
 
                 sources = getSources()
+                sourcesLoaded = true
+            }
+
+            if (!sourcesLoaded) {
+                // Extensions/sources did not finish loading in time:
+                // keep the previous index and leave lastRenew unstamped
+                // so the next query retries instead of reporting every
+                // download as missing for a whole renew interval.
+                logcat(LogPriority.WARN) { "DownloadCache: source load timed out, keeping previous index" }
+                _isInitializing.emit(false)
+                return@launchIO
             }
 
             val sourceMap = sources.associate {
@@ -351,46 +370,80 @@ class AnimeDownloadCache(
             }
 
             rootDownloadsDirMutex.withLock {
-                val updatedRootDir = RootDirectory(storageManager.getDownloadsDirectory())
+                // Index every known downloads location merged,
+                // current first: downloads saved to a previous
+                // location (e.g. the app folder while the chosen
+                // SAF folder was unreachable) must stay visible
+                // after that folder returns. With a single known
+                // location this is exactly the old scan.
+                val knownRoots = storageManager.getKnownDownloadsDirectories()
+                val updatedRootDir = RootDirectory(knownRoots.firstOrNull())
 
-                updatedRootDir.sourceDirs = updatedRootDir.dir?.listFiles().orEmpty()
-                    .filter { it.isDirectory && !it.name.isNullOrBlank() }
-                    .mapNotNull { dir ->
-                        val sourceId = sourceMap[dir.name!!.lowercase()]
-                        sourceId?.let { it to SourceDirectory(dir) }
-                    }
-                    .toMap()
+                val mergedSourceDirs = mutableMapOf<Long, SourceDirectory>()
+                knownRoots.forEach { root ->
+                    root.listFiles().orEmpty()
+                        .filter { it.isDirectory && !it.name.isNullOrBlank() }
+                        .forEach { dir ->
+                            val sourceId = sourceMap[dir.name!!.lowercase()]
+                                ?: return@forEach
+                            val existing = mergedSourceDirs[sourceId]
+                            if (existing == null) {
+                                mergedSourceDirs[sourceId] = SourceDirectory(dir)
+                            } else {
+                                existing.extraDirs += dir
+                            }
+                        }
+                }
+                updatedRootDir.sourceDirs = mergedSourceDirs
 
                 updatedRootDir.sourceDirs.values.map { sourceDir ->
                     async {
-                        sourceDir.animeDirs = sourceDir.dir?.listFiles().orEmpty()
-                            .filter { it.isDirectory && !it.name.isNullOrBlank() }
-                            .associate { it.name!! to AnimeDirectory(it) }
-                        sourceDir.animeDirs.values.forEach { animeDir ->
-                            val episodeDirs = animeDir.dir?.listFiles().orEmpty()
-                                .mapNotNull {
-                                    when {
-                                        // Ignore incomplete downloads
-                                        it.name?.endsWith(AnimeDownloader.TMP_DIR_SUFFIX) == true -> null
-                                        // Folder of videos
-                                        it.isDirectory -> it.name
-                                        // MP4 files
-                                        it.isFile && it.extension == "mp4" -> it.nameWithoutExtension
-                                        // MKV files
-                                        it.isFile && it.extension == "mkv" -> it.nameWithoutExtension
-                                        // Anything else is irrelevant
-                                        else -> null
-                                    }
-                                }
-                                .toMutableSet()
+                        val mergedAnimeDirs = mutableMapOf<String, AnimeDirectory>()
+                        (listOfNotNull(sourceDir.dir) + sourceDir.extraDirs)
+                            .forEach { srcDir ->
+                                srcDir.listFiles().orEmpty()
+                                    .filter { it.isDirectory && !it.name.isNullOrBlank() }
+                                    .forEach { animeUniFile ->
+                                        val episodeDirs = animeUniFile.listFiles().orEmpty()
+                                            .mapNotNull {
+                                                when {
+                                                    // Ignore incomplete downloads
+                                                    it.name?.endsWith(
+                                                        AnimeDownloader.TMP_DIR_SUFFIX,
+                                                    ) == true -> null
+                                                    // Folder of videos
+                                                    it.isDirectory -> it.name
+                                                    // MP4 files
+                                                    it.isFile && it.extension == "mp4" ->
+                                                        it.nameWithoutExtension
+                                                    // MKV files
+                                                    it.isFile && it.extension == "mkv" ->
+                                                        it.nameWithoutExtension
+                                                    // Anything else is irrelevant
+                                                    else -> null
+                                                }
+                                            }
+                                            .toMutableSet()
 
-                            animeDir.episodeDirs = episodeDirs
-                        }
+                                        val existing = mergedAnimeDirs[animeUniFile.name!!]
+                                        if (existing == null) {
+                                            mergedAnimeDirs[animeUniFile.name!!] =
+                                                AnimeDirectory(animeUniFile).apply {
+                                                    this.episodeDirs = episodeDirs
+                                                }
+                                        } else {
+                                            existing.episodeDirs += episodeDirs
+                                            existing.extraDirs += animeUniFile
+                                        }
+                                    }
+                            }
+                        sourceDir.animeDirs = mergedAnimeDirs
                     }
                 }
                     .awaitAll()
 
                 rootDownloadsDir = updatedRootDir
+                renewed = true
             }
 
             _isInitializing.emit(false)
@@ -399,8 +452,10 @@ class AnimeDownloadCache(
                 if (exception != null && exception !is CancellationException) {
                     logcat(LogPriority.ERROR, exception) { "Failed to create download cache" }
                 }
-                lastRenew = System.currentTimeMillis()
-                notifyChanges()
+                if (renewed) {
+                    lastRenew = System.currentTimeMillis()
+                    notifyChanges()
+                }
             }
         }
 
@@ -459,7 +514,18 @@ private class SourceDirectory(
     @Serializable(with = UniFileAsStringSerializer::class)
     val dir: UniFile?,
     var animeDirs: Map<String, AnimeDirectory> = mapOf(),
-)
+) {
+    /**
+     * The same source's directory in other known downloads
+     * locations, merged into this entry at renew time. Not
+     * persisted: a disk-cache reload rebuilds it on the next
+     * renew, so sizes can undercount other locations until
+     * then (the downloads screen measures the folders
+     * directly and is unaffected).
+     */
+    @Transient
+    var extraDirs: List<UniFile> = emptyList()
+}
 
 /**
  * Class to store the files under a manga directory.
@@ -469,7 +535,11 @@ private class AnimeDirectory(
     @Serializable(with = UniFileAsStringSerializer::class)
     val dir: UniFile?,
     var episodeDirs: MutableSet<String> = mutableSetOf(),
-)
+) {
+    /** Same anime's directory in other known locations; see [SourceDirectory.extraDirs]. */
+    @Transient
+    var extraDirs: List<UniFile> = emptyList()
+}
 
 private object UniFileAsStringSerializer : KSerializer<UniFile?> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("UniFile", PrimitiveKind.STRING)

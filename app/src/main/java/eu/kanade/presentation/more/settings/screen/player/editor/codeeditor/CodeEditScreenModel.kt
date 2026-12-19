@@ -34,6 +34,12 @@ class CodeEditScreenModel(
 
     private val currentFile = MutableStateFlow<UniFile?>(null)
 
+    // Declared before init: the init coroutine calls highlightText(), which
+    // reads these. Declaring them after init races their regex compilation
+    // against the IO file read (v1142 initialization-order pattern).
+    private val luaHighlight = luaHighlight(githubTheme)
+    private val confHighlight = confHighlight(githubTheme)
+
     init {
         screenModelScope.launchIO {
             try {
@@ -59,8 +65,6 @@ class CodeEditScreenModel(
         }
     }
 
-    private val luaHighlight = luaHighlight(githubTheme)
-    private val confHighlight = confHighlight(githubTheme)
     private fun String.highlightText(): AnnotatedString {
         return if (this.length > HIGHLIGHT_MAX_SIZE) {
             AnnotatedString(this)

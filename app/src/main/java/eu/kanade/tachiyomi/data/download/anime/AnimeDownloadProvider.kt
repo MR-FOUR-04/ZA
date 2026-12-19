@@ -57,7 +57,24 @@ class AnimeDownloadProvider(
      * @param source the source to query.
      */
     fun findSourceDir(source: AnimeSource): UniFile? {
-        return downloadsDir?.findFile(getSourceDirName(source))
+        return findSourceDirs(source).firstOrNull()
+    }
+
+    /**
+     * Returns the download directories for a source in every
+     * known downloads location, current location first.
+     * Downloads saved while the chosen folder was unreachable
+     * live in a previous location; lookups must find them
+     * there too or they stop being playable and deletable
+     * once the chosen folder returns. With a single known
+     * location this is the old current-folder lookup.
+     *
+     * @param source the source to query.
+     */
+    fun findSourceDirs(source: AnimeSource): List<UniFile> {
+        val sourceDirName = getSourceDirName(source)
+        return storageManager.getKnownDownloadsDirectories()
+            .mapNotNull { it.findFile(sourceDirName) }
     }
 
     /**
@@ -67,8 +84,19 @@ class AnimeDownloadProvider(
      * @param source the source of the anime.
      */
     fun findAnimeDir(animeTitle: String, source: AnimeSource): UniFile? {
-        val sourceDir = findSourceDir(source)
-        return sourceDir?.findFile(getAnimeDirName(animeTitle))
+        return findAnimeDirs(animeTitle, source).firstOrNull()
+    }
+
+    /**
+     * Returns the download directories for an anime in every
+     * known downloads location, current location first.
+     *
+     * @param animeTitle the title of the anime to query.
+     * @param source the source of the anime.
+     */
+    fun findAnimeDirs(animeTitle: String, source: AnimeSource): List<UniFile> {
+        val animeDirName = getAnimeDirName(animeTitle)
+        return findSourceDirs(source).mapNotNull { it.findFile(animeDirName) }
     }
 
     /**
@@ -85,9 +113,9 @@ class AnimeDownloadProvider(
         animeTitle: String,
         source: AnimeSource,
     ): UniFile? {
-        val animeDir = findAnimeDir(animeTitle, source)
-        return getValidEpisodeDirNames(episodeName, episodeScanlator).asSequence()
-            .mapNotNull { animeDir?.findFile(it) }
+        val validNames = getValidEpisodeDirNames(episodeName, episodeScanlator)
+        return findAnimeDirs(animeTitle, source).asSequence()
+            .flatMap { animeDir -> validNames.asSequence().mapNotNull { animeDir.findFile(it) } }
             .firstOrNull()
     }
 
@@ -99,12 +127,20 @@ class AnimeDownloadProvider(
      * @param source the source of the episode.
      */
     fun findEpisodeDirs(episodes: List<Episode>, anime: Anime, source: AnimeSource): Pair<UniFile?, List<UniFile>> {
-        val animeDir = findAnimeDir(anime.title, source) ?: return null to emptyList()
-        return animeDir to episodes.mapNotNull { episode ->
-            getValidEpisodeDirNames(episode.name, episode.scanlator).asSequence()
-                .mapNotNull { animeDir.findFile(it) }
-                .firstOrNull()
+        val animeDirs = findAnimeDirs(anime.title, source)
+        if (animeDirs.isEmpty()) return null to emptyList()
+        // Episodes of one anime can be split across known
+        // locations; collect from all of them so deletes
+        // reach every copy. The first (current-location)
+        // directory is returned for empty-folder cleanup.
+        val episodeDirs = animeDirs.flatMap { animeDir ->
+            episodes.mapNotNull { episode ->
+                getValidEpisodeDirNames(episode.name, episode.scanlator).asSequence()
+                    .mapNotNull { animeDir.findFile(it) }
+                    .firstOrNull()
+            }
         }
+        return animeDirs.first() to episodeDirs
     }
 
     /**

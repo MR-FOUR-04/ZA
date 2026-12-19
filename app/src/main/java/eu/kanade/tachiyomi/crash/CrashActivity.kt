@@ -13,6 +13,10 @@ class CrashActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // The crashed process is gone; this fresh process can upload the
+        // pending anonymous problem report right away.
+        CrashReporter.uploadPendingAsync(this)
+
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         val exception = GlobalExceptionHandler.getThrowableFromIntent(intent)

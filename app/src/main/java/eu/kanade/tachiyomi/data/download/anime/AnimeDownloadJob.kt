@@ -19,6 +19,7 @@ import eu.kanade.tachiyomi.util.system.networkStateFlow
 import eu.kanade.tachiyomi.util.system.notificationBuilder
 import eu.kanade.tachiyomi.util.system.setForegroundSafely
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combineTransform
 import kotlinx.coroutines.flow.launchIn
@@ -79,6 +80,9 @@ class AnimeDownloadJob(context: Context, workerParams: WorkerParameters) : Corou
         // Keep the worker running when needed
         while (active) {
             active = !isStopped && downloadManager.isRunning && networkCheck
+            if (active) {
+                delay(500)
+            }
         }
 
         return Result.success()
