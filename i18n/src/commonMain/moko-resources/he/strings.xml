@@ -1440,4 +1440,27 @@
     <!-- Verse -->
     <string name="not_selected">לא נבחר</string>
     <string name="selected">נבחר</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">שליחת דיווחי בעיות</string>
+    <string name="pref_problem_reports_summary">שליחה אוטומטית של דיווחי קריסה אנונימיים כדי לעזור לתקן בעיות. נשלחים רק פרטים טכניים (סוג השגיאה, גרסת האפליקציה והמכשיר) — לעולם לא הספרייה, החשבון או פעילות הקריאה שלך</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">ייתכן שעותק זה של Verse אינו מקורי</string>
+    <string name="verse_tamper_message">Verse בדק את עצמו וגילה שעותק זה שונה לאחר שנוצר. ייתכן שמישהו העתיק או שינה אותו. למען בטיחותך, הורד את Verse שוב מדף ההורדה הרשמי. העדכונים כבויים בעותק זה.</string>
+    <string name="verse_tamper_get_official">קבל את Verse הרשמי</string>
+    <string name="verse_update_blocked_tamper">העדכונים כבויים משום שייתכן שעותק זה של Verse אינו מקורי.</string>
+    <string name="verse_update_check_code">קוד האבטחה של העדכון: %1$s</string>
+    <string name="verse_update_copy_code">העתק את הקוד המלא</string>
+    <string name="verse_update_verify_failed_title">העדכון נעצר למען בטיחותך</string>
+    <string name="verse_update_verify_failed_message">העדכון שהורד אינו תואם את קוד האבטחה של Verse, ולכן נמחק ולא יותקן. הורד את העדכון שוב מהדף הרשמי.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">האחסון מלא</string>
+    <string name="verse_storage_full_body">Verse לא הצליח לפתוח את הספרייה שלו כי נגמר שטח האחסון במכשיר הזה. פנה מעט שטח ונסה שוב.</string>
+    <string name="verse_storage_full_open_settings">פתח את הגדרות האחסון</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">תיקיית האחסון שלך אינה זמינה, לכן גיבוי זה נשמר בתיקיית האפליקציה במקום זאת.</string>
+    <string name="verse_storage_fallback_in_use">תיקיית האחסון אינה זמינה — כרגע נעשה שימוש בתיקיית האפליקציה</string>
 </resources>

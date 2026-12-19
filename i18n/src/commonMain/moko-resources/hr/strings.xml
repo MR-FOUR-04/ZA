@@ -1551,4 +1551,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Pronađeno u %1$s — otvorite ga iz rezultata u nastavku</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Šalji izvješća o problemima</string>
+    <string name="pref_problem_reports_summary">Automatski šalji anonimna izvješća o rušenju kako bi se pomoglo u otklanjanju problema. Šalju se samo tehnički detalji (vrsta pogreške, verzija aplikacije i uređaja) — nikad vaša biblioteka, račun ili aktivnost čitanja</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Ova kopija Versea možda nije izvorna</string>
+    <string name="verse_tamper_message">Verse se provjerio i otkrio da je ova kopija promijenjena nakon što je napravljena. Netko ju je možda kopirao ili izmijenio. Radi vaše sigurnosti preuzmite Verse ponovno sa službene stranice za preuzimanje. Ažuriranja su isključena u ovoj kopiji.</string>
+    <string name="verse_tamper_get_official">Preuzmite službeni Verse</string>
+    <string name="verse_update_blocked_tamper">Ažuriranja su isključena jer ova kopija Versea možda nije izvorna.</string>
+    <string name="verse_update_check_code">Sigurnosni kod ažuriranja: %1$s</string>
+    <string name="verse_update_copy_code">Kopiraj cijeli kod</string>
+    <string name="verse_update_verify_failed_title">Ažuriranje zaustavljeno radi vaše sigurnosti</string>
+    <string name="verse_update_verify_failed_message">Preuzeto ažuriranje ne odgovara sigurnosnom kodu Versea, pa je izbrisano i neće biti instalirano. Preuzmite ažuriranje ponovno sa službene stranice.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Pohrana je puna</string>
+    <string name="verse_storage_full_body">Verse nije mogao otvoriti svoju knjižnicu jer je na ovom uređaju ponestalo prostora za pohranu. Oslobodite malo prostora i pokušajte ponovno.</string>
+    <string name="verse_storage_full_open_settings">Otvori postavke pohrane</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Vaša mapa za pohranu nije dostupna, pa je ova sigurnosna kopija spremljena u mapu aplikacije.</string>
+    <string name="verse_storage_fallback_in_use">Mapa za pohranu nije dostupna — zasad se koristi mapa aplikacije</string>
 </resources>

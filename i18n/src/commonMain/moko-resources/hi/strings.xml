@@ -1398,4 +1398,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s में मिला — नीचे के परिणामों से खोलें</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">समस्या रिपोर्ट भेजें</string>
+    <string name="pref_problem_reports_summary">समस्याओं को ठीक करने में मदद के लिए स्वचालित रूप से अनाम क्रैश रिपोर्ट भेजें। केवल तकनीकी विवरण भेजे जाते हैं (त्रुटि का प्रकार, ऐप और डिवाइस का संस्करण) — आपकी लाइब्रेरी, खाता या पढ़ने की गतिविधि कभी नहीं</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Verse की यह प्रति असली नहीं हो सकती है</string>
+    <string name="verse_tamper_message">Verse ने खुद की जांच की और पाया कि यह प्रति बनने के बाद बदल दी गई थी। किसी ने इसे कॉपी या बदला हो सकता है। आपकी सुरक्षा के लिए, Verse को आधिकारिक डाउनलोड पेज से फिर से लें। इस प्रति में अपडेट बंद हैं।</string>
+    <string name="verse_tamper_get_official">आधिकारिक Verse लें</string>
+    <string name="verse_update_blocked_tamper">अपडेट बंद हैं क्योंकि Verse की यह प्रति असली नहीं हो सकती है।</string>
+    <string name="verse_update_check_code">अपडेट सुरक्षा कोड: %1$s</string>
+    <string name="verse_update_copy_code">पूरा कोड कॉपी करें</string>
+    <string name="verse_update_verify_failed_title">आपकी सुरक्षा के लिए अपडेट रोका गया</string>
+    <string name="verse_update_verify_failed_message">डाउनलोड किया गया अपडेट Verse के सुरक्षा कोड से मेल नहीं खाता, इसलिए इसे हटा दिया गया और इंस्टॉल नहीं किया जाएगा। कृपया आधिकारिक पेज से अपडेट फिर से डाउनलोड करें।</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">स्टोरेज भर गया है</string>
+    <string name="verse_storage_full_body">इस डिवाइस में स्टोरेज स्थान समाप्त हो जाने के कारण Verse अपनी लाइब्रेरी नहीं खोल सका। कुछ स्थान खाली करें और फिर प्रयास करें।</string>
+    <string name="verse_storage_full_open_settings">स्टोरेज सेटिंग खोलें</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">आपका स्टोरेज फ़ोल्डर उपलब्ध नहीं है, इसलिए यह बैकअप ऐप फ़ोल्डर में सहेजा गया।</string>
+    <string name="verse_storage_fallback_in_use">स्टोरेज फ़ोल्डर उपलब्ध नहीं है — फ़िलहाल ऐप फ़ोल्डर का उपयोग हो रहा है</string>
 </resources>
