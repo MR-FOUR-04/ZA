@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Назва</string>
     <string name="categories">Категорії</string>
@@ -819,21 +819,15 @@
     <string name="pref_download_new_unread_chapters_only">Пропускати завантаження копій прочитаних глав</string>
     <string name="add_repo_confirmation">Дійсно додати репозиторій \"%s\"?</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Показувати джерела аніме NSFW</string>
-    <string name="pref_manga_content_tier">Рівень вмісту манги</string>
-    <string name="pref_manga_content_tier_safe_only">Лише безпечний</string>
-    <string name="pref_manga_content_tier_safe_mixed">Безпечний + змішаний</string>
+    
+    <string name="pref_manga_content_tier">Рівень контенту</string>
+    <string name="pref_manga_content_tier_safe_only">Сховати 18+</string>
     <string name="pref_manga_content_tier_all">Увесь, включно з NSFW (18+)</string>
     <string name="unified_search_title">Єдиний пошук</string>
     <string name="unified_search_hint">Пошук за всіма вашими джерелами…</string>
     <string name="unified_search_tab_all">Усі</string>
-    <string name="unified_search_tab_arabic">Арабські джерела</string>
-    <string name="unified_search_tab_english">Англійські джерела</string>
     <string name="unified_search_show_more">Показати ще</string>
     <string name="unified_search_exact_match">Точний збіг</string>
-    <string name="unified_search_source_error">Не вдалося виконати пошук за цим джерелом</string>
-    <string name="unified_search_no_sources">Джерела ще не встановлено</string>
     <string name="work_type_anime">Аніме</string>
     <string name="work_type_manga">Манга</string>
     <string name="work_type_manhwa">Манхва</string>
@@ -854,10 +848,7 @@
     <string name="work_relation_summary">Короткий зміст</string>
     <string name="work_relation_other">Пов’язані</string>
     <string name="verse_profile">Профіль</string>
-    <string name="verse_profile_signed_out_title">Ваш профіль Verse</string>
-    <string name="verse_profile_signed_out_summary">Увійдіть, щоб синхронізувати бібліотеку та прогрес читання між пристроями, оцінювати твори, створювати публічні списки та стежити за іншими читачами. Без облікового запису застосунок залишається повністю доступним.</string>
     <string name="verse_sign_in_google">Увійти через Google</string>
-    <string name="verse_sign_in_coming_soon">Вхід незабаром з’явиться</string>
     <string name="verse_sign_out">Вийти</string>
     <string name="verse_delete_account">Видалити обліковий запис</string>
     <string name="verse_delete_account_confirm">Видалити ваш обліковий запис Verse та всі синхронізовані дані? Цю дію не можна скасувати. Локальна бібліотека на цьому пристрої залишиться недоторканою.</string>
@@ -870,16 +861,10 @@
     <string name="verse_bio">Про себе</string>
     <string name="verse_edit_profile">Редагувати профіль</string>
     <string name="verse_change_avatar">Змінити аватар</string>
-    <string name="verse_privacy_note">Синхронізація зберігає записи вашої бібліотеки та прогрес читання й перегляду, ваші оцінки та списки, а також ваш профіль. Поки ви не ввійшли в обліковий запис, нічого не завантажується. Видалення облікового запису видаляє всі ці дані з сервера.</string>
-    <string name="verse_stats_works">Твори</string>
-    <string name="verse_stats_completed">Завершено</string>
     <string name="verse_followers">Підписники</string>
     <string name="verse_following">Підписки</string>
     <string name="verse_follow">Стежити</string>
     <string name="verse_unfollow">Перестати стежити</string>
-    <string name="verse_find_people">Знайти людей</string>
-    <string name="verse_username_search_hint">Пошук за ім’ям користувача</string>
-    <string name="verse_user_not_found">Користувача не знайдено</string>
     <string name="verse_my_lists">Мої списки</string>
     <string name="verse_no_lists_yet">Списків ще немає</string>
     <string name="verse_create_list">Створити список</string>
@@ -889,8 +874,6 @@
     <string name="verse_add_to_list">Додати до списку</string>
     <string name="verse_added_to_list">Додано до списку</string>
     <string name="verse_ratings">Оцінки</string>
-    <string name="verse_rate_this">Оцінити цей твір</string>
-    <string name="verse_rating_average">%1$s у середньому за %2$d оцінками Verse</string>
     <string name="verse_rating_anilist">Середня оцінка AniList: %s</string>
     <string name="verse_reaction_love">Обожнюю</string>
     <string name="verse_reaction_like">Подобається</string>
@@ -904,37 +887,16 @@
     <string name="verse_sync_failed">Не вдалося синхронізувати, буде повторна спроба</string>
     <string name="verse_generic_error">Щось пішло не так. Спробуйте ще раз.</string>
     <string name="communityStores.title">Магазини спільноти</string>
-    <string name="communityStores.settingsSubtitle">Необов’язкові сторонні репозиторії, які ви вмикаєте самі</string>
-    <string name="communityStores.intro">Verse постачається лише з безпечними та легальними ввімкненими магазинами. Магазини спільноти нижче — це сторонні репозиторії: нічого не додається, доки ви не натиснете «Увімкнути», і Verse не розміщує та не схвалює їхній вміст.</string>
     <string name="communityStores.sectionAnime">Аніме</string>
     <string name="communityStores.sectionManga">Манга, манхва та маньхуа</string>
-    <string name="communityStores.enableAll">Увімкнути всі</string>
-    <string name="communityStores.enable">Увімкнути</string>
-    <string name="communityStores.enabled">Увімкнено</string>
     <string name="communityStores.languages">Мови: %1$s</string>
     <string name="communityStores.arabicVerified">Містить арабські джерела</string>
     <string name="communityStores.origin">Походження: %1$s</string>
     <string name="communityStores.fingerprint">Ключ підпису: %1$s</string>
-    <string name="communityStores.tierSafe">Безпечний</string>
-    <string name="communityStores.tierMixed">Змішаний</string>
-    <string name="communityStores.tierMixed18">Змішаний +18</string>
     <string name="communityStores.thirdPartyWarning">Сторонній репозиторій, доданий за вашим вибором. Verse не розміщує та не схвалює його вміст.</string>
     <string name="communityStores.selfHostedNote">Власний сервер: підключається до сервера та бібліотеки, які ви запускаєте самі. Публічного каталогу немає.</string>
     <string name="communityStores.upgradeNote">Цей магазин використовує сучасний формат магазинів. Його розширення встановлюються та працюють напряму.</string>
     <string name="communityStores.openMangaRepos">Відкрити магазини розширень манги</string>
-    <string name="communityStores.enableAllDialogTitle">Увімкнути всі магазини спільноти?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Це додасть усі магазини спільноти аніме нижче як сторонні репозиторії за вашим власним вибором.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Це додасть усі магазини спільноти манги нижче як сторонні репозиторії за вашим власним вибором.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Джерела для дорослих (+18) залишатимуться прихованими, доки ви не ввімкнете параметр джерел NSFW у налаштуваннях перегляду.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse не несе відповідальності за вміст, доступність або безпеку сторонніх репозиторіїв. Ви можете видалити будь-який магазин у будь-який час.</string>
-    <string name="communityStores.enableAllConfirm">Увімкнути всі</string>
-    <string name="communityStores.summaryTitle">Магазини спільноти</string>
-    <string name="communityStores.summarySuccess">%1$s — увімкнено</string>
-    <string name="communityStores.summaryFailed">%1$s — не вдалося додати</string>
-    <string name="communityStores.errorNetwork">Не вдалося додати: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Не вдалося додати: репозиторій не вдалося перевірити.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Не вдалося додати: інший репозиторій уже використовує цей ключ підпису.</string>
-    <string name="communityStores.errorNeedsUpgrade">Не вдалося додати: цей магазин не вдалося перевірити.</string>
     <string name="communityStores.descGeneric">Сторонній репозиторій розширень.</string>
     <string name="communityStores.descYuzonoAnime">Найбільший каталог аніме з найкращим охопленням арабських джерел, а також англійськими та глобальними джерелами.</string>
     <string name="communityStores.descSecozzi">Дивіться з власної бібліотеки Jellyfin, Stremio або Torbox. Увімкнено за замовчуванням, оскільки надає лише медіа, які ви розміщуєте самі.</string>
@@ -953,91 +915,39 @@
     <string name="verse_update_now">Оновити зараз</string>
     <string name="verse_update_later">Пізніше</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Про Verse</string>
-    <string name="about_verse_disclaimer">Verse — це читалка та плеєр для джерел, які ви додаєте самі. Verse не розміщує, не зберігає та не розповсюджує жодні медіа — ваша бібліотека, ваші джерела.</string>
     <string name="browse_clear_filters">Скинути фільтри</string>
-    <string name="browse_empty_results_hint">Тут нічого не відповідає вашим фільтрам. Скиньте їх або пошукайте в усіх джерелах.</string>
-    <string name="browse_from_source">з %1$s</string>
     <string name="browse_genre_all">Усі жанри</string>
-    <string name="browse_listing_latest">Нові</string>
     <string name="browse_listing_popular">Популярні</string>
-    <string name="browse_no_sources_message">Verse читає з джерел, які ви додаєте. Додайте перше джерело, щоб почати перегляд.</string>
-    <string name="browse_no_sources_title">Джерел поки немає</string>
-    <string name="browse_results_count">%1$s результатів</string>
-    <string name="browse_search_all_sources">Пошук в усіх джерелах</string>
-    <string name="browse_source_error_title">Не вдалося завантажити це джерело</string>
     <string name="ext_add_store_and_trust">Додати магазин і довіряти</string>
     <string name="ext_add_store_named_and_trust">Додати %1$s і довіряти</string>
     <string name="ext_counts_available">%1$s доступно</string>
     <string name="ext_counts_hidden_content">%1$s приховано фільтром вмісту</string>
     <string name="ext_counts_hidden_language">%1$s приховано за мовою</string>
     <string name="ext_no_stores_message">Магазини розширень ще не додано, тож встановлювати ні з чого. Додайте магазин, щоб побачити розширення.</string>
-    <string name="home_because_section">Тому що ви читали</string>
-    <string name="home_because_subtitle">Рекомендації за метаданими AniList на основі вашої бібліотеки</string>
     <string name="home_because_title">Тому що ви читали %1$s</string>
-    <string name="home_browse_all">Переглянути всі джерела</string>
     <string name="home_continue_title">Продовжити</string>
-    <string name="home_customize">Налаштувати головну</string>
     <string name="home_empty_add_sources">Додати джерела</string>
-    <string name="home_empty_browse">Огляд</string>
-    <string name="home_empty_message">Тут Verse показує вашу бібліотеку та джерела. Додайте джерела, щоб почати читати й дивитися.</string>
     <string name="home_empty_title">Ваш Verse порожній</string>
     <string name="home_hero_continue">Продовжити</string>
     <string name="home_hero_details">Докладніше</string>
-    <string name="home_hero_read">Читати</string>
-    <string name="home_new_chapters_subtitle">З вашої бібліотеки за останні 7 днів</string>
     <string name="home_new_chapters_title">Нові розділи та серії</string>
     <string name="home_popular_on_source">Популярне в %1$s</string>
-    <string name="home_popular_section">Популярне у ваших джерелах</string>
-    <string name="home_popular_source_note">Наживо з вашого джерела — Verse нічого не розміщує</string>
-    <string name="home_search_hint">Пошук у ваших джерелах</string>
-    <string name="home_section_hidden">Приховано</string>
-    <string name="home_section_hide">Приховати</string>
-    <string name="home_section_pin">Закріпити вгорі</string>
-    <string name="home_section_pinned">Закріплено</string>
-    <string name="home_section_visible">Показано</string>
     <string name="home_see_all">Дивитися все</string>
-    <string name="home_setup_choose">Вибрати магазини</string>
-    <string name="home_setup_enable_anime">Увімкнути всі аніме-магазини</string>
-    <string name="home_setup_enable_manga">Увімкнути всі магазини манґи</string>
-    <string name="home_setup_message">Verse нічого не розміщує — він читає та відтворює з джерел, які ви додаєте. Увімкніть магазини спільноти, щоб заповнити полиці, або виберіть свої.</string>
-    <string name="home_setup_title">Додайте свої джерела</string>
-    <string name="home_tier_chip">Вміст: %1$s</string>
-    <string name="home_tier_dialog_message">Verse показує лише розширення, що відповідають вашому рівню вмісту. Зниження застосовується одразу; підвищення потребує підтвердження в налаштуваннях огляду.</string>
-    <string name="home_top_ten_title">Топ-10 сьогодні</string>
-    <string name="home_trending_source_note">Інформація про тренди з метаданих AniList — торкніться, щоб знайти це у ваших джерелах</string>
     <string name="home_trending_title">Зараз у тренді</string>
     <string name="label_home">Головна</string>
-    <string name="library_category_empty">У цій категорії поки нічого немає. Додайте тайтли з огляду або з головної.</string>
-    <string name="library_empty_browse_sources">Додати джерела</string>
-    <string name="library_empty_discover">Знайти нове</string>
-    <string name="library_empty_message">Тут зберігатимуться тайтли, які ви збережете зі своїх джерел — манґа, манхва та аніме разом.</string>
-    <string name="library_empty_title">Ваша бібліотека порожня</string>
     <string name="library_filter_all">Усі</string>
-    <string name="library_progress_count">%1$s з %2$s</string>
-    <string name="library_remove_confirmation">Видалити вибрані тайтли з бібліотеки? Історія читання збережеться.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">За зростанням</string>
     <string name="sort_direction_descending">За спаданням</string>
     <string name="sources_add_extensions">Додати розширення</string>
     <string name="sources_anime_extensions">Розширення для аніме</string>
-    <string name="sources_anime_stores">Магазини розширень для аніме</string>
-    <string name="sources_community_stores_subtitle">Необов’язкові сторонні магазини, які ви вмикаєте самі</string>
     <string name="sources_disable_source">Вимкнути джерело</string>
-    <string name="sources_intro">Verse нічого не розміщує — усе тут надходить із джерел, які ви додаєте. Встановіть розширення, а потім читайте й дивіться через них в огляді.</string>
-    <string name="sources_manage_stores_subtitle">Репозиторії, з яких встановлюються ваші розширення</string>
     <string name="sources_manga_extensions">Розширення для манґи та манхви</string>
-    <string name="sources_manga_stores">Магазини розширень для манґи</string>
-    <string name="sources_more_subtitle">Ваші джерела, розширення та магазини</string>
-    <string name="sources_my_sources">Мої джерела</string>
     <string name="sources_none_installed">Джерел ще не встановлено. Додайте розширення нижче, і його джерела одразу з’являться тут.</string>
     <string name="sources_open_source">Відкрити джерело</string>
     <string name="sources_search_hint">Пошук у ваших джерелах</string>
-    <string name="sources_stores">Магазини</string>
-    <string name="sources_tier_subtitle">Визначає, які розширення показуються</string>
-    <string name="sources_title">Джерела та розширення</string>
-    <string name="sources_untrusted_count">%1$s недовірених</string>
     <string name="sources_updates_count">%1$s оновлень</string>
     <string name="store_fetch_failed_title">Не вдалося зв’язатися з деякими магазинами</string>
     <string name="store_match_banner_message">Ці розширення підписано магазином, який ви ще не додали. Додайте магазин, і вони стануть довіреними.</string>
@@ -1050,6 +960,577 @@
     <string name="updates_filter_yesterday">Учора</string>
     <string name="work_find_in_sources">Знайти у ваших джерелах</string>
     <string name="work_franchise_order">Порядок перегляду / читання</string>
-    <string name="work_metadata_source_note">Відомості та інформація про оформлення — з метаданих AniList. Verse нічого не розміщує — читання та перегляд відбуваються у ваших джерелах.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Не вдалося завантажити головну сторінку. Перевірте з\'єднання та спробуйте ще раз.</string>
+    <string name="verse_home_featured_page">Обране %1$d з %2$d</string>
+
+    
+    <string name="verse_discover_title">Огляд</string>
+    <string name="verse_discover_trending">Зараз у тренді</string>
+    <string name="verse_discover_no_sources">Додайте джерело, щоб почати читати й дивитися.</string>
+    <string name="verse_discover_no_results">Нічого не відповідає вашим фільтрам.</string>
+    <string name="verse_discover_search_prompt">Шукайте аніме, мангу й манхву у своїх джерелах.</string>
+    <string name="verse_discover_no_match">Немає результатів для «%1$s».</string>
+    <string name="verse_discover_search_no_sources">Спочатку додайте джерело, потім шукайте тут.</string>
+    <string name="verse_discover_clear_search">Очистити пошук</string>
+    <string name="verse_discover_trending_error">Не вдалося завантажити тренди зараз.</string>
+
+    
+    <string name="verse_work_about">Про твір</string>
+    <string name="verse_work_read_more">Читати далі</string>
+    <string name="verse_work_read_less">Згорнути</string>
+    <string name="verse_work_no_description">Опису поки немає.</string>
+    <string name="verse_work_details">Деталі</string>
+    <string name="verse_work_more">Ще</string>
+    <string name="verse_work_load_error">Не вдалося завантажити додаткові відомості про цей твір.</string>
+    <string name="verse_work_start_reading">Почати читати</string>
+    <string name="verse_work_continue_reading">Продовжити · Розділ %1$s</string>
+    <string name="verse_work_read_from_start">Читати з початку</string>
+    <string name="verse_work_start_watching">Почати дивитися</string>
+    <string name="verse_work_continue_watching">Продовжити · Серія %1$s</string>
+    <string name="verse_work_continue_watching_plain">Продовжити дивитися</string>
+    <string name="verse_work_watch_from_start">Дивитися з початку</string>
+    <string name="verse_work_tracking">Відстеження</string>
+    <string name="verse_work_copy_link">Копіювати посилання</string>
+    <string name="verse_work_source_settings">Налаштування джерела</string>
+    <string name="verse_work_sort_newest">Спочатку нові</string>
+    <string name="verse_work_sort_oldest">Спочатку старі</string>
+    <string name="verse_work_no_chapters">Розділів поки немає.</string>
+    <string name="verse_work_no_episodes">Серій поки немає.</string>
+    <string name="verse_work_no_seasons">Сезонів поки немає.</string>
+    <string name="verse_work_read_state">Прочитано</string>
+    <string name="verse_work_watched_state">Переглянуто</string>
+    <string name="verse_work_next">Далі</string>
+    <string name="verse_work_downloaded">Завантажено</string>
+    <string name="verse_work_downloading">Завантаження</string>
+    <string name="verse_work_sign_in">Увійти</string>
+    <string name="verse_work_sign_in_prompt">Увійдіть, щоб оцінити цей твір і зберегти його у свої списки.</string>
+    <string name="verse_work_your_rating">Ваша оцінка</string>
+    <string name="verse_work_your_reaction">Ваша реакція</string>
+    <string name="verse_work_be_first">Оцініть цей твір першим.</string>
+    <string name="verse_work_ratings_summary">%1$s · оцінок: %2$d</string>
+    <string name="verse_work_average_rating">Середня оцінка</string>
+    <string name="verse_work_find_hint">Знайдіть цей твір у своїх джерелах.</string>
+    <string name="verse_work_also_known_as">Також відомо як</string>
+    <string name="verse_work_format">Формат</string>
+    <string name="verse_work_year">Рік</string>
+    <string name="verse_work_next_update">Наступне оновлення</string>
+    <string name="verse_work_related_on_source">Пов\'язане в цьому джерелі</string>
+    <string name="verse_work_type">Тип</string>
+    <string name="verse_work_source">Джерело</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">У цьому списку поки нічого немає.</string>
+    <string name="verse_library_category_main">Основний</string>
+    <string name="verse_library_clear_search">Очистити пошук</string>
+    <string name="verse_library_discover_titles">Відкрити назви</string>
+    <string name="verse_library_done">Готово</string>
+    <string name="verse_library_empty_sentence">Назви, які ви збережете, житимуть тут.</string>
+    <string name="verse_library_more_options">Більше варіантів</string>
+    <string name="verse_library_no_results_sentence">Нічого не відповідає вашому пошуку.</string>
+    <string name="verse_library_random_title">Відкрити випадкову назву</string>
+    <string name="verse_library_remove">Видалити</string>
+    <string name="verse_library_search_hint">Пошук у вашій бібліотеці</string>
+    <string name="verse_library_selected_count">Вибрано: %1$s</string>
+    <string name="verse_profile_about_anilist_credit">Відомості про назви та ілюстрації надходять з AniList.</string>
+    <string name="verse_profile_account">Обліковий запис</string>
+    <string name="verse_profile_following_empty">Коли ви підпишетеся на читачів, вони з\'являться тут.</string>
+    <string name="verse_profile_following_title">Люди, на яких ви підписані</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Ваші дані</string>
+    <string name="verse_profile_group_your_app">Ваш застосунок</string>
+    <string name="verse_profile_no_followers_sentence">Підписників поки немає.</string>
+    <string name="verse_profile_no_following_sentence">Ви поки ні на кого не підписані.</string>
+    <string name="verse_profile_no_lists_sentence">У вас поки немає списків.</string>
+    <string name="verse_profile_replay_tour">Повторити тур</string>
+    <string name="verse_profile_retry">Спробувати ще раз</string>
+    <string name="verse_profile_sign_in_sentence">Увійдіть, щоб синхронізувати бібліотеку та підписуватися на читачів.</string>
+    <string name="verse_profile_sources">Джерела</string>
+    <string name="verse_profile_stats_chapters">Прочитано розділів</string>
+    <string name="verse_profile_stats_episodes">Переглянуто серій</string>
+    <string name="verse_profile_stats_titles">Назв у підписці</string>
+    <string name="verse_profile_updates">Оновлення</string>
+    <string name="verse_profile_user_not_found_sentence">Ми не змогли знайти цього читача.</string>
+    <string name="verse_profile_group_help">Довідка та про застосунок</string>
+    <string name="verse_profile_advanced">Додатково</string>
+    <string name="verse_profile_advanced_subtitle">Читалка, плеєр та інше</string>
+    <string name="verse_profile_content_tier_message">Приховування 18+ приховує назви 18+ і джерела для дорослих. Змішані джерела залишаються видимими. Показ усього потребує підтвердження на пристрої.</string>
+
+    
+    <string name="verse_first_run_title">Виберіть мову</string>
+    <string name="verse_first_run_subtitle">Пізніше її можна змінити в Налаштуваннях.</string>
+    <string name="verse_first_run_continue">Далі</string>
+    <string name="verse_tour_home">Це ваш головний екран. Тут з\'являються нові та популярні назви.</string>
+    <string name="verse_tour_browse">Тут можна знайти аніме, мангу та манхву.</string>
+    <string name="verse_tour_library">Тут усе, за чим ви стежите.</string>
+    <string name="verse_tour_done_title">Ви готові!</string>
+    <string name="verse_tour_done">Насолоджуйтеся Verse. Почніть із завантаження джерел.</string>
+    <string name="verse_tour_next">Далі</string>
+    <string name="verse_tour_skip">Пропустити огляд</string>
+    <string name="verse_tour_finish">Отримати джерела</string>
+    <string name="verse_download_all_sources">Завантажити всі джерела</string>
+    <string name="verse_download_all_subtitle">Додає джерела одним дотиком. Ви також можете вибрати свої нижче.</string>
+    <string name="verse_downloading_sources">Завантаження джерел…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Готово. Встановлено джерел: %1$d.</string>
+    <string name="verse_download_done_failures">Встановлено: %1$d, не вдалося: %2$d. Спробуйте ще раз нижче.</string>
+    <string name="verse_source_install">Встановити</string>
+    <string name="verse_source_installing">Встановлення…</string>
+    <string name="verse_source_installed">Встановлено</string>
+    <string name="verse_details">Деталі</string>
+    <string name="verse_hide_details">Сховати деталі</string>
+    <string name="verse_stores_intro_short">Виберіть магазин, щоб додати його джерела.</string>
+    <string name="verse_store_short_yuzono">Аніме арабською, англійською та іншими мовами</string>
+    <string name="verse_store_short_secozzi">Ваша власна бібліотека Jellyfin або Stremio</string>
+    <string name="verse_store_short_salmanbappi">Джерела аніме багатьма мовами</string>
+    <string name="verse_store_short_project_nox">Більше джерел аніме</string>
+    <string name="verse_store_short_amrkmn">Резервна копія Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Манга та манхва багатьма мовами</string>
+    <string name="verse_store_short_bilalmesk">Манга та манхва арабською та англійською</string>
+    <string name="verse_store_short_kavita">Ваш власний сервер Kavita</string>
+    <string name="verse_store_short_mhrepo">Джерела манги багатьма мовами</string>
+    <string name="verse_store_short_nyora">Більше джерел манги</string>
+    <string name="verse_store_short_generic">Джерела для вашої бібліотеки</string>
+    <string name="verse_sources_all_installed">Усі джерела встановлено.</string>
+    <string name="verse_store_install_failed">Не вдалося встановити. Торкніться, щоб повторити.</string>
+    <string name="verse_sources_title">Джерела</string>
+    <string name="verse_sources_preparing">Підготовка…</string>
+    <string name="verse_sources_choose_extensions">Виберіть розширення</string>
+    <string name="verse_sources_installed_count">Встановлено %1$d з %2$d</string>
+    <string name="verse_sources_load_failed">Не вдалося завантажити джерела. Перевірте з\'єднання та спробуйте ще раз.</string>
+    <string name="verse_tour_start_reading">Почати читати</string>
+    <string name="verse_tour_step_progress">%1$d з %2$d</string>
+    <string name="verse_guide_title">Початок роботи</string>
+    <string name="verse_guide_subtitle">Кілька необов\'язкових кроків. Усе можна змінити пізніше в Налаштуваннях.</string>
+
+    
+    <string name="verse_home_empty_message">Додайте джерело, і ваші історії з’являться тут.</string>
+    <string name="verse_home_progress_chapters">%1$s із %2$s розділів</string>
+    <string name="verse_home_progress_episodes">%1$s із %2$s серій</string>
+    <string name="verse_discover_sources">Джерела</string>
+    <string name="verse_discover_no_genre_in_source">У %2$s ще немає творів жанру %1$s.</string>
+    <string name="verse_discover_section_empty">Тут ще нічого немає.</string>
+    <string name="verse_discover_nothing_loaded">Зараз нічого не вдалося завантажити.</string>
+    <string name="verse_discover_offline_banner">Нічого не завантажилося. Перевірте з\'єднання та спробуйте ще раз.</string>
+    <string name="verse_discover_see_all_trending">Показати всі тренди</string>
+    <string name="verse_discover_show_less">Показати менше</string>
+    <string name="verse_discover_more_sources">Більше джерел</string>
+    <string name="verse_discover_sources_off">Ваші джерела вимкнено. Увімкніть одне, щоб бачити його твори тут.</string>
+    <string name="verse_discover_open_sources">Відкрити джерела</string>
+    <string name="verse_discover_source_load_error">%1$s зараз не завантажилося.</string>
+    <string name="verse_discover_search_unreachable">Пошук не зміг дістатися ваших джерел.</string>
+    <string name="verse_discover_search_empty_sources">Немає збігів ще у %1$d джерелах.</string>
+    <string name="verse_discover_found_in">Знайдено у %1$s — відкривається…</string>
+    <string name="verse_discover_popular_searches">Популярні запити</string>
+    <string name="verse_discover_catalogue_error">Це джерело зараз не завантажилося.</string>
+    <string name="verse_discover_catalogue_empty">Тут ще нічого немає.</string>
+    <string name="verse_discover_in_library">У бібліотеці</string>
+    <string name="verse_discover_search_sources_off">Ваші джерела вимкнено. Увімкніть одне, а потім шукайте тут.</string>
+    <string name="verse_genre_action">Екшн</string>
+    <string name="verse_genre_adventure">Пригоди</string>
+    <string name="verse_genre_comedy">Комедія</string>
+    <string name="verse_genre_drama">Драма</string>
+    <string name="verse_genre_ecchi">Етті</string>
+    <string name="verse_genre_fantasy">Фентезі</string>
+    <string name="verse_genre_horror">Жахи</string>
+    <string name="verse_genre_mahou_shoujo">Махо-сьодзьо</string>
+    <string name="verse_genre_mecha">Меха</string>
+    <string name="verse_genre_music">Музика</string>
+    <string name="verse_genre_mystery">Містика</string>
+    <string name="verse_genre_psychological">Психологія</string>
+    <string name="verse_genre_romance">Романтика</string>
+    <string name="verse_genre_sci_fi">Фантастика</string>
+    <string name="verse_genre_slice_of_life">Повсякденність</string>
+    <string name="verse_genre_sports">Спорт</string>
+    <string name="verse_genre_supernatural">Надприродне</string>
+    <string name="verse_genre_thriller">Трилер</string>
+    <string name="verse_sources_hero_title">Отримайте свої джерела</string>
+    <string name="verse_download_all_subtitle_count">Додає %1$d джерел із %2$d магазинів. Нижче можна вибрати й власні.</string>
+    <string name="verse_sources_adding_stores">Додавання магазинів… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Тут нічого не відповідає вашому налаштуванню вмісту.</string>
+    <string name="verse_store_change_content_setting">Змінити налаштування вмісту</string>
+    <string name="verse_store_load_failed">Не вдалося завантажити цей магазин.</string>
+    <string name="verse_store_loading">Завантаження джерел…</string>
+    <string name="verse_store_set_up">Налаштувати</string>
+    <string name="verse_store_self_hosted_hint">Відкрийте це з Ваших джерел вище, щоб ввести адресу свого сервера.</string>
+    <string name="verse_stores_self_hosted_title">Ваш власний сервер</string>
+    <string name="verse_stores_self_hosted_intro">Ці підключаються до сервера, яким ви керуєте самі. Вони не входять до «Завантажити все».</string>
+    <string name="verse_store_backup_copy">Резервна копія</string>
+    <string name="verse_tier_safe">Безпечно</string>
+    <string name="verse_tier_mixed">Змішано</string>
+    <string name="verse_tier_some_18plus">Деякі 18+</string>
+    <string name="verse_store_error_plain">Не вдалося досягти цього магазину. Перевірте з\'єднання та спробуйте ще раз.</string>
+    <string name="verse_store_error_detail">Деталі помилки: %1$s</string>
+    <string name="verse_sources_no_search_results">Немає джерел, що відповідають «%1$s».</string>
+    <string name="verse_sources_clear_search">Очистити пошук</string>
+    <string name="verse_sources_untrusted_plain">%1$d очікують вашого схвалення</string>
+
+    
+    <string name="verse_work_clear_filters">Очистити фільтри</string>
+    <string name="verse_work_continue_reading_plain">Продовжити читання</string>
+    <string name="verse_work_continue_season">Продовжити · Сезон %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Ваші фільтри приховують усі розділи.</string>
+    <string name="verse_work_filtered_empty_episodes">Ваші фільтри приховують усі серії.</string>
+    <string name="verse_work_filtered_empty_seasons">Ваші фільтри приховують усі сезони.</string>
+    <string name="verse_work_find_other_sources">Знайти в інших джерелах</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Легкий роман</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Фільм</string>
+    <string name="verse_work_format_music">Музика</string>
+    <string name="verse_work_format_novel">Роман</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Одна історія</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Спецвипуск</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Короткий TV</string>
+    <string name="verse_work_list_failed">Не вдалося додати це до списку. Спробуйте ще раз.</string>
+    <string name="verse_work_list_visibility">Хто може бачити цей список?</string>
+    <string name="verse_work_migrate_plain">Перенести до іншого джерела</string>
+    <string name="verse_work_missing_items">У цьому списку немає %1$d номерів.</string>
+    <string name="verse_work_open_anilist">Відкрити на AniList</string>
+    <string name="verse_work_open_season">Відкрити сезон %1$s</string>
+    <string name="verse_work_open_source_page">Відкрити сторінку джерела</string>
+    <string name="verse_work_rating_failed">Не вдалося зберегти вашу оцінку. Спробуйте ще раз.</string>
+    <string name="verse_work_ratings_count">%1$d оцінок</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Видалити з бібліотеки</string>
+    <string name="verse_work_role_background">Фонова</string>
+    <string name="verse_work_role_main">Головна</string>
+    <string name="verse_work_role_supporting">Другорядна</string>
+    <string name="verse_work_select_hint">Натисніть і утримуйте елемент, щоб вибрати його.</string>
+    <string name="verse_work_showing_of">Показано %1$d з %2$d</string>
+    <string name="verse_work_sort_alpha">За абеткою</string>
+    <string name="verse_work_sort_az">Від А до Я</string>
+    <string name="verse_work_sort_date">За датою</string>
+    <string name="verse_work_sort_number">За номером</string>
+    <string name="verse_work_sort_source">Порядок джерела</string>
+    <string name="verse_work_sort_za">Від Я до А</string>
+    <string name="verse_work_update_interval_plain">Інтервал перевірки оновлень</string>
+    <string name="verse_work_verse_average">Середнє Verse</string>
+    <string name="verse_work_view_cover">Переглянути обкладинку</string>
+    <string name="verse_work_you_are_here">Ви тут</string>
+    <string name="verse_library_action_move">Перемістити</string>
+    <string name="verse_library_action_read">Прочитано</string>
+    <string name="verse_library_action_unread">Не прочитано</string>
+    <string name="verse_library_continue">Продовжити</string>
+    <string name="verse_library_error_sentence">Щось пішло не так під час завантаження вашої бібліотеки.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Видалити %1$s назв із вашої бібліотеки? Ваша історія читання збережеться.</string>
+    <string name="verse_library_remove_confirm_one">Видалити 1 назву з вашої бібліотеки? Ваша історія читання збережеться.</string>
+    <string name="verse_library_retry">Спробувати ще раз</string>
+    <string name="verse_library_select_titles">Вибрати назви</string>
+    <string name="verse_library_show_all">Показати все</string>
+    <string name="verse_library_type_empty_sentence">Назв цього типу ще немає.</string>
+    <string name="verse_profile_advanced_title">Розширені налаштування</string>
+    <string name="verse_profile_back">Назад</string>
+    <string name="verse_profile_backup_storage">Резервна копія та сховище</string>
+    <string name="verse_profile_copy_debug">Копіювати інформацію для налагодження</string>
+    <string name="verse_profile_creating_list">Створення списку…</string>
+    <string name="verse_profile_deleting_account">Видалення облікового запису…</string>
+    <string name="verse_profile_downloads_subtitle">Збережені розділи та серії</string>
+    <string name="verse_profile_follow_failed">Не вдалося оновити підписку. Спробуйте ще раз.</string>
+    <string name="verse_profile_go_to_sign_in">Перейти до входу</string>
+    <string name="verse_profile_list_empty_sentence">Цей список порожній.</string>
+    <string name="verse_profile_list_error_sentence">Щось пішло не так під час завантаження цього списку.</string>
+    <string name="verse_profile_load_error_sentence">Щось пішло не так під час завантаження цього читача.</string>
+    <string name="verse_profile_not_synced_yet">Ще не синхронізовано</string>
+    <string name="verse_profile_open_profile">Відкрити профіль</string>
+    <string name="verse_profile_open_reader">Відкрити читача за іменем користувача</string>
+    <string name="verse_profile_saving">Збереження…</string>
+    <string name="verse_profile_sign_out_confirm">Вийти з Verse? Ваша бібліотека на цьому пристрої збережеться.</string>
+    <string name="verse_profile_signing_in">Вхід…</string>
+    <string name="verse_profile_unnamed_reader">Читач Verse</string>
+    <string name="verse_profile_uploading_avatar">Завантаження фото…</string>
+
+    
+    <string name="verse_tier_lock_needed">Спочатку встановіть блокування екрана пристрою, щоб підвищити рівень контенту.</string>
+
+    
+    <string name="verse_home_hero_view">Дивитися</string>
+    <string name="verse_home_top_ten_trending">Топ-10 у тренді</string>
+    <string name="verse_home_search_hint">Шукати історії</string>
+    <string name="verse_home_offline_note">Ви не в мережі. Показується ваша бібліотека.</string>
+
+    
+    <string name="verse_discover_filters">Фільтри</string>
+    <string name="verse_discover_more_genres">Ще жанри</string>
+    <string name="verse_discover_genres">Жанри</string>
+    <string name="verse_discover_website">Вебсайт</string>
+    <string name="verse_discover_languages">Мови</string>
+    <string name="verse_discover_search_partial">Не вдалося зв\'язатися з деякими джерелами. Показуємо ті, що відповіли.</string>
+    <string name="verse_discover_search_partial_empty">Не вдалося зв\'язатися з деякими джерелами, а решта нічого не знайшла за запитом \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Ваші джерела</string>
+    <string name="verse_sources_see_stores">Перегляньте магазини нижче</string>
+    <string name="verse_sources_setup_needed">Ваше налаштування вмісту приховує всі джерела. Змініть його, щоб отримати джерела.</string>
+    <string name="verse_download_stopped">Зупинено. Встановлено джерел: %1$d.</string>
+    <string name="verse_source_queued">У черзі</string>
+    <string name="verse_source_hidden_by_tier">Встановлено — приховано вашим налаштуванням вмісту</string>
+    <string name="verse_language_no_match">Жодна мова не відповідає «%1$s».</string>
+    <string name="verse_tour_sources_hint">Ця кнопка додає ваші джерела. Після туру натисніть її — або виберіть свої нижче.</string>
+    <string name="verse_store_search_hint">Шукати розширення</string>
+    <string name="verse_store_no_extension_match">Жодне розширення не відповідає «%1$s».</string>
+
+    
+    <string name="verse_theme_sentence">Виберіть, як виглядає Verse. Зміни застосовуються одразу.</string>
+    <string name="verse_theme_system_subtitle">Як на телефоні</string>
+    <string name="verse_theme_light_subtitle">Світлий фон</string>
+    <string name="verse_theme_dark_subtitle">Темно-синій фон</string>
+    <string name="verse_downloads_used">зайнято завантаженнями</string>
+    <string name="verse_downloads_see_titles">Переглянути завантажені тайтли</string>
+    <string name="verse_downloads_wifi_only">Завантажувати лише через Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Економити мобільні дані</string>
+    <string name="verse_downloads_location">Розташування завантажень</string>
+    <string name="verse_downloads_delete_all">Видалити всі завантаження</string>
+    <string name="verse_downloads_delete_all_subtitle">Звільнити місце на телефоні</string>
+    <string name="verse_downloads_delete_confirm">Усі завантажені розділи й епізоди буде видалено. Ваша бібліотека залишиться.</string>
+    <string name="verse_downloads_deleted">Завантаження видалено</string>
+    <string name="verse_downloads_delete_failed">Не вдалося видалити завантаження. Спробуйте ще раз.</string>
+    <string name="verse_downloads_deleting">Видалення завантажень…</string>
+    <string name="verse_copied">Скопійовано</string>
+    <string name="verse_language_search_hint">Пошук мов</string>
+    <string name="verse_language_clear_search">Очистити пошук</string>
+    <string name="verse_language_no_results">Жодна мова не відповідає запиту.</string>
+    <string name="verse_library_filter">Фільтр</string>
+    <string name="verse_library_select">Вибрати</string>
+    <string name="verse_library_selected_hidden">Вибрано %1$s, приховано фільтром</string>
+    <string name="verse_library_undo">Скасувати</string>
+    <string name="verse_library_action_failed">Не вдалося. Спробуйте ще раз.</string>
+    <string name="verse_library_category_gone">Цей список більше недоступний.</string>
+    <string name="verse_library_identifying">Розпізнавання…</string>
+    <string name="verse_library_identify_failed">Деякі тайтли не вдалося розпізнати.</string>
+    <string name="verse_library_lists_title">Списки</string>
+    <string name="verse_library_lists_showing">Показано %1$s із %2$s списків</string>
+    <string name="verse_library_list_hidden">Прихований</string>
+    <string name="verse_library_list_show">Показати</string>
+    <string name="verse_library_new_list_hint">Назва нового списку</string>
+    <string name="verse_library_create_list">Створити</string>
+    <string name="verse_library_unread_count">Не прочитано: %1$s</string>
+    <string name="verse_list_add_titles">Додати тайтли</string>
+    <string name="verse_list_add_failed">Не вдалося додати цей тайтл. Спробуйте ще раз.</string>
+    <string name="verse_list_not_found">Цей список більше недоступний.</string>
+    <string name="verse_list_no_candidates">Тайтли, збережені до бібліотеки, з\'являться тут.</string>
+    <string name="verse_list_already_added">Вже в цьому списку</string>
+    <string name="verse_profile_last_synced">Остання синхронізація %1$s</string>
+    <string name="verse_username_label">Ім\'я користувача</string>
+    <string name="verse_advanced_appearance_subtitle">Усі кольорові теми й налаштування відображення</string>
+    <string name="verse_advanced_downloads_subtitle">Швидкість, формати й автозавантаження</string>
+    <string name="verse_advanced_library_subtitle">Сортування, категорії й оновлення</string>
+    <string name="verse_advanced_reader_subtitle">Сторінки, напрямок і зручність читання</string>
+    <string name="verse_advanced_player_subtitle">Відтворення, субтитри й жести</string>
+    <string name="verse_advanced_tracking_subtitle">Підключити сервіси обліку</string>
+    <string name="verse_advanced_browse_subtitle">Поведінка джерел і розширень</string>
+    <string name="verse_advanced_security_subtitle">Заблокувати застосунок і захистити доступ</string>
+    <string name="verse_advanced_advanced_subtitle">Технічні налаштування для експертів</string>
+
+    
+    <string name="verse_work_airing_in">Вихід через %1$s</string>
+    <string name="verse_work_chapter_fallback">Розділ</string>
+    <string name="verse_work_delete_chapters_count">Видалити %1$d розділів?</string>
+    <string name="verse_work_delete_episodes_count">Видалити %1$d епізодів?</string>
+    <string name="verse_work_episode_fallback">Епізод</string>
+    <string name="verse_work_filter_any">Всі</string>
+    <string name="verse_work_filter_exclude">Виключити</string>
+    <string name="verse_work_filter_include">Включити</string>
+    <string name="verse_work_no_extra_info">Додаткової інформації про цей твір немає.</string>
+    <string name="verse_work_ratings_unavailable">Оцінки недоступні для цієї назви.</string>
+    <string name="verse_work_scanlator_hidden">Приховано</string>
+    <string name="verse_work_scanlator_hidden_chapters">Ваш фільтр сканлаторів приховує всі розділи.</string>
+    <string name="verse_work_scanlator_shown">Показано</string>
+    <string name="verse_work_selected_count">Вибрано: %1$d</string>
+    <string name="verse_work_show_badges">Показувати значки</string>
+    <string name="verse_work_show_titles">Показувати назви</string>
+    <string name="verse_work_tap_again_remove">Натисніть свою оцінку ще раз, щоб видалити її.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 джерело приховано вашим налаштуванням вмісту</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d джерел приховано вашим налаштуванням вмісту</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Показати все</string>
+    <string name="verse_work_scanlator_hide_all">Приховати все</string>
+
+    
+    <string name="verse_genre_dementia">Деменція</string>
+    <string name="verse_genre_demons">Демони</string>
+    <string name="verse_genre_game">Гра</string>
+    <string name="verse_genre_harem">Гарем</string>
+    <string name="verse_genre_historical">Історичний</string>
+    <string name="verse_genre_isekai">Ісекай</string>
+    <string name="verse_genre_josei">Джьосей</string>
+    <string name="verse_genre_magic">Магія</string>
+    <string name="verse_genre_martial_arts">Бойові мистецтва</string>
+    <string name="verse_genre_military">Військовий</string>
+    <string name="verse_genre_parody">Пародія</string>
+    <string name="verse_genre_police">Поліція</string>
+    <string name="verse_genre_samurai">Самурай</string>
+    <string name="verse_genre_school_life">Шкільне життя</string>
+    <string name="verse_genre_seinen">Сейнен</string>
+    <string name="verse_genre_shoujo">Сьодзьо</string>
+    <string name="verse_genre_shounen">Сьонен</string>
+    <string name="verse_genre_space">Космос</string>
+    <string name="verse_genre_super_power">Суперсила</string>
+    <string name="verse_genre_vampire">Вампір</string>
+    <string name="verse_search_genre_by_name">Пошук за назвою</string>
+    <string name="verse_search_genre_chip">Жанр: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Збережіть копію вашої бібліотеки та налаштувань або відновіть одну з них.</string>
+    <string name="verse_backup_now">Створити резервну копію зараз</string>
+    <string name="verse_backup_started">Резервне копіювання почалося</string>
+    <string name="verse_backup_last">Остання резервна копія: %1$s</string>
+    <string name="verse_backup_never">На цьому телефоні ще немає резервної копії.</string>
+    <string name="verse_advanced_data_subtitle">Розклад резервних копій, кеш та експорт бібліотеки</string>
+    <string name="verse_downloads_delete_partial">Деякі завантаження не вдалося видалити. %1$s досі на вашому телефоні.</string>
+    <string name="verse_downloads_location_app_folder">Папка застосунку Verse</string>
+    <string name="verse_library_identify_failed_soft">Не вдалося розпізнати — торкніться, щоб повторити</string>
+    <string name="verse_profile_sign_in_unavailable">Вхід ще недоступний у цій збірці. Усе інше працює без облікового запису.</string>
+    <string name="verse_theme_colors_on">Кольори Verse увімкнено</string>
+    <string name="verse_theme_colors_off">Увімкнено інші кольори. Щоб використовувати кольори Verse, виберіть Світла, Темна або Системна.</string>
+    <string name="verse_list_candidates_loading">Завантаження ваших назв…</string>
+    <string name="verse_list_candidates_failed">Не вдалося завантажити ваші назви.</string>
+
+    
+    <string name="verse_sources_all_off">Ваші джерела вимкнено. Ви можете знову ввімкнути їх у Extensions.</string>
+    <string name="verse_sources_manage_extensions">Керувати Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Знайти цю назву</string>
+    <string name="verse_manual_match_explain">Ми не змогли автоматично підібрати цю назву. Виберіть правильну:</string>
+    <string name="verse_manual_match_none">Жодна з цих</string>
+    <string name="verse_manual_match_no_results">Ми нічого не знайшли для цієї назви.</string>
+    <string name="verse_manual_match_failed">Не вдалося завантажити збіги. Перевірте з’єднання та спробуйте ще раз.</string>
+    <string name="verse_manual_match_searching">Пошук…</string>
+    <string name="verse_work_scanlators_title">Сканлейтери</string>
+
+    
+    <string name="verse_manual_match_search_hint">Введіть назву англійською або ромадзі</string>
+    <string name="verse_manual_match_search_action">Шукати</string>
+
+    
+    <string name="verse_restore_sentence">Це поверне вашу бібліотеку, списки й налаштування з вибраного файлу резервної копії. Те, що зараз на цьому телефоні, буде замінено вмістом файлу.</string>
+    <string name="verse_restore_chosen_file">Вибраний файл: %1$s</string>
+    <string name="verse_restore_unnamed_file">Файл резервної копії</string>
+    <string name="verse_restore_checking">Перевірка цього файлу…</string>
+    <string name="verse_restore_working">Відновлення резервної копії… Це може зайняти деякий час. Ви можете покинути цей екран — Verse повідомить, коли все буде готово.</string>
+    <string name="verse_restore_done">Ваша бібліотека повернулася. Налаштування відповідають файлу, крім вашого налаштування вмісту, яке відновлення ніколи не підвищує.</string>
+    <string name="verse_restore_failed">Відновлення не завершилося. Перевірте вашу бібліотеку та спробуйте ще раз — або виберіть інший файл резервної копії.</string>
+    <string name="verse_restore_invalid_file">Цей файл не вдалося прочитати як резервну копію Verse. Виберіть файл резервної копії, створений Verse, і спробуйте ще раз.</string>
+    <string name="verse_restore_missing_note">Деяким речам у цій резервній копії потрібні джерела або облікові записи, яких ще немає на цьому телефоні. Ви все одно можете відновити; ті частини можуть не відкриватися, доки ви їх не додасте.</string>
+    <string name="verse_restore_pick_other">Вибрати інший файл</string>
+    <string name="verse_downloads_location_loading">Перевірка…</string>
+    <string name="verse_library_list_will_show">Покажеться, коли натиснете «Готово»</string>
+    <string name="verse_library_list_keep_hidden">Залишити прихованим</string>
+    <string name="verse_library_removed_count">Видалено назв із вашої бібліотеки: %1$d</string>
+
+    
+    <string name="verse_genre_yaoi">Яой</string>
+    <string name="verse_genre_yuri">Юрі</string>
+    <string name="verse_genre_shounen_ai">Сьонен-ай</string>
+    <string name="verse_genre_shoujo_ai">Сьодзьо-ай</string>
+    <string name="verse_search_clear_genre">Скинути жанр</string>
+    <string name="verse_discover_sources_tier_hidden">Ваше налаштування вмісту приховує ваші джерела. Змініть його, щоб побачити їх тут.</string>
+    <string name="verse_discover_change_content_setting">Змінити налаштування вмісту</string>
+    <string name="verse_discover_sources_language_hidden">Ваше налаштування мови приховує ваші джерела. Увімкніть мову в Джерелах, щоб побачити їх тут.</string>
+
+    
+    <string name="verse_restore_waiting">Спочатку завершується інше відновлення. Ваше почнеться саме. Ви можете залишити цей екран — Verse запустить його за вас.</string>
+    <string name="verse_restore_background">Відновлення досі триває у фоні. Ви можете піти — ваша бібліотека оновиться, коли воно завершиться.</string>
+    <string name="verse_library_selected_list_a11y">Список %1$s вибрано. Торкніться, щоб показати головний список.</string>
+    <string name="verse_library_titles_in_list">%1$s назв у цьому списку</string>
+    <string name="verse_library_titles_in_list_one">1 назва у цьому списку</string>
+    <string name="verse_library_titles_all_lists">%1$s назв у всіх списках</string>
+    <string name="verse_library_titles_all_lists_one">1 назва у всіх списках</string>
+
+    
+    <string name="verse_home_badge_unread">Непрочитані розділи та епізоди в джерелах, які ви бачите: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Збереження…</string>
+    <string name="verse_manual_match_confirm_failed">Не вдалося зберегти цей збіг. Перевірте з’єднання та спробуйте ще раз.</string>
+
+    
+    <string name="verse_download_nothing_new">Немає нічого нового для завантаження.</string>
+    <string name="verse_sources_extensions_off">Ваші встановлені джерела вимкнено. Увімкніть їх знову в Extensions.</string>
+    <string name="verse_sources_only_local">Поки що лише ваші локальні файли.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Ваше налаштування вмісту приховує це джерело. Змініть його, щоб побачити його назви тут.</string>
+    <string name="verse_discover_trending_tier_hidden">Ваше налаштування вмісту приховує популярні назви. Змініть його, щоб побачити їх тут.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Готово. Встановлено джерел: %1$d. %2$d пропущено через ваше налаштування контенту.</string>
+    <string name="verse_download_done_skipped_failures">%2$d пропущено через ваше налаштування контенту. Встановлено: %1$d, не вдалося: %3$d. Спробуйте ще раз нижче.</string>
+    <string name="verse_download_stopped_skipped">Зупинено. Встановлено джерел: %1$d. %2$d пропущено через ваше налаштування контенту.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Зараз немає популярних назв %1$s.</string>
+    <string name="verse_search_locals_only_tier_hidden">Зараз можна шукати лише у ваших локальних файлах. Інші джерела приховані вашим налаштуванням вмісту.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Ваші налаштування контенту приховують цю назву. Змініть їх, щоб побачити тут більше про неї.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Відновлення було скасовано до його завершення.</string>
+    <string name="verse_restore_foreign_running">Відновлення вже виконується. Коли воно завершиться, ви зможете відновити цей файл.</string>
+    <string name="verse_library_tier_hidden_count">%1$d назв приховано вашим налаштуванням вмісту</string>
+    <string name="verse_library_tier_hidden_one">1 назву приховано вашим налаштуванням вмісту</string>
+    <string name="verse_library_list_hidden_search">У цьому списку немає збігів. Ваші збіги — в інших списках.</string>
+    <string name="verse_library_list_hidden_filter">Ваш фільтр типу приховує цей список.</string>
+    <string name="verse_library_search_type_hidden">Ваш фільтр типу приховує ваші збіги.</string>
+    <string name="verse_library_see_your_titles">Переглянути ваші назви</string>
+    <string name="verse_tier_auth_failed">Це не вдалося. Ваше налаштування вмісту не змінилося.</string>
+    <string name="verse_profile_avatar_too_large">Це зображення завелике. Виберіть менше.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Більше параметрів для %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">У ваших видимих списках збігів немає. Ваші збіги — у прихованих списках.</string>
+    <string name="verse_library_type_hidden_lists">У ваших видимих списках немає назв цього типу. Ваші — у прихованих списках.</string>
+    <string name="verse_library_titles_hidden_lists">Ваші назви — у прихованих списках.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Прихована назва</string>
+    <string name="verse_list_add_check_failed">Не вдалося перевірити цю назву зараз. Спробуйте ще раз трохи згодом.</string>
+    <string name="verse_downloads_delete_still_working">Завантаження все ще видаляються. Це може зайняти деякий час.</string>
+    <string name="verse_downloads_deleting_hide">Приховати</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Немає результатів для «%1$s» у ваших локальних файлах. Додайте джерела, щоб шукати більше.</string>
+    <string name="verse_work_tier_unchecked">Цю назву ще не вдалося перевірити, тому поки що вона залишається прихованою. Спробуйте ще раз або змініть налаштування вмісту, щоб побачити її.</string>
+    <string name="verse_list_add_hidden_by_tier">Цю назву приховано вашим налаштуванням вмісту, тому її не додано.</string>
+    <string name="verse_download_run_error">Щось пішло не так, тому завантаження зупинилося раніше. Встановлено джерел: %1$d. Спробуйте ще раз нижче.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Зараз можна шукати лише у ваших локальних файлах. Ваші джерела вимкнено.</string>
+    <string name="verse_search_locals_only_language_hidden">Зараз можна шукати лише у ваших локальних файлах. Ваше налаштування мови приховує ваші джерела.</string>
+    <string name="verse_work_tier_checking">Перевіряємо цю назву…</string>
+    <string name="verse_work_tier_unchecked_no_match">Цю назву ще не вдалося перевірити, тому поки що вона залишається прихованою. Знайдіть правильну назву, щоб перевірити її, або змініть налаштування вмісту, щоб побачити її.</string>
+    <string name="verse_profile_list_more_title_one">ще 1 назва</string>
+    <string name="verse_profile_list_more_titles">ще %1$d назв</string>
+    <string name="verse_language_results_count">Мови: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Ваше налаштування вмісту не вдалося відновити, тож воно лишається як було. Все інше повернулося.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Перевірка 1 назви…</string>
+    <string name="verse_profile_list_checking_count">Перевірка %1$d назв…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Не вдалося завантажити оцінки. Перевірте з\'єднання та спробуйте ще раз.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Знайдено у %1$s — відкрийте його з результатів нижче</string>
 </resources>

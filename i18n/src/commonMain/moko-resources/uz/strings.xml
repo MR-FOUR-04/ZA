@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="action_view_chapters">Bõlimlarni kõrish</string>
     <string name="action_edit_cover">Muqovani õzgartirish</string>
@@ -357,21 +357,15 @@
     <string name="pref_remove_bookmarked_chapters">Xatchopli boblarni o\'chirish</string>
     <string name="third_to_last">O\'qilgan bobdan uchinchisi</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">NSFW anime manbalarini ko‘rsatish</string>
-    <string name="pref_manga_content_tier">Manga kontenti darajasi</string>
-    <string name="pref_manga_content_tier_safe_only">Faqat xavfsiz</string>
-    <string name="pref_manga_content_tier_safe_mixed">Xavfsiz + aralash</string>
+    
+    <string name="pref_manga_content_tier">Kontent darajasi</string>
+    <string name="pref_manga_content_tier_safe_only">18+ ni yashirish</string>
     <string name="pref_manga_content_tier_all">NSFW (18+) bilan birga barchasi</string>
     <string name="unified_search_title">Yagona qidiruv</string>
     <string name="unified_search_hint">Barcha manbalaringizdan qidiring…</string>
     <string name="unified_search_tab_all">Barchasi</string>
-    <string name="unified_search_tab_arabic">Arab manbalari</string>
-    <string name="unified_search_tab_english">Ingliz manbalari</string>
     <string name="unified_search_show_more">Ko‘proq ko‘rsatish</string>
     <string name="unified_search_exact_match">Aniq moslik</string>
-    <string name="unified_search_source_error">Bu manbada qidirib bo‘lmadi</string>
-    <string name="unified_search_no_sources">Hali birorta manba o‘rnatilmagan</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -392,10 +386,7 @@
     <string name="work_relation_summary">Qisqacha mazmun</string>
     <string name="work_relation_other">Bog‘liq</string>
     <string name="verse_profile">Profil</string>
-    <string name="verse_profile_signed_out_title">Verse profilingiz</string>
-    <string name="verse_profile_signed_out_summary">Kutubxonangiz va o‘qish jarayonini qurilmalar orasida sinxronlash, asarlarga baho berish, ommaviy ro‘yxatlar tuzish va boshqa o‘quvchilarni kuzatish uchun kiring. Ilovani hisobisiz ham to‘liq ishlatish mumkin.</string>
     <string name="verse_sign_in_google">Google bilan kirish</string>
-    <string name="verse_sign_in_coming_soon">Kirish tez orada</string>
     <string name="verse_sign_out">Chiqish</string>
     <string name="verse_delete_account">Hisobni o‘chirish</string>
     <string name="verse_delete_account_confirm">Verse hisobingiz va sinxronlangan barcha ma’lumot o‘chirilsinmi? Buni qaytarib bo‘lmaydi. Ushbu qurilmadagi mahalliy kutubxonangiz o‘zgarishsiz qoladi.</string>
@@ -408,16 +399,10 @@
     <string name="verse_bio">Tavsif</string>
     <string name="verse_edit_profile">Profilni tahrirlash</string>
     <string name="verse_change_avatar">Avatarni almashtirish</string>
-    <string name="verse_privacy_note">Sinxronlash kutubxona yozuvlaringiz, o‘qish/ko‘rish jarayoni, baholaringiz va ro‘yxatlaringiz hamda profilingizni saqlaydi. Chiqqan holatingizda hech narsa yuklanmaydi. Hisobni o‘chirish bularning barchasini serverdan olib tashlaydi.</string>
-    <string name="verse_stats_works">Asarlar</string>
-    <string name="verse_stats_completed">Tugatilgan</string>
     <string name="verse_followers">Kuzatuvchilar</string>
     <string name="verse_following">Kuzatayapsiz</string>
     <string name="verse_follow">Kuzatish</string>
     <string name="verse_unfollow">Kuzatishni to‘xtatish</string>
-    <string name="verse_find_people">Odamlarni topish</string>
-    <string name="verse_username_search_hint">Foydalanuvchi nomi bilan qidirish</string>
-    <string name="verse_user_not_found">Foydalanuvchi topilmadi</string>
     <string name="verse_my_lists">Ro‘yxatlarim</string>
     <string name="verse_no_lists_yet">Hali ro‘yxatlar yo‘q</string>
     <string name="verse_create_list">Ro‘yxat yaratish</string>
@@ -427,8 +412,6 @@
     <string name="verse_add_to_list">Ro‘yxatga qo‘shish</string>
     <string name="verse_added_to_list">Ro‘yxatga qo‘shildi</string>
     <string name="verse_ratings">Baholar</string>
-    <string name="verse_rate_this">Bu asarga baho bering</string>
-    <string name="verse_rating_average">%2$d ta Verse bahosidan %1$s o‘rtacha</string>
     <string name="verse_rating_anilist">AniList o‘rtacha %s</string>
     <string name="verse_reaction_love">Sevgi</string>
     <string name="verse_reaction_like">Yoqdi</string>
@@ -442,37 +425,16 @@
     <string name="verse_sync_failed">Sinxronlash muvaffaqiyatsiz, qayta uriniladi</string>
     <string name="verse_generic_error">Nimadir xato ketdi. Iltimos, qayta urining.</string>
     <string name="communityStores.title">Hamjamiyat do‘konlari</string>
-    <string name="communityStores.settingsSubtitle">O‘zingiz yoqadigan ixtiyoriy uchinchi tomon repozitoriyalari</string>
-    <string name="communityStores.intro">Verse faqat xavfsiz va qonuniy do‘konlar yoqilgan holda keladi. Quyidagi hamjamiyat do‘konlari uchinchi tomon repozitoriyalaridir: Yoqish tugmasini bosmaguningizcha hech narsa qo‘shilmaydi, Verse ularning kontentini joylashtirmaydi ham, qo‘llab-quvvatlamaydi ham.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa va manhua</string>
-    <string name="communityStores.enableAll">Barchasini yoqish</string>
-    <string name="communityStores.enable">Yoqish</string>
-    <string name="communityStores.enabled">Yoqildi</string>
     <string name="communityStores.languages">Tillar: %1$s</string>
     <string name="communityStores.arabicVerified">Arab manbalari bor</string>
     <string name="communityStores.origin">Kelib chiqishi: %1$s</string>
     <string name="communityStores.fingerprint">Imzo kaliti: %1$s</string>
-    <string name="communityStores.tierSafe">Xavfsiz</string>
-    <string name="communityStores.tierMixed">Aralash</string>
-    <string name="communityStores.tierMixed18">Aralash +18</string>
     <string name="communityStores.thirdPartyWarning">Uchinchi tomon repozitoriyasi, o‘z tanlovingiz bilan qo‘shilgan. Verse uning kontentini joylashtirmaydi ham, qo‘llab-quvvatlamaydi ham.</string>
     <string name="communityStores.selfHostedNote">O‘z serveringizda: bu o‘zingiz yuritadigan server va kutubxonaga ulanadi. Ommaviy katalog yo‘q.</string>
     <string name="communityStores.upgradeNote">Bu do‘kon zamonaviy do‘kon formatidan foydalanadi. Uning kengaytmalari bevosita o‘rnatilib ishlaydi.</string>
     <string name="communityStores.openMangaRepos">Manga kengaytma do‘konlarini ochish</string>
-    <string name="communityStores.enableAllDialogTitle">Barcha hamjamiyat do‘konlari yoqilsinmi?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Bu quyidagi har bir anime hamjamiyat do‘konini o‘z tanlovingiz bilan uchinchi tomon repozitoriyasi sifatida qo‘shadi.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Bu quyidagi har bir manga hamjamiyat do‘konini o‘z tanlovingiz bilan uchinchi tomon repozitoriyasi sifatida qo‘shadi.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Ko‘rish sozlamalarida NSFW manbalar sozlamasini yoqmaguningizcha kattalar (+18) manbalari yashirin qoladi.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Uchinchi tomon kontenti, mavjudligi yoki xavfsizligi uchun Verse javobgar emas. Istalgan do‘konni istalgan vaqtda olib tashlashingiz mumkin.</string>
-    <string name="communityStores.enableAllConfirm">Barchasini yoqish</string>
-    <string name="communityStores.summaryTitle">Hamjamiyat do‘konlari</string>
-    <string name="communityStores.summarySuccess">%1$s — yoqildi</string>
-    <string name="communityStores.summaryFailed">%1$s — qo‘shib bo‘lmadi</string>
-    <string name="communityStores.errorNetwork">Qo‘shib bo‘lmadi: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Qo‘shib bo‘lmadi: repozitoriyani tekshirib bo‘lmadi.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Qo‘shib bo‘lmadi: boshqa repozitoriya bu imzo kalitidan allaqachon foydalanmoqda.</string>
-    <string name="communityStores.errorNeedsUpgrade">Qo‘shib bo‘lmadi: bu do‘konni tekshirib bo‘lmadi.</string>
     <string name="communityStores.descGeneric">Uchinchi tomon kengaytma repozitoriyasi.</string>
     <string name="communityStores.descYuzonoAnime">Eng katta anime katalogi, arab manbalarining eng kuchli qamrovi bilan birga ingliz va jahon manbalari.</string>
     <string name="communityStores.descSecozzi">O‘z Jellyfin, Stremio yoki Torbox kutubxonangizdan ko‘ring. O‘zingiz joylashtirgan mediani gina bergani uchun standart holda yoqilgan.</string>
@@ -491,91 +453,39 @@
     <string name="verse_update_now">Hozir yangilash</string>
     <string name="verse_update_later">Keyinroq</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Verse haqida</string>
-    <string name="about_verse_disclaimer">Verse — o\'zingiz qo\'shadigan manbalar uchun o\'quvchi va pleyer. Verse hech qanday mediani joylashtirmaydi, saqlamaydi va tarqatmaydi — kutubxonangiz, manbalaringiz.</string>
     <string name="browse_clear_filters">Filtrlarni tozalash</string>
-    <string name="browse_empty_results_hint">Bu yerda filtrlaringizga mos hech narsa yo\'q. Ularni tozalang yoki barcha manbalaringizdan qidiring.</string>
-    <string name="browse_from_source">%1$s dan</string>
     <string name="browse_genre_all">Barcha janrlar</string>
-    <string name="browse_listing_latest">Eng yangi</string>
     <string name="browse_listing_popular">Mashhur</string>
-    <string name="browse_no_sources_message">Verse siz qo\'shgan manbalardan o\'qiydi. Ko\'rishni boshlash uchun birinchi manbangizni qo\'shing.</string>
-    <string name="browse_no_sources_title">Hozircha manbalar yo\'q</string>
-    <string name="browse_results_count">%1$s ta natija</string>
-    <string name="browse_search_all_sources">Barcha manbalardan qidirish</string>
-    <string name="browse_source_error_title">Bu manbani yuklab bo\'lmadi</string>
     <string name="ext_add_store_and_trust">Do\'konni qo\'shish va ishonish</string>
     <string name="ext_add_store_named_and_trust">%1$s qo\'shish va ishonish</string>
     <string name="ext_counts_available">%1$s ta mavjud</string>
     <string name="ext_counts_hidden_content">%1$s ta kontent filtri bilan yashirildi</string>
     <string name="ext_counts_hidden_language">%1$s ta til bo\'yicha yashirildi</string>
     <string name="ext_no_stores_message">Hozircha kengaytma do\'konlari qo\'shilmagan, shuning uchun o\'rnatadigan narsa yo\'q. Kengaytmalarni ko\'rish uchun do\'kon qo\'shing.</string>
-    <string name="home_because_section">Siz o\'qiganingiz uchun</string>
-    <string name="home_because_subtitle">Kutubxonangiz asosida AniList metama\'lumotlaridan tavsiyalar</string>
     <string name="home_because_title">Siz %1$s o\'qiganingiz uchun</string>
-    <string name="home_browse_all">Barcha manbalaringizni ko\'rish</string>
     <string name="home_continue_title">Davom etish</string>
-    <string name="home_customize">Bosh sahifani sozlash</string>
     <string name="home_empty_add_sources">Manbalar qo\'shish</string>
-    <string name="home_empty_browse">Ko\'rish</string>
-    <string name="home_empty_message">Verse bu yerda kutubxonangiz va manbalaringizni ko\'rsatadi. O\'qish va tomosha qilishni boshlash uchun manbalar qo\'shing.</string>
     <string name="home_empty_title">Verse bo\'sh</string>
     <string name="home_hero_continue">Davom etish</string>
     <string name="home_hero_details">Tafsilotlar</string>
-    <string name="home_hero_read">O\'qish</string>
-    <string name="home_new_chapters_subtitle">Kutubxonangizdan, so\'nggi 7 kunda</string>
     <string name="home_new_chapters_title">Yangi boblar va qismlar</string>
     <string name="home_popular_on_source">%1$s da mashhur</string>
-    <string name="home_popular_section">Manbalaringizda mashhur</string>
-    <string name="home_popular_source_note">Manbangizdan jonli — Verse hech narsa joylashtirmaydi</string>
-    <string name="home_search_hint">Manbalaringizdan qidirish</string>
-    <string name="home_section_hidden">Yashirilgan</string>
-    <string name="home_section_hide">Yashirish</string>
-    <string name="home_section_pin">Yuqoriga qadash</string>
-    <string name="home_section_pinned">Qadalgan</string>
-    <string name="home_section_visible">Ko\'rsatilmoqda</string>
     <string name="home_see_all">Hammasini ko\'rish</string>
-    <string name="home_setup_choose">Do\'konlarni tanlash</string>
-    <string name="home_setup_enable_anime">Barcha anime do\'konlarini yoqish</string>
-    <string name="home_setup_enable_manga">Barcha manga do\'konlarini yoqish</string>
-    <string name="home_setup_message">Verse hech narsa joylashtirmaydi — siz qo\'shgan manbalardan o\'qiydi va ijro etadi. Javongizni to\'ldirish uchun hamjamiyat do\'konlarini yoqing yoki o\'zingiznikini tanlang.</string>
-    <string name="home_setup_title">Manbalaringizni qo\'shing</string>
-    <string name="home_tier_chip">Kontent: %1$s</string>
-    <string name="home_tier_dialog_message">Verse faqat kontent darajangizga mos kengaytmalarni ko\'rsatadi. Uni pasaytirish darhol qo\'llanadi; oshirish Ko\'rish sozlamalarida tasdiq so\'raydi.</string>
-    <string name="home_top_ten_title">Bugungi Top 10</string>
-    <string name="home_trending_source_note">AniList metama\'lumotlaridan trend ma\'lumoti — manbalaringizda topish uchun bosing</string>
     <string name="home_trending_title">Hozir trendda</string>
     <string name="label_home">Bosh sahifa</string>
-    <string name="library_category_empty">Bu toifada hozircha hech narsa yo\'q. Ko\'rish yoki Bosh sahifadan sarlavhalar qo\'shing.</string>
-    <string name="library_empty_browse_sources">Manbalar qo\'shish</string>
-    <string name="library_empty_discover">Kashf etish</string>
-    <string name="library_empty_message">Manbalaringizdan saqlagan sarlavhalaringiz shu yerda bo\'ladi — manga, manhwa va anime birga.</string>
-    <string name="library_empty_title">Kutubxonangiz bo\'sh</string>
     <string name="library_filter_all">Barchasi</string>
-    <string name="library_progress_count">%2$s dan %1$s</string>
-    <string name="library_remove_confirmation">Tanlangan sarlavhalar kutubxonangizdan olib tashlansinmi? O\'qish tarixingiz saqlanib qoladi.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">O\'sish tartibida</string>
     <string name="sort_direction_descending">Kamayish tartibida</string>
     <string name="sources_add_extensions">Kengaytmalar qo\'shish</string>
     <string name="sources_anime_extensions">Anime kengaytmalari</string>
-    <string name="sources_anime_stores">Anime kengaytma do\'konlari</string>
-    <string name="sources_community_stores_subtitle">O\'zingiz yoqadigan ixtiyoriy uchinchi tomon do\'konlari</string>
     <string name="sources_disable_source">Manbani o\'chirish</string>
-    <string name="sources_intro">Verse hech narsa joylashtirmaydi — bu yerdagi hamma narsa siz qo\'shgan manbalardan keladi. Kengaytmalarni o\'rnating, so\'ng Ko\'rishda ulardan o\'qing va tomosha qiling.</string>
-    <string name="sources_manage_stores_subtitle">Kengaytmalar o\'rnatiladigan omborlar</string>
     <string name="sources_manga_extensions">Manga va manhwa kengaytmalari</string>
-    <string name="sources_manga_stores">Manga kengaytma do\'konlari</string>
-    <string name="sources_more_subtitle">Manbalaringiz, kengaytmalar va do\'konlaringiz</string>
-    <string name="sources_my_sources">Mening manbalarim</string>
     <string name="sources_none_installed">Hozircha manbalar o\'rnatilmagan. Quyida kengaytma qo\'shing, uning manbalari darhol shu yerda paydo bo\'ladi.</string>
     <string name="sources_open_source">Manbani ochish</string>
     <string name="sources_search_hint">Manbalaringizdan qidirish</string>
-    <string name="sources_stores">Do\'konlar</string>
-    <string name="sources_tier_subtitle">Qaysi kengaytmalar ko\'rsatilishini boshqaradi</string>
-    <string name="sources_title">Manbalar va kengaytmalar</string>
-    <string name="sources_untrusted_count">%1$s ta ishonchsiz</string>
     <string name="sources_updates_count">%1$s ta yangilanish</string>
     <string name="store_fetch_failed_title">Ba\'zi do\'konlarga ulanib bo\'lmadi</string>
     <string name="store_match_banner_message">Bu kengaytmalar hali qo\'shmagan do\'koningiz tomonidan imzolangan. Do\'konni qo\'shing, ular ishonchli bo\'ladi.</string>
@@ -588,6 +498,581 @@
     <string name="updates_filter_yesterday">Kecha</string>
     <string name="work_find_in_sources">Manbalaringizda topish</string>
     <string name="work_franchise_order">Tomosha / o\'qish tartibi</string>
-    <string name="work_metadata_source_note">Tafsilotlar va muqova ma\'lumotlari AniList metama\'lumotlaridan. Verse hech narsa joylashtirmaydi — o\'qish va tomosha qilish manbalaringizda bo\'ladi.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Bosh sahifa yuklanmadi. Ulanishni tekshirib, qayta urinib ko\'ring.</string>
+    <string name="verse_home_featured_page">Tanlangan %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">Kashf eting</string>
+    <string name="verse_discover_trending">Hozir trendda</string>
+    <string name="verse_discover_no_sources">O\'qish va tomosha qilishni boshlash uchun manba qo\'shing.</string>
+    <string name="verse_discover_no_results">Filtrlaringizga hech narsa mos kelmadi.</string>
+    <string name="verse_discover_search_prompt">Manbalaringizda anime, manga va manxva qidiring.</string>
+    <string name="verse_discover_no_match">\"%1$s\" uchun natijalar yo\'q.</string>
+    <string name="verse_discover_search_no_sources">Avval manba qo\'shing, keyin shu yerda qidiring.</string>
+    <string name="verse_discover_clear_search">Qidiruvni tozalash</string>
+    <string name="verse_discover_trending_error">Trend hozir yuklanmadi.</string>
+
+    
+    <string name="verse_work_about">Haqida</string>
+    <string name="verse_work_read_more">Ko\'proq o\'qish</string>
+    <string name="verse_work_read_less">Kamroq o\'qish</string>
+    <string name="verse_work_no_description">Hali tavsif yo\'q.</string>
+    <string name="verse_work_details">Tafsilotlar</string>
+    <string name="verse_work_more">Yana</string>
+    <string name="verse_work_load_error">Bu sarlavha uchun qo\'shimcha ma\'lumotlarni yuklab bo\'lmadi.</string>
+    <string name="verse_work_start_reading">O\'qishni boshlash</string>
+    <string name="verse_work_continue_reading">Davom etish · %1$s-bob</string>
+    <string name="verse_work_read_from_start">Boshidan o\'qish</string>
+    <string name="verse_work_start_watching">Ko\'rishni boshlash</string>
+    <string name="verse_work_continue_watching">Davom etish · %1$s-qism</string>
+    <string name="verse_work_continue_watching_plain">Ko\'rishni davom ettirish</string>
+    <string name="verse_work_watch_from_start">Boshidan ko\'rish</string>
+    <string name="verse_work_tracking">Kuzatuv</string>
+    <string name="verse_work_copy_link">Havolani nusxalash</string>
+    <string name="verse_work_source_settings">Manba sozlamalari</string>
+    <string name="verse_work_sort_newest">Avval yangilar</string>
+    <string name="verse_work_sort_oldest">Avval eskilar</string>
+    <string name="verse_work_no_chapters">Hali boblar yo\'q.</string>
+    <string name="verse_work_no_episodes">Hali qismlar yo\'q.</string>
+    <string name="verse_work_no_seasons">Hali fasllar yo\'q.</string>
+    <string name="verse_work_read_state">O\'qilgan</string>
+    <string name="verse_work_watched_state">Ko\'rilgan</string>
+    <string name="verse_work_next">Keyingi</string>
+    <string name="verse_work_downloaded">Yuklab olingan</string>
+    <string name="verse_work_downloading">Yuklab olinmoqda</string>
+    <string name="verse_work_sign_in">Kirish</string>
+    <string name="verse_work_sign_in_prompt">Ushbu asarni baholash va ro\'yxatlaringizga saqlash uchun kiring.</string>
+    <string name="verse_work_your_rating">Sizning bahoyingiz</string>
+    <string name="verse_work_your_reaction">Sizning reaksiyangiz</string>
+    <string name="verse_work_be_first">Ushbu asarni birinchi bo\'lib baholang.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d baho</string>
+    <string name="verse_work_average_rating">O\'rtacha baho</string>
+    <string name="verse_work_find_hint">Ushbu asarni manbalaringizdan qidiring.</string>
+    <string name="verse_work_also_known_as">Boshqa nomi</string>
+    <string name="verse_work_format">Format</string>
+    <string name="verse_work_year">Yil</string>
+    <string name="verse_work_next_update">Keyingi yangilanish</string>
+    <string name="verse_work_related_on_source">Ushbu manbadagi bog\'liqlar</string>
+    <string name="verse_work_type">Turi</string>
+    <string name="verse_work_source">Manba</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Bu roʻyxatda hali hech narsa yoʻq.</string>
+    <string name="verse_library_category_main">Asosiy</string>
+    <string name="verse_library_clear_search">Qidiruvni tozalash</string>
+    <string name="verse_library_discover_titles">Sarlavhalarni topish</string>
+    <string name="verse_library_done">Tayyor</string>
+    <string name="verse_library_empty_sentence">Siz saqlagan sarlavhalar shu yerda yashaydi.</string>
+    <string name="verse_library_more_options">Qoʻshimcha variantlar</string>
+    <string name="verse_library_no_results_sentence">Qidiruvingizga hech narsa mos kelmadi.</string>
+    <string name="verse_library_random_title">Tasodifiy sarlavhani ochish</string>
+    <string name="verse_library_remove">Olib tashlash</string>
+    <string name="verse_library_search_hint">Kutubxonangizda qidirish</string>
+    <string name="verse_library_selected_count">%1$s tanlandi</string>
+    <string name="verse_profile_about_anilist_credit">Sarlavha tafsilotlari va rasmlar haqidagi maʼlumot AniList dan keladi.</string>
+    <string name="verse_profile_account">Hisob</string>
+    <string name="verse_profile_following_empty">Oʻquvchilarga obuna boʻlsangiz, ular shu yerda paydo boʻladi.</string>
+    <string name="verse_profile_following_title">Siz obuna boʻlgan odamlar</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Maʼlumotlaringiz</string>
+    <string name="verse_profile_group_your_app">Ilovangiz</string>
+    <string name="verse_profile_no_followers_sentence">Hali obunachilar yoʻq.</string>
+    <string name="verse_profile_no_following_sentence">Siz hali hech kimga obuna boʻlmagansiz.</string>
+    <string name="verse_profile_no_lists_sentence">Sizda hali roʻyxatlar yoʻq.</string>
+    <string name="verse_profile_replay_tour">Turni qayta oʻynatish</string>
+    <string name="verse_profile_retry">Qayta urinish</string>
+    <string name="verse_profile_sign_in_sentence">Kutubxonangizni sinxronlash va oʻquvchilarga obuna boʻlish uchun kiring.</string>
+    <string name="verse_profile_sources">Manbalar</string>
+    <string name="verse_profile_stats_chapters">Oʻqilgan boblar</string>
+    <string name="verse_profile_stats_episodes">Koʻrilgan epizodlar</string>
+    <string name="verse_profile_stats_titles">Obuna boʻlingan sarlavhalar</string>
+    <string name="verse_profile_updates">Yangilanishlar</string>
+    <string name="verse_profile_user_not_found_sentence">Bu oʻquvchini topa olmadik.</string>
+    <string name="verse_profile_group_help">Yordam va haqida</string>
+    <string name="verse_profile_advanced">Kengaytirilgan</string>
+    <string name="verse_profile_advanced_subtitle">Oʻquvchi, pleyer va boshqalar</string>
+    <string name="verse_profile_content_tier_message">18+ yashirish 18+ sarlavhalar va kattalar manbalarini yashiradi. Aralash manbalar ko\'rinib turadi. Hammasini ko\'rsatish qurilmangiz tasdig\'ini so\'raydi.</string>
+
+    
+    <string name="verse_first_run_title">Tilni tanlang</string>
+    <string name="verse_first_run_subtitle">Uni keyinroq Sozlamalarda o‘zgartirishingiz mumkin.</string>
+    <string name="verse_first_run_continue">Davom etish</string>
+    <string name="verse_tour_home">Bu sizning asosiy sahifangiz. Yangi va mashhur nomlar shu yerda paydo bo‘ladi.</string>
+    <string name="verse_tour_browse">Bu yerda anime, manga va manhwa toping.</string>
+    <string name="verse_tour_library">Siz kuzatadigan hamma narsa shu yerda.</string>
+    <string name="verse_tour_done_title">Siz tayyorsiz!</string>
+    <string name="verse_tour_done">Verse dan bahramand bo‘ling. Manbalaringizni yuklab olishdan boshlang.</string>
+    <string name="verse_tour_next">Keyingi</string>
+    <string name="verse_tour_skip">Turni o‘tkazib yuborish</string>
+    <string name="verse_tour_finish">Manbalarni olish</string>
+    <string name="verse_download_all_sources">Barcha manbalarni yuklab olish</string>
+    <string name="verse_download_all_subtitle">Bir bosishda manbalarni qo‘shadi. Quyida o‘z manbalaringizni ham tanlashingiz mumkin.</string>
+    <string name="verse_downloading_sources">Manbalar yuklab olinmoqda…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Tayyor. %1$d manba o‘rnatildi.</string>
+    <string name="verse_download_done_failures">%1$d o‘rnatildi, %2$d o‘rnatilmadi. Quyida qayta urinib ko‘ring.</string>
+    <string name="verse_source_install">O‘rnatish</string>
+    <string name="verse_source_installing">O‘rnatilmoqda…</string>
+    <string name="verse_source_installed">O‘rnatildi</string>
+    <string name="verse_details">Tafsilotlar</string>
+    <string name="verse_hide_details">Tafsilotlarni yashirish</string>
+    <string name="verse_stores_intro_short">Manbalarini qo‘shish uchun do‘konni tanlang.</string>
+    <string name="verse_store_short_yuzono">Arab, ingliz va boshqa tillarda anime</string>
+    <string name="verse_store_short_secozzi">O‘zingizning Jellyfin yoki Stremio kutubxonangiz</string>
+    <string name="verse_store_short_salmanbappi">Ko‘p tillarda anime manbalari</string>
+    <string name="verse_store_short_project_nox">Ko‘proq anime manbalari</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime zaxira nusxasi</string>
+    <string name="verse_store_short_keiyoushi">Ko‘p tillarda manga va manhva</string>
+    <string name="verse_store_short_bilalmesk">Arab va ingliz tillarida manga va manhwa</string>
+    <string name="verse_store_short_kavita">O‘zingizning Kavita serveringiz</string>
+    <string name="verse_store_short_mhrepo">Ko‘p tillarda manga manbalari</string>
+    <string name="verse_store_short_nyora">Ko‘proq manga manbalari</string>
+    <string name="verse_store_short_generic">Kutubxonangiz uchun manbalar</string>
+    <string name="verse_sources_all_installed">Barcha manbalar o‘rnatildi.</string>
+    <string name="verse_store_install_failed">O‘rnatib bo‘lmadi. Qayta urinish uchun bosing.</string>
+    <string name="verse_sources_title">Manbalar</string>
+    <string name="verse_sources_preparing">Tayyorlanmoqda…</string>
+    <string name="verse_sources_choose_extensions">Kengaytmalarni tanlang</string>
+    <string name="verse_sources_installed_count">%2$d tadan %1$d tasi o\'rnatildi</string>
+    <string name="verse_sources_load_failed">Manbalarni yuklab bo\'lmadi. Ulanishingizni tekshirib, qayta urining.</string>
+    <string name="verse_tour_start_reading">O\'qishni boshlash</string>
+    <string name="verse_tour_step_progress">%2$d tadan %1$d</string>
+    <string name="verse_guide_title">Boshlash</string>
+    <string name="verse_guide_subtitle">Bir nechta ixtiyoriy qadam. Hammasini keyin Sozlamalarda o\'zgartirishingiz mumkin.</string>
+
+    
+    <string name="verse_home_empty_message">Manba qo‘shing va hikoyalaringiz shu yerda paydo bo‘ladi.</string>
+    <string name="verse_home_progress_chapters">%2$s bobdan %1$s</string>
+    <string name="verse_home_progress_episodes">%2$s qismdan %1$s</string>
+    <string name="verse_discover_sources">Manbalar</string>
+    <string name="verse_discover_no_genre_in_source">%2$s da hali %1$s sarlavhalari yo\'q.</string>
+    <string name="verse_discover_section_empty">Bu yerda hali hech narsa yo\'q.</string>
+    <string name="verse_discover_nothing_loaded">Hozir hech narsa yuklanmadi.</string>
+    <string name="verse_discover_offline_banner">Hech narsa yuklanmadi. Ulanishni tekshirib, qayta urining.</string>
+    <string name="verse_discover_see_all_trending">Barcha trendlarni ko\'rish</string>
+    <string name="verse_discover_show_less">Kamroq ko\'rsatish</string>
+    <string name="verse_discover_more_sources">Ko\'proq manbalar</string>
+    <string name="verse_discover_sources_off">Manbalaringiz o\'chirilgan. Sarlavhalarini bu yerda ko\'rish uchun bittasini yoqing.</string>
+    <string name="verse_discover_open_sources">Manbalarni ochish</string>
+    <string name="verse_discover_source_load_error">%1$s hozir yuklanmadi.</string>
+    <string name="verse_discover_search_unreachable">Qidiruv manbalaringizga yetib bora olmadi.</string>
+    <string name="verse_discover_search_empty_sources">Yana %1$d manbada natija yo\'q.</string>
+    <string name="verse_discover_found_in">%1$s da topildi — ochilmoqda…</string>
+    <string name="verse_discover_popular_searches">Mashhur qidiruvlar</string>
+    <string name="verse_discover_catalogue_error">Bu manba hozir yuklanmadi.</string>
+    <string name="verse_discover_catalogue_empty">Bu yerda hali hech narsa yo\'q.</string>
+    <string name="verse_discover_in_library">Kutubxonada</string>
+    <string name="verse_discover_search_sources_off">Manbalaringiz o\'chirilgan. Bittasini yoqing, so\'ng bu yerda qidiring.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Manbalaringizni oling</string>
+    <string name="verse_download_all_subtitle_count">%2$d do\'kondan %1$d manba qo\'shadi. Quyida o\'zingiznikini ham tanlashingiz mumkin.</string>
+    <string name="verse_sources_adding_stores">Do\'konlar qo\'shilmoqda… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Bu yerda hech narsa kontent sozlamangizga mos kelmaydi.</string>
+    <string name="verse_store_change_content_setting">Kontent sozlamasini o\'zgartirish</string>
+    <string name="verse_store_load_failed">Bu do\'kon yuklanmadi.</string>
+    <string name="verse_store_loading">Manbalar yuklanmoqda…</string>
+    <string name="verse_store_set_up">Sozlash</string>
+    <string name="verse_store_self_hosted_hint">Server manzilingizni kiritish uchun yuqoridagi Manbalaringizdan oching.</string>
+    <string name="verse_stores_self_hosted_title">O\'z serveringiz</string>
+    <string name="verse_stores_self_hosted_intro">Bular o\'zingiz boshqaradigan serverga ulanadi. Ular Hammasini yuklab olish qismi emas.</string>
+    <string name="verse_store_backup_copy">Zaxira nusxa</string>
+    <string name="verse_tier_safe">Xavfsiz</string>
+    <string name="verse_tier_mixed">Aralash</string>
+    <string name="verse_tier_some_18plus">Ba\'zilari 18+</string>
+    <string name="verse_store_error_plain">Bu do\'konga yetib bo\'lmadi. Ulanishingizni tekshirib, qayta urining.</string>
+    <string name="verse_store_error_detail">Xato tafsiloti: %1$s</string>
+    <string name="verse_sources_no_search_results">Hech qanday manba “%1$s” ga mos kelmaydi.</string>
+    <string name="verse_sources_clear_search">Qidiruvni tozalash</string>
+    <string name="verse_sources_untrusted_plain">%1$d tasdig\'ingizni kutmoqda</string>
+
+    
+    <string name="verse_work_clear_filters">Filtrlarni tozalash</string>
+    <string name="verse_work_continue_reading_plain">O\'qishni davom ettirish</string>
+    <string name="verse_work_continue_season">Davom ettirish · %1$s mavsum</string>
+    <string name="verse_work_filtered_empty_chapters">Filtrlaringiz barcha boblarni yashiryapti.</string>
+    <string name="verse_work_filtered_empty_episodes">Filtrlaringiz barcha qismlarni yashiryapti.</string>
+    <string name="verse_work_filtered_empty_seasons">Filtrlaringiz barcha mavsumlarni yashiryapti.</string>
+    <string name="verse_work_find_other_sources">Boshqa manbalardan topish</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Yengil roman</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Musiqa</string>
+    <string name="verse_work_format_novel">Roman</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Bitta hikoya</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Maxsus</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Qisqa TV</string>
+    <string name="verse_work_list_failed">Buni ro\'yxatga qo\'shib bo\'lmadi. Qayta urinib ko\'ring.</string>
+    <string name="verse_work_list_visibility">Bu ro\'yxatni kim ko\'ra oladi?</string>
+    <string name="verse_work_migrate_plain">Boshqa manbaga ko\'chirish</string>
+    <string name="verse_work_missing_items">Bu ro\'yxatda %1$d raqam yo\'q.</string>
+    <string name="verse_work_open_anilist">AniListda ochish</string>
+    <string name="verse_work_open_season">%1$s mavsumni ochish</string>
+    <string name="verse_work_open_source_page">Manba sahifasini ochish</string>
+    <string name="verse_work_rating_failed">Bahoyingizni saqlab bo\'lmadi. Qayta urinib ko\'ring.</string>
+    <string name="verse_work_ratings_count">%1$d baho</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Kutubxonadan olib tashlash</string>
+    <string name="verse_work_role_background">Fon</string>
+    <string name="verse_work_role_main">Asosiy</string>
+    <string name="verse_work_role_supporting">Yordamchi</string>
+    <string name="verse_work_select_hint">Tanlash uchun elementni uzoq bosing.</string>
+    <string name="verse_work_showing_of">%2$d dan %1$d tasi ko\'rsatilmoqda</string>
+    <string name="verse_work_sort_alpha">Alifbo bo\'yicha</string>
+    <string name="verse_work_sort_az">A dan Z gacha</string>
+    <string name="verse_work_sort_date">Sana bo\'yicha</string>
+    <string name="verse_work_sort_number">Raqam bo\'yicha</string>
+    <string name="verse_work_sort_source">Manba tartibi</string>
+    <string name="verse_work_sort_za">Z dan A gacha</string>
+    <string name="verse_work_update_interval_plain">Yangilanishni tekshirish oralig\'i</string>
+    <string name="verse_work_verse_average">Verse o\'rtachasi</string>
+    <string name="verse_work_view_cover">Muqovani ko\'rish</string>
+    <string name="verse_work_you_are_here">Siz shu yerdasiz</string>
+    <string name="verse_library_action_move">Ko‘chirish</string>
+    <string name="verse_library_action_read">O‘qilgan</string>
+    <string name="verse_library_action_unread">O‘qilmagan</string>
+    <string name="verse_library_continue">Davom etish</string>
+    <string name="verse_library_error_sentence">Kutubxonangizni yuklashda xatolik yuz berdi.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Kutubxonangizdan %1$s sarlavhani olib tashlash? O‘qish tarixingiz saqlanib qoladi.</string>
+    <string name="verse_library_remove_confirm_one">Kutubxonangizdan 1 sarlavhani olib tashlash? O‘qish tarixingiz saqlanib qoladi.</string>
+    <string name="verse_library_retry">Qayta urinish</string>
+    <string name="verse_library_select_titles">Sarlavhalarni tanlash</string>
+    <string name="verse_library_show_all">Hammasini ko‘rsatish</string>
+    <string name="verse_library_type_empty_sentence">Bu turdagi sarlavhalar hali yo‘q.</string>
+    <string name="verse_profile_advanced_title">Kengaytirilgan sozlamalar</string>
+    <string name="verse_profile_back">Orqaga</string>
+    <string name="verse_profile_backup_storage">Zaxira nusxa va xotira</string>
+    <string name="verse_profile_copy_debug">Nosozlik ma’lumotini nusxalash</string>
+    <string name="verse_profile_creating_list">Ro‘yxat yaratilmoqda…</string>
+    <string name="verse_profile_deleting_account">Hisob o‘chirilmoqda…</string>
+    <string name="verse_profile_downloads_subtitle">Saqlangan boblar va qismlar</string>
+    <string name="verse_profile_follow_failed">Kuzatuvni yangilab bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="verse_profile_go_to_sign_in">Kirishga o‘tish</string>
+    <string name="verse_profile_list_empty_sentence">Bu ro‘yxat bo‘sh.</string>
+    <string name="verse_profile_list_error_sentence">Bu ro‘yxatni yuklashda xatolik yuz berdi.</string>
+    <string name="verse_profile_load_error_sentence">Bu o‘quvchini yuklashda xatolik yuz berdi.</string>
+    <string name="verse_profile_not_synced_yet">Hali sinxronlanmagan</string>
+    <string name="verse_profile_open_profile">Profilni ochish</string>
+    <string name="verse_profile_open_reader">Foydalanuvchi nomi bilan o‘quvchini ochish</string>
+    <string name="verse_profile_saving">Saqlanmoqda…</string>
+    <string name="verse_profile_sign_out_confirm">Verse dan chiqish? Ushbu qurilmadagi kutubxonangiz saqlanib qoladi.</string>
+    <string name="verse_profile_signing_in">Kirilmoqda…</string>
+    <string name="verse_profile_unnamed_reader">Verse o‘quvchisi</string>
+    <string name="verse_profile_uploading_avatar">Rasm yuklanmoqda…</string>
+
+    
+    <string name="verse_tier_lock_needed">Kontent darajasini oshirish uchun avval qurilma ekran qulfini oʻrnating.</string>
+
+    
+    <string name="verse_home_hero_view">Ko\'rish</string>
+    <string name="verse_home_top_ten_trending">Trenddagi top-10</string>
+    <string name="verse_home_search_hint">Hikoyalarni qidirish</string>
+    <string name="verse_home_offline_note">Siz oflaynsiz. Kutubxonangiz ko\'rsatilmoqda.</string>
+
+    
+    <string name="verse_discover_filters">Filtrlar</string>
+    <string name="verse_discover_more_genres">Ko\'proq janrlar</string>
+    <string name="verse_discover_genres">Janrlar</string>
+    <string name="verse_discover_website">Veb-sayt</string>
+    <string name="verse_discover_languages">Tillar</string>
+    <string name="verse_discover_search_partial">Ba\'zi manbalarga ulanib bo\'lmadi. Javob berganlari ko\'rsatilmoqda.</string>
+    <string name="verse_discover_search_partial_empty">Ba\'zi manbalarga ulanib bo\'lmadi, qolganlari \"%1$s\" uchun hech narsa topmadi.</string>
+
+    
+    <string name="verse_your_sources">Manbalaringiz</string>
+    <string name="verse_sources_see_stores">Quyidagi do‘konlarga qarang</string>
+    <string name="verse_sources_setup_needed">Kontent sozlamangiz barcha manbalarni yashirmoqda. Manbalarni olish uchun uni o‘zgartiring.</string>
+    <string name="verse_download_stopped">To‘xtatildi. %1$d manba o‘rnatildi.</string>
+    <string name="verse_source_queued">Navbatda</string>
+    <string name="verse_source_hidden_by_tier">O‘rnatilgan — kontent sozlamangiz yashirgan</string>
+    <string name="verse_language_no_match">Hech qanday til “%1$s” ga mos kelmaydi.</string>
+    <string name="verse_tour_sources_hint">Bu tugma manbalaringizni oladi. Turdan keyin uni bosing — yoki quyida o‘z manbalaringizni tanlang.</string>
+    <string name="verse_store_search_hint">Kengaytmalarni qidiring</string>
+    <string name="verse_store_no_extension_match">Hech qanday kengaytma “%1$s” ga mos kelmaydi.</string>
+
+    
+    <string name="verse_theme_sentence">Verse qanday ko‘rinishini tanlang. U darhol o‘zgaradi.</string>
+    <string name="verse_theme_system_subtitle">Telefonni kuzatish</string>
+    <string name="verse_theme_light_subtitle">Yorqin fon</string>
+    <string name="verse_theme_dark_subtitle">To‘q ko‘k fon</string>
+    <string name="verse_downloads_used">yuklab olishlar ishlatgan</string>
+    <string name="verse_downloads_see_titles">Yuklab olingan sarlavhalarni ko‘rish</string>
+    <string name="verse_downloads_wifi_only">Faqat Wi-Fi orqali yuklab olish</string>
+    <string name="verse_downloads_wifi_only_subtitle">Mobil ma’lumotlarni tejash</string>
+    <string name="verse_downloads_location">Yuklab olishlar joyi</string>
+    <string name="verse_downloads_delete_all">Barcha yuklab olishlarni o‘chirish</string>
+    <string name="verse_downloads_delete_all_subtitle">Bu telefonda joy bo‘shatish</string>
+    <string name="verse_downloads_delete_confirm">Yuklab olingan barcha boblar va qismlar o‘chiriladi. Kutubxonangiz qoladi.</string>
+    <string name="verse_downloads_deleted">Yuklab olishlar o‘chirildi</string>
+    <string name="verse_downloads_delete_failed">Yuklab olishlarni o‘chirib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="verse_downloads_deleting">Yuklab olishlar o‘chirilmoqda…</string>
+    <string name="verse_copied">Nusxalandi</string>
+    <string name="verse_language_search_hint">Tillarni qidirish</string>
+    <string name="verse_language_clear_search">Qidiruvni tozalash</string>
+    <string name="verse_language_no_results">Qidiruvingizga hech bir til mos kelmadi.</string>
+    <string name="verse_library_filter">Filtr</string>
+    <string name="verse_library_select">Tanlash</string>
+    <string name="verse_library_selected_hidden">%1$s tanlandi va filtr yashirdi</string>
+    <string name="verse_library_undo">Bekor qilish</string>
+    <string name="verse_library_action_failed">Ishlamadi. Qayta urinib ko‘ring.</string>
+    <string name="verse_library_category_gone">Bu ro‘yxat endi mavjud emas.</string>
+    <string name="verse_library_identifying">Aniqlanmoqda…</string>
+    <string name="verse_library_identify_failed">Ba’zi sarlavhalarni aniqlab bo‘lmadi.</string>
+    <string name="verse_library_lists_title">Ro‘yxatlar</string>
+    <string name="verse_library_lists_showing">%2$s ro‘yxatdan %1$s ko‘rsatilmoqda</string>
+    <string name="verse_library_list_hidden">Yashirilgan</string>
+    <string name="verse_library_list_show">Ko‘rsatish</string>
+    <string name="verse_library_new_list_hint">Yangi ro‘yxat nomi</string>
+    <string name="verse_library_create_list">Yaratish</string>
+    <string name="verse_library_unread_count">%1$s o‘qilmagan</string>
+    <string name="verse_list_add_titles">Sarlavhalar qo‘shish</string>
+    <string name="verse_list_add_failed">Bu sarlavhani qo‘shib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="verse_list_not_found">Bu ro‘yxat endi mavjud emas.</string>
+    <string name="verse_list_no_candidates">Kutubxonaga saqlagan sarlavhalaringiz shu yerda chiqadi.</string>
+    <string name="verse_list_already_added">Bu ro‘yxatda allaqachon bor</string>
+    <string name="verse_profile_last_synced">Oxirgi sinxronlash: %1$s</string>
+    <string name="verse_username_label">Foydalanuvchi nomi</string>
+    <string name="verse_advanced_appearance_subtitle">Barcha rang mavzulari va ekran tanlovlari</string>
+    <string name="verse_advanced_downloads_subtitle">Tezlik, formatlar va avtomatik yuklab olishlar</string>
+    <string name="verse_advanced_library_subtitle">Saralash, toifalar va yangilanishlar</string>
+    <string name="verse_advanced_reader_subtitle">Sahifalar, yo‘nalish va o‘qish qulayligi</string>
+    <string name="verse_advanced_player_subtitle">Ijro, subtitrlar va imo-ishoralar</string>
+    <string name="verse_advanced_tracking_subtitle">Kuzatuv xizmatlarini ulash</string>
+    <string name="verse_advanced_browse_subtitle">Manbalar va kengaytmalar xatti-harakati</string>
+    <string name="verse_advanced_security_subtitle">Ilovani qulflash va kirishni himoya qilish</string>
+    <string name="verse_advanced_advanced_subtitle">Mutaxassislar uchun texnik tanlovlar</string>
+
+    
+    <string name="verse_work_airing_in">%1$s ichida chiqadi</string>
+    <string name="verse_work_chapter_fallback">Bob</string>
+    <string name="verse_work_delete_chapters_count">%1$d bob oʻchirilsinmi?</string>
+    <string name="verse_work_delete_episodes_count">%1$d epizod oʻchirilsinmi?</string>
+    <string name="verse_work_episode_fallback">Epizod</string>
+    <string name="verse_work_filter_any">Barchasi</string>
+    <string name="verse_work_filter_exclude">Chiqarib tashlash</string>
+    <string name="verse_work_filter_include">Qoʻshish</string>
+    <string name="verse_work_no_extra_info">Bu asar haqida qoʻshimcha maʼlumot yoʻq.</string>
+    <string name="verse_work_ratings_unavailable">Bu sarlavha uchun baholar mavjud emas.</string>
+    <string name="verse_work_scanlator_hidden">Yashirilgan</string>
+    <string name="verse_work_scanlator_hidden_chapters">Skanlator filtrlaringiz barcha boblarni yashiryapti.</string>
+    <string name="verse_work_scanlator_shown">Koʻrsatilgan</string>
+    <string name="verse_work_selected_count">%1$d tanlandi</string>
+    <string name="verse_work_show_badges">Nishonlarni koʻrsatish</string>
+    <string name="verse_work_show_titles">Sarlavhalarni koʻrsatish</string>
+    <string name="verse_work_tap_again_remove">Olib tashlash uchun bahoingizni qayta bosing.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 manba kontent sozlamangiz bilan yashirilgan</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d manba kontent sozlamangiz bilan yashirilgan</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Hammasini ko\'rsatish</string>
+    <string name="verse_work_scanlator_hide_all">Hammasini yashirish</string>
+
+    
+    <string name="verse_genre_dementia">Demensiya</string>
+    <string name="verse_genre_demons">Jinlar</string>
+    <string name="verse_genre_game">O\'yin</string>
+    <string name="verse_genre_harem">Haram</string>
+    <string name="verse_genre_historical">Tarixiy</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Sehr</string>
+    <string name="verse_genre_martial_arts">Jang san\'atlari</string>
+    <string name="verse_genre_military">Harbiy</string>
+    <string name="verse_genre_parody">Parodiya</string>
+    <string name="verse_genre_police">Politsiya</string>
+    <string name="verse_genre_samurai">Samuray</string>
+    <string name="verse_genre_school_life">Maktab hayoti</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Kosmos</string>
+    <string name="verse_genre_super_power">Super kuch</string>
+    <string name="verse_genre_vampire">Vampir</string>
+    <string name="verse_search_genre_by_name">Nom bo\'yicha qidirilgan</string>
+    <string name="verse_search_genre_chip">Janr: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Kutubxonangiz va sozlamalaringiz nusxasini saqlang yoki birini qaytaring.</string>
+    <string name="verse_backup_now">Hozir zaxiralash</string>
+    <string name="verse_backup_started">Zaxiralash boshlandi</string>
+    <string name="verse_backup_last">Oxirgi zaxira: %1$s</string>
+    <string name="verse_backup_never">Bu telefonda hali zaxira yo\'q.</string>
+    <string name="verse_advanced_data_subtitle">Zaxira jadvali, kesh va kutubxona eksporti</string>
+    <string name="verse_downloads_delete_partial">Ba\'zi yuklab olishlarni o\'chirib bo\'lmadi. %1$s hali telefoningizda.</string>
+    <string name="verse_downloads_location_app_folder">Verse ilova jildi</string>
+    <string name="verse_library_identify_failed_soft">Aniqlab bo\'lmadi — qayta urinish uchun bosing</string>
+    <string name="verse_profile_sign_in_unavailable">Bu versiyada kirish hali mavjud emas. Qolgani hisobisiz ishlaydi.</string>
+    <string name="verse_theme_colors_on">Verse ranglari yoqilgan</string>
+    <string name="verse_theme_colors_off">Boshqa ranglar yoqilgan. Verse ranglaridan foydalanish uchun Yorug\', Qorong\'i yoki Tizimni tanlang.</string>
+    <string name="verse_list_candidates_loading">Sarlavhalaringiz yuklanmoqda…</string>
+    <string name="verse_list_candidates_failed">Sarlavhalaringizni yuklab bo\'lmadi.</string>
+
+    
+    <string name="verse_sources_all_off">Manbalaringiz oʻchirilgan. Ularni Extensions boʻlimida yana yoqishingiz mumkin.</string>
+    <string name="verse_sources_manage_extensions">Extensions ni boshqarish</string>
+
+    
+    <string name="verse_manual_match_action">Ushbu sarlavhani topish</string>
+    <string name="verse_manual_match_explain">Bu sarlavhani avtomatik moslashtira olmadik. To‘g‘risini tanlang:</string>
+    <string name="verse_manual_match_none">Bularning hech biri emas</string>
+    <string name="verse_manual_match_no_results">Bu sarlavha uchun hech narsa topa olmadik.</string>
+    <string name="verse_manual_match_failed">Mosliklarni yuklab bo‘lmadi. Ulanishni tekshirib, qayta urinib ko‘ring.</string>
+    <string name="verse_manual_match_searching">Qidirilmoqda…</string>
+    <string name="verse_work_scanlators_title">Scanlatorlar</string>
+
+    
+    <string name="verse_manual_match_search_hint">Sarlavhani inglizcha yoki romaji yozing</string>
+    <string name="verse_manual_match_search_action">Qidirish</string>
+
+    
+    <string name="verse_restore_sentence">Bu siz tanlagan zaxira faylidan kutubxonangizni, ro‘yxatlaringizni va sozlamalaringizni qaytaradi. Hozir ushbu telefonda bor narsa fayldagi mazmun bilan almashtiriladi.</string>
+    <string name="verse_restore_chosen_file">Siz tanlagan fayl: %1$s</string>
+    <string name="verse_restore_unnamed_file">Zaxira fayli</string>
+    <string name="verse_restore_checking">Bu fayl tekshirilmoqda…</string>
+    <string name="verse_restore_working">Zaxira nusxangiz tiklanmoqda… Bu biroz vaqt olishi mumkin. Ushbu ekrandan chiqishingiz mumkin — tugagach Verse sizga xabar beradi.</string>
+    <string name="verse_restore_done">Kutubxonangiz qaytdi. Sozlamalar faylga mos keladi, kontent sozlamangizdan tashqari — tiklash uni hech qachon oshirmaydi.</string>
+    <string name="verse_restore_failed">Tiklash tugallanmadi. Kutubxonangizni tekshirib, qayta urinib ko‘ring — yoki boshqa zaxira faylini tanlang.</string>
+    <string name="verse_restore_invalid_file">Bu faylni Verse zaxira nusxasi sifatida o‘qib bo‘lmadi. Verse yaratgan zaxira faylini tanlab, qayta urinib ko‘ring.</string>
+    <string name="verse_restore_missing_note">Ushbu zaxira nusxadagi ba’zi narsalarga ushbu telefonda hali tayyor bo‘lmagan manbalar yoki hisoblar kerak. Baribir tiklashingiz mumkin; o‘sha qismlar siz ularni qo‘shmaguningizcha ochilmasligi mumkin.</string>
+    <string name="verse_restore_pick_other">Boshqa fayl tanlang</string>
+    <string name="verse_downloads_location_loading">Tekshirilmoqda…</string>
+    <string name="verse_library_list_will_show">Tayyor tugmasini bosganingizda ko‘rsatiladi</string>
+    <string name="verse_library_list_keep_hidden">Yashirin qoldirish</string>
+    <string name="verse_library_removed_count">Kutubxonangizdan %1$d ta sarlavha olib tashlandi</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Janrni tozalash</string>
+    <string name="verse_discover_sources_tier_hidden">Kontent sozlamangiz manbalaringizni yashirmoqda. Ularni bu yerda ko\'rish uchun uni o\'zgartiring.</string>
+    <string name="verse_discover_change_content_setting">Kontent sozlamasini o\'zgartirish</string>
+    <string name="verse_discover_sources_language_hidden">Til sozlamangiz manbalaringizni yashirmoqda. Ularni bu yerda ko\'rish uchun Manbalarda tilni yoqing.</string>
+
+    
+    <string name="verse_restore_waiting">Avval boshqa tiklash yakunlanmoqda. Sizniki o\'zi boshlanadi. Bu ekranni tark etishingiz mumkin — Verse uni siz uchun boshlaydi.</string>
+    <string name="verse_restore_background">Tiklash fonda hali ham davom etmoqda. Ketishingiz mumkin — tugaganda kutubxonangiz yangilanadi.</string>
+    <string name="verse_library_selected_list_a11y">%1$s roʻyxati tanlandi. Asosiy roʻyxatni koʻrsatish uchun bosing.</string>
+    <string name="verse_library_titles_in_list">bu ro\'yxatda %1$s sarlavha</string>
+    <string name="verse_library_titles_in_list_one">bu ro\'yxatda 1 sarlavha</string>
+    <string name="verse_library_titles_all_lists">barcha ro\'yxatlarda %1$s sarlavha</string>
+    <string name="verse_library_titles_all_lists_one">barcha ro\'yxatlarda 1 sarlavha</string>
+
+    
+    <string name="verse_home_badge_unread">Ko\'ra oladigan manbalardagi o\'qilmagan boblar va epizodlar: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Saqlanmoqda…</string>
+    <string name="verse_manual_match_confirm_failed">Ushbu moslikni saqlab bo\'lmadi. Ulanishingizni tekshirib, qayta urinib ko\'ring.</string>
+
+    
+    <string name="verse_download_nothing_new">Yuklab oladigan yangi narsa yo\'q.</string>
+    <string name="verse_sources_extensions_off">O\'rnatilgan manbalaringiz o\'chirilgan. Ularni Extensions bo\'limida qayta yoqing.</string>
+    <string name="verse_sources_only_local">Hozircha faqat mahalliy fayllaringiz bor.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Kontent sozlamangiz bu manbani yashiryapti. Uning sarlavhalarini bu yerda ko\'rish uchun uni o\'zgartiring.</string>
+    <string name="verse_discover_trending_tier_hidden">Kontent sozlamangiz mashhur sarlavhalarni yashiryapti. Ularni bu yerda ko\'rish uchun uni o\'zgartiring.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Tayyor. %1$d manba o‘rnatildi. %2$d kontent sozlamangiz tufayli o\'tkazib yuborildi.</string>
+    <string name="verse_download_done_skipped_failures">%2$d kontent sozlamangiz tufayli o\'tkazib yuborildi. %1$d o‘rnatildi, %3$d o‘rnatilmadi. Quyida qayta urinib ko‘ring.</string>
+    <string name="verse_download_stopped_skipped">To‘xtatildi. %1$d manba o‘rnatildi. %2$d kontent sozlamangiz tufayli o\'tkazib yuborildi.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Hozir trenddagi %1$s sarlavhalari yo\'q.</string>
+    <string name="verse_search_locals_only_tier_hidden">Hozir faqat mahalliy fayllaringizdan qidirish mumkin. Boshqa manbalaringiz kontent sozlamangiz bilan yashirilgan.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Kontent sozlamangiz bu sarlavhani yashirmoqda. Bu yerda u haqida ko\'proq ko\'rish uchun uni o\'zgartiring.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Tiklash tugashidan oldin bekor qilindi.</string>
+    <string name="verse_restore_foreign_running">Tiklash allaqachon ishlamoqda. Tugagach, ushbu faylni tiklashingiz mumkin.</string>
+    <string name="verse_library_tier_hidden_count">%1$d ta sarlavha kontent sozlamangiz bilan yashirilgan</string>
+    <string name="verse_library_tier_hidden_one">1 ta sarlavha kontent sozlamangiz bilan yashirilgan</string>
+    <string name="verse_library_list_hidden_search">Bu roʻyxatda mosliklar yoʻq. Mosliklaringiz boshqa roʻyxatlaringizda.</string>
+    <string name="verse_library_list_hidden_filter">Tur filtrigiz ushbu roʻyxatni yashirmoqda.</string>
+    <string name="verse_library_search_type_hidden">Tur filtrigiz mosliklaringizni yashirmoqda.</string>
+    <string name="verse_library_see_your_titles">Sarlavhalaringizni koʻring</string>
+    <string name="verse_tier_auth_failed">Bu amalga oshmadi. Kontent sozlamangiz oʻzgarmadi.</string>
+    <string name="verse_profile_avatar_too_large">Bu rasm juda katta. Kichikroq rasm tanlang.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s uchun qoʻshimcha parametrlar</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Ko\'rsatilgan ro\'yxatlaringizda mosliklar yo\'q. Mosliklaringiz yashirin ro\'yxatlaringizda.</string>
+    <string name="verse_library_type_hidden_lists">Ko\'rsatilgan ro\'yxatlaringizda bu turdagi sarlavhalar yo\'q. Siznikilar yashirin ro\'yxatlaringizda.</string>
+    <string name="verse_library_titles_hidden_lists">Sarlavhalaringiz yashirin ro\'yxatlaringizda.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Yashirilgan sarlavha</string>
+    <string name="verse_list_add_check_failed">Bu sarlavhani hozir tekshirib bo‘lmadi. Bir ozdan keyin qayta urinib ko‘ring.</string>
+    <string name="verse_downloads_delete_still_working">Yuklab olishlar hali ham oʻchirilmoqda. Bu biroz vaqt olishi mumkin.</string>
+    <string name="verse_downloads_deleting_hide">Yashirish</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Mahalliy fayllaringizda \"%1$s\" uchun natijalar yo\'q. Ko\'proq qidirish uchun manbalar qo\'shing.</string>
+    <string name="verse_work_tier_unchecked">Bu sarlavha hali tekshirilmagan, shuning uchun hozircha yashirin boʻlib qoladi. Qayta urinib koʻring yoki uni koʻrish uchun kontent sozlamangizni oʻzgartiring.</string>
+    <string name="verse_list_add_hidden_by_tier">Bu sarlavha kontent sozlamangiz bilan yashirilgan, shuning uchun qo‘shilmadi.</string>
+    <string name="verse_download_run_error">Nimadir xato ketdi, shuning uchun yuklab olish erta toʻxtadi. %1$d manba oʻrnatildi. Quyida qayta urinib koʻring.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Hozir faqat mahalliy fayllaringizdan qidirish mumkin. Manbalaringiz o\\'chirilgan.</string>
+    <string name="verse_search_locals_only_language_hidden">Hozir faqat mahalliy fayllaringizdan qidirish mumkin. Til sozlamangiz manbalaringizni yashirmoqda.</string>
+    <string name="verse_work_tier_checking">Bu sarlavha tekshirilmoqda…</string>
+    <string name="verse_work_tier_unchecked_no_match">Bu sarlavha hali tekshirilmagan, shuning uchun hozircha yashirin boʻlib qoladi. Tekshirish uchun toʻgʻri sarlavhani toping yoki uni koʻrish uchun kontent sozlamangizni oʻzgartiring.</string>
+    <string name="verse_profile_list_more_title_one">yana 1 sarlavha</string>
+    <string name="verse_profile_list_more_titles">yana %1$d sarlavha</string>
+    <string name="verse_language_results_count">Tillar: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Kontent sozlamangizni tiklab bo‘lmadi, shuning uchun u avvalgidek qoladi. Qolgan hamma narsa qaytdi.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 ta sarlavha tekshirilmoqda…</string>
+    <string name="verse_profile_list_checking_count">%1$d ta sarlavha tekshirilmoqda…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Baholarni yuklab bo\'lmadi. Ulanishingizni tekshiring va qayta urinib ko\'ring.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">%1$s da topildi — uni quyidagi natijalardan oching</string>
+
+    <!-- Verse -->
+    <string name="not_selected">Tanlanmagan</string>
+    <string name="selected">Tanlangan</string>
 </resources>

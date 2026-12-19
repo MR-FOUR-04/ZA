@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">名称</string>
     <string name="categories">分类</string>
@@ -850,21 +850,15 @@
     <string name="tracked_privately">私下记录</string>
     <string name="action_toggle_private_on">私下记录</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">显示 NSFW 动画源</string>
-    <string name="pref_manga_content_tier">漫画内容等级</string>
-    <string name="pref_manga_content_tier_safe_only">仅安全内容</string>
-    <string name="pref_manga_content_tier_safe_mixed">安全 + 混合</string>
+    
+    <string name="pref_manga_content_tier">内容级别</string>
+    <string name="pref_manga_content_tier_safe_only">隐藏 18+</string>
     <string name="pref_manga_content_tier_all">全部，包括 NSFW (18+)</string>
     <string name="unified_search_title">统一搜索</string>
     <string name="unified_search_hint">搜索你的所有源…</string>
     <string name="unified_search_tab_all">全部</string>
-    <string name="unified_search_tab_arabic">阿拉伯语源</string>
-    <string name="unified_search_tab_english">英语源</string>
     <string name="unified_search_show_more">显示更多</string>
     <string name="unified_search_exact_match">精确匹配</string>
-    <string name="unified_search_source_error">无法搜索此源</string>
-    <string name="unified_search_no_sources">尚未安装任何源</string>
     <string name="work_type_anime">动画</string>
     <string name="work_type_manga">漫画</string>
     <string name="work_type_manhwa">韩漫</string>
@@ -885,10 +879,7 @@
     <string name="work_relation_summary">总集篇</string>
     <string name="work_relation_other">相关作品</string>
     <string name="verse_profile">个人资料</string>
-    <string name="verse_profile_signed_out_title">你的 Verse 个人资料</string>
-    <string name="verse_profile_signed_out_summary">登录后可在设备间同步书架和阅读进度、为作品评分、创建公开列表并关注其他读者。没有账户也可完整使用本应用。</string>
     <string name="verse_sign_in_google">使用 Google 登录</string>
-    <string name="verse_sign_in_coming_soon">登录即将推出</string>
     <string name="verse_sign_out">退出登录</string>
     <string name="verse_delete_account">删除账户</string>
     <string name="verse_delete_account_confirm">删除你的 Verse 账户和所有同步数据？此操作无法撤销。本设备上的本地书架不受影响。</string>
@@ -901,16 +892,10 @@
     <string name="verse_bio">个人简介</string>
     <string name="verse_edit_profile">编辑资料</string>
     <string name="verse_change_avatar">更换头像</string>
-    <string name="verse_privacy_note">同步会保存你的书架条目和阅读/观看进度、评分与列表，以及个人资料。未登录时不会上传任何内容。删除账户会从服务器移除全部数据。</string>
-    <string name="verse_stats_works">作品</string>
-    <string name="verse_stats_completed">已完成</string>
     <string name="verse_followers">粉丝</string>
     <string name="verse_following">关注中</string>
     <string name="verse_follow">关注</string>
     <string name="verse_unfollow">取消关注</string>
-    <string name="verse_find_people">查找用户</string>
-    <string name="verse_username_search_hint">按用户名搜索</string>
-    <string name="verse_user_not_found">未找到该用户</string>
     <string name="verse_my_lists">我的列表</string>
     <string name="verse_no_lists_yet">暂无列表</string>
     <string name="verse_create_list">创建列表</string>
@@ -920,8 +905,6 @@
     <string name="verse_add_to_list">添加到列表</string>
     <string name="verse_added_to_list">已添加到列表</string>
     <string name="verse_ratings">评分</string>
-    <string name="verse_rate_this">为本作品评分</string>
-    <string name="verse_rating_average">%2$d 个 Verse 评分的平均分 %1$s</string>
     <string name="verse_rating_anilist">AniList 平均分 %s</string>
     <string name="verse_reaction_love">超爱</string>
     <string name="verse_reaction_like">喜欢</string>
@@ -935,37 +918,16 @@
     <string name="verse_sync_failed">同步失败，将重试</string>
     <string name="verse_generic_error">出了点问题，请重试。</string>
     <string name="communityStores.title">社区商店</string>
-    <string name="communityStores.settingsSubtitle">由你自行启用的可选第三方仓库</string>
-    <string name="communityStores.intro">Verse 仅预启用安全、合法的商店。下方社区商店为第三方仓库：在你点按“启用”之前不会添加任何内容，Verse 也不托管或背书其内容。</string>
     <string name="communityStores.sectionAnime">动画</string>
     <string name="communityStores.sectionManga">漫画、韩漫与国漫</string>
-    <string name="communityStores.enableAll">全部启用</string>
-    <string name="communityStores.enable">启用</string>
-    <string name="communityStores.enabled">已启用</string>
     <string name="communityStores.languages">语言：%1$s</string>
     <string name="communityStores.arabicVerified">包含阿拉伯语源</string>
     <string name="communityStores.origin">来源：%1$s</string>
     <string name="communityStores.fingerprint">签名密钥：%1$s</string>
-    <string name="communityStores.tierSafe">安全</string>
-    <string name="communityStores.tierMixed">混合</string>
-    <string name="communityStores.tierMixed18">混合 +18</string>
     <string name="communityStores.thirdPartyWarning">由你自行选择添加的第三方仓库。Verse 不托管或背书其内容。</string>
     <string name="communityStores.selfHostedNote">自托管：连接到你自己运行的服务器和媒体库，没有公开目录。</string>
     <string name="communityStores.upgradeNote">此商店使用新版商店格式，其扩展可直接安装并运行。</string>
     <string name="communityStores.openMangaRepos">打开漫画扩展商店</string>
-    <string name="communityStores.enableAllDialogTitle">启用全部社区商店？</string>
-    <string name="communityStores.enableAllDialogBodyAnime">下方所有动画社区商店将按你的选择作为第三方仓库添加。</string>
-    <string name="communityStores.enableAllDialogBodyManga">下方所有漫画社区商店将按你的选择作为第三方仓库添加。</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">除非你在浏览设置中打开 NSFW 源偏好，否则成人 (+18) 源将保持隐藏。</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse 不对第三方内容、可用性或安全性负责。你可随时移除任何商店。</string>
-    <string name="communityStores.enableAllConfirm">全部启用</string>
-    <string name="communityStores.summaryTitle">社区商店</string>
-    <string name="communityStores.summarySuccess">%1$s — 已启用</string>
-    <string name="communityStores.summaryFailed">%1$s — 无法添加</string>
-    <string name="communityStores.errorNetwork">无法添加：%1$s</string>
-    <string name="communityStores.errorInvalidUrl">无法添加：无法验证该仓库。</string>
-    <string name="communityStores.errorDuplicateFingerprint">无法添加：另一仓库已在使用此签名密钥。</string>
-    <string name="communityStores.errorNeedsUpgrade">无法添加：无法验证此商店。</string>
     <string name="communityStores.descGeneric">第三方扩展仓库。</string>
     <string name="communityStores.descYuzonoAnime">最大的动画目录，阿拉伯语源覆盖最强，并包含英语及全球源。</string>
     <string name="communityStores.descSecozzi">从你自己的 Jellyfin、Stremio 或 Torbox 媒体库观看。因其仅提供你自托管的媒体，默认启用。</string>
@@ -984,91 +946,39 @@
     <string name="verse_update_now">立即更新</string>
     <string name="verse_update_later">稍后</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">关于 Verse</string>
-    <string name="about_verse_disclaimer">Verse 是用于你自行添加的来源的阅读器和播放器。Verse 不托管、存储或分发任何媒体——你的书库，你的来源。</string>
     <string name="browse_clear_filters">清除筛选</string>
-    <string name="browse_empty_results_hint">没有符合筛选条件的内容。清除筛选，或在所有来源中搜索。</string>
-    <string name="browse_from_source">来自 %1$s</string>
     <string name="browse_genre_all">全部类型</string>
-    <string name="browse_listing_latest">最新</string>
     <string name="browse_listing_popular">热门</string>
-    <string name="browse_no_sources_message">Verse 从你添加的来源读取内容。添加第一个来源，开始浏览吧。</string>
-    <string name="browse_no_sources_title">尚无来源</string>
-    <string name="browse_results_count">%1$s 个结果</string>
-    <string name="browse_search_all_sources">搜索所有来源</string>
-    <string name="browse_source_error_title">无法加载此来源</string>
     <string name="ext_add_store_and_trust">添加商店并信任</string>
     <string name="ext_add_store_named_and_trust">添加 %1$s 并信任</string>
     <string name="ext_counts_available">%1$s 个可用</string>
     <string name="ext_counts_hidden_content">%1$s 个被内容筛选隐藏</string>
     <string name="ext_counts_hidden_language">%1$s 个被语言筛选隐藏</string>
     <string name="ext_no_stores_message">尚未添加任何扩展商店，因此没有可安装的内容。添加商店以查看扩展。</string>
-    <string name="home_because_section">因为你读过</string>
-    <string name="home_because_subtitle">基于你的书库，来自 AniList 元数据的推荐</string>
     <string name="home_because_title">因为你读过 %1$s</string>
-    <string name="home_browse_all">浏览所有来源</string>
     <string name="home_continue_title">继续</string>
-    <string name="home_customize">自定义主页</string>
     <string name="home_empty_add_sources">添加来源</string>
-    <string name="home_empty_browse">浏览</string>
-    <string name="home_empty_message">Verse 会在这里显示你的书库和来源。添加来源，开始阅读和观看吧。</string>
     <string name="home_empty_title">你的 Verse 是空的</string>
     <string name="home_hero_continue">继续</string>
     <string name="home_hero_details">详情</string>
-    <string name="home_hero_read">阅读</string>
-    <string name="home_new_chapters_subtitle">来自你的书库，过去 7 天</string>
     <string name="home_new_chapters_title">新章节和剧集</string>
     <string name="home_popular_on_source">%1$s 上热门</string>
-    <string name="home_popular_section">你的来源中的热门</string>
-    <string name="home_popular_source_note">实时来自你的来源 — Verse 不托管任何内容</string>
-    <string name="home_search_hint">搜索你的来源</string>
-    <string name="home_section_hidden">已隐藏</string>
-    <string name="home_section_hide">隐藏</string>
-    <string name="home_section_pin">置顶</string>
-    <string name="home_section_pinned">已置顶</string>
-    <string name="home_section_visible">显示中</string>
     <string name="home_see_all">查看全部</string>
-    <string name="home_setup_choose">选择商店</string>
-    <string name="home_setup_enable_anime">启用所有动画商店</string>
-    <string name="home_setup_enable_manga">启用所有漫画商店</string>
-    <string name="home_setup_message">Verse 不托管任何内容——它从你添加的来源读取和播放。启用社区商店来填满你的书架，或自行选择。</string>
-    <string name="home_setup_title">添加你的来源</string>
-    <string name="home_tier_chip">内容：%1$s</string>
-    <string name="home_tier_dialog_message">Verse 只显示与你的内容等级匹配的扩展。降低等级会立即生效；提高等级需要在浏览设置中确认。</string>
-    <string name="home_top_ten_title">今日 Top 10</string>
-    <string name="home_trending_source_note">趋势信息来自 AniList 元数据 — 点击在你的来源中查找</string>
     <string name="home_trending_title">当前趋势</string>
     <string name="label_home">主页</string>
-    <string name="library_category_empty">此类别中尚无内容。从浏览或主页添加作品吧。</string>
-    <string name="library_empty_browse_sources">添加来源</string>
-    <string name="library_empty_discover">发现</string>
-    <string name="library_empty_message">你从来源保存的作品将存放在这里——漫画、韩漫和动画在一起。</string>
-    <string name="library_empty_title">你的书库是空的</string>
     <string name="library_filter_all">全部</string>
-    <string name="library_progress_count">%1$s / %2$s</string>
-    <string name="library_remove_confirmation">要将所选作品从书库中移除吗？你的阅读历史会保留。</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">升序</string>
     <string name="sort_direction_descending">降序</string>
     <string name="sources_add_extensions">添加扩展</string>
     <string name="sources_anime_extensions">动画扩展</string>
-    <string name="sources_anime_stores">动画扩展商店</string>
-    <string name="sources_community_stores_subtitle">你自行启用的可选第三方商店</string>
     <string name="sources_disable_source">禁用来源</string>
-    <string name="sources_intro">Verse 不托管任何内容——这里的一切都来自你添加的来源。安装扩展，然后在浏览中阅读和观看。</string>
-    <string name="sources_manage_stores_subtitle">扩展安装来源的仓库</string>
     <string name="sources_manga_extensions">漫画和韩漫扩展</string>
-    <string name="sources_manga_stores">漫画扩展商店</string>
-    <string name="sources_more_subtitle">你的来源、扩展和商店</string>
-    <string name="sources_my_sources">我的来源</string>
     <string name="sources_none_installed">尚未安装来源。在下方添加扩展，其来源会立即出现在这里。</string>
     <string name="sources_open_source">打开来源</string>
     <string name="sources_search_hint">搜索你的来源</string>
-    <string name="sources_stores">商店</string>
-    <string name="sources_tier_subtitle">控制显示哪些扩展</string>
-    <string name="sources_title">来源和扩展</string>
-    <string name="sources_untrusted_count">%1$s 个未受信任</string>
     <string name="sources_updates_count">%1$s 个更新</string>
     <string name="store_fetch_failed_title">部分商店无法访问</string>
     <string name="store_match_banner_message">这些扩展由你尚未添加的商店签名。添加该商店后，它们就会受信任。</string>
@@ -1081,6 +991,577 @@
     <string name="updates_filter_yesterday">昨天</string>
     <string name="work_find_in_sources">在你的来源中查找</string>
     <string name="work_franchise_order">观看 / 阅读顺序</string>
-    <string name="work_metadata_source_note">详情和封面信息来自 AniList 元数据。Verse 不托管任何内容——阅读和观看在你的来源中进行。</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">无法加载主页。请检查您的连接并重试。</string>
+    <string name="verse_home_featured_page">精选 %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">发现</string>
+    <string name="verse_discover_trending">当前热门</string>
+    <string name="verse_discover_no_sources">添加一个来源，开始阅读和观看。</string>
+    <string name="verse_discover_no_results">没有符合筛选条件的内容。</string>
+    <string name="verse_discover_search_prompt">在你的来源中搜索动画、漫画和韩漫。</string>
+    <string name="verse_discover_no_match">没有 \"%1$s\" 的结果。</string>
+    <string name="verse_discover_search_no_sources">先添加来源，然后在此搜索。</string>
+    <string name="verse_discover_clear_search">清除搜索</string>
+    <string name="verse_discover_trending_error">热门内容暂时无法加载。</string>
+
+    
+    <string name="verse_work_about">简介</string>
+    <string name="verse_work_read_more">阅读更多</string>
+    <string name="verse_work_read_less">收起</string>
+    <string name="verse_work_no_description">暂无简介。</string>
+    <string name="verse_work_details">详情</string>
+    <string name="verse_work_more">更多</string>
+    <string name="verse_work_load_error">无法加载此作品的更多详情。</string>
+    <string name="verse_work_start_reading">开始阅读</string>
+    <string name="verse_work_continue_reading">继续 · 第%1$s章</string>
+    <string name="verse_work_read_from_start">从头阅读</string>
+    <string name="verse_work_start_watching">开始观看</string>
+    <string name="verse_work_continue_watching">继续 · 第%1$s集</string>
+    <string name="verse_work_continue_watching_plain">继续观看</string>
+    <string name="verse_work_watch_from_start">从头观看</string>
+    <string name="verse_work_tracking">追踪</string>
+    <string name="verse_work_copy_link">复制链接</string>
+    <string name="verse_work_source_settings">来源设置</string>
+    <string name="verse_work_sort_newest">最新优先</string>
+    <string name="verse_work_sort_oldest">最旧优先</string>
+    <string name="verse_work_no_chapters">暂无章节。</string>
+    <string name="verse_work_no_episodes">暂无剧集。</string>
+    <string name="verse_work_no_seasons">暂无季。</string>
+    <string name="verse_work_read_state">已读</string>
+    <string name="verse_work_watched_state">已看</string>
+    <string name="verse_work_next">下一个</string>
+    <string name="verse_work_downloaded">已下载</string>
+    <string name="verse_work_downloading">下载中</string>
+    <string name="verse_work_sign_in">登录</string>
+    <string name="verse_work_sign_in_prompt">登录后可为此作品评分并保存到你的列表。</string>
+    <string name="verse_work_your_rating">你的评分</string>
+    <string name="verse_work_your_reaction">你的反应</string>
+    <string name="verse_work_be_first">成为第一个为此作品评分的人。</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d个评分</string>
+    <string name="verse_work_average_rating">平均评分</string>
+    <string name="verse_work_find_hint">在你的来源中搜索此作品。</string>
+    <string name="verse_work_also_known_as">别名</string>
+    <string name="verse_work_format">格式</string>
+    <string name="verse_work_year">年份</string>
+    <string name="verse_work_next_update">下次更新</string>
+    <string name="verse_work_related_on_source">此来源中的相关作品</string>
+    <string name="verse_work_type">类型</string>
+    <string name="verse_work_source">来源</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">此列表中暂无内容。</string>
+    <string name="verse_library_category_main">主列表</string>
+    <string name="verse_library_clear_search">清除搜索</string>
+    <string name="verse_library_discover_titles">发现作品</string>
+    <string name="verse_library_done">完成</string>
+    <string name="verse_library_empty_sentence">你保存的作品将显示在这里。</string>
+    <string name="verse_library_more_options">更多选项</string>
+    <string name="verse_library_no_results_sentence">没有与你的搜索匹配的内容。</string>
+    <string name="verse_library_random_title">随机打开一部作品</string>
+    <string name="verse_library_remove">移除</string>
+    <string name="verse_library_search_hint">搜索你的书库</string>
+    <string name="verse_library_selected_count">已选 %1$s 项</string>
+    <string name="verse_profile_about_anilist_credit">作品详情和插图信息来自 AniList。</string>
+    <string name="verse_profile_account">账户</string>
+    <string name="verse_profile_following_empty">当你关注读者时，他们会显示在这里。</string>
+    <string name="verse_profile_following_title">你关注的人</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">你的数据</string>
+    <string name="verse_profile_group_your_app">你的应用</string>
+    <string name="verse_profile_no_followers_sentence">暂无关注者。</string>
+    <string name="verse_profile_no_following_sentence">你尚未关注任何人。</string>
+    <string name="verse_profile_no_lists_sentence">你暂无列表。</string>
+    <string name="verse_profile_replay_tour">重播导览</string>
+    <string name="verse_profile_retry">重试</string>
+    <string name="verse_profile_sign_in_sentence">登录以同步你的书库并关注读者。</string>
+    <string name="verse_profile_sources">来源</string>
+    <string name="verse_profile_stats_chapters">已读章节</string>
+    <string name="verse_profile_stats_episodes">已看剧集</string>
+    <string name="verse_profile_stats_titles">关注的作品</string>
+    <string name="verse_profile_updates">更新</string>
+    <string name="verse_profile_user_not_found_sentence">我们找不到这位读者。</string>
+    <string name="verse_profile_group_help">帮助与关于</string>
+    <string name="verse_profile_advanced">高级</string>
+    <string name="verse_profile_advanced_subtitle">阅读器、播放器等</string>
+    <string name="verse_profile_content_tier_message">隐藏 18+ 会隐藏 18+ 标题和成人来源。混合来源仍会显示。显示全部内容需要设备确认。</string>
+
+    
+    <string name="verse_first_run_title">选择你的语言</string>
+    <string name="verse_first_run_subtitle">你可以稍后在设置中更改。</string>
+    <string name="verse_first_run_continue">继续</string>
+    <string name="verse_tour_home">这是你的主页。新作品和热门作品会显示在这里。</string>
+    <string name="verse_tour_browse">在这里查找动漫、漫画和韩漫。</string>
+    <string name="verse_tour_library">你关注的所有内容都在这里。</string>
+    <string name="verse_tour_done_title">你已准备就绪！</string>
+    <string name="verse_tour_done">尽情使用 Verse。从下载你的来源开始。</string>
+    <string name="verse_tour_next">下一步</string>
+    <string name="verse_tour_skip">跳过导览</string>
+    <string name="verse_tour_finish">获取来源</string>
+    <string name="verse_download_all_sources">下载所有来源</string>
+    <string name="verse_download_all_subtitle">一键为你添加源。你也可以在下方自行选择。</string>
+    <string name="verse_downloading_sources">正在下载来源…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">完成。已安装 %1$d 个来源。</string>
+    <string name="verse_download_done_failures">已安装 %1$d 个，%2$d 个未能安装。请在下方重试。</string>
+    <string name="verse_source_install">安装</string>
+    <string name="verse_source_installing">正在安装…</string>
+    <string name="verse_source_installed">已安装</string>
+    <string name="verse_details">详情</string>
+    <string name="verse_hide_details">隐藏详情</string>
+    <string name="verse_stores_intro_short">选择一家商店以添加其来源。</string>
+    <string name="verse_store_short_yuzono">阿拉伯语、英语等语言的动漫</string>
+    <string name="verse_store_short_secozzi">你自己的 Jellyfin 或 Stremio 媒体库</string>
+    <string name="verse_store_short_salmanbappi">多种语言的动漫来源</string>
+    <string name="verse_store_short_project_nox">更多动漫来源</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Anime 的备份副本</string>
+    <string name="verse_store_short_keiyoushi">多种语言的漫画与韩漫</string>
+    <string name="verse_store_short_bilalmesk">阿拉伯语和英语的漫画和韩漫</string>
+    <string name="verse_store_short_kavita">你自己的 Kavita 服务器</string>
+    <string name="verse_store_short_mhrepo">多种语言的漫画来源</string>
+    <string name="verse_store_short_nyora">更多漫画来源</string>
+    <string name="verse_store_short_generic">适用于你的媒体库的来源</string>
+    <string name="verse_sources_all_installed">所有来源均已安装。</string>
+    <string name="verse_store_install_failed">无法安装。点按重试。</string>
+    <string name="verse_sources_title">来源</string>
+    <string name="verse_sources_preparing">正在准备…</string>
+    <string name="verse_sources_choose_extensions">选择扩展</string>
+    <string name="verse_sources_installed_count">已安装 %1$d/%2$d</string>
+    <string name="verse_sources_load_failed">无法加载来源。请检查网络连接后重试。</string>
+    <string name="verse_tour_start_reading">开始阅读</string>
+    <string name="verse_tour_step_progress">%1$d/%2$d</string>
+    <string name="verse_guide_title">入门</string>
+    <string name="verse_guide_subtitle">几个可选步骤。之后可以在设置中更改所有内容。</string>
+
+    
+    <string name="verse_home_empty_message">添加一个来源，你的故事就会显示在这里。</string>
+    <string name="verse_home_progress_chapters">第 %1$s / %2$s 章</string>
+    <string name="verse_home_progress_episodes">第 %1$s / %2$s 集</string>
+    <string name="verse_discover_sources">来源</string>
+    <string name="verse_discover_no_genre_in_source">%2$s 中还没有 %1$s 作品。</string>
+    <string name="verse_discover_section_empty">这里还什么都没有。</string>
+    <string name="verse_discover_nothing_loaded">现在什么都加载不了。</string>
+    <string name="verse_discover_offline_banner">什么都加载不了。请检查连接后重试。</string>
+    <string name="verse_discover_see_all_trending">查看全部热门</string>
+    <string name="verse_discover_show_less">收起</string>
+    <string name="verse_discover_more_sources">更多来源</string>
+    <string name="verse_discover_sources_off">你的来源已关闭。开启一个即可在此查看其作品。</string>
+    <string name="verse_discover_open_sources">打开来源</string>
+    <string name="verse_discover_source_load_error">%1$s 现在无法加载。</string>
+    <string name="verse_discover_search_unreachable">搜索无法连接你的来源。</string>
+    <string name="verse_discover_search_empty_sources">其他 %1$d 个来源中没有结果。</string>
+    <string name="verse_discover_found_in">在 %1$s 中找到 — 正在打开…</string>
+    <string name="verse_discover_popular_searches">热门搜索</string>
+    <string name="verse_discover_catalogue_error">此来源现在无法加载。</string>
+    <string name="verse_discover_catalogue_empty">这里还什么都没有。</string>
+    <string name="verse_discover_in_library">在书库中</string>
+    <string name="verse_discover_search_sources_off">你的来源已关闭。开启一个后在此搜索。</string>
+    <string name="verse_genre_action">动作</string>
+    <string name="verse_genre_adventure">冒险</string>
+    <string name="verse_genre_comedy">喜剧</string>
+    <string name="verse_genre_drama">剧情</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">奇幻</string>
+    <string name="verse_genre_horror">恐怖</string>
+    <string name="verse_genre_mahou_shoujo">魔法少女</string>
+    <string name="verse_genre_mecha">机甲</string>
+    <string name="verse_genre_music">音乐</string>
+    <string name="verse_genre_mystery">悬疑</string>
+    <string name="verse_genre_psychological">心理</string>
+    <string name="verse_genre_romance">爱情</string>
+    <string name="verse_genre_sci_fi">科幻</string>
+    <string name="verse_genre_slice_of_life">日常</string>
+    <string name="verse_genre_sports">运动</string>
+    <string name="verse_genre_supernatural">超自然</string>
+    <string name="verse_genre_thriller">惊悚</string>
+    <string name="verse_sources_hero_title">获取你的来源</string>
+    <string name="verse_download_all_subtitle_count">从 %2$d 个商店添加 %1$d 个来源。你也可以在下方自己挑选。</string>
+    <string name="verse_sources_adding_stores">正在添加商店… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">这里没有符合你内容设置的内容。</string>
+    <string name="verse_store_change_content_setting">更改内容设置</string>
+    <string name="verse_store_load_failed">无法加载此商店。</string>
+    <string name="verse_store_loading">正在加载来源…</string>
+    <string name="verse_store_set_up">设置</string>
+    <string name="verse_store_self_hosted_hint">从上方“你的源”打开以输入你的服务器地址。</string>
+    <string name="verse_stores_self_hosted_title">你自己的服务器</string>
+    <string name="verse_stores_self_hosted_intro">这些会连接到你自己运行的服务器。它们不属于「全部下载」。</string>
+    <string name="verse_store_backup_copy">备份副本</string>
+    <string name="verse_tier_safe">安全</string>
+    <string name="verse_tier_mixed">混合</string>
+    <string name="verse_tier_some_18plus">部分 18+</string>
+    <string name="verse_store_error_plain">无法访问此商店。请检查连接后重试。</string>
+    <string name="verse_store_error_detail">错误详情：%1$s</string>
+    <string name="verse_sources_no_search_results">没有来源与“%1$s”匹配。</string>
+    <string name="verse_sources_clear_search">清除搜索</string>
+    <string name="verse_sources_untrusted_plain">%1$d 个正在等待你的批准</string>
+
+    
+    <string name="verse_work_clear_filters">清除筛选</string>
+    <string name="verse_work_continue_reading_plain">继续阅读</string>
+    <string name="verse_work_continue_season">继续 · 第 %1$s 季</string>
+    <string name="verse_work_filtered_empty_chapters">您的筛选条件隐藏了所有章节。</string>
+    <string name="verse_work_filtered_empty_episodes">您的筛选条件隐藏了所有剧集。</string>
+    <string name="verse_work_filtered_empty_seasons">您的筛选条件隐藏了所有季。</string>
+    <string name="verse_work_find_other_sources">在其他来源中查找</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">轻小说</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">电影</string>
+    <string name="verse_work_format_music">音乐</string>
+    <string name="verse_work_format_novel">小说</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">短篇</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">特别篇</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV 短篇</string>
+    <string name="verse_work_list_failed">无法将此添加到列表，请重试。</string>
+    <string name="verse_work_list_visibility">谁可以看到此列表？</string>
+    <string name="verse_work_migrate_plain">迁移到其他来源</string>
+    <string name="verse_work_missing_items">此列表缺少 %1$d 个编号。</string>
+    <string name="verse_work_open_anilist">在 AniList 打开</string>
+    <string name="verse_work_open_season">打开第 %1$s 季</string>
+    <string name="verse_work_open_source_page">打开来源页面</string>
+    <string name="verse_work_rating_failed">无法保存您的评分，请重试。</string>
+    <string name="verse_work_ratings_count">%1$d 个评分</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">从书库移除</string>
+    <string name="verse_work_role_background">背景</string>
+    <string name="verse_work_role_main">主要</string>
+    <string name="verse_work_role_supporting">配角</string>
+    <string name="verse_work_select_hint">长按项目即可选择。</string>
+    <string name="verse_work_showing_of">正在显示 %2$d 个中的 %1$d 个</string>
+    <string name="verse_work_sort_alpha">按字母</string>
+    <string name="verse_work_sort_az">A 到 Z</string>
+    <string name="verse_work_sort_date">按日期</string>
+    <string name="verse_work_sort_number">按编号</string>
+    <string name="verse_work_sort_source">来源顺序</string>
+    <string name="verse_work_sort_za">Z 到 A</string>
+    <string name="verse_work_update_interval_plain">更新检查间隔</string>
+    <string name="verse_work_verse_average">Verse 平均分</string>
+    <string name="verse_work_view_cover">查看封面</string>
+    <string name="verse_work_you_are_here">您在这里</string>
+    <string name="verse_library_action_move">移动</string>
+    <string name="verse_library_action_read">已读</string>
+    <string name="verse_library_action_unread">未读</string>
+    <string name="verse_library_continue">继续</string>
+    <string name="verse_library_error_sentence">加载你的书库时出错。</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">从你的书库中移除%1$s部作品？你的阅读记录将保留。</string>
+    <string name="verse_library_remove_confirm_one">从你的书库中移除1部作品？你的阅读记录将保留。</string>
+    <string name="verse_library_retry">重试</string>
+    <string name="verse_library_select_titles">选择作品</string>
+    <string name="verse_library_show_all">显示全部</string>
+    <string name="verse_library_type_empty_sentence">暂无此类作品。</string>
+    <string name="verse_profile_advanced_title">高级设置</string>
+    <string name="verse_profile_back">返回</string>
+    <string name="verse_profile_backup_storage">备份与存储</string>
+    <string name="verse_profile_copy_debug">复制调试信息</string>
+    <string name="verse_profile_creating_list">正在创建列表…</string>
+    <string name="verse_profile_deleting_account">正在删除账户…</string>
+    <string name="verse_profile_downloads_subtitle">已保存的章节和剧集</string>
+    <string name="verse_profile_follow_failed">无法更新关注。请重试。</string>
+    <string name="verse_profile_go_to_sign_in">前往登录</string>
+    <string name="verse_profile_list_empty_sentence">该列表为空。</string>
+    <string name="verse_profile_list_error_sentence">加载该列表时出错。</string>
+    <string name="verse_profile_load_error_sentence">加载该读者时出错。</string>
+    <string name="verse_profile_not_synced_yet">尚未同步</string>
+    <string name="verse_profile_open_profile">打开个人资料</string>
+    <string name="verse_profile_open_reader">按用户名打开读者</string>
+    <string name="verse_profile_saving">正在保存…</string>
+    <string name="verse_profile_sign_out_confirm">退出Verse？此设备上的书库将保留。</string>
+    <string name="verse_profile_signing_in">正在登录…</string>
+    <string name="verse_profile_unnamed_reader">Verse读者</string>
+    <string name="verse_profile_uploading_avatar">正在上传照片…</string>
+
+    
+    <string name="verse_tier_lock_needed">请先设置设备屏幕锁，再提高内容等级。</string>
+
+    
+    <string name="verse_home_hero_view">查看</string>
+    <string name="verse_home_top_ten_trending">热门前10</string>
+    <string name="verse_home_search_hint">搜索故事</string>
+    <string name="verse_home_offline_note">您已离线。正在显示您的书库。</string>
+
+    
+    <string name="verse_discover_filters">筛选</string>
+    <string name="verse_discover_more_genres">更多类型</string>
+    <string name="verse_discover_genres">类型</string>
+    <string name="verse_discover_website">网站</string>
+    <string name="verse_discover_languages">语言</string>
+    <string name="verse_discover_search_partial">无法连接部分来源。正在显示已响应的来源。</string>
+    <string name="verse_discover_search_partial_empty">无法连接部分来源，其余来源未找到 \"%1$s\" 的结果。</string>
+
+    
+    <string name="verse_your_sources">你的源</string>
+    <string name="verse_sources_see_stores">查看下方商店</string>
+    <string name="verse_sources_setup_needed">你的内容设置隐藏了所有源。更改设置即可获取源。</string>
+    <string name="verse_download_stopped">已停止。已安装 %1$d 个源。</string>
+    <string name="verse_source_queued">排队中</string>
+    <string name="verse_source_hidden_by_tier">已安装 — 被你的内容设置隐藏</string>
+    <string name="verse_language_no_match">没有语言与“%1$s”匹配。</string>
+    <string name="verse_tour_sources_hint">此按钮可获取你的源。导览结束后点按它 — 或在下方自行选择。</string>
+    <string name="verse_store_search_hint">搜索扩展</string>
+    <string name="verse_store_no_extension_match">没有扩展与“%1$s”匹配。</string>
+
+    
+    <string name="verse_theme_sentence">选择 Verse 的外观，立即生效。</string>
+    <string name="verse_theme_system_subtitle">跟随手机</string>
+    <string name="verse_theme_light_subtitle">浅色背景</string>
+    <string name="verse_theme_dark_subtitle">深藏青色背景</string>
+    <string name="verse_downloads_used">被下载占用</string>
+    <string name="verse_downloads_see_titles">查看已下载作品</string>
+    <string name="verse_downloads_wifi_only">仅通过 Wi-Fi 下载</string>
+    <string name="verse_downloads_wifi_only_subtitle">节省移动数据</string>
+    <string name="verse_downloads_location">下载位置</string>
+    <string name="verse_downloads_delete_all">删除所有下载</string>
+    <string name="verse_downloads_delete_all_subtitle">释放此手机的空间</string>
+    <string name="verse_downloads_delete_confirm">所有已下载章节和剧集将被删除。您的书库保留。</string>
+    <string name="verse_downloads_deleted">下载已删除</string>
+    <string name="verse_downloads_delete_failed">无法删除下载。请重试。</string>
+    <string name="verse_downloads_deleting">正在删除下载…</string>
+    <string name="verse_copied">已复制</string>
+    <string name="verse_language_search_hint">搜索语言</string>
+    <string name="verse_language_clear_search">清除搜索</string>
+    <string name="verse_language_no_results">没有语言与您的搜索匹配。</string>
+    <string name="verse_library_filter">筛选</string>
+    <string name="verse_library_select">选择</string>
+    <string name="verse_library_selected_hidden">%1$s 个已选被筛选隐藏</string>
+    <string name="verse_library_undo">撤销</string>
+    <string name="verse_library_action_failed">操作失败。请重试。</string>
+    <string name="verse_library_category_gone">此列表已不可用。</string>
+    <string name="verse_library_identifying">正在识别…</string>
+    <string name="verse_library_identify_failed">有些作品无法识别。</string>
+    <string name="verse_library_lists_title">列表</string>
+    <string name="verse_library_lists_showing">正在显示 %2$s 个列表中的 %1$s 个</string>
+    <string name="verse_library_list_hidden">已隐藏</string>
+    <string name="verse_library_list_show">显示</string>
+    <string name="verse_library_new_list_hint">新列表名称</string>
+    <string name="verse_library_create_list">创建</string>
+    <string name="verse_library_unread_count">%1$s 未读</string>
+    <string name="verse_list_add_titles">添加作品</string>
+    <string name="verse_list_add_failed">无法添加该作品。请重试。</string>
+    <string name="verse_list_not_found">此列表已不可用。</string>
+    <string name="verse_list_no_candidates">您保存到书库的作品将显示在这里。</string>
+    <string name="verse_list_already_added">已在此列表中</string>
+    <string name="verse_profile_last_synced">上次同步 %1$s</string>
+    <string name="verse_username_label">用户名</string>
+    <string name="verse_advanced_appearance_subtitle">所有颜色主题和显示选项</string>
+    <string name="verse_advanced_downloads_subtitle">速度、格式和自动下载</string>
+    <string name="verse_advanced_library_subtitle">排序、分类和更新</string>
+    <string name="verse_advanced_reader_subtitle">页面、方向和阅读舒适度</string>
+    <string name="verse_advanced_player_subtitle">播放、字幕和手势</string>
+    <string name="verse_advanced_tracking_subtitle">连接追踪服务</string>
+    <string name="verse_advanced_browse_subtitle">来源和扩展行为</string>
+    <string name="verse_advanced_security_subtitle">锁定应用并保护访问</string>
+    <string name="verse_advanced_advanced_subtitle">专家技术选项</string>
+
+    
+    <string name="verse_work_airing_in">%1$s后播出</string>
+    <string name="verse_work_chapter_fallback">章</string>
+    <string name="verse_work_delete_chapters_count">删除 %1$d 章？</string>
+    <string name="verse_work_delete_episodes_count">删除 %1$d 集？</string>
+    <string name="verse_work_episode_fallback">集</string>
+    <string name="verse_work_filter_any">全部</string>
+    <string name="verse_work_filter_exclude">排除</string>
+    <string name="verse_work_filter_include">包含</string>
+    <string name="verse_work_no_extra_info">此作品没有更多信息。</string>
+    <string name="verse_work_ratings_unavailable">此作品的评分不可用。</string>
+    <string name="verse_work_scanlator_hidden">已隐藏</string>
+    <string name="verse_work_scanlator_hidden_chapters">您的 scanlator 筛选器隐藏了所有章节。</string>
+    <string name="verse_work_scanlator_shown">已显示</string>
+    <string name="verse_work_selected_count">已选 %1$d 项</string>
+    <string name="verse_work_show_badges">显示徽章</string>
+    <string name="verse_work_show_titles">显示标题</string>
+    <string name="verse_work_tap_again_remove">再次点按您的评分即可删除。</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 个来源已被您的内容设置隐藏</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d 个来源已被您的内容设置隐藏</string>
+
+    
+    <string name="verse_work_scanlator_show_all">显示全部</string>
+    <string name="verse_work_scanlator_hide_all">隐藏全部</string>
+
+    
+    <string name="verse_genre_dementia">痴呆</string>
+    <string name="verse_genre_demons">恶魔</string>
+    <string name="verse_genre_game">游戏</string>
+    <string name="verse_genre_harem">后宫</string>
+    <string name="verse_genre_historical">历史</string>
+    <string name="verse_genre_isekai">异世界</string>
+    <string name="verse_genre_josei">女性</string>
+    <string name="verse_genre_magic">魔法</string>
+    <string name="verse_genre_martial_arts">武术</string>
+    <string name="verse_genre_military">军事</string>
+    <string name="verse_genre_parody">恶搞</string>
+    <string name="verse_genre_police">警察</string>
+    <string name="verse_genre_samurai">武士</string>
+    <string name="verse_genre_school_life">校园</string>
+    <string name="verse_genre_seinen">青年</string>
+    <string name="verse_genre_shoujo">少女</string>
+    <string name="verse_genre_shounen">少年</string>
+    <string name="verse_genre_space">太空</string>
+    <string name="verse_genre_super_power">超能力</string>
+    <string name="verse_genre_vampire">吸血鬼</string>
+    <string name="verse_search_genre_by_name">按名称搜索</string>
+    <string name="verse_search_genre_chip">类型：%1$s</string>
+
+    
+    <string name="verse_backup_sentence">保存您的书库和设置的副本，或恢复一个副本。</string>
+    <string name="verse_backup_now">立即备份</string>
+    <string name="verse_backup_started">备份已开始</string>
+    <string name="verse_backup_last">上次备份：%1$s</string>
+    <string name="verse_backup_never">此手机上还没有备份。</string>
+    <string name="verse_advanced_data_subtitle">备份计划、缓存和书库导出</string>
+    <string name="verse_downloads_delete_partial">有些下载无法删除。%1$s 仍在您的手机上。</string>
+    <string name="verse_downloads_location_app_folder">Verse 应用文件夹</string>
+    <string name="verse_library_identify_failed_soft">无法识别 — 点击重试</string>
+    <string name="verse_profile_sign_in_unavailable">此版本尚不支持登录。其他所有功能无需帐户即可使用。</string>
+    <string name="verse_theme_colors_on">Verse 颜色已开启</string>
+    <string name="verse_theme_colors_off">其他颜色已开启。选择浅色、深色或系统以使用 Verse 颜色。</string>
+    <string name="verse_list_candidates_loading">正在加载您的标题…</string>
+    <string name="verse_list_candidates_failed">无法加载您的标题。</string>
+
+    
+    <string name="verse_sources_all_off">您的来源已关闭。您可以在 Extensions 中重新开启它们。</string>
+    <string name="verse_sources_manage_extensions">管理 Extensions</string>
+
+    
+    <string name="verse_manual_match_action">查找此标题</string>
+    <string name="verse_manual_match_explain">我们无法自动匹配此标题。请选择正确的：</string>
+    <string name="verse_manual_match_none">以上都不是</string>
+    <string name="verse_manual_match_no_results">我们没有找到与此标题相关的内容。</string>
+    <string name="verse_manual_match_failed">无法加载匹配结果。请检查您的连接后重试。</string>
+    <string name="verse_manual_match_searching">正在搜索…</string>
+    <string name="verse_work_scanlators_title">汉化组</string>
+
+    
+    <string name="verse_manual_match_search_hint">用英语或罗马字输入标题</string>
+    <string name="verse_manual_match_search_action">搜索</string>
+
+    
+    <string name="verse_restore_sentence">这将从您选择的备份文件中恢复您的书库、列表和设置。此手机上现有的内容将被文件中的内容替换。</string>
+    <string name="verse_restore_chosen_file">您选择的文件：%1$s</string>
+    <string name="verse_restore_unnamed_file">备份文件</string>
+    <string name="verse_restore_checking">正在检查此文件…</string>
+    <string name="verse_restore_working">正在恢复您的备份…这可能需要一些时间。您可以离开此屏幕——完成后 Verse 会通知您。</string>
+    <string name="verse_restore_done">您的书库已恢复。设置与文件一致，但您的内容设置除外——恢复永远不会提高它。</string>
+    <string name="verse_restore_failed">恢复未完成。请检查您的书库，然后重试——或选择其他备份文件。</string>
+    <string name="verse_restore_invalid_file">无法将此文件作为 Verse 备份读取。请选择由 Verse 创建的备份文件，然后重试。</string>
+    <string name="verse_restore_missing_note">此备份中的某些内容需要此手机上尚未准备好的来源或账户。您仍然可以恢复；在您添加它们之前，那些部分可能无法打开。</string>
+    <string name="verse_restore_pick_other">选择其他文件</string>
+    <string name="verse_downloads_location_loading">正在检查…</string>
+    <string name="verse_library_list_will_show">点按“完成”后将显示</string>
+    <string name="verse_library_list_keep_hidden">保持隐藏</string>
+    <string name="verse_library_removed_count">已从您的书库中移除 %1$d 个标题</string>
+
+    
+    <string name="verse_genre_yaoi">耽美</string>
+    <string name="verse_genre_yuri">百合</string>
+    <string name="verse_genre_shounen_ai">少年爱</string>
+    <string name="verse_genre_shoujo_ai">少女爱</string>
+    <string name="verse_search_clear_genre">清除类型</string>
+    <string name="verse_discover_sources_tier_hidden">您的内容设置正在隐藏您的来源。更改设置即可在此处查看它们。</string>
+    <string name="verse_discover_change_content_setting">更改内容设置</string>
+    <string name="verse_discover_sources_language_hidden">您的语言设置正在隐藏您的来源。在来源中启用一种语言即可在此处查看它们。</string>
+
+    
+    <string name="verse_restore_waiting">另一个恢复正在先完成。您的恢复会自动开始。您可以离开此屏幕 — Verse 会为您开始。</string>
+    <string name="verse_restore_background">仍在后台恢复。您可以离开——完成后您的书库将更新。</string>
+    <string name="verse_library_selected_list_a11y">已选择 %1$s 列表。点按以显示您的主列表。</string>
+    <string name="verse_library_titles_in_list">此列表中有 %1$s 个标题</string>
+    <string name="verse_library_titles_in_list_one">此列表中有 1 个标题</string>
+    <string name="verse_library_titles_all_lists">所有列表中共有 %1$s 个标题</string>
+    <string name="verse_library_titles_all_lists_one">所有列表中共有 1 个标题</string>
+
+    
+    <string name="verse_home_badge_unread">您可见来源中未读的章节和剧集：%1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">正在保存…</string>
+    <string name="verse_manual_match_confirm_failed">无法保存此匹配。请检查您的连接后重试。</string>
+
+    
+    <string name="verse_download_nothing_new">没有新的内容可下载。</string>
+    <string name="verse_sources_extensions_off">您已安装的来源已关闭。请在 Extensions 中重新开启它们。</string>
+    <string name="verse_sources_only_local">目前只有您的本地文件。</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">您的内容设置正在隐藏此来源。更改设置即可在此处查看其标题。</string>
+    <string name="verse_discover_trending_tier_hidden">您的内容设置正在隐藏热门标题。更改设置即可在此处查看。</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">完成。已安装 %1$d 个来源。 %2$d 因您的内容设置而跳过.</string>
+    <string name="verse_download_done_skipped_failures">%2$d 因您的内容设置而跳过. 已安装 %1$d 个，%3$d 个未能安装。请在下方重试。</string>
+    <string name="verse_download_stopped_skipped">已停止。已安装 %1$d 个源。 %2$d 因您的内容设置而跳过.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">目前没有热门的%1$s作品。</string>
+    <string name="verse_search_locals_only_tier_hidden">目前只能搜索你的本地文件。你的其他来源已被你的内容设置隐藏。</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">你的内容设置正在隐藏此作品。更改设置即可在此处查看更多相关内容。</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">恢复在完成之前已被取消。</string>
+    <string name="verse_restore_foreign_running">已有恢复正在进行。完成后，您可以恢复此文件。</string>
+    <string name="verse_library_tier_hidden_count">%1$d 个标题被您的内容设置隐藏</string>
+    <string name="verse_library_tier_hidden_one">1 个标题被您的内容设置隐藏</string>
+    <string name="verse_library_list_hidden_search">此列表中没有匹配项。您的匹配项在其他列表中。</string>
+    <string name="verse_library_list_hidden_filter">您的类型筛选器正在隐藏此列表。</string>
+    <string name="verse_library_search_type_hidden">您的类型筛选器正在隐藏您的匹配项。</string>
+    <string name="verse_library_see_your_titles">查看您的标题</string>
+    <string name="verse_tier_auth_failed">未成功。您的内容设置未更改。</string>
+    <string name="verse_profile_avatar_too_large">这张图片太大了。请选择一张较小的。</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">%1$s 的更多选项</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">您显示的列表中没有匹配项。您的匹配项在隐藏的列表中。</string>
+    <string name="verse_library_type_hidden_lists">您显示的列表中没有此类型的标题。您的标题在隐藏的列表中。</string>
+    <string name="verse_library_titles_hidden_lists">您的标题在隐藏的列表中。</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">已隐藏的标题</string>
+    <string name="verse_list_add_check_failed">现在无法检查此标题。 请稍后再试。</string>
+    <string name="verse_downloads_delete_still_working">仍在删除下载内容。这可能需要一些时间。</string>
+    <string name="verse_downloads_deleting_hide">隐藏</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">本地文件中没有 \"%1$s\" 的结果。添加源以搜索更多内容。</string>
+    <string name="verse_work_tier_unchecked">此标题尚无法核查，因此暂时保持隐藏。请重试，或更改您的内容设置以查看它。</string>
+    <string name="verse_list_add_hidden_by_tier">该标题已被您的内容设置隐藏，因此未添加。</string>
+    <string name="verse_download_run_error">出了点问题，下载提前停止了。已安装 %1$d 个来源。请在下方重试。</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">目前只能搜索你的本地文件。你的来源已关闭。</string>
+    <string name="verse_search_locals_only_language_hidden">目前只能搜索你的本地文件。您的语言设置正在隐藏您的来源。</string>
+    <string name="verse_work_tier_checking">正在核查此标题…</string>
+    <string name="verse_work_tier_unchecked_no_match">此标题尚无法核查，因此暂时保持隐藏。找到正确的标题进行核查，或更改您的内容设置以查看它。</string>
+    <string name="verse_profile_list_more_title_one">还有 1 个标题</string>
+    <string name="verse_profile_list_more_titles">还有 %1$d 个标题</string>
+    <string name="verse_language_results_count">语言：%1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">您的内容设置无法恢复，因此保持原样。其他所有内容都已恢复。</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">正在检查 1 个标题…</string>
+    <string name="verse_profile_list_checking_count">正在检查 %1$d 个标题…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">无法加载评分。请检查网络连接后重试。</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">在 %1$s 中找到 — 从下面的结果中打开它</string>
 </resources>
