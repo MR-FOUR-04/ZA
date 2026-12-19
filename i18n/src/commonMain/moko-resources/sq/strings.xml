@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Emri</string>
     <string name="label_more">Më tepër</string>
@@ -700,21 +700,15 @@
     <string name="pref_relative_format">Koha relative</string>
     <string name="pref_relative_format_summary">\"%1$s\" në vend të \"%2$s\"</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Shfaq burimet anime NSFW</string>
-    <string name="pref_manga_content_tier">Niveli i përmbajtjes së mangës</string>
-    <string name="pref_manga_content_tier_safe_only">Vetëm e sigurt</string>
-    <string name="pref_manga_content_tier_safe_mixed">E sigurt + e përzier</string>
+    
+    <string name="pref_manga_content_tier">Niveli i përmbajtjes</string>
+    <string name="pref_manga_content_tier_safe_only">Fshih 18+</string>
     <string name="pref_manga_content_tier_all">Gjithçka, përfshirë NSFW (18+)</string>
     <string name="unified_search_title">Kërkim i unifikuar</string>
     <string name="unified_search_hint">Kërko në të gjitha burimet e tua…</string>
     <string name="unified_search_tab_all">Të gjitha</string>
-    <string name="unified_search_tab_arabic">Burime arabe</string>
-    <string name="unified_search_tab_english">Burime angleze</string>
     <string name="unified_search_show_more">Shfaq më shumë</string>
     <string name="unified_search_exact_match">Përputhje e saktë</string>
-    <string name="unified_search_source_error">Ky burim nuk mundi të kërkohej</string>
-    <string name="unified_search_no_sources">Ende nuk ka burime të instaluara</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -735,10 +729,7 @@
     <string name="work_relation_summary">Përmbledhje</string>
     <string name="work_relation_other">Të lidhura</string>
     <string name="verse_profile">Profili</string>
-    <string name="verse_profile_signed_out_title">Profili yt Verse</string>
-    <string name="verse_profile_signed_out_summary">Hyr për të sinkronizuar librarinë dhe progresin e leximit midis pajisjeve, për të vlerësuar vepra, për të krijuar lista publike dhe për të ndjekur lexues të tjerë. Aplikacioni mbetet plotësisht i përdorshëm edhe pa llogari.</string>
     <string name="verse_sign_in_google">Hyr me Google</string>
-    <string name="verse_sign_in_coming_soon">Hyrja vjen së shpejti</string>
     <string name="verse_sign_out">Dil</string>
     <string name="verse_delete_account">Fshi llogarinë</string>
     <string name="verse_delete_account_confirm">Të fshihet llogaria jote Verse dhe të gjitha të dhënat e sinkronizuara? Kjo nuk mund të zhbëhet. Libraria lokale në këtë pajisje mbetet e paprekur.</string>
@@ -751,16 +742,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Redakto profilin</string>
     <string name="verse_change_avatar">Ndrysho avatarin</string>
-    <string name="verse_privacy_note">Sinkronizimi ruan hyrjet e librarisë dhe progresin e leximit dhe shikimit, vlerësimet dhe listat e tua, si dhe profilin tënd. Ndërsa je i dalë, asgjë nuk ngarkohet. Fshirja e llogarisë i heq të gjitha këto nga serveri.</string>
-    <string name="verse_stats_works">Vepra</string>
-    <string name="verse_stats_completed">Të përfunduara</string>
     <string name="verse_followers">Ndjekës</string>
     <string name="verse_following">Të ndjekur</string>
     <string name="verse_follow">Ndiq</string>
     <string name="verse_unfollow">Mos ndiq më</string>
-    <string name="verse_find_people">Gjej njerëz</string>
-    <string name="verse_username_search_hint">Kërko sipas emrit të përdoruesit</string>
-    <string name="verse_user_not_found">Përdoruesi nuk u gjet</string>
     <string name="verse_my_lists">Listat e mia</string>
     <string name="verse_no_lists_yet">Ende nuk ka lista</string>
     <string name="verse_create_list">Krijo listë</string>
@@ -770,8 +755,6 @@
     <string name="verse_add_to_list">Shto në listë</string>
     <string name="verse_added_to_list">U shtua në listë</string>
     <string name="verse_ratings">Vlerësime</string>
-    <string name="verse_rate_this">Vlerëso këtë vepër</string>
-    <string name="verse_rating_average">%1$s mesatarisht nga %2$d vlerësime Verse</string>
     <string name="verse_rating_anilist">Mesatarja AniList: %s</string>
     <string name="verse_reaction_love">E dua</string>
     <string name="verse_reaction_like">Më pëlqen</string>
@@ -785,37 +768,16 @@
     <string name="verse_sync_failed">Sinkronizimi dështoi, do të riprovohet</string>
     <string name="verse_generic_error">Diçka shkoi keq. Provo përsëri.</string>
     <string name="communityStores.title">Dyqanet e komunitetit</string>
-    <string name="communityStores.settingsSubtitle">Depo opsionale të palëve të treta që i aktivizon vetë</string>
-    <string name="communityStores.intro">Verse vjen vetëm me dyqane të sigurta dhe ligjore të aktivizuara. Dyqanet e komunitetit më poshtë janë depo të palëve të treta: asgjë nuk shtohet derisa të prekësh „Aktivizo“ dhe Verse nuk pret dhe nuk miraton përmbajtjen e tyre.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa dhe manhua</string>
-    <string name="communityStores.enableAll">Aktivizo të gjitha</string>
-    <string name="communityStores.enable">Aktivizo</string>
-    <string name="communityStores.enabled">Aktivizuar</string>
     <string name="communityStores.languages">Gjuhët: %1$s</string>
     <string name="communityStores.arabicVerified">Përfshin burime arabe</string>
     <string name="communityStores.origin">Origjina: %1$s</string>
     <string name="communityStores.fingerprint">Çelësi i nënshkrimit: %1$s</string>
-    <string name="communityStores.tierSafe">E sigurt</string>
-    <string name="communityStores.tierMixed">E përzier</string>
-    <string name="communityStores.tierMixed18">E përzier +18</string>
     <string name="communityStores.thirdPartyWarning">Depo e palës së tretë, e shtuar sipas zgjedhjes sate. Verse nuk pret dhe nuk miraton përmbajtjen e saj.</string>
     <string name="communityStores.selfHostedNote">Vetëpritur: lidhet me një server dhe librari që i operon vetë. Nuk ka katalog publik.</string>
     <string name="communityStores.upgradeNote">Ky dyqan përdor formatin modern të dyqaneve. Zgjerimet e tij instalohen dhe ekzekutohen drejtpërdrejt.</string>
     <string name="communityStores.openMangaRepos">Hap dyqanet e zgjerimeve të mangës</string>
-    <string name="communityStores.enableAllDialogTitle">Të aktivizohen të gjitha dyqanet e komunitetit?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Kjo shton të gjitha dyqanet e komunitetit anime më poshtë si depo të palëve të treta, sipas zgjedhjes sate.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Kjo shton të gjitha dyqanet e komunitetit manga më poshtë si depo të palëve të treta, sipas zgjedhjes sate.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Burimet për të rritur (+18) mbeten të fshehura derisa të aktivizosh opsionin e burimeve NSFW në cilësimet e shfletimit.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse nuk është përgjegjës për përmbajtjen, disponueshmërinë ose sigurinë e palëve të treta. Mund të heqësh çdo dyqan në çdo kohë.</string>
-    <string name="communityStores.enableAllConfirm">Aktivizo të gjitha</string>
-    <string name="communityStores.summaryTitle">Dyqanet e komunitetit</string>
-    <string name="communityStores.summarySuccess">%1$s — u aktivizua</string>
-    <string name="communityStores.summaryFailed">%1$s — nuk mundi të shtohej</string>
-    <string name="communityStores.errorNetwork">Nuk mundi të shtohej: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Nuk mundi të shtohej: depoja nuk mundi të verifikohej.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Nuk mundi të shtohej: një depo tjetër tashmë përdor këtë çelës nënshkrimi.</string>
-    <string name="communityStores.errorNeedsUpgrade">Nuk mundi të shtohej: ky dyqan nuk mundi të verifikohej.</string>
     <string name="communityStores.descGeneric">Depo zgjerimesh e palës së tretë.</string>
     <string name="communityStores.descYuzonoAnime">Katalogu më i madh anime, me mbulimin më të mirë të burimeve arabe, plus burime angleze dhe globale.</string>
     <string name="communityStores.descSecozzi">Shiko nga libraria jote Jellyfin, Stremio ose Torbox. Aktivizuar si parazgjedhje sepse shërben vetëm media që i pret vetë.</string>
@@ -834,91 +796,39 @@
     <string name="verse_update_now">Përditëso tani</string>
     <string name="verse_update_later">Më vonë</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Rreth Verse</string>
-    <string name="about_verse_disclaimer">Verse është një lexues dhe luajtës për burimet që shton vetë. Verse nuk pret, nuk ruan dhe nuk shpërndan asnjë media — biblioteka jote, burimet e tua.</string>
     <string name="browse_clear_filters">Pastro filtrat</string>
-    <string name="browse_empty_results_hint">Asgjë këtu nuk përputhet me filtrat e tu. Pastroji, ose kërko në të gjitha burimet e tua.</string>
-    <string name="browse_from_source">nga %1$s</string>
     <string name="browse_genre_all">Të gjitha zhanret</string>
-    <string name="browse_listing_latest">Më të fundit</string>
     <string name="browse_listing_popular">Popullore</string>
-    <string name="browse_no_sources_message">Verse lexon nga burimet që shton. Shto burimin tënd të parë për të filluar shfletimin.</string>
-    <string name="browse_no_sources_title">Ende asnjë burim</string>
-    <string name="browse_results_count">%1$s rezultate</string>
-    <string name="browse_search_all_sources">Kërko në të gjitha burimet</string>
-    <string name="browse_source_error_title">Ky burim nuk mundi të ngarkohej</string>
     <string name="ext_add_store_and_trust">Shto dyqanin dhe beso</string>
     <string name="ext_add_store_named_and_trust">Shto %1$s dhe beso</string>
     <string name="ext_counts_available">%1$s të disponueshme</string>
     <string name="ext_counts_hidden_content">%1$s të fshehura nga filtri i përmbajtjes</string>
     <string name="ext_counts_hidden_language">%1$s të fshehura sipas gjuhës</string>
     <string name="ext_no_stores_message">Ende nuk është shtuar asnjë dyqan zgjerimesh, kështu që nuk ka asgjë për të instaluar. Shto një dyqan për të parë zgjerime.</string>
-    <string name="home_because_section">Sepse lexove</string>
-    <string name="home_because_subtitle">Rekomandime nga metadatat e AniList, bazuar në bibliotekën tënde</string>
     <string name="home_because_title">Sepse lexove %1$s</string>
-    <string name="home_browse_all">Shfleto të gjitha burimet e tua</string>
     <string name="home_continue_title">Vazhdo</string>
-    <string name="home_customize">Personalizo Kryefaqen</string>
     <string name="home_empty_add_sources">Shto burime</string>
-    <string name="home_empty_browse">Shfleto</string>
-    <string name="home_empty_message">Verse tregon bibliotekën dhe burimet e tua këtu. Shto burime për të filluar leximin dhe shikimin.</string>
     <string name="home_empty_title">Verse-i yt është bosh</string>
     <string name="home_hero_continue">Vazhdo</string>
     <string name="home_hero_details">Detajet</string>
-    <string name="home_hero_read">Lexo</string>
-    <string name="home_new_chapters_subtitle">Nga biblioteka jote, në 7 ditët e fundit</string>
     <string name="home_new_chapters_title">Kapituj dhe episode të reja</string>
     <string name="home_popular_on_source">Popullore në %1$s</string>
-    <string name="home_popular_section">Popullore në burimet e tua</string>
-    <string name="home_popular_source_note">Drejtpërdrejt nga burimi yt — Verse nuk pret asgjë</string>
-    <string name="home_search_hint">Kërko në burimet e tua</string>
-    <string name="home_section_hidden">E fshehur</string>
-    <string name="home_section_hide">Fshih</string>
-    <string name="home_section_pin">Ngjit në krye</string>
-    <string name="home_section_pinned">E ngjitur</string>
-    <string name="home_section_visible">E dukshme</string>
     <string name="home_see_all">Shiko të gjitha</string>
-    <string name="home_setup_choose">Zgjidh dyqane</string>
-    <string name="home_setup_enable_anime">Aktivizo të gjitha dyqanet e anime</string>
-    <string name="home_setup_enable_manga">Aktivizo të gjitha dyqanet e manga</string>
-    <string name="home_setup_message">Verse nuk pret asgjë — lexon dhe luan nga burimet që shton. Aktivizo dyqanet e komunitetit për të mbushur raftet e tua, ose zgjidh të tuat.</string>
-    <string name="home_setup_title">Shto burimet e tua</string>
-    <string name="home_tier_chip">Përmbajtja: %1$s</string>
-    <string name="home_tier_dialog_message">Verse tregon vetëm zgjerimet që përputhen me nivelin tënd të përmbajtjes. Ulja e tij zbatohet menjëherë; ngritja e tij kërkon konfirmim në cilësimet e Shfletimit.</string>
-    <string name="home_top_ten_title">Top 10 sot</string>
-    <string name="home_trending_source_note">Informacion trendesh nga metadatat e AniList — prek për ta gjetur në burimet e tua</string>
     <string name="home_trending_title">Në trend tani</string>
     <string name="label_home">Kryefaqja</string>
-    <string name="library_category_empty">Ende asgjë në këtë kategori. Shto tituj nga Shfletimi ose Kryefaqja.</string>
-    <string name="library_empty_browse_sources">Shto burime</string>
-    <string name="library_empty_discover">Zbulo</string>
-    <string name="library_empty_message">Titujt që ruan nga burimet e tua do të jetojnë këtu — manga, manhwa dhe anime së bashku.</string>
-    <string name="library_empty_title">Biblioteka jote është bosh</string>
     <string name="library_filter_all">Të gjitha</string>
-    <string name="library_progress_count">%1$s nga %2$s</string>
-    <string name="library_remove_confirmation">Të hiqen titujt e zgjedhur nga biblioteka jote? Historia jote e leximit mbetet.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Rritës</string>
     <string name="sort_direction_descending">Zbritës</string>
     <string name="sources_add_extensions">Shto zgjerime</string>
     <string name="sources_anime_extensions">Zgjerime anime</string>
-    <string name="sources_anime_stores">Dyqane zgjerimesh anime</string>
-    <string name="sources_community_stores_subtitle">Dyqane opsionale të palëve të treta që aktivizon vetë</string>
     <string name="sources_disable_source">Çaktivizo burimin</string>
-    <string name="sources_intro">Verse nuk pret asgjë — gjithçka këtu vjen nga burimet që shton. Instalo zgjerime, pastaj lexo dhe shiko prej tyre në Shfletim.</string>
-    <string name="sources_manage_stores_subtitle">Depot nga të cilat instalohen zgjerimet e tua</string>
     <string name="sources_manga_extensions">Zgjerime manga dhe manhwa</string>
-    <string name="sources_manga_stores">Dyqane zgjerimesh manga</string>
-    <string name="sources_more_subtitle">Burimet, zgjerimet dhe dyqanet e tua</string>
-    <string name="sources_my_sources">Burimet e mia</string>
     <string name="sources_none_installed">Ende asnjë burim i instaluar. Shto një zgjerim më poshtë dhe burimet e tij shfaqen këtu menjëherë.</string>
     <string name="sources_open_source">Hap burimin</string>
     <string name="sources_search_hint">Kërko në burimet e tua</string>
-    <string name="sources_stores">Dyqane</string>
-    <string name="sources_tier_subtitle">Kontrollon se cilat zgjerime shfaqen</string>
-    <string name="sources_title">Burime dhe zgjerime</string>
-    <string name="sources_untrusted_count">%1$s të pabesueshme</string>
     <string name="sources_updates_count">%1$s përditësime</string>
     <string name="store_fetch_failed_title">Disa dyqane nuk mundën të arriheshin</string>
     <string name="store_match_banner_message">Këto zgjerime janë nënshkruar nga një dyqan që ende nuk e ke shtuar. Shto dyqanin dhe ato bëhen të besueshme.</string>
@@ -931,6 +841,581 @@
     <string name="updates_filter_yesterday">Dje</string>
     <string name="work_find_in_sources">Gjej në burimet e tua</string>
     <string name="work_franchise_order">Renditja për shikim / lexim</string>
-    <string name="work_metadata_source_note">Detaje dhe informacion imazhesh nga metadatat e AniList. Verse nuk pret asgjë — leximi dhe shikimi ndodhin në burimet e tua.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Faqja kryesore nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="verse_home_featured_page">I zgjedhur %1$d nga %2$d</string>
+
+    
+    <string name="verse_discover_title">Zbulo</string>
+    <string name="verse_discover_trending">Në trend tani</string>
+    <string name="verse_discover_no_sources">Shto një burim për të filluar të lexosh dhe shikosh.</string>
+    <string name="verse_discover_no_results">Asgjë nuk përputhet me filtrat e tu.</string>
+    <string name="verse_discover_search_prompt">Kërko anime, manga dhe manhwa në burimet e tua.</string>
+    <string name="verse_discover_no_match">Nuk ka rezultate për \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Shto fillimisht një burim, pastaj kërko këtu.</string>
+    <string name="verse_discover_clear_search">Pastro kërkimin</string>
+    <string name="verse_discover_trending_error">Trendët nuk u ngarkuan tani.</string>
+
+    
+    <string name="verse_work_about">Rreth</string>
+    <string name="verse_work_read_more">Lexo më shumë</string>
+    <string name="verse_work_read_less">Lexo më pak</string>
+    <string name="verse_work_no_description">Ende nuk ka përshkrim.</string>
+    <string name="verse_work_details">Detajet</string>
+    <string name="verse_work_more">Më shumë</string>
+    <string name="verse_work_load_error">Nuk u ngarkuan detaje shtesë për këtë titull.</string>
+    <string name="verse_work_start_reading">Fillo të lexosh</string>
+    <string name="verse_work_continue_reading">Vazhdo · Kapitulli %1$s</string>
+    <string name="verse_work_read_from_start">Lexo nga fillimi</string>
+    <string name="verse_work_start_watching">Fillo të shikosh</string>
+    <string name="verse_work_continue_watching">Vazhdo · Episodi %1$s</string>
+    <string name="verse_work_continue_watching_plain">Vazhdo të shikosh</string>
+    <string name="verse_work_watch_from_start">Shiko nga fillimi</string>
+    <string name="verse_work_tracking">Gjurmimi</string>
+    <string name="verse_work_copy_link">Kopjo lidhjen</string>
+    <string name="verse_work_source_settings">Cilësimet e burimit</string>
+    <string name="verse_work_sort_newest">Më të rejat së pari</string>
+    <string name="verse_work_sort_oldest">Më të vjetrat së pari</string>
+    <string name="verse_work_no_chapters">Ende nuk ka kapituj.</string>
+    <string name="verse_work_no_episodes">Ende nuk ka episode.</string>
+    <string name="verse_work_no_seasons">Ende nuk ka sezone.</string>
+    <string name="verse_work_read_state">Lexuar</string>
+    <string name="verse_work_watched_state">Shikuar</string>
+    <string name="verse_work_next">Tjetra</string>
+    <string name="verse_work_downloaded">Shkarkuar</string>
+    <string name="verse_work_downloading">Duke shkarkuar</string>
+    <string name="verse_work_sign_in">Hyr</string>
+    <string name="verse_work_sign_in_prompt">Hyr për ta vlerësuar këtë titull dhe për ta ruajtur në listat e tua.</string>
+    <string name="verse_work_your_rating">Vlerësimi yt</string>
+    <string name="verse_work_your_reaction">Reagimi yt</string>
+    <string name="verse_work_be_first">Bëhu i pari që vlerëson këtë titull.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d vlerësime</string>
+    <string name="verse_work_average_rating">Vlerësimi mesatar</string>
+    <string name="verse_work_find_hint">Kërko këtë titull në burimet e tua.</string>
+    <string name="verse_work_also_known_as">Njohur edhe si</string>
+    <string name="verse_work_format">Formati</string>
+    <string name="verse_work_year">Viti</string>
+    <string name="verse_work_next_update">Përditësimi tjetër</string>
+    <string name="verse_work_related_on_source">Të lidhura në këtë burim</string>
+    <string name="verse_work_type">Lloji</string>
+    <string name="verse_work_source">Burimi</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Ende nuk ka asgjë në këtë listë.</string>
+    <string name="verse_library_category_main">Kryesore</string>
+    <string name="verse_library_clear_search">Pastro kërkimin</string>
+    <string name="verse_library_discover_titles">Zbulo tituj</string>
+    <string name="verse_library_done">U krye</string>
+    <string name="verse_library_empty_sentence">Titujt që ruan do të jetojnë këtu.</string>
+    <string name="verse_library_more_options">Më shumë opsione</string>
+    <string name="verse_library_no_results_sentence">Asgjë nuk përputhet me kërkimin tënd.</string>
+    <string name="verse_library_random_title">Hap një titull rastësor</string>
+    <string name="verse_library_remove">Hiq</string>
+    <string name="verse_library_search_hint">Kërko në bibliotekën tënde</string>
+    <string name="verse_library_selected_count">%1$s të zgjedhur</string>
+    <string name="verse_profile_about_anilist_credit">Detajet e titujve dhe informacioni i ilustrimeve vijnë nga AniList.</string>
+    <string name="verse_profile_account">Llogaria</string>
+    <string name="verse_profile_following_empty">Kur të ndjekësh lexues, ata do të shfaqen këtu.</string>
+    <string name="verse_profile_following_title">Njerëz që ndjek</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Të dhënat e tua</string>
+    <string name="verse_profile_group_your_app">Aplikacioni yt</string>
+    <string name="verse_profile_no_followers_sentence">Ende nuk ka ndjekës.</string>
+    <string name="verse_profile_no_following_sentence">Ende nuk ndjek askënd.</string>
+    <string name="verse_profile_no_lists_sentence">Ende nuk ke lista.</string>
+    <string name="verse_profile_replay_tour">Riluaj turin</string>
+    <string name="verse_profile_retry">Provo përsëri</string>
+    <string name="verse_profile_sign_in_sentence">Hyr për të sinkronizuar bibliotekën tënde dhe për të ndjekur lexues.</string>
+    <string name="verse_profile_sources">Burimet</string>
+    <string name="verse_profile_stats_chapters">Kapituj të lexuar</string>
+    <string name="verse_profile_stats_episodes">Episode të shikuara</string>
+    <string name="verse_profile_stats_titles">Tituj të ndjekur</string>
+    <string name="verse_profile_updates">Përditësime</string>
+    <string name="verse_profile_user_not_found_sentence">Nuk mundëm ta gjenim këtë lexues.</string>
+    <string name="verse_profile_group_help">Ndihma dhe rreth</string>
+    <string name="verse_profile_advanced">E avancuar</string>
+    <string name="verse_profile_advanced_subtitle">Lexuesi, luajtësi dhe më shumë</string>
+    <string name="verse_profile_content_tier_message">Fshehja e 18+ fsheh titujt 18+ dhe burimet për të rritur. Burimet e përziera mbeten të dukshme. Shfaqja e gjithçkaje kërkon konfirmimin e pajisjes.</string>
+
+    
+    <string name="verse_first_run_title">Zgjidh gjuhën tënde</string>
+    <string name="verse_first_run_subtitle">Mund ta ndryshosh më vonë te Cilësimet.</string>
+    <string name="verse_first_run_continue">Vazhdo</string>
+    <string name="verse_tour_home">Kjo është faqja jote kryesore. Këtu shfaqen titujt e rinj dhe të njohur.</string>
+    <string name="verse_tour_browse">Gjej këtu anime, manga dhe manhwa.</string>
+    <string name="verse_tour_library">Gjithçka që ndjek ndodhet këtu.</string>
+    <string name="verse_tour_done_title">Je gati!</string>
+    <string name="verse_tour_done">Shijo Verse. Fillo duke shkarkuar burimet e tua.</string>
+    <string name="verse_tour_next">Tjetra</string>
+    <string name="verse_tour_skip">Kalo turin</string>
+    <string name="verse_tour_finish">Merr burime</string>
+    <string name="verse_download_all_sources">Shkarko të gjitha burimet</string>
+    <string name="verse_download_all_subtitle">Shton burime me një prekje. Mund të zgjidhni edhe tuajat më poshtë.</string>
+    <string name="verse_downloading_sources">Duke shkarkuar burimet…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">U krye. %1$d burime u instaluan.</string>
+    <string name="verse_download_done_failures">%1$d u instaluan, %2$d nuk u instaluan. Provoni përsëri më poshtë.</string>
+    <string name="verse_source_install">Instalo</string>
+    <string name="verse_source_installing">Duke u instaluar…</string>
+    <string name="verse_source_installed">U instalua</string>
+    <string name="verse_details">Detajet</string>
+    <string name="verse_hide_details">Fshih detajet</string>
+    <string name="verse_stores_intro_short">Zgjidh një dyqan për të shtuar burimet e tij.</string>
+    <string name="verse_store_short_yuzono">Anime në arabisht, anglisht dhe më shumë</string>
+    <string name="verse_store_short_secozzi">Biblioteka jote Jellyfin ose Stremio</string>
+    <string name="verse_store_short_salmanbappi">Burime anime në shumë gjuhë</string>
+    <string name="verse_store_short_project_nox">Më shumë burime anime</string>
+    <string name="verse_store_short_amrkmn">Kopje rezervë e Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga dhe manhwa në shumë gjuhë</string>
+    <string name="verse_store_short_bilalmesk">Manga dhe manhwa në arabisht dhe anglisht</string>
+    <string name="verse_store_short_kavita">Serveri yt Kavita</string>
+    <string name="verse_store_short_mhrepo">Burime manga në shumë gjuhë</string>
+    <string name="verse_store_short_nyora">Më shumë burime manga</string>
+    <string name="verse_store_short_generic">Burime për bibliotekën tënde</string>
+    <string name="verse_sources_all_installed">Të gjitha burimet janë instaluar.</string>
+    <string name="verse_store_install_failed">Nuk mund të instalohej. Prek për të provuar përsëri.</string>
+    <string name="verse_sources_title">Burimet</string>
+    <string name="verse_sources_preparing">Po përgatitet…</string>
+    <string name="verse_sources_choose_extensions">Zgjidhni zgjerime</string>
+    <string name="verse_sources_installed_count">%1$d nga %2$d të instaluara</string>
+    <string name="verse_sources_load_failed">Burimet nuk mund të ngarkoheshin. Kontrolloni lidhjen dhe provoni përsëri.</string>
+    <string name="verse_tour_start_reading">Filloni të lexoni</string>
+    <string name="verse_tour_step_progress">%1$d nga %2$d</string>
+    <string name="verse_guide_title">Fillimi</string>
+    <string name="verse_guide_subtitle">Disa hapa opsionalë. Mund t\'i ndryshoni të gjitha më vonë te Cilësimet.</string>
+
+    
+    <string name="verse_home_empty_message">Shto një burim dhe historitë e tua do të shfaqen këtu.</string>
+    <string name="verse_home_progress_chapters">%1$s nga %2$s kapituj</string>
+    <string name="verse_home_progress_episodes">%1$s nga %2$s episode</string>
+    <string name="verse_discover_sources">Burimet</string>
+    <string name="verse_discover_no_genre_in_source">Ende nuk ka tituj %1$s në %2$s.</string>
+    <string name="verse_discover_section_empty">Ende nuk ka asgjë këtu.</string>
+    <string name="verse_discover_nothing_loaded">Asgjë nuk u ngarkua tani.</string>
+    <string name="verse_discover_offline_banner">Asgjë nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="verse_discover_see_all_trending">Shiko të gjitha trendet</string>
+    <string name="verse_discover_show_less">Shfaq më pak</string>
+    <string name="verse_discover_more_sources">Më shumë burime</string>
+    <string name="verse_discover_sources_off">Burimet e tua janë të fikura. Ndiz një për të parë titujt e tij këtu.</string>
+    <string name="verse_discover_open_sources">Hap burimet</string>
+    <string name="verse_discover_source_load_error">%1$s nuk u ngarkua tani.</string>
+    <string name="verse_discover_search_unreachable">Kërkimi nuk arriti te burimet e tua.</string>
+    <string name="verse_discover_search_empty_sources">Pa rezultate në %1$d burime të tjera.</string>
+    <string name="verse_discover_found_in">U gjet në %1$s — po hapet…</string>
+    <string name="verse_discover_popular_searches">Kërkime popullore</string>
+    <string name="verse_discover_catalogue_error">Ky burim nuk u ngarkua tani.</string>
+    <string name="verse_discover_catalogue_empty">Ende nuk ka asgjë këtu.</string>
+    <string name="verse_discover_in_library">Në bibliotekë</string>
+    <string name="verse_discover_search_sources_off">Burimet e tua janë të fikura. Ndiz një, pastaj kërko këtu.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Merr burimet e tua</string>
+    <string name="verse_download_all_subtitle_count">Shton %1$d burime nga %2$d dyqane. Mund të zgjedhësh edhe të tuat më poshtë.</string>
+    <string name="verse_sources_adding_stores">Duke shtuar dyqane… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Asgjë këtu nuk përputhet me cilësimin tënd të përmbajtjes.</string>
+    <string name="verse_store_change_content_setting">Ndrysho cilësimin e përmbajtjes</string>
+    <string name="verse_store_load_failed">Ky dyqan nuk u ngarkua dot.</string>
+    <string name="verse_store_loading">Duke ngarkuar burimet…</string>
+    <string name="verse_store_set_up">Konfiguro</string>
+    <string name="verse_store_self_hosted_hint">Hapeni nga Burimet tuaja më lart për të futur adresën e serverit tuaj.</string>
+    <string name="verse_stores_self_hosted_title">Serveri yt</string>
+    <string name="verse_stores_self_hosted_intro">Këto lidhen me një server që e menaxhon vetë. Nuk janë pjesë e Shkarko të gjitha.</string>
+    <string name="verse_store_backup_copy">Kopje rezervë</string>
+    <string name="verse_tier_safe">I sigurt</string>
+    <string name="verse_tier_mixed">I përzier</string>
+    <string name="verse_tier_some_18plus">Disa 18+</string>
+    <string name="verse_store_error_plain">Ky dyqan nuk u arrit dot. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="verse_store_error_detail">Detaji i gabimit: %1$s</string>
+    <string name="verse_sources_no_search_results">Asnjë burim nuk përputhet me «%1$s».</string>
+    <string name="verse_sources_clear_search">Pastro kërkimin</string>
+    <string name="verse_sources_untrusted_plain">%1$d presin miratimin tënd</string>
+
+    
+    <string name="verse_work_clear_filters">Pastro filtrat</string>
+    <string name="verse_work_continue_reading_plain">Vazhdo leximin</string>
+    <string name="verse_work_continue_season">Vazhdo · Sezoni %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Filtrat tuaja fshehin të gjitha kapitujt.</string>
+    <string name="verse_work_filtered_empty_episodes">Filtrat tuaja fshehin të gjitha episodet.</string>
+    <string name="verse_work_filtered_empty_seasons">Filtrat tuaja fshehin të gjitha sezonet.</string>
+    <string name="verse_work_find_other_sources">Gjej në burime të tjera</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Roman i lehtë</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Muzikë</string>
+    <string name="verse_work_format_novel">Roman</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Histori e vetme</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Special</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV i shkurtër</string>
+    <string name="verse_work_list_failed">Kjo nuk u shtua në listë. Provo përsëri.</string>
+    <string name="verse_work_list_visibility">Kush mund ta shohë këtë listë?</string>
+    <string name="verse_work_migrate_plain">Zhvendos në një burim tjetër</string>
+    <string name="verse_work_missing_items">%1$d numra mungojnë në këtë listë.</string>
+    <string name="verse_work_open_anilist">Hap në AniList</string>
+    <string name="verse_work_open_season">Hap sezonin %1$s</string>
+    <string name="verse_work_open_source_page">Hap faqen e burimit</string>
+    <string name="verse_work_rating_failed">Vlerësimi yt nuk u ruajt. Provo përsëri.</string>
+    <string name="verse_work_ratings_count">%1$d vlerësime</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Hiq nga biblioteka</string>
+    <string name="verse_work_role_background">Sfond</string>
+    <string name="verse_work_role_main">Kryesor</string>
+    <string name="verse_work_role_supporting">Mbështetës</string>
+    <string name="verse_work_select_hint">Shtyp gjatë një element për ta zgjedhur.</string>
+    <string name="verse_work_showing_of">Duke shfaqur %1$d nga %2$d</string>
+    <string name="verse_work_sort_alpha">Alfabetik</string>
+    <string name="verse_work_sort_az">Nga A në Z</string>
+    <string name="verse_work_sort_date">Sipas datës</string>
+    <string name="verse_work_sort_number">Sipas numrit</string>
+    <string name="verse_work_sort_source">Renditja e burimit</string>
+    <string name="verse_work_sort_za">Nga Z në A</string>
+    <string name="verse_work_update_interval_plain">Intervali i kontrollit të përditësimeve</string>
+    <string name="verse_work_verse_average">Mesatarja Verse</string>
+    <string name="verse_work_view_cover">Shiko kopertinën</string>
+    <string name="verse_work_you_are_here">Je këtu</string>
+    <string name="verse_library_action_move">Zhvendos</string>
+    <string name="verse_library_action_read">Lexuar</string>
+    <string name="verse_library_action_unread">Palexuar</string>
+    <string name="verse_library_continue">Vazhdo</string>
+    <string name="verse_library_error_sentence">Diçka shkoi keq gjatë ngarkimit të bibliotekës sate.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Të hiqen %1$s tituj nga biblioteka jote? Historia jote e leximit do të mbetet.</string>
+    <string name="verse_library_remove_confirm_one">Të hiqet 1 titull nga biblioteka jote? Historia jote e leximit do të mbetet.</string>
+    <string name="verse_library_retry">Provo përsëri</string>
+    <string name="verse_library_select_titles">Zgjidh titujt</string>
+    <string name="verse_library_show_all">Shfaq të gjitha</string>
+    <string name="verse_library_type_empty_sentence">Ende nuk ka tituj të këtij lloji.</string>
+    <string name="verse_profile_advanced_title">Cilësime të avancuara</string>
+    <string name="verse_profile_back">Mbrapa</string>
+    <string name="verse_profile_backup_storage">Kopje rezervë dhe hapësirë</string>
+    <string name="verse_profile_copy_debug">Kopjo informacionin e korrigjimit</string>
+    <string name="verse_profile_creating_list">Duke krijuar listën…</string>
+    <string name="verse_profile_deleting_account">Duke fshirë llogarinë…</string>
+    <string name="verse_profile_downloads_subtitle">Kapituj dhe episode të ruajtura</string>
+    <string name="verse_profile_follow_failed">Nuk u përditësua ndjekja. Provo përsëri.</string>
+    <string name="verse_profile_go_to_sign_in">Shko te hyrja</string>
+    <string name="verse_profile_list_empty_sentence">Kjo listë është bosh.</string>
+    <string name="verse_profile_list_error_sentence">Diçka shkoi keq gjatë ngarkimit të kësaj liste.</string>
+    <string name="verse_profile_load_error_sentence">Diçka shkoi keq gjatë ngarkimit të këtij lexuesi.</string>
+    <string name="verse_profile_not_synced_yet">Ende jo i sinkronizuar</string>
+    <string name="verse_profile_open_profile">Hap profilin</string>
+    <string name="verse_profile_open_reader">Hap një lexues me emrin e përdoruesit</string>
+    <string name="verse_profile_saving">Duke ruajtur…</string>
+    <string name="verse_profile_sign_out_confirm">Të dalësh nga Verse? Biblioteka jote në këtë pajisje do të mbetet.</string>
+    <string name="verse_profile_signing_in">Duke u futur…</string>
+    <string name="verse_profile_unnamed_reader">Lexues i Verse</string>
+    <string name="verse_profile_uploading_avatar">Duke ngarkuar foton…</string>
+
+    
+    <string name="verse_tier_lock_needed">Vendosni fillimisht një kyçje ekrani të pajisjes për të ngritur nivelin e përmbajtjes.</string>
+
+    
+    <string name="verse_home_hero_view">Shiko</string>
+    <string name="verse_home_top_ten_trending">Top 10 në trend</string>
+    <string name="verse_home_search_hint">Kërko tregime</string>
+    <string name="verse_home_offline_note">Jeni jashtë linje. Po shfaqet biblioteka juaj.</string>
+
+    
+    <string name="verse_discover_filters">Filtrat</string>
+    <string name="verse_discover_more_genres">Më shumë zhanre</string>
+    <string name="verse_discover_genres">Zhanret</string>
+    <string name="verse_discover_website">Faqja e internetit</string>
+    <string name="verse_discover_languages">Gjuhët</string>
+    <string name="verse_discover_search_partial">Disa burime nuk mund të arriheshin. Po shfaqim ato që u përgjigjën.</string>
+    <string name="verse_discover_search_partial_empty">Disa burime nuk mund të arriheshin dhe të tjerat nuk gjetën asgjë për \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Burimet tuaja</string>
+    <string name="verse_sources_see_stores">Shihni dyqanet më poshtë</string>
+    <string name="verse_sources_setup_needed">Cilësimi juaj i përmbajtjes fsheh të gjitha burimet. Ndryshojeni për të marrë burime.</string>
+    <string name="verse_download_stopped">U ndalua. %1$d burime u instaluan.</string>
+    <string name="verse_source_queued">Në radhë</string>
+    <string name="verse_source_hidden_by_tier">Instaluar — fshehur nga cilësimi juaj i përmbajtjes</string>
+    <string name="verse_language_no_match">Asnjë gjuhë nuk përputhet me „%1$s“.</string>
+    <string name="verse_tour_sources_hint">Ky buton merr burimet tuaja. Pas turit, prekni atë — ose zgjidhni tuajat më poshtë.</string>
+    <string name="verse_store_search_hint">Kërko zgjerime</string>
+    <string name="verse_store_no_extension_match">Asnjë zgjerim nuk përputhet me „%1$s“.</string>
+
+    
+    <string name="verse_theme_sentence">Zgjidhni si duket Verse. Ndryshon menjëherë.</string>
+    <string name="verse_theme_system_subtitle">Ndiq telefonin</string>
+    <string name="verse_theme_light_subtitle">Sfond i ndritshëm</string>
+    <string name="verse_theme_dark_subtitle">Sfond blu i errët</string>
+    <string name="verse_downloads_used">përdorur nga shkarkimet</string>
+    <string name="verse_downloads_see_titles">Shiko titujt e shkarkuar</string>
+    <string name="verse_downloads_wifi_only">Shkarko vetëm në Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Kurset të dhënat celulare</string>
+    <string name="verse_downloads_location">Vendndodhja e shkarkimeve</string>
+    <string name="verse_downloads_delete_all">Fshi të gjitha shkarkimet</string>
+    <string name="verse_downloads_delete_all_subtitle">Liro hapësirë në këtë telefon</string>
+    <string name="verse_downloads_delete_confirm">Të gjitha kapitujt dhe episodet e shkarkuar do të fshihen. Biblioteka juaj mbetet.</string>
+    <string name="verse_downloads_deleted">Shkarkimet u fshinë</string>
+    <string name="verse_downloads_delete_failed">Shkarkimet nuk mundën të fshihen. Provo përsëri.</string>
+    <string name="verse_downloads_deleting">Po fshihen shkarkimet…</string>
+    <string name="verse_copied">U kopjua</string>
+    <string name="verse_language_search_hint">Kërko gjuhë</string>
+    <string name="verse_language_clear_search">Pastro kërkimin</string>
+    <string name="verse_language_no_results">Asnjë gjuhë nuk përputhet me kërkimin tuaj.</string>
+    <string name="verse_library_filter">Filtër</string>
+    <string name="verse_library_select">Zgjidh</string>
+    <string name="verse_library_selected_hidden">%1$s të zgjedhur dhe të fshehur nga filtri</string>
+    <string name="verse_library_undo">Zhbej</string>
+    <string name="verse_library_action_failed">Nuk funksionoi. Provo përsëri.</string>
+    <string name="verse_library_category_gone">Kjo listë nuk është më e disponueshme.</string>
+    <string name="verse_library_identifying">Duke identifikuar…</string>
+    <string name="verse_library_identify_failed">Disa tituj nuk mundën të identifikohen.</string>
+    <string name="verse_library_lists_title">Lista</string>
+    <string name="verse_library_lists_showing">Po shfaqen %1$s nga %2$s lista</string>
+    <string name="verse_library_list_hidden">E fshehur</string>
+    <string name="verse_library_list_show">Shfaq</string>
+    <string name="verse_library_new_list_hint">Emri i listës së re</string>
+    <string name="verse_library_create_list">Krijo</string>
+    <string name="verse_library_unread_count">%1$s të palexuar</string>
+    <string name="verse_list_add_titles">Shto tituj</string>
+    <string name="verse_list_add_failed">Titulli nuk mundi të shtohet. Provo përsëri.</string>
+    <string name="verse_list_not_found">Kjo listë nuk është më e disponueshme.</string>
+    <string name="verse_list_no_candidates">Titujt që ruani në bibliotekë do të shfaqen këtu.</string>
+    <string name="verse_list_already_added">Tashmë në këtë listë</string>
+    <string name="verse_profile_last_synced">Sinkronizimi i fundit: %1$s</string>
+    <string name="verse_username_label">Emri i përdoruesit</string>
+    <string name="verse_advanced_appearance_subtitle">Të gjitha temat e ngjyrave dhe opsionet e ekranit</string>
+    <string name="verse_advanced_downloads_subtitle">Shpejtësia, formatet dhe shkarkimet automatike</string>
+    <string name="verse_advanced_library_subtitle">Renditja, kategoritë dhe përditësimet</string>
+    <string name="verse_advanced_reader_subtitle">Faqet, drejtimi dhe komoditeti i leximit</string>
+    <string name="verse_advanced_player_subtitle">Riprodhimi, titrat dhe gjestet</string>
+    <string name="verse_advanced_tracking_subtitle">Lidh shërbimet e ndjekjes</string>
+    <string name="verse_advanced_browse_subtitle">Sjellja e burimeve dhe zgjerimeve</string>
+    <string name="verse_advanced_security_subtitle">Kyç aplikacionin dhe mbro aksesin</string>
+    <string name="verse_advanced_advanced_subtitle">Opsione teknike për ekspertë</string>
+
+    
+    <string name="verse_work_airing_in">Transmetohet pas %1$s</string>
+    <string name="verse_work_chapter_fallback">Kapitulli</string>
+    <string name="verse_work_delete_chapters_count">Fshi %1$d kapituj?</string>
+    <string name="verse_work_delete_episodes_count">Fshi %1$d episode?</string>
+    <string name="verse_work_episode_fallback">Episodi</string>
+    <string name="verse_work_filter_any">Të gjitha</string>
+    <string name="verse_work_filter_exclude">Përjashto</string>
+    <string name="verse_work_filter_include">Përfshi</string>
+    <string name="verse_work_no_extra_info">Nuk ka informacion shtesë për këtë vepër.</string>
+    <string name="verse_work_ratings_unavailable">Vlerësimet nuk janë të disponueshme për këtë titull.</string>
+    <string name="verse_work_scanlator_hidden">Fshehur</string>
+    <string name="verse_work_scanlator_hidden_chapters">Filtri juaj i scanlator-ëve fsheh të gjithë kapitujt.</string>
+    <string name="verse_work_scanlator_shown">Shfaqur</string>
+    <string name="verse_work_selected_count">%1$d të zgjedhura</string>
+    <string name="verse_work_show_badges">Shfaq distinktivët</string>
+    <string name="verse_work_show_titles">Shfaq titujt</string>
+    <string name="verse_work_tap_again_remove">Prekni përsëri vlerësimin tuaj për ta hequr.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 burim është fshehur nga cilësimi juaj i përmbajtjes</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d burime janë fshehur nga cilësimi juaj i përmbajtjes</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Shfaq të gjitha</string>
+    <string name="verse_work_scanlator_hide_all">Fshih të gjitha</string>
+
+    
+    <string name="verse_genre_dementia">Demencë</string>
+    <string name="verse_genre_demons">Djaj</string>
+    <string name="verse_genre_game">Lojë</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Historik</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magji</string>
+    <string name="verse_genre_martial_arts">Arte marciale</string>
+    <string name="verse_genre_military">Ushtarak</string>
+    <string name="verse_genre_parody">Parodi</string>
+    <string name="verse_genre_police">Policia</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Jeta shkollore</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Hapësirë</string>
+    <string name="verse_genre_super_power">Superfuqi</string>
+    <string name="verse_genre_vampire">Vampir</string>
+    <string name="verse_search_genre_by_name">Kërkuar me emër</string>
+    <string name="verse_search_genre_chip">Zhanri: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Ruaj një kopje të bibliotekës dhe cilësimeve të tua, ose rikthe një.</string>
+    <string name="verse_backup_now">Bëj kopje rezervë tani</string>
+    <string name="verse_backup_started">Kopja rezervë filloi</string>
+    <string name="verse_backup_last">Kopja e fundit rezervë: %1$s</string>
+    <string name="verse_backup_never">Ende nuk ka kopje rezervë në këtë telefon.</string>
+    <string name="verse_advanced_data_subtitle">Orari i kopjeve rezervë, cache dhe eksporti i bibliotekës</string>
+    <string name="verse_downloads_delete_partial">Disa shkarkime nuk mundën të fshihen. %1$s është ende në telefonin tënd.</string>
+    <string name="verse_downloads_location_app_folder">Dosja e aplikacionit Verse</string>
+    <string name="verse_library_identify_failed_soft">Nuk mundi të identifikohet — prek për të provuar përsëri</string>
+    <string name="verse_profile_sign_in_unavailable">Hyrja nuk është ende e disponueshme në këtë version. Gjithçka tjetër funksionon pa llogari.</string>
+    <string name="verse_theme_colors_on">Ngjyrat Verse janë të aktivizuara</string>
+    <string name="verse_theme_colors_off">Ngjyra të tjera janë të aktivizuara. Zgjidh E çelët, E errët ose Sistemi për të përdorur ngjyrat Verse.</string>
+    <string name="verse_list_candidates_loading">Duke ngarkuar titujt e tu…</string>
+    <string name="verse_list_candidates_failed">Titujt e tu nuk mundën të ngarkohen.</string>
+
+    
+    <string name="verse_sources_all_off">Burimet tuaja janë të fikura. Mund t\'i ndizni përsëri te Extensions.</string>
+    <string name="verse_sources_manage_extensions">Menaxho Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Gjej këtë titull</string>
+    <string name="verse_manual_match_explain">Nuk mundëm ta përputhnim automatikisht këtë titull. Zgjidh të duhurin:</string>
+    <string name="verse_manual_match_none">Asnjë nga këta</string>
+    <string name="verse_manual_match_no_results">Nuk gjetëm asgjë për këtë titull.</string>
+    <string name="verse_manual_match_failed">Nuk u ngarkuan përputhjet. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="verse_manual_match_searching">Duke kërkuar…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Shkruani titullin në anglisht ose romaji</string>
+    <string name="verse_manual_match_search_action">Kërko</string>
+
+    
+    <string name="verse_restore_sentence">Kjo rikthen bibliotekën, listat dhe cilësimet e tua nga skedari i kopjes rezervë që zgjodhe. Ajo që është tani në këtë telefon do të zëvendësohet me përmbajtjen e skedarit.</string>
+    <string name="verse_restore_chosen_file">Skedari që zgjodhe: %1$s</string>
+    <string name="verse_restore_unnamed_file">Skedar kopje rezervë</string>
+    <string name="verse_restore_checking">Po kontrollohet ky skedar…</string>
+    <string name="verse_restore_working">Po rikthehet kopja jote rezervë… Kjo mund të zgjasë pak. Mund ta lësh këtë ekran — Verse do të të njoftojë kur të mbarojë.</string>
+    <string name="verse_restore_done">Biblioteka juaj u kthye. Cilësimet përputhen me skedarin, përveç cilësimit tuaj të përmbajtjes, të cilin një rikthim nuk e ngre kurrë.</string>
+    <string name="verse_restore_failed">Rikthimi nuk përfundoi. Kontrollo bibliotekën tënde dhe provo përsëri — ose zgjidh një skedar tjetër kopje rezervë.</string>
+    <string name="verse_restore_invalid_file">Ky skedar nuk mund të lexohej si kopje rezervë e Verse. Zgjidh një skedar kopje rezervë të krijuar nga Verse dhe provo përsëri.</string>
+    <string name="verse_restore_missing_note">Disa gjëra në këtë kopje rezervë kanë nevojë për burime ose llogari që nuk janë ende gati në këtë telefon. Mund ta rikthesh gjithsesi; ato pjesë mund të mos hapen derisa t\'i shtosh.</string>
+    <string name="verse_restore_pick_other">Zgjidh një skedar tjetër</string>
+    <string name="verse_downloads_location_loading">Po kontrollohet…</string>
+    <string name="verse_library_list_will_show">Do të shfaqet kur të prekësh U krye</string>
+    <string name="verse_library_list_keep_hidden">Mbaje të fshehur</string>
+    <string name="verse_library_removed_count">U hoqën %1$d tituj nga biblioteka jote</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Pastro zhanrin</string>
+    <string name="verse_discover_sources_tier_hidden">Cilësimi juaj i përmbajtjes po i fsheh burimet tuaja. Ndryshojeni për t\'i parë këtu.</string>
+    <string name="verse_discover_change_content_setting">Ndrysho cilësimin e përmbajtjes</string>
+    <string name="verse_discover_sources_language_hidden">Cilësimi juaj i gjuhës po i fsheh burimet tuaja. Aktivizoni një gjuhë te Burimet për t\'i parë këtu.</string>
+
+    
+    <string name="verse_restore_waiting">Një rikthim tjetër po përfundon i pari. I juaji do të fillojë vetë. Mund ta lini këtë ekran — Verse do ta nisë për ju.</string>
+    <string name="verse_restore_background">Rivendosja po vazhdon ende në sfond. Mund të largohesh — biblioteka jote do të përditësohet kur të përfundojë.</string>
+    <string name="verse_library_selected_list_a11y">Lista %1$s është zgjedhur. Prekni për të shfaqur listën tuaj kryesore.</string>
+    <string name="verse_library_titles_in_list">%1$s tituj në këtë listë</string>
+    <string name="verse_library_titles_in_list_one">1 titull në këtë listë</string>
+    <string name="verse_library_titles_all_lists">%1$s tituj në të gjitha listat</string>
+    <string name="verse_library_titles_all_lists_one">1 titull në të gjitha listat</string>
+
+    
+    <string name="verse_home_badge_unread">Kapituj dhe episode të palexuara në burimet që mund të shihni: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Duke ruajtur…</string>
+    <string name="verse_manual_match_confirm_failed">Nuk mund të ruhej kjo përputhje. Kontrollo lidhjen tënde dhe provo përsëri.</string>
+
+    
+    <string name="verse_download_nothing_new">Nuk ka asgjë të re për të shkarkuar.</string>
+    <string name="verse_sources_extensions_off">Burimet tuaja të instaluara janë të fikura. Ndizini përsëri te Extensions.</string>
+    <string name="verse_sources_only_local">Deri tani vetëm skedarët tuaj lokalë.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Cilësimi juaj i përmbajtjes po e fsheh këtë burim. Ndryshojeni për të parë titujt e tij këtu.</string>
+    <string name="verse_discover_trending_tier_hidden">Cilësimi juaj i përmbajtjes po i fsheh titujt në trend. Ndryshojeni për t\'i parë këtu.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">U krye. %1$d burime u instaluan. %2$d u kapërcyen për shkak të cilësimit të përmbajtjes.</string>
+    <string name="verse_download_done_skipped_failures">%2$d u kapërcyen për shkak të cilësimit të përmbajtjes. %1$d u instaluan, %3$d nuk u instaluan. Provoni përsëri më poshtë.</string>
+    <string name="verse_download_stopped_skipped">U ndalua. %1$d burime u instaluan. %2$d u kapërcyen për shkak të cilësimit të përmbajtjes.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Aktualisht nuk ka tituj %1$s në trend.</string>
+    <string name="verse_search_locals_only_tier_hidden">Aktualisht mund të kërkohet vetëm në skedarët tuaj lokalë. Burimet tuaja të tjera janë fshehur nga cilësimi juaj i përmbajtjes.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Cilësimi juaj i përmbajtjes e fsheh këtë titull. Ndryshojeni për të parë më shumë rreth tij këtu.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Rikthimi u anulua para se të përfundonte.</string>
+    <string name="verse_restore_foreign_running">Një rikthim është tashmë në zhvillim. Kur të përfundojë, mund ta riktheni këtë skedar.</string>
+    <string name="verse_library_tier_hidden_count">%1$d tituj janë fshehur nga cilësimi juaj i përmbajtjes</string>
+    <string name="verse_library_tier_hidden_one">1 titull është fshehur nga cilësimi juaj i përmbajtjes</string>
+    <string name="verse_library_list_hidden_search">Nuk ka përputhje në këtë listë. Përputhjet tuaja janë në listat e tjera.</string>
+    <string name="verse_library_list_hidden_filter">Filtri juaj i llojit po e fsheh këtë listë.</string>
+    <string name="verse_library_search_type_hidden">Filtri juaj i llojit po fsheh përputhjet tuaja.</string>
+    <string name="verse_library_see_your_titles">Shiko titujt tuaj</string>
+    <string name="verse_tier_auth_failed">Kjo nuk kaloi. Cilësimi juaj i përmbajtjes është i pandryshuar.</string>
+    <string name="verse_profile_avatar_too_large">Kjo foto është shumë e madhe. Zgjidhni një më të vogël.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Më shumë opsione për %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Nuk ka përputhje në listat tuaja të shfaqura. Përputhjet tuaja janë në listat e fshehura.</string>
+    <string name="verse_library_type_hidden_lists">Nuk ka tituj të këtij lloji në listat tuaja të shfaqura. Të tuajt janë në listat e fshehura.</string>
+    <string name="verse_library_titles_hidden_lists">Titujt tuaj janë në listat e fshehura.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Titull i fshehur</string>
+    <string name="verse_list_add_check_failed">Ky titull nuk mund të kontrollohej tani. Provo përsëri pas pak.</string>
+    <string name="verse_downloads_delete_still_working">Shkarkimet ende po fshihen. Kjo mund të zgjasë pak.</string>
+    <string name="verse_downloads_deleting_hide">Fshih</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Nuk ka rezultate për \"%1$s\" në skedarët tuaj lokalë. Shtoni burime për të kërkuar më shumë.</string>
+    <string name="verse_work_tier_unchecked">Ky titull nuk është kontrolluar ende, ndaj për momentin mbetet i fshehur. Provoni përsëri ose ndryshoni cilësimin e përmbajtjes për ta parë.</string>
+    <string name="verse_list_add_hidden_by_tier">Ai titull është i fshehur nga cilësimi juaj i përmbajtjes, prandaj nuk u shtua.</string>
+    <string name="verse_download_run_error">Diçka shkoi keq, kështu që shkarkimi u ndal herët. Burime të instaluara: %1$d. Provo përsëri më poshtë.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Aktualisht mund të kërkohet vetëm në skedarët tuaj lokalë. Burimet e tua janë të fikura.</string>
+    <string name="verse_search_locals_only_language_hidden">Aktualisht mund të kërkohet vetëm në skedarët tuaj lokalë. Cilësimi juaj i gjuhës po i fsheh burimet tuaja.</string>
+    <string name="verse_work_tier_checking">Po kontrollohet ky titull…</string>
+    <string name="verse_work_tier_unchecked_no_match">Ky titull nuk është kontrolluar ende, ndaj për momentin mbetet i fshehur. Gjeni titullin e duhur për ta kontrolluar ose ndryshoni cilësimin e përmbajtjes për ta parë.</string>
+    <string name="verse_profile_list_more_title_one">edhe 1 titull</string>
+    <string name="verse_profile_list_more_titles">edhe %1$d tituj</string>
+    <string name="verse_language_results_count">Gjuhë: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Cilësimi juaj i përmbajtjes nuk mund të rikthehej, kështu që mbetet siç ishte. Gjithçka tjetër u kthye.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Duke kontrolluar 1 titull…</string>
+    <string name="verse_profile_list_checking_count">Duke kontrolluar %1$d tituj…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Vlerësimet nuk mund të ngarkoheshin. Kontrollo lidhjen dhe provo përsëri.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">U gjet në %1$s — hape atë nga rezultatet më poshtë</string>
+
+    <!-- Verse -->
+    <string name="not_selected">Nuk është zgjedhur</string>
+    <string name="selected">Zgjedhur</string>
 </resources>

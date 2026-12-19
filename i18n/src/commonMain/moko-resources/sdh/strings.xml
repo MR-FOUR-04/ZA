@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="label_default">بنەڕەتی</string>
     <string name="label_warning">ئاگاداری</string>
@@ -236,21 +236,15 @@
     <string name="action_search_hint">گەڕان…</string>
     <string name="delete_category_confirmation">\?ڕەشبکەیتەوە \"%s\"ئایا ئەتەوێ کە بەشی</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">پیشاندانی سەرچاوە ئەنیمێیە NSFWکان</string>
-    <string name="pref_manga_content_tier">ئاستی ناوەڕۆکی مانگا</string>
-    <string name="pref_manga_content_tier_safe_only">تەنیا سەلامەت</string>
-    <string name="pref_manga_content_tier_safe_mixed">سەلامەت + تێکەڵ</string>
+    
+    <string name="pref_manga_content_tier">ئاستی ناوەڕۆک</string>
+    <string name="pref_manga_content_tier_safe_only">شاردنەوەی 18+</string>
     <string name="pref_manga_content_tier_all">هەمووی، لەگەڵ NSFW (18+)</string>
     <string name="unified_search_title">گەڕانی یەکگرتوو</string>
     <string name="unified_search_hint">لە هەموو سەرچاوەکانت بگەڕێ…</string>
     <string name="unified_search_tab_all">هەموو</string>
-    <string name="unified_search_tab_arabic">سەرچاوە عەرەبییەکان</string>
-    <string name="unified_search_tab_english">سەرچاوە ئینگلیزییەکان</string>
     <string name="unified_search_show_more">زیاتر پیشان بدە</string>
     <string name="unified_search_exact_match">هاوتای تەواو</string>
-    <string name="unified_search_source_error">ئەم سەرچاوەیە نەتوانرا بگەڕێت</string>
-    <string name="unified_search_no_sources">هێشتا هیچ سەرچاوەیەک دانەمەزراوە</string>
     <string name="work_type_anime">ئەنیمێ</string>
     <string name="work_type_manga">مانگا</string>
     <string name="work_type_manhwa">مانهوای کۆری</string>
@@ -271,10 +265,7 @@
     <string name="work_relation_summary">پوختە</string>
     <string name="work_relation_other">پەیوەندیدار</string>
     <string name="verse_profile">پرۆفایل</string>
-    <string name="verse_profile_signed_out_title">پرۆفایلی Verseکەت</string>
-    <string name="verse_profile_signed_out_summary">بچۆ ژوورەوە بۆ هاوکاتکردنی کتێبخانەکەت و پێشچوونی خوێندنەوەت لە نێوان ئامێرەکاندا، هەڵسەنگاندنی بەرهەمەکان، دروستکردنی لیستی گشتی و بەدواداچوونی خوێنەرانی تر. بەرنامەکە بەبێ هەژمارش بە تەواوی بەکاردەهێنرێت.</string>
     <string name="verse_sign_in_google">چوونە ژوورەوە بە Google</string>
-    <string name="verse_sign_in_coming_soon">چوونە ژوورەوە بەم زووانە دێت</string>
     <string name="verse_sign_out">چوونە دەرەوە</string>
     <string name="verse_delete_account">سڕینەوەی هەژمار</string>
     <string name="verse_delete_account_confirm">هەژمارەکەی Verse و هەموو داتاکانی هاوکاتکراو بسڕدرێتەوە؟ ئەمە ناگەڕێتەوە. کتێبخانە ناوخۆییەکەت لەسەر ئەم ئامێرە وەک خۆی دەمێنێتەوە.</string>
@@ -287,16 +278,10 @@
     <string name="verse_bio">دەربارە</string>
     <string name="verse_edit_profile">دەستکاریی پرۆفایل</string>
     <string name="verse_change_avatar">گۆڕینی وێنەی پرۆفایل</string>
-    <string name="verse_privacy_note">هاوکاتکردن تۆمارەکانی کتێبخانەکەت و پێشچوونی خوێندنەوە/سەیرکردنت، هەڵسەنگاندن و لیستەکانت و پرۆفایلەکەت خەزێنە دەکات. تا لە دەرەوەیت هیچ شتێک بارناکرێت. سڕینەوەی هەژمارەکەت هەمووی لە سێرڤەرەکە لادەبات.</string>
-    <string name="verse_stats_works">بەرهەمەکان</string>
-    <string name="verse_stats_completed">تەواوکراو</string>
     <string name="verse_followers">بەدواداچووان</string>
     <string name="verse_following">بەدواداچووەکان</string>
     <string name="verse_follow">بەدواداچوون</string>
     <string name="verse_unfollow">واز لە بەدواداچوون بهێنە</string>
-    <string name="verse_find_people">دۆزینەوەی کەسەکان</string>
-    <string name="verse_username_search_hint">گەڕان بە ناوی بەکارهێنەر</string>
-    <string name="verse_user_not_found">بەکارهێنەر نەدۆزرایەوە</string>
     <string name="verse_my_lists">لیستەکانم</string>
     <string name="verse_no_lists_yet">هێشتا لیست نییە</string>
     <string name="verse_create_list">دروستکردنی لیست</string>
@@ -306,8 +291,6 @@
     <string name="verse_add_to_list">زیادکردن بۆ لیست</string>
     <string name="verse_added_to_list">زیادکرا بۆ لیست</string>
     <string name="verse_ratings">هەڵسەنگاندنەکان</string>
-    <string name="verse_rate_this">ئەم بەرهەمە هەڵسەنگێنە</string>
-    <string name="verse_rating_average">ناوەندی %1$s لە %2$d هەڵسەنگاندنی Verse</string>
     <string name="verse_rating_anilist">ناوەندی AniList: %s</string>
     <string name="verse_reaction_love">خۆشم دەوێت</string>
     <string name="verse_reaction_like">بەدڵمە</string>
@@ -321,37 +304,16 @@
     <string name="verse_sync_failed">هاوکاتکردن سەرکەوتوو نەبوو، دووبارە هەوڵ دەدرێتەوە</string>
     <string name="verse_generic_error">شتێک هەڵە ڕوویدا. تکایە دووبارە هەوڵ بدەرەوە.</string>
     <string name="communityStores.title">فرۆشگا کۆمەڵگاییەکان</string>
-    <string name="communityStores.settingsSubtitle">کۆگای هەڵبژاردەی لایەنی سێیەم کە خۆت چالاکی دەکەیت</string>
-    <string name="communityStores.intro">Verse تەنیا بە فرۆشگا سەلامەت و یاساییەکانەوە چالاک دێت. فرۆشگا کۆمەڵگاییەکانی خوارەوە کۆگای لایەنی سێیەمن: تا دەست نەخەیتە سەر چالاککردن هیچ زیاد ناکرێت و Verse ناوەڕۆکەکانیان میوانداری یان پەسەند ناکات.</string>
     <string name="communityStores.sectionAnime">ئەنیمێ</string>
     <string name="communityStores.sectionManga">مانگا، مانهوای کۆری و مانهوای چینی</string>
-    <string name="communityStores.enableAll">چالاککردنی هەموو</string>
-    <string name="communityStores.enable">چالاککردن</string>
-    <string name="communityStores.enabled">چالاکە</string>
     <string name="communityStores.languages">زمانەکان: %1$s</string>
     <string name="communityStores.arabicVerified">سەرچاوە عەرەبییەکان تێدایە</string>
     <string name="communityStores.origin">سەرچاوە: %1$s</string>
     <string name="communityStores.fingerprint">کلیلی واژۆ: %1$s</string>
-    <string name="communityStores.tierSafe">سەلامەت</string>
-    <string name="communityStores.tierMixed">تێکەڵ</string>
-    <string name="communityStores.tierMixed18">تێکەڵ +18</string>
     <string name="communityStores.thirdPartyWarning">کۆگای لایەنی سێیەمە، بە هەڵبژاردەی خۆت زیادکراوە. Verse ناوەڕۆکەکەی میوانداری یان پەسەند ناکات.</string>
     <string name="communityStores.selfHostedNote">خۆمیواندار: ئەمە بە سێرڤەر و کتێبخانەیەکەوە دەبەسترێت کە خۆت بەڕێوەی دەبەیت. کەتەلۆگی گشتی نییە.</string>
     <string name="communityStores.upgradeNote">ئەم فرۆشگایە شێوازی مۆدێرنی فرۆشگا بەکاردەهێنێت. پاشکۆکانی ڕاستەوخۆ دادەمەزرێن و کاردەکەن.</string>
     <string name="communityStores.openMangaRepos">کردنەوەی فرۆشگاکانی پاشکۆی مانگا</string>
-    <string name="communityStores.enableAllDialogTitle">هەموو فرۆشگا کۆمەڵگاییەکان چالاک بکرێن؟</string>
-    <string name="communityStores.enableAllDialogBodyAnime">ئەمە هەر فرۆشگایەکی کۆمەڵگای ئەنیمێی خوارەوە بە هەڵبژاردەی خۆت وەک کۆگای لایەنی سێیەم زیاد دەکات.</string>
-    <string name="communityStores.enableAllDialogBodyManga">ئەمە هەر فرۆشگایەکی کۆمەڵگای مانگای خوارەوە بە هەڵبژاردەی خۆت وەک کۆگای لایەنی سێیەم زیاد دەکات.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">سەرچاوە گەورەکانی (+18) شاراوە دەمێننەوە تا هەڵبژاردەی سەرچاوەکانی NSFW لە سازکارییەکانی گەڕاندا هەڵنەکەیت.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse بەرپرسیار نییە لە ناوەڕۆکی لایەنی سێیەم، بەردەستبوون یان سەلامەتییەکەی. دەتوانیت لە هەر کاتێکدا هەر فرۆشگایەک لاببەیت.</string>
-    <string name="communityStores.enableAllConfirm">چالاککردنی هەموو</string>
-    <string name="communityStores.summaryTitle">فرۆشگا کۆمەڵگاییەکان</string>
-    <string name="communityStores.summarySuccess">%1$s — چالاککرا</string>
-    <string name="communityStores.summaryFailed">%1$s — نەتوانرا زیادبکرێت</string>
-    <string name="communityStores.errorNetwork">نەتوانرا زیادبکرێت: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">نەتوانرا زیادبکرێت: کۆگاکە نەتوانرا پشتڕاستبکرێتەوە.</string>
-    <string name="communityStores.errorDuplicateFingerprint">نەتوانرا زیادبکرێت: کۆگایەکی تر پێشتر ئەم کلیلی واژۆیە بەکاردەهێنێت.</string>
-    <string name="communityStores.errorNeedsUpgrade">نەتوانرا زیادبکرێت: ئەم فرۆشگایە نەتوانرا پشتڕاستبکرێتەوە.</string>
     <string name="communityStores.descGeneric">کۆگای پاشکۆی لایەنی سێیەم.</string>
     <string name="communityStores.descYuzonoAnime">گەورەترین کەتەلۆگی ئەنیمێ، بە بەهێزترین داپۆشینی سەرچاوە عەرەبییەکان لەگەڵ سەرچاوە ئینگلیزی و جیهانییەکان.</string>
     <string name="communityStores.descSecozzi">لە کتێبخانەی Jellyfin، Stremio یان Torboxی خۆتەوە سەیر بکە. بە شێوەی بنەڕەتی چالاکە چونکە تەنیا ئەو میدیایە پێشکەش دەکات کە خۆت میوانداریی دەکەیت.</string>
@@ -370,91 +332,39 @@
     <string name="verse_update_now">ئێستا نوێ بکەرەوە</string>
     <string name="verse_update_later">دواتر</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">دەربارەی Verse</string>
-    <string name="about_verse_disclaimer">Verse خوێنەر و لێدەرێکە بۆ ئەو سەرچاوانەی خۆت زیادیان دەکەیت. Verse هیچ میدیایەک میوانداری ناکات، هەڵناگرێت و بڵاو ناکاتەوە — کتێبخانەکەی خۆت، سەرچاوەکانی خۆت.</string>
     <string name="browse_clear_filters">فلتەرەکان بسڕەوە</string>
-    <string name="browse_empty_results_hint">لێرە هیچ شتێک لەگەڵ فلتەرەکانت ناگونجێت. بیانسڕەوە، یان لە هەموو سەرچاوەکانت بگەڕێ.</string>
-    <string name="browse_from_source">لە %1$s</string>
     <string name="browse_genre_all">هەموو جۆرەکان</string>
-    <string name="browse_listing_latest">نوێترین</string>
     <string name="browse_listing_popular">بەناوبانگ</string>
-    <string name="browse_no_sources_message">Verse لەو سەرچاوانە دەخوێنێتەوە کە خۆت زیادیان دەکەیت. یەکەم سەرچاوەت زیاد بکە بۆ دەستپێکردنی گەڕان.</string>
-    <string name="browse_no_sources_title">هێشتا سەرچاوە نییە</string>
-    <string name="browse_results_count">%1$s ئەنجام</string>
-    <string name="browse_search_all_sources">لە هەموو سەرچاوەکان بگەڕێ</string>
-    <string name="browse_source_error_title">نەتوانرا ئەم سەرچاوەیە باربکرێت</string>
     <string name="ext_add_store_and_trust">فرۆشگا زیاد بکە و متمانە بکە</string>
     <string name="ext_add_store_named_and_trust">%1$s زیاد بکە و متمانە بکە</string>
     <string name="ext_counts_available">%1$s بەردەستە</string>
     <string name="ext_counts_hidden_content">%1$s بە فلتەری ناوەڕۆک شاردراوەتەوە</string>
     <string name="ext_counts_hidden_language">%1$s بە زمان شاردراوەتەوە</string>
     <string name="ext_no_stores_message">هێشتا هیچ فرۆشگایەکی زیادکراو زیاد نەکراوە، بۆیە هیچ نییە بۆ دامەزراندن. فرۆشگایەک زیاد بکە بۆ بینینی زیادکراوەکان.</string>
-    <string name="home_because_section">چونکە خوێندووتەتەوە</string>
-    <string name="home_because_subtitle">پێشنیارەکان لە زانیارییەکانی AniList، بەپێی کتێبخانەکەت</string>
     <string name="home_because_title">چونکە %1$s خوێندووتەتەوە</string>
-    <string name="home_browse_all">لە هەموو سەرچاوەکانت بگەڕێ</string>
     <string name="home_continue_title">بەردەوام بە</string>
-    <string name="home_customize">پەڕەی سەرەتا تایبەت بکە</string>
     <string name="home_empty_add_sources">سەرچاوە زیاد بکە</string>
-    <string name="home_empty_browse">بگەڕێ</string>
-    <string name="home_empty_message">Verse کتێبخانەکەت و سەرچاوەکانت لێرە پیشان دەدات. سەرچاوە زیاد بکە بۆ دەستپێکردنی خوێندنەوە و سەیرکردن.</string>
     <string name="home_empty_title">Verseـەکەت بەتاڵە</string>
     <string name="home_hero_continue">بەردەوام بە</string>
     <string name="home_hero_details">وردەکاری</string>
-    <string name="home_hero_read">بخوێنەرەوە</string>
-    <string name="home_new_chapters_subtitle">لە کتێبخانەکەت، لە ٧ ڕۆژی ڕابردوودا</string>
     <string name="home_new_chapters_title">بەش و ئەڵقە نوێکان</string>
     <string name="home_popular_on_source">بەناوبانگ لە %1$s</string>
-    <string name="home_popular_section">بەناوبانگ لە سەرچاوەکانت</string>
-    <string name="home_popular_source_note">ڕاستەوخۆ لە سەرچاوەکەت — Verse هیچ میوانداری ناکات</string>
-    <string name="home_search_hint">لە سەرچاوەکانت بگەڕێ</string>
-    <string name="home_section_hidden">شاردراوەتەوە</string>
-    <string name="home_section_hide">بشارەوە</string>
-    <string name="home_section_pin">لە سەرەوە جێگیر بکە</string>
-    <string name="home_section_pinned">جێگیرکراو</string>
-    <string name="home_section_visible">پیشاندراو</string>
     <string name="home_see_all">هەمووی ببینە</string>
-    <string name="home_setup_choose">فرۆشگاکان هەڵبژێرە</string>
-    <string name="home_setup_enable_anime">هەموو فرۆشگاکانی anime چالاک بکە</string>
-    <string name="home_setup_enable_manga">هەموو فرۆشگاکانی manga چالاک بکە</string>
-    <string name="home_setup_message">Verse هیچ میوانداری ناکات — لەو سەرچاوانە دەخوێنێتەوە و لێدەدات کە خۆت زیادیان دەکەیت. فرۆشگاکانی کۆمەڵگا چالاک بکە بۆ پڕکردنەوەی ڕەفەکانت، یان هی خۆت هەڵبژێرە.</string>
-    <string name="home_setup_title">سەرچاوەکانت زیاد بکە</string>
-    <string name="home_tier_chip">ناوەڕۆک: %1$s</string>
-    <string name="home_tier_dialog_message">Verse تەنها ئەو زیادکراوانە پیشان دەدات کە لەگەڵ ئاستی ناوەڕۆکەکەت دەگونجێن. نزمکردنەوەی دەستبەجێ کاریگەری دەبێت؛ بەرزکردنەوەی لە ڕێکخستنەکانی گەڕاندا داوای پشتڕاستکردنەوە دەکات.</string>
-    <string name="home_top_ten_title">١٠ باشترینی ئەمڕۆ</string>
-    <string name="home_trending_source_note">زانیاری باوبوون لە زانیارییەکانی AniList — دەست لێبدە بۆ دۆزینەوەی لە سەرچاوەکانت</string>
     <string name="home_trending_title">ئێستا باوە</string>
     <string name="label_home">سەرەتا</string>
-    <string name="library_category_empty">هێشتا لەم جۆرەدا هیچ نییە. لە گەڕان یان سەرەتاوە ناونیشان زیاد بکە.</string>
-    <string name="library_empty_browse_sources">سەرچاوە زیاد بکە</string>
-    <string name="library_empty_discover">بدۆزەرەوە</string>
-    <string name="library_empty_message">ئەو ناونیشانانەی لە سەرچاوەکانت پاشەکەوتیان دەکەیت لێرە دەژین — manga و manhwa و anime پێکەوە.</string>
-    <string name="library_empty_title">کتێبخانەکەت بەتاڵە</string>
     <string name="library_filter_all">هەموو</string>
-    <string name="library_progress_count">%1$s لە %2$s</string>
-    <string name="library_remove_confirmation">ناونیشانە هەڵبژێردراوەکان لە کتێبخانەکەت لاببەیت؟ مێژووی خوێندنەوەکەت دەمێنێتەوە.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">بەرزبوونەوە</string>
     <string name="sort_direction_descending">دابەزین</string>
     <string name="sources_add_extensions">زیادکراو زیاد بکە</string>
     <string name="sources_anime_extensions">زیادکراوەکانی Anime</string>
-    <string name="sources_anime_stores">فرۆشگاکانی زیادکراوی Anime</string>
-    <string name="sources_community_stores_subtitle">فرۆشگا ئارەزوومەندەکانی لایەنی سێیەم کە خۆت چالاکیان دەکەیت</string>
     <string name="sources_disable_source">سەرچاوە ناچالاک بکە</string>
-    <string name="sources_intro">Verse هیچ میوانداری ناکات — هەموو شتێکی ئێرە لەو سەرچاوانە دێت کە خۆت زیادیان دەکەیت. زیادکراوەکان دابمەزرێنە، پاشان لە گەڕاندا لێیان بخوێنەرەوە و سەیر بکە.</string>
-    <string name="sources_manage_stores_subtitle">ئەو عەمبارانەی زیادکراوەکانت لێیان دادەمەزرێن</string>
     <string name="sources_manga_extensions">زیادکراوەکانی Manga و manhwa</string>
-    <string name="sources_manga_stores">فرۆشگاکانی زیادکراوی Manga</string>
-    <string name="sources_more_subtitle">سەرچاوەکان، زیادکراوەکان و فرۆشگاکانت</string>
-    <string name="sources_my_sources">سەرچاوەکانم</string>
     <string name="sources_none_installed">هێشتا هیچ سەرچاوەیەک دانەمەزراوە. لە خوارەوە زیادکراوێک زیاد بکە و سەرچاوەکانی دەستبەجێ لێرە دەردەکەون.</string>
     <string name="sources_open_source">سەرچاوە بکەرەوە</string>
     <string name="sources_search_hint">لە سەرچاوەکانت بگەڕێ</string>
-    <string name="sources_stores">فرۆشگاکان</string>
-    <string name="sources_tier_subtitle">کۆنتڕۆڵ دەکات کام زیادکراو پیشان دەدرێت</string>
-    <string name="sources_title">سەرچاوەکان و زیادکراوەکان</string>
-    <string name="sources_untrusted_count">%1$s متمانەپێنەکراو</string>
     <string name="sources_updates_count">%1$s نوێکردنەوە</string>
     <string name="store_fetch_failed_title">نەتوانرا بگەیە هەندێک فرۆشگا</string>
     <string name="store_match_banner_message">ئەم زیادکراوانە لەلایەن فرۆشگایەکەوە واژۆ کراون کە هێشتا زیادت نەکردووە. فرۆشگاکە زیاد بکە و دەبنە متمانەپێکراو.</string>
@@ -467,6 +377,581 @@
     <string name="updates_filter_yesterday">دوێنێ</string>
     <string name="work_find_in_sources">لە سەرچاوەکانت بدۆزەرەوە</string>
     <string name="work_franchise_order">ڕیزبەندی سەیرکردن / خوێندنەوە</string>
-    <string name="work_metadata_source_note">وردەکاری و زانیاری هونەری لە زانیارییەکانی AniList. Verse هیچ میوانداری ناکات — خوێندنەوە و سەیرکردن لە سەرچاوەکانت ڕوودەدەن.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">پەڕەی سەرەکی بارنەکرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵبدە.</string>
+    <string name="verse_home_featured_page">تایبەت %1$d لە %2$d</string>
+
+    
+    <string name="verse_discover_title">بدۆزەرەوە</string>
+    <string name="verse_discover_trending">ئێستا باوە</string>
+    <string name="verse_discover_no_sources">سەرچاوەیەک زیاد بکە بۆ دەستپێکردنی خوێندنەوە و بینین.</string>
+    <string name="verse_discover_no_results">هیچ شتێک لەگەڵ فلتەرەکانت نەگونجا.</string>
+    <string name="verse_discover_search_prompt">ئەنیمێ، مانگا و مانهوا لە سەرچاوەکانت بگەڕێ.</string>
+    <string name="verse_discover_no_match">هیچ ئەنجامێک بۆ \"%1$s\" نییە.</string>
+    <string name="verse_discover_search_no_sources">سەرەتا سەرچاوەیەک زیاد بکە، پاشان لێرە بگەڕێ.</string>
+    <string name="verse_discover_clear_search">گەڕان پاک بکەرەوە</string>
+    <string name="verse_discover_trending_error">باوەکان ئێستا بارنەکرا.</string>
+
+    
+    <string name="verse_work_about">دەربارە</string>
+    <string name="verse_work_read_more">زیاتر بخوێنەوە</string>
+    <string name="verse_work_read_less">کەمتر بخوێنەوە</string>
+    <string name="verse_work_no_description">هێشتا وەسف نییە.</string>
+    <string name="verse_work_details">وردەکارییەکان</string>
+    <string name="verse_work_more">زیاتر</string>
+    <string name="verse_work_load_error">نەتوانرا وردەکاری زیاتر بۆ ئەم ناونیشانە باربکرێت.</string>
+    <string name="verse_work_start_reading">دەست بکە بە خوێندنەوە</string>
+    <string name="verse_work_continue_reading">بەردەوام بە · بەشی %1$s</string>
+    <string name="verse_work_read_from_start">لە سەرەتاوە بخوێنەوە</string>
+    <string name="verse_work_start_watching">دەست بکە بە سەیرکردن</string>
+    <string name="verse_work_continue_watching">بەردەوام بە · ئەڵقەی %1$s</string>
+    <string name="verse_work_continue_watching_plain">بەردەوام بە لە سەیرکردن</string>
+    <string name="verse_work_watch_from_start">لە سەرەتاوە سەیر بکە</string>
+    <string name="verse_work_tracking">شوێنکەوتن</string>
+    <string name="verse_work_copy_link">بەستەر کۆپی بکە</string>
+    <string name="verse_work_source_settings">ڕێکخستنەکانی سەرچاوە</string>
+    <string name="verse_work_sort_newest">نوێترینەکان یەکەم</string>
+    <string name="verse_work_sort_oldest">کۆنترینەکان یەکەم</string>
+    <string name="verse_work_no_chapters">هێشتا بەش نییە.</string>
+    <string name="verse_work_no_episodes">هێشتا ئەڵقە نییە.</string>
+    <string name="verse_work_no_seasons">هێشتا وەرز نییە.</string>
+    <string name="verse_work_read_state">خوێندراوەتەوە</string>
+    <string name="verse_work_watched_state">بینراوە</string>
+    <string name="verse_work_next">داهاتوو</string>
+    <string name="verse_work_downloaded">داگیراوە</string>
+    <string name="verse_work_downloading">دادەگیرێت</string>
+    <string name="verse_work_sign_in">بچۆ ژوورەوە</string>
+    <string name="verse_work_sign_in_prompt">بچۆ ژوورەوە بۆ هەڵسەنگاندنی ئەم ناونیشانە و پاشەکەوتکردنی لە لیستەکانتدا.</string>
+    <string name="verse_work_your_rating">هەڵسەنگاندنەکەت</string>
+    <string name="verse_work_your_reaction">کاردانەوەکەت</string>
+    <string name="verse_work_be_first">یەکەم کەس بە کە ئەم ناونیشانە هەڵدەسەنگێنیت.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d هەڵسەنگاندن</string>
+    <string name="verse_work_average_rating">هەڵسەنگاندنی مامناوەند</string>
+    <string name="verse_work_find_hint">ئەم ناونیشانە لە سەرچاوەکانتدا بگەڕێ.</string>
+    <string name="verse_work_also_known_as">ناسراو بە</string>
+    <string name="verse_work_format">فۆرمات</string>
+    <string name="verse_work_year">ساڵ</string>
+    <string name="verse_work_next_update">نوێکردنەوەی داهاتوو</string>
+    <string name="verse_work_related_on_source">پەیوەندیدار لەم سەرچاوەیەدا</string>
+    <string name="verse_work_type">جۆر</string>
+    <string name="verse_work_source">سەرچاوە</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">هێشتا هیچ شتێک لەم لیستەدا نییە.</string>
+    <string name="verse_library_category_main">سەرەکی</string>
+    <string name="verse_library_clear_search">پاککردنەوەی گەڕان</string>
+    <string name="verse_library_discover_titles">ناونیشانەکان بدۆزەرەوە</string>
+    <string name="verse_library_done">تەواو</string>
+    <string name="verse_library_empty_sentence">ئەو ناونیشانانەی هەڵیان دەگریت لێرە دەژین.</string>
+    <string name="verse_library_more_options">هەڵبژاردەی زیاتر</string>
+    <string name="verse_library_no_results_sentence">هیچ شتێک لەگەڵ گەڕانەکەت ناگونجێت.</string>
+    <string name="verse_library_random_title">ناونیشانێکی هەڕەمەکی بکەرەوە</string>
+    <string name="verse_library_remove">لابردن</string>
+    <string name="verse_library_search_hint">لە کتێبخانەکەت بگەڕێ</string>
+    <string name="verse_library_selected_count">%1$s هەڵبژێردراوە</string>
+    <string name="verse_profile_about_anilist_credit">وردەکاری ناونیشانەکان و زانیاری وێنەکان لە AniList دێن.</string>
+    <string name="verse_profile_account">هەژمار</string>
+    <string name="verse_profile_following_empty">کاتێک خوێنەران بەدوادا دەچیت، لێرە دەردەکەون.</string>
+    <string name="verse_profile_following_title">ئەو کەسانەی بەدوایاندا دەچیت</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">داتاکەت</string>
+    <string name="verse_profile_group_your_app">ئەپەکەت</string>
+    <string name="verse_profile_no_followers_sentence">هێشتا شوێنکەوتوو نییە.</string>
+    <string name="verse_profile_no_following_sentence">هێشتا بەدوای هیچ کەسێکدا ناڕۆیت.</string>
+    <string name="verse_profile_no_lists_sentence">هێشتا لیستت نییە.</string>
+    <string name="verse_profile_replay_tour">گەشتەکە دووبارە بکەرەوە</string>
+    <string name="verse_profile_retry">دووبارە هەوڵبدە</string>
+    <string name="verse_profile_sign_in_sentence">بچۆ ژوورەوە بۆ هاوکاتکردنی کتێبخانەکەت و بەدواداچوونی خوێنەران.</string>
+    <string name="verse_profile_sources">سەرچاوەکان</string>
+    <string name="verse_profile_stats_chapters">بەشە خوێندراوەکان</string>
+    <string name="verse_profile_stats_episodes">ئەڵقە بینراوەکان</string>
+    <string name="verse_profile_stats_titles">ناونیشانە بەدواداچووەکان</string>
+    <string name="verse_profile_updates">نوێکردنەوەکان</string>
+    <string name="verse_profile_user_not_found_sentence">نەمانتوانی ئەم خوێنەرە بدۆزینەوە.</string>
+    <string name="verse_profile_group_help">یارمەتی و دەربارە</string>
+    <string name="verse_profile_advanced">پێشکەوتوو</string>
+    <string name="verse_profile_advanced_subtitle">خوێنەر، یاریکەر و زیاتر</string>
+    <string name="verse_profile_content_tier_message">شاردنەوەی 18+ ناونیشانەکانی 18+ و سەرچاوەکانی گەورەکان دەشارێتەوە. سەرچاوە تێکەڵەکان دیار دەمێننەوە. نیشاندانی هەموو شتێک پشتڕاستکردنەوەی ئامێرەکەت دەوێت.</string>
+
+    
+    <string name="verse_first_run_title">زمانەکەت هەڵبژێرە</string>
+    <string name="verse_first_run_subtitle">دواتر دەتوانیت لە ڕێکخستنەکان بیگۆڕیت.</string>
+    <string name="verse_first_run_continue">بەردەوام بە</string>
+    <string name="verse_tour_home">ئەمە ماڵەکەتە. ناونیشانە نوێ و بەناوبانگەکان لێرە دەردەکەون.</string>
+    <string name="verse_tour_browse">لێرە anime و manga و manhwa بدۆزەرەوە.</string>
+    <string name="verse_tour_library">هەموو ئەوەی شوێنی دەکەویت لێرەیە.</string>
+    <string name="verse_tour_done_title">ئامادەیت!</string>
+    <string name="verse_tour_done">چێژ لە Verse وەربگرە. بە داگرتنی سەرچاوەکانت دەستپێبکە.</string>
+    <string name="verse_tour_next">داهاتوو</string>
+    <string name="verse_tour_skip">گەشتەکە تێپەڕێنە</string>
+    <string name="verse_tour_finish">سەرچاوەکان وەربگرە</string>
+    <string name="verse_download_all_sources">هەموو سەرچاوەکان دابگرە</string>
+    <string name="verse_download_all_subtitle">بە یەک داگیرساندن سەرچاوەکان زیاد دەکات. دەتوانیت لە خوارەوە هی خۆتیش هەڵبژێریت.</string>
+    <string name="verse_downloading_sources">سەرچاوەکان دادەگیرێن…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">تەواو. %1$d سەرچاوە دامەزرا.</string>
+    <string name="verse_download_done_failures">%1$d دامەزرا، %2$d دامەزرا نەبوو. لە خوارەوە دووبارە هەوڵ بدە.</string>
+    <string name="verse_source_install">دابمەزرێنە</string>
+    <string name="verse_source_installing">دادەمەزرێت…</string>
+    <string name="verse_source_installed">دامەزراوە</string>
+    <string name="verse_details">وردەکارییەکان</string>
+    <string name="verse_hide_details">وردەکارییەکان بشارەوە</string>
+    <string name="verse_stores_intro_short">فرۆشگایەک هەڵبژێرە بۆ زیادکردنی سەرچاوەکانی.</string>
+    <string name="verse_store_short_yuzono">Anime بە عەرەبی، ئینگلیزی و زیاتر</string>
+    <string name="verse_store_short_secozzi">کتێبخانەی Jellyfin یان Stremioی خۆت</string>
+    <string name="verse_store_short_salmanbappi">سەرچاوەی anime بە زمانی زۆر</string>
+    <string name="verse_store_short_project_nox">سەرچاوەی animeی زیاتر</string>
+    <string name="verse_store_short_amrkmn">کۆپی یەدەگی Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">مانگا و مانهوا بە زمانی زۆر</string>
+    <string name="verse_store_short_bilalmesk">Manga و manhwa بە عەرەبی و ئینگلیزی</string>
+    <string name="verse_store_short_kavita">سێرڤەری Kavitaی خۆت</string>
+    <string name="verse_store_short_mhrepo">سەرچاوەی manga بە زمانی زۆر</string>
+    <string name="verse_store_short_nyora">سەرچاوەی mangaی زیاتر</string>
+    <string name="verse_store_short_generic">سەرچاوە بۆ کتێبخانەکەت</string>
+    <string name="verse_sources_all_installed">هەموو سەرچاوەکان دامەزراون.</string>
+    <string name="verse_store_install_failed">نەتوانرا دابمەزرێت. کرتە بکە بۆ هەوڵدانەوە.</string>
+    <string name="verse_sources_title">سەرچاوەکان</string>
+    <string name="verse_sources_preparing">ئامادە دەکرێت…</string>
+    <string name="verse_sources_choose_extensions">درێژکراوەکان هەڵبژێرە</string>
+    <string name="verse_sources_installed_count">%1$d لە %2$d دامەزراوە</string>
+    <string name="verse_sources_load_failed">سەرچاوەکان بارنەکرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە.</string>
+    <string name="verse_tour_start_reading">دەست بکە بە خوێندنەوە</string>
+    <string name="verse_tour_step_progress">%1$d لە %2$d</string>
+    <string name="verse_guide_title">دەستپێکردن</string>
+    <string name="verse_guide_subtitle">چەند هەنگاوێکی ئارەزوومەندانە. دەتوانیت دواتر هەموو شتێک لە ڕێکخستنەکاندا بگۆڕیت.</string>
+
+    
+    <string name="verse_home_empty_message">سەرچاوەیەک زیاد بکە و چیرۆکەکانت لێرە دەردەکەون.</string>
+    <string name="verse_home_progress_chapters">%1$s لە %2$s بەش</string>
+    <string name="verse_home_progress_episodes">%1$s لە %2$s ئەڵقە</string>
+    <string name="verse_discover_sources">سەرچاوەکان</string>
+    <string name="verse_discover_no_genre_in_source">هێشتا ناونیشانی %1$s لە %2$s نییە.</string>
+    <string name="verse_discover_section_empty">هێشتا هیچ شتێک لێرە نییە.</string>
+    <string name="verse_discover_nothing_loaded">ئێستا هیچ شتێک بارنەکرا.</string>
+    <string name="verse_discover_offline_banner">هیچ شتێک بارنەکرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە.</string>
+    <string name="verse_discover_see_all_trending">بینینی هەموو ترێندەکان</string>
+    <string name="verse_discover_show_less">کەمتر پیشان بدە</string>
+    <string name="verse_discover_more_sources">سەرچاوەی زیاتر</string>
+    <string name="verse_discover_sources_off">سەرچاوەکانت کوژاونەتەوە. یەکێکیان هەڵبکە بۆ بینینی ناونیشانەکانی لێرە.</string>
+    <string name="verse_discover_open_sources">کردنەوەی سەرچاوەکان</string>
+    <string name="verse_discover_source_load_error">%1$s ئێستا بارنەکرا.</string>
+    <string name="verse_discover_search_unreachable">گەڕان نەیتوانی بگاتە سەرچاوەکانت.</string>
+    <string name="verse_discover_search_empty_sources">هیچ ئەنجامێک نییە لە %1$d سەرچاوەی تر.</string>
+    <string name="verse_discover_found_in">لە %1$s دۆزرایەوە — دەکرێتەوە…</string>
+    <string name="verse_discover_popular_searches">گەڕانە باوەکان</string>
+    <string name="verse_discover_catalogue_error">ئەم سەرچاوەیە ئێستا بارنەکرا.</string>
+    <string name="verse_discover_catalogue_empty">هێشتا هیچ شتێک لێرە نییە.</string>
+    <string name="verse_discover_in_library">لە کتێبخانەدا</string>
+    <string name="verse_discover_search_sources_off">سەرچاوەکانت کوژاونەتەوە. یەکێکیان هەڵبکە، پاشان لێرە بگەڕێ.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">سەرچاوەکانت بەدەست بهێنە</string>
+    <string name="verse_download_all_subtitle_count">%1$d سەرچاوە لە %2$d دوکان زیاد دەکات. دەتوانیت لە خوارەوە هی خۆت هەڵبژێریت.</string>
+    <string name="verse_sources_adding_stores">دوکانەکان زیاد دەکرێن… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">هیچ شتێک لێرە لەگەڵ ڕێکخستنی ناوەڕۆکەکەت ناگونجێت.</string>
+    <string name="verse_store_change_content_setting">ڕێکخستنی ناوەڕۆک بگۆڕە</string>
+    <string name="verse_store_load_failed">ئەم دوکانە بارنەکرا.</string>
+    <string name="verse_store_loading">سەرچاوەکان بار دەکرێن…</string>
+    <string name="verse_store_set_up">ڕێکبخە</string>
+    <string name="verse_store_self_hosted_hint">لە سەرچاوەکانت لە سەرەوە بیکەرەوە بۆ ناونیشانی سێرڤەرەکەت بنووسیت.</string>
+    <string name="verse_stores_self_hosted_title">سێرڤەری خۆت</string>
+    <string name="verse_stores_self_hosted_intro">ئەمانە بە سێرڤەرێکەوە دەبەسترێنەوە کە خۆت بەڕێوەی دەبەیت. بەشێک نین لە هەموو دابگرە.</string>
+    <string name="verse_store_backup_copy">کۆپی یەدەگ</string>
+    <string name="verse_tier_safe">سەلامەت</string>
+    <string name="verse_tier_mixed">تێکەڵ</string>
+    <string name="verse_tier_some_18plus">هەندێک 18+</string>
+    <string name="verse_store_error_plain">نەتوانرا بگەین بەم دوکانە. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە.</string>
+    <string name="verse_store_error_detail">وردەکاری هەڵە: %1$s</string>
+    <string name="verse_sources_no_search_results">هیچ سەرچاوەیەک لەگەڵ «%1$s» ناگونجێت.</string>
+    <string name="verse_sources_clear_search">گەڕان پاک بکەرەوە</string>
+    <string name="verse_sources_untrusted_plain">%1$d چاوەڕوانی ڕەزامەندی تۆن</string>
+
+    
+    <string name="verse_work_clear_filters">پاککردنەوەی پاڵاوتنەکان</string>
+    <string name="verse_work_continue_reading_plain">بەردەوامبوون لە خوێندنەوە</string>
+    <string name="verse_work_continue_season">بەردەوامبوون · وەرزی %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">پاڵاوتنەکانت هەموو بەشەکان دەشارنەوە.</string>
+    <string name="verse_work_filtered_empty_episodes">پاڵاوتنەکانت هەموو ئەڵقەکان دەشارنەوە.</string>
+    <string name="verse_work_filtered_empty_seasons">پاڵاوتنەکانت هەموو وەرزەکان دەشارنەوە.</string>
+    <string name="verse_work_find_other_sources">دۆزینەوە لە سەرچاوەی تر</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">ڕۆمانی سووک</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">فیلم</string>
+    <string name="verse_work_format_music">مۆسیقا</string>
+    <string name="verse_work_format_novel">ڕۆمان</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">چیرۆکێکی تاک</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">تایبەت</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV کورت</string>
+    <string name="verse_work_list_failed">ئەمە نەتوانرا زیاد بکرێت بۆ لیستەکە. دووبارە هەوڵ بدە.</string>
+    <string name="verse_work_list_visibility">کێ دەتوانێت ئەم لیستە ببینێت؟</string>
+    <string name="verse_work_migrate_plain">گواستنەوە بۆ سەرچاوەیەکی تر</string>
+    <string name="verse_work_missing_items">%1$d ژمارە لەم لیستەدا نییە.</string>
+    <string name="verse_work_open_anilist">کردنەوە لە AniList</string>
+    <string name="verse_work_open_season">کردنەوەی وەرزی %1$s</string>
+    <string name="verse_work_open_source_page">کردنەوەی پەڕەی سەرچاوە</string>
+    <string name="verse_work_rating_failed">هەڵسەنگاندنەکەت پاشەکەوت نەکرا. دووبارە هەوڵ بدە.</string>
+    <string name="verse_work_ratings_count">%1$d هەڵسەنگاندن</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">لابردن لە کتێبخانە</string>
+    <string name="verse_work_role_background">پاشبنەما</string>
+    <string name="verse_work_role_main">سەرەکی</string>
+    <string name="verse_work_role_supporting">پشتیوان</string>
+    <string name="verse_work_select_hint">بۆ هەڵبژاردن، شتێک درێژ دابگرە.</string>
+    <string name="verse_work_showing_of">نیشاندانی %1$d لە %2$d</string>
+    <string name="verse_work_sort_alpha">بەپێی ئەلفوبێ</string>
+    <string name="verse_work_sort_az">لە A تا Z</string>
+    <string name="verse_work_sort_date">بەپێی بەروار</string>
+    <string name="verse_work_sort_number">بەپێی ژمارە</string>
+    <string name="verse_work_sort_source">ڕیزبەندی سەرچاوە</string>
+    <string name="verse_work_sort_za">لە Z تا A</string>
+    <string name="verse_work_update_interval_plain">ماوەی پشکنینی نوێکردنەوە</string>
+    <string name="verse_work_verse_average">تێکڕای Verse</string>
+    <string name="verse_work_view_cover">بینینی بەرگ</string>
+    <string name="verse_work_you_are_here">تۆ لێرەیت</string>
+    <string name="verse_library_action_move">بگوازەوە</string>
+    <string name="verse_library_action_read">خوێندراوە</string>
+    <string name="verse_library_action_unread">نەخوێندراوە</string>
+    <string name="verse_library_continue">بەردەوام بە</string>
+    <string name="verse_library_error_sentence">شتێک لە بارکردنی کتێبخانەکەت هەڵە ڕوویدا.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">%1$s ناو لە کتێبخانەکەت لاببەیت؟ مێژووی خوێندنەوەت دەمێنێتەوە.</string>
+    <string name="verse_library_remove_confirm_one">1 ناو لە کتێبخانەکەت لاببەیت؟ مێژووی خوێندنەوەت دەمێنێتەوە.</string>
+    <string name="verse_library_retry">دووبارە هەوڵ بدە</string>
+    <string name="verse_library_select_titles">ناوەکان هەڵبژێرە</string>
+    <string name="verse_library_show_all">هەموو نیشان بدە</string>
+    <string name="verse_library_type_empty_sentence">هێشتا ناوی ئەم جۆرە نییە.</string>
+    <string name="verse_profile_advanced_title">ڕێکخستنە پێشکەوتووەکان</string>
+    <string name="verse_profile_back">گەڕانەوە</string>
+    <string name="verse_profile_backup_storage">پاڵپشتی و هەڵگرتن</string>
+    <string name="verse_profile_copy_debug">زانیاری هەڵەچاککردن لەبەر بگرەوە</string>
+    <string name="verse_profile_creating_list">دروستکردنی لیست…</string>
+    <string name="verse_profile_deleting_account">سڕینەوەی هەژمار…</string>
+    <string name="verse_profile_downloads_subtitle">بەش و ئەڵقە پاشەکەوتکراوەکان</string>
+    <string name="verse_profile_follow_failed">نەتوانرا شوێنکەوتن نوێ بکرێتەوە. دووبارە هەوڵ بدە.</string>
+    <string name="verse_profile_go_to_sign_in">بڕۆ بۆ چوونەژوورەوە</string>
+    <string name="verse_profile_list_empty_sentence">ئەم لیستە بەتاڵە.</string>
+    <string name="verse_profile_list_error_sentence">شتێک لە بارکردنی ئەم لیستە هەڵە ڕوویدا.</string>
+    <string name="verse_profile_load_error_sentence">شتێک لە بارکردنی ئەم خوێنەرە هەڵە ڕوویدا.</string>
+    <string name="verse_profile_not_synced_yet">هێشتا هاوکات نەکراوە</string>
+    <string name="verse_profile_open_profile">پرۆفایل بکەرەوە</string>
+    <string name="verse_profile_open_reader">خوێنەرێک بە ناوی بەکارهێنەر بکەرەوە</string>
+    <string name="verse_profile_saving">پاشەکەوتکردن…</string>
+    <string name="verse_profile_sign_out_confirm">لە Verse دەربچیت؟ کتێبخانەکەت لەم ئامێرە دەمێنێتەوە.</string>
+    <string name="verse_profile_signing_in">چوونەژوورەوە…</string>
+    <string name="verse_profile_unnamed_reader">خوێنەری Verse</string>
+    <string name="verse_profile_uploading_avatar">بارکردنی وێنە…</string>
+
+    
+    <string name="verse_tier_lock_needed">بۆ بەرزکردنەوەی ئاستی ناوەڕۆک، سەرەتا قوفڵی شاشەی ئامێرەکە دابنێ.</string>
+
+    
+    <string name="verse_home_hero_view">ببینە</string>
+    <string name="verse_home_top_ten_trending">١٠ سەرەکییە باوەکان</string>
+    <string name="verse_home_search_hint">گەڕان بەدوای چیرۆکەکاندا</string>
+    <string name="verse_home_offline_note">تۆ ئۆفلاینیت. کتێبخانەکەت پیشان دەدرێت.</string>
+
+    
+    <string name="verse_discover_filters">فیلتەرەکان</string>
+    <string name="verse_discover_more_genres">ژانری زیاتر</string>
+    <string name="verse_discover_genres">ژانرەکان</string>
+    <string name="verse_discover_website">ماڵپەڕ</string>
+    <string name="verse_discover_languages">زمانەکان</string>
+    <string name="verse_discover_search_partial">نەتوانرا بگەیەندرێت بە هەندێک سەرچاوە. ئەوانەی وەڵامیان دایەوە پیشان دەدرێن.</string>
+    <string name="verse_discover_search_partial_empty">نەتوانرا بگەیەندرێت بە هەندێک سەرچاوە، و ئەوانی تر هیچیان بۆ \"%1$s\" نەدۆزییەوە.</string>
+
+    
+    <string name="verse_your_sources">سەرچاوەکانت</string>
+    <string name="verse_sources_see_stores">فرۆشگاکانی خوارەوە ببینە</string>
+    <string name="verse_sources_setup_needed">ڕێکخستنی ناوەڕۆکەکەت هەموو سەرچاوەکان دەشارێتەوە. بیگۆڕە بۆ دەستکەوتنی سەرچاوەکان.</string>
+    <string name="verse_download_stopped">وەستا. %1$d سەرچاوە دامەزرا.</string>
+    <string name="verse_source_queued">لە ڕیزە</string>
+    <string name="verse_source_hidden_by_tier">دامەزراوە — بە ڕێکخستنی ناوەڕۆکەکەت شاردراوەتەوە</string>
+    <string name="verse_language_no_match">هیچ زمانێک لەگەڵ «%1$s» ناگونجێت.</string>
+    <string name="verse_tour_sources_hint">ئەم دوگمەیە سەرچاوەکانت دەهێنێت. دوای گەشتەکە دایبگرە — یان لە خوارەوە هی خۆت هەڵبژێرە.</string>
+    <string name="verse_store_search_hint">پێوەکراوەکان بگەڕێ</string>
+    <string name="verse_store_no_extension_match">هیچ پێوەکراوێک لەگەڵ «%1$s» ناگونجێت.</string>
+
+    
+    <string name="verse_theme_sentence">هەڵبژێرە Verse چۆن دەردەکەوێت. دەستبەجێ دەگۆڕێت.</string>
+    <string name="verse_theme_system_subtitle">شوێن مۆبایلەکە بکەوە</string>
+    <string name="verse_theme_light_subtitle">پاشبنەمای ڕووناک</string>
+    <string name="verse_theme_dark_subtitle">پاشبنەمای شینی تاریک</string>
+    <string name="verse_downloads_used">بەکارهێنراوە لەلایەن داگرتنەکانەوە</string>
+    <string name="verse_downloads_see_titles">ناونیشانە داگرتووەکان ببینە</string>
+    <string name="verse_downloads_wifi_only">تەنها لەسەر Wi-Fi دابگرە</string>
+    <string name="verse_downloads_wifi_only_subtitle">داتای مۆبایل بپارێزە</string>
+    <string name="verse_downloads_location">شوێنی داگرتنەکان</string>
+    <string name="verse_downloads_delete_all">هەموو داگرتنەکان بسڕەوە</string>
+    <string name="verse_downloads_delete_all_subtitle">شوێن لەم مۆبایلەدا ئازاد بکە</string>
+    <string name="verse_downloads_delete_confirm">هەموو بەش و ئەڵقە داگرتووەکان دەسڕدرێنەوە. کتێبخانەکەت دەمێنێتەوە.</string>
+    <string name="verse_downloads_deleted">داگرتنەکان سڕانەوە</string>
+    <string name="verse_downloads_delete_failed">نەتوانرا داگرتنەکان بسڕدرێنەوە. دووبارە هەوڵ بدە.</string>
+    <string name="verse_downloads_deleting">داگرتنەکان دەسڕدرێنەوە…</string>
+    <string name="verse_copied">کۆپی کرا</string>
+    <string name="verse_language_search_hint">زمانەکان بگەڕێ</string>
+    <string name="verse_language_clear_search">گەڕان پاک بکەرەوە</string>
+    <string name="verse_language_no_results">هیچ زمانێک لەگەڵ گەڕانەکەتدا ناگونجێت.</string>
+    <string name="verse_library_filter">پاڵاوتن</string>
+    <string name="verse_library_select">هەڵبژێرە</string>
+    <string name="verse_library_selected_hidden">%1$s هەڵبژێردراوە و بە پاڵاوتن شاردراوەتەوە</string>
+    <string name="verse_library_undo">هەڵوەشێنەرەوە</string>
+    <string name="verse_library_action_failed">ئەوە کاری نەکرد. دووبارە هەوڵ بدە.</string>
+    <string name="verse_library_category_gone">ئەو لیستە چیتر بەردەست نییە.</string>
+    <string name="verse_library_identifying">دەناسرێتەوە…</string>
+    <string name="verse_library_identify_failed">هەندێک ناونیشان نەناسرانەوە.</string>
+    <string name="verse_library_lists_title">لیستەکان</string>
+    <string name="verse_library_lists_showing">%1$s لە %2$s لیست نیشان دەدرێت</string>
+    <string name="verse_library_list_hidden">شاردراوەتەوە</string>
+    <string name="verse_library_list_show">نیشان بدە</string>
+    <string name="verse_library_new_list_hint">ناوی لیستی نوێ</string>
+    <string name="verse_library_create_list">دروست بکە</string>
+    <string name="verse_library_unread_count">%1$s نەخوێندراوەتەوە</string>
+    <string name="verse_list_add_titles">ناونیشان زیاد بکە</string>
+    <string name="verse_list_add_failed">نەتوانرا ئەو ناونیشانە زیاد بکرێت. دووبارە هەوڵ بدە.</string>
+    <string name="verse_list_not_found">ئەم لیستە چیتر بەردەست نییە.</string>
+    <string name="verse_list_no_candidates">ئەو ناونیشانانەی لە کتێبخانەدا دەیانپارێزیت لێرە دەردەکەون.</string>
+    <string name="verse_list_already_added">پێشتر لەم لیستەدایە</string>
+    <string name="verse_profile_last_synced">دوایین هاوکاتکردن: %1$s</string>
+    <string name="verse_username_label">ناوی بەکارهێنەر</string>
+    <string name="verse_advanced_appearance_subtitle">هەموو ڕووکارە ڕەنگییەکان و هەڵبژاردنەکانی پیشاندان</string>
+    <string name="verse_advanced_downloads_subtitle">خێرایی، فۆرمات و داگرتنی خۆکار</string>
+    <string name="verse_advanced_library_subtitle">ڕیزبەندی، پۆل و نوێکردنەوەکان</string>
+    <string name="verse_advanced_reader_subtitle">پەڕەکان، ئاراستە و ئاسوودەیی خوێندنەوە</string>
+    <string name="verse_advanced_player_subtitle">لێدان، ژێرنووس و جوڵەکان</string>
+    <string name="verse_advanced_tracking_subtitle">خزمەتگوزارییەکانی شوێنکەوتن پەیوەست بکە</string>
+    <string name="verse_advanced_browse_subtitle">ڕەفتاری سەرچاوە و درێژکراوەکان</string>
+    <string name="verse_advanced_security_subtitle">ئەپەکە قفڵ بکە و دەستگەیشتن بپارێزە</string>
+    <string name="verse_advanced_advanced_subtitle">هەڵبژاردنی تەکنیکی بۆ شارەزایان</string>
+
+    
+    <string name="verse_work_airing_in">%1$s da yayınlanacaq</string>
+    <string name="verse_work_chapter_fallback">Fəsil</string>
+    <string name="verse_work_delete_chapters_count">%1$d fəsil silinsin?</string>
+    <string name="verse_work_delete_episodes_count">%1$d bölüm silinsin?</string>
+    <string name="verse_work_episode_fallback">Bölüm</string>
+    <string name="verse_work_filter_any">Hamısı</string>
+    <string name="verse_work_filter_exclude">Çıxar</string>
+    <string name="verse_work_filter_include">Daxil et</string>
+    <string name="verse_work_no_extra_info">Bu əsər haqqında əlavə məlumat yoxdur.</string>
+    <string name="verse_work_ratings_unavailable">Bu başlıq üçün reytinqlər əlçatan deyil.</string>
+    <string name="verse_work_scanlator_hidden">Gizlədilib</string>
+    <string name="verse_work_scanlator_hidden_chapters">Skanlator filtriniz bütün fəsilləri gizlədir.</string>
+    <string name="verse_work_scanlator_shown">Göstərilib</string>
+    <string name="verse_work_selected_count">%1$d seçilib</string>
+    <string name="verse_work_show_badges">Nişanları göstər</string>
+    <string name="verse_work_show_titles">Başlıqları göstər</string>
+    <string name="verse_work_tap_again_remove">Silmek üçün reytinqinizə yenidən toxunun.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 سەرچاوە بە ڕێکخستنی ناوەڕۆکەکەت شاردراوەتەوە</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d سەرچاوە بە ڕێکخستنی ناوەڕۆکەکەت شاردراونەتەوە</string>
+
+    
+    <string name="verse_work_scanlator_show_all">هەمووی پیشان بدە</string>
+    <string name="verse_work_scanlator_hide_all">هەمووی بشارەوە</string>
+
+    
+    <string name="verse_genre_dementia">بیرچوونەوە</string>
+    <string name="verse_genre_demons">شەیتانەکان</string>
+    <string name="verse_genre_game">یاری</string>
+    <string name="verse_genre_harem">حەرەم</string>
+    <string name="verse_genre_historical">مێژوویی</string>
+    <string name="verse_genre_isekai">ئیسێکای</string>
+    <string name="verse_genre_josei">جۆسێی</string>
+    <string name="verse_genre_magic">جادوو</string>
+    <string name="verse_genre_martial_arts">هونەرە جەنگییەکان</string>
+    <string name="verse_genre_military">سەربازی</string>
+    <string name="verse_genre_parody">پارۆدی</string>
+    <string name="verse_genre_police">پۆلیس</string>
+    <string name="verse_genre_samurai">سامورای</string>
+    <string name="verse_genre_school_life">ژیانی قوتابخانە</string>
+    <string name="verse_genre_seinen">سێنێن</string>
+    <string name="verse_genre_shoujo">شۆجۆ</string>
+    <string name="verse_genre_shounen">شۆنێن</string>
+    <string name="verse_genre_space">بۆشایی ئاسمان</string>
+    <string name="verse_genre_super_power">هێزی سەروو</string>
+    <string name="verse_genre_vampire">خوێنمژ</string>
+    <string name="verse_search_genre_by_name">بەناو گەڕاوە</string>
+    <string name="verse_search_genre_chip">جۆر: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">وێنەیەک لە کتێبخانەکەت و ڕێکخستنەکانت هەڵبگرە، یان یەکێک بگەڕێنەرەوە.</string>
+    <string name="verse_backup_now">ئێستا پشتگیری بکە</string>
+    <string name="verse_backup_started">پشتگیری دەستی پێکرد</string>
+    <string name="verse_backup_last">دوایین پشتگیری: %1$s</string>
+    <string name="verse_backup_never">هێشتا پشتگیری لەم تەلەفۆنەدا نییە.</string>
+    <string name="verse_advanced_data_subtitle">خشتەی پشتگیری، کاش و هەناردەکردنی کتێبخانە</string>
+    <string name="verse_downloads_delete_partial">هەندێک دابەزاندن نەتوانرا بسڕدرێتەوە. %1$s هێشتا لە تەلەفۆنەکەتە.</string>
+    <string name="verse_downloads_location_app_folder">فۆڵدەری ئەپی Verse</string>
+    <string name="verse_library_identify_failed_soft">نەتوانرا بناسرێت — بۆ هەوڵدانەوە دەست لێبدە</string>
+    <string name="verse_profile_sign_in_unavailable">چوونەژوورەوە هێشتا لەم وەشانەدا بەردەست نییە. هەموو شتێکی تر بەبێ هەژمار کاردەکات.</string>
+    <string name="verse_theme_colors_on">ڕەنگەکانی Verse چالاکن</string>
+    <string name="verse_theme_colors_off">ڕەنگی تر چالاکن. ڕووناک، تاریک یان سیستەم هەڵبژێرە بۆ بەکارهێنانی ڕەنگەکانی Verse.</string>
+    <string name="verse_list_candidates_loading">ناونیشانەکانت باردەکرێن…</string>
+    <string name="verse_list_candidates_failed">ناونیشانەکانت بارنەکران.</string>
+
+    
+    <string name="verse_sources_all_off">سەرچاوەکانت کوژاونەتەوە. دەتوانیت لە Extensions دووبارە هەڵیانبکەیتەوە.</string>
+    <string name="verse_sources_manage_extensions">بەڕێوەبردنی Extensions</string>
+
+    
+    <string name="verse_manual_match_action">ئەم ناونیشانە بدۆزەرەوە</string>
+    <string name="verse_manual_match_explain">نەمانتوانی ئەم ناونیشانە بەشێوەی خۆکار بگونجێنین. دروستەکە هەڵبژێرە:</string>
+    <string name="verse_manual_match_none">هیچ کام لەمانە نییە</string>
+    <string name="verse_manual_match_no_results">بۆ ئەم ناونیشانە هیچمان نەدۆزییەوە.</string>
+    <string name="verse_manual_match_failed">نەتوانرا گونجاوەکان باربکرێن. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.</string>
+    <string name="verse_manual_match_searching">گەڕان…</string>
+    <string name="verse_work_scanlators_title">سکانلەیتەرەکان</string>
+
+    
+    <string name="verse_manual_match_search_hint">ناونیشانەکە بە ئینگلیزی یان ڕۆماجی بنووسە</string>
+    <string name="verse_manual_match_search_action">گەڕان</string>
+
+    
+    <string name="verse_restore_sentence">ئەمە کتێبخانە و لیست و ڕێکخستنەکانت لە فایلی پاڵپشتییەکە دەگەڕێنێتەوە کە هەڵتبژاردووە. ئەوەی ئێستا لەسەر ئەم مۆبایلەیە بە ناوەڕۆکی فایلەکە دەگۆڕدرێت.</string>
+    <string name="verse_restore_chosen_file">فایلەکەی هەڵتبژاردووە: %1$s</string>
+    <string name="verse_restore_unnamed_file">فایلی پاڵپشتی</string>
+    <string name="verse_restore_checking">ئەم فایلە دەپشکنرێت…</string>
+    <string name="verse_restore_working">پاڵپشتییەکەت دەگەڕێنرێتەوە… ئەمە دەتوانێت کەمێک بخایەنێت. دەتوانیت ئەم شاشەیە بەجێبهێڵیت — کاتێک تەواو دەبێت Verse ئاگادارت دەکاتەوە.</string>
+    <string name="verse_restore_done">کتێبخانەکەت گەڕایەوە. ڕێکخستنەکان لەگەڵ پەڕگەکە دەگونجێن، جگە لە ڕێکخستنی ناوەڕۆکەکەت کە گەڕاندنەوە هەرگیز بەرزی ناکاتەوە.</string>
+    <string name="verse_restore_failed">گەڕاندنەوەکە تەواو نەبوو. کتێبخانەکەت بپشکنە، پاشان دووبارە هەوڵبدەرەوە — یان فایلێکی پاڵپشتی دیکە هەڵبژێرە.</string>
+    <string name="verse_restore_invalid_file">ئەم فایلە وەک پاڵپشتی Verse نەخوێنرایەوە. فایلێکی پاڵپشتی هەڵبژێرە کە Verse دروستی کردووە و دووبارە هەوڵبدەرەوە.</string>
+    <string name="verse_restore_missing_note">هەندێک شت لەم پاڵپشتییەدا پێویستیان بە سەرچاوە یان هەژمار هەیە کە هێشتا لەسەر ئەم مۆبایلە ئامادە نین. هێشتا دەتوانیت بگەڕێنیتەوە؛ ئەو بەشانە لەوانەیە نەکرێنەوە تا زیادیان نەکەیت.</string>
+    <string name="verse_restore_pick_other">فایلێکی دیکە هەڵبژێرە</string>
+    <string name="verse_downloads_location_loading">دەپشکنرێت…</string>
+    <string name="verse_library_list_will_show">کاتێک Done دەستلێدەدەیت دەردەکەوێت</string>
+    <string name="verse_library_list_keep_hidden">بە شاراوە بهێڵەرەوە</string>
+    <string name="verse_library_removed_count">%1$d ناونیشان لە کتێبخانەکەت لابران</string>
+
+    
+    <string name="verse_genre_yaoi">یاوی</string>
+    <string name="verse_genre_yuri">یوری</string>
+    <string name="verse_genre_shounen_ai">شۆنن ئای</string>
+    <string name="verse_genre_shoujo_ai">شۆجۆ ئای</string>
+    <string name="verse_search_clear_genre">پاککردنەوەی ژانر</string>
+    <string name="verse_discover_sources_tier_hidden">ڕێکخستنی ناوەڕۆکەکەت سەرچاوەکانت دەشارێتەوە. بیگۆڕە بۆ ئەوەی لێرە بیانبینیت.</string>
+    <string name="verse_discover_change_content_setting">گۆڕینی ڕێکخستنی ناوەڕۆک</string>
+    <string name="verse_discover_sources_language_hidden">ڕێکخستنی زمانەکەت سەرچاوەکانت دەشارێتەوە. زمانێک لە سەرچاوەکاندا بکەرەوە بۆ ئەوەی لێرە بیانبینیت.</string>
+
+    
+    <string name="verse_restore_waiting">گەڕاندنەوەیەکی تر سەرەتا تەواو دەبێت. گەڕاندنەوەکەت خۆی دەست پێ دەکات. دەتوانیت ئەم شاشەیە بەجێ بهێڵیت — Verse بۆت دەستی پێ دەکات.</string>
+    <string name="verse_restore_background">گەڕاندنەوەکە هێشتا لە پاشبنەما بەردەوامە. دەتوانیت بڕۆیت — کاتێک تەواو دەبێت کتێبخانەکەت نوێ دەبێتەوە.</string>
+    <string name="verse_library_selected_list_a11y">لیستی %1$s هەڵبژێردراوە. دەست لێبدە بۆ پیشاندانی لیستە سەرەکییەکەت.</string>
+    <string name="verse_library_titles_in_list">%1$s ناونیشان لەم لیستەدا</string>
+    <string name="verse_library_titles_in_list_one">1 ناونیشان لەم لیستەدا</string>
+    <string name="verse_library_titles_all_lists">%1$s ناونیشان لە هەموو لیستەکاندا</string>
+    <string name="verse_library_titles_all_lists_one">1 ناونیشان لە هەموو لیستەکاندا</string>
+
+    
+    <string name="verse_home_badge_unread">بەش و ئەڵقە نەخوێندراوەکان لە سەرچاوەکانی کە دەتوانیت بیانبینیت: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">پاشەکەوت دەکرێت…</string>
+    <string name="verse_manual_match_confirm_failed">نەتوانرا ئەم گونجاندنە پاشەکەوت بکرێت. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە.</string>
+
+    
+    <string name="verse_download_nothing_new">هیچ شتێکی نوێ نییە بۆ داگرتن.</string>
+    <string name="verse_sources_extensions_off">سەرچاوە دامەزراوەکانت کوژاوەتەوە. لە Extensions دووبارە هەڵیانبکەرەوە.</string>
+    <string name="verse_sources_only_local">تا ئێستا تەنها فایلە خۆجێییەکانت هەن.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">ڕێکخستنی ناوەڕۆکەکەت ئەم سەرچاوەیە دەشارێتەوە. بیگۆڕە بۆ بینینی ناونیشانەکانی لێرە.</string>
+    <string name="verse_discover_trending_tier_hidden">ڕێکخستنی ناوەڕۆکەکەت ناونیشانە باوەکان دەشارێتەوە. بیگۆڕە بۆ بینینیان لێرە.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">تەواو. %1$d سەرچاوە دامەزرا. %2$d بەهۆی ڕێکخستنی ناوەڕۆکەکەتەوە تێپەڕێنران.</string>
+    <string name="verse_download_done_skipped_failures">%2$d بەهۆی ڕێکخستنی ناوەڕۆکەکەتەوە تێپەڕێنران. %1$d دامەزرا، %3$d دامەزرا نەبوو. لە خوارەوە دووبارە هەوڵ بدە.</string>
+    <string name="verse_download_stopped_skipped">وەستا. %1$d سەرچاوە دامەزرا. %2$d بەهۆی ڕێکخستنی ناوەڕۆکەکەتەوە تێپەڕێنران.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">ئێستا هیچ سەردێڕێکی %1$sی باو نییە.</string>
+    <string name="verse_search_locals_only_tier_hidden">ئێستا دەتوانرێت تەنها لە پەڕگە ناوخۆییەکانت بگەڕێیت. سەرچاوەکانی ترت بە هۆی ڕێکخستنی ناوەڕۆکەکەتەوە شاردراونەتەوە.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">ڕێکخستنی ناوەڕۆکەکەت ئەم ناونیشانە دەشارێتەوە. بیگۆڕە بۆ ئەوەی لێرە زیاتر دەربارەی ببینیت.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">بازیابیەکە پێش تەواوبوون هەڵوەشایەوە.</string>
+    <string name="verse_restore_foreign_running">بازیابیەک لە ئێستاوە بەڕێوە دەچێت. کاتێک تەواو بوو، دەتوانیت ئەم پەڕگەیە بگەڕێنیتەوە.</string>
+    <string name="verse_library_tier_hidden_count">%1$d ناونیشان بە ڕێکخستنی ناوەڕۆکەکەت شاردراونەتەوە</string>
+    <string name="verse_library_tier_hidden_one">1 ناونیشان بە ڕێکخستنی ناوەڕۆکەکەت شاردراوەتەوە</string>
+    <string name="verse_library_list_hidden_search">هیچ گونجانێک لەم لیستەدا نییە. گونجانەکانت لە لیستەکانی ترتدان.</string>
+    <string name="verse_library_list_hidden_filter">فلتەری جۆرەکەت ئەم لیستە دەشارێتەوە.</string>
+    <string name="verse_library_search_type_hidden">فلتەری جۆرەکەت گونجانەکانت دەشارێتەوە.</string>
+    <string name="verse_library_see_your_titles">ناونیشانەکانت ببینە</string>
+    <string name="verse_tier_auth_failed">ئەوە سەرکەوتوو نەبوو. ڕێکخستنی ناوەڕۆکەکەت نەگۆڕاوە.</string>
+    <string name="verse_profile_avatar_too_large">ئەو وێنەیە زۆر گەورەیە. وێنەیەکی بچووکتر هەڵبژێرە.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">هەڵبژاردنی زیاتر بۆ %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">لە لیستە دەرخەکانندا هیچ هاوتایەک نییە. هاوتاکانت لە لیستە شاراوەکاندان.</string>
+    <string name="verse_library_type_hidden_lists">لە لیستە دەرخەکانندا هیچ ناونیشانێکی ئەم جۆرە نییە. ناونیشانەکانت لە لیستە شاراوەکاندان.</string>
+    <string name="verse_library_titles_hidden_lists">ناونیشانەکانت لە لیستە شاراوەکاندان.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">سەردێڕی شاراوە</string>
+    <string name="verse_list_add_check_failed">نەتوانرا ئێستا ئەم ناونیشانە بپشکنرێت. کەمێک دواتر هەوڵ بدەرەوە.</string>
+    <string name="verse_downloads_delete_still_working">هێشتا دابەزاندنەکان دەسڕدرێنەوە. ئەمە لەوانەیە کاتێک بخایەنێت.</string>
+    <string name="verse_downloads_deleting_hide">بشارەوە</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">هیچ ئەنجامێک بۆ «%1$s» لە پەڕگە ناوخۆییەکانتدا نییە. بۆ گەڕانی زیاتر سەرچاوە زیاد بکە.</string>
+    <string name="verse_work_tier_unchecked">ئەم ناونیشانە هێشتا پشکنینی بۆ نەکراوە، بۆیە بۆ ئێستا شاراوە دەمێنێتەوە. دووبارە هەوڵ بدە، یان ڕێکخستنی ناوەڕۆکەکەت بگۆڕە بۆ بینینی.</string>
+    <string name="verse_list_add_hidden_by_tier">ئەو ناونیشانە بە ڕێکخستنی ناوەڕۆکەکەت شاردراوەتەوە، بۆیە زیاد نەکرا.</string>
+    <string name="verse_download_run_error">شتێک هەڵە ڕوویدا، بۆیە داگرتنەکە زوو وەستا. %1$d سەرچاوە دامەزران. لە خوارەوە دووبارە هەوڵ بدەرەوە.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">ئێستا دەتوانرێت تەنها لە پەڕگە ناوخۆییەکانت بگەڕێیت. سەرچاوەکانت کوژاونەتەوە.</string>
+    <string name="verse_search_locals_only_language_hidden">ئێستا دەتوانرێت تەنها لە پەڕگە ناوخۆییەکانت بگەڕێیت. ڕێکخستنی زمانەکەت سەرچاوەکانت دەشارێتەوە.</string>
+    <string name="verse_work_tier_checking">پشکنینی ئەم ناونیشانە…</string>
+    <string name="verse_work_tier_unchecked_no_match">ئەم ناونیشانە هێشتا پشکنینی بۆ نەکراوە، بۆیە بۆ ئێستا شاراوە دەمێنێتەوە. ناونیشانە دروستەکە بدۆزەرەوە بۆ پشکنینی، یان ڕێکخستنی ناوەڕۆکەکەت بگۆڕە بۆ بینینی.</string>
+    <string name="verse_profile_list_more_title_one">۱ ناونیشانی تر</string>
+    <string name="verse_profile_list_more_titles">%1$d ناونیشانی تر</string>
+    <string name="verse_language_results_count">زمانەکان: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">ڕێکخستنی ناوەڕۆکەکەت نەگەڕایەوە، بۆیە وەک خۆی دەمێنێتەوە. هەموو شتەکانی تر گەڕاونەتەوە.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">پشکنینی ١ ناونیشان…</string>
+    <string name="verse_profile_list_checking_count">پشکنینی %1$d ناونیشان…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Reytinqləri yükləmək mümkün olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">لە %1$s دۆزرایەوە — لە ئەنجامەکانی خوارەوە بیکەرەوە</string>
+
+    <!-- Verse -->
+    <string name="not_selected">هەڵنەبژێردراوە</string>
+    <string name="selected">هەڵبژێردراوە</string>
 </resources>

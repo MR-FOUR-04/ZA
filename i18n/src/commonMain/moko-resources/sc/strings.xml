@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Nùmene</string>
     <string name="categories">Categorias</string>
@@ -841,21 +841,15 @@
     <string name="export">Esporta</string>
     <string name="theme_monochrome">Monocromo</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Mustra sas fontes de anime NSFW</string>
-    <string name="pref_manga_content_tier">Nivellu de cuntenutu de su manga</string>
-    <string name="pref_manga_content_tier_safe_only">Solu seguru</string>
-    <string name="pref_manga_content_tier_safe_mixed">Seguru + mescladu</string>
+    
+    <string name="pref_manga_content_tier">Livellu de cuntenutu</string>
+    <string name="pref_manga_content_tier_safe_only">Cua 18+</string>
     <string name="pref_manga_content_tier_all">Totu, incluende NSFW (18+)</string>
     <string name="unified_search_title">Chirca unificada</string>
     <string name="unified_search_hint">Chirca in totu sas fontes tuas…</string>
     <string name="unified_search_tab_all">Totu</string>
-    <string name="unified_search_tab_arabic">Fontes àrabas</string>
-    <string name="unified_search_tab_english">Fontes inglesas</string>
     <string name="unified_search_show_more">Mustra de prus</string>
     <string name="unified_search_exact_match">Cunfrontu esatu</string>
-    <string name="unified_search_source_error">Non s\'est pòdidu chircare in custa fonte</string>
-    <string name="unified_search_no_sources">Ancora peruna fonte installada</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -876,10 +870,7 @@
     <string name="work_relation_summary">Resumu</string>
     <string name="work_relation_other">Relatzionadu</string>
     <string name="verse_profile">Profilu</string>
-    <string name="verse_profile_signed_out_title">Su profilu Verse tuo</string>
-    <string name="verse_profile_signed_out_summary">Intra pro sincronizare sa biblioteca tua e s\'avanzamentu de letura intre sos dispositivos, valutare òperas, creare listas pùblicas e sighire àteros letores. S\'aplicatzione abarrat in totu utilizàbile fintzas sena contu.</string>
     <string name="verse_sign_in_google">Intra cun Google</string>
-    <string name="verse_sign_in_coming_soon">S\'intrada at a bènnere luego</string>
     <string name="verse_sign_out">Essi</string>
     <string name="verse_delete_account">Iscantzella su contu</string>
     <string name="verse_delete_account_confirm">Iscantzella su contu Verse tuo e totu sos datos sincronizados? Custu non si podet annullare. Sa biblioteca locale tua in custu dispositivu at a abarrare sena tocare.</string>
@@ -892,16 +883,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Modìfica su profilu</string>
     <string name="verse_change_avatar">Càmbia s\'avatar</string>
-    <string name="verse_privacy_note">Sa sincronizatzione sarvat sas intradas de sa biblioteca tua e s\'avanzamentu de letura/castiu, sas valutatziones e sas listas tuas, e su profilu tuo. Non si càrrigat nudda mentras ses fora. Iscantzellende su contu tuo s\'ograt totu de su serbidore.</string>
-    <string name="verse_stats_works">Òperas</string>
-    <string name="verse_stats_completed">Cumpletadas</string>
     <string name="verse_followers">Sighidores</string>
     <string name="verse_following">Sighidos</string>
     <string name="verse_follow">Sighi</string>
     <string name="verse_unfollow">Lassa de sighire</string>
-    <string name="verse_find_people">Agata persones</string>
-    <string name="verse_username_search_hint">Chirca pro nùmene de utilizadore</string>
-    <string name="verse_user_not_found">Utilizadore non agatadu</string>
     <string name="verse_my_lists">Sas listas meas</string>
     <string name="verse_no_lists_yet">Ancora peruna lista</string>
     <string name="verse_create_list">Crea lista</string>
@@ -911,8 +896,6 @@
     <string name="verse_add_to_list">Agiunghi a sa lista</string>
     <string name="verse_added_to_list">Agiuntu a sa lista</string>
     <string name="verse_ratings">Valutatziones</string>
-    <string name="verse_rate_this">Valuta custa òpera</string>
-    <string name="verse_rating_average">%1$s mèdia de %2$d valutatziones Verse</string>
     <string name="verse_rating_anilist">Mèdia AniList: %s</string>
     <string name="verse_reaction_love">Mi piaghet meda</string>
     <string name="verse_reaction_like">Mi piaghet</string>
@@ -926,37 +909,16 @@
     <string name="verse_sync_failed">Sa sincronizatzione est faddida, at a torrare a proare</string>
     <string name="verse_generic_error">Calicuna cosa est andada male. Torra a proare, pro piaghere.</string>
     <string name="communityStores.title">Butegas de comunidade</string>
-    <string name="communityStores.settingsSubtitle">Repositòrios opzionale de de tres chi abilitas tue etotu</string>
-    <string name="communityStores.intro">Verse benit cun solu butegas seguras e legales abilitadas. Sas butegas de comunidade a suta sunt repositòrios de de tres: non s\'agiunghet nudda finas a cando non tocas Abilita, e Verse non ospitat nen aprovat su cuntenutu issoro.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa e manhua</string>
-    <string name="communityStores.enableAll">Abilita totu</string>
-    <string name="communityStores.enable">Abilita</string>
-    <string name="communityStores.enabled">Abilitadu</string>
     <string name="communityStores.languages">Limbas: %1$s</string>
     <string name="communityStores.arabicVerified">Includet fontes àrabas</string>
     <string name="communityStores.origin">Orìgine: %1$s</string>
     <string name="communityStores.fingerprint">Crae de firma: %1$s</string>
-    <string name="communityStores.tierSafe">Seguru</string>
-    <string name="communityStores.tierMixed">Mescladu</string>
-    <string name="communityStores.tierMixed18">Mescladu +18</string>
     <string name="communityStores.thirdPartyWarning">Repositòriu de de tres, agiuntu pro iscòlta tua. Verse non ospitat nen aprovat su cuntenutu suo.</string>
     <string name="communityStores.selfHostedNote">Ospitadu dae te etotu: custu si connetit a unu serbidore e a una biblioteca chi gestis tue etotu. Non b\'at perunu catàlogu pùblicu.</string>
     <string name="communityStores.upgradeNote">Custa butega impreat su formadu modernu de butega. Sas estensiones suas s\'installant e funzionant a deretu.</string>
     <string name="communityStores.openMangaRepos">Aberi sas butegas de estensiones manga</string>
-    <string name="communityStores.enableAllDialogTitle">Abilitare totu sas butegas de comunidade?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Custu agiunghet cada butega de comunidade de anime a suta comente repositòriu de de tres, pro iscòlta tua.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Custu agiunghet cada butega de comunidade de manga a suta comente repositòriu de de tres, pro iscòlta tua.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Sas fontes pro adultos (+18) abarrant cuadas francu chi non allumes sa preferèntzia de sas fontes NSFW in sas impostatziones de Navigatzione.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse non est responsàbile pro su cuntenutu, sa disponìbilidade o sa seguresa de de tres. Podis bogare cada butega in cada momentu.</string>
-    <string name="communityStores.enableAllConfirm">Abilita totu</string>
-    <string name="communityStores.summaryTitle">Butegas de comunidade</string>
-    <string name="communityStores.summarySuccess">%1$s — abilitadu</string>
-    <string name="communityStores.summaryFailed">%1$s — non s\'est pòdidu agiùnghere</string>
-    <string name="communityStores.errorNetwork">Non s\'est pòdidu agiùnghere: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Non s\'est pòdidu agiùnghere: su repositòriu non s\'est pòdidu verificare.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Non s\'est pòdidu agiùnghere: un\'àteru repositòriu impreat giai custa crae de firma.</string>
-    <string name="communityStores.errorNeedsUpgrade">Non s\'est pòdidu agiùnghere: custa butega non s\'est pòdida verificare.</string>
     <string name="communityStores.descGeneric">Repositòriu de estensiones de de tres.</string>
     <string name="communityStores.descYuzonoAnime">Su catàlogu de anime prus mannu, cun sa cobertura prus forte de fontes àrabas prus fontes inglesas e globales.</string>
     <string name="communityStores.descSecozzi">Casta dae sa biblioteca Jellyfin, Stremio o Torbox tua. Abilitadu pro definidura ca servit solu mèdia chi ospitas tue etotu.</string>
@@ -975,91 +937,39 @@
     <string name="verse_update_now">Agiorna como</string>
     <string name="verse_update_later">Apustis</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">A pitzu de Verse</string>
-    <string name="about_verse_disclaimer">Verse est unu letore e unu riprodutore pro sas fontes chi agiunghes tue etotu. Verse no ospitat, no sarbat e no distribuet perunu materiale — sa biblioteca tua, sas fontes tuas.</string>
     <string name="browse_clear_filters">Boga sos filtros</string>
-    <string name="browse_empty_results_hint">Inoghe nudda currispondet a sos filtros tuos. Bogalos, o cherca in totu sas fontes tuas.</string>
-    <string name="browse_from_source">dae %1$s</string>
     <string name="browse_genre_all">Totu sos gèneres</string>
-    <string name="browse_listing_latest">Più reghentes</string>
     <string name="browse_listing_popular">Populares</string>
-    <string name="browse_no_sources_message">Verse leghet dae sas fontes chi agiunghes tue. Agiunghe sa prima fonte tua pro cumintzare a navigare.</string>
-    <string name="browse_no_sources_title">Ancora peruna fonte</string>
-    <string name="browse_results_count">%1$s resurtados</string>
-    <string name="browse_search_all_sources">Cherca in totu sas fontes</string>
-    <string name="browse_source_error_title">No s\'est pòdidu carrigare custa fonte</string>
     <string name="ext_add_store_and_trust">Agiunghe sa butega e fida·ti</string>
     <string name="ext_add_store_named_and_trust">Agiunghe %1$s e fida·ti</string>
     <string name="ext_counts_available">%1$s disponìbiles</string>
     <string name="ext_counts_hidden_content">%1$s cuados dae su filtru de cuntènnidos</string>
     <string name="ext_counts_hidden_language">%1$s cuados dae sa limba</string>
     <string name="ext_no_stores_message">Ancora no est istada agiunta peruna butega de estensiones, duncas no b\'at nudda dae instalare. Agiunghe una butega pro bìdere sas estensiones.</string>
-    <string name="home_because_section">Ca as lèghidu</string>
-    <string name="home_because_subtitle">Cussìgios dae sos metadatos de AniList, basados in sa biblioteca tua</string>
     <string name="home_because_title">Ca as lèghidu %1$s</string>
-    <string name="home_browse_all">Nàviga in totu sas fontes tuas</string>
     <string name="home_continue_title">Sighi</string>
-    <string name="home_customize">Personaliza s\'Inìtziu</string>
     <string name="home_empty_add_sources">Agiunghe fontes</string>
-    <string name="home_empty_browse">Nàviga</string>
-    <string name="home_empty_message">Verse mustrat inoghe sa biblioteca tua e sas fontes tuas. Agiunghe fontes pro cumintzare a lèghere e a castiare.</string>
     <string name="home_empty_title">Su Verse tuo est bòidu</string>
     <string name="home_hero_continue">Sighi</string>
     <string name="home_hero_details">Detàllios</string>
-    <string name="home_hero_read">Lèghe</string>
-    <string name="home_new_chapters_subtitle">Dae sa biblioteca tua, in sos ùrtimos 7 dies</string>
     <string name="home_new_chapters_title">Capìtulos e episòdios noos</string>
     <string name="home_popular_on_source">Populare in %1$s</string>
-    <string name="home_popular_section">Populares in sas fontes tuas</string>
-    <string name="home_popular_source_note">In diretta dae sa fonte tua — Verse no ospitat nudda</string>
-    <string name="home_search_hint">Cherca in sas fontes tuas</string>
-    <string name="home_section_hidden">Cuadu</string>
-    <string name="home_section_hide">Cua</string>
-    <string name="home_section_pin">Fissa in artu</string>
-    <string name="home_section_pinned">Fissadu</string>
-    <string name="home_section_visible">Mustradu</string>
     <string name="home_see_all">Bide·los totu</string>
-    <string name="home_setup_choose">Iscerra sas butegas</string>
-    <string name="home_setup_enable_anime">Ativa totu sas butegas anime</string>
-    <string name="home_setup_enable_manga">Ativa totu sas butegas manga</string>
-    <string name="home_setup_message">Verse no ospitat nudda — leghet e riproduet dae sas fontes chi agiunghes tue. Ativa sas butegas de sa comunidade pro prenare sos iscaffales tuos, o iscerra sas tuas.</string>
-    <string name="home_setup_title">Agiunghe sas fontes tuas</string>
-    <string name="home_tier_chip">Cuntènnidos: %1$s</string>
-    <string name="home_tier_dialog_message">Verse mustrat petzi sas estensiones chi currispondent a su livellu de cuntènnidos tuo. Abbassende·lu s\'aplicat deretu; artziende·lu dimandat cunfirma in sas impostatziones de Naviga.</string>
-    <string name="home_top_ten_title">Top 10 de oe</string>
-    <string name="home_trending_source_note">Informatziones de tendèntzia dae sos metadatos de AniList — tocca pro l\'agatare in sas fontes tuas</string>
     <string name="home_trending_title">In tendèntzia como</string>
     <string name="label_home">Inìtziu</string>
-    <string name="library_category_empty">Ancora nudda in custa categoria. Agiunghe tìtulos dae Naviga o dae s\'Inìtziu.</string>
-    <string name="library_empty_browse_sources">Agiunghe fontes</string>
-    <string name="library_empty_discover">Iscoberi</string>
-    <string name="library_empty_message">Sos tìtulos chi sarbas dae sas fontes tuas ant a bìvere inoghe — manga, manhwa e anime paris.</string>
-    <string name="library_empty_title">Sa biblioteca tua est bòida</string>
     <string name="library_filter_all">Totu</string>
-    <string name="library_progress_count">%1$s de %2$s</string>
-    <string name="library_remove_confirmation">Boga sos tìtulos iscèrridos dae sa biblioteca tua? S\'istòria de letura tua abarrat.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Creschente</string>
     <string name="sort_direction_descending">Calahende</string>
     <string name="sources_add_extensions">Agiunghe estensiones</string>
     <string name="sources_anime_extensions">Estensiones anime</string>
-    <string name="sources_anime_stores">Butegas de estensiones anime</string>
-    <string name="sources_community_stores_subtitle">Butegas optzionales de tertzas partes chi ativas tue etotu</string>
     <string name="sources_disable_source">Disativa sa fonte</string>
-    <string name="sources_intro">Verse no ospitat nudda — totu su chi b\'est inoghe benit dae sas fontes chi agiunghes tue. Instala sas estensiones, a pustis lèghe e càstia dae issas in Naviga.</string>
-    <string name="sources_manage_stores_subtitle">Repositòrios dae ue s\'instalant sas estensiones tuas</string>
     <string name="sources_manga_extensions">Estensiones manga e manhwa</string>
-    <string name="sources_manga_stores">Butegas de estensiones manga</string>
-    <string name="sources_more_subtitle">Sas fontes, sas estensiones e sas butegas tuas</string>
-    <string name="sources_my_sources">Sas fontes mias</string>
     <string name="sources_none_installed">Ancora peruna fonte instalada. Agiunghe un\'estensione inoghe in bassu e sas fontes suas cumparent inoghe deretu.</string>
     <string name="sources_open_source">Aberi sa fonte</string>
     <string name="sources_search_hint">Cherca in sas fontes tuas</string>
-    <string name="sources_stores">Butegas</string>
-    <string name="sources_tier_subtitle">Cuntròllat cale estensiones si mustrant</string>
-    <string name="sources_title">Fontes e estensiones</string>
-    <string name="sources_untrusted_count">%1$s no fidàbiles</string>
     <string name="sources_updates_count">%1$s atualizatziones</string>
     <string name="store_fetch_failed_title">Non s\'est pòdidu lomper a carchi butega</string>
     <string name="store_match_banner_message">Custas estensiones sunt firmadas dae una butega chi ancora no as agiuntu. Agiunghe sa butega e devènnent fidàbiles.</string>
@@ -1072,6 +982,577 @@
     <string name="updates_filter_yesterday">Eris</string>
     <string name="work_find_in_sources">Agata in sas fontes tuas</string>
     <string name="work_franchise_order">Òrdine de visione / letura</string>
-    <string name="work_metadata_source_note">Detàllios e informatziones de arte dae sos metadatos de AniList. Verse no ospitat nudda — sa letura e sa visione acontèssent in sas fontes tuas.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">No s\'est pòdidu carrigare sa pàgina printzipale. Controlla sa connessionne e torna a proare.</string>
+    <string name="verse_home_featured_page">In evidèntzia %1$d de %2$d</string>
+
+    
+    <string name="verse_discover_title">Iscoberi</string>
+    <string name="verse_discover_trending">In tendèntzia immoi</string>
+    <string name="verse_discover_no_sources">Agiungi una sorgente po cumintzare a lèghere e castiare.</string>
+    <string name="verse_discover_no_results">Nudda currispondet a is filtros tuos.</string>
+    <string name="verse_discover_search_prompt">Chirca anime, manga e manhwa in is sorgentes tuas.</string>
+    <string name="verse_discover_no_match">Nisciunu resurtadu po \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Agiungi prima una sorgente, a pustis chirca innoi.</string>
+    <string name="verse_discover_clear_search">Cancella chirca</string>
+    <string name="verse_discover_trending_error">Is tendèntzias no si funt pòdidas carrigare immoi.</string>
+
+    
+    <string name="verse_work_about">A subra</string>
+    <string name="verse_work_read_more">Legi de prus</string>
+    <string name="verse_work_read_less">Legi de mancu</string>
+    <string name="verse_work_no_description">Ancora peruna descritzioni.</string>
+    <string name="verse_work_details">Detàllius</string>
+    <string name="verse_work_more">De prus</string>
+    <string name="verse_work_load_error">Non s\'est pòdidu carrigare prus detàllios de custu tìtulu.</string>
+    <string name="verse_work_start_reading">Cumintza a legi</string>
+    <string name="verse_work_continue_reading">Sighi · Capìtulu %1$s</string>
+    <string name="verse_work_read_from_start">Legi de su cumintzu</string>
+    <string name="verse_work_start_watching">Cumintza a castiai</string>
+    <string name="verse_work_continue_watching">Sighi · Episòdiu %1$s</string>
+    <string name="verse_work_continue_watching_plain">Sighi a castiai</string>
+    <string name="verse_work_watch_from_start">Castia de su cumintzu</string>
+    <string name="verse_work_tracking">Tracciamentu</string>
+    <string name="verse_work_copy_link">Còpia su ligòngiu</string>
+    <string name="verse_work_source_settings">Impostatzionis de sa fonti</string>
+    <string name="verse_work_sort_newest">Prima is prus nous</string>
+    <string name="verse_work_sort_oldest">Prima is prus betzus</string>
+    <string name="verse_work_no_chapters">Ancora perunu capìtulu.</string>
+    <string name="verse_work_no_episodes">Ancora perunu episòdiu.</string>
+    <string name="verse_work_no_seasons">Ancora peruna stajoni.</string>
+    <string name="verse_work_read_state">Lègidu</string>
+    <string name="verse_work_watched_state">Castiau</string>
+    <string name="verse_work_next">Sighenti</string>
+    <string name="verse_work_downloaded">Scarrigau</string>
+    <string name="verse_work_downloading">Scarrigamentu</string>
+    <string name="verse_work_sign_in">Intra</string>
+    <string name="verse_work_sign_in_prompt">Intra po valutai custu tìtulu e ddu salvai in is listas tuas.</string>
+    <string name="verse_work_your_rating">Sa valutatzioni tua</string>
+    <string name="verse_work_your_reaction">Sa reatzioni tua</string>
+    <string name="verse_work_be_first">Valuta custu tìtulu po primu.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d valutatzionis</string>
+    <string name="verse_work_average_rating">Valutatzioni mèdia</string>
+    <string name="verse_work_find_hint">Cerca custu tìtulu in is fontis tuas.</string>
+    <string name="verse_work_also_known_as">Connòscidu puru che</string>
+    <string name="verse_work_format">Formau</string>
+    <string name="verse_work_year">Annu</string>
+    <string name="verse_work_next_update">Aggiornamentu sighenti</string>
+    <string name="verse_work_related_on_source">Correladus in custa fonti</string>
+    <string name="verse_work_type">Tipu</string>
+    <string name="verse_work_source">Fonti</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">In custa lista no bi at galu nudda.</string>
+    <string name="verse_library_category_main">Printzipale</string>
+    <string name="verse_library_clear_search">Limpa sa chirca</string>
+    <string name="verse_library_discover_titles">Iscoberi tìtulos</string>
+    <string name="verse_library_done">Fatu</string>
+    <string name="verse_library_empty_sentence">Sos tìtulos chi sarvas ant a bìvere inoghe.</string>
+    <string name="verse_library_more_options">Àteras optziones</string>
+    <string name="verse_library_no_results_sentence">Nudda currispondet a sa chirca tua.</string>
+    <string name="verse_library_random_title">Aberi unu tìtulu a casu</string>
+    <string name="verse_library_remove">Boga</string>
+    <string name="verse_library_search_hint">Chirca in sa biblioteca tua</string>
+    <string name="verse_library_selected_count">%1$s seletzionados</string>
+    <string name="verse_profile_about_anilist_credit">Sos detàllios de sos tìtulos e sas informatziones de sas illustratziones benint dae AniList.</string>
+    <string name="verse_profile_account">Contu</string>
+    <string name="verse_profile_following_empty">Cando sighis letores, ant a aparèssere inoghe.</string>
+    <string name="verse_profile_following_title">Personas chi sighis</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Sos datos tuos</string>
+    <string name="verse_profile_group_your_app">S\'aplicatzione tua</string>
+    <string name="verse_profile_no_followers_sentence">Galu perunu sighidore.</string>
+    <string name="verse_profile_no_following_sentence">Galu no sighis a nemos.</string>
+    <string name="verse_profile_no_lists_sentence">Galu no tenes listas.</string>
+    <string name="verse_profile_replay_tour">Torra a fàghere su giru</string>
+    <string name="verse_profile_retry">Prova torra</string>
+    <string name="verse_profile_sign_in_sentence">Intra pro sincronizare sa biblioteca tua e sighire letores.</string>
+    <string name="verse_profile_sources">Fontes</string>
+    <string name="verse_profile_stats_chapters">Capìtulos lègidos</string>
+    <string name="verse_profile_stats_episodes">Episòdios bidos</string>
+    <string name="verse_profile_stats_titles">Tìtulos sighidos</string>
+    <string name="verse_profile_updates">Agiornamentos</string>
+    <string name="verse_profile_user_not_found_sentence">No amus pòdidu agatare custu letore.</string>
+    <string name="verse_profile_group_help">Agiudu e in contu de</string>
+    <string name="verse_profile_advanced">Avantzadu</string>
+    <string name="verse_profile_advanced_subtitle">Letore, riprodutore e àteru</string>
+    <string name="verse_profile_content_tier_message">Cuare 18+ cuat titulos 18+ e fontes pro adultos. Sas fontes mistas abarrant visìbiles. Mustrare totu pedet sa cunfirma de su dispositivu.</string>
+
+    
+    <string name="verse_first_run_title">Scebera sa limba</string>
+    <string name="verse_first_run_subtitle">La podes cambiare a pustis in sas Impostatziones.</string>
+    <string name="verse_first_run_continue">Cuntinua</string>
+    <string name="verse_tour_home">Custu est s\'initziu tou. Inoghe aparent sos tìtulos novos e populares.</string>
+    <string name="verse_tour_browse">Inoghe agatas anime, manga e manhwa.</string>
+    <string name="verse_tour_library">Totu su chi sighis est inoghe.</string>
+    <string name="verse_tour_done_title">Ses prontu!</string>
+    <string name="verse_tour_done">Gode de Verse. Cumintza iscarrighende sas fontes tuas.</string>
+    <string name="verse_tour_next">A pustis</string>
+    <string name="verse_tour_skip">Iscurta su giru</string>
+    <string name="verse_tour_finish">Piga fontes</string>
+    <string name="verse_download_all_sources">Iscàrriga totu sas fontes</string>
+    <string name="verse_download_all_subtitle">Annanghet fontes cun unu tocu. Podes fintzas iscerrare sas tuas in basciu.</string>
+    <string name="verse_downloading_sources">Iscarrighende fontes…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Fatu. %1$d fontes installadas.</string>
+    <string name="verse_download_done_failures">%1$d installadas, %2$d non si sunt pòdidas installare. Torra a proare in basciu.</string>
+    <string name="verse_source_install">Installa</string>
+    <string name="verse_source_installing">Installende…</string>
+    <string name="verse_source_installed">Installadu</string>
+    <string name="verse_details">Detàllios</string>
+    <string name="verse_hide_details">Cuada detàllios</string>
+    <string name="verse_stores_intro_short">Isceglie una butega pro agiùnghere sas fontes suas.</string>
+    <string name="verse_store_short_yuzono">Anime in àrabu, inglesu e àteru</string>
+    <string name="verse_store_short_secozzi">Sa biblioteca tua Jellyfin o Stremio</string>
+    <string name="verse_store_short_salmanbappi">Fontes de anime in medas limbas</string>
+    <string name="verse_store_short_project_nox">Àteras fontes de anime</string>
+    <string name="verse_store_short_amrkmn">Copia de seguresa de Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga e manhwa in medas limbas</string>
+    <string name="verse_store_short_bilalmesk">Manga e manhwa in àrabu e inglesu</string>
+    <string name="verse_store_short_kavita">Su servidore tou Kavita</string>
+    <string name="verse_store_short_mhrepo">Fontes de manga in medas limbas</string>
+    <string name="verse_store_short_nyora">Àteras fontes de manga</string>
+    <string name="verse_store_short_generic">Fontes pro sa biblioteca tua</string>
+    <string name="verse_sources_all_installed">Totu sas fontes sunt installadas.</string>
+    <string name="verse_store_install_failed">No si podet installare. Toca pro torrare a provare.</string>
+    <string name="verse_sources_title">Fontes</string>
+    <string name="verse_sources_preparing">Preparendi…</string>
+    <string name="verse_sources_choose_extensions">Sceberai estensiones</string>
+    <string name="verse_sources_installed_count">%1$d de %2$d installadas</string>
+    <string name="verse_sources_load_failed">No s\'est potziu carrigai is fontes. Cuntrolla sa connessioni e torra a provai.</string>
+    <string name="verse_tour_start_reading">Cumintza a ligiri</string>
+    <string name="verse_tour_step_progress">%1$d de %2$d</string>
+    <string name="verse_guide_title">Primus passus</string>
+    <string name="verse_guide_subtitle">Unus cantu passus otzionalis. Podis cambiai totu a pustis in is Impostatzionis.</string>
+
+    
+    <string name="verse_home_empty_message">Agiungi una fonti e is istòrias tuas ant a aparèssiri innoi.</string>
+    <string name="verse_home_progress_chapters">%1$s de %2$s capìtulus</string>
+    <string name="verse_home_progress_episodes">%1$s de %2$s episòdius</string>
+    <string name="verse_discover_sources">Fontes</string>
+    <string name="verse_discover_no_genre_in_source">Ancora no b\'at titulos %1$s in %2$s.</string>
+    <string name="verse_discover_section_empty">Ancora nudda inoghe.</string>
+    <string name="verse_discover_nothing_loaded">No s\'est pòdidu carrigare nudda como.</string>
+    <string name="verse_discover_offline_banner">Nudda s\'est carrigadu. Controlla sa connessionne e torra a proare.</string>
+    <string name="verse_discover_see_all_trending">Bie totu sos trend</string>
+    <string name="verse_discover_show_less">Mustra de prus pagu</string>
+    <string name="verse_discover_more_sources">Àteras fontes</string>
+    <string name="verse_discover_sources_off">Sas fontes tuas sunt istudadas. Allue una pro bider sos titulos suos inoghe.</string>
+    <string name="verse_discover_open_sources">Aberi sas fontes</string>
+    <string name="verse_discover_source_load_error">%1$s no s\'est pòdidu carrigare como.</string>
+    <string name="verse_discover_search_unreachable">Sa chirca no at pòdidu arribare a sas fontes tuas.</string>
+    <string name="verse_discover_search_empty_sources">Nudda resurtadu in %1$d àteras fontes.</string>
+    <string name="verse_discover_found_in">Agatadu in %1$s — aberinde…</string>
+    <string name="verse_discover_popular_searches">Chircas populares</string>
+    <string name="verse_discover_catalogue_error">Custa fonte no s\'est pòdidu carrigare como.</string>
+    <string name="verse_discover_catalogue_empty">Ancora nudda inoghe.</string>
+    <string name="verse_discover_in_library">In sa biblioteca</string>
+    <string name="verse_discover_search_sources_off">Sas fontes tuas sunt istudadas. Allue una, e a pustis chirca inoghe.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Otenni is fontes tuas</string>
+    <string name="verse_download_all_subtitle_count">Agiungit %1$d fontes de %2$d butegas. Podis scioberai fintzas is tuas in basciu.</string>
+    <string name="verse_sources_adding_stores">Agiunghende butegas… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Nudda innoi currespondit a s\'impostatzioni de cuntentu tua.</string>
+    <string name="verse_store_change_content_setting">Cambia s\'impostatzioni de cuntentu</string>
+    <string name="verse_store_load_failed">No s\'est pòdiu carrigai custa butega.</string>
+    <string name="verse_store_loading">Carrighende fontes…</string>
+    <string name="verse_store_set_up">Configura</string>
+    <string name="verse_store_self_hosted_hint">Aberi-lu dae Sas fontes tuas in susu pro intrare s\'indiritzu de su servidore tuo.</string>
+    <string name="verse_stores_self_hosted_title">Su server tuu</string>
+    <string name="verse_stores_self_hosted_intro">Custas si colegant a unu server chi gestis tui. No funt parti de Iscarriga totu.</string>
+    <string name="verse_store_backup_copy">Copia de seguresa</string>
+    <string name="verse_tier_safe">Seguru</string>
+    <string name="verse_tier_mixed">Mistu</string>
+    <string name="verse_tier_some_18plus">Calincunu 18+</string>
+    <string name="verse_store_error_plain">No s\'est pòdiu arribbai a custa butega. Cuntrolla sa connessioni e torra a provai.</string>
+    <string name="verse_store_error_detail">Detallu de s\'errori: %1$s</string>
+    <string name="verse_sources_no_search_results">Nisciuna fonti currespondit a «%1$s».</string>
+    <string name="verse_sources_clear_search">Limpia sa chirca</string>
+    <string name="verse_sources_untrusted_plain">%1$d asetant s\'aprovatzioni tua</string>
+
+    
+    <string name="verse_work_clear_filters">Iscantella sos filtros</string>
+    <string name="verse_work_continue_reading_plain">Sighi a lèghere</string>
+    <string name="verse_work_continue_season">Sighi · Istajone %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Sos filtros tuos cuain totu sos capìtulos.</string>
+    <string name="verse_work_filtered_empty_episodes">Sos filtros tuos cuain totu sos episòdios.</string>
+    <string name="verse_work_filtered_empty_seasons">Sos filtros tuos cuain totu sas istajones.</string>
+    <string name="verse_work_find_other_sources">Agata in àteras fontes</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Romanzu ligeru</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Film</string>
+    <string name="verse_work_format_music">Mùsica</string>
+    <string name="verse_work_format_novel">Romanzu</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Istòria ùnica</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Ispetziale</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">TV curtzu</string>
+    <string name="verse_work_list_failed">Non s\'est pòdidu agiùnghere custu a sa lista. Torra a provàre.</string>
+    <string name="verse_work_list_visibility">Chie podet bìdere custa lista?</string>
+    <string name="verse_work_migrate_plain">Muda a un\'àtera fonte</string>
+    <string name="verse_work_missing_items">Mancan %1$d nùmeros in custa lista.</string>
+    <string name="verse_work_open_anilist">Aberi in AniList</string>
+    <string name="verse_work_open_season">Aberi istajone %1$s</string>
+    <string name="verse_work_open_source_page">Aberi sa pàgina de sa fonte</string>
+    <string name="verse_work_rating_failed">Non s\'est pòdidu sarvare sa valutatzione tua. Torra a provàre.</string>
+    <string name="verse_work_ratings_count">%1$d valutatziones</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Boga dae sa biblioteca</string>
+    <string name="verse_work_role_background">Fundu</string>
+    <string name="verse_work_role_main">Printzipale</string>
+    <string name="verse_work_role_supporting">Segundàriu</string>
+    <string name="verse_work_select_hint">Mantene apretadu un\'elementu pro lu seberare.</string>
+    <string name="verse_work_showing_of">Mostrende %1$d de %2$d</string>
+    <string name="verse_work_sort_alpha">Alfabèticu</string>
+    <string name="verse_work_sort_az">Da A a Z</string>
+    <string name="verse_work_sort_date">Pro data</string>
+    <string name="verse_work_sort_number">Pro nùmeru</string>
+    <string name="verse_work_sort_source">Òrdine de sa fonte</string>
+    <string name="verse_work_sort_za">Da Z a A</string>
+    <string name="verse_work_update_interval_plain">Intervallu de verìfica de atualizatziones</string>
+    <string name="verse_work_verse_average">Mèdia de Verse</string>
+    <string name="verse_work_view_cover">Bide sa coberta</string>
+    <string name="verse_work_you_are_here">Ses inoghe</string>
+    <string name="verse_library_action_move">Isposta</string>
+    <string name="verse_library_action_read">Lègidu</string>
+    <string name="verse_library_action_unread">No lègidu</string>
+    <string name="verse_library_continue">Cuntinua</string>
+    <string name="verse_library_error_sentence">Carchi cosa est andada male carrichende sa biblioteca tua.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Bogare %1$s tìtulos dae sa biblioteca tua? S\'istòria tua de letura at a abarrar.</string>
+    <string name="verse_library_remove_confirm_one">Bogare 1 tìtulu dae sa biblioteca tua? S\'istòria tua de letura at a abarrar.</string>
+    <string name="verse_library_retry">Proa torra</string>
+    <string name="verse_library_select_titles">Seletziona tìtulos</string>
+    <string name="verse_library_show_all">Ammustra totu</string>
+    <string name="verse_library_type_empty_sentence">Ancora perunu tìtulu de custu tipu.</string>
+    <string name="verse_profile_advanced_title">Impostatziones avantzadas</string>
+    <string name="verse_profile_back">A torra</string>
+    <string name="verse_profile_backup_storage">Còpia de seguresa e archìviu</string>
+    <string name="verse_profile_copy_debug">Còpia informatzione de depuratzione</string>
+    <string name="verse_profile_creating_list">Creende lista…</string>
+    <string name="verse_profile_deleting_account">Boghende contu…</string>
+    <string name="verse_profile_downloads_subtitle">Capìtulos e episòdios sarvados</string>
+    <string name="verse_profile_follow_failed">No si podet atualizare su sighimentu. Proa torra.</string>
+    <string name="verse_profile_go_to_sign_in">Bae a s\'intrada</string>
+    <string name="verse_profile_list_empty_sentence">Custa lista est bòida.</string>
+    <string name="verse_profile_list_error_sentence">Carchi cosa est andada male carrichende custa lista.</string>
+    <string name="verse_profile_load_error_sentence">Carchi cosa est andada male carrichende custu letore.</string>
+    <string name="verse_profile_not_synced_yet">Ancora no sincronizadu</string>
+    <string name="verse_profile_open_profile">Aberi su profilu</string>
+    <string name="verse_profile_open_reader">Aberi unu letore cun nùmene de utente</string>
+    <string name="verse_profile_saving">Sarvende…</string>
+    <string name="verse_profile_sign_out_confirm">Essire dae Verse? Sa biblioteca tua in custu dispositivu at a abarrar.</string>
+    <string name="verse_profile_signing_in">Intrende…</string>
+    <string name="verse_profile_unnamed_reader">Letore de Verse</string>
+    <string name="verse_profile_uploading_avatar">Carrichende foto…</string>
+
+    
+    <string name="verse_tier_lock_needed">Imposta prima un bloccu de ischermu de su dispositivu pro pesare su livellu de cuntenutu.</string>
+
+    
+    <string name="verse_home_hero_view">Bide</string>
+    <string name="verse_home_top_ten_trending">Top 10 in tendèntzia</string>
+    <string name="verse_home_search_hint">Chirca istòrias</string>
+    <string name="verse_home_offline_note">Ses offline. Sa biblioteca tua est mustrada.</string>
+
+    
+    <string name="verse_discover_filters">Filtros</string>
+    <string name="verse_discover_more_genres">Àteros gèneres</string>
+    <string name="verse_discover_genres">Gèneres</string>
+    <string name="verse_discover_website">Situ web</string>
+    <string name="verse_discover_languages">Limbas</string>
+    <string name="verse_discover_search_partial">Non s\'est pòdidu acarrèghere a unas fontes. Mustramus sas chi ant respòndidu.</string>
+    <string name="verse_discover_search_partial_empty">Non s\'est pòdidu acarrèghere a unas fontes e sas àteras non ant agatadu nudda pro \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Sas fontes tuas</string>
+    <string name="verse_sources_see_stores">Mira sas butegas in basciu</string>
+    <string name="verse_sources_setup_needed">Sa tua imposta de cuntènnidu cuat totu sas fontes. Mùdala pro otènnere fontes.</string>
+    <string name="verse_download_stopped">Fermadu. %1$d fontes installadas.</string>
+    <string name="verse_source_queued">In coa</string>
+    <string name="verse_source_hidden_by_tier">Installadu — cuadu dae sa tua imposta de cuntènnidu</string>
+    <string name="verse_language_no_match">Peruna limba currespondet a «%1$s».</string>
+    <string name="verse_tour_sources_hint">Custu butone pigat sas fontes tuas. A pustis de sa visita, toca-lu — o iscerra sas tuas in basciu.</string>
+    <string name="verse_store_search_hint">Chirca estensiones</string>
+    <string name="verse_store_no_extension_match">Peruna estensione currespondet a «%1$s».</string>
+
+    
+    <string name="verse_theme_sentence">Sceglie comente si depet bìdere Verse. Cambiat luego.</string>
+    <string name="verse_theme_system_subtitle">Sighi su telèfonu</string>
+    <string name="verse_theme_light_subtitle">Sfundale craru</string>
+    <string name="verse_theme_dark_subtitle">Sfundale biaitu iscuru</string>
+    <string name="verse_downloads_used">usadu dae is iscarrigamentos</string>
+    <string name="verse_downloads_see_titles">Mira is tìtulos iscarrigados</string>
+    <string name="verse_downloads_wifi_only">Iscarriga petzi cun Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Risparmia datos mòbiles</string>
+    <string name="verse_downloads_location">Logu de is iscarrigamentos</string>
+    <string name="verse_downloads_delete_all">Cantzella totu is iscarrigamentos</string>
+    <string name="verse_downloads_delete_all_subtitle">Libera ispàtziu in custu telèfonu</string>
+    <string name="verse_downloads_delete_confirm">Totu is capìtulos e episòdios iscarrigados ant a èssere cantzellados. Sa biblioteca tua abarrat.</string>
+    <string name="verse_downloads_deleted">Iscarrigamentos cantzellados</string>
+    <string name="verse_downloads_delete_failed">Non s\'est pòdidu cantzellare is iscarrigamentos. Torra a proare.</string>
+    <string name="verse_downloads_deleting">Cantzellende is iscarrigamentos…</string>
+    <string name="verse_copied">Copiadu</string>
+    <string name="verse_language_search_hint">Chirca lìnguas</string>
+    <string name="verse_language_clear_search">Limpia sa chirca</string>
+    <string name="verse_language_no_results">Nudda lìngua currispondet a sa chirca tua.</string>
+    <string name="verse_library_filter">Filtru</string>
+    <string name="verse_library_select">Sceglie</string>
+    <string name="verse_library_selected_hidden">%1$s sceberos e cuados dae su filtru</string>
+    <string name="verse_library_undo">Annulla</string>
+    <string name="verse_library_action_failed">Non at funtzionadu. Torra a proare.</string>
+    <string name="verse_library_category_gone">Cussa lista non est prus disponìbile.</string>
+    <string name="verse_library_identifying">Identifichende…</string>
+    <string name="verse_library_identify_failed">Unos cantos tìtulos non si sunt pòdidos identificare.</string>
+    <string name="verse_library_lists_title">Listas</string>
+    <string name="verse_library_lists_showing">Mustrende %1$s de %2$s listas</string>
+    <string name="verse_library_list_hidden">Cuada</string>
+    <string name="verse_library_list_show">Mustra</string>
+    <string name="verse_library_new_list_hint">Nùmene de sa lista noa</string>
+    <string name="verse_library_create_list">Crea</string>
+    <string name="verse_library_unread_count">%1$s sena lèghere</string>
+    <string name="verse_list_add_titles">Agiunghe tìtulos</string>
+    <string name="verse_list_add_failed">Non s\'est pòdidu agiùnghere cussu tìtulu. Torra a proare.</string>
+    <string name="verse_list_not_found">Custa lista non est prus disponìbile.</string>
+    <string name="verse_list_no_candidates">Is tìtulos chi sarvas in biblioteca ant a aparèssere inoghe.</string>
+    <string name="verse_list_already_added">Già in custa lista</string>
+    <string name="verse_profile_last_synced">Ùrtima sincronizatzione: %1$s</string>
+    <string name="verse_username_label">Nùmene utente</string>
+    <string name="verse_advanced_appearance_subtitle">Totu is temas de colore e is optziones de ischermu</string>
+    <string name="verse_advanced_downloads_subtitle">Velotzidade, formatos e iscarrigamentos automàticos</string>
+    <string name="verse_advanced_library_subtitle">Ordinamentu, categorias e agiornamentos</string>
+    <string name="verse_advanced_reader_subtitle">Pàginas, diretzione e comodidade de letura</string>
+    <string name="verse_advanced_player_subtitle">Reprodutzione, sutatìtulos e gestos</string>
+    <string name="verse_advanced_tracking_subtitle">Collega servìtzios de sighimentu</string>
+    <string name="verse_advanced_browse_subtitle">Cumportamentu de fontes e estensiones</string>
+    <string name="verse_advanced_security_subtitle">Serra s\'aplicatzione e protegi s\'atzessu</string>
+    <string name="verse_advanced_advanced_subtitle">Optziones tècnicas pro ispertos</string>
+
+    
+    <string name="verse_work_airing_in">Essit in %1$s</string>
+    <string name="verse_work_chapter_fallback">Capìtulu</string>
+    <string name="verse_work_delete_chapters_count">Boga %1$d capìtulos?</string>
+    <string name="verse_work_delete_episodes_count">Boga %1$d episòdios?</string>
+    <string name="verse_work_episode_fallback">Episòdiu</string>
+    <string name="verse_work_filter_any">Totu</string>
+    <string name="verse_work_filter_exclude">Escludi</string>
+    <string name="verse_work_filter_include">Includi</string>
+    <string name="verse_work_no_extra_info">Nisciuna informatzioni agiunta po cust\'opera.</string>
+    <string name="verse_work_ratings_unavailable">Is valutatzionis no funt disponìbilis po custu tìtulu.</string>
+    <string name="verse_work_scanlator_hidden">Cuau</string>
+    <string name="verse_work_scanlator_hidden_chapters">Su filtru tuu de scanlators cuat totus is capìtulos.</string>
+    <string name="verse_work_scanlator_shown">Mustrau</string>
+    <string name="verse_work_selected_count">%1$d sceberaus</string>
+    <string name="verse_work_show_badges">Mustra is insìnias</string>
+    <string name="verse_work_show_titles">Mustra is tìtulus</string>
+    <string name="verse_work_tap_again_remove">Toca torra sa valutatzioni tua po dda bogai.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 origini est cuada de s\'impostatzione de cuntennidu tua</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d orìgines sunt cuadas de s\'impostatzione de cuntennidu tua</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Mustra totu</string>
+    <string name="verse_work_scanlator_hide_all">Cuata totu</string>
+
+    
+    <string name="verse_genre_dementia">Demèntzia</string>
+    <string name="verse_genre_demons">Dimònios</string>
+    <string name="verse_genre_game">Giogu</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Istòricu</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Magia</string>
+    <string name="verse_genre_martial_arts">Artes martziales</string>
+    <string name="verse_genre_military">Militari</string>
+    <string name="verse_genre_parody">Parodia</string>
+    <string name="verse_genre_police">Politzia</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Vida de iscola</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Ispàtziu</string>
+    <string name="verse_genre_super_power">Superpoderi</string>
+    <string name="verse_genre_vampire">Vampiru</string>
+    <string name="verse_search_genre_by_name">Circau po nòmini</string>
+    <string name="verse_search_genre_chip">Gèneri: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Sarba una copia de sa biblioteca e de is impostatziones tuas, o recupera-nde una.</string>
+    <string name="verse_backup_now">Fai sa copia de seguresa immoi</string>
+    <string name="verse_backup_started">Sa copia de seguresa est incumentzada</string>
+    <string name="verse_backup_last">Ùrtima copia de seguresa: %1$s</string>
+    <string name="verse_backup_never">No ddoi at ancora nisciuna copia de seguresa in custu telèfonu.</string>
+    <string name="verse_advanced_data_subtitle">Programma de is copias, cache e esportatzioni de sa biblioteca</string>
+    <string name="verse_downloads_delete_partial">Unas cantu iscarrigadas no si funt pòtzidas bogai. %1$s est ancora in su telèfonu tuu.</string>
+    <string name="verse_downloads_location_app_folder">Cartella de s\'applicatzioni Verse</string>
+    <string name="verse_library_identify_failed_soft">No s\'est pòtzidu identificai — toca po torrai a provai</string>
+    <string name="verse_profile_sign_in_unavailable">S\'intrada no est ancora disponìbili in custa versioni. Totu su restu funtzionat sena contu.</string>
+    <string name="verse_theme_colors_on">Is coloris Verse funt ativus</string>
+    <string name="verse_theme_colors_off">Aterus coloris funt ativus. Scebera Claru, Scuru o Sistema po imperai is coloris Verse.</string>
+    <string name="verse_list_candidates_loading">Carrigamentu de is tìtulus tuus…</string>
+    <string name="verse_list_candidates_failed">No s\'est pòtzidu carrigai is tìtulus tuus.</string>
+
+    
+    <string name="verse_sources_all_off">Is fontis tuas funti disativadas. Podis torrai a ddus ativai in Extensions.</string>
+    <string name="verse_sources_manage_extensions">Gestisci Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Agata custu tìtulu</string>
+    <string name="verse_manual_match_explain">No amus pòdidu abbinare custu tìtulu in automàticu. Iscebera su giustu:</string>
+    <string name="verse_manual_match_none">Nessunu de custos</string>
+    <string name="verse_manual_match_no_results">No amus agatadu nudda pro custu tìtulu.</string>
+    <string name="verse_manual_match_failed">No est istadu possìbile a carrigare sas currispondèntzias. Controlla sa connessione e torra a provare.</string>
+    <string name="verse_manual_match_searching">Chircande…</string>
+    <string name="verse_work_scanlators_title">Scanlators</string>
+
+    
+    <string name="verse_manual_match_search_hint">Iscrive su tìtulu in inglesu o romaji</string>
+    <string name="verse_manual_match_search_action">Chirca</string>
+
+    
+    <string name="verse_restore_sentence">Custu torrat sa biblioteca, sas listas e is impostatziones tuas dae su file de backup chi as seberadu. Su chi est como in custu telèfonu at a èssere remplasadu dae su cuntènnidu de su file.</string>
+    <string name="verse_restore_chosen_file">File chi as seberadu: %1$s</string>
+    <string name="verse_restore_unnamed_file">File de backup</string>
+    <string name="verse_restore_checking">Verifichende custu file…</string>
+    <string name="verse_restore_working">Restorende su backup tuo… Custu podet pigare tempus. Podes lassare custa pantallada — Verse t\'at a fàghere ischire cando at a finire.</string>
+    <string name="verse_restore_done">Sa libreria tua est torrada. Sas impostatziones currispondent a su file, francu s’impostatzione de cuntenutu tua, chi unu ripristinu non artziat mai.</string>
+    <string name="verse_restore_failed">Su restoru no at finidu. Controlla sa biblioteca tua e torna a proare — o sebera un\'àteru file de backup.</string>
+    <string name="verse_restore_invalid_file">Custu file no podet èssere lèghidu comente backup de Verse. Sebera unu file de backup fatu dae Verse e torna a proare.</string>
+    <string name="verse_restore_missing_note">Unas cosas in custu backup ant bisòngiu de fontes o contas chi no sunt ancora prontas in custu telèfonu. Podes restorare inogni modu; cussas partes podent no abèrrere finas a cando no las as a agiùnghere.</string>
+    <string name="verse_restore_pick_other">Sebera un\'àteru file</string>
+    <string name="verse_downloads_location_loading">Verifichende…</string>
+    <string name="verse_library_list_will_show">At a èssere ammustrada cando as a tocà Fatu</string>
+    <string name="verse_library_list_keep_hidden">Mantene cuada</string>
+    <string name="verse_library_removed_count">Bogadu %1$d tìtulos dae sa biblioteca tua</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Iscansella su gènere</string>
+    <string name="verse_discover_sources_tier_hidden">Sa tua impostatzioni de su contènnidu cuat sas fontes tuas. Muda-la pro las bìdere inoghe.</string>
+    <string name="verse_discover_change_content_setting">Muda s\'impostatzioni de su contènnidu</string>
+    <string name="verse_discover_sources_language_hidden">Sa tua impostatzioni de sa limba cuat sas fontes tuas. Alluma una limba in Fontes pro las bìdere inoghe.</string>
+
+    
+    <string name="verse_restore_waiting">Un\'àtera restauratzione est finende in antis. Sa tua at a incumentzare a sola. Podes lassare custa pantallada — Verse l\'at a incumentzare pro tene.</string>
+    <string name="verse_restore_background">Sa restauratzione sighit in fundu. Podes andare — sa biblioteca tua s\'at a agiornare cando acabat.</string>
+    <string name="verse_library_selected_list_a11y">Lista %1$s seberada. Toca pro mustrare sa lista printzipale tua.</string>
+    <string name="verse_library_titles_in_list">%1$s titulos in custa lista</string>
+    <string name="verse_library_titles_in_list_one">1 titulu in custa lista</string>
+    <string name="verse_library_titles_all_lists">%1$s titulos in totu sas listas</string>
+    <string name="verse_library_titles_all_lists_one">1 titulu in totu sas listas</string>
+
+    
+    <string name="verse_home_badge_unread">Capìtulos e episòdios no lìgidos in sas fontes chi podes bìdere: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Salvendi…</string>
+    <string name="verse_manual_match_confirm_failed">No s\'est podiu salvai custa currispondèntzia. Controlla sa connessioni tua e torna a provai.</string>
+
+    
+    <string name="verse_download_nothing_new">Non b\'at nudda de nou pro iscarrigare.</string>
+    <string name="verse_sources_extensions_off">Is fontes installadas tuas sunt istudadas. Torra a las allumare in Extensions.</string>
+    <string name="verse_sources_only_local">Fintzas a como sceti is files locales tuos.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Sa cunfiguratzione de cuntenutu tua cuat custa fonte. Muda·la pro bìdere sos tìtulos suos inoghe.</string>
+    <string name="verse_discover_trending_tier_hidden">Sa cunfiguratzione de cuntenutu tua cuat sos tìtulos populares. Muda·la pro los bìdere inoghe.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Fatu. %1$d fontes installadas. %2$d saltadas pro s\'impostatzione de cuntennudu tua.</string>
+    <string name="verse_download_done_skipped_failures">%2$d saltadas pro s\'impostatzione de cuntennudu tua. %1$d installadas, %3$d non si sunt pòdidas installare. Torra a proare in basciu.</string>
+    <string name="verse_download_stopped_skipped">Fermadu. %1$d fontes installadas. %2$d saltadas pro s\'impostatzione de cuntennudu tua.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Como no ci sunu titulos %1$s in tendenza.</string>
+    <string name="verse_search_locals_only_tier_hidden">Como si podet chirchare petzi in sos archivios locales tuos. Sas àteras fontes sunt cuadas dae s\'impostatzione de cuntenutu tua.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Sa configuratzione de sos cuntenutos tuos est cuende custu tìtulu. Muda-la pro nde bìdere de prus inoghe.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Sa restauratzione est istada annullada in antis de finire.</string>
+    <string name="verse_restore_foreign_running">Una restauratzione est giai in cursu. Cando finit, podes restaurare custu archiviu.</string>
+    <string name="verse_library_tier_hidden_count">%1$d tìtulos sunt cuados dae s\'impostatzione de cuntennidu tua</string>
+    <string name="verse_library_tier_hidden_one">1 tìtulu est cuadu dae s\'impostatzione de cuntennidu tua</string>
+    <string name="verse_library_list_hidden_search">Nisciuna currispondèntzia in custa lista. Sas currispondèntzias tuas sunt in sas àteras listas.</string>
+    <string name="verse_library_list_hidden_filter">Su filtru de tipu tuo est cuende custa lista.</string>
+    <string name="verse_library_search_type_hidden">Su filtru de tipu tuo est cuende sas currispondèntzias tuas.</string>
+    <string name="verse_library_see_your_titles">Bae sos tìtulos tuos</string>
+    <string name="verse_tier_auth_failed">Custu no at funzionadu. S\'impostatzione de cuntennidu tua no est cambiada.</string>
+    <string name="verse_profile_avatar_too_large">Cussa immàgine est tropu manna. Sebera una prus pitica.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Ateras optziones pro %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Peruna currispondèntzia in sas listas tuas ammustradas. Sas currispondèntzias tuas sunt in sas listas cuadas.</string>
+    <string name="verse_library_type_hidden_lists">Perunu tìtulu de custa genia in sas listas tuas ammustradas. Sos tuos sunt in sas listas cuadas.</string>
+    <string name="verse_library_titles_hidden_lists">Sos tìtulos tuos sunt in sas listas cuadas.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Tìtulu cuau</string>
+    <string name="verse_list_add_check_failed">No s\'est pòdidu verificare custu tìtulu como. Torra a provàre in d\'unu momentu.</string>
+    <string name="verse_downloads_delete_still_working">Ancora cancellende is discarrigadas. Custu podet pigare unu pagu de tempus.</string>
+    <string name="verse_downloads_deleting_hide">Cuà</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Nissunu resurtadu pro \"%1$s\" in is file locales tuos. Agiungi fontes pro circare de prus.</string>
+    <string name="verse_work_tier_unchecked">Custu tìtulu no est istadu controlladu ancora, duncas pro como abarrat cuadu. Torra a provà, o mudad sa cunfigurazione de su cuntenutu pro ddu bìdere.</string>
+    <string name="verse_list_add_hidden_by_tier">Cussu tìtulu est cuadu dae s\'impostatzione de cuntenutu tua, duncas no est istadu aciuntu.</string>
+    <string name="verse_download_run_error">Carcosa est andada male, duncas su discarrigamentu s\'est firmadu in antis. Fontes installadas: %1$d. Torra a proare in suta.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Como si podet chirchare petzi in sos archivios locales tuos. Sas fontes tuas sunt istudadas.</string>
+    <string name="verse_search_locals_only_language_hidden">Como si podet chirchare petzi in sos archivios locales tuos. Sa tua impostatzioni de sa limba cuat sas fontes tuas.</string>
+    <string name="verse_work_tier_checking">Controllende custu tìtulu…</string>
+    <string name="verse_work_tier_unchecked_no_match">Custu tìtulu no est istadu controlladu ancora, duncas pro como abarrat cuadu. Agata su tìtulu giustu pro ddu controllà, o mudad sa cunfigurazione de su cuntenutu pro ddu bìdere.</string>
+    <string name="verse_profile_list_more_title_one">1 àteru tìtulu</string>
+    <string name="verse_profile_list_more_titles">%1$d àteros tìtulos</string>
+    <string name="verse_language_results_count">Limbas: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">S’impostatzione de cuntenutu tua non est istada ripristinada, duncas abarrat comente fiat. Totu su restu est torradu.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Verifichende 1 tìtulu…</string>
+    <string name="verse_profile_list_checking_count">Verifichende %1$d tìtulos…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">No est istadu possìbile a carrigare is valutatzionis. Cuntrolla sa connessioni e torra a provare.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Agatadu in %1$s — aberilu dae sos resultados inoghe</string>
 </resources>
