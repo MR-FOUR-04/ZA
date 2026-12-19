@@ -19,7 +19,8 @@ import tachiyomi.i18n.loader_not_implemented_error
 import tachiyomi.i18n.no_results_found
 import java.net.UnknownHostException
 
-context(context: Context) val Throwable.formattedMessage: String
+context(context: Context)
+val Throwable.formattedMessage: String
     get() {
         when (this) {
             is DisabledTorrServerException -> return context.stringResource(AYMR.strings.torrserver_disabled)
