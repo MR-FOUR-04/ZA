@@ -6,10 +6,10 @@ import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricManager.Authenticators
 import androidx.biometric.BiometricPrompt
 import androidx.biometric.BiometricPrompt.AuthenticationError
-import androidx.biometric.auth.AuthPromptCallback
-import androidx.biometric.auth.startClass2BiometricOrCredentialAuthentication
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle
+import kotlinx.coroutines.InternalCoroutinesApi
 import kotlinx.coroutines.suspendCancellableCoroutine
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
@@ -35,35 +35,89 @@ object AuthenticatorUtil {
         subtitle: String? = null,
         confirmationRequired: Boolean = true,
         callback: AuthenticationCallback,
-    ) {
+    ): BiometricPrompt? {
+        // BiometricPrompt.authenticateInternal silently returns without
+        // any callback when the fragment state has been saved (it only
+        // logs "Called after onSaveInstanceState()"), which would leave
+        // isAuthenticating stuck true and wedge every later lock check.
+        // Fail closed instead: reset the flag and deliver the error the
+        // platform never sends, so callers resume or close as locked.
+        // The guard and the authenticate() call below run in the same
+        // synchronous main-thread call stack, so the state cannot be
+        // saved between the check and the platform's own check.
+        if (isFinishing ||
+            isDestroyed ||
+            lifecycle.currentState == Lifecycle.State.DESTROYED ||
+            supportFragmentManager.isStateSaved
+        ) {
+            isAuthenticating = false
+            callback.onAuthenticationError(
+                this,
+                BiometricPrompt.ERROR_CANCELED,
+                getString(androidx.biometric.R.string.default_error_msg),
+            )
+            return null
+        }
         isAuthenticating = true
-        startClass2BiometricOrCredentialAuthentication(
-            title = title,
-            subtitle = subtitle,
-            confirmationRequired = confirmationRequired,
-            executor = ContextCompat.getMainExecutor(this),
-            callback = callback,
+        val promptInfo = BiometricPrompt.PromptInfo.Builder()
+            .setTitle(title)
+            .setSubtitle(subtitle)
+            .setAllowedAuthenticators(Authenticators.BIOMETRIC_WEAK or Authenticators.DEVICE_CREDENTIAL)
+            .setConfirmationRequired(confirmationRequired)
+            .build()
+        val prompt = BiometricPrompt(
+            this,
+            ContextCompat.getMainExecutor(this),
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    callback.onAuthenticationError(this@startAuthentication, errorCode, errString)
+                }
+
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    callback.onAuthenticationSucceeded(this@startAuthentication, result)
+                }
+            },
         )
+        prompt.authenticate(promptInfo)
+        return prompt
     }
 
+    @OptIn(InternalCoroutinesApi::class)
     suspend fun FragmentActivity.authenticate(
         title: String,
         subtitle: String? = stringResource(MR.strings.confirm_lock_change),
     ): Boolean = suspendCancellableCoroutine { cont ->
+        if (!cont.isActive) return@suspendCancellableCoroutine
         if (!isAuthenticationSupported()) {
             // Fail closed: no lock/biometric on the device means the
             // protected change does not proceed. Callers that need a
             // friendlier message pre-check isAuthenticationSupported.
-            cont.tryResume(false)
+            cont.tryResume(false)?.let { cont.completeResume(it) }
             return@suspendCancellableCoroutine
         }
 
-        // tryResume everywhere: a duplicate platform callback (or a
-        // callback racing cancellation) returns null instead of
-        // crashing on a double resume. A synchronous launch failure
-        // fails closed the same way.
+        // tryResume + completeResume everywhere: tryResume alone only
+        // swaps in the completed state; completeResume(token) is what
+        // flips the decision and dispatches the resumption (the
+        // kotlinx-coroutines contract). The pair keeps tryResume's
+        // atomicity: a duplicate platform callback, or one racing
+        // cancellation, gets a null token instead of crashing on a
+        // double resume. A synchronous launch failure fails closed
+        // the same way.
+        var prompt: BiometricPrompt? = null
+        cont.invokeOnCancellation {
+            // Cancellation can arrive off the main thread; dismiss
+            // the prompt and clear the flag on main, where fragment
+            // work belongs. cancelAuthentication also fires the error
+            // callback, whose tryResume then returns null because the
+            // continuation is already cancelled.
+            ContextCompat.getMainExecutor(this@authenticate).execute {
+                prompt?.cancelAuthentication()
+                isAuthenticating = false
+            }
+        }
         try {
-            startAuthentication(
+            prompt = startAuthentication(
                 title,
                 subtitle,
                 callback = object : AuthenticationCallback() {
@@ -72,7 +126,7 @@ object AuthenticatorUtil {
                         result: BiometricPrompt.AuthenticationResult,
                     ) {
                         super.onAuthenticationSucceeded(activity, result)
-                        cont.tryResume(true)
+                        cont.tryResume(true)?.let { cont.completeResume(it) }
                     }
 
                     override fun onAuthenticationError(
@@ -82,13 +136,20 @@ object AuthenticatorUtil {
                     ) {
                         super.onAuthenticationError(activity, errorCode, errString)
                         activity?.toast(errString.toString())
-                        cont.tryResume(false)
+                        cont.tryResume(false)?.let { cont.completeResume(it) }
                     }
                 },
             )
         } catch (_: Exception) {
             isAuthenticating = false
-            cont.tryResume(false)
+            cont.tryResume(false)?.let { cont.completeResume(it) }
+        }
+        // Cancellation that landed while the prompt was launching ran
+        // the handler above before `prompt` was assigned; close that
+        // window so a cancelled caller never leaves a prompt up.
+        if (cont.isCancelled) {
+            prompt?.cancelAuthentication()
+            isAuthenticating = false
         }
     }
 
@@ -101,11 +162,11 @@ object AuthenticatorUtil {
     }
 
     /**
-     * [AuthPromptCallback] with extra check
+     * Authentication callback with extra check
      *
      * @see isAuthenticating
      */
-    abstract class AuthenticationCallback : AuthPromptCallback() {
+    abstract class AuthenticationCallback {
         /**
          * Called when an unrecoverable error has been encountered and authentication has stopped.
          *
@@ -118,7 +179,7 @@ object AuthenticatorUtil {
          * @param errString A human-readable string that describes the error.
          */
         @CallSuper
-        override fun onAuthenticationError(
+        open fun onAuthenticationError(
             activity: FragmentActivity?,
             @AuthenticationError errorCode: Int,
             errString: CharSequence,
@@ -137,7 +198,7 @@ object AuthenticatorUtil {
          * @param result   An object containing authentication-related data.
          */
         @CallSuper
-        override fun onAuthenticationSucceeded(
+        open fun onAuthenticationSucceeded(
             activity: FragmentActivity?,
             result: BiometricPrompt.AuthenticationResult,
         ) {

@@ -102,7 +102,7 @@ android {
             isEnable = true
             isUniversalApk = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            include("arm64-v8a")
         }
     }
 
@@ -230,7 +230,7 @@ dependencies {
     // AndroidX libraries
     implementation(androidx.annotation)
     implementation(androidx.appcompat)
-    implementation(androidx.biometricktx)
+    implementation(androidx.biometric)
     implementation(androidx.constraintlayout)
     implementation(aniyomilibs.compose.constraintlayout)
     implementation(androidx.corektx)
@@ -324,8 +324,8 @@ dependencies {
     // FFmpeg-kit
     implementation(aniyomilibs.ffmpeg.kit)
     implementation(aniyomilibs.arthenica.smartexceptions)
-    // TorrServer
-    implementation(aniyomilibs.torrserver)
+    // TorrServer (16 KB-aligned rebuild, fetched from AV; see fetch-binaries.sh)
+    implementation(files("$rootDir/libs/torrserver-16kb.aar"))
     // seeker seek bar
     implementation(aniyomilibs.seeker)
     // true type parser

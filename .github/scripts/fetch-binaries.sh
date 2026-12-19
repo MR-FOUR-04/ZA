@@ -2,7 +2,7 @@
 # Verse binary assets bootstrap.
 #
 # The Verse repository is text-only: the GitHub connector used to publish it
-# cannot upload binary files. The 30 binary assets below (Gradle wrapper jar,
+# cannot upload binary files. The 31 binary assets below (Gradle wrapper jar,
 # tracker/source icons, widget previews, torrent test fixtures) are fetched
 # at build time from the public AV repository (same project, same owner) and
 # verified against pinned SHA-256 checksums. The build fails loudly if any
@@ -18,6 +18,7 @@ fetch() {
   echo "$expected  $path" | sha256sum -c -
 }
 
+fetch "libs/torrserver-16kb.aar" "148d1ee1a1e1202d1bf13a4b67690c7c1e1371eea751b9357037897223f34163"
 fetch ".github/assets/logo.png" "ecc6db7217cfde6e791d59f02699114b910dc4c2aa5c07d1d1c3b97916ddadb8"
 fetch ".idea/icon.png" "89706dd42584e4803bf80abe1878538604f55cdefc305b1a355bc432c97f0b45"
 fetch "app/src/debug/ic_launcher-playstore.png" "9b2006aa364726cdcf8997174e325c0746f96671a6de3f077534d8e2ed29baa2"

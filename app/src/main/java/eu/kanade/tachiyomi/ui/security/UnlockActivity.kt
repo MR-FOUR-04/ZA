@@ -19,29 +19,38 @@ class UnlockActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        startAuthentication(
-            stringResource(MR.strings.unlock_app_title, stringResource(MR.strings.app_name)),
-            confirmationRequired = false,
-            callback = object : AuthenticatorUtil.AuthenticationCallback() {
-                override fun onAuthenticationError(
-                    activity: FragmentActivity?,
-                    errorCode: Int,
-                    errString: CharSequence,
-                ) {
-                    super.onAuthenticationError(activity, errorCode, errString)
-                    logcat(LogPriority.ERROR) { errString.toString() }
-                    finishAffinity()
-                }
+        try {
+            startAuthentication(
+                stringResource(MR.strings.unlock_app_title, stringResource(MR.strings.app_name)),
+                confirmationRequired = false,
+                callback = object : AuthenticatorUtil.AuthenticationCallback() {
+                    override fun onAuthenticationError(
+                        activity: FragmentActivity?,
+                        errorCode: Int,
+                        errString: CharSequence,
+                    ) {
+                        super.onAuthenticationError(activity, errorCode, errString)
+                        logcat(LogPriority.ERROR) { errString.toString() }
+                        finishAffinity()
+                    }
 
-                override fun onAuthenticationSucceeded(
-                    activity: FragmentActivity?,
-                    result: BiometricPrompt.AuthenticationResult,
-                ) {
-                    super.onAuthenticationSucceeded(activity, result)
-                    SecureActivityDelegate.unlock()
-                    finish()
-                }
-            },
-        )
+                    override fun onAuthenticationSucceeded(
+                        activity: FragmentActivity?,
+                        result: BiometricPrompt.AuthenticationResult,
+                    ) {
+                        super.onAuthenticationSucceeded(activity, result)
+                        SecureActivityDelegate.unlock()
+                        finish()
+                    }
+                },
+            )
+        } catch (e: Exception) {
+            // Fail closed: a synchronous launch failure must never
+            // leave the app unlocked or isAuthenticating stuck true.
+            // requireUnlock stays true, so the next resume re-locks.
+            AuthenticatorUtil.isAuthenticating = false
+            logcat(LogPriority.ERROR, e) { "Failed to start unlock authentication" }
+            finishAffinity()
+        }
     }
 }
