@@ -220,7 +220,8 @@ object TitleNormalizer {
                         // A bare trailing numeral numbers the
                         // installment even without a kind word:
                         // "Solo Leveling 2" is not "Solo Leveling".
-                        index == tokens.lastIndex && tokens.size > 1 &&
+                        index == tokens.lastIndex &&
+                            tokens.size > 1 &&
                             token.all { it.isDigit() } ->
                             canonical += "number:${safeNumber(token)}"
                         else -> canonical += token

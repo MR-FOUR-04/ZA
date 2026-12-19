@@ -207,8 +207,9 @@ object UnifiedLibraryLogic {
             TypeFilter.ALL -> true
             TypeFilter.ANIME -> entry.type == WorkType.ANIME
             TypeFilter.MANHWA -> entry.type == WorkType.MANHWA || unresolvedManga
-            TypeFilter.MANGA -> entry.type != WorkType.ANIME &&
-                (entry.type != WorkType.MANHWA || unresolvedManga)
+            TypeFilter.MANGA ->
+                entry.type != WorkType.ANIME &&
+                    (entry.type != WorkType.MANHWA || unresolvedManga)
         }
     }
 

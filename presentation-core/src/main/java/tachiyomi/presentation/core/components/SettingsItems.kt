@@ -444,6 +444,7 @@ private fun sliderHeaderPlan(
     fun fits(text: String, style: TextStyle, widthPx: Int): Boolean {
         return sliderTextFits(measurer, density, layoutDirection, text, style, widthPx, 3)
     }
+
     // A label that fits on one line needs no floor: the
     // floor only guards a label forced to wrap.
     fun labelFits(widthPx: Int): Boolean {
@@ -497,13 +498,14 @@ private fun sliderTextFits(
     if (layout.lineCount > maxLines) return false
     return text.split(SLIDER_SEGMENT_REGEX).all { segment ->
         val word = segment.trimEnd()
-        word.isEmpty() || measurer.measure(
-            text = AnnotatedString(word),
-            style = style,
-            softWrap = false,
-            layoutDirection = layoutDirection,
-            density = density,
-        ).size.width <= maxWidthPx
+        word.isEmpty() ||
+            measurer.measure(
+                text = AnnotatedString(word),
+                style = style,
+                softWrap = false,
+                layoutDirection = layoutDirection,
+                density = density,
+            ).size.width <= maxWidthPx
     }
 }
 

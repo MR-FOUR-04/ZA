@@ -92,7 +92,6 @@ import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import eu.kanade.tachiyomi.ui.profile.VerseProfileScreen
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
 import eu.kanade.tachiyomi.util.system.toast
-import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import tachiyomi.domain.backend.model.VerseListResponse
@@ -105,6 +104,7 @@ import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Details for a work known from metadata (trending, recommendations,
@@ -258,11 +258,13 @@ data class WorkDetailsScreen(
             loadFailed = false
             noMatch = false
             val service = Injekt.get<WorkMetadataService>()
-            when (val result = service.getMetadataResult(
-                title = title,
-                isAnime = isAnime,
-                anilistId = anilistId,
-            )) {
+            when (
+                val result = service.getMetadataResult(
+                    title = title,
+                    isAnime = isAnime,
+                    anilistId = anilistId,
+                )
+            ) {
                 is MetadataResult.Success -> metadata = result.metadata
                 is MetadataResult.NoMatch -> {
                     metadata = null
@@ -405,7 +407,9 @@ data class WorkDetailsScreen(
                         Injekt.get<VerseAuthManager>().currentUser?.id == accountAtReread
                     val generationSameNow = ratingTapGeneration == generationAtReread
                     if (currentConfidentAnilistId == identity &&
-                        repoCleanNow && accountSameNow && generationSameNow
+                        repoCleanNow &&
+                        accountSameNow &&
+                        generationSameNow
                     ) {
                         ratingState = fresh
                         ratingStateIdentity = identity
@@ -444,7 +448,8 @@ data class WorkDetailsScreen(
         // opens.
         fun launchRereadIfSkeletonWedged(identity: Long) {
             if (currentConfidentAnilistId != identity ||
-                ratingStateIdentity != identity || ratingState != null
+                ratingStateIdentity != identity ||
+                ratingState != null
             ) {
                 return
             }
@@ -542,14 +547,16 @@ data class WorkDetailsScreen(
             // outcome. Rekey to skeleton instead: a tap
             // still in flight paints post-rekey, and a
             // drained flight gets one bounded re-read.
-            val repoClean = confidentAnilistId == null || guardAtFetch == null ||
+            val repoClean = confidentAnilistId == null ||
+                guardAtFetch == null ||
                 repository.ratingFetchClean(guardAtFetch, title, isAnime, confidentAnilistId)
             val accountSame =
                 Injekt.get<VerseAuthManager>().currentUser?.id == accountAtFetch
             val generationSame = ratingTapGeneration == tapGenerationAtFetch
             val fetchClean = repoClean && accountSame && generationSame
             val identityChanged = ratingStateIdentity != confidentAnilistId
-            val skeletonRekey = fetched != null && identityChanged &&
+            val skeletonRekey = fetched != null &&
+                identityChanged &&
                 (!repoClean || !accountSame)
             ratingState = when {
                 skeletonRekey -> null
@@ -557,7 +564,9 @@ data class WorkDetailsScreen(
                 else -> fetched
             }
             ratingStateIdentity = confidentAnilistId
-            if (!skeletonRekey && repoClean && accountSame &&
+            if (!skeletonRekey &&
+                repoClean &&
+                accountSame &&
                 (generationSame || identityChanged)
             ) {
                 ratingBaseline = fetched
@@ -579,12 +588,14 @@ data class WorkDetailsScreen(
             // only for this work under its write's
             // account; without this call the marker
             // strands and the toast is lost.
-            if (confidentAnilistId != null && !skeletonRekey &&
+            if (confidentAnilistId != null &&
+                !skeletonRekey &&
                 (fetchClean || identityChanged)
             ) {
                 replayPendingFailureToast(confidentAnilistId)
             }
-            if (ratingState == null && confidentAnilistId != null &&
+            if (ratingState == null &&
+                confidentAnilistId != null &&
                 repository.ratingFetchGuard(title, isAnime, confidentAnilistId)
                     .inFlightTaps == 0
             ) {
@@ -1438,8 +1449,10 @@ data class WorkDetailsScreen(
                                                 ratingBaselineIdentity == tapIdentity
                                             var advanced = false
                                             if (baselineIdentityMatches &&
-                                                (tapSequence >= ratingBaselineTap ||
-                                                    sequence > ratingBaselineSequence)
+                                                (
+                                                    tapSequence >= ratingBaselineTap ||
+                                                        sequence > ratingBaselineSequence
+                                                    )
                                             ) {
                                                 ratingBaseline = result.state
                                                 ratingBaselineAccountId = result.accountId
@@ -1521,13 +1534,15 @@ data class WorkDetailsScreen(
                                                 )
                                             }
                                             var painted = false
-                                            if (tokenCurrent || repaintAfterFailure ||
+                                            if (tokenCurrent ||
+                                                repaintAfterFailure ||
                                                 repaintAfterCancelled
                                             ) {
                                                 painted = true
                                                 ratingState = paintState
                                                 ratingStateIdentity = tapIdentity
-                                                if (result.state.aggregateStale && tokenCurrent &&
+                                                if (result.state.aggregateStale &&
+                                                    tokenCurrent &&
                                                     accountCurrent
                                                 ) {
                                                     // One guarded refetch
@@ -1600,8 +1615,10 @@ data class WorkDetailsScreen(
                                             // score here.
                                             if (result.landed &&
                                                 ratingBaselineIdentity == tapIdentity &&
-                                                (tapSequence >= ratingBaselineTap ||
-                                                    sequence > ratingBaselineSequence)
+                                                (
+                                                    tapSequence >= ratingBaselineTap ||
+                                                        sequence > ratingBaselineSequence
+                                                    )
                                             ) {
                                                 val base = ratingBaseline ?: VerseWorkRatingState()
                                                 ratingBaseline = base.copy(
@@ -1671,7 +1688,7 @@ data class WorkDetailsScreen(
                                                             previousState?.copy(
                                                                 myScore = landedForCurrent.score,
                                                                 myReaction =
-                                                                    landedForCurrent.reaction,
+                                                                landedForCurrent.reaction,
                                                             )
                                                         tapAccountId == currentAccountId ->
                                                             previousState
@@ -2014,7 +2031,7 @@ data class WorkDetailsScreen(
                                                         previousState?.copy(
                                                             myScore = landedForCurrent.score,
                                                             myReaction =
-                                                                landedForCurrent.reaction,
+                                                            landedForCurrent.reaction,
                                                         )
                                                     tapAccountId == currentAccountId ->
                                                         previousState
@@ -2186,13 +2203,14 @@ private fun workDetailsLabelFits(
     if (layout.lineCount > maxLines) return false
     return text.split(WORK_DETAILS_SEGMENT_REGEX).all { segment ->
         val word = segment.trimEnd()
-        word.isEmpty() || measurer.measure(
-            text = AnnotatedString(word),
-            style = style,
-            softWrap = false,
-            layoutDirection = layoutDirection,
-            density = density,
-        ).size.width <= maxWidthPx
+        word.isEmpty() ||
+            measurer.measure(
+                text = AnnotatedString(word),
+                style = style,
+                softWrap = false,
+                layoutDirection = layoutDirection,
+                density = density,
+            ).size.width <= maxWidthPx
     }
 }
 
