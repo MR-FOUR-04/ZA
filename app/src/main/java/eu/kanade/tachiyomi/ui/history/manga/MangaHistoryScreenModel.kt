@@ -207,11 +207,23 @@ class MangaHistoryScreenModel(
                     mangaExtensionManager.isInitialized,
                     adultVersion,
                 ) { history, tier, extensions, extensionsReady, _ ->
+                    // An id-throwing source drops out of the
+                    // map; the failure holds readiness down so
+                    // its entries fail closed instead of
+                    // reading as uninstalled (visible).
+                    var anyIdFailure = false
                     val warnings = extensions
                         .flatMap { extension ->
-                            extension.sources.map { it.id to extension.contentWarning }
+                            extension.sources.mapNotNull { source ->
+                                val id = runCatching { source.id }.getOrNull()
+                                if (id == null) {
+                                    anyIdFailure = true
+                                }
+                                id?.let { it to extension.contentWarning }
+                            }
                         }
                         .toMap()
+                    val effectiveReady = extensionsReady && !anyIdFailure
                     // Seed persisted verdicts and detect
                     // identity changes before anything
                     // publishes, so a known-adult title never
@@ -223,7 +235,7 @@ class MangaHistoryScreenModel(
                         val warning = when {
                             sourceId == LocalMangaSource.ID -> MangaContentWarning.SAFE
                             warnings.containsKey(sourceId) -> warnings[sourceId]
-                            !extensionsReady -> MangaContentWarning.NSFW
+                            !effectiveReady -> MangaContentWarning.NSFW
                             else -> null
                         }
                         !UnifiedLibraryLogic.mangaHiddenByTier(
@@ -234,7 +246,7 @@ class MangaHistoryScreenModel(
                     }
                     val hiddenCount = history.map { it.mangaId }.toSet()
                         .count { mangaId -> visible.none { it.mangaId == mangaId } }
-                    HistoryTierResult(history, visible, hiddenCount, extensionsReady)
+                    HistoryTierResult(history, visible, hiddenCount, effectiveReady)
                 }
                     .catch { error ->
                         logcat(LogPriority.ERROR, error)

@@ -1017,17 +1017,44 @@ object HomeScreen : Screen() {
                                 mangaExtensions.isInitialized,
                                 animeExtensions.isInitialized,
                             ) { mangaExts, animeExts, mangaReady, animeReady ->
+                                // An id-throwing source drops out of
+                                // the warnings map; without failure
+                                // propagation its absence would read
+                                // as unknown provenance once ready
+                                // and its unread would count below
+                                // ALL. A failure holds readiness
+                                // down so absent fails closed while
+                                // the broken source is installed.
+                                var mangaIdFailure = false
                                 val warnings = mangaExts
                                     .flatMap { extension ->
-                                        extension.sources.map { it.id to extension.contentWarning }
+                                        extension.sources.mapNotNull { source ->
+                                            val id = runCatching { source.id }.getOrNull()
+                                            if (id == null) {
+                                                mangaIdFailure = true
+                                            }
+                                            id?.let { it to extension.contentWarning }
+                                        }
                                     }
                                     .toMap()
+                                var animeIdFailure = false
                                 val animeWarnings = animeExts
                                     .flatMap { extension ->
-                                        extension.sources.map { it.id to extension.contentWarning }
+                                        extension.sources.mapNotNull { source ->
+                                            val id = runCatching { source.id }.getOrNull()
+                                            if (id == null) {
+                                                animeIdFailure = true
+                                            }
+                                            id?.let { it to extension.contentWarning }
+                                        }
                                     }
                                     .toMap()
-                                BadgeVisibility(warnings, animeWarnings, mangaReady, animeReady)
+                                BadgeVisibility(
+                                    warnings,
+                                    animeWarnings,
+                                    mangaReady && !mangaIdFailure,
+                                    animeReady && !animeIdFailure,
+                                )
                             }
                             combine(
                                 pref.newShowUpdatesCount().changes(),

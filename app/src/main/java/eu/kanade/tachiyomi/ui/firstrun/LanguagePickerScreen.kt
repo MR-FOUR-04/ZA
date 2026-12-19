@@ -12,11 +12,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -161,6 +164,12 @@ class LanguagePickerScreen : Screen() {
 
         Scaffold(
             bottomBar = {
+                // The Scaffold pins the bar to the physical bottom
+                // and expects it to inset itself: without the
+                // navigation-bar padding the Continue button sits
+                // under the system nav bar on 3-button devices
+                // and first launch wedges (Back exits, the done
+                // flag is only set here).
                 Surface(tonalElevation = 3.dp) {
                     VersePrimaryButton(
                         text = stringResource(MR.strings.verse_first_run_continue),
@@ -174,6 +183,7 @@ class LanguagePickerScreen : Screen() {
                         },
                         modifier = Modifier
                             .fillMaxWidth()
+                            .windowInsetsPadding(WindowInsets.navigationBars)
                             .padding(
                                 horizontal = MaterialTheme.padding.medium,
                                 vertical = MaterialTheme.padding.mediumSmall,

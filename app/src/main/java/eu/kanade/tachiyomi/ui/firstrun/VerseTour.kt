@@ -29,6 +29,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -41,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -131,6 +133,24 @@ object VerseTourController {
         active = true
     }
 
+    /**
+     * Starts the tour at [step] unless it is already running.
+     * Activity recreation (rotation, font scale, multi-window)
+     * re-runs the first-run effect while this controller survives
+     * in-process: resuming must keep the current step instead of
+     * restarting at step 0. After process death the caller passes
+     * the saved step so the tour continues where it left off.
+     * Stale target rects are dropped either way: after recreation
+     * they describe the old window geometry.
+     */
+    fun startAt(step: Int) {
+        if (!active) {
+            stepIndex = step.coerceAtLeast(0)
+            active = true
+        }
+        targets.clear()
+    }
+
     fun registerTarget(id: String, rect: Rect) {
         if (targets[id] != rect) {
             targets[id] = rect
@@ -160,23 +180,31 @@ fun BasePreferences.replayVerseTour() {
 }
 
 fun Modifier.tourTarget(id: String): Modifier {
-    return onGloballyPositioned { coordinates ->
-        // Screen-absolute rect: the overlay lives in its own
-        // popup window whose root origin can differ from the
-        // activity window's, so root-relative coordinates on
-        // the two sides would misalign the spotlight by the
-        // window-origin delta. Screen coordinates on both
-        // sides cancel that delta statically.
-        val position = coordinates.positionOnScreen()
-        VerseTourController.registerTarget(
-            id,
-            Rect(
-                left = position.x,
-                top = position.y,
-                right = position.x + coordinates.size.width,
-                bottom = position.y + coordinates.size.height,
-            ),
-        )
+    return composed {
+        // Drop the rect when the target leaves composition (e.g.
+        // rotation disposes the old window): a stale rect would
+        // spotlight the wrong place until re-registration.
+        DisposableEffect(id) {
+            onDispose { VerseTourController.clearTarget(id) }
+        }
+        Modifier.onGloballyPositioned { coordinates ->
+            // Screen-absolute rect: the overlay lives in its own
+            // popup window whose root origin can differ from the
+            // activity window's, so root-relative coordinates on
+            // the two sides would misalign the spotlight by the
+            // window-origin delta. Screen coordinates on both
+            // sides cancel that delta statically.
+            val position = coordinates.positionOnScreen()
+            VerseTourController.registerTarget(
+                id,
+                Rect(
+                    left = position.x,
+                    top = position.y,
+                    right = position.x + coordinates.size.width,
+                    bottom = position.y + coordinates.size.height,
+                ),
+            )
+        }
     }
 }
 
@@ -204,7 +232,7 @@ fun VerseTourOverlay(
     if (!VerseTourController.active) return
 
     val scope = rememberCoroutineScope()
-    val stepIndex = VerseTourController.stepIndex
+    val stepIndex = VerseTourController.stepIndex.coerceIn(0, tourSteps.lastIndex)
     val step = tourSteps[stepIndex]
     val isLastStep = stepIndex == tourSteps.lastIndex
 

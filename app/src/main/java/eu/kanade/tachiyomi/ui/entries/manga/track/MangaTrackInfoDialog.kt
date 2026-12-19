@@ -470,62 +470,64 @@ private data class TrackDateSelectorScreen(
     private val start: Boolean,
 ) : Screen() {
 
-    @Transient
-    private val selectableDates = object : SelectableDates {
-        override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-            val dateToCheck = Instant.ofEpochMilli(utcTimeMillis)
-                .atZone(ZoneOffset.systemDefault())
-                .toLocalDate()
+    // Computed, not stored: Voyager Java-serializes screens, so a
+    // backing field would restore as null after process death.
+    private val selectableDates: SelectableDates
+        get() = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                val dateToCheck = Instant.ofEpochMilli(utcTimeMillis)
+                    .atZone(ZoneOffset.systemDefault())
+                    .toLocalDate()
 
-            if (dateToCheck > LocalDate.now()) {
-                // Disallow future dates
-                return false
+                if (dateToCheck > LocalDate.now()) {
+                    // Disallow future dates
+                    return false
+                }
+
+                return if (start && track.finishDate > 0) {
+                    // Disallow start date to be set later than finish date
+                    val dateFinished = Instant.ofEpochMilli(track.finishDate)
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate()
+                    dateToCheck <= dateFinished
+                } else if (!start && track.startDate > 0) {
+                    // Disallow end date to be set earlier than start date
+                    val dateStarted = Instant.ofEpochMilli(track.startDate)
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate()
+                    dateToCheck >= dateStarted
+                } else {
+                    // Nothing set before
+                    true
+                }
             }
 
-            return if (start && track.finishDate > 0) {
-                // Disallow start date to be set later than finish date
-                val dateFinished = Instant.ofEpochMilli(track.finishDate)
-                    .atZone(ZoneId.systemDefault())
-                    .toLocalDate()
-                dateToCheck <= dateFinished
-            } else if (!start && track.startDate > 0) {
-                // Disallow end date to be set earlier than start date
-                val dateStarted = Instant.ofEpochMilli(track.startDate)
-                    .atZone(ZoneId.systemDefault())
-                    .toLocalDate()
-                dateToCheck >= dateStarted
-            } else {
-                // Nothing set before
-                true
+            override fun isSelectableYear(year: Int): Boolean {
+                if (year > LocalDate.now().year) {
+                    // Disallow future dates
+                    return false
+                }
+
+                return if (start && track.finishDate > 0) {
+                    // Disallow start date to be set later than finish date
+                    val dateFinished = Instant.ofEpochMilli(track.finishDate)
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate()
+                        .year
+                    year <= dateFinished
+                } else if (!start && track.startDate > 0) {
+                    // Disallow end date to be set earlier than start date
+                    val dateStarted = Instant.ofEpochMilli(track.startDate)
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate()
+                        .year
+                    year >= dateStarted
+                } else {
+                    // Nothing set before
+                    true
+                }
             }
         }
-
-        override fun isSelectableYear(year: Int): Boolean {
-            if (year > LocalDate.now().year) {
-                // Disallow future dates
-                return false
-            }
-
-            return if (start && track.finishDate > 0) {
-                // Disallow start date to be set later than finish date
-                val dateFinished = Instant.ofEpochMilli(track.finishDate)
-                    .atZone(ZoneId.systemDefault())
-                    .toLocalDate()
-                    .year
-                year <= dateFinished
-            } else if (!start && track.startDate > 0) {
-                // Disallow end date to be set earlier than start date
-                val dateStarted = Instant.ofEpochMilli(track.startDate)
-                    .atZone(ZoneId.systemDefault())
-                    .toLocalDate()
-                    .year
-                year >= dateStarted
-            } else {
-                // Nothing set before
-                true
-            }
-        }
-    }
 
     @Composable
     override fun Content() {
