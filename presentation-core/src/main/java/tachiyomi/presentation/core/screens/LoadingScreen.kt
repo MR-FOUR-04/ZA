@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.loading
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable

@@ -36,6 +36,9 @@ import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.items.chapter.service.ChapterRecognition
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
+import tachiyomi.i18n.aniyomi.local_manga_source
+import tachiyomi.i18n.chapter_not_found
+import tachiyomi.i18n.local_invalid_format
 import tachiyomi.source.local.filter.manga.MangaOrderBy
 import tachiyomi.source.local.image.manga.LocalMangaCoverManager
 import tachiyomi.source.local.io.ArchiveManga
@@ -110,6 +113,7 @@ actual class LocalMangaSource(
                         mangaDirs.sortedWith(compareByDescending(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() })
                     }
                 }
+
                 is MangaOrderBy.Latest -> {
                     mangaDirs = if (filter.state!!.ascending) {
                         mangaDirs.sortedBy(UniFile::lastModified)
@@ -117,6 +121,7 @@ actual class LocalMangaSource(
                         mangaDirs.sortedByDescending(UniFile::lastModified)
                     }
                 }
+
                 else -> {
                     /* Do nothing */
                 }
@@ -349,6 +354,7 @@ actual class LocalMangaSource(
 
                     entry?.let { coverManager.update(manga, it.openInputStream()) }
                 }
+
                 is Format.Archive -> {
                     format.file.archiveReader(context).use { reader ->
                         val entry = reader.useEntries { entries ->
@@ -360,6 +366,7 @@ actual class LocalMangaSource(
                         entry?.let { coverManager.update(manga, reader.getInputStream(it.name)!!) }
                     }
                 }
+
                 is Format.Epub -> {
                     format.file.epubReader(context).use { epub ->
                         val entry = epub.getImagesFromPages().firstOrNull()

@@ -48,10 +48,12 @@ interface ResolvableSource : MangaSource, SourceResolvableSource {
             UriType.Manga -> SourceResolvableSource.Resource.Manga(
                 getManga(url) ?: throw IllegalStateException("Could not resolve manga for $url"),
             )
+
             UriType.Chapter -> SourceResolvableSource.Resource.Manga(
                 getManga(url) ?: throw IllegalStateException("Could not resolve manga for $url"),
                 getChapter(url),
             )
+
             UriType.Unknown -> throw IllegalStateException("Could not resolve $url")
         }
 }

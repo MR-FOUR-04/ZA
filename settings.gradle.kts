@@ -1,4 +1,15 @@
 pluginManagement {
+    // R8 override (audit Wave 0): AGP 8.13.2 embeds R8 8.13.19, which
+    // supports Kotlin 2.3 metadata; Kotlin 2.4 requires R8 9.1.29+. The
+    // documented override prepends the R8 jar to the plugin classpath
+    // via pluginManagement.buildscript so its classes shadow the
+    // embedded ones. Verify in CI via compiler_version in the R8
+    // mapping file. Remove at the AGP 9 migration.
+    buildscript {
+        dependencies {
+            classpath("com.android.tools:r8:9.1.56")
+        }
+    }
     resolutionStrategy {
         eachPlugin {
             val regex = "com.android.(library|application)".toRegex()
