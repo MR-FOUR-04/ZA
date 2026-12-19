@@ -1360,4 +1360,27 @@
     <!-- Verse -->
     <string name="not_selected">Не е избрано</string>
     <string name="selected">Избрано</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Изпращане на доклади за проблеми</string>
+    <string name="pref_problem_reports_summary">Автоматично изпращане на анонимни доклади за сривове, за да се помогне за отстраняване на проблеми. Изпращат се само технически данни (тип грешка, версия на приложението и устройството) — никога вашата библиотека, акаунт или дейност по четене</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Това копие на Verse може да не е оригинално</string>
+    <string name="verse_tamper_message">Verse се провери и установи, че това копие е било променено след създаването му. Някой може да го е копирал или променил. За ваша безопасност изтеглете Verse отново от официалната страница за изтегляне. Актуализациите в това копие са изключени.</string>
+    <string name="verse_tamper_get_official">Вземете официалния Verse</string>
+    <string name="verse_update_blocked_tamper">Актуализациите са изключени, защото това копие на Verse може да не е оригинално.</string>
+    <string name="verse_update_check_code">Код за безопасност на актуализацията: %1$s</string>
+    <string name="verse_update_copy_code">Копиране на целия код</string>
+    <string name="verse_update_verify_failed_title">Актуализацията е спряна за ваша безопасност</string>
+    <string name="verse_update_verify_failed_message">Изтеглената актуализация не съответства на кода за безопасност от Verse, затова беше изтрита и няма да бъде инсталирана. Моля, изтеглете актуализацията отново от официалната страница.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Паметта е пълна</string>
+    <string name="verse_storage_full_body">Verse не можа да отвори библиотеката си, защото мястото на това устройство е свършило. Освободете малко място и опитайте отново.</string>
+    <string name="verse_storage_full_open_settings">Отвори настройките за памет</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Папката ви за съхранение не е налична, затова това резервно копие беше запазено в папката на приложението.</string>
+    <string name="verse_storage_fallback_in_use">Папката за съхранение не е налична — засега се използва папката на приложението</string>
 </resources>

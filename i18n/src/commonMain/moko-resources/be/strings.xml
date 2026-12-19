@@ -1067,4 +1067,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Знойдзена ў %1$s — адкрыйце яго з вынікаў ніжэй</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Адпраўляць справаздачы пра праблемы</string>
+    <string name="pref_problem_reports_summary">Аўтаматычна адпраўляць ананімныя справаздачы пра збоі, каб дапамагчы выправіць праблемы. Адпраўляюцца толькі тэхнічныя звесткі (тып памылкі, версія праграмы і прылады) — ніколі ваша бібліятэка, уліковы запіс ці гісторыя чытання</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Гэтая копія Verse можа быць несапраўднай</string>
+    <string name="verse_tamper_message">Verse праверыў сябе і выявіў, што гэтую копію змянілі пасля стварэння. Нехта мог скапіраваць або змяніць яе. Дзеля вашай бяспекі спампуйце Verse зноў з афіцыйнай старонкі загрузкі. Абнаўленні ў гэтай копіі адключаны.</string>
+    <string name="verse_tamper_get_official">Атрымаць афіцыйны Verse</string>
+    <string name="verse_update_blocked_tamper">Абнаўленні адключаны, бо гэтая копія Verse можа быць несапраўднай.</string>
+    <string name="verse_update_check_code">Код бяспекі абнаўлення: %1$s</string>
+    <string name="verse_update_copy_code">Капіраваць поўны код</string>
+    <string name="verse_update_verify_failed_title">Абнаўленне спынена дзеля вашай бяспекі</string>
+    <string name="verse_update_verify_failed_message">Спампаванае абнаўленне не адпавядае коду бяспекі Verse, таму яно было выдалена і не будзе ўстаноўлена. Калі ласка, спампуйце абнаўленне зноў з афіцыйнай старонкі.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Сховішча перапоўнена</string>
+    <string name="verse_storage_full_body">Verse не змог адкрыць сваю бібліятэку, бо на гэтай прыладзе скончылася месца. Вызваліце крыху месца і паспрабуйце зноў.</string>
+    <string name="verse_storage_full_open_settings">Адкрыць налады сховішча</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Ваша тэчка сховішча недаступная, таму гэтая рэзервовая копія была захавана ў тэчцы прыкладання.</string>
+    <string name="verse_storage_fallback_in_use">Тэчка сховішча недаступная — пакуль выкарыстоўваецца тэчка прыкладання</string>
 </resources>
