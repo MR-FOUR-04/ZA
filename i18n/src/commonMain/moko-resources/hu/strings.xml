@@ -1525,4 +1525,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Megtalálva itt: %1$s — nyisd meg az alábbi eredményekből</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Problémajelentések küldése</string>
+    <string name="pref_problem_reports_summary">Névtelen összeomlási jelentések automatikus küldése a problémák javításához. Csak műszaki adatok kerülnek elküldésre (hiba típusa, alkalmazás- és eszközverzió) — a könyvtárad, a fiókod vagy az olvasási tevékenységed soha</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Lehet, hogy ez a Verse-másolat nem eredeti</string>
+    <string name="verse_tamper_message">A Verse ellenőrizte magát, és megállapította, hogy ezt a másolatot a létrehozása után megváltoztatták. Valaki lemásolhatta vagy módosíthatta. Biztonsága érdekében töltse le újra a Verse-t a hivatalos letöltési oldalról. A frissítések ki vannak kapcsolva ebben a másolatban.</string>
+    <string name="verse_tamper_get_official">A hivatalos Verse letöltése</string>
+    <string name="verse_update_blocked_tamper">A frissítések ki vannak kapcsolva, mert lehet, hogy ez a Verse-másolat nem eredeti.</string>
+    <string name="verse_update_check_code">A frissítés biztonsági kódja: %1$s</string>
+    <string name="verse_update_copy_code">A teljes kód másolása</string>
+    <string name="verse_update_verify_failed_title">A frissítés leállt az Ön biztonsága érdekében</string>
+    <string name="verse_update_verify_failed_message">A letöltött frissítés nem egyezik a Verse biztonsági kódjával, ezért töröltük, és nem lesz telepítve. Kérjük, töltse le újra a frissítést a hivatalos oldalról.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">A tárhely megtelt</string>
+    <string name="verse_storage_full_body">A Verse nem tudta megnyitni a könyvtárát, mert ezen az eszközön elfogyott a tárhely. Szabadítson fel némi helyet, majd próbálja újra.</string>
+    <string name="verse_storage_full_open_settings">Tárhelybeállítások megnyitása</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">A tárhelymappád nem érhető el, ezért ez a biztonsági mentés az alkalmazás mappájába került.</string>
+    <string name="verse_storage_fallback_in_use">A tárhelymappa nem érhető el — egyelőre az alkalmazás mappája van használatban</string>
 </resources>

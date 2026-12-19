@@ -1564,4 +1564,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Ditemukan di %1$s — buka dari hasil di bawah</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Kirim laporan masalah</string>
+    <string name="pref_problem_reports_summary">Kirim laporan kerusakan anonim secara otomatis untuk membantu memperbaiki masalah. Hanya detail teknis yang dikirim (jenis kesalahan, versi aplikasi dan perangkat) — tidak pernah perpustakaan, akun, atau aktivitas membaca Anda</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Salinan Verse ini mungkin tidak asli</string>
+    <string name="verse_tamper_message">Verse telah memeriksa dirinya dan menemukan bahwa salinan ini diubah setelah dibuat. Seseorang mungkin menyalin atau mengubahnya. Demi keamanan Anda, dapatkan Verse lagi dari halaman unduhan resmi. Pembaruan dimatikan dalam salinan ini.</string>
+    <string name="verse_tamper_get_official">Dapatkan Verse resmi</string>
+    <string name="verse_update_blocked_tamper">Pembaruan dimatikan karena salinan Verse ini mungkin tidak asli.</string>
+    <string name="verse_update_check_code">Kode keamanan pembaruan: %1$s</string>
+    <string name="verse_update_copy_code">Salin kode lengkap</string>
+    <string name="verse_update_verify_failed_title">Pembaruan dihentikan demi keamanan Anda</string>
+    <string name="verse_update_verify_failed_message">Pembaruan yang diunduh tidak cocok dengan kode keamanan dari Verse, jadi telah dihapus dan tidak akan diinstal. Silakan unduh lagi pembaruan dari halaman resmi.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Penyimpanan penuh</string>
+    <string name="verse_storage_full_body">Verse tidak dapat membuka pustakanya karena perangkat ini kehabisan ruang penyimpanan. Kosongkan sebagian ruang, lalu coba lagi.</string>
+    <string name="verse_storage_full_open_settings">Buka pengaturan penyimpanan</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Folder penyimpanan Anda tidak tersedia, jadi cadangan ini disimpan di folder aplikasi.</string>
+    <string name="verse_storage_fallback_in_use">Folder penyimpanan tidak tersedia — untuk sementara menggunakan folder aplikasi</string>
 </resources>

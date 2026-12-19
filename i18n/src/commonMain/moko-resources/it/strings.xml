@@ -1555,4 +1555,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">Trovato in %1$s — aprilo dai risultati qui sotto</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Invia segnalazioni di problemi</string>
+    <string name="pref_problem_reports_summary">Invia automaticamente segnalazioni anonime di arresti anomali per aiutare a risolvere i problemi. Vengono inviati solo dettagli tecnici (tipo di errore, versione dell\'app e del dispositivo), mai la tua libreria, il tuo account o la tua attività di lettura</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Questa copia di Verse potrebbe non essere autentica</string>
+    <string name="verse_tamper_message">Verse si è controllato e ha rilevato che questa copia è stata modificata dopo la sua creazione. Qualcuno potrebbe averla copiata o alterata. Per la tua sicurezza, scarica di nuovo Verse dalla pagina ufficiale di download. Gli aggiornamenti sono disattivati in questa copia.</string>
+    <string name="verse_tamper_get_official">Ottieni il Verse ufficiale</string>
+    <string name="verse_update_blocked_tamper">Gli aggiornamenti sono disattivati perché questa copia di Verse potrebbe non essere autentica.</string>
+    <string name="verse_update_check_code">Codice di sicurezza dell’aggiornamento: %1$s</string>
+    <string name="verse_update_copy_code">Copia il codice completo</string>
+    <string name="verse_update_verify_failed_title">Aggiornamento interrotto per la tua sicurezza</string>
+    <string name="verse_update_verify_failed_message">L’aggiornamento scaricato non corrisponde al codice di sicurezza di Verse, quindi è stato eliminato e non verrà installato. Scarica di nuovo l’aggiornamento dalla pagina ufficiale.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Archiviazione piena</string>
+    <string name="verse_storage_full_body">Verse non è riuscito ad aprire la sua libreria perché lo spazio di archiviazione di questo dispositivo è esaurito. Libera un po\' di spazio e riprova.</string>
+    <string name="verse_storage_full_open_settings">Apri impostazioni di archiviazione</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">La tua cartella di archiviazione non è disponibile, quindi questo backup è stato salvato nella cartella dell\'app.</string>
+    <string name="verse_storage_fallback_in_use">Cartella di archiviazione non disponibile — per ora viene usata la cartella dell\'app</string>
 </resources>
