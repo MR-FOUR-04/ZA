@@ -713,8 +713,10 @@ private fun CatalogueControls(
                         VerseGenres.genreOptionKey(it) ==
                             VerseGenres.genreOptionKey(genre)
                     } &&
-                    (genre in appendedGenreOptions ||
-                        VerseGenres.genreOptionKey(genre) == selectedKey)
+                    (
+                        genre in appendedGenreOptions ||
+                            VerseGenres.genreOptionKey(genre) == selectedKey
+                        )
                 ) {
                     add(genre)
                 }
@@ -882,7 +884,8 @@ private fun catalogueControlsPlan(
     ).size.width
     fun chipWidthPx(text: String, selected: Boolean): Int = maxOf(
         chipFloorPx,
-        labelWidthPx(text, chipStyle) + chipChromePx +
+        labelWidthPx(text, chipStyle) +
+            chipChromePx +
             if (selected) checkmarkPx else 0,
     )
     val chipsPx = chipWidthPx(popularText, popularSelected) +
@@ -902,7 +905,8 @@ private fun catalogueControlsPlan(
         style = labelStyle,
         maxLines = 2,
         rowPx = rowPx,
-    ) + filtersChromePx
+    ) +
+        filtersChromePx
     if (chipsPx + gapsPx + filtersMinPx <= rowPx) {
         val filtersAllocPx = minOf(
             labelWidthPx(filtersText, labelStyle) + filtersChromePx,
@@ -987,13 +991,14 @@ private fun catalogueTextFits(
     if (layout.lineCount > maxLines) return false
     return text.split(CATALOGUE_SEGMENT_REGEX).all { segment ->
         val word = segment.trimEnd()
-        word.isEmpty() || measurer.measure(
-            text = AnnotatedString(word),
-            style = style,
-            softWrap = false,
-            layoutDirection = layoutDirection,
-            density = density,
-        ).size.width <= maxWidthPx
+        word.isEmpty() ||
+            measurer.measure(
+                text = AnnotatedString(word),
+                style = style,
+                softWrap = false,
+                layoutDirection = layoutDirection,
+                density = density,
+            ).size.width <= maxWidthPx
     }
 }
 
@@ -1101,7 +1106,9 @@ private fun CatalogueGrid(
                         },
                         onAction = when {
                             isLocalSource -> onLocalSourceHelpClick
-                            alreadyPopular -> { animeList.refresh() }
+                            alreadyPopular -> {
+                                animeList.refresh()
+                            }
                             else -> onShowPopular
                         },
                     )

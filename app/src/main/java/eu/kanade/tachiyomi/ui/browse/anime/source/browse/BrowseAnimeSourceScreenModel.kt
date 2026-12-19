@@ -177,6 +177,7 @@ class BrowseAnimeSourceScreenModel(
      * sources show only at the ALL tier), an unknown flag counts
      * as NSFW, and the local source is always visible.
      */
+
     /**
      * True when this catalogue's source is no longer installed
      * (uninstalled while the screen sat in the back stack).
@@ -298,6 +299,7 @@ class BrowseAnimeSourceScreenModel(
      * by identity, so a second filter that merely shares the
      * same option names can never be mistaken for it.
      */
+
     /**
      * True when a filter is named as a genre filter in
      * its own language and offers settable options that
@@ -418,7 +420,8 @@ class BrowseAnimeSourceScreenModel(
         val claimedKey = VerseGenres.genreOptionKey(claimed)
         val alreadyListed = options.any {
             VerseGenres.genreOptionKey(it) == claimedKey
-        } || current.any { VerseGenres.genreOptionKey(it) == claimedKey }
+        } ||
+            current.any { VerseGenres.genreOptionKey(it) == claimedKey }
         return if (alreadyListed) current else current + claimed
     }
 

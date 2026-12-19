@@ -311,12 +311,13 @@ abstract class InstallerAnime(private val service: Service) {
             }
             val landed = entry.pkgName?.let { pkgName ->
                 val nowVersionCode = versionCodeNowOrNull(pkgName)
-                nowVersionCode != null && when (baseline) {
-                    is BaselineRead.Present ->
-                        nowVersionCode != baseline.versionCode
-                    BaselineRead.Absent -> true
-                    else -> false
-                }
+                nowVersionCode != null &&
+                    when (baseline) {
+                        is BaselineRead.Present ->
+                            nowVersionCode != baseline.versionCode
+                        BaselineRead.Absent -> true
+                        else -> false
+                    }
             } == true
             continueQueue(if (landed) InstallStep.Installed else InstallStep.Error, entry)
         }

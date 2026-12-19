@@ -441,7 +441,8 @@ class WorkMetadataService(
         // not to trade proven enrichment for a guess.
         val metadata = when {
             fetchedMetadata == null -> staleFallback?.also { fromFallback = true }
-            staleFallback != null && fetchedMetadata.matchConfidence < 3 &&
+            staleFallback != null &&
+                fetchedMetadata.matchConfidence < 3 &&
                 staleFallback.matchConfidence == 3 -> staleFallback.also { fromFallback = true }
             else -> fetchedMetadata
         }
@@ -696,6 +697,7 @@ class WorkMetadataService(
                 entry.entryUrl,
             ).joinToString("|") { field -> lengthPrefixed(field) }
         }.sorted()
+
         // Selection is order-sensitive where the sorted rendering
         // is not: the same records in a different store order can
         // select a different by-title entry (first exact-identity
@@ -713,7 +715,9 @@ class WorkMetadataService(
         ).joinToString("|") { field -> lengthPrefixed(field) }
         return rendered.joinToString(";", prefix = "manual:") { record ->
             lengthPrefixed(record)
-        } + ";sel:" + lengthPrefixed(selected)
+        } +
+            ";sel:" +
+            lengthPrefixed(selected)
     }
 
     /** Length-prefixes one proof-key field; null is "-1:", never an empty field. */
@@ -830,8 +834,10 @@ class WorkMetadataService(
             // same-title neighbor's — are untouched.
             matches.removeAll {
                 it.titleKey == key &&
-                    ((it.sourceId == entrySourceId && it.entryUrl == entryUrl) ||
-                        (it.anilistId == anilistId && it.sourceId == null && it.entryUrl == null))
+                    (
+                        (it.sourceId == entrySourceId && it.entryUrl == entryUrl) ||
+                            (it.anilistId == anilistId && it.sourceId == null && it.entryUrl == null)
+                        )
             }
             matches += ManualMatchEntry(
                 titleKey = key,
@@ -1132,7 +1138,8 @@ class WorkMetadataService(
                         state.records,
                         record,
                         preferAdultVictims = preferAdultVictims(state.complete),
-                    ) || droppedAdult
+                    ) ||
+                        droppedAdult
                     if (droppedAdult) state = markAdultVerdictStoreIncomplete(state)
                     adultVerdictStoreDirty = true
                     return
@@ -1154,7 +1161,8 @@ class WorkMetadataService(
                     state.records,
                     record,
                     preferAdultVictims = preferAdultVictims(state.complete),
-                ) || droppedAdult
+                ) ||
+                    droppedAdult
             }
             // An adult record evicted by the cap can no
             // longer answer for its fingerprint: the store
@@ -1216,7 +1224,8 @@ class WorkMetadataService(
                 adopted.records,
                 settledDuringGlitch,
                 preferAdultVictims = preferAdultVictims(adopted.complete),
-            ) || droppedAdult
+            ) ||
+                droppedAdult
         }
         // Glitch-time loss propagates into the healed
         // completeness: an adult evicted from the placeholder
@@ -1525,7 +1534,8 @@ class WorkMetadataService(
                     records,
                     it,
                     preferAdultVictims = preferAdultVictims,
-                ) || droppedAdult
+                ) ||
+                    droppedAdult
             }
         }
         return NormalizedVerdictRecords(records = records, droppedAdult = droppedAdult)
@@ -1663,7 +1673,8 @@ class WorkMetadataService(
         val wantedSourceId = sourceId
         val wantedUrl = entryUrl
         fun AdultVerdictRecord.isEntry() =
-            this.side == wantedSide && this.sourceId == wantedSourceId &&
+            this.side == wantedSide &&
+                this.sourceId == wantedSourceId &&
                 this.entryUrl == wantedUrl
         var excess = records.count { it.isEntry() } - MAX_VERDICT_RECORDS_PER_IDENTITY
         var droppedAdult = false
@@ -2263,6 +2274,7 @@ class WorkMetadataService(
         private const val ANILIST_URL = "https://graphql.anilist.co"
         private const val JIKAN_URL = "https://api.jikan.moe/v4"
         private const val CACHE_TTL_MS = 7L * 24 * 60 * 60 * 1000
+
         // Short on purpose: a Jikan-only identity must not block
         // AniList retries (and the ratings id they can win) for a
         // day. Loads also re-lookup past the cooldown regardless;
