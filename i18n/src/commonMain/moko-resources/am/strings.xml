@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="obsolete_extension_message">ይህ ቅጥያ ከእንግዲህ አይገኝም።</string>
     <string name="untrusted_extension_message">ይህ ቅጥያ ባልታመነ የእውቅና ማረጋገጫ ተፈርሟል እና አልነቃም።
@@ -276,21 +276,15 @@
     <string name="backup_restore_missing_sources">የጠፋ ምንጮች:</string>
     <string name="invalid_backup_file_missing_manga">ምትኬ ማንኛውንም ማንጋ አልያዘም ፡፡</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">የ NSFW አኒሜ ምንጮችን አሳይ</string>
-    <string name="pref_manga_content_tier">የማንጋ ይዘት ደረጃ</string>
-    <string name="pref_manga_content_tier_safe_only">ደህንነቱ የተጠበቀ ብቻ</string>
-    <string name="pref_manga_content_tier_safe_mixed">ደህንነቱ የተጠበቀ + የተቀላቀለ</string>
+    
+    <string name="pref_manga_content_tier">የይዘት ደረጃ</string>
+    <string name="pref_manga_content_tier_safe_only">18+ ደብቅ</string>
     <string name="pref_manga_content_tier_all">ሁሉም፣ NSFWን ጨምሮ (18+)</string>
     <string name="unified_search_title">የተዋሃደ ፍለጋ</string>
     <string name="unified_search_hint">ሁሉንም ምንጮችህን ፈልግ…</string>
     <string name="unified_search_tab_all">ሁሉም</string>
-    <string name="unified_search_tab_arabic">የአረብኛ ምንጮች</string>
-    <string name="unified_search_tab_english">የእንግሊዝኛ ምንጮች</string>
     <string name="unified_search_show_more">ተጨማሪ አሳይ</string>
     <string name="unified_search_exact_match">ትክክለኛ ተዛምዶ</string>
-    <string name="unified_search_source_error">ይህ ምንጭ ሊፈለግ አልቻለም</string>
-    <string name="unified_search_no_sources">እስካሁን ምንም ምንጭ አልተጫነም</string>
     <string name="work_type_anime">አኒሜ</string>
     <string name="work_type_manga">ማንጋ</string>
     <string name="work_type_manhwa">ማንዋ</string>
@@ -311,10 +305,7 @@
     <string name="work_relation_summary">ማጠቃለያ</string>
     <string name="work_relation_other">ተዛማጅ</string>
     <string name="verse_profile">መገለጫ</string>
-    <string name="verse_profile_signed_out_title">የ Verse መገለጫህ</string>
-    <string name="verse_profile_signed_out_summary">ቤተ መጻሕፍትህንና የንባብ እድገትህን በመሳሪያዎች መካከል ለማመሳሰል፣ ስራዎችን ለመገምገም፣ የህዝብ ዝርዝሮችን ለመገንባትና ሌሎች አንባቢዎችን ለመከተል ግባ። መተግበሪያው ያለ መለያም ሙሉ በሙሉ ይሰራል።</string>
     <string name="verse_sign_in_google">በ Google ግባ</string>
-    <string name="verse_sign_in_coming_soon">መግባት በቅርቡ ይመጣል</string>
     <string name="verse_sign_out">ውጣ</string>
     <string name="verse_delete_account">መለያ ሰርዝ</string>
     <string name="verse_delete_account_confirm">የ Verse መለያህና የተመሳሰሉ መረጃዎች ሁሉ ይሰረዙ? ይህ ሊቀለበስ አይችልም። በዚህ መሳሪያ ላይ ያለው የቦታ ቤተ መጻሕፍትህ እንደነበረ ይቀራል።</string>
@@ -327,16 +318,10 @@
     <string name="verse_bio">ስለ እኔ</string>
     <string name="verse_edit_profile">መገለጫ አርትዕ</string>
     <string name="verse_change_avatar">አምሳያ ቀይር</string>
-    <string name="verse_privacy_note">ማመሳሰል የቤተ መጻሕፍት ግቤቶችህንና የንባብ/የእይታ እድገትህን፣ ግምገማዎችህንና ዝርዝሮችህንና መገለጫህን ያስቀምጣል። ወጥተህ እስካለህ ምንም አይሰቀልም። መለያህን መሰረዝ ሁሉንም ከአገልጋዩ ያስወግዳል።</string>
-    <string name="verse_stats_works">ስራዎች</string>
-    <string name="verse_stats_completed">የተጠናቀቁ</string>
     <string name="verse_followers">ተከታዮች</string>
     <string name="verse_following">የምትከተላቸው</string>
     <string name="verse_follow">ተከተል</string>
     <string name="verse_unfollow">መከተል አቁም</string>
-    <string name="verse_find_people">ሰዎችን ፈልግ</string>
-    <string name="verse_username_search_hint">በትጠቃሚ ስም ፈልግ</string>
-    <string name="verse_user_not_found">ተጠቃሚ አልተገኘም</string>
     <string name="verse_my_lists">የእኔ ዝርዝሮች</string>
     <string name="verse_no_lists_yet">እስካሁን ዝርዝር የለም</string>
     <string name="verse_create_list">ዝርዝር ፍጠር</string>
@@ -346,8 +331,6 @@
     <string name="verse_add_to_list">ወደ ዝርዝር ጨምር</string>
     <string name="verse_added_to_list">ወደ ዝርዝር ተጨምሯል</string>
     <string name="verse_ratings">ግምገማዎች</string>
-    <string name="verse_rate_this">ይህን ስራ ገምግም</string>
-    <string name="verse_rating_average">ከ %2$d የ Verse ግምገማዎች %1$s አማካይ</string>
     <string name="verse_rating_anilist">የ AniList አማካይ፦ %s</string>
     <string name="verse_reaction_love">እወደዋለሁ</string>
     <string name="verse_reaction_like">ወድጄዋለሁ</string>
@@ -361,37 +344,16 @@
     <string name="verse_sync_failed">ማመሳሰል አልተሳካም፣ እንደገና ይሞከራል</string>
     <string name="verse_generic_error">የሆነ ስህተት ተፈጥሯል። እባክህ እንደገና ሞክር።</string>
     <string name="communityStores.title">የማህበረሰብ መደብሮች</string>
-    <string name="communityStores.settingsSubtitle">አንተ ራስህ የምታነቃቸው የአማራጭ ሶስተኛ ወገን ማከማቻዎች</string>
-    <string name="communityStores.intro">Verse የሚመጣው ደህንነታቸው የተጠበቀና ህጋዊ መደብሮች ብቻ ነቅተው ነው። ከታች ያሉት የማህበረሰብ መደብሮች የሶስተኛ ወገን ማከማቻዎች ናቸው፦ አነቃ የሚለውን እስክትነካ ምንም አይጨመርም፣ Verse ይዘታቸውን አያስተናግድም ወይም አያጸድቅም።</string>
     <string name="communityStores.sectionAnime">አኒሜ</string>
     <string name="communityStores.sectionManga">ማንጋ፣ ማንዋና ማንሁዋ</string>
-    <string name="communityStores.enableAll">ሁሉንም አነቃ</string>
-    <string name="communityStores.enable">አነቃ</string>
-    <string name="communityStores.enabled">ነቅቷል</string>
     <string name="communityStores.languages">ቋንቋዎች፦ %1$s</string>
     <string name="communityStores.arabicVerified">የአረብኛ ምንጮችን ያካትታል</string>
     <string name="communityStores.origin">ምንጭ፦ %1$s</string>
     <string name="communityStores.fingerprint">የፊርማ ቁልፍ፦ %1$s</string>
-    <string name="communityStores.tierSafe">ደህንነቱ የተጠበቀ</string>
-    <string name="communityStores.tierMixed">የተቀላቀለ</string>
-    <string name="communityStores.tierMixed18">የተቀላቀለ +18</string>
     <string name="communityStores.thirdPartyWarning">የሶስተኛ ወገን ማከማቻ፣ በምርጫህ የተጨመረ። Verse ይዘቱን አያስተናግድም ወይም አያጸድቅም።</string>
     <string name="communityStores.selfHostedNote">ራስን ማስተናገድ፦ ይህ አንተ ራስህ ከምታካሂደው አገልጋይና ቤተ መጻሕፍት ጋር ይገናኛል። የህዝብ ካታሎግ የለም።</string>
     <string name="communityStores.upgradeNote">ይህ መደብር የዘመናዊ መደብር ቅርጸትን ይጠቀማል። ቅጥያዎቹ በቀጥታ ይጫናሉና ይሰራሉ።</string>
     <string name="communityStores.openMangaRepos">የማንጋ ቅጥያ መደብሮችን ክፈት</string>
-    <string name="communityStores.enableAllDialogTitle">ሁሉንም የማህበረሰብ መደብሮች አነቃ?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">ይህ ከታች ያለውን እያንዳንዱን የአኒሜ ማህበረሰብ መደብር በራስህ ምርጫ እንደ ሶስተኛ ወገን ማከማቻ ይጨምራል።</string>
-    <string name="communityStores.enableAllDialogBodyManga">ይህ ከታች ያለውን እያንዳንዱን የማንጋ ማህበረሰብ መደብር በራስህ ምርጫ እንደ ሶስተኛ ወገን ማከማቻ ይጨምራል።</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">የአዋቂዎች (+18) ምንጮች በአሰሳ ቅንብሮች ውስጥ የ NSFW ምንጮች ምርጫን እስካልከፈትክ ድረስ ተደብቀው ይቆያሉ።</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse ለሶስተኛ ወገን ይዘት፣ መገኘት ወይም ደህንነት ኃላፊ አይደለም። ማንኛውንም መደብር በማንኛውም ጊዜ ማስወገድ ትችላለህ።</string>
-    <string name="communityStores.enableAllConfirm">ሁሉንም አነቃ</string>
-    <string name="communityStores.summaryTitle">የማህበረሰብ መደብሮች</string>
-    <string name="communityStores.summarySuccess">%1$s — ነቅቷል</string>
-    <string name="communityStores.summaryFailed">%1$s — ሊጨመር አልቻለም</string>
-    <string name="communityStores.errorNetwork">ሊጨመር አልቻለም፦ %1$s</string>
-    <string name="communityStores.errorInvalidUrl">ሊጨመር አልቻለም፦ ማከማቻው ሊረጋገጥ አልቻለም።</string>
-    <string name="communityStores.errorDuplicateFingerprint">ሊጨመር አልቻለም፦ ሌላ ማከማቻ ይህን የፊርማ ቁልፍ ቀድሞ ይጠቀማል።</string>
-    <string name="communityStores.errorNeedsUpgrade">ሊጨመር አልቻለም፦ ይህ መደብር ሊረጋገጥ አልቻለም።</string>
     <string name="communityStores.descGeneric">የሶስተኛ ወገን ቅጥያ ማከማቻ።</string>
     <string name="communityStores.descYuzonoAnime">ትልቁ የአኒሜ ካታሎግ፣ ከጠንካራ የአረብኛ ምንጭ ሽፋን ጋር የእንግሊዝኛና የአለም ምንጮችንም ጨምሮ።</string>
     <string name="communityStores.descSecozzi">ከራስህ Jellyfin፣ Stremio ወይም Torbox ቤተ መጻሕፍት ተመልከት። አንተ ራስህ የምታስተናግደውን ሚዲያ ብቻ ስለሚያቀርብ በነባሪ ነቅቷል።</string>
@@ -410,91 +372,39 @@
     <string name="verse_update_now">አሁን አዘምን</string>
     <string name="verse_update_later">በኋላ</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">ስለ Verse</string>
-    <string name="about_verse_disclaimer">Verse እርስዎ እራስዎ ለሚጨምሯቸው ምንጮች አንባቢ እና መጫወቻ ነው። Verse ምንም ሚዲያ አያስተናግድም፣ አያከማችም ወይም አያሰራጭም — የእርስዎ ቤተ-መጽሐፍት፣ የእርስዎ ምንጮች።</string>
     <string name="browse_clear_filters">ማጣሪያዎችን አጽዳ</string>
-    <string name="browse_empty_results_hint">እዚህ ከማጣሪያዎችዎ ጋር የሚዛመድ ነገር የለም። ያጽዱዋቸው፣ ወይም በሁሉም ምንጮችዎ ውስጥ ይፈልጉ።</string>
-    <string name="browse_from_source">ከ %1$s</string>
     <string name="browse_genre_all">ሁሉም ዓይነቶች</string>
-    <string name="browse_listing_latest">የቅርብ ጊዜ</string>
     <string name="browse_listing_popular">ታዋቂ</string>
-    <string name="browse_no_sources_message">Verse እርስዎ ከሚጨምሯቸው ምንጮች ያነባል። ማሰስ ለመጀመር የመጀመሪያ ምንጭዎን ይጨምሩ።</string>
-    <string name="browse_no_sources_title">እስካሁን ምንም ምንጮች የሉም</string>
-    <string name="browse_results_count">%1$s ውጤቶች</string>
-    <string name="browse_search_all_sources">ሁሉንም ምንጮች ፈልግ</string>
-    <string name="browse_source_error_title">ይህ ምንጭ መጫን አልተቻለም</string>
     <string name="ext_add_store_and_trust">ሱቅ ጨምር እና እመን</string>
     <string name="ext_add_store_named_and_trust">%1$s ጨምር እና እመን</string>
     <string name="ext_counts_available">%1$s ይገኛል</string>
     <string name="ext_counts_hidden_content">%1$s በይዘት ማጣሪያ ተደብቋል</string>
     <string name="ext_counts_hidden_language">%1$s በቋንቋ ተደብቋል</string>
     <string name="ext_no_stores_message">እስካሁን ምንም የቅጥያ ሱቆች አልተጨመሩም፣ ስለዚህ የሚጫንበት ነገር የለም። ቅጥያዎችን ለማየት ሱቅ ይጨምሩ።</string>
-    <string name="home_because_section">ስለ አንበቡ</string>
-    <string name="home_because_subtitle">ከ AniList ሜታዳታ ምክሮች፣ በቤተ-መጽሐፍትዎ ላይ የተመሰረቱ</string>
     <string name="home_because_title">%1$s ስለ አንበቡ</string>
-    <string name="home_browse_all">ሁሉንም ምንጮችዎን ያስሱ</string>
     <string name="home_continue_title">ቀጥል</string>
-    <string name="home_customize">መነሻን አበጅ</string>
     <string name="home_empty_add_sources">ምንጮችን ጨምር</string>
-    <string name="home_empty_browse">አስስ</string>
-    <string name="home_empty_message">Verse ቤተ-መጽሐፍትዎን እና ምንጮችዎን እዚህ ያሳያል። ማንበብ እና መመልከት ለመጀመር ምንጮችን ይጨምሩ።</string>
     <string name="home_empty_title">የእርስዎ Verse ባዶ ነው</string>
     <string name="home_hero_continue">ቀጥል</string>
     <string name="home_hero_details">ዝርዝሮች</string>
-    <string name="home_hero_read">አንብብ</string>
-    <string name="home_new_chapters_subtitle">ከቤተ-መጽሐፍትዎ፣ ባለፉት 7 ቀናት ውስጥ</string>
     <string name="home_new_chapters_title">አዳዲስ ምዕራፎች እና ክፍሎች</string>
     <string name="home_popular_on_source">በ %1$s ላይ ታዋቂ</string>
-    <string name="home_popular_section">በምንጮችዎ ላይ ታዋቂ</string>
-    <string name="home_popular_source_note">ከምንጭዎ በቀጥታ — Verse ምንም አያስተናግድም</string>
-    <string name="home_search_hint">ምንጮችዎን ፈልግ</string>
-    <string name="home_section_hidden">ተደብቋል</string>
-    <string name="home_section_hide">ደብቅ</string>
-    <string name="home_section_pin">ወደ ላይ ቋም</string>
-    <string name="home_section_pinned">ተቋምቷል</string>
-    <string name="home_section_visible">ታይቷል</string>
     <string name="home_see_all">ሁሉንም እይ</string>
-    <string name="home_setup_choose">ሱቆችን ምረጥ</string>
-    <string name="home_setup_enable_anime">ሁሉንም የአኒሜ ሱቆች አንቃ</string>
-    <string name="home_setup_enable_manga">ሁሉንም የማንጋ ሱቆች አንቃ</string>
-    <string name="home_setup_message">Verse ምንም አያስተናግድም — እርስዎ ከሚጨምሯቸው ምንጮች ያነባል እና ያጫውታል። መደርደሪያዎችዎን ለመሙላት የማህበረሰብ ሱቆችን ያንቁ፣ ወይም የራስዎን ይምረጡ።</string>
-    <string name="home_setup_title">ምንጮችዎን ይጨምሩ</string>
-    <string name="home_tier_chip">ይዘት: %1$s</string>
-    <string name="home_tier_dialog_message">Verse ከይዘት ደረጃዎ ጋር የሚዛመዱ ቅጥያዎችን ብቻ ያሳያል። ማውረድ ወዲያውኑ ይተገበራል፤ ማሳደግ በአሰሳ ቅንብሮች ውስጥ ማረጋገጫ ይጠይቃል።</string>
-    <string name="home_top_ten_title">ዛሬ 10 ከፍተኛ</string>
-    <string name="home_trending_source_note">የታዋቂነት መረጃ ከ AniList ሜታዳታ — በምንጮችዎ ውስጥ ለማግኘት ይንኩ</string>
     <string name="home_trending_title">አሁን ታዋቂ</string>
     <string name="label_home">መነሻ</string>
-    <string name="library_category_empty">በዚህ ምድብ ውስጥ እስካሁን ምንም ነገር የለም። ከአሰሳ ወይም ከመነሻ ርዕሶችን ይጨምሩ።</string>
-    <string name="library_empty_browse_sources">ምንጮችን ጨምር</string>
-    <string name="library_empty_discover">አግኝ</string>
-    <string name="library_empty_message">ከምንጮችዎ የሚያስቀምጧቸው ርዕሶች እዚህ ይኖራሉ — ማንጋ፣ ማንህዋ እና አኒሜ አንድ ላይ።</string>
-    <string name="library_empty_title">ቤተ-መጽሐፍትዎ ባዶ ነው</string>
     <string name="library_filter_all">ሁሉም</string>
-    <string name="library_progress_count">ከ %2$s %1$s</string>
-    <string name="library_remove_confirmation">የተመረጡትን ርዕሶች ከቤተ-መጽሐፍትዎ ያስወግዱ? የንባብ ታሪክዎ ይቆያል።</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">ወደ ላይ</string>
     <string name="sort_direction_descending">ወደ ታች</string>
     <string name="sources_add_extensions">ቅጥያዎችን ጨምር</string>
     <string name="sources_anime_extensions">የአኒሜ ቅጥያዎች</string>
-    <string name="sources_anime_stores">የአኒሜ ቅጥያ ሱቆች</string>
-    <string name="sources_community_stores_subtitle">እርስዎ እራስዎ የሚያነቋቸው አማራጭ የሶስተኛ ወገን ሱቆች</string>
     <string name="sources_disable_source">ምንጭ አሰናክል</string>
-    <string name="sources_intro">Verse ምንም አያስተናግድም — እዚህ ያለው ሁሉ እርስዎ ከሚጨምሯቸው ምንጮች ይመጣል። ቅጥያዎችን ይጫኑ፣ ከዚያ በአሰሳ ውስጥ ከእነሱ ያንብቡ እና ይመልከቱ።</string>
-    <string name="sources_manage_stores_subtitle">ቅጥያዎችዎ የሚጫኑባቸው ማከማቻዎች</string>
     <string name="sources_manga_extensions">የማንጋ እና ማንህዋ ቅጥያዎች</string>
-    <string name="sources_manga_stores">የማንጋ ቅጥያ ሱቆች</string>
-    <string name="sources_more_subtitle">የእርስዎ ምንጮች፣ ቅጥያዎች እና ሱቆች</string>
-    <string name="sources_my_sources">የእኔ ምንጮች</string>
     <string name="sources_none_installed">እስካሁን ምንም ምንጮች አልተጫኑም። ከታች ቅጥያ ይጨምሩ እና ምንጮቹ ወዲያውኑ እዚህ ይታያሉ።</string>
     <string name="sources_open_source">ምንጭ ክፈት</string>
     <string name="sources_search_hint">ምንጮችዎን ፈልግ</string>
-    <string name="sources_stores">ሱቆች</string>
-    <string name="sources_tier_subtitle">የትኞቹ ቅጥያዎች እንደሚታዩ ይቆጣጠራል</string>
-    <string name="sources_title">ምንጮች እና ቅጥያዎች</string>
-    <string name="sources_untrusted_count">%1$s የማይታመን</string>
     <string name="sources_updates_count">%1$s ዝመናዎች</string>
     <string name="store_fetch_failed_title">አንዳንድ ሱቆች ሊደርሱ አልቻሉም</string>
     <string name="store_match_banner_message">እነዚህ ቅጥያዎች ገና ባልጨመሩት ሱቅ የተፈረሙ ናቸው። ሱቁን ይጨምሩ እና የታመኑ ይሆናሉ።</string>
@@ -507,6 +417,581 @@
     <string name="updates_filter_yesterday">ትላንትና</string>
     <string name="work_find_in_sources">በምንጮችዎ ውስጥ አግኝ</string>
     <string name="work_franchise_order">የመመልከቻ / የንባብ ቅደም ተከተል</string>
-    <string name="work_metadata_source_note">ዝርዝሮች እና የጥበብ ስራ መረጃ ከ AniList ሜታዳታ። Verse ምንም አያስተናግድም — ንባብ እና መመልከት በምንጮችዎ ውስጥ ይከሰታል።</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">መነሻን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።</string>
+    <string name="verse_home_featured_page">ተለይቶ የቀረበ %1$d ከ %2$d</string>
+
+    
+    <string name="verse_discover_title">አስስ</string>
+    <string name="verse_discover_trending">አሁን ታዋቂ</string>
+    <string name="verse_discover_no_sources">ለማንበብ እና ለመመልከት ምንጭ ያክሉ።</string>
+    <string name="verse_discover_no_results">ከማጣሪያዎችዎ ጋር የሚዛመድ የለም።</string>
+    <string name="verse_discover_search_prompt">በምንጮችዎ ውስጥ አኒሜ፣ ማንጋ እና ማንዋ ይፈልጉ።</string>
+    <string name="verse_discover_no_match">ለ\"%1$s\" ምንም ውጤት የለም።</string>
+    <string name="verse_discover_search_no_sources">መጀመሪያ ምንጭ ያክሉ፣ ከዚያ እዚህ ይፈልጉ።</string>
+    <string name="verse_discover_clear_search">ፍለጋን አጽዳ</string>
+    <string name="verse_discover_trending_error">ታዋቂው አሁን ሊጫን አልቻለም።</string>
+
+    
+    <string name="verse_work_about">ስለ</string>
+    <string name="verse_work_read_more">ተጨማሪ አንብብ</string>
+    <string name="verse_work_read_less">ያነሰ አንብብ</string>
+    <string name="verse_work_no_description">እስካሁን መግለጫ የለም።</string>
+    <string name="verse_work_details">ዝርዝሮች</string>
+    <string name="verse_work_more">ተጨማሪ</string>
+    <string name="verse_work_load_error">ለዚህ ርዕስ ተጨማሪ ዝርዝሮችን መጫን አልተቻለም።</string>
+    <string name="verse_work_start_reading">ማንበብ ጀምር</string>
+    <string name="verse_work_continue_reading">ቀጥል · ምዕራፍ %1$s</string>
+    <string name="verse_work_read_from_start">ከመጀመሪያ አንብብ</string>
+    <string name="verse_work_start_watching">መመልከት ጀምር</string>
+    <string name="verse_work_continue_watching">ቀጥል · ክፍል %1$s</string>
+    <string name="verse_work_continue_watching_plain">መመልከት ቀጥል</string>
+    <string name="verse_work_watch_from_start">ከመጀመሪያ ተመልከት</string>
+    <string name="verse_work_tracking">ክትትል</string>
+    <string name="verse_work_copy_link">አገናኝ ቅዳ</string>
+    <string name="verse_work_source_settings">የምንጭ ቅንብሮች</string>
+    <string name="verse_work_sort_newest">አዳዲስ መጀመሪያ</string>
+    <string name="verse_work_sort_oldest">አሮጌ መጀመሪያ</string>
+    <string name="verse_work_no_chapters">እስካሁን ምዕራፎች የሉም።</string>
+    <string name="verse_work_no_episodes">እስካሁን ክፍሎች የሉም።</string>
+    <string name="verse_work_no_seasons">እስካሁን ወቅቶች የሉም።</string>
+    <string name="verse_work_read_state">ተነብቧል</string>
+    <string name="verse_work_watched_state">ተመልክቷል</string>
+    <string name="verse_work_next">ቀጣይ</string>
+    <string name="verse_work_downloaded">ወርዷል</string>
+    <string name="verse_work_downloading">እየወረደ ነው</string>
+    <string name="verse_work_sign_in">ግባ</string>
+    <string name="verse_work_sign_in_prompt">ይህን ርዕስ ለመገምገምና በዝርዝሮችዎ ለማስቀመጥ ይግቡ።</string>
+    <string name="verse_work_your_rating">የእርስዎ ደረጃ</string>
+    <string name="verse_work_your_reaction">የእርስዎ ምላሽ</string>
+    <string name="verse_work_be_first">ይህን ርዕስ መጀመሪያ ይገምግሙ።</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d ደረጃዎች</string>
+    <string name="verse_work_average_rating">አማካይ ደረጃ</string>
+    <string name="verse_work_find_hint">ይህን ርዕስ በምንጮችዎ ይፈልጉ።</string>
+    <string name="verse_work_also_known_as">ሌላ ስም</string>
+    <string name="verse_work_format">ቅርጸት</string>
+    <string name="verse_work_year">ዓመት</string>
+    <string name="verse_work_next_update">ቀጣይ ዝማኔ</string>
+    <string name="verse_work_related_on_source">በዚህ ምንጭ ውስጥ የተዛመዱ</string>
+    <string name="verse_work_type">ዓይነት</string>
+    <string name="verse_work_source">ምንጭ</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">በዚህ ዝርዝር ውስጥ እስካሁን ምንም የለም።</string>
+    <string name="verse_library_category_main">ዋና</string>
+    <string name="verse_library_clear_search">ፍለጋን አጽዳ</string>
+    <string name="verse_library_discover_titles">ርዕሶችን አግኝ</string>
+    <string name="verse_library_done">ተከናውኗል</string>
+    <string name="verse_library_empty_sentence">የሚያስቀምጧቸው ርዕሶች እዚህ ይኖራሉ።</string>
+    <string name="verse_library_more_options">ተጨማሪ አማራጮች</string>
+    <string name="verse_library_no_results_sentence">ከፍለጋዎ ጋር የሚዛመድ ምንም የለም።</string>
+    <string name="verse_library_random_title">የዘፈቀደ ርዕስ ክፈት</string>
+    <string name="verse_library_remove">አስወግድ</string>
+    <string name="verse_library_search_hint">ቤተ-መጽሐፍትዎን ይፈልጉ</string>
+    <string name="verse_library_selected_count">%1$s ተመርጧል</string>
+    <string name="verse_profile_about_anilist_credit">የርዕስ ዝርዝሮች እና የሥነ-ጥበብ መረጃ ከ AniList ይመጣሉ።</string>
+    <string name="verse_profile_account">መለያ</string>
+    <string name="verse_profile_following_empty">አንባቢዎችን ሲከተሉ እዚህ ይታያሉ።</string>
+    <string name="verse_profile_following_title">የሚከተሏቸው ሰዎች</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">የእርስዎ ውሂብ</string>
+    <string name="verse_profile_group_your_app">የእርስዎ መተግበሪያ</string>
+    <string name="verse_profile_no_followers_sentence">እስካሁን ተከታዮች የሉም።</string>
+    <string name="verse_profile_no_following_sentence">እስካሁን ማንም አይከተሉም።</string>
+    <string name="verse_profile_no_lists_sentence">እስካሁን ዝርዝሮች የሉዎትም።</string>
+    <string name="verse_profile_replay_tour">ጉብኝቱን እንደገና ጀምር</string>
+    <string name="verse_profile_retry">እንደገና ሞክር</string>
+    <string name="verse_profile_sign_in_sentence">ቤተ-መጽሐፍትዎን ለማመሳሰል እና አንባቢዎችን ለመከተል ይግቡ።</string>
+    <string name="verse_profile_sources">ምንጮች</string>
+    <string name="verse_profile_stats_chapters">የተነበቡ ምዕራፎች</string>
+    <string name="verse_profile_stats_episodes">የተመለከቱ ክፍሎች</string>
+    <string name="verse_profile_stats_titles">የተከተሉ ርዕሶች</string>
+    <string name="verse_profile_updates">ዝማኔዎች</string>
+    <string name="verse_profile_user_not_found_sentence">ይህን አንባቢ ማግኘት አልቻልንም።</string>
+    <string name="verse_profile_group_help">እገዛ እና ስለ</string>
+    <string name="verse_profile_advanced">የላቀ</string>
+    <string name="verse_profile_advanced_subtitle">አንባቢ፣ ማጫወቻ እና ሌሎችም</string>
+    <string name="verse_profile_content_tier_message">18+ መደበቅ 18+ ርዕሶችን እና የአዋቂ ምንጮችን ይደብቃል። የተቀላቀሉ ምንጮች ይታያሉ። ሁሉንም ማሳየት የመሣሪያዎን ማረጋገጫ ይጠይቃል።</string>
+
+    
+    <string name="verse_first_run_title">ቋንቋዎን ይምረጡ</string>
+    <string name="verse_first_run_subtitle">በኋላ በቅንብሮች ውስጥ መቀየር ይችላሉ።</string>
+    <string name="verse_first_run_continue">ቀጥል</string>
+    <string name="verse_tour_home">ይህ መነሻዎ ነው። አዳዲስ እና ታዋቂ ርዕሶች እዚህ ይታያሉ።</string>
+    <string name="verse_tour_browse">አኒሜ፣ ማንጋ እና ማንዋ እዚህ ያግኙ።</string>
+    <string name="verse_tour_library">የሚከተሏቸው ሁሉ እዚህ ይገኛሉ።</string>
+    <string name="verse_tour_done_title">ዝግጁ ነዎት!</string>
+    <string name="verse_tour_done">በVerse ይደሰቱ። ምንጮችዎን በማውረድ ይጀምሩ።</string>
+    <string name="verse_tour_next">ቀጣይ</string>
+    <string name="verse_tour_skip">ጉብኝቱን ዝለል</string>
+    <string name="verse_tour_finish">ምንጮችን ያግኙ</string>
+    <string name="verse_download_all_sources">ሁሉንም ምንጮች አውርድ</string>
+    <string name="verse_download_all_subtitle">በአንድ ንክኪ ምንጮችን ይጨምርልዎታል። ከታች የራስዎን መምረጥም ይችላሉ።</string>
+    <string name="verse_downloading_sources">ምንጮች በመውረድ ላይ…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">ተጠናቋል። %1$d ምንጮች ተጭነዋል።</string>
+    <string name="verse_download_done_failures">%1$d ተጭነዋል፣ %2$d መጫን አልቻሉም። ከታች እንደገና ይሞክሩ።</string>
+    <string name="verse_source_install">ጫን</string>
+    <string name="verse_source_installing">በመጫን ላይ…</string>
+    <string name="verse_source_installed">ተጭኗል</string>
+    <string name="verse_details">ዝርዝሮች</string>
+    <string name="verse_hide_details">ዝርዝሮችን ደብቅ</string>
+    <string name="verse_stores_intro_short">ምንጮቹን ለመጨመር መደብር ይምረጡ።</string>
+    <string name="verse_store_short_yuzono">አኒሜ በአረብኛ፣ በእንግሊዝኛ እና በሌሎችም</string>
+    <string name="verse_store_short_secozzi">የራስዎ Jellyfin ወይም Stremio ቤተ-መጽሐፍት</string>
+    <string name="verse_store_short_salmanbappi">በብዙ ቋንቋዎች የአኒሜ ምንጮች</string>
+    <string name="verse_store_short_project_nox">ተጨማሪ የአኒሜ ምንጮች</string>
+    <string name="verse_store_short_amrkmn">የYūzōnō Anime የመጠባበቂያ ቅጂ</string>
+    <string name="verse_store_short_keiyoushi">ማንጋ እና ማንዋ በብዙ ቋንቋዎች</string>
+    <string name="verse_store_short_bilalmesk">ማንጋ እና ማንዋ በአረብኛ እና በእንግሊዝኛ</string>
+    <string name="verse_store_short_kavita">የራስዎ Kavita አገልጋይ</string>
+    <string name="verse_store_short_mhrepo">በብዙ ቋንቋዎች የማንጋ ምንጮች</string>
+    <string name="verse_store_short_nyora">ተጨማሪ የማንጋ ምንጮች</string>
+    <string name="verse_store_short_generic">ለቤተ-መጽሐፍትዎ ምንጮች</string>
+    <string name="verse_sources_all_installed">ሁሉም ምንጮች ተጭነዋል።</string>
+    <string name="verse_store_install_failed">መጫን አልተቻለም። እንደገና ለመሞከር ይንኩ።</string>
+    <string name="verse_sources_title">ምንጮች</string>
+    <string name="verse_sources_preparing">በመዘጋጀት ላይ…</string>
+    <string name="verse_sources_choose_extensions">ቅጥያዎችን ይምረጡ</string>
+    <string name="verse_sources_installed_count">ከ%2$d ውስጥ %1$d ተጭነዋል</string>
+    <string name="verse_sources_load_failed">ምንጮችን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።</string>
+    <string name="verse_tour_start_reading">ማንበብ ጀምር</string>
+    <string name="verse_tour_step_progress">ከ%2$d ውስጥ %1$d</string>
+    <string name="verse_guide_title">መጀመር</string>
+    <string name="verse_guide_subtitle">ጥቂት አማራጭ እርምጃዎች። ሁሉንም በኋላ በቅንብሮች ውስጥ መቀየር ይችላሉ።</string>
+
+    
+    <string name="verse_home_empty_message">ምንጭ ይጨምሩ እና ታሪኮችዎ እዚህ ይታያሉ።</string>
+    <string name="verse_home_progress_chapters">ከ%2$s ምዕራፎች %1$s</string>
+    <string name="verse_home_progress_episodes">ከ%2$s ክፍሎች %1$s</string>
+    <string name="verse_discover_sources">ምንጮች</string>
+    <string name="verse_discover_no_genre_in_source">በ%2$s ውስጥ ገና የ%1$s ርዕሶች የሉም።</string>
+    <string name="verse_discover_section_empty">እዚህ ገና ምንም የለም።</string>
+    <string name="verse_discover_nothing_loaded">አሁን ምንም መጫን አልተቻለም።</string>
+    <string name="verse_discover_offline_banner">ምንም አልተጫነም። ግንኙነትዎን ይመርምሩ እና እንደገና ይሞክሩ።</string>
+    <string name="verse_discover_see_all_trending">ሁሉንም አዝማሚያዎች ይመልከቱ</string>
+    <string name="verse_discover_show_less">ያነሰ አሳይ</string>
+    <string name="verse_discover_more_sources">ተጨማሪ ምንጮች</string>
+    <string name="verse_discover_sources_off">ምንጮችዎ ጠፍተዋል። ርዕሶቹን እዚህ ለማየት አንዱን ያብሩ።</string>
+    <string name="verse_discover_open_sources">ምንጮችን ክፈት</string>
+    <string name="verse_discover_source_load_error">%1$s አሁን መጫን አልተቻለም።</string>
+    <string name="verse_discover_search_unreachable">ፍለጋው ወደ ምንጮችዎ መድረስ አልቻለም።</string>
+    <string name="verse_discover_search_empty_sources">በሌሎች %1$d ምንጮች ውስጥ ውጤት የለም።</string>
+    <string name="verse_discover_found_in">በ%1$s ውስጥ ተገኝቷል — በመክፈት ላይ…</string>
+    <string name="verse_discover_popular_searches">ታዋቂ ፍለጋዎች</string>
+    <string name="verse_discover_catalogue_error">ይህ ምንጭ አሁን መጫን አልተቻለም።</string>
+    <string name="verse_discover_catalogue_empty">እዚህ ገና ምንም የለም።</string>
+    <string name="verse_discover_in_library">በቤተ-መጽሐፍት ውስጥ</string>
+    <string name="verse_discover_search_sources_off">ምንጮችዎ ጠፍተዋል። አንዱን ያብሩ፣ ከዚያ እዚህ ይፈልጉ።</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">ምንጮችዎን ያግኙ</string>
+    <string name="verse_download_all_subtitle_count">ከ%2$d መደብሮች %1$d ምንጮችን ይጨምራል። ከታች የራስዎን መምረጥም ይችላሉ።</string>
+    <string name="verse_sources_adding_stores">መደብሮች እየታከሉ ነው… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">እዚህ ምንም ከይዘት ቅንብርዎ ጋር አይዛመድም።</string>
+    <string name="verse_store_change_content_setting">የይዘት ቅንብርን ቀይር</string>
+    <string name="verse_store_load_failed">ይህን መደብር መጫን አልተቻለም።</string>
+    <string name="verse_store_loading">ምንጮች እየተጫኑ ነው…</string>
+    <string name="verse_store_set_up">አዘጋጅ</string>
+    <string name="verse_store_self_hosted_hint">የአገልጋይ አድራሻዎን ለማስገባት ከላይ ካለው የእርስዎ ምንጮች ይክፈቱት።</string>
+    <string name="verse_stores_self_hosted_title">የራስዎ አገልጋይ</string>
+    <string name="verse_stores_self_hosted_intro">እነዚህ እርስዎ እራስዎ ከሚያሄዱት አገልጋይ ጋር ይገናኛሉ። የሁሉንም አውርድ አካል አይደሉም።</string>
+    <string name="verse_store_backup_copy">የመጠባበቂያ ቅጂ</string>
+    <string name="verse_tier_safe">ደህንነቱ የተጠበቀ</string>
+    <string name="verse_tier_mixed">የተቀላቀለ</string>
+    <string name="verse_tier_some_18plus">አንዳንድ 18+</string>
+    <string name="verse_store_error_plain">ይህን መደብር ማግኘት አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+    <string name="verse_store_error_detail">የስህተት ዝርዝር: %1$s</string>
+    <string name="verse_sources_no_search_results">ምንም ምንጮች ከ“%1$s” ጋር አይዛመዱም።</string>
+    <string name="verse_sources_clear_search">ፍለጋን አጽዳ</string>
+    <string name="verse_sources_untrusted_plain">%1$d ለፍቃድዎ እየጠበቁ ነው</string>
+
+    
+    <string name="verse_work_clear_filters">ማጣሪያዎችን አጽዳ</string>
+    <string name="verse_work_continue_reading_plain">ንባቡን ቀጥል</string>
+    <string name="verse_work_continue_season">ቀጥል · ወቅት %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">ማጣሪያዎችዎ ሁሉንም ምዕራፎች እየደበቁ ናቸው።</string>
+    <string name="verse_work_filtered_empty_episodes">ማጣሪያዎችዎ ሁሉንም ክፍሎች እየደበቁ ናቸው።</string>
+    <string name="verse_work_filtered_empty_seasons">ማጣሪያዎችዎ ሁሉንም ወቅቶች እየደበቁ ናቸው።</string>
+    <string name="verse_work_find_other_sources">በሌሎች ምንጮች ፈልግ</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">ቀላል ልብ ወለድ</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">ፊልም</string>
+    <string name="verse_work_format_music">ሙዚቃ</string>
+    <string name="verse_work_format_novel">ልብ ወለድ</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">አንድ ጊዜ</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">ልዩ</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">አጭር TV</string>
+    <string name="verse_work_list_failed">ይህን ወደ ዝርዝሩ መጨመር አልተቻለም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="verse_work_list_visibility">ይህን ዝርዝር ማን ማየት ይችላል?</string>
+    <string name="verse_work_migrate_plain">ወደ ሌላ ምንጭ አንቀሳቅስ</string>
+    <string name="verse_work_missing_items">%1$d ቁጥሮች በዚህ ዝርዝር ውስጥ የሉም።</string>
+    <string name="verse_work_open_anilist">በAniList ክፈት</string>
+    <string name="verse_work_open_season">ወቅት %1$s ክፈት</string>
+    <string name="verse_work_open_source_page">የምንጭ ገጽ ክፈት</string>
+    <string name="verse_work_rating_failed">ደረጃዎን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="verse_work_ratings_count">%1$d ደረጃዎች</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">ከቤተ መጽሐፍት አስወግድ</string>
+    <string name="verse_work_role_background">ጀርባ</string>
+    <string name="verse_work_role_main">ዋና</string>
+    <string name="verse_work_role_supporting">ረዳት</string>
+    <string name="verse_work_select_hint">ለመምረጥ አንድ ነገር ረጅም ጊዜ ይጫኑ።</string>
+    <string name="verse_work_showing_of">%1$d ከ %2$d እያሳየ ነው</string>
+    <string name="verse_work_sort_alpha">በፊደል</string>
+    <string name="verse_work_sort_az">ከA እስከ Z</string>
+    <string name="verse_work_sort_date">በቀን</string>
+    <string name="verse_work_sort_number">በቁጥር</string>
+    <string name="verse_work_sort_source">የምንጭ ቅደም ተከተል</string>
+    <string name="verse_work_sort_za">ከZ እስከ A</string>
+    <string name="verse_work_update_interval_plain">የዝማኔ ፍተሻ ክፍተት</string>
+    <string name="verse_work_verse_average">የVerse አማካይ</string>
+    <string name="verse_work_view_cover">ሽፋኑን እይ</string>
+    <string name="verse_work_you_are_here">እዚህ ነዎት</string>
+    <string name="verse_library_action_move">አንቀሳቅስ</string>
+    <string name="verse_library_action_read">ተነብቧል</string>
+    <string name="verse_library_action_unread">ያልተነበበ</string>
+    <string name="verse_library_continue">ቀጥል</string>
+    <string name="verse_library_error_sentence">ቤተ-መጽሐፍትዎን በመጫን ላይ ስህተት ተፈጥሯል።</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">%1$s ርዕሶችን ከቤተ-መጽሐፍትዎ ያስወግዱ? የንባብ ታሪክዎ ይቆያል።</string>
+    <string name="verse_library_remove_confirm_one">1 ርዕስ ከቤተ-መጽሐፍትዎ ያስወግዱ? የንባብ ታሪክዎ ይቆያል።</string>
+    <string name="verse_library_retry">እንደገና ሞክር</string>
+    <string name="verse_library_select_titles">ርዕሶችን ምረጥ</string>
+    <string name="verse_library_show_all">ሁሉንም አሳይ</string>
+    <string name="verse_library_type_empty_sentence">የዚህ አይነት ርዕሶች እስካሁን የሉም።</string>
+    <string name="verse_profile_advanced_title">የላቁ ቅንብሮች</string>
+    <string name="verse_profile_back">ተመለስ</string>
+    <string name="verse_profile_backup_storage">ምትኬ እና ማከማቻ</string>
+    <string name="verse_profile_copy_debug">የምርመራ መረጃ ቅዳ</string>
+    <string name="verse_profile_creating_list">ዝርዝር በመፍጠር ላይ…</string>
+    <string name="verse_profile_deleting_account">መለያ በመሰረዝ ላይ…</string>
+    <string name="verse_profile_downloads_subtitle">የተቀመጡ ምዕራፎች እና ክፍሎች</string>
+    <string name="verse_profile_follow_failed">መከተልን ማዘመን አልተቻለም። እንደገና ሞክር።</string>
+    <string name="verse_profile_go_to_sign_in">ወደ መግቢያ ሂድ</string>
+    <string name="verse_profile_list_empty_sentence">ይህ ዝርዝር ባዶ ነው።</string>
+    <string name="verse_profile_list_error_sentence">ይህን ዝርዝር በመጫን ላይ ስህተት ተፈጥሯል።</string>
+    <string name="verse_profile_load_error_sentence">ይህን አንባቢ በመጫን ላይ ስህተት ተፈጥሯል።</string>
+    <string name="verse_profile_not_synced_yet">እስካሁን አልተመሳሰለም</string>
+    <string name="verse_profile_open_profile">መገለጫ ክፈት</string>
+    <string name="verse_profile_open_reader">አንባቢን በተጠቃሚ ስም ክፈት</string>
+    <string name="verse_profile_saving">በማስቀመጥ ላይ…</string>
+    <string name="verse_profile_sign_out_confirm">ከ Verse ይውጡ? በዚህ መሣሪያ ላይ ያለው ቤተ-መጽሐፍትዎ ይቆያል።</string>
+    <string name="verse_profile_signing_in">በመግባት ላይ…</string>
+    <string name="verse_profile_unnamed_reader">የ Verse አንባቢ</string>
+    <string name="verse_profile_uploading_avatar">ፎቶ በመስቀል ላይ…</string>
+
+    
+    <string name="verse_tier_lock_needed">የይዘት ደረጃውን ለማሳደግ መጀመሪያ የመሣሪያ ማያ ገጽ መቆለፊያ ያዘጋጁ።</string>
+
+    
+    <string name="verse_home_hero_view">እይ</string>
+    <string name="verse_home_top_ten_trending">ምርጥ 10 አዝማሚያ</string>
+    <string name="verse_home_search_hint">ታሪኮችን ፈልግ</string>
+    <string name="verse_home_offline_note">ከመስመር ውጭ ነዎት። ቤተ መጻሕፍትዎን እያሳየ ነው።</string>
+
+    
+    <string name="verse_discover_filters">ማጣሪያዎች</string>
+    <string name="verse_discover_more_genres">ተጨማሪ ዘውጎች</string>
+    <string name="verse_discover_genres">ዘውጎች</string>
+    <string name="verse_discover_website">ድረ-ገጽ</string>
+    <string name="verse_discover_languages">ቋንቋዎች</string>
+    <string name="verse_discover_search_partial">አንዳንድ ምንጮች መድረስ አልተቻለም። ምላሽ የሰጡት እየታዩ ነው።</string>
+    <string name="verse_discover_search_partial_empty">አንዳንድ ምንጮች መድረስ አልተቻለም፣ ቀሪዎቹም ለ\"%1$s\" ምንም አላገኙም።</string>
+
+    
+    <string name="verse_your_sources">የእርስዎ ምንጮች</string>
+    <string name="verse_sources_see_stores">ከታች ያሉትን መደብሮች ይመልከቱ</string>
+    <string name="verse_sources_setup_needed">የይዘት ቅንብርዎ ሁሉንም ምንጮች እየደበቀ ነው። ምንጮችን ለማግኘት ይቀይሩት።</string>
+    <string name="verse_download_stopped">ቆሟል። %1$d ምንጮች ተጭነዋል።</string>
+    <string name="verse_source_queued">በተራ ላይ</string>
+    <string name="verse_source_hidden_by_tier">ተጭኗል — በይዘት ቅንብርዎ ተደብቋል</string>
+    <string name="verse_language_no_match">ምንም ቋንቋ ከ“%1$s” ጋር አይዛመድም።</string>
+    <string name="verse_tour_sources_hint">ይህ ቁልፍ ምንጮችዎን ያገኛል። ከጉብኝቱ በኋላ ይንኩት — ወይም ከታች የራስዎን ይምረጡ።</string>
+    <string name="verse_store_search_hint">ቅጥያዎችን ይፈልጉ</string>
+    <string name="verse_store_no_extension_match">ምንም ቅጥያዎች ከ“%1$s” ጋር አይዛመዱም።</string>
+
+    
+    <string name="verse_theme_sentence">Verse እንዴት እንደሚመስል ይምረጡ። ወዲያውኑ ይቀየራል።</string>
+    <string name="verse_theme_system_subtitle">ስልክዎን ይከተሉ</string>
+    <string name="verse_theme_light_subtitle">ብሩህ ዳራ</string>
+    <string name="verse_theme_dark_subtitle">ጨለማ የባሕር ሰማያዊ ዳራ</string>
+    <string name="verse_downloads_used">በውርዶች የተጠቀመ</string>
+    <string name="verse_downloads_see_titles">የወረዱ ርዕሶችን ይመልከቱ</string>
+    <string name="verse_downloads_wifi_only">በWi-Fi ብቻ ያውርዱ</string>
+    <string name="verse_downloads_wifi_only_subtitle">የሞባይል ዳታ ይቆጥቡ</string>
+    <string name="verse_downloads_location">የውርዶች ቦታ</string>
+    <string name="verse_downloads_delete_all">ሁሉንም ውርዶች ሰርዝ</string>
+    <string name="verse_downloads_delete_all_subtitle">በዚህ ስልክ ላይ ቦታ ነጻ ያውጡ</string>
+    <string name="verse_downloads_delete_confirm">የወረዱ ምዕራፎችና ክፍሎች ሁሉ ይሰረዛሉ። ቤተ-መጽሐፍትዎ ይቀራል።</string>
+    <string name="verse_downloads_deleted">ውርዶች ተሰርዘዋል</string>
+    <string name="verse_downloads_delete_failed">ውርዶችን መሰረዝ አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="verse_downloads_deleting">ውርዶችን በመሰረዝ ላይ…</string>
+    <string name="verse_copied">ተገልብጧል</string>
+    <string name="verse_language_search_hint">ቋንቋዎችን ፈልግ</string>
+    <string name="verse_language_clear_search">ፍለጋን አጽዳ</string>
+    <string name="verse_language_no_results">ከፍለጋዎ ጋር የሚዛመድ ቋንቋ የለም።</string>
+    <string name="verse_library_filter">ማጣሪያ</string>
+    <string name="verse_library_select">ምረጥ</string>
+    <string name="verse_library_selected_hidden">%1$s በማጣሪያ የተደበቁ ተመርጠዋል</string>
+    <string name="verse_library_undo">ቀልብስ</string>
+    <string name="verse_library_action_failed">አልሰራም። እንደገና ይሞክሩ።</string>
+    <string name="verse_library_category_gone">ያ ዝርዝር ከአሁን በኋላ አይገኝም።</string>
+    <string name="verse_library_identifying">በመለየት ላይ…</string>
+    <string name="verse_library_identify_failed">አንዳንድ ርዕሶችን መለየት አልተቻለም።</string>
+    <string name="verse_library_lists_title">ዝርዝሮች</string>
+    <string name="verse_library_lists_showing">%1$s ከ%2$s ዝርዝሮች እያሳየ ነው</string>
+    <string name="verse_library_list_hidden">ተደብቋል</string>
+    <string name="verse_library_list_show">አሳይ</string>
+    <string name="verse_library_new_list_hint">የአዲስ ዝርዝር ስም</string>
+    <string name="verse_library_create_list">ፍጠር</string>
+    <string name="verse_library_unread_count">%1$s ያልተነበቡ</string>
+    <string name="verse_list_add_titles">ርዕሶችን ጨምር</string>
+    <string name="verse_list_add_failed">ያ ርዕስ መጨመር አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="verse_list_not_found">ይህ ዝርዝር ከአሁን በኋላ አይገኝም።</string>
+    <string name="verse_list_no_candidates">ወደ ቤተ-መጽሐፍትዎ የሚያስቀምጧቸው ርዕሶች እዚህ ይታያሉ።</string>
+    <string name="verse_list_already_added">አስቀድሞ በዚህ ዝርዝር ውስጥ ነው</string>
+    <string name="verse_profile_last_synced">ለመጨረሻ ጊዜ የተመሳሰለው %1$s</string>
+    <string name="verse_username_label">የተጠቃሚ ስም</string>
+    <string name="verse_advanced_appearance_subtitle">ሁሉም የቀለም ገጽታዎችና የማሳያ ምርጫዎች</string>
+    <string name="verse_advanced_downloads_subtitle">ፍጥነት፣ ቅርጸቶችና ራስ-ሰር ውርዶች</string>
+    <string name="verse_advanced_library_subtitle">ማደራጀት፣ ምድቦችና ዝመናዎች</string>
+    <string name="verse_advanced_reader_subtitle">ገጾች፣ አቅጣጫና የንባብ ምቾት</string>
+    <string name="verse_advanced_player_subtitle">ማጫወት፣ የትርጉም ጽሑፎችና ምልክቶች</string>
+    <string name="verse_advanced_tracking_subtitle">የመከታተያ አገልግሎቶችን ያገናኙ</string>
+    <string name="verse_advanced_browse_subtitle">የምንጮችና የቅጥያዎች ባህሪ</string>
+    <string name="verse_advanced_security_subtitle">መተግበሪያውን ይዝጉና መዳረሻን ይጠብቁ</string>
+    <string name="verse_advanced_advanced_subtitle">ለባለሙያዎች የቴክኒክ አማራጮች</string>
+
+    
+    <string name="verse_work_airing_in">በ%1$s ይለቀቃል</string>
+    <string name="verse_work_chapter_fallback">ምዕራፍ</string>
+    <string name="verse_work_delete_chapters_count">%1$d ምዕራፎችን ሰርዝ?</string>
+    <string name="verse_work_delete_episodes_count">%1$d ክፍሎችን ሰርዝ?</string>
+    <string name="verse_work_episode_fallback">ክፍል</string>
+    <string name="verse_work_filter_any">ማንኛውም</string>
+    <string name="verse_work_filter_exclude">አስወግድ</string>
+    <string name="verse_work_filter_include">አካትት</string>
+    <string name="verse_work_no_extra_info">ለዚህ ሥራ ተጨማሪ መረጃ የለም።</string>
+    <string name="verse_work_ratings_unavailable">ለዚህ ርዕስ ደረጃዎች አይገኙም።</string>
+    <string name="verse_work_scanlator_hidden">ተደብቋል</string>
+    <string name="verse_work_scanlator_hidden_chapters">የስካንሌተር ማጣሪያዎ ሁሉንም ምዕራፎች ደብቋል።</string>
+    <string name="verse_work_scanlator_shown">ታይቷል</string>
+    <string name="verse_work_selected_count">%1$d ተመርጧል</string>
+    <string name="verse_work_show_badges">ባጆችን አሳይ</string>
+    <string name="verse_work_show_titles">ርዕሶችን አሳይ</string>
+    <string name="verse_work_tap_again_remove">ለማስወገድ ደረጃዎን እንደገና ይንኩ።</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 ምንጭ በይዘት ቅንብርዎ ተደብቋል</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d ምንጮች በይዘት ቅንብርዎ ተደብቀዋል</string>
+
+    
+    <string name="verse_work_scanlator_show_all">ሁሉንም አሳይ</string>
+    <string name="verse_work_scanlator_hide_all">ሁሉንም ደብቅ</string>
+
+    
+    <string name="verse_genre_dementia">ዲሜንሺያ</string>
+    <string name="verse_genre_demons">አጋንንት</string>
+    <string name="verse_genre_game">ጨዋታ</string>
+    <string name="verse_genre_harem">ሃረም</string>
+    <string name="verse_genre_historical">ታሪካዊ</string>
+    <string name="verse_genre_isekai">ኢሴካይ</string>
+    <string name="verse_genre_josei">ጆሴይ</string>
+    <string name="verse_genre_magic">አስማት</string>
+    <string name="verse_genre_martial_arts">የውጊያ ጥበብ</string>
+    <string name="verse_genre_military">ወታደራዊ</string>
+    <string name="verse_genre_parody">ፓሮዲ</string>
+    <string name="verse_genre_police">ፖሊስ</string>
+    <string name="verse_genre_samurai">ሳሙራይ</string>
+    <string name="verse_genre_school_life">የትምህርት ቤት ሕይወት</string>
+    <string name="verse_genre_seinen">ሴነን</string>
+    <string name="verse_genre_shoujo">ሾጆ</string>
+    <string name="verse_genre_shounen">ሾነን</string>
+    <string name="verse_genre_space">ህዋ</string>
+    <string name="verse_genre_super_power">ልዩ ኃይል</string>
+    <string name="verse_genre_vampire">ቫምፓየር</string>
+    <string name="verse_search_genre_by_name">በስም ተፈልጓል</string>
+    <string name="verse_search_genre_chip">ዘውግ: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">የቤተ መጻሕፍትዎን እና ቅንብሮችዎን ቅጂ ያስቀምጡ ወይም አንድ ይመልሱ።</string>
+    <string name="verse_backup_now">አሁን ምትኬ ያድርጉ</string>
+    <string name="verse_backup_started">ምትኬ ተጀምሯል</string>
+    <string name="verse_backup_last">የመጨረሻ ምትኬ፦ %1$s</string>
+    <string name="verse_backup_never">በዚህ ስልክ ላይ እስካሁን ምትኬ የለም።</string>
+    <string name="verse_advanced_data_subtitle">የምትኬ መርሐግብር፣ መሸጎጫ እና የቤተ መጻሕፍት ላኪ</string>
+    <string name="verse_downloads_delete_partial">አንዳንድ ማውረጃዎች ሊሰረዙ አልቻሉም። %1$s አሁንም በስልክዎ ላይ አለ።</string>
+    <string name="verse_downloads_location_app_folder">የVerse መተግበሪያ አቃፊ</string>
+    <string name="verse_library_identify_failed_soft">ሊታወቅ አልቻለም — እንደገና ለመሞከር ይንኩ</string>
+    <string name="verse_profile_sign_in_unavailable">መግባት በዚህ ግንባታ ውስጥ ገና አይገኝም። ሌላው ሁሉ ያለ መለያ ይሰራል።</string>
+    <string name="verse_theme_colors_on">የVerse ቀለሞች በርተዋል</string>
+    <string name="verse_theme_colors_off">ሌሎች ቀለሞች በርተዋል። የVerse ቀለሞችን ለመጠቀም ብርሃን፣ ጨለማ ወይም ስርዓት ይምረጡ።</string>
+    <string name="verse_list_candidates_loading">ርዕሶችዎን በመጫን ላይ…</string>
+    <string name="verse_list_candidates_failed">ርዕሶችዎ ሊጫኑ አልቻሉም።</string>
+
+    
+    <string name="verse_sources_all_off">ምንጮችዎ ጠፍተዋል። በExtensions ውስጥ እንደገና ማብራት ይችላሉ።</string>
+    <string name="verse_sources_manage_extensions">Extensionsን ያስተዳድሩ</string>
+
+    
+    <string name="verse_manual_match_action">ይህን ርዕስ ፈልግ</string>
+    <string name="verse_manual_match_explain">ይህን ርዕስ በራስ-ሰር ማዛመድ አልቻልንም። ትክክለኛውን ምረጥ:</string>
+    <string name="verse_manual_match_none">ከእነዚህ አንዳቸውም አይደሉም</string>
+    <string name="verse_manual_match_no_results">ለዚህ ርዕስ ምንም አላገኘንም።</string>
+    <string name="verse_manual_match_failed">ተዛማጆቹን መጫን አልተቻለም። ግንኙነትህን አረጋግጥና እንደገና ሞክር።</string>
+    <string name="verse_manual_match_searching">በመፈለግ ላይ…</string>
+    <string name="verse_work_scanlators_title">ስካንሌተሮች</string>
+
+    
+    <string name="verse_manual_match_search_hint">ርዕሱን በእንግሊዝኛ ወይም በሮማጂ ይጻፉ</string>
+    <string name="verse_manual_match_search_action">ፈልግ</string>
+
+    
+    <string name="verse_restore_sentence">ይህ የመረጡት የመጠባበቂያ ፋይል ውስጥ ያለውን ቤተ መጻሕፍትዎን፣ ዝርዝሮችዎን እና ቅንብሮችዎን ይመልሳል። አሁን በዚህ ስልክ ላይ ያለው በፋይሉ ውስጥ ባለው ይተካል።</string>
+    <string name="verse_restore_chosen_file">የመረጡት ፋይል፡ %1$s</string>
+    <string name="verse_restore_unnamed_file">የመጠባበቂያ ፋይል</string>
+    <string name="verse_restore_checking">ይህን ፋይል በመፈተሽ ላይ…</string>
+    <string name="verse_restore_working">የመጠባበቂያዎን በመመለስ ላይ… ይህ ትንሽ ጊዜ ሊወስድ ይችላል። ይህን ገጽ መልቀቅ ይችላሉ — ሲጠናቀቅ Verse ያሳውቅዎታል።</string>
+    <string name="verse_restore_done">ቤተ መጻሕፍትዎ ተመልሷል። ቅንብሮች ከፋይሉ ጋር ይዛመዳሉ፣ ከይዘት ቅንብርዎ በስተቀር — መልሶ ማምጣት እሱን በጭራሽ አይጨምርም።</string>
+    <string name="verse_restore_failed">መመለሱ አልተጠናቀቀም። ቤተ መጻሕፍትዎን ይፈትሹ፣ ከዚያ እንደገና ይሞክሩ — ወይም ሌላ የመጠባበቂያ ፋይል ይምረጡ።</string>
+    <string name="verse_restore_invalid_file">ይህ ፋይል እንደ Verse መጠባበቂያ ሊነበብ አልቻለም። በ Verse የተሰራ የመጠባበቂያ ፋይል ይምረጡ እና እንደገና ይሞክሩ።</string>
+    <string name="verse_restore_missing_note">በዚህ መጠባበቂያ ውስጥ ያሉ አንዳንድ ነገሮች በዚህ ስልክ ላይ ገና ያልተዘጋጁ ምንጮች ወይም መለያዎች ያስፈልጋቸዋል። አሁንም መመለስ ይችላሉ፤ እነዚያ ክፍሎች እስኪጨምሯቸው ድረስ ላይከፈቱ ይችላሉ።</string>
+    <string name="verse_restore_pick_other">ሌላ ፋይል ይምረጡ</string>
+    <string name="verse_downloads_location_loading">በመፈተሽ ላይ…</string>
+    <string name="verse_library_list_will_show">Done ሲነኩ ይታያል</string>
+    <string name="verse_library_list_keep_hidden">ተደብቆ ይቆይ</string>
+    <string name="verse_library_removed_count">%1$d ርዕሶች ከቤተ መጻሕፍትዎ ተወግደዋል</string>
+
+    
+    <string name="verse_genre_yaoi">ያኦይ</string>
+    <string name="verse_genre_yuri">ዩሪ</string>
+    <string name="verse_genre_shounen_ai">ሾነን አይ</string>
+    <string name="verse_genre_shoujo_ai">ሾጆ አይ</string>
+    <string name="verse_search_clear_genre">ዘውግን አጽዳ</string>
+    <string name="verse_discover_sources_tier_hidden">የይዘት ቅንብርዎ ምንጮችዎን እየደበቀ ነው። እዚህ ለማየት ይቀይሩት።</string>
+    <string name="verse_discover_change_content_setting">የይዘት ቅንብርን ቀይር</string>
+    <string name="verse_discover_sources_language_hidden">የቋንቋ ቅንብርዎ ምንጮችዎን እየደበቀ ነው። እዚህ ለማየት በምንጮች ውስጥ ቋንቋን ያብሩ።</string>
+
+    
+    <string name="verse_restore_waiting">ሌላ መልሶ ማግኛ መጀመሪያ እየተጠናቀቀ ነው። የእርስዎ በራሱ ይጀምራል። ይህን ማያ ገጽ መልቀቅ ይችላሉ — Verse ለእርስዎ ይጀምረዋል።</string>
+    <string name="verse_restore_background">አሁንም በጀርባ እየተመለሰ ነው። መልቀቅ ይችላሉ — ሲጠናቀቅ ቤተ-መጽሐፍትዎ ይዘምናል።</string>
+    <string name="verse_library_selected_list_a11y">%1$s ዝርዝር ተመርጧል። ዋና ዝርዝርዎን ለማሳየት ይንኩ።</string>
+    <string name="verse_library_titles_in_list">በዚህ ዝርዝር ውስጥ %1$s ርዕሶች</string>
+    <string name="verse_library_titles_in_list_one">በዚህ ዝርዝር ውስጥ 1 ርዕስ</string>
+    <string name="verse_library_titles_all_lists">በሁሉም ዝርዝሮች ውስጥ %1$s ርዕሶች</string>
+    <string name="verse_library_titles_all_lists_one">በሁሉም ዝርዝሮች ውስጥ 1 ርዕስ</string>
+
+    
+    <string name="verse_home_badge_unread">በሚታዩዎት ምንጮች ላይ ያልተነበቡ ምዕራፎች እና ክፍሎች: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">በማስቀመጥ ላይ…</string>
+    <string name="verse_manual_match_confirm_failed">ይህን ማዛመድ ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+
+    
+    <string name="verse_download_nothing_new">አዲስ የሚወርድ ነገር የለም።</string>
+    <string name="verse_sources_extensions_off">የተጫኑ ምንጮችዎ ጠፍተዋል። በExtensions ውስጥ እንደገና ማብራት ይችላሉ።</string>
+    <string name="verse_sources_only_local">እስካሁን የአካባቢ ፋይሎችዎ ብቻ ናቸው።</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">የይዘት ቅንብርዎ ይህን ምንጭ እየደበቀ ነው። ርዕሶቹን እዚህ ለማየት ይቀይሩት።</string>
+    <string name="verse_discover_trending_tier_hidden">የይዘት ቅንብርዎ አሁን ታዋቂ የሆኑ ርዕሶችን እየደበቀ ነው። እዚህ ለማየት ይቀይሩት።</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">ተጠናቋል። %1$d ምንጮች ተጭነዋል። %2$d በይዘት ቅንብርዎ ምክንያት ተዘልለዋል.</string>
+    <string name="verse_download_done_skipped_failures">%2$d በይዘት ቅንብርዎ ምክንያት ተዘልለዋል. %1$d ተጭነዋል፣ %3$d መጫን አልቻሉም። ከታች እንደገና ይሞክሩ።</string>
+    <string name="verse_download_stopped_skipped">ቆሟል። %1$d ምንጮች ተጭነዋል። %2$d በይዘት ቅንብርዎ ምክንያት ተዘልለዋል.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">በአሁኑ ጊዜ እየታወቁ ያሉ የ%1$s ርዕሶች የሉም።</string>
+    <string name="verse_search_locals_only_tier_hidden">በአሁኑ ጊዜ የአካባቢ ፋይሎችዎ ብቻ ሊፈለጉ ይችላሉ። ሌሎች ምንጮችዎ በይዘት ቅንብርዎ ተደብቀዋል።</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">የይዘት ቅንብርዎ ይህን ርዕስ እየደበቀ ነው። ስለ እሱ ተጨማሪ ለማየት ይቀይሩት።</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">መልሶ ማግኛው ከመጠናቀቁ በፊት ተሰርዟል።</string>
+    <string name="verse_restore_foreign_running">መልሶ ማግኛ እየተካሄደ ነው። ሲጠናቀቅ ይህን ፋይል መልሰው ማግኘት ይችላሉ።</string>
+    <string name="verse_library_tier_hidden_count">%1$d ርዕሶች በይዘት ቅንብርዎ ተደብቀዋል</string>
+    <string name="verse_library_tier_hidden_one">1 ርዕስ በይዘት ቅንብርዎ ተደብቋል</string>
+    <string name="verse_library_list_hidden_search">በዚህ ዝርዝር ውስጥ ምንም አልተገኘም። ግጥምዎቻችሁ በሌሎች ዝርዝሮችዎ ውስጥ ናቸው።</string>
+    <string name="verse_library_list_hidden_filter">የአይነት ማጣሪያዎ ይህን ዝርዝር እየደበቀ ነው።</string>
+    <string name="verse_library_search_type_hidden">የአይነት ማጣሪያዎ ግጥምዎቻችሁን እየደበቀ ነው።</string>
+    <string name="verse_library_see_your_titles">ርዕሶችዎን ይመልከቱ</string>
+    <string name="verse_tier_auth_failed">አልተሳካም። የይዘት ቅንብርዎ አልተቀየረም።</string>
+    <string name="verse_profile_avatar_too_large">ያን ምስል በጣም ትልቅ ነው። ትንሽ ይምረጡ።</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">ተጨማሪ አማራጮች ለ%1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">በሚታዩ ዝርዝሮችዎ ውስጥ የሚዛመድ የለም። የሚዛመዱዎት በተደበቁ ዝርዝሮችዎ ውስጥ ናቸው።</string>
+    <string name="verse_library_type_hidden_lists">በሚታዩ ዝርዝሮችዎ ውስጥ የዚህ አይነት ርዕሶች የሉም። የእርስዎ በተደበቁ ዝርዝሮችዎ ውስጥ ናቸው።</string>
+    <string name="verse_library_titles_hidden_lists">ርዕሶችዎ በተደበቁ ዝርዝሮችዎ ውስጥ ናቸው።</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">የተደበቀ ርዕስ</string>
+    <string name="verse_list_add_check_failed">ይህን ርዕስ አሁን ማረጋገጥ አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።</string>
+    <string name="verse_downloads_delete_still_working">ውርዶች አሁንም በመሰረዝ ላይ ናቸው። ይህ কিছু ጊዜ ሊወስድ ይችላል።</string>
+    <string name="verse_downloads_deleting_hide">ደብቅ</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">ለ\"%1$s\" በአካባቢ ፋይሎችዎ ውስጥ ውጤት የለም። ተጨማሪ ለመፈለግ ምንጮችን ይጨምሩ።</string>
+    <string name="verse_work_tier_unchecked">ይህ ርዕስ ገና አልተፈተሸም፣ ስለዚህ ለአሁን ተደብቋል። እንደገና ይሞክሩ፣ ወይም ለማየት የይዘት ቅንብርዎን ይለውጡ።</string>
+    <string name="verse_list_add_hidden_by_tier">ያ ርዕስ በይዘት ቅንብርዎ ተደብቋል፣ ስለዚህ አልተጨመረም።</string>
+    <string name="verse_download_run_error">የሆነ ችግር ተፈጥሯል፣ ስለዚህ ማውረዱ ቀድሞ ቆሟል። %1$d ምንጮች ተጭነዋል። ከታች እንደገና ይሞክሩ።</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">በአሁኑ ጊዜ የአካባቢ ፋይሎችዎ ብቻ ሊፈለጉ ይችላሉ። ምንጮችዎ ጠፍተዋል።</string>
+    <string name="verse_search_locals_only_language_hidden">በአሁኑ ጊዜ የአካባቢ ፋይሎችዎ ብቻ ሊፈለጉ ይችላሉ። የቋንቋ ቅንብርዎ ምንጮችዎን እየደበቀ ነው።</string>
+    <string name="verse_work_tier_checking">ይህን ርዕስ በመፈተሽ ላይ…</string>
+    <string name="verse_work_tier_unchecked_no_match">ይህ ርዕስ ገና አልተፈተሸም፣ ስለዚህ ለአሁን ተደብቋል። ለማጣራት ትክክለኛውን ርዕስ ይፈልጉ፣ ወይም ለማየት የይዘት ቅንብርዎን ይለውጡ።</string>
+    <string name="verse_profile_list_more_title_one">1 ተጨማሪ ርዕስ</string>
+    <string name="verse_profile_list_more_titles">%1$d ተጨማሪ ርዕሶች</string>
+    <string name="verse_language_results_count">ቋንቋዎች: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">የይዘት ቅንብርዎ መመለስ አልቻለም፣ ስለዚህ እንደነበረ ይቆያል። ሌላው ሁሉ ተመልሷል።</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">1 ርዕስ በመፈተሽ ላይ…</string>
+    <string name="verse_profile_list_checking_count">%1$d ርዕሶች በመፈተሽ ላይ…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">ደረጃዎችን መጫን አልተቻለም። ግንኙነትዎን ይፈትሹ እና እንደገና ይሞክሩ።</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">በ%1$s ውስጥ ተገኝቷል — ከታች ካሉት ውጤቶች ክፈተው</string>
+
+    <!-- Verse -->
+    <string name="not_selected">አልተመረጠም</string>
+    <string name="selected">ተመርጧል</string>
 </resources>
