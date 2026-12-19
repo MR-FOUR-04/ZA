@@ -11,19 +11,35 @@ import eu.kanade.domain.source.anime.interactor.ToggleAnimeSourcePin
 import eu.kanade.domain.source.manga.interactor.GetEnabledMangaSources
 import eu.kanade.domain.source.manga.interactor.ToggleMangaSource
 import eu.kanade.domain.source.manga.interactor.ToggleMangaSourcePin
+import eu.kanade.domain.source.service.SourcePreferences
+import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
+import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import tachiyomi.core.common.util.lang.launchIO
-import tachiyomi.domain.library.unified.UnifiedLibraryLogic
+import tachiyomi.domain.work.model.UnifiedSearchRules
 import tachiyomi.domain.work.model.WorkType
+import tachiyomi.source.local.entries.anime.LocalAnimeSource
+import tachiyomi.source.local.entries.manga.LocalMangaSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
 /**
- * Consolidated sources management: the user's installed sources (anime and
- * manga together), extension catalogs, and stores. Verse hosts nothing —
- * sources belong to the user and appear here the moment their extension
- * is installed and trusted.
+ * The user's installed sources (anime and manga together) and the
+ * extension catalog counts for the sources room. Loading and
+ * failure here are independent from the stores below them: a store
+ * problem never hides sources the user already has, and a sources
+ * problem offers its own Retry.
+ *
+ * Browsing is tier-filtered with the same policy as unified search:
+ * a manga source is browsable only when its extension's content
+ * warning is enabled at the user's tier, and an NSFW anime source
+ * only at the ALL tier. Installed sources the tier hides are never
+ * silently dropped — [State.hiddenByTierCount] lets the room say
+ * how many are hidden and offer the content setting. Extension
+ * management (install/uninstall) stays unfiltered elsewhere.
  */
 class SourcesScreenModel(
     private val getEnabledMangaSources: GetEnabledMangaSources = Injekt.get(),
@@ -34,6 +50,9 @@ class SourcesScreenModel(
     private val toggleAnimeSource: ToggleAnimeSource = Injekt.get(),
     private val toggleMangaSourcePin: ToggleMangaSourcePin = Injekt.get(),
     private val toggleAnimeSourcePin: ToggleAnimeSourcePin = Injekt.get(),
+    private val sourcePreferences: SourcePreferences = Injekt.get(),
+    private val mangaExtensionManager: MangaExtensionManager = Injekt.get(),
+    private val animeExtensionManager: AnimeExtensionManager = Injekt.get(),
 ) : StateScreenModel<SourcesScreenModel.State>(State()) {
 
     @Immutable
@@ -49,52 +68,172 @@ class SourcesScreenModel(
     ) {
         val key: String
             get() = "${if (isAnime) "anime" else "manga"}-$id"
+
+        /**
+         * The built-in local-files source. Locals are always
+         * present and always browsable, so every "no sources"
+         * diagnosis must ignore them and key on extension
+         * sources alone.
+         */
+        val isLocal: Boolean
+            get() = if (isAnime) id == LocalAnimeSource.ID else id == LocalMangaSource.ID
     }
 
+    private var observeJob: Job? = null
+
     init {
-        screenModelScope.launchIO {
-            combine(
-                getEnabledMangaSources.subscribe(),
-                getEnabledAnimeSources.subscribe(),
-                getMangaExtensions.subscribe(),
-                getAnimeExtensions.subscribe(),
-            ) { mangaSources, animeSources, mangaExtensions, animeExtensions ->
-                val sources = mangaSources.map { source ->
-                    SourceItem(
-                        id = source.id,
-                        name = source.name,
-                        lang = source.lang,
-                        isAnime = false,
-                        type = UnifiedLibraryLogic.classifyMangaType(source.lang),
-                        isPinned = tachiyomi.domain.source.manga.model.Pin.Pinned in source.pin,
-                        mangaSource = source,
-                    )
-                } +
-                    animeSources.map { source ->
-                        SourceItem(
-                            id = source.id,
-                            name = source.name,
-                            lang = source.lang,
-                            isAnime = true,
-                            type = WorkType.ANIME,
-                            isPinned = tachiyomi.domain.source.anime.model.Pin.Pinned in source.pin,
-                            animeSource = source,
-                        )
+        observe()
+    }
+
+    /** Starts the sources observation again after a failure. */
+    fun retry() {
+        observeJob?.cancel()
+        mutableState.update { it.copy(isLoading = true, error = false) }
+        observe()
+    }
+
+    private fun observe() {
+        observeJob = screenModelScope.launchIO {
+            try {
+                // Until both extension managers finish their first
+                // load, warning lookups can miss sources that are
+                // already registered. Fail-closed filtering still
+                // applies, but the room stays in its loading state so
+                // no hidden-by-tier notice or hero diagnosis flashes
+                // on incomplete data.
+                val extensionsReady = combine(
+                    mangaExtensionManager.isInitialized,
+                    animeExtensionManager.isInitialized,
+                ) { mangaReady, animeReady -> mangaReady && animeReady }
+                val roomState = combine(
+                    getEnabledMangaSources.subscribe(),
+                    getEnabledAnimeSources.subscribe(),
+                    getMangaExtensions.subscribe(),
+                    getAnimeExtensions.subscribe(),
+                    sourcePreferences.mangaContentTierChanges(),
+                ) { mangaSources, animeSources, mangaExtensions, animeExtensions, tier ->
+                    // Same tier policy as unified search: both sides by
+                    // extension content warning.
+                    // Unknown warnings fail closed (hidden below the
+                    // ALL tier) until the extension's warning lands;
+                    // only the local sources are whitelisted.
+                    val mangaWarnings = (mangaExtensions.installed + mangaExtensions.updates)
+                        .flatMap { extension ->
+                            extension.sources.map { it.id to extension.contentWarning }
+                        }
+                        .toMap()
+                    val animeWarnings = (animeExtensions.installed + animeExtensions.updates)
+                        .flatMap { extension ->
+                            extension.sources.map { it.id to extension.contentWarning }
+                        }
+                        .toMap()
+                    val allSources = (
+                        mangaSources.map { source ->
+                            SourceItem(
+                                id = source.id,
+                                name = source.name,
+                                lang = source.lang,
+                                isAnime = false,
+                                type = WorkType.fromSourceLanguage(source.lang),
+                                isPinned = tachiyomi.domain.source.manga.model.Pin.Pinned in source.pin,
+                                mangaSource = source,
+                            )
+                        } +
+                            animeSources.map { source ->
+                                SourceItem(
+                                    id = source.id,
+                                    name = source.name,
+                                    lang = source.lang,
+                                    isAnime = true,
+                                    type = WorkType.ANIME,
+                                    isPinned = tachiyomi.domain.source.anime.model.Pin.Pinned in source.pin,
+                                    animeSource = source,
+                                )
+                            }
+                        ).distinctBy { it.key }
+                    val sources = allSources.filter { item ->
+                        if (item.isAnime) {
+                            UnifiedSearchRules.isAnimeSourceVisible(
+                                warning = animeWarnings[item.id],
+                                tier = tier,
+                                isLocalSource = item.id == LocalAnimeSource.ID,
+                            )
+                        } else {
+                            UnifiedSearchRules.isMangaSourceVisible(
+                                warning = mangaWarnings[item.id],
+                                tier = tier,
+                                isLocalSource = item.id == LocalMangaSource.ID,
+                            )
+                        }
                     }
-                State(
-                    isLoading = false,
-                    sources = sources,
-                    mangaAvailableCount = mangaExtensions.available.size,
-                    mangaUpdatesCount = mangaExtensions.updates.size,
-                    mangaUntrustedCount = mangaExtensions.untrusted.size,
-                    animeAvailableCount = animeExtensions.available.size,
-                    animeUpdatesCount = animeExtensions.updates.size,
-                    animeUntrustedCount = animeExtensions.untrusted.size,
-                )
-            }.collect { newState ->
-                mutableState.update { current ->
-                    newState.copy(searchQuery = current.searchQuery)
+                    // Only sources the tier is known to hide are
+                    // counted. A source whose warning has not landed
+                    // yet is fail-closed out of the list, but the
+                    // content setting is never blamed for it. Local
+                    // sources carry no warning and never count.
+                    val hiddenByTierCount = allSources.count { item ->
+                        if (item.isLocal) {
+                            false
+                        } else if (item.isAnime) {
+                            val warning = animeWarnings[item.id]
+                            warning != null && warning !in tier.enabledWarnings()
+                        } else {
+                            val warning = mangaWarnings[item.id]
+                            warning != null && warning !in tier.enabledWarnings()
+                        }
+                    }
+                    // Extension sources installed but not enabled
+                    // (turned off, or kept out by the language
+                    // setting): installed-extension source ids the
+                    // enabled lists do not carry. Per side, so the
+                    // hero can send an anime-only problem to the
+                    // anime extensions, not the manga ones.
+                    val enabledMangaIds = mangaSources.map { it.id }.toSet()
+                    val enabledAnimeIds = animeSources.map { it.id }.toSet()
+                    val disabledMangaExtensionCount = mangaWarnings.keys
+                        .count { it !in enabledMangaIds }
+                    val disabledAnimeExtensionCount = animeWarnings.keys
+                        .count { it !in enabledAnimeIds }
+                    State(
+                        isLoading = false,
+                        sources = sources,
+                        hasEnabledExtensionSources = allSources.any { !it.isLocal },
+                        disabledMangaExtensionCount = disabledMangaExtensionCount,
+                        disabledAnimeExtensionCount = disabledAnimeExtensionCount,
+                        hiddenByTierCount = hiddenByTierCount,
+                        mangaAvailableCount = mangaExtensions.available.size,
+                        mangaUpdatesCount = mangaExtensions.updates.size,
+                        mangaUntrustedCount = mangaExtensions.untrusted.size,
+                        animeAvailableCount = animeExtensions.available.size,
+                        animeUpdatesCount = animeExtensions.updates.size,
+                        animeUntrustedCount = animeExtensions.untrusted.size,
+                    )
                 }
+                combine(roomState, extensionsReady) { state, ready ->
+                    state.copy(
+                        isLoading = !ready,
+                        extensionsReady = ready,
+                        hiddenByTierCount = if (ready) state.hiddenByTierCount else 0,
+                        disabledMangaExtensionCount = if (ready) {
+                            state.disabledMangaExtensionCount
+                        } else {
+                            0
+                        },
+                        disabledAnimeExtensionCount = if (ready) {
+                            state.disabledAnimeExtensionCount
+                        } else {
+                            0
+                        },
+                    )
+                }.collect { newState ->
+                    mutableState.update { current ->
+                        newState.copy(searchQuery = current.searchQuery)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                mutableState.update { it.copy(isLoading = false, error = true) }
             }
         }
     }
@@ -105,20 +244,34 @@ class SourcesScreenModel(
 
     fun togglePin(source: SourceItem) {
         screenModelScope.launchIO {
-            if (source.isAnime) {
-                source.animeSource?.let { toggleAnimeSourcePin.await(it) }
-            } else {
-                source.mangaSource?.let { toggleMangaSourcePin.await(it) }
+            try {
+                if (source.isAnime) {
+                    source.animeSource?.let { toggleAnimeSourcePin.await(it) }
+                } else {
+                    source.mangaSource?.let { toggleMangaSourcePin.await(it) }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The list refreshes from its flows; a failed pin
+                // toggle simply leaves the pin as it was.
             }
         }
     }
 
     fun disableSource(source: SourceItem) {
         screenModelScope.launchIO {
-            if (source.isAnime) {
-                toggleAnimeSource.await(source.id)
-            } else {
-                toggleMangaSource.await(source.id)
+            try {
+                if (source.isAnime) {
+                    toggleAnimeSource.await(source.id)
+                } else {
+                    toggleMangaSource.await(source.id)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The list refreshes from its flows; a failed toggle
+                // simply leaves the source as it was.
             }
         }
     }
@@ -126,7 +279,29 @@ class SourcesScreenModel(
     @Immutable
     data class State(
         val isLoading: Boolean = true,
+        val error: Boolean = false,
+        /**
+         * Both extension managers finished their first load, so
+         * content warnings are authoritative. Bounds the hero's
+         * diagnosis-pending state the same way Discover bounds
+         * its banner diagnosis.
+         */
+        val extensionsReady: Boolean = false,
+        /** Installed sources the current content tier allows browsing. */
         val sources: List<SourceItem> = emptyList(),
+        /**
+         * An extension source is enabled, whether or not the tier
+         * lets it browse. The local sources never count: they are
+         * always present, so diagnoses keyed on "any source"
+         * would never fire for a user with no extensions.
+         */
+        val hasEnabledExtensionSources: Boolean = false,
+        /** Installed manga extension sources that are not enabled. */
+        val disabledMangaExtensionCount: Int = 0,
+        /** Installed anime extension sources that are not enabled. */
+        val disabledAnimeExtensionCount: Int = 0,
+        /** Installed sources the tier is known to hide; explained, never silent. */
+        val hiddenByTierCount: Int = 0,
         val searchQuery: String = "",
         val mangaAvailableCount: Int = 0,
         val mangaUpdatesCount: Int = 0,
@@ -135,6 +310,21 @@ class SourcesScreenModel(
         val animeUpdatesCount: Int = 0,
         val animeUntrustedCount: Int = 0,
     ) {
+        /**
+         * An extension source can actually browse right now
+         * (enabled and allowed by the tier). This — never "any
+         * source", which the always-present locals would satisfy —
+         * is what every hero diagnosis keys on.
+         */
+        val hasExtensionSources: Boolean
+            get() = sources.any { !it.isLocal }
+
+        /** Any extension source is installed, browsable or not. */
+        val hasInstalledExtensionSources: Boolean
+            get() = hasEnabledExtensionSources ||
+                disabledMangaExtensionCount > 0 ||
+                disabledAnimeExtensionCount > 0
+
         val filteredSources: List<SourceItem>
             get() {
                 val query = searchQuery.trim()
