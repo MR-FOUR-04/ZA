@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="name">Nimi</string>
     <string name="categories">Kategoriat</string>
@@ -673,21 +673,15 @@
     <string name="pref_tracking_summary">Yksisuuntainen synkronointi, paranneltu synkronointi</string>
     <string name="pref_library_summary">Kategoriat, globaalit päivitykset, luvun pyyhkäisy</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Näytä NSFW-anime-lähteet</string>
-    <string name="pref_manga_content_tier">Mangan sisältötaso</string>
-    <string name="pref_manga_content_tier_safe_only">Vain turvallinen</string>
-    <string name="pref_manga_content_tier_safe_mixed">Turvallinen + sekasisältö</string>
+    
+    <string name="pref_manga_content_tier">Sisältötaso</string>
+    <string name="pref_manga_content_tier_safe_only">Piilota 18+</string>
     <string name="pref_manga_content_tier_all">Kaikki, myös NSFW (18+)</string>
     <string name="unified_search_title">Yhdistetty haku</string>
     <string name="unified_search_hint">Hae kaikista lähteistäsi…</string>
     <string name="unified_search_tab_all">Kaikki</string>
-    <string name="unified_search_tab_arabic">Arabiankieliset lähteet</string>
-    <string name="unified_search_tab_english">Englanninkieliset lähteet</string>
     <string name="unified_search_show_more">Näytä lisää</string>
     <string name="unified_search_exact_match">Tarkka osuma</string>
-    <string name="unified_search_source_error">Tästä lähteestä ei voitu hakea</string>
-    <string name="unified_search_no_sources">Lähteitä ei ole vielä asennettu</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -708,10 +702,7 @@
     <string name="work_relation_summary">Yhteenveto</string>
     <string name="work_relation_other">Liittyvä</string>
     <string name="verse_profile">Profiili</string>
-    <string name="verse_profile_signed_out_title">Verse-profiilisi</string>
-    <string name="verse_profile_signed_out_summary">Kirjaudu sisään synkronoidaksesi kirjastosi ja lukemisen edistymisesi laitteiden välillä, arvioi teoksia, luo julkisia listoja ja seuraa muita lukijoita. Sovellus on edelleen täysin käytettävissä ilman tiliä.</string>
     <string name="verse_sign_in_google">Kirjaudu Googlella</string>
-    <string name="verse_sign_in_coming_soon">Kirjautuminen tulossa pian</string>
     <string name="verse_sign_out">Kirjaudu ulos</string>
     <string name="verse_delete_account">Poista tili</string>
     <string name="verse_delete_account_confirm">Poistetaanko Verse-tilisi ja kaikki synkronoidut tiedot? Tätä ei voi kumota. Tämän laitteen paikallinen kirjasto säilyy ennallaan.</string>
@@ -724,16 +715,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">Muokkaa profiilia</string>
     <string name="verse_change_avatar">Vaihda avatar</string>
-    <string name="verse_privacy_note">Synkronointi tallentaa kirjastomerkintäsi ja luku- ja katseluedistymisesi, arviosi ja listasi sekä profiilisi. Mitään ei ladata, kun olet kirjautunut ulos. Tilin poistaminen poistaa kaiken palvelimelta.</string>
-    <string name="verse_stats_works">Teokset</string>
-    <string name="verse_stats_completed">Valmistuneet</string>
     <string name="verse_followers">Seuraajat</string>
     <string name="verse_following">Seurattavat</string>
     <string name="verse_follow">Seuraa</string>
     <string name="verse_unfollow">Lopeta seuraaminen</string>
-    <string name="verse_find_people">Etsi ihmisiä</string>
-    <string name="verse_username_search_hint">Hae käyttäjänimellä</string>
-    <string name="verse_user_not_found">Käyttäjää ei löytynyt</string>
     <string name="verse_my_lists">Listani</string>
     <string name="verse_no_lists_yet">Ei vielä listoja</string>
     <string name="verse_create_list">Luo lista</string>
@@ -743,8 +728,6 @@
     <string name="verse_add_to_list">Lisää listaan</string>
     <string name="verse_added_to_list">Lisätty listaan</string>
     <string name="verse_ratings">Arviot</string>
-    <string name="verse_rate_this">Arvioi tämä teos</string>
-    <string name="verse_rating_average">%1$s keskiarvo %2$d Verse-arviosta</string>
     <string name="verse_rating_anilist">AniList-keskiarvo %s</string>
     <string name="verse_reaction_love">Rakastan</string>
     <string name="verse_reaction_like">Tykkään</string>
@@ -758,37 +741,16 @@
     <string name="verse_sync_failed">Synkronointi epäonnistui, yritetään uudelleen</string>
     <string name="verse_generic_error">Jokin meni pieleen. Yritä uudelleen.</string>
     <string name="communityStores.title">Yhteisökaupat</string>
-    <string name="communityStores.settingsSubtitle">Valinnaiset kolmannen osapuolen arkistot, jotka otat itse käyttöön</string>
-    <string name="communityStores.intro">Verse toimitetaan vain turvalliset ja lailliset kaupat käytössä. Alla olevat yhteisökaupat ovat kolmannen osapuolen arkistoja: mitään ei lisätä ennen kuin napautat Ota käyttöön, eikä Verse isännöi tai tue niiden sisältöä.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
-    <string name="communityStores.enableAll">Ota kaikki käyttöön</string>
-    <string name="communityStores.enable">Ota käyttöön</string>
-    <string name="communityStores.enabled">Käytössä</string>
     <string name="communityStores.languages">Kielet: %1$s</string>
     <string name="communityStores.arabicVerified">Sisältää arabiankielisiä lähteitä</string>
     <string name="communityStores.origin">Alkuperä: %1$s</string>
     <string name="communityStores.fingerprint">Allekirjoitusavain: %1$s</string>
-    <string name="communityStores.tierSafe">Turvallinen</string>
-    <string name="communityStores.tierMixed">Sekasisältö</string>
-    <string name="communityStores.tierMixed18">Sekasisältö +18</string>
     <string name="communityStores.thirdPartyWarning">Kolmannen osapuolen arkisto, lisätty valintasi mukaan. Verse ei isännöi tai tue sen sisältöä.</string>
     <string name="communityStores.selfHostedNote">Itseisännöity: tämä yhdistyy palvelimeen ja kirjastoon, joita ylläpidät itse. Julkista luetteloa ei ole.</string>
     <string name="communityStores.upgradeNote">Tämä kauppa käyttää nykyaikaista kauppamuotoa. Sen laajennukset asentuvat ja toimivat suoraan.</string>
     <string name="communityStores.openMangaRepos">Avaa manga-laajennuskaupat</string>
-    <string name="communityStores.enableAllDialogTitle">Otetaanko kaikki yhteisökaupat käyttöön?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Tämä lisää jokaisen alla olevan anime-yhteisökaupan kolmannen osapuolen arkistoksi omalla valinnallasi.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Tämä lisää jokaisen alla olevan manga-yhteisökaupan kolmannen osapuolen arkistoksi omalla valinnallasi.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Aikuisten lähteet (+18) pysyvät piilotettuina, ellet ota NSFW-lähteiden asetusta käyttöön Selausasetuksissa.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Verse ei vastaa kolmannen osapuolen sisällöstä, saatavuudesta tai turvallisuudesta. Voit poistaa minkä tahansa kaupan milloin tahansa.</string>
-    <string name="communityStores.enableAllConfirm">Ota kaikki käyttöön</string>
-    <string name="communityStores.summaryTitle">Yhteisökaupat</string>
-    <string name="communityStores.summarySuccess">%1$s — käytössä</string>
-    <string name="communityStores.summaryFailed">%1$s — ei voitu lisätä</string>
-    <string name="communityStores.errorNetwork">Ei voitu lisätä: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Ei voitu lisätä: arkistoa ei voitu vahvistaa.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Ei voitu lisätä: toinen arkisto käyttää jo tätä allekirjoitusavainta.</string>
-    <string name="communityStores.errorNeedsUpgrade">Ei voitu lisätä: tätä kauppaa ei voitu vahvistaa.</string>
     <string name="communityStores.descGeneric">Kolmannen osapuolen laajennusarkisto.</string>
     <string name="communityStores.descYuzonoAnime">Suurin anime-luettelo, jossa on vahvin arabiankielisten lähteiden kattavuus sekä englanninkielisiä ja maailmanlaajuisia lähteitä.</string>
     <string name="communityStores.descSecozzi">Katso omasta Jellyfin-, Stremio- tai Torbox-kirjastostasi. Käytössä oletuksena, koska se tarjoaa vain mediaa, jota isännöit itse.</string>
@@ -807,91 +769,39 @@
     <string name="verse_update_now">Päivitä nyt</string>
     <string name="verse_update_later">Myöhemmin</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Tietoja Verse-sovelluksesta</string>
-    <string name="about_verse_disclaimer">Verse on lukija ja soitin lähteille, jotka lisäät itse. Verse ei isännöi, tallenna tai levitä mitään mediaa — kirjastosi, lähteesi.</string>
     <string name="browse_clear_filters">Tyhjennä suodattimet</string>
-    <string name="browse_empty_results_hint">Mikään täällä ei vastaa suodattimiasi. Tyhjennä ne tai hae kaikista lähteistäsi.</string>
-    <string name="browse_from_source">lähteestä %1$s</string>
     <string name="browse_genre_all">Kaikki genret</string>
-    <string name="browse_listing_latest">Uusimmat</string>
     <string name="browse_listing_popular">Suositut</string>
-    <string name="browse_no_sources_message">Verse lukee lähteistä, jotka lisäät. Lisää ensimmäinen lähteesi aloittaaksesi selaamisen.</string>
-    <string name="browse_no_sources_title">Ei lähteitä vielä</string>
-    <string name="browse_results_count">%1$s tulosta</string>
-    <string name="browse_search_all_sources">Hae kaikista lähteistä</string>
-    <string name="browse_source_error_title">Tätä lähdettä ei voitu ladata</string>
     <string name="ext_add_store_and_trust">Lisää kauppa &amp; luota</string>
     <string name="ext_add_store_named_and_trust">Lisää %1$s &amp; luota</string>
     <string name="ext_counts_available">%1$s saatavilla</string>
     <string name="ext_counts_hidden_content">%1$s piilotettu sisältösuodattimella</string>
     <string name="ext_counts_hidden_language">%1$s piilotettu kielellä</string>
     <string name="ext_no_stores_message">Yhtään laajennuskauppaa ei ole vielä lisätty, joten asennettavaa ei ole. Lisää kauppa nähdäksesi laajennukset.</string>
-    <string name="home_because_section">Koska luit</string>
-    <string name="home_because_subtitle">Suosituksia AniList-metatiedoista, kirjastosi perusteella</string>
     <string name="home_because_title">Koska luit %1$s</string>
-    <string name="home_browse_all">Selaa kaikkia lähteitäsi</string>
     <string name="home_continue_title">Jatka</string>
-    <string name="home_customize">Mukauta Etusivua</string>
     <string name="home_empty_add_sources">Lisää lähteitä</string>
-    <string name="home_empty_browse">Selaa</string>
-    <string name="home_empty_message">Verse näyttää kirjastosi ja lähteesi täällä. Lisää lähteitä aloittaaksesi lukemisen ja katsomisen.</string>
     <string name="home_empty_title">Verse-sovelluksesi on tyhjä</string>
     <string name="home_hero_continue">Jatka</string>
     <string name="home_hero_details">Tiedot</string>
-    <string name="home_hero_read">Lue</string>
-    <string name="home_new_chapters_subtitle">Kirjastostasi, viimeisten 7 päivän ajalta</string>
     <string name="home_new_chapters_title">Uudet luvut &amp; jaksot</string>
     <string name="home_popular_on_source">Suosittu lähteessä %1$s</string>
-    <string name="home_popular_section">Suosittu lähteissäsi</string>
-    <string name="home_popular_source_note">Suoraan lähteestäsi — Verse ei isännöi mitään</string>
-    <string name="home_search_hint">Hae lähteistäsi</string>
-    <string name="home_section_hidden">Piilotettu</string>
-    <string name="home_section_hide">Piilota</string>
-    <string name="home_section_pin">Kiinnitä ylös</string>
-    <string name="home_section_pinned">Kiinnitetty</string>
-    <string name="home_section_visible">Näytetty</string>
     <string name="home_see_all">Näytä kaikki</string>
-    <string name="home_setup_choose">Valitse kaupat</string>
-    <string name="home_setup_enable_anime">Ota käyttöön kaikki anime-kaupat</string>
-    <string name="home_setup_enable_manga">Ota käyttöön kaikki manga-kaupat</string>
-    <string name="home_setup_message">Verse ei isännöi mitään — se lukee ja toistaa lähteistä, jotka lisäät. Ota yhteisökaupat käyttöön täyttääksesi hyllysi tai valitse omasi.</string>
-    <string name="home_setup_title">Lisää lähteesi</string>
-    <string name="home_tier_chip">Sisältö: %1$s</string>
-    <string name="home_tier_dialog_message">Verse näyttää vain laajennukset, jotka vastaavat sisältötasoasi. Sen laskeminen astuu voimaan heti; nostaminen vaatii vahvistuksen Selaa-asetuksissa.</string>
-    <string name="home_top_ten_title">Top 10 tänään</string>
-    <string name="home_trending_source_note">Trendaustietoa AniList-metatiedoista — napauta löytääksesi sen lähteistäsi</string>
     <string name="home_trending_title">Trendaavaa nyt</string>
     <string name="label_home">Etusivu</string>
-    <string name="library_category_empty">Tässä kategoriassa ei ole vielä mitään. Lisää nimikkeitä Selaa- tai Etusivu-näkymästä.</string>
-    <string name="library_empty_browse_sources">Lisää lähteitä</string>
-    <string name="library_empty_discover">Löydä</string>
-    <string name="library_empty_message">Nimikkeet, jotka tallennat lähteistäsi, asuvat täällä — manga, manhwa ja anime yhdessä.</string>
-    <string name="library_empty_title">Kirjastosi on tyhjä</string>
     <string name="library_filter_all">Kaikki</string>
-    <string name="library_progress_count">%1$s / %2$s</string>
-    <string name="library_remove_confirmation">Poistetaanko valitut nimikkeet kirjastostasi? Lukuhistoriasi säilyy.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Nouseva</string>
     <string name="sort_direction_descending">Laskeva</string>
     <string name="sources_add_extensions">Lisää laajennuksia</string>
     <string name="sources_anime_extensions">Anime-laajennukset</string>
-    <string name="sources_anime_stores">Anime-laajennuskaupat</string>
-    <string name="sources_community_stores_subtitle">Valinnaiset kolmannen osapuolen kaupat, jotka otat itse käyttöön</string>
     <string name="sources_disable_source">Poista lähde käytöstä</string>
-    <string name="sources_intro">Verse ei isännöi mitään — kaikki täällä tulee lähteistä, jotka lisäät. Asenna laajennuksia ja lue ja katso niistä Selaa-näkymässä.</string>
-    <string name="sources_manage_stores_subtitle">Varastot, joista laajennuksesi asennetaan</string>
     <string name="sources_manga_extensions">Manga- &amp; manhwa-laajennukset</string>
-    <string name="sources_manga_stores">Manga-laajennuskaupat</string>
-    <string name="sources_more_subtitle">Lähteesi, laajennuksesi ja kaupat</string>
-    <string name="sources_my_sources">Omat lähteet</string>
     <string name="sources_none_installed">Yhtään lähdettä ei ole vielä asennettu. Lisää laajennus alla, ja sen lähteet näkyvät täällä heti.</string>
     <string name="sources_open_source">Avaa lähde</string>
     <string name="sources_search_hint">Hae lähteistäsi</string>
-    <string name="sources_stores">Kaupat</string>
-    <string name="sources_tier_subtitle">Määrittää, mitkä laajennukset näytetään</string>
-    <string name="sources_title">Lähteet &amp; laajennukset</string>
-    <string name="sources_untrusted_count">%1$s epäluotettavaa</string>
     <string name="sources_updates_count">%1$s päivitystä</string>
     <string name="store_fetch_failed_title">Joihinkin kauppoihin ei saatu yhteyttä</string>
     <string name="store_match_banner_message">Nämä laajennukset on allekirjoittanut kauppa, jota et ole vielä lisännyt. Lisää kauppa, niin niistä tulee luotettavia.</string>
@@ -904,6 +814,577 @@
     <string name="updates_filter_yesterday">Eilen</string>
     <string name="work_find_in_sources">Löydä lähteistäsi</string>
     <string name="work_franchise_order">Katselu- / lukujärjestys</string>
-    <string name="work_metadata_source_note">Tiedot ja kuvatiedot AniList-metatiedoista. Verse ei isännöi mitään — lukeminen ja katsominen tapahtuvat lähteissäsi.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Etusivua ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen.</string>
+    <string name="verse_home_featured_page">Esittelyssä %1$d / %2$d</string>
+
+    
+    <string name="verse_discover_title">Löydä</string>
+    <string name="verse_discover_trending">Suosittua nyt</string>
+    <string name="verse_discover_no_sources">Lisää lähde aloittaaksesi lukemisen ja katsomisen.</string>
+    <string name="verse_discover_no_results">Mikään ei vastannut suodattimiasi.</string>
+    <string name="verse_discover_search_prompt">Etsi animea, mangaa ja manhwaa lähteistäsi.</string>
+    <string name="verse_discover_no_match">Ei tuloksia haulle \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Lisää ensin lähde ja hae sitten täältä.</string>
+    <string name="verse_discover_clear_search">Tyhjennä haku</string>
+    <string name="verse_discover_trending_error">Suosittuja ei voitu ladata juuri nyt.</string>
+
+    
+    <string name="verse_work_about">Tietoja</string>
+    <string name="verse_work_read_more">Lue lisää</string>
+    <string name="verse_work_read_less">Lue vähemmän</string>
+    <string name="verse_work_no_description">Ei kuvausta vielä.</string>
+    <string name="verse_work_details">Tiedot</string>
+    <string name="verse_work_more">Lisää</string>
+    <string name="verse_work_load_error">Lisätietoja tästä nimikkeestä ei voitu ladata.</string>
+    <string name="verse_work_start_reading">Aloita lukeminen</string>
+    <string name="verse_work_continue_reading">Jatka · Luku %1$s</string>
+    <string name="verse_work_read_from_start">Lue alusta</string>
+    <string name="verse_work_start_watching">Aloita katsominen</string>
+    <string name="verse_work_continue_watching">Jatka · Jakso %1$s</string>
+    <string name="verse_work_continue_watching_plain">Jatka katsomista</string>
+    <string name="verse_work_watch_from_start">Katso alusta</string>
+    <string name="verse_work_tracking">Seuranta</string>
+    <string name="verse_work_copy_link">Kopioi linkki</string>
+    <string name="verse_work_source_settings">Lähteen asetukset</string>
+    <string name="verse_work_sort_newest">Uusimmat ensin</string>
+    <string name="verse_work_sort_oldest">Vanhimmat ensin</string>
+    <string name="verse_work_no_chapters">Ei lukuja vielä.</string>
+    <string name="verse_work_no_episodes">Ei jaksoja vielä.</string>
+    <string name="verse_work_no_seasons">Ei kausia vielä.</string>
+    <string name="verse_work_read_state">Luettu</string>
+    <string name="verse_work_watched_state">Katsottu</string>
+    <string name="verse_work_next">Seuraava</string>
+    <string name="verse_work_downloaded">Ladattu</string>
+    <string name="verse_work_downloading">Ladataan</string>
+    <string name="verse_work_sign_in">Kirjaudu sisään</string>
+    <string name="verse_work_sign_in_prompt">Kirjaudu sisään arvioidaksesi tämän nimikkeen ja tallentaaksesi sen listoillesi.</string>
+    <string name="verse_work_your_rating">Arviosi</string>
+    <string name="verse_work_your_reaction">Reaktiosi</string>
+    <string name="verse_work_be_first">Arvioi tämä nimike ensimmäisenä.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d arviota</string>
+    <string name="verse_work_average_rating">Keskimääräinen arvio</string>
+    <string name="verse_work_find_hint">Etsi tämä nimike lähteistäsi.</string>
+    <string name="verse_work_also_known_as">Tunnetaan myös nimellä</string>
+    <string name="verse_work_format">Muoto</string>
+    <string name="verse_work_year">Vuosi</string>
+    <string name="verse_work_next_update">Seuraava päivitys</string>
+    <string name="verse_work_related_on_source">Aiheeseen liittyvää tässä lähteessä</string>
+    <string name="verse_work_type">Tyyppi</string>
+    <string name="verse_work_source">Lähde</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Tässä luettelossa ei ole vielä mitään.</string>
+    <string name="verse_library_category_main">Pää</string>
+    <string name="verse_library_clear_search">Tyhjennä haku</string>
+    <string name="verse_library_discover_titles">Löydä nimikkeitä</string>
+    <string name="verse_library_done">Valmis</string>
+    <string name="verse_library_empty_sentence">Tallentamasi nimikkeet asuvat täällä.</string>
+    <string name="verse_library_more_options">Lisää vaihtoehtoja</string>
+    <string name="verse_library_no_results_sentence">Mikään ei vastaa hakuasi.</string>
+    <string name="verse_library_random_title">Avaa satunnainen nimike</string>
+    <string name="verse_library_remove">Poista</string>
+    <string name="verse_library_search_hint">Hae kirjastostasi</string>
+    <string name="verse_library_selected_count">%1$s valittu</string>
+    <string name="verse_profile_about_anilist_credit">Nimiketiedot ja kuvitustiedot tulevat AniLististä.</string>
+    <string name="verse_profile_account">Tili</string>
+    <string name="verse_profile_following_empty">Kun seuraat lukijoita, he näkyvät täällä.</string>
+    <string name="verse_profile_following_title">Seuraamasi ihmiset</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Tietosi</string>
+    <string name="verse_profile_group_your_app">Sovelluksesi</string>
+    <string name="verse_profile_no_followers_sentence">Ei vielä seuraajia.</string>
+    <string name="verse_profile_no_following_sentence">Et seuraa vielä ketään.</string>
+    <string name="verse_profile_no_lists_sentence">Sinulla ei ole vielä luetteloita.</string>
+    <string name="verse_profile_replay_tour">Toista kierros</string>
+    <string name="verse_profile_retry">Yritä uudelleen</string>
+    <string name="verse_profile_sign_in_sentence">Kirjaudu synkronoidaksesi kirjastosi ja seurataksesi lukijoita.</string>
+    <string name="verse_profile_sources">Lähteet</string>
+    <string name="verse_profile_stats_chapters">Luettuja lukuja</string>
+    <string name="verse_profile_stats_episodes">Katsottuja jaksoja</string>
+    <string name="verse_profile_stats_titles">Seurattuja nimikkeitä</string>
+    <string name="verse_profile_updates">Päivitykset</string>
+    <string name="verse_profile_user_not_found_sentence">Emme löytäneet tätä lukijaa.</string>
+    <string name="verse_profile_group_help">Ohje ja tietoja</string>
+    <string name="verse_profile_advanced">Lisäasetukset</string>
+    <string name="verse_profile_advanced_subtitle">Lukija, soitin ja muuta</string>
+    <string name="verse_profile_content_tier_message">18+:n piilottaminen piilottaa 18+-nimikkeet ja aikuislähteet. Sekalähteet pysyvät näkyvissä. Kaiken näyttäminen vaatii laitteen vahvistuksen.</string>
+
+    
+    <string name="verse_first_run_title">Valitse kielesi</string>
+    <string name="verse_first_run_subtitle">Voit muuttaa sitä myöhemmin Asetuksissa.</string>
+    <string name="verse_first_run_continue">Jatka</string>
+    <string name="verse_tour_home">Tämä on aloitussivusi. Uudet ja suositut nimikkeet näkyvät täällä.</string>
+    <string name="verse_tour_browse">Löydä animea, mangaa ja manhwaa täältä.</string>
+    <string name="verse_tour_library">Kaikki seuraamasi on täällä.</string>
+    <string name="verse_tour_done_title">Olet valmis!</string>
+    <string name="verse_tour_done">Nauti Versestä. Aloita lataamalla lähteesi.</string>
+    <string name="verse_tour_next">Seuraava</string>
+    <string name="verse_tour_skip">Ohita kierros</string>
+    <string name="verse_tour_finish">Hae lähteet</string>
+    <string name="verse_download_all_sources">Lataa kaikki lähteet</string>
+    <string name="verse_download_all_subtitle">Lisää lähteet yhdellä napautuksella. Voit myös valita omasi alla.</string>
+    <string name="verse_downloading_sources">Ladataan lähteitä…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Valmis. %1$d lähdettä asennettu.</string>
+    <string name="verse_download_done_failures">%1$d asennettu, %2$d ei voitu asentaa. Yritä uudelleen alla.</string>
+    <string name="verse_source_install">Asenna</string>
+    <string name="verse_source_installing">Asennetaan…</string>
+    <string name="verse_source_installed">Asennettu</string>
+    <string name="verse_details">Tiedot</string>
+    <string name="verse_hide_details">Piilota tiedot</string>
+    <string name="verse_stores_intro_short">Valitse kauppa lisätäksesi sen lähteet.</string>
+    <string name="verse_store_short_yuzono">Anime arabiaksi, englanniksi ja muilla kielillä</string>
+    <string name="verse_store_short_secozzi">Oma Jellyfin- tai Stremio-kirjastosi</string>
+    <string name="verse_store_short_salmanbappi">Animelähteitä monilla kielillä</string>
+    <string name="verse_store_short_project_nox">Lisää animelähteitä</string>
+    <string name="verse_store_short_amrkmn">Yūzōnō Animen varmuuskopio</string>
+    <string name="verse_store_short_keiyoushi">Mangaa ja manhwaa monilla kielillä</string>
+    <string name="verse_store_short_bilalmesk">Mangaa ja manhwaa arabiaksi ja englanniksi</string>
+    <string name="verse_store_short_kavita">Oma Kavita-palvelimesi</string>
+    <string name="verse_store_short_mhrepo">Mangalähteitä monilla kielillä</string>
+    <string name="verse_store_short_nyora">Lisää mangalähteitä</string>
+    <string name="verse_store_short_generic">Lähteitä kirjastoosi</string>
+    <string name="verse_sources_all_installed">Kaikki lähteet on asennettu.</string>
+    <string name="verse_store_install_failed">Asennus epäonnistui. Napauta yrittääksesi uudelleen.</string>
+    <string name="verse_sources_title">Lähteet</string>
+    <string name="verse_sources_preparing">Valmistellaan…</string>
+    <string name="verse_sources_choose_extensions">Valitse laajennukset</string>
+    <string name="verse_sources_installed_count">%1$d/%2$d asennettu</string>
+    <string name="verse_sources_load_failed">Lähteitä ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="verse_tour_start_reading">Aloita lukeminen</string>
+    <string name="verse_tour_step_progress">%1$d/%2$d</string>
+    <string name="verse_guide_title">Aloitus</string>
+    <string name="verse_guide_subtitle">Muutama valinnainen vaihe. Voit muuttaa kaiken myöhemmin Asetuksissa.</string>
+
+    
+    <string name="verse_home_empty_message">Lisää lähde, niin tarinasi näkyvät täällä.</string>
+    <string name="verse_home_progress_chapters">%1$s / %2$s lukua</string>
+    <string name="verse_home_progress_episodes">%1$s / %2$s jaksoa</string>
+    <string name="verse_discover_sources">Lähteet</string>
+    <string name="verse_discover_no_genre_in_source">%2$s:ssa ei vielä ole %1$s-nimikkeitä.</string>
+    <string name="verse_discover_section_empty">Täällä ei ole vielä mitään.</string>
+    <string name="verse_discover_nothing_loaded">Mitään ei voitu ladata juuri nyt.</string>
+    <string name="verse_discover_offline_banner">Mitään ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen.</string>
+    <string name="verse_discover_see_all_trending">Näytä kaikki trendit</string>
+    <string name="verse_discover_show_less">Näytä vähemmän</string>
+    <string name="verse_discover_more_sources">Lisää lähteitä</string>
+    <string name="verse_discover_sources_off">Lähteesi ovat pois päältä. Kytke yksi päälle nähdäksesi sen nimikkeet täällä.</string>
+    <string name="verse_discover_open_sources">Avaa lähteet</string>
+    <string name="verse_discover_source_load_error">%1$s ei latautunut juuri nyt.</string>
+    <string name="verse_discover_search_unreachable">Haku ei tavoittanut lähteitäsi.</string>
+    <string name="verse_discover_search_empty_sources">Ei osumia %1$d muussa lähteessä.</string>
+    <string name="verse_discover_found_in">Löytyi lähteestä %1$s — avataan…</string>
+    <string name="verse_discover_popular_searches">Suositut haut</string>
+    <string name="verse_discover_catalogue_error">Tämä lähde ei latautunut juuri nyt.</string>
+    <string name="verse_discover_catalogue_empty">Täällä ei ole vielä mitään.</string>
+    <string name="verse_discover_in_library">Kirjastossa</string>
+    <string name="verse_discover_search_sources_off">Lähteesi ovat pois päältä. Kytke yksi päälle ja hae sitten täältä.</string>
+    <string name="verse_genre_action">Action</string>
+    <string name="verse_genre_adventure">Adventure</string>
+    <string name="verse_genre_comedy">Comedy</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Fantasy</string>
+    <string name="verse_genre_horror">Horror</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Music</string>
+    <string name="verse_genre_mystery">Mystery</string>
+    <string name="verse_genre_psychological">Psychological</string>
+    <string name="verse_genre_romance">Romance</string>
+    <string name="verse_genre_sci_fi">Sci-Fi</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Sports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Hanki lähteesi</string>
+    <string name="verse_download_all_subtitle_count">Lisää %1$d lähdettä %2$d kaupasta. Voit myös valita omasi alta.</string>
+    <string name="verse_sources_adding_stores">Lisätään kauppoja… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Mikään täällä ei vastaa sisältöasetustasi.</string>
+    <string name="verse_store_change_content_setting">Vaihda sisältöasetusta</string>
+    <string name="verse_store_load_failed">Tätä kauppaa ei voitu ladata.</string>
+    <string name="verse_store_loading">Ladataan lähteitä…</string>
+    <string name="verse_store_set_up">Määritä</string>
+    <string name="verse_store_self_hosted_hint">Avaa se yllä olevasta Lähteesi-kohdasta syöttääksesi palvelimesi osoitteen.</string>
+    <string name="verse_stores_self_hosted_title">Oma palvelimesi</string>
+    <string name="verse_stores_self_hosted_intro">Nämä yhdistävät palvelimeen, jota ylläpidät itse. Ne eivät kuulu Lataa kaikki -toimintoon.</string>
+    <string name="verse_store_backup_copy">Varmuuskopio</string>
+    <string name="verse_tier_safe">Turvallinen</string>
+    <string name="verse_tier_mixed">Sekoitettu</string>
+    <string name="verse_tier_some_18plus">Osa 18+</string>
+    <string name="verse_store_error_plain">Tähän kauppaan ei saatu yhteyttä. Tarkista yhteytesi ja yritä uudelleen.</string>
+    <string name="verse_store_error_detail">Virheen tiedot: %1$s</string>
+    <string name="verse_sources_no_search_results">Mikään lähde ei vastaa hakua ”%1$s”.</string>
+    <string name="verse_sources_clear_search">Tyhjennä haku</string>
+    <string name="verse_sources_untrusted_plain">%1$d odottaa hyväksyntääsi</string>
+
+    
+    <string name="verse_work_clear_filters">Tyhjennä suodattimet</string>
+    <string name="verse_work_continue_reading_plain">Jatka lukemista</string>
+    <string name="verse_work_continue_season">Jatka · Kausi %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Suodattimesi piilottavat kaikki luvut.</string>
+    <string name="verse_work_filtered_empty_episodes">Suodattimesi piilottavat kaikki jaksot.</string>
+    <string name="verse_work_filtered_empty_seasons">Suodattimesi piilottavat kaikki kaudet.</string>
+    <string name="verse_work_find_other_sources">Etsi muista lähteistä</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Kevyt romaani</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Elokuva</string>
+    <string name="verse_work_format_music">Musiikki</string>
+    <string name="verse_work_format_novel">Romaani</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Yksittäinen tarina</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Erikoisjakso</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Lyhyt TV</string>
+    <string name="verse_work_list_failed">Tämän lisääminen listalle epäonnistui. Yritä uudelleen.</string>
+    <string name="verse_work_list_visibility">Kuka voi nähdä tämän listan?</string>
+    <string name="verse_work_migrate_plain">Siirrä toiseen lähteeseen</string>
+    <string name="verse_work_missing_items">Tästä listasta puuttuu %1$d numeroa.</string>
+    <string name="verse_work_open_anilist">Avaa AniListissä</string>
+    <string name="verse_work_open_season">Avaa kausi %1$s</string>
+    <string name="verse_work_open_source_page">Avaa lähdesivu</string>
+    <string name="verse_work_rating_failed">Arviosi tallentaminen epäonnistui. Yritä uudelleen.</string>
+    <string name="verse_work_ratings_count">%1$d arviota</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Poista kirjastosta</string>
+    <string name="verse_work_role_background">Tausta</string>
+    <string name="verse_work_role_main">Päärooli</string>
+    <string name="verse_work_role_supporting">Sivurooli</string>
+    <string name="verse_work_select_hint">Valitse kohde painamalla sitä pitkään.</string>
+    <string name="verse_work_showing_of">Näytetään %1$d / %2$d</string>
+    <string name="verse_work_sort_alpha">Aakkosjärjestys</string>
+    <string name="verse_work_sort_az">A–Ö</string>
+    <string name="verse_work_sort_date">Päivämäärän mukaan</string>
+    <string name="verse_work_sort_number">Numeron mukaan</string>
+    <string name="verse_work_sort_source">Lähteen järjestys</string>
+    <string name="verse_work_sort_za">Ö–A</string>
+    <string name="verse_work_update_interval_plain">Päivitysten tarkistusväli</string>
+    <string name="verse_work_verse_average">Versen keskiarvo</string>
+    <string name="verse_work_view_cover">Näytä kansi</string>
+    <string name="verse_work_you_are_here">Olet tässä</string>
+    <string name="verse_library_action_move">Siirrä</string>
+    <string name="verse_library_action_read">Luettu</string>
+    <string name="verse_library_action_unread">Lukematon</string>
+    <string name="verse_library_continue">Jatka</string>
+    <string name="verse_library_error_sentence">Jotain meni pieleen kirjastoa ladattaessa.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Poistetaanko %1$s nimikettä kirjastostasi? Lukuhistoriasi säilyy.</string>
+    <string name="verse_library_remove_confirm_one">Poistetaanko 1 nimike kirjastostasi? Lukuhistoriasi säilyy.</string>
+    <string name="verse_library_retry">Yritä uudelleen</string>
+    <string name="verse_library_select_titles">Valitse nimikkeitä</string>
+    <string name="verse_library_show_all">Näytä kaikki</string>
+    <string name="verse_library_type_empty_sentence">Ei vielä tämän tyypin nimikkeitä.</string>
+    <string name="verse_profile_advanced_title">Lisäasetukset</string>
+    <string name="verse_profile_back">Takaisin</string>
+    <string name="verse_profile_backup_storage">Varmuuskopio ja tallennustila</string>
+    <string name="verse_profile_copy_debug">Kopioi vianmääritystiedot</string>
+    <string name="verse_profile_creating_list">Luodaan luetteloa…</string>
+    <string name="verse_profile_deleting_account">Poistetaan tiliä…</string>
+    <string name="verse_profile_downloads_subtitle">Tallennetut luvut ja jaksot</string>
+    <string name="verse_profile_follow_failed">Seuraamista ei voitu päivittää. Yritä uudelleen.</string>
+    <string name="verse_profile_go_to_sign_in">Siirry kirjautumiseen</string>
+    <string name="verse_profile_list_empty_sentence">Tämä luettelo on tyhjä.</string>
+    <string name="verse_profile_list_error_sentence">Jotain meni pieleen tätä luetteloa ladattaessa.</string>
+    <string name="verse_profile_load_error_sentence">Jotain meni pieleen tätä lukijaa ladattaessa.</string>
+    <string name="verse_profile_not_synced_yet">Ei vielä synkronoitu</string>
+    <string name="verse_profile_open_profile">Avaa profiili</string>
+    <string name="verse_profile_open_reader">Avaa lukija käyttäjänimellä</string>
+    <string name="verse_profile_saving">Tallennetaan…</string>
+    <string name="verse_profile_sign_out_confirm">Kirjaudutaanko ulos Versestä? Kirjastosi tällä laitteella säilyy.</string>
+    <string name="verse_profile_signing_in">Kirjaudutaan…</string>
+    <string name="verse_profile_unnamed_reader">Verse-lukija</string>
+    <string name="verse_profile_uploading_avatar">Ladataan kuvaa…</string>
+
+    
+    <string name="verse_tier_lock_needed">Aseta ensin laitteen näytön lukitus nostaaksesi sisältötasoa.</string>
+
+    
+    <string name="verse_home_hero_view">Näytä</string>
+    <string name="verse_home_top_ten_trending">Top 10 -trendit</string>
+    <string name="verse_home_search_hint">Hae tarinoita</string>
+    <string name="verse_home_offline_note">Olet offline-tilassa. Näytetään kirjastoasi.</string>
+
+    
+    <string name="verse_discover_filters">Suodattimet</string>
+    <string name="verse_discover_more_genres">Lisää genrejä</string>
+    <string name="verse_discover_genres">Genret</string>
+    <string name="verse_discover_website">Verkkosivusto</string>
+    <string name="verse_discover_languages">Kielet</string>
+    <string name="verse_discover_search_partial">Joihinkin lähteisiin ei saatu yhteyttä. Näytetään vastanneet.</string>
+    <string name="verse_discover_search_partial_empty">Joihinkin lähteisiin ei saatu yhteyttä, eivätkä muut löytäneet mitään haulle \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Lähteesi</string>
+    <string name="verse_sources_see_stores">Katso kaupat alla</string>
+    <string name="verse_sources_setup_needed">Sisältöasetuksesi piilottaa kaikki lähteet. Muuta sitä saadaksesi lähteitä.</string>
+    <string name="verse_download_stopped">Pysäytetty. %1$d lähdettä asennettu.</string>
+    <string name="verse_source_queued">Jonossa</string>
+    <string name="verse_source_hidden_by_tier">Asennettu — sisältöasetuksesi piilottaa sen</string>
+    <string name="verse_language_no_match">Mikään kieli ei vastaa hakua ”%1$s”.</string>
+    <string name="verse_tour_sources_hint">Tämä painike hakee lähteesi. Napauta sitä kierroksen jälkeen — tai valitse omasi alla.</string>
+    <string name="verse_store_search_hint">Hae laajennuksia</string>
+    <string name="verse_store_no_extension_match">Mikään laajennus ei vastaa hakua ”%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">Valitse, miltä Verse näyttää. Se muuttuu heti.</string>
+    <string name="verse_theme_system_subtitle">Seuraa puhelinta</string>
+    <string name="verse_theme_light_subtitle">Vaalea tausta</string>
+    <string name="verse_theme_dark_subtitle">Tummansininen tausta</string>
+    <string name="verse_downloads_used">latausten käyttämä</string>
+    <string name="verse_downloads_see_titles">Näytä ladatut nimikkeet</string>
+    <string name="verse_downloads_wifi_only">Lataa vain Wi-Fillä</string>
+    <string name="verse_downloads_wifi_only_subtitle">Säästä mobiilidataa</string>
+    <string name="verse_downloads_location">Latausten sijainti</string>
+    <string name="verse_downloads_delete_all">Poista kaikki lataukset</string>
+    <string name="verse_downloads_delete_all_subtitle">Vapauta tilaa tässä puhelimessa</string>
+    <string name="verse_downloads_delete_confirm">Kaikki ladatut luvut ja jaksot poistetaan. Kirjastosi säilyy.</string>
+    <string name="verse_downloads_deleted">Lataukset poistettu</string>
+    <string name="verse_downloads_delete_failed">Latauksia ei voitu poistaa. Yritä uudelleen.</string>
+    <string name="verse_downloads_deleting">Poistetaan latauksia…</string>
+    <string name="verse_copied">Kopioitu</string>
+    <string name="verse_language_search_hint">Hae kieliä</string>
+    <string name="verse_language_clear_search">Tyhjennä haku</string>
+    <string name="verse_language_no_results">Mikään kieli ei vastaa hakuasi.</string>
+    <string name="verse_library_filter">Suodatin</string>
+    <string name="verse_library_select">Valitse</string>
+    <string name="verse_library_selected_hidden">%1$s valittu ja suodattimen piilottama</string>
+    <string name="verse_library_undo">Kumoa</string>
+    <string name="verse_library_action_failed">Se ei toiminut. Yritä uudelleen.</string>
+    <string name="verse_library_category_gone">Tämä luettelo ei ole enää saatavilla.</string>
+    <string name="verse_library_identifying">Tunnistetaan…</string>
+    <string name="verse_library_identify_failed">Joitaikin nimikkeitä ei voitu tunnistaa.</string>
+    <string name="verse_library_lists_title">Luettelot</string>
+    <string name="verse_library_lists_showing">Näytetään %1$s / %2$s luetteloa</string>
+    <string name="verse_library_list_hidden">Piilotettu</string>
+    <string name="verse_library_list_show">Näytä</string>
+    <string name="verse_library_new_list_hint">Uuden luettelon nimi</string>
+    <string name="verse_library_create_list">Luo</string>
+    <string name="verse_library_unread_count">%1$s lukematta</string>
+    <string name="verse_list_add_titles">Lisää nimikkeitä</string>
+    <string name="verse_list_add_failed">Nimikettä ei voitu lisätä. Yritä uudelleen.</string>
+    <string name="verse_list_not_found">Tämä luettelo ei ole enää saatavilla.</string>
+    <string name="verse_list_no_candidates">Kirjastoon tallentamasi nimikkeet näkyvät täällä.</string>
+    <string name="verse_list_already_added">Jo tässä luettelossa</string>
+    <string name="verse_profile_last_synced">Viimeksi synkronoitu: %1$s</string>
+    <string name="verse_username_label">Käyttäjänimi</string>
+    <string name="verse_advanced_appearance_subtitle">Kaikki väriteemat ja näyttövalinnat</string>
+    <string name="verse_advanced_downloads_subtitle">Nopeus, muodot ja automaattiset lataukset</string>
+    <string name="verse_advanced_library_subtitle">Lajittelu, luokat ja päivitykset</string>
+    <string name="verse_advanced_reader_subtitle">Sivut, suunta ja lukemisen mukavuus</string>
+    <string name="verse_advanced_player_subtitle">Toisto, tekstitykset ja eleet</string>
+    <string name="verse_advanced_tracking_subtitle">Yhdistä seurantapalvelut</string>
+    <string name="verse_advanced_browse_subtitle">Lähteiden ja laajennusten toiminta</string>
+    <string name="verse_advanced_security_subtitle">Lukitse sovellus ja suojaa käyttö</string>
+    <string name="verse_advanced_advanced_subtitle">Tekniset asetukset asiantuntijoille</string>
+
+    
+    <string name="verse_work_airing_in">Lähetys %1$s kuluttua</string>
+    <string name="verse_work_chapter_fallback">Luku</string>
+    <string name="verse_work_delete_chapters_count">Poistetaanko %1$d lukua?</string>
+    <string name="verse_work_delete_episodes_count">Poistetaanko %1$d jaksoa?</string>
+    <string name="verse_work_episode_fallback">Jakso</string>
+    <string name="verse_work_filter_any">Kaikki</string>
+    <string name="verse_work_filter_exclude">Sulje pois</string>
+    <string name="verse_work_filter_include">Sisällytä</string>
+    <string name="verse_work_no_extra_info">Tästä teoksesta ei ole lisätietoja.</string>
+    <string name="verse_work_ratings_unavailable">Arviot eivät ole käytettävissä tälle nimikkeelle.</string>
+    <string name="verse_work_scanlator_hidden">Piilotettu</string>
+    <string name="verse_work_scanlator_hidden_chapters">Scanlator-suodattimesi piilottaa kaikki luvut.</string>
+    <string name="verse_work_scanlator_shown">Näkyvissä</string>
+    <string name="verse_work_selected_count">%1$d valittu</string>
+    <string name="verse_work_show_badges">Näytä merkit</string>
+    <string name="verse_work_show_titles">Näytä otsikot</string>
+    <string name="verse_work_tap_again_remove">Poista arviosi napauttamalla sitä uudelleen.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 lähde on piilotettu sisältöasetuksellasi</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d lähdettä on piilotettu sisältöasetuksellasi</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Näytä kaikki</string>
+    <string name="verse_work_scanlator_hide_all">Piilota kaikki</string>
+
+    
+    <string name="verse_genre_dementia">Dementia</string>
+    <string name="verse_genre_demons">Demonit</string>
+    <string name="verse_genre_game">Peli</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Historiallinen</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Taika</string>
+    <string name="verse_genre_martial_arts">Kamppailulajit</string>
+    <string name="verse_genre_military">Sotilaallinen</string>
+    <string name="verse_genre_parody">Parodia</string>
+    <string name="verse_genre_police">Poliisi</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Kouluelämä</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Avaruus</string>
+    <string name="verse_genre_super_power">Superkyky</string>
+    <string name="verse_genre_vampire">Vampyyri</string>
+    <string name="verse_search_genre_by_name">Haettu nimellä</string>
+    <string name="verse_search_genre_chip">Genre: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Tallenna kopio kirjastostasi ja asetuksistasi tai palauta yksi.</string>
+    <string name="verse_backup_now">Varmuuskopioi nyt</string>
+    <string name="verse_backup_started">Varmuuskopiointi alkoi</string>
+    <string name="verse_backup_last">Viimeisin varmuuskopio: %1$s</string>
+    <string name="verse_backup_never">Tässä puhelimessa ei ole vielä varmuuskopiota.</string>
+    <string name="verse_advanced_data_subtitle">Varmuuskopioaikataulu, välimuisti ja kirjaston vienti</string>
+    <string name="verse_downloads_delete_partial">Joitaan latauksia ei voitu poistaa. %1$s on yhä puhelimessasi.</string>
+    <string name="verse_downloads_location_app_folder">Verse-sovelluskansio</string>
+    <string name="verse_library_identify_failed_soft">Tunnistus epäonnistui — napauta yrittääksesi uudelleen</string>
+    <string name="verse_profile_sign_in_unavailable">Kirjautuminen ei ole vielä käytettävissä tässä versiossa. Kaikki muu toimii ilman tiliä.</string>
+    <string name="verse_theme_colors_on">Verse-värit ovat käytössä</string>
+    <string name="verse_theme_colors_off">Muut värit ovat käytössä. Valitse Vaalea, Tumma tai Järjestelmä käyttääksesi Verse-värejä.</string>
+    <string name="verse_list_candidates_loading">Ladataan nimikkeitäsi…</string>
+    <string name="verse_list_candidates_failed">Nimikkeitäsi ei voitu ladata.</string>
+
+    
+    <string name="verse_sources_all_off">Lähteesi ovat pois päältä. Voit kytkeä ne takaisin päälle Extensionsissa.</string>
+    <string name="verse_sources_manage_extensions">Hallinnoi Extensionsia</string>
+
+    
+    <string name="verse_manual_match_action">Etsi tämä nimike</string>
+    <string name="verse_manual_match_explain">Emme voineet yhdistää tätä nimikettä automaattisesti. Valitse oikea:</string>
+    <string name="verse_manual_match_none">Ei mikään näistä</string>
+    <string name="verse_manual_match_no_results">Emme löytäneet mitään tälle nimikkeelle.</string>
+    <string name="verse_manual_match_failed">Vastaavuuksia ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="verse_manual_match_searching">Haetaan…</string>
+    <string name="verse_work_scanlators_title">Scanlatorit</string>
+
+    
+    <string name="verse_manual_match_search_hint">Kirjoita nimi englanniksi tai romajilla</string>
+    <string name="verse_manual_match_search_action">Hae</string>
+
+    
+    <string name="verse_restore_sentence">Tämä palauttaa kirjastosi, listasi ja asetuksesi valitsemastasi varmuuskopiotiedostosta. Se, mitä tässä puhelimessa nyt on, korvataan tiedoston sisällöllä.</string>
+    <string name="verse_restore_chosen_file">Valitsemasi tiedosto: %1$s</string>
+    <string name="verse_restore_unnamed_file">Varmuuskopiotiedosto</string>
+    <string name="verse_restore_checking">Tarkistetaan tätä tiedostoa…</string>
+    <string name="verse_restore_working">Palautetaan varmuuskopiotasi… Tämä voi kestää hetken. Voit poistua tältä näytöltä — Verse ilmoittaa, kun se on valmis.</string>
+    <string name="verse_restore_done">Kirjastosi on takaisin. Asetukset vastaavat tiedostoa, paitsi sisältöasetuksesi, jota palautus ei koskaan nosta.</string>
+    <string name="verse_restore_failed">Palautus ei valmistunut. Tarkista kirjastosi ja yritä uudelleen — tai valitse toinen varmuuskopiotiedosto.</string>
+    <string name="verse_restore_invalid_file">Tätä tiedostoa ei voitu lukea Verse-varmuuskopiona. Valitse Versen luoma varmuuskopiotiedosto ja yritä uudelleen.</string>
+    <string name="verse_restore_missing_note">Jotkin tämän varmuuskopion asiat tarvitsevat lähteitä tai tilejä, jotka eivät ole vielä valmiina tässä puhelimessa. Voit silti palauttaa; nuo osat eivät ehkä avaudu, ennen kuin lisäät ne.</string>
+    <string name="verse_restore_pick_other">Valitse toinen tiedosto</string>
+    <string name="verse_downloads_location_loading">Tarkistetaan…</string>
+    <string name="verse_library_list_will_show">Näytetään, kun napautat Valmis</string>
+    <string name="verse_library_list_keep_hidden">Pidä piilotettuna</string>
+    <string name="verse_library_removed_count">Poistettiin %1$d nimikettä kirjastostasi</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">Tyhjennä genre</string>
+    <string name="verse_discover_sources_tier_hidden">Sisältöasetuksesi piilottaa lähteesi. Muuta sitä nähdäksesi ne täällä.</string>
+    <string name="verse_discover_change_content_setting">Muuta sisältöasetusta</string>
+    <string name="verse_discover_sources_language_hidden">Kieliasetuksesi piilottaa lähteesi. Ota kieli käyttöön Lähteissä nähdäksesi ne täällä.</string>
+
+    
+    <string name="verse_restore_waiting">Toinen palautus valmistuu ensin. Omasi alkaa itsestään. Voit poistua tältä näytöltä — Verse aloittaa sen puolestasi.</string>
+    <string name="verse_restore_background">Palautus jatkuu yhä taustalla. Voit poistua — kirjastosi päivittyy, kun se valmistuu.</string>
+    <string name="verse_library_selected_list_a11y">%1$s-luettelo valittu. Napauta näyttääksesi pääluettelosi.</string>
+    <string name="verse_library_titles_in_list">%1$s nimikettä tässä luettelossa</string>
+    <string name="verse_library_titles_in_list_one">1 nimike tässä luettelossa</string>
+    <string name="verse_library_titles_all_lists">%1$s nimikettä kaikissa luetteloissa</string>
+    <string name="verse_library_titles_all_lists_one">1 nimike kaikissa luetteloissa</string>
+
+    
+    <string name="verse_home_badge_unread">Lukemattomat luvut ja jaksot lähteissä, jotka näet: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Tallennetaan…</string>
+    <string name="verse_manual_match_confirm_failed">Tämän vastaavuuden tallentaminen epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
+
+    
+    <string name="verse_download_nothing_new">Ei mitään uutta ladattavaa.</string>
+    <string name="verse_sources_extensions_off">Asennetut lähteesi ovat pois päältä. Kytke ne takaisin päälle Extensions-osiossa.</string>
+    <string name="verse_sources_only_local">Toistaiseksi vain paikalliset tiedostosi.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Sisältöasetuksesi piilottaa tämän lähteen. Muuta sitä nähdäksesi sen nimikkeet täällä.</string>
+    <string name="verse_discover_trending_tier_hidden">Sisältöasetuksesi piilottaa suositut nimikkeet. Muuta sitä nähdäksesi ne täällä.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Valmis. %1$d lähdettä asennettu. %2$d ohitettu sisältöasetuksesi vuoksi.</string>
+    <string name="verse_download_done_skipped_failures">%2$d ohitettu sisältöasetuksesi vuoksi. %1$d asennettu, %3$d ei voitu asentaa. Yritä uudelleen alla.</string>
+    <string name="verse_download_stopped_skipped">Pysäytetty. %1$d lähdettä asennettu. %2$d ohitettu sisältöasetuksesi vuoksi.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Trendaavia %1$s-nimikkeitä ei ole juuri nyt.</string>
+    <string name="verse_search_locals_only_tier_hidden">Juuri nyt voidaan hakea vain paikallisista tiedostoistasi. Muut lähteesi on piilotettu sisältöasetuksellasi.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Sisältöasetuksesi piilottaa tämän nimikkeen. Muuta sitä nähdäksesi siitä lisää täällä.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Palautus peruutettiin ennen sen valmistumista.</string>
+    <string name="verse_restore_foreign_running">Palautus on jo käynnissä. Kun se valmistuu, voit palauttaa tämän tiedoston.</string>
+    <string name="verse_library_tier_hidden_count">%1$d nimikettä on piilotettu sisältöasetuksellasi</string>
+    <string name="verse_library_tier_hidden_one">1 nimike on piilotettu sisältöasetuksellasi</string>
+    <string name="verse_library_list_hidden_search">Ei osumia tässä luettelossa. Osumasi ovat muissa luetteloissasi.</string>
+    <string name="verse_library_list_hidden_filter">Tyyppisuodattimesi piilottaa tämän luettelon.</string>
+    <string name="verse_library_search_type_hidden">Tyyppisuodattimesi piilottaa osumasi.</string>
+    <string name="verse_library_see_your_titles">Katso nimikkeesi</string>
+    <string name="verse_tier_auth_failed">Se ei mennyt läpi. Sisältöasetuksesi ei muuttunut.</string>
+    <string name="verse_profile_avatar_too_large">Tuo kuva on liian suuri. Valitse pienempi.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Lisää vaihtoehtoja kohteelle %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Ei osumia näkyvissä listoissasi. Osumasi ovat piilotetuissa listoissasi.</string>
+    <string name="verse_library_type_hidden_lists">Ei tämän tyypin nimikkeitä näkyvissä listoissasi. Omasi ovat piilotetuissa listoissasi.</string>
+    <string name="verse_library_titles_hidden_lists">Nimikkeesi ovat piilotetuissa listoissasi.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Piilotettu otsikko</string>
+    <string name="verse_list_add_check_failed">Tämän nimikkeen tarkistaminen ei onnistunut nyt. Yritä uudelleen hetken kuluttua.</string>
+    <string name="verse_downloads_delete_still_working">Latauksia poistetaan edelleen. Tämä voi kestää jonkin aikaa.</string>
+    <string name="verse_downloads_deleting_hide">Piilota</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Ei tuloksia haulle \"%1$s\" paikallisissa tiedostoissasi. Lisää lähteitä hakeaksesi lisää.</string>
+    <string name="verse_work_tier_unchecked">Tätä nimikettä ei ole vielä voitu tarkistaa, joten se pysyy toistaiseksi piilotettuna. Yritä uudelleen tai muuta sisältöasetustasi nähdäksesi sen.</string>
+    <string name="verse_list_add_hidden_by_tier">Tämä nimike on piilotettu sisältöasetuksellasi, joten sitä ei lisätty.</string>
+    <string name="verse_download_run_error">Jokin meni vikaan, joten lataus pysähtyi aikaisin. %1$d lähdettä asennettu. Yritä uudelleen alla.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Juuri nyt voidaan hakea vain paikallisista tiedostoistasi. Lähteesi ovat pois päältä.</string>
+    <string name="verse_search_locals_only_language_hidden">Juuri nyt voidaan hakea vain paikallisista tiedostoistasi. Kieliasetuksesi piilottaa lähteesi.</string>
+    <string name="verse_work_tier_checking">Tarkistetaan tätä nimikettä…</string>
+    <string name="verse_work_tier_unchecked_no_match">Tätä nimikettä ei ole vielä voitu tarkistaa, joten se pysyy toistaiseksi piilotettuna. Etsi oikea nimike tarkistaaksesi sen tai muuta sisältöasetustasi nähdäksesi sen.</string>
+    <string name="verse_profile_list_more_title_one">1 nimike lisää</string>
+    <string name="verse_profile_list_more_titles">%1$d nimikettä lisää</string>
+    <string name="verse_language_results_count">Kielet: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Sisältöasetustasi ei voitu palauttaa, joten se pysyy ennallaan. Kaikki muu on takaisin.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Tarkistetaan 1 otsikkoa…</string>
+    <string name="verse_profile_list_checking_count">Tarkistetaan %1$d otsikkoa…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Arvioita ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Löytyi lähteestä %1$s — avaa se alla olevista tuloksista</string>
 </resources>

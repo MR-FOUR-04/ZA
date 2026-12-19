@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="action_webview_refresh">I-refresh</string>
     <string name="action_webview_forward">Sumulong</string>
@@ -850,21 +850,15 @@
     <string name="pref_always_decode_long_strip_with_ssiv_2">Gamitin ang legacy decoder para sa long strip reader</string>
     <string name="pref_mark_duplicate_read_chapter_read">Markahan ang mga nadobleng nabasa na kabanata bilang nabasa na</string>
 
-    <!-- Verse -->
-    <string name="pref_show_nsfw_anime_source">Ipakita ang mga NSFW anime source</string>
-    <string name="pref_manga_content_tier">Antas ng nilalaman ng manga</string>
-    <string name="pref_manga_content_tier_safe_only">Ligtas lamang</string>
-    <string name="pref_manga_content_tier_safe_mixed">Ligtas + halo</string>
+    
+    <string name="pref_manga_content_tier">Antas ng nilalaman</string>
+    <string name="pref_manga_content_tier_safe_only">Itago ang 18+</string>
     <string name="pref_manga_content_tier_all">Lahat, kasama ang NSFW (18+)</string>
     <string name="unified_search_title">Pinag-isang paghahanap</string>
     <string name="unified_search_hint">Hanapin sa lahat ng source mo…</string>
     <string name="unified_search_tab_all">Lahat</string>
-    <string name="unified_search_tab_arabic">Mga Arabic source</string>
-    <string name="unified_search_tab_english">Mga English source</string>
     <string name="unified_search_show_more">Magpakita pa</string>
     <string name="unified_search_exact_match">Eksaktong tugma</string>
-    <string name="unified_search_source_error">Hindi mahanap ang source na ito</string>
-    <string name="unified_search_no_sources">Wala pang naka-install na source</string>
     <string name="work_type_anime">Anime</string>
     <string name="work_type_manga">Manga</string>
     <string name="work_type_manhwa">Manhwa</string>
@@ -885,10 +879,7 @@
     <string name="work_relation_summary">Buod</string>
     <string name="work_relation_other">Kaugnay</string>
     <string name="verse_profile">Profile</string>
-    <string name="verse_profile_signed_out_title">Ang iyong Verse profile</string>
-    <string name="verse_profile_signed_out_summary">Mag-sign in para i-sync ang iyong library at progreso sa pagbasa sa iba’t ibang device, mag-rate ng mga akda, gumawa ng mga pampublikong listahan, at mag-follow ng ibang mambabasa. Ganap pa ring magagamit ang app kahit walang account.</string>
     <string name="verse_sign_in_google">Mag-sign in gamit ang Google</string>
-    <string name="verse_sign_in_coming_soon">Malapit nang dumating ang pag-sign in</string>
     <string name="verse_sign_out">Mag-sign out</string>
     <string name="verse_delete_account">Tanggalin ang account</string>
     <string name="verse_delete_account_confirm">Tanggalin ang iyong Verse account at lahat ng na-sync na data? Hindi na ito maibabalik. Mananatiling hindi nagagalaw ang iyong lokal na library sa device na ito.</string>
@@ -901,16 +892,10 @@
     <string name="verse_bio">Bio</string>
     <string name="verse_edit_profile">I-edit ang profile</string>
     <string name="verse_change_avatar">Palitan ang avatar</string>
-    <string name="verse_privacy_note">Iniimbak ng pag-sync ang mga entry sa iyong library at progreso sa pagbasa/panonood, ang iyong mga rating at listahan, at ang iyong profile. Walang ina-upload habang naka-sign out ka. Ang pagtanggal ng iyong account ay nag-aalis ng lahat nito sa server.</string>
-    <string name="verse_stats_works">Mga akda</string>
-    <string name="verse_stats_completed">Natapos</string>
     <string name="verse_followers">Mga follower</string>
     <string name="verse_following">Mga sinusundan</string>
     <string name="verse_follow">I-follow</string>
     <string name="verse_unfollow">I-unfollow</string>
-    <string name="verse_find_people">Maghanap ng mga tao</string>
-    <string name="verse_username_search_hint">Maghanap ayon sa username</string>
-    <string name="verse_user_not_found">Hindi nahanap ang user</string>
     <string name="verse_my_lists">Aking mga listahan</string>
     <string name="verse_no_lists_yet">Wala pang mga listahan</string>
     <string name="verse_create_list">Gumawa ng listahan</string>
@@ -920,8 +905,6 @@
     <string name="verse_add_to_list">Idagdag sa listahan</string>
     <string name="verse_added_to_list">Naidagdag sa listahan</string>
     <string name="verse_ratings">Mga rating</string>
-    <string name="verse_rate_this">I-rate ang akdang ito</string>
-    <string name="verse_rating_average">Average na %1$s mula sa %2$d Verse rating</string>
     <string name="verse_rating_anilist">Average ng AniList %s</string>
     <string name="verse_reaction_love">Love</string>
     <string name="verse_reaction_like">Like</string>
@@ -935,37 +918,16 @@
     <string name="verse_sync_failed">Nabigo ang pag-sync, susubukan ulit</string>
     <string name="verse_generic_error">May nangyaring mali. Pakisubukan ulit.</string>
     <string name="communityStores.title">Mga community store</string>
-    <string name="communityStores.settingsSubtitle">Mga opsyonal na third-party repository na ikaw mismo ang magpapagana</string>
-    <string name="communityStores.intro">Mga ligtas at legal na store lang ang naka-enable sa Verse pagka-install. Ang mga community store sa ibaba ay mga third-party repository: walang idaragdag hangga’t hindi mo tina-tap ang I-enable, at hindi nagho-host o nag-eendorso ang Verse ng kanilang nilalaman.</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
-    <string name="communityStores.enableAll">I-enable lahat</string>
-    <string name="communityStores.enable">I-enable</string>
-    <string name="communityStores.enabled">Naka-enable</string>
     <string name="communityStores.languages">Mga wika: %1$s</string>
     <string name="communityStores.arabicVerified">May kasamang Arabic source</string>
     <string name="communityStores.origin">Pinagmulan: %1$s</string>
     <string name="communityStores.fingerprint">Signing key: %1$s</string>
-    <string name="communityStores.tierSafe">Ligtas</string>
-    <string name="communityStores.tierMixed">Halo</string>
-    <string name="communityStores.tierMixed18">Halo +18</string>
     <string name="communityStores.thirdPartyWarning">Third-party repository, idinagdag ayon sa iyong pinili. Hindi nagho-host o nag-eendorso ang Verse ng nilalaman nito.</string>
     <string name="communityStores.selfHostedNote">Self-hosted: kumokonekta ito sa server at library na ikaw mismo ang nagpapatakbo. Walang pampublikong katalogo.</string>
     <string name="communityStores.upgradeNote">Ginagamit ng store na ito ang modernong format ng store. Direktang nai-install at tumatakbo ang mga extension nito.</string>
     <string name="communityStores.openMangaRepos">Buksan ang mga manga extension store</string>
-    <string name="communityStores.enableAllDialogTitle">I-enable ang lahat ng community store?</string>
-    <string name="communityStores.enableAllDialogBodyAnime">Idaragdag nito ang bawat anime community store sa ibaba bilang third-party repository, ayon sa sarili mong pinili.</string>
-    <string name="communityStores.enableAllDialogBodyManga">Idaragdag nito ang bawat manga community store sa ibaba bilang third-party repository, ayon sa sarili mong pinili.</string>
-    <string name="communityStores.enableAllDialogBodyNsfw">Mananatiling nakatago ang mga adult (+18) source maliban kung i-on mo ang preference para sa NSFW source sa mga setting ng Browse.</string>
-    <string name="communityStores.enableAllDialogBodyResponsibility">Hindi responsable ang Verse sa nilalaman, availability, o kaligtasan ng third party. Maaari mong alisin ang anumang store anumang oras.</string>
-    <string name="communityStores.enableAllConfirm">I-enable lahat</string>
-    <string name="communityStores.summaryTitle">Mga community store</string>
-    <string name="communityStores.summarySuccess">%1$s — na-enable</string>
-    <string name="communityStores.summaryFailed">%1$s — hindi maidagdag</string>
-    <string name="communityStores.errorNetwork">Hindi maidagdag: %1$s</string>
-    <string name="communityStores.errorInvalidUrl">Hindi maidagdag: hindi ma-verify ang repository.</string>
-    <string name="communityStores.errorDuplicateFingerprint">Hindi maidagdag: ginagamit na ng ibang repository ang signing key na ito.</string>
-    <string name="communityStores.errorNeedsUpgrade">Hindi maidagdag: hindi ma-verify ang store na ito.</string>
     <string name="communityStores.descGeneric">Repository ng mga extension mula sa third party.</string>
     <string name="communityStores.descYuzonoAnime">Ang pinakamalaking katalogo ng anime, na may pinakamalakas na saklaw ng Arabic source kasama ang mga English at pandaigdigang source.</string>
     <string name="communityStores.descSecozzi">Manood mula sa sarili mong Jellyfin, Stremio, o Torbox library. Naka-enable bilang default dahil media lang na ikaw mismo ang nagho-host ang ibinibigay nito.</string>
@@ -984,91 +946,39 @@
     <string name="verse_update_now">Mag-update ngayon</string>
     <string name="verse_update_later">Mamaya na</string>
 
-    <!-- Verse -->
+    
     <string name="about_verse_title">Tungkol sa Verse</string>
-    <string name="about_verse_disclaimer">Ang Verse ay reader at player para sa mga source na ikaw mismo ang nagdagdag. Hindi nagho-host, nag-iimbak, o namamahagi ang Verse ng anumang media — library mo, mga source mo.</string>
     <string name="browse_clear_filters">I-clear ang mga filter</string>
-    <string name="browse_empty_results_hint">Walang tumutugma sa iyong mga filter dito. I-clear ang mga ito, o maghanap sa lahat ng iyong mga source.</string>
-    <string name="browse_from_source">mula sa %1$s</string>
     <string name="browse_genre_all">Lahat ng genre</string>
-    <string name="browse_listing_latest">Pinakabago</string>
     <string name="browse_listing_popular">Sikat</string>
-    <string name="browse_no_sources_message">Nagbabasa ang Verse mula sa mga source na idinagdag mo. Magdagdag ng iyong unang source para magsimulang mag-browse.</string>
-    <string name="browse_no_sources_title">Wala pang mga source</string>
-    <string name="browse_results_count">%1$s resulta</string>
-    <string name="browse_search_all_sources">Maghanap sa lahat ng source</string>
-    <string name="browse_source_error_title">Hindi ma-load ang source na ito</string>
     <string name="ext_add_store_and_trust">Magdagdag ng store &amp; magtiwala</string>
     <string name="ext_add_store_named_and_trust">Idagdag ang %1$s &amp; magtiwala</string>
     <string name="ext_counts_available">%1$s available</string>
     <string name="ext_counts_hidden_content">%1$s nakatago ng content filter</string>
     <string name="ext_counts_hidden_language">%1$s nakatago ng wika</string>
     <string name="ext_no_stores_message">Wala pang idinagdag na extension store, kaya walang mai-install. Magdagdag ng store para makita ang mga extension.</string>
-    <string name="home_because_section">Dahil binasa mo</string>
-    <string name="home_because_subtitle">Mga rekomendasyon mula sa metadata ng AniList, batay sa iyong library</string>
     <string name="home_because_title">Dahil binasa mo ang %1$s</string>
-    <string name="home_browse_all">I-browse ang lahat ng iyong mga source</string>
     <string name="home_continue_title">Magpatuloy</string>
-    <string name="home_customize">I-customize ang Home</string>
     <string name="home_empty_add_sources">Magdagdag ng mga source</string>
-    <string name="home_empty_browse">Mag-browse</string>
-    <string name="home_empty_message">Ipinapakita ng Verse dito ang iyong library at mga source. Magdagdag ng mga source para magsimulang magbasa at manood.</string>
     <string name="home_empty_title">Walang laman ang iyong Verse</string>
     <string name="home_hero_continue">Magpatuloy</string>
     <string name="home_hero_details">Mga detalye</string>
-    <string name="home_hero_read">Magbasa</string>
-    <string name="home_new_chapters_subtitle">Mula sa iyong library, sa nakaraang 7 araw</string>
     <string name="home_new_chapters_title">Mga bagong chapter &amp; episode</string>
     <string name="home_popular_on_source">Sikat sa %1$s</string>
-    <string name="home_popular_section">Sikat sa iyong mga source</string>
-    <string name="home_popular_source_note">Live mula sa iyong source — walang hina-host ang Verse</string>
-    <string name="home_search_hint">Hanapin ang iyong mga source</string>
-    <string name="home_section_hidden">Nakatago</string>
-    <string name="home_section_hide">Itago</string>
-    <string name="home_section_pin">I-pin sa itaas</string>
-    <string name="home_section_pinned">Naka-pin</string>
-    <string name="home_section_visible">Ipinapakita</string>
     <string name="home_see_all">Tingnan lahat</string>
-    <string name="home_setup_choose">Pumili ng mga store</string>
-    <string name="home_setup_enable_anime">I-enable ang lahat ng anime store</string>
-    <string name="home_setup_enable_manga">I-enable ang lahat ng manga store</string>
-    <string name="home_setup_message">Walang hina-host ang Verse — nagbabasa at nagpe-play ito mula sa mga source na idinagdag mo. I-enable ang mga community store para mapuno ang iyong mga shelf, o pumili ng sarili mo.</string>
-    <string name="home_setup_title">Idagdag ang iyong mga source</string>
-    <string name="home_tier_chip">Content: %1$s</string>
-    <string name="home_tier_dialog_message">Ipinapakita lang ng Verse ang mga extension na tumutugma sa antas ng content mo. Agad na mailalapat ang pagbaba nito; ang pagtaas nito ay humihingi ng kumpirmasyon sa mga setting ng Browse.</string>
-    <string name="home_top_ten_title">Top 10 ngayon</string>
-    <string name="home_trending_source_note">Impormasyon tungkol sa trending mula sa metadata ng AniList — i-tap para hanapin ito sa iyong mga source</string>
     <string name="home_trending_title">Trending ngayon</string>
     <string name="label_home">Home</string>
-    <string name="library_category_empty">Wala pa sa kategoryang ito. Magdagdag ng mga title mula sa Browse o Home.</string>
-    <string name="library_empty_browse_sources">Magdagdag ng mga source</string>
-    <string name="library_empty_discover">Tuklasin</string>
-    <string name="library_empty_message">Dito maninirahan ang mga title na ise-save mo mula sa iyong mga source — manga, manhwa, at anime nang magkakasama.</string>
-    <string name="library_empty_title">Walang laman ang iyong library</string>
     <string name="library_filter_all">Lahat</string>
-    <string name="library_progress_count">%1$s sa %2$s</string>
-    <string name="library_remove_confirmation">Aalisin ang mga napiling title sa iyong library? Mananatili ang iyong kasaysayan ng pagbabasa.</string>
     <string name="nav_style_verse">Verse</string>
     <string name="sort_direction_ascending">Pataas</string>
     <string name="sort_direction_descending">Pababa</string>
     <string name="sources_add_extensions">Magdagdag ng mga extension</string>
     <string name="sources_anime_extensions">Mga anime extension</string>
-    <string name="sources_anime_stores">Mga anime extension store</string>
-    <string name="sources_community_stores_subtitle">Mga opsyonal na third-party store na ikaw mismo ang nag-enable</string>
     <string name="sources_disable_source">I-disable ang source</string>
-    <string name="sources_intro">Walang hina-host ang Verse — lahat dito ay mula sa mga source na idinagdag mo. Mag-install ng mga extension, pagkatapos ay magbasa at manood mula sa mga ito sa Browse.</string>
-    <string name="sources_manage_stores_subtitle">Mga repository kung saan nag-i-install ang iyong mga extension</string>
     <string name="sources_manga_extensions">Mga manga &amp; manhwa extension</string>
-    <string name="sources_manga_stores">Mga manga extension store</string>
-    <string name="sources_more_subtitle">Ang iyong mga source, extension, at store</string>
-    <string name="sources_my_sources">Aking mga source</string>
     <string name="sources_none_installed">Wala pang naka-install na source. Magdagdag ng extension sa ibaba at agad na lalabas dito ang mga source nito.</string>
     <string name="sources_open_source">Buksan ang source</string>
     <string name="sources_search_hint">Hanapin ang iyong mga source</string>
-    <string name="sources_stores">Mga store</string>
-    <string name="sources_tier_subtitle">Kinokontrol kung aling mga extension ang ipinapakita</string>
-    <string name="sources_title">Mga source &amp; extension</string>
-    <string name="sources_untrusted_count">%1$s hindi pinagkakatiwalaan</string>
     <string name="sources_updates_count">%1$s update</string>
     <string name="store_fetch_failed_title">Hindi maabot ang ilang store</string>
     <string name="store_match_banner_message">Ang mga extension na ito ay nilagdaan ng isang store na hindi mo pa naidadagdag. Idagdag ang store at magiging pinagkakatiwalaan ang mga ito.</string>
@@ -1081,6 +991,577 @@
     <string name="updates_filter_yesterday">Kahapon</string>
     <string name="work_find_in_sources">Hanapin sa iyong mga source</string>
     <string name="work_franchise_order">Ayos ng panonood / pagbabasa</string>
-    <string name="work_metadata_source_note">Mga detalye at impormasyon ng artwork mula sa metadata ng AniList. Walang hina-host ang Verse — ang pagbabasa at panonood ay nangyayari sa iyong mga source.</string>
-    <string name="work_score_percent">%1$s%%</string>
+
+    
+    <string name="verse_home_error_message">Hindi ma-load ang Home. Suriin ang iyong koneksyon at subukan muli.</string>
+    <string name="verse_home_featured_page">Itinatampok %1$d sa %2$d</string>
+
+    
+    <string name="verse_discover_title">Tuklasin</string>
+    <string name="verse_discover_trending">Trending ngayon</string>
+    <string name="verse_discover_no_sources">Magdagdag ng source para makapagsimulang magbasa at manood.</string>
+    <string name="verse_discover_no_results">Walang tumugma sa iyong mga filter.</string>
+    <string name="verse_discover_search_prompt">Maghanap ng anime, manga at manhwa sa iyong mga source.</string>
+    <string name="verse_discover_no_match">Walang resulta para sa \"%1$s\".</string>
+    <string name="verse_discover_search_no_sources">Magdagdag muna ng source, pagkatapos ay maghanap dito.</string>
+    <string name="verse_discover_clear_search">I-clear ang paghahanap</string>
+    <string name="verse_discover_trending_error">Hindi ma-load ang trending ngayon.</string>
+
+    
+    <string name="verse_work_about">Tungkol sa</string>
+    <string name="verse_work_read_more">Magbasa pa</string>
+    <string name="verse_work_read_less">Magbasa nang kaunti</string>
+    <string name="verse_work_no_description">Wala pang paglalarawan.</string>
+    <string name="verse_work_details">Mga detalye</string>
+    <string name="verse_work_more">Higit pa</string>
+    <string name="verse_work_load_error">Hindi ma-load ang karagdagang detalye para sa titulong ito.</string>
+    <string name="verse_work_start_reading">Simulang magbasa</string>
+    <string name="verse_work_continue_reading">Magpatuloy · Kabanata %1$s</string>
+    <string name="verse_work_read_from_start">Basahin mula sa simula</string>
+    <string name="verse_work_start_watching">Simulang manood</string>
+    <string name="verse_work_continue_watching">Magpatuloy · Episode %1$s</string>
+    <string name="verse_work_continue_watching_plain">Magpatuloy sa panonood</string>
+    <string name="verse_work_watch_from_start">Manood mula sa simula</string>
+    <string name="verse_work_tracking">Pagsubaybay</string>
+    <string name="verse_work_copy_link">Kopyahin ang link</string>
+    <string name="verse_work_source_settings">Mga setting ng source</string>
+    <string name="verse_work_sort_newest">Pinakabago muna</string>
+    <string name="verse_work_sort_oldest">Pinakaluma muna</string>
+    <string name="verse_work_no_chapters">Wala pang mga kabanata.</string>
+    <string name="verse_work_no_episodes">Wala pang mga episode.</string>
+    <string name="verse_work_no_seasons">Wala pang mga season.</string>
+    <string name="verse_work_read_state">Nabasa na</string>
+    <string name="verse_work_watched_state">Napanood na</string>
+    <string name="verse_work_next">Susunod</string>
+    <string name="verse_work_downloaded">Na-download na</string>
+    <string name="verse_work_downloading">Nagda-download</string>
+    <string name="verse_work_sign_in">Mag-sign in</string>
+    <string name="verse_work_sign_in_prompt">Mag-sign in para i-rate ang pamagat na ito at i-save ito sa iyong mga listahan.</string>
+    <string name="verse_work_your_rating">Iyong rating</string>
+    <string name="verse_work_your_reaction">Iyong reaksyon</string>
+    <string name="verse_work_be_first">Maging unang mag-rate sa pamagat na ito.</string>
+    <string name="verse_work_ratings_summary">%1$s · %2$d rating</string>
+    <string name="verse_work_average_rating">Karaniwang rating</string>
+    <string name="verse_work_find_hint">Hanapin ang pamagat na ito sa iyong mga source.</string>
+    <string name="verse_work_also_known_as">Kilala rin bilang</string>
+    <string name="verse_work_format">Format</string>
+    <string name="verse_work_year">Taon</string>
+    <string name="verse_work_next_update">Susunod na update</string>
+    <string name="verse_work_related_on_source">Kaugnay sa source na ito</string>
+    <string name="verse_work_type">Uri</string>
+    <string name="verse_work_source">Source</string>
+
+    
+    <string name="verse_library_category_chip">%1$s · %2$s</string>
+    <string name="verse_library_category_empty_sentence">Wala pang laman ang listahang ito.</string>
+    <string name="verse_library_category_main">Pangunahin</string>
+    <string name="verse_library_clear_search">I-clear ang paghahanap</string>
+    <string name="verse_library_discover_titles">Tumuklas ng mga pamagat</string>
+    <string name="verse_library_done">Tapos na</string>
+    <string name="verse_library_empty_sentence">Ang mga pamagat na ise-save mo ay dito titira.</string>
+    <string name="verse_library_more_options">Higit pang opsyon</string>
+    <string name="verse_library_no_results_sentence">Walang tumutugma sa iyong paghahanap.</string>
+    <string name="verse_library_random_title">Magbukas ng random na pamagat</string>
+    <string name="verse_library_remove">Alisin</string>
+    <string name="verse_library_search_hint">Maghanap sa iyong library</string>
+    <string name="verse_library_selected_count">%1$s napili</string>
+    <string name="verse_profile_about_anilist_credit">Ang mga detalye ng pamagat at impormasyon ng artwork ay mula sa AniList.</string>
+    <string name="verse_profile_account">Account</string>
+    <string name="verse_profile_following_empty">Kapag sinundan mo ang mga mambabasa, lilitaw sila dito.</string>
+    <string name="verse_profile_following_title">Mga taong sinusundan mo</string>
+    <string name="verse_profile_github">GitHub</string>
+    <string name="verse_profile_group_data">Iyong data</string>
+    <string name="verse_profile_group_your_app">Iyong app</string>
+    <string name="verse_profile_no_followers_sentence">Wala pang tagasunod.</string>
+    <string name="verse_profile_no_following_sentence">Wala ka pang sinusundan.</string>
+    <string name="verse_profile_no_lists_sentence">Wala ka pang mga listahan.</string>
+    <string name="verse_profile_replay_tour">I-play muli ang tour</string>
+    <string name="verse_profile_retry">Subukang muli</string>
+    <string name="verse_profile_sign_in_sentence">Mag-sign in upang i-sync ang iyong library at sundan ang mga mambabasa.</string>
+    <string name="verse_profile_sources">Mga pinagmulan</string>
+    <string name="verse_profile_stats_chapters">Mga kabanatang nabasa</string>
+    <string name="verse_profile_stats_episodes">Mga episode na napanood</string>
+    <string name="verse_profile_stats_titles">Mga pamagat na sinusundan</string>
+    <string name="verse_profile_updates">Mga update</string>
+    <string name="verse_profile_user_not_found_sentence">Hindi namin mahanap ang mambabasang ito.</string>
+    <string name="verse_profile_group_help">Tulong at tungkol</string>
+    <string name="verse_profile_advanced">Advanced</string>
+    <string name="verse_profile_advanced_subtitle">Reader, player at higit pa</string>
+    <string name="verse_profile_content_tier_message">Ang pagtatago ng 18+ ay nagtatago ng mga pamagat na 18+ at mga source para sa matatanda. Nananatiling nakikita ang mga halong source. Ang pagpapakita ng lahat ay humihingi ng kumpirmasyon ng iyong device.</string>
+
+    
+    <string name="verse_first_run_title">Piliin ang iyong wika</string>
+    <string name="verse_first_run_subtitle">Maaari mo itong palitan mamaya sa Settings.</string>
+    <string name="verse_first_run_continue">Magpatuloy</string>
+    <string name="verse_tour_home">Ito ang iyong home. Lumalabas dito ang mga bago at sikat na titulo.</string>
+    <string name="verse_tour_browse">Maghanap ng anime, manga at manhwa dito.</string>
+    <string name="verse_tour_library">Narito ang lahat ng sinusundan mo.</string>
+    <string name="verse_tour_done_title">Handa ka na!</string>
+    <string name="verse_tour_done">Masiyahan sa Verse. Magsimula sa pag-download ng iyong mga source.</string>
+    <string name="verse_tour_next">Susunod</string>
+    <string name="verse_tour_skip">Laktawan ang tour</string>
+    <string name="verse_tour_finish">Kumuha ng mga source</string>
+    <string name="verse_download_all_sources">I-download ang lahat ng source</string>
+    <string name="verse_download_all_subtitle">Nagdaragdag ng mga pinagmulan sa isang tap. Maaari ka ring pumili ng sarili mo sa ibaba.</string>
+    <string name="verse_downloading_sources">Nagda-download ng mga source…</string>
+    <string name="verse_download_progress">%1$d/%2$d · %3$d%%</string>
+    <string name="verse_download_done">Tapos na. %1$d source ang na-install.</string>
+    <string name="verse_download_done_failures">%1$d ang na-install, %2$d ang hindi na-install. Subukan muli sa ibaba.</string>
+    <string name="verse_source_install">I-install</string>
+    <string name="verse_source_installing">Nag-i-install…</string>
+    <string name="verse_source_installed">Na-install</string>
+    <string name="verse_details">Mga detalye</string>
+    <string name="verse_hide_details">Itago ang mga detalye</string>
+    <string name="verse_stores_intro_short">Pumili ng store para idagdag ang mga source nito.</string>
+    <string name="verse_store_short_yuzono">Anime sa Arabic, English at iba pa</string>
+    <string name="verse_store_short_secozzi">Ang sarili mong Jellyfin o Stremio library</string>
+    <string name="verse_store_short_salmanbappi">Mga source ng anime sa maraming wika</string>
+    <string name="verse_store_short_project_nox">Higit pang mga source ng anime</string>
+    <string name="verse_store_short_amrkmn">Backup na kopya ng Yūzōnō Anime</string>
+    <string name="verse_store_short_keiyoushi">Manga at manhwa sa maraming wika</string>
+    <string name="verse_store_short_bilalmesk">Manga at manhwa sa Arabic at English</string>
+    <string name="verse_store_short_kavita">Ang sarili mong Kavita server</string>
+    <string name="verse_store_short_mhrepo">Mga source ng manga sa maraming wika</string>
+    <string name="verse_store_short_nyora">Higit pang mga source ng manga</string>
+    <string name="verse_store_short_generic">Mga source para sa iyong library</string>
+    <string name="verse_sources_all_installed">Na-install na ang lahat ng source.</string>
+    <string name="verse_store_install_failed">Hindi ma-install. I-tap para subukang muli.</string>
+    <string name="verse_sources_title">Mga source</string>
+    <string name="verse_sources_preparing">Naghahanda…</string>
+    <string name="verse_sources_choose_extensions">Pumili ng mga extension</string>
+    <string name="verse_sources_installed_count">%1$d sa %2$d ang na-install</string>
+    <string name="verse_sources_load_failed">Hindi ma-load ang mga source. Suriin ang iyong koneksyon at subukang muli.</string>
+    <string name="verse_tour_start_reading">Simulan ang pagbabasa</string>
+    <string name="verse_tour_step_progress">%1$d sa %2$d</string>
+    <string name="verse_guide_title">Pagsisimula</string>
+    <string name="verse_guide_subtitle">Ilang opsyonal na hakbang. Maaari mong baguhin ang lahat mamaya sa Settings.</string>
+
+    
+    <string name="verse_home_empty_message">Magdagdag ng source at lalabas dito ang iyong mga kuwento.</string>
+    <string name="verse_home_progress_chapters">%1$s sa %2$s kabanata</string>
+    <string name="verse_home_progress_episodes">%1$s sa %2$s episode</string>
+    <string name="verse_discover_sources">Mga source</string>
+    <string name="verse_discover_no_genre_in_source">Wala pang pamagat na %1$s sa %2$s.</string>
+    <string name="verse_discover_section_empty">Wala pang laman dito.</string>
+    <string name="verse_discover_nothing_loaded">Walang na-load ngayon.</string>
+    <string name="verse_discover_offline_banner">Walang na-load. Suriin ang iyong koneksyon at subukan ulit.</string>
+    <string name="verse_discover_see_all_trending">Tingnan ang lahat ng trending</string>
+    <string name="verse_discover_show_less">Magpakita ng mas kaunti</string>
+    <string name="verse_discover_more_sources">Higit pang source</string>
+    <string name="verse_discover_sources_off">Naka-off ang iyong mga source. I-on ang isa para makita ang mga pamagat nito dito.</string>
+    <string name="verse_discover_open_sources">Buksan ang mga source</string>
+    <string name="verse_discover_source_load_error">Hindi ma-load ang %1$s ngayon.</string>
+    <string name="verse_discover_search_unreachable">Hindi maabot ng paghahanap ang iyong mga source.</string>
+    <string name="verse_discover_search_empty_sources">Walang resulta sa %1$d pang source.</string>
+    <string name="verse_discover_found_in">Natagpuan sa %1$s — binubuksan…</string>
+    <string name="verse_discover_popular_searches">Mga sikat na paghahanap</string>
+    <string name="verse_discover_catalogue_error">Hindi ma-load ang source na ito ngayon.</string>
+    <string name="verse_discover_catalogue_empty">Wala pang laman dito.</string>
+    <string name="verse_discover_in_library">Nasa library</string>
+    <string name="verse_discover_search_sources_off">Naka-off ang iyong mga source. I-on ang isa, pagkatapos ay maghanap dito.</string>
+    <string name="verse_genre_action">Aksyon</string>
+    <string name="verse_genre_adventure">Pakikipagsapalaran</string>
+    <string name="verse_genre_comedy">Komedya</string>
+    <string name="verse_genre_drama">Drama</string>
+    <string name="verse_genre_ecchi">Ecchi</string>
+    <string name="verse_genre_fantasy">Pantasiya</string>
+    <string name="verse_genre_horror">Katakutan</string>
+    <string name="verse_genre_mahou_shoujo">Mahou Shoujo</string>
+    <string name="verse_genre_mecha">Mecha</string>
+    <string name="verse_genre_music">Musika</string>
+    <string name="verse_genre_mystery">Misteryo</string>
+    <string name="verse_genre_psychological">Sikolohikal</string>
+    <string name="verse_genre_romance">Romansa</string>
+    <string name="verse_genre_sci_fi">Science Fiction</string>
+    <string name="verse_genre_slice_of_life">Slice of Life</string>
+    <string name="verse_genre_sports">Isports</string>
+    <string name="verse_genre_supernatural">Supernatural</string>
+    <string name="verse_genre_thriller">Thriller</string>
+    <string name="verse_sources_hero_title">Kunin ang iyong mga source</string>
+    <string name="verse_download_all_subtitle_count">Nagdaragdag ng %1$d source mula sa %2$d store. Maaari mo ring piliin ang sa iyo sa ibaba.</string>
+    <string name="verse_sources_adding_stores">Idinaragdag ang mga store… %1$d/%2$d</string>
+    <string name="verse_store_tier_empty">Walang tumutugma rito sa setting ng content mo.</string>
+    <string name="verse_store_change_content_setting">Baguhin ang setting ng content</string>
+    <string name="verse_store_load_failed">Hindi ma-load ang store na ito.</string>
+    <string name="verse_store_loading">Niloload ang mga source…</string>
+    <string name="verse_store_set_up">I-set up</string>
+    <string name="verse_store_self_hosted_hint">Buksan ito mula sa Ang iyong mga pinagmulan sa itaas para ilagay ang address ng iyong server.</string>
+    <string name="verse_stores_self_hosted_title">Sarili mong server</string>
+    <string name="verse_stores_self_hosted_intro">Kumokonekta ang mga ito sa server na ikaw mismo ang nagpapatakbo. Hindi sila bahagi ng I-download lahat.</string>
+    <string name="verse_store_backup_copy">Backup na kopya</string>
+    <string name="verse_tier_safe">Ligtas</string>
+    <string name="verse_tier_mixed">Halo</string>
+    <string name="verse_tier_some_18plus">Ilan ay 18+</string>
+    <string name="verse_store_error_plain">Hindi maabot ang store na ito. Suriin ang koneksyon mo at subukan ulit.</string>
+    <string name="verse_store_error_detail">Detalye ng error: %1$s</string>
+    <string name="verse_sources_no_search_results">Walang source na tumutugma sa “%1$s”.</string>
+    <string name="verse_sources_clear_search">I-clear ang paghahanap</string>
+    <string name="verse_sources_untrusted_plain">%1$d ang naghihintay ng iyong OK</string>
+
+    
+    <string name="verse_work_clear_filters">I-clear ang mga filter</string>
+    <string name="verse_work_continue_reading_plain">Ipagpatuloy ang pagbabasa</string>
+    <string name="verse_work_continue_season">Ipagpatuloy · Season %1$s</string>
+    <string name="verse_work_filtered_empty_chapters">Itinatago ng iyong mga filter ang lahat ng kabanata.</string>
+    <string name="verse_work_filtered_empty_episodes">Itinatago ng iyong mga filter ang lahat ng episode.</string>
+    <string name="verse_work_filtered_empty_seasons">Itinatago ng iyong mga filter ang lahat ng season.</string>
+    <string name="verse_work_find_other_sources">Hanapin sa ibang pinagmulan</string>
+    <string name="verse_work_format_doujinshi">Doujinshi</string>
+    <string name="verse_work_format_light_novel">Magaan na nobela</string>
+    <string name="verse_work_format_manga">Manga</string>
+    <string name="verse_work_format_manhua">Manhua</string>
+    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_movie">Pelikula</string>
+    <string name="verse_work_format_music">Musika</string>
+    <string name="verse_work_format_novel">Nobela</string>
+    <string name="verse_work_format_ona">ONA</string>
+    <string name="verse_work_format_one_shot">Isang kuwento</string>
+    <string name="verse_work_format_ova">OVA</string>
+    <string name="verse_work_format_special">Espesyal</string>
+    <string name="verse_work_format_tv">TV</string>
+    <string name="verse_work_format_tv_short">Maikling TV</string>
+    <string name="verse_work_list_failed">Hindi naidagdag ito sa listahan. Subukan ulit.</string>
+    <string name="verse_work_list_visibility">Sino ang makakakita ng listahang ito?</string>
+    <string name="verse_work_migrate_plain">Ilipat sa ibang pinagmulan</string>
+    <string name="verse_work_missing_items">%1$d numero ang nawawala sa listahang ito.</string>
+    <string name="verse_work_open_anilist">Buksan sa AniList</string>
+    <string name="verse_work_open_season">Buksan ang Season %1$s</string>
+    <string name="verse_work_open_source_page">Buksan ang pahina ng pinagmulan</string>
+    <string name="verse_work_rating_failed">Hindi na-save ang iyong rating. Subukan ulit.</string>
+    <string name="verse_work_ratings_count">%1$d rating</string>
+    <string name="verse_work_reaction_count">%1$s · %2$d</string>
+    <string name="verse_work_remove_from_library">Alisin sa library</string>
+    <string name="verse_work_role_background">Background</string>
+    <string name="verse_work_role_main">Pangunahin</string>
+    <string name="verse_work_role_supporting">Suporta</string>
+    <string name="verse_work_select_hint">I-long press ang isang item para piliin ito.</string>
+    <string name="verse_work_showing_of">Ipinapakita ang %1$d sa %2$d</string>
+    <string name="verse_work_sort_alpha">Alpabetiko</string>
+    <string name="verse_work_sort_az">A hanggang Z</string>
+    <string name="verse_work_sort_date">Ayon sa petsa</string>
+    <string name="verse_work_sort_number">Ayon sa numero</string>
+    <string name="verse_work_sort_source">Ayos ng pinagmulan</string>
+    <string name="verse_work_sort_za">Z hanggang A</string>
+    <string name="verse_work_update_interval_plain">Interval ng pagsuri ng update</string>
+    <string name="verse_work_verse_average">Average ng Verse</string>
+    <string name="verse_work_view_cover">Tingnan ang pabalat</string>
+    <string name="verse_work_you_are_here">Nandito ka</string>
+    <string name="verse_library_action_move">Ilipat</string>
+    <string name="verse_library_action_read">Nabasa</string>
+    <string name="verse_library_action_unread">Hindi pa nabasa</string>
+    <string name="verse_library_continue">Magpatuloy</string>
+    <string name="verse_library_error_sentence">May nangyaring mali sa pag-load ng iyong library.</string>
+    <string name="verse_library_progress_short">%1$s/%2$s</string>
+    <string name="verse_library_remove_confirm_many">Alisin ang %1$s pamagat sa iyong library? Mananatili ang iyong kasaysayan ng pagbabasa.</string>
+    <string name="verse_library_remove_confirm_one">Alisin ang 1 pamagat sa iyong library? Mananatili ang iyong kasaysayan ng pagbabasa.</string>
+    <string name="verse_library_retry">Subukang muli</string>
+    <string name="verse_library_select_titles">Pumili ng mga pamagat</string>
+    <string name="verse_library_show_all">Ipakita lahat</string>
+    <string name="verse_library_type_empty_sentence">Wala pang pamagat ng ganitong uri.</string>
+    <string name="verse_profile_advanced_title">Advanced na mga setting</string>
+    <string name="verse_profile_back">Bumalik</string>
+    <string name="verse_profile_backup_storage">Backup at storage</string>
+    <string name="verse_profile_copy_debug">Kopyahin ang debug info</string>
+    <string name="verse_profile_creating_list">Ginagawa ang listahan…</string>
+    <string name="verse_profile_deleting_account">Tinatanggal ang account…</string>
+    <string name="verse_profile_downloads_subtitle">Naka-save na mga kabanata at episode</string>
+    <string name="verse_profile_follow_failed">Hindi ma-update ang pagsunod. Subukang muli.</string>
+    <string name="verse_profile_go_to_sign_in">Pumunta sa sign in</string>
+    <string name="verse_profile_list_empty_sentence">Walang laman ang listahang ito.</string>
+    <string name="verse_profile_list_error_sentence">May nangyaring mali sa pag-load ng listahang ito.</string>
+    <string name="verse_profile_load_error_sentence">May nangyaring mali sa pag-load ng mambabasang ito.</string>
+    <string name="verse_profile_not_synced_yet">Hindi pa naka-sync</string>
+    <string name="verse_profile_open_profile">Buksan ang profile</string>
+    <string name="verse_profile_open_reader">Magbukas ng mambabasa gamit ang username</string>
+    <string name="verse_profile_saving">Sine-save…</string>
+    <string name="verse_profile_sign_out_confirm">Mag-sign out sa Verse? Mananatili ang iyong library sa device na ito.</string>
+    <string name="verse_profile_signing_in">Nag-sa-sign in…</string>
+    <string name="verse_profile_unnamed_reader">Mambabasa ng Verse</string>
+    <string name="verse_profile_uploading_avatar">Ina-upload ang larawan…</string>
+
+    
+    <string name="verse_tier_lock_needed">Magtakda muna ng screen lock ng device para itaas ang antas ng nilalaman.</string>
+
+    
+    <string name="verse_home_hero_view">Tingnan</string>
+    <string name="verse_home_top_ten_trending">Top 10 na uso</string>
+    <string name="verse_home_search_hint">Maghanap ng mga kuwento</string>
+    <string name="verse_home_offline_note">Offline ka. Ipinapakita ang iyong library.</string>
+
+    
+    <string name="verse_discover_filters">Mga filter</string>
+    <string name="verse_discover_more_genres">Higit pang genre</string>
+    <string name="verse_discover_genres">Mga genre</string>
+    <string name="verse_discover_website">Website</string>
+    <string name="verse_discover_languages">Mga wika</string>
+    <string name="verse_discover_search_partial">Hindi maabot ang ilang source. Ipinapakita ang mga tumugon.</string>
+    <string name="verse_discover_search_partial_empty">Hindi maabot ang ilang source, at walang nakita ang iba para sa \"%1$s\".</string>
+
+    
+    <string name="verse_your_sources">Ang iyong mga pinagmulan</string>
+    <string name="verse_sources_see_stores">Tingnan ang mga tindahan sa ibaba</string>
+    <string name="verse_sources_setup_needed">Itinatago ng iyong setting ng nilalaman ang lahat ng pinagmulan. Baguhin ito para makakuha ng mga pinagmulan.</string>
+    <string name="verse_download_stopped">Huminto. %1$d pinagmulan ang na-install.</string>
+    <string name="verse_source_queued">Nasa pila</string>
+    <string name="verse_source_hidden_by_tier">Na-install — nakatago ng iyong setting ng nilalaman</string>
+    <string name="verse_language_no_match">Walang wikang tumutugma sa “%1$s”.</string>
+    <string name="verse_tour_sources_hint">Kinukuha ng button na ito ang iyong mga pinagmulan. Pagkatapos ng tour, i-tap ito — o pumili ng sarili mo sa ibaba.</string>
+    <string name="verse_store_search_hint">Maghanap ng mga extension</string>
+    <string name="verse_store_no_extension_match">Walang extension na tumutugma sa “%1$s”.</string>
+
+    
+    <string name="verse_theme_sentence">Piliin kung ano ang hitsura ng Verse. Agad itong nagbabago.</string>
+    <string name="verse_theme_system_subtitle">Sundin ang telepono</string>
+    <string name="verse_theme_light_subtitle">Maliwanag na background</string>
+    <string name="verse_theme_dark_subtitle">Madilim na navy na background</string>
+    <string name="verse_downloads_used">ginamit ng mga download</string>
+    <string name="verse_downloads_see_titles">Tingnan ang na-download na mga pamagat</string>
+    <string name="verse_downloads_wifi_only">Mag-download lang sa Wi-Fi</string>
+    <string name="verse_downloads_wifi_only_subtitle">Magtipid ng mobile data</string>
+    <string name="verse_downloads_location">Lokasyon ng mga download</string>
+    <string name="verse_downloads_delete_all">Burahin ang lahat ng download</string>
+    <string name="verse_downloads_delete_all_subtitle">Magbakante ng espasyo sa teleponong ito</string>
+    <string name="verse_downloads_delete_confirm">Buburahin ang lahat ng na-download na kabanata at episode. Mananatili ang iyong library.</string>
+    <string name="verse_downloads_deleted">Nabura na ang mga download</string>
+    <string name="verse_downloads_delete_failed">Hindi mabura ang mga download. Subukan ulit.</string>
+    <string name="verse_downloads_deleting">Binubura ang mga download…</string>
+    <string name="verse_copied">Nakopya</string>
+    <string name="verse_language_search_hint">Maghanap ng mga wika</string>
+    <string name="verse_language_clear_search">I-clear ang paghahanap</string>
+    <string name="verse_language_no_results">Walang wikang tumutugma sa iyong paghahanap.</string>
+    <string name="verse_library_filter">Filter</string>
+    <string name="verse_library_select">Piliin</string>
+    <string name="verse_library_selected_hidden">%1$s napili at itinago ng filter</string>
+    <string name="verse_library_undo">I-undo</string>
+    <string name="verse_library_action_failed">Hindi ito gumana. Subukan ulit.</string>
+    <string name="verse_library_category_gone">Hindi na available ang listahang iyon.</string>
+    <string name="verse_library_identifying">Tinutukoy…</string>
+    <string name="verse_library_identify_failed">Hindi matukoy ang ilang pamagat.</string>
+    <string name="verse_library_lists_title">Mga listahan</string>
+    <string name="verse_library_lists_showing">Ipinapakita ang %1$s sa %2$s listahan</string>
+    <string name="verse_library_list_hidden">Nakatago</string>
+    <string name="verse_library_list_show">Ipakita</string>
+    <string name="verse_library_new_list_hint">Pangalan ng bagong listahan</string>
+    <string name="verse_library_create_list">Lumikha</string>
+    <string name="verse_library_unread_count">%1$s hindi pa nababasa</string>
+    <string name="verse_list_add_titles">Magdagdag ng mga pamagat</string>
+    <string name="verse_list_add_failed">Hindi maidagdag ang pamagat na iyon. Subukan ulit.</string>
+    <string name="verse_list_not_found">Hindi na available ang listahang ito.</string>
+    <string name="verse_list_no_candidates">Lalabas dito ang mga pamagat na ise-save mo sa library.</string>
+    <string name="verse_list_already_added">Nasa listahang ito na</string>
+    <string name="verse_profile_last_synced">Huling na-sync: %1$s</string>
+    <string name="verse_username_label">Username</string>
+    <string name="verse_advanced_appearance_subtitle">Lahat ng color theme at display option</string>
+    <string name="verse_advanced_downloads_subtitle">Bilis, format at awtomatikong download</string>
+    <string name="verse_advanced_library_subtitle">Pag-uuri, kategorya at update</string>
+    <string name="verse_advanced_reader_subtitle">Mga pahina, direksyon at ginhawa sa pagbabasa</string>
+    <string name="verse_advanced_player_subtitle">Playback, subtitle at gesture</string>
+    <string name="verse_advanced_tracking_subtitle">Ikonekta ang mga tracking service</string>
+    <string name="verse_advanced_browse_subtitle">Pag-uugali ng mga source at extension</string>
+    <string name="verse_advanced_security_subtitle">I-lock ang app at protektahan ang access</string>
+    <string name="verse_advanced_advanced_subtitle">Mga teknikal na opsyon para sa mga eksperto</string>
+
+    
+    <string name="verse_work_airing_in">Ipapalabas sa %1$s</string>
+    <string name="verse_work_chapter_fallback">Kabanata</string>
+    <string name="verse_work_delete_chapters_count">Tanggalin ang %1$d kabanata?</string>
+    <string name="verse_work_delete_episodes_count">Tanggalin ang %1$d episode?</string>
+    <string name="verse_work_episode_fallback">Episode</string>
+    <string name="verse_work_filter_any">Anuman</string>
+    <string name="verse_work_filter_exclude">Ibukod</string>
+    <string name="verse_work_filter_include">Isama</string>
+    <string name="verse_work_no_extra_info">Walang karagdagang impormasyon para sa obrang ito.</string>
+    <string name="verse_work_ratings_unavailable">Hindi available ang mga rating para sa pamagat na ito.</string>
+    <string name="verse_work_scanlator_hidden">Nakatago</string>
+    <string name="verse_work_scanlator_hidden_chapters">Itinatago ng scanlator filter mo ang lahat ng kabanata.</string>
+    <string name="verse_work_scanlator_shown">Ipinapakita</string>
+    <string name="verse_work_selected_count">%1$d napili</string>
+    <string name="verse_work_show_badges">Ipakita ang mga badge</string>
+    <string name="verse_work_show_titles">Ipakita ang mga pamagat</string>
+    <string name="verse_work_tap_again_remove">I-tap muli ang iyong rating para alisin ito.</string>
+    <string name="verse_work_rating_anilist">AniList</string>
+    <string name="verse_work_rating_verse">Verse</string>
+
+    
+    <string name="verse_sources_hidden_by_tier_one">1 pinagmulan ang nakatago ng iyong setting ng nilalaman</string>
+    <string name="verse_sources_hidden_by_tier_count">%1$d pinagmulan ang nakatago ng iyong setting ng nilalaman</string>
+
+    
+    <string name="verse_work_scanlator_show_all">Ipakita lahat</string>
+    <string name="verse_work_scanlator_hide_all">Itago lahat</string>
+
+    
+    <string name="verse_genre_dementia">Dementia</string>
+    <string name="verse_genre_demons">Mga demonyo</string>
+    <string name="verse_genre_game">Laro</string>
+    <string name="verse_genre_harem">Harem</string>
+    <string name="verse_genre_historical">Makasaysayan</string>
+    <string name="verse_genre_isekai">Isekai</string>
+    <string name="verse_genre_josei">Josei</string>
+    <string name="verse_genre_magic">Mahika</string>
+    <string name="verse_genre_martial_arts">Martial Arts</string>
+    <string name="verse_genre_military">Militar</string>
+    <string name="verse_genre_parody">Parody</string>
+    <string name="verse_genre_police">Pulis</string>
+    <string name="verse_genre_samurai">Samurai</string>
+    <string name="verse_genre_school_life">Buhay paaralan</string>
+    <string name="verse_genre_seinen">Seinen</string>
+    <string name="verse_genre_shoujo">Shoujo</string>
+    <string name="verse_genre_shounen">Shounen</string>
+    <string name="verse_genre_space">Kalawakan</string>
+    <string name="verse_genre_super_power">Super Power</string>
+    <string name="verse_genre_vampire">Bampira</string>
+    <string name="verse_search_genre_by_name">Hinahanap ayon sa pangalan</string>
+    <string name="verse_search_genre_chip">Genre: %1$s</string>
+
+    
+    <string name="verse_backup_sentence">Mag-save ng kopya ng iyong library at mga setting, o magbalik ng isa.</string>
+    <string name="verse_backup_now">Mag-back up ngayon</string>
+    <string name="verse_backup_started">Nagsimula ang backup</string>
+    <string name="verse_backup_last">Huling backup: %1$s</string>
+    <string name="verse_backup_never">Wala pang backup sa teleponong ito.</string>
+    <string name="verse_advanced_data_subtitle">Iskedyul ng backup, cache at pag-export ng library</string>
+    <string name="verse_downloads_delete_partial">Hindi natanggal ang ilang download. Nasa telepono mo pa ang %1$s.</string>
+    <string name="verse_downloads_location_app_folder">Folder ng Verse app</string>
+    <string name="verse_library_identify_failed_soft">Hindi makilala — i-tap para subukang muli</string>
+    <string name="verse_profile_sign_in_unavailable">Hindi pa available ang pag-sign in sa build na ito. Gumagana ang lahat ng iba pa nang walang account.</string>
+    <string name="verse_theme_colors_on">Naka-on ang mga kulay ng Verse</string>
+    <string name="verse_theme_colors_off">Naka-on ang ibang mga kulay. Pumili ng Maliwanag, Madilim o System para gamitin ang mga kulay ng Verse.</string>
+    <string name="verse_list_candidates_loading">Nilo-load ang iyong mga titulo…</string>
+    <string name="verse_list_candidates_failed">Hindi ma-load ang iyong mga titulo.</string>
+
+    
+    <string name="verse_sources_all_off">Naka-off ang iyong mga source. Maaari mong i-on ulit ang mga ito sa Extensions.</string>
+    <string name="verse_sources_manage_extensions">Pamahalaan ang Extensions</string>
+
+    
+    <string name="verse_manual_match_action">Hanapin ang pamagat na ito</string>
+    <string name="verse_manual_match_explain">Hindi namin awtomatikong naitugma ang pamagat na ito. Piliin ang tama:</string>
+    <string name="verse_manual_match_none">Wala sa mga ito</string>
+    <string name="verse_manual_match_no_results">Wala kaming nakita para sa pamagat na ito.</string>
+    <string name="verse_manual_match_failed">Hindi ma-load ang mga tugma. Suriin ang iyong koneksyon at subukan ulit.</string>
+    <string name="verse_manual_match_searching">Naghahanap…</string>
+    <string name="verse_work_scanlators_title">Mga scanlator</string>
+
+    
+    <string name="verse_manual_match_search_hint">I-type ang pamagat sa Ingles o romaji</string>
+    <string name="verse_manual_match_search_action">Maghanap</string>
+
+    
+    <string name="verse_restore_sentence">Ibabalik nito ang iyong library, mga listahan at mga setting mula sa backup file na pinili mo. Ang narito ngayon sa teleponong ito ay papalitan ng laman ng file.</string>
+    <string name="verse_restore_chosen_file">File na pinili mo: %1$s</string>
+    <string name="verse_restore_unnamed_file">Backup na file</string>
+    <string name="verse_restore_checking">Sinusuri ang file na ito…</string>
+    <string name="verse_restore_working">Ibinabalik ang iyong backup… Maaaring tumagal ito. Maaari mong iwan ang screen na ito — ipapaalam sa iyo ng Verse kapag tapos na.</string>
+    <string name="verse_restore_done">Bumalik na ang library mo. Tugma ang mga setting sa file, maliban sa setting mo ng content, na hindi kailanman itinataas ng restore.</string>
+    <string name="verse_restore_failed">Hindi natapos ang pag-restore. Tingnan ang iyong library, pagkatapos ay subukan muli — o pumili ng ibang backup file.</string>
+    <string name="verse_restore_invalid_file">Hindi mabasa ang file na ito bilang Verse backup. Pumili ng backup file na ginawa ng Verse at subukan muli.</string>
+    <string name="verse_restore_missing_note">Ang ilang bagay sa backup na ito ay nangangailangan ng mga source o account na hindi pa handa sa teleponong ito. Maaari ka pa ring mag-restore; maaaring hindi mabuksan ang mga bahaging iyon hangga\'t hindi mo idinadagdag ang mga ito.</string>
+    <string name="verse_restore_pick_other">Pumili ng ibang file</string>
+    <string name="verse_downloads_location_loading">Sinusuri…</string>
+    <string name="verse_library_list_will_show">Ipapakita kapag na-tap mo ang Done</string>
+    <string name="verse_library_list_keep_hidden">Panatilihing nakatago</string>
+    <string name="verse_library_removed_count">Inalis ang %1$d pamagat mula sa iyong library</string>
+
+    
+    <string name="verse_genre_yaoi">Yaoi</string>
+    <string name="verse_genre_yuri">Yuri</string>
+    <string name="verse_genre_shounen_ai">Shounen Ai</string>
+    <string name="verse_genre_shoujo_ai">Shoujo Ai</string>
+    <string name="verse_search_clear_genre">I-clear ang genre</string>
+    <string name="verse_discover_sources_tier_hidden">Itinatago ng setting mo ng nilalaman ang iyong mga source. Baguhin ito para makita sila rito.</string>
+    <string name="verse_discover_change_content_setting">Baguhin ang setting ng nilalaman</string>
+    <string name="verse_discover_sources_language_hidden">Itinatago ng setting mo ng wika ang iyong mga source. I-on ang isang wika sa Mga Source para makita sila rito.</string>
+
+    
+    <string name="verse_restore_waiting">May ibang restore na tinatapos muna. Magsisimula ang iyo nang kusa. Maaari mong iwan ang screen na ito — sisimulan ito ng Verse para sa iyo.</string>
+    <string name="verse_restore_background">Nagpapanumbalik pa rin sa background. Maaari kang umalis — mag-a-update ang iyong library kapag natapos ito.</string>
+    <string name="verse_library_selected_list_a11y">Napili ang listahang %1$s. I-tap para ipakita ang iyong pangunahing listahan.</string>
+    <string name="verse_library_titles_in_list">%1$s pamagat sa listahang ito</string>
+    <string name="verse_library_titles_in_list_one">1 pamagat sa listahang ito</string>
+    <string name="verse_library_titles_all_lists">%1$s pamagat sa lahat ng listahan</string>
+    <string name="verse_library_titles_all_lists_one">1 pamagat sa lahat ng listahan</string>
+
+    
+    <string name="verse_home_badge_unread">Hindi pa nababasang mga kabanata at episode sa mga source na nakikita mo: %1$d</string>
+
+    
+    <string name="verse_manual_match_confirming">Sine-save…</string>
+    <string name="verse_manual_match_confirm_failed">Hindi na-save ang tugmang ito. Suriin ang iyong koneksyon at subukan muli.</string>
+
+    
+    <string name="verse_download_nothing_new">Walang bagong ida-download.</string>
+    <string name="verse_sources_extensions_off">Naka-off ang iyong mga naka-install na source. I-on muli ang mga ito sa Extensions.</string>
+    <string name="verse_sources_only_local">Ang iyong mga lokal na file pa lang sa ngayon.</string>
+
+    
+    <string name="verse_catalogue_tier_hidden">Itinatago ng setting ng content mo ang source na ito. Baguhin ito para makita ang mga pamagat nito dito.</string>
+    <string name="verse_discover_trending_tier_hidden">Itinatago ng setting ng content mo ang mga trending na pamagat. Baguhin ito para makita sila dito.</string>
+
+    <!-- Verse -->
+    <string name="verse_download_done_skipped">Tapos na. %1$d source ang na-install. %2$d nilaktawan dahil sa iyong setting ng nilalaman.</string>
+    <string name="verse_download_done_skipped_failures">%2$d nilaktawan dahil sa iyong setting ng nilalaman. %1$d ang na-install, %3$d ang hindi na-install. Subukan muli sa ibaba.</string>
+    <string name="verse_download_stopped_skipped">Huminto. %1$d pinagmulan ang na-install. %2$d nilaktawan dahil sa iyong setting ng nilalaman.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_trending_no_genre">Walang trending na %1$s na mga pamagat ngayon.</string>
+    <string name="verse_search_locals_only_tier_hidden">Ang iyong mga lokal na file lang ang maaaring hanapin ngayon. Ang iba mong pinagmulan ay nakatago ng iyong setting ng nilalaman.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_tier_hidden">Itinatago ng setting ng content mo ang pamagat na ito. Baguhin ito para makakita ng higit pa tungkol dito rito.</string>
+
+    <!-- Verse -->
+    <string name="verse_restore_cancelled">Kinansela ang restore bago ito matapos.</string>
+    <string name="verse_restore_foreign_running">May restore nang tumatakbo. Kapag natapos ito, maaari mong i-restore ang file na ito.</string>
+    <string name="verse_library_tier_hidden_count">%1$d pamagat ang nakatago ng iyong setting ng nilalaman</string>
+    <string name="verse_library_tier_hidden_one">1 pamagat ang nakatago ng iyong setting ng nilalaman</string>
+    <string name="verse_library_list_hidden_search">Walang match sa listahang ito. Nasa iba mong listahan ang mga match mo.</string>
+    <string name="verse_library_list_hidden_filter">Itinatago ng iyong filter ng uri ang listahang ito.</string>
+    <string name="verse_library_search_type_hidden">Itinatago ng iyong filter ng uri ang mga match mo.</string>
+    <string name="verse_library_see_your_titles">Tingnan ang iyong mga pamagat</string>
+    <string name="verse_tier_auth_failed">Hindi iyon natuloy. Hindi nagbago ang iyong setting ng nilalaman.</string>
+    <string name="verse_profile_avatar_too_large">Masyadong malaki ang larawang iyan. Pumili ng mas maliit.</string>
+
+    <!-- Verse -->
+    <string name="verse_sources_more_options_for">Higit pang mga opsyon para sa %1$s</string>
+
+    <!-- Verse -->
+    <string name="verse_library_search_hidden_lists">Walang tugma sa iyong ipinapakitang mga listahan. Ang mga tugma mo ay nasa iyong nakatagong mga listahan.</string>
+    <string name="verse_library_type_hidden_lists">Walang mga pamagat ng ganitong uri sa iyong ipinapakitang mga listahan. Ang sa iyo ay nasa iyong nakatagong mga listahan.</string>
+    <string name="verse_library_titles_hidden_lists">Ang mga pamagat mo ay nasa iyong nakatagong mga listahan.</string>
+
+    <!-- Verse -->
+    <string name="verse_work_hidden_title">Nakatagong pamagat</string>
+    <string name="verse_list_add_check_failed">Hindi masuri ang pamagat na ito ngayon. Subukan muli sa ilang sandali.</string>
+    <string name="verse_downloads_delete_still_working">Binubura pa rin ang mga download. Maaaring magtagal ito.</string>
+    <string name="verse_downloads_deleting_hide">Itago</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_search_no_match_no_sources">Walang resulta para sa \"%1$s\" sa iyong mga lokal na file. Magdagdag ng mga source para makapaghanap pa.</string>
+    <string name="verse_work_tier_unchecked">Hindi pa nasusuri ang pamagat na ito, kaya nananatili itong nakatago sa ngayon. Subukan muli, o baguhin ang iyong setting ng nilalaman upang makita ito.</string>
+    <string name="verse_list_add_hidden_by_tier">Nakatago ang pamagat na iyon ng iyong setting ng nilalaman, kaya hindi ito naidagdag.</string>
+    <string name="verse_download_run_error">May nangyaring mali, kaya maagang huminto ang pag-download. %1$d source ang na-install. Subukan ulit sa ibaba.</string>
+
+    <!-- Verse -->
+    <string name="verse_search_locals_only_sources_off">Ang iyong mga lokal na file lang ang maaaring hanapin ngayon. Naka-off ang iyong mga source.</string>
+    <string name="verse_search_locals_only_language_hidden">Ang iyong mga lokal na file lang ang maaaring hanapin ngayon. Itinatago ng setting mo ng wika ang iyong mga source.</string>
+    <string name="verse_work_tier_checking">Sinusuri ang pamagat na ito…</string>
+    <string name="verse_work_tier_unchecked_no_match">Hindi pa nasusuri ang pamagat na ito, kaya nananatili itong nakatago sa ngayon. Hanapin ang tamang pamagat upang masuri ito, o baguhin ang iyong setting ng nilalaman upang makita ito.</string>
+    <string name="verse_profile_list_more_title_one">1 pang pamagat</string>
+    <string name="verse_profile_list_more_titles">%1$d pang pamagat</string>
+    <string name="verse_language_results_count">Mga wika: %1$d</string>
+
+    <!-- Verse -->
+    <string name="verse_work_rating_mal">MyAnimeList</string>
+    <string name="verse_restore_done_tier_note">Hindi na-restore ang setting mo ng content, kaya mananatili ito gaya ng dati. Bumalik na ang lahat ng iba pa.</string>
+
+    <!-- Verse -->
+    <string name="verse_profile_list_checking_one">Sinusuri ang 1 pamagat…</string>
+    <string name="verse_profile_list_checking_count">Sinusuri ang %1$d pamagat…</string>
+
+    <!-- Verse -->
+    <string name="verse_work_ratings_load_failed">Hindi ma-load ang mga rating. Suriin ang iyong koneksyon at subukang muli.</string>
+
+    <!-- Verse -->
+    <string name="verse_discover_found_in_explore">Natagpuan sa %1$s — buksan ito mula sa mga resulta sa ibaba</string>
 </resources>
