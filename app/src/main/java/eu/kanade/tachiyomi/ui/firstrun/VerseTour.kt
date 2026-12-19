@@ -560,8 +560,11 @@ fun VerseTourOverlay(
                         }
                         TourButtons(
                             isLastStep = isLastStep,
-                            textWidth = maxWidth - MaterialTheme.padding.medium * 2 -
-                                MaterialTheme.padding.large * 2,
+                            textWidth = maxWidth -
+                                MaterialTheme.padding.medium *
+                                2 -
+                                MaterialTheme.padding.large *
+                                2,
                             onSkip = { skip() },
                             onNext = { next() },
                             onStartReading = { startReading() },
@@ -711,15 +714,16 @@ private fun tourButtonsPlan(
     val cappedPx = textPx - gapPx - neutralPx
     val minPrimaryPx = with(density) { 96.dp.roundToPx() }
     val paddingPx = with(density) { 48.dp.roundToPx() }
-    val cappedFits = cappedPx >= minPrimaryPx && tourTextFits(
-        measurer = measurer,
-        density = density,
-        layoutDirection = layoutDirection,
-        text = primaryText,
-        style = labelStyle,
-        maxWidthPx = cappedPx - paddingPx,
-        maxLines = 3,
-    )
+    val cappedFits = cappedPx >= minPrimaryPx &&
+        tourTextFits(
+            measurer = measurer,
+            density = density,
+            layoutDirection = layoutDirection,
+            text = primaryText,
+            style = labelStyle,
+            maxWidthPx = cappedPx - paddingPx,
+            maxLines = 3,
+        )
     return if (cappedFits) {
         TourButtonsPlan(
             stacked = false,
@@ -757,13 +761,14 @@ private fun tourTextFits(
     if (layout.lineCount > maxLines) return false
     return text.split(TOUR_SEGMENT_REGEX).all { segment ->
         val word = segment.trimEnd()
-        word.isEmpty() || measurer.measure(
-            text = AnnotatedString(word),
-            style = style,
-            softWrap = false,
-            layoutDirection = layoutDirection,
-            density = density,
-        ).size.width <= maxWidthPx
+        word.isEmpty() ||
+            measurer.measure(
+                text = AnnotatedString(word),
+                style = style,
+                softWrap = false,
+                layoutDirection = layoutDirection,
+                density = density,
+            ).size.width <= maxWidthPx
     }
 }
 

@@ -84,6 +84,7 @@ class MangaHistoryScreenModel(
 
     /** Manga ids exact metadata marks 18+; guarded by [adultLock]. */
     private val adultMangaIds = mutableSetOf<Long>()
+
     /**
      * Terminally attempted identities by entry id, fingerprinted
      * by the full identity (AniList id, title, source, url and
@@ -146,6 +147,7 @@ class MangaHistoryScreenModel(
      * disagrees with the cached entry.
      */
     private val knownManga = mutableMapOf<Long, Manga>()
+
     /** The one running resolve pass; guarded by [adultLock]. */
     @Volatile
     private var resolveJob: Job? = null
@@ -365,7 +367,8 @@ class MangaHistoryScreenModel(
                 // set and expedites the pass instead of
                 // waiting out its tail.
                 val runningFingerprint = runningFingerprints[mangaId]
-                if (runningFingerprint != null && runningFingerprint != fingerprint &&
+                if (runningFingerprint != null &&
+                    runningFingerprint != fingerprint &&
                     attempted != fingerprint
                 ) {
                     priorityIds += mangaId
@@ -425,13 +428,15 @@ class MangaHistoryScreenModel(
                     // persisted verdict.
                     val currentPersistedAdult =
                         if (currentFingerprint == fingerprint && persistedAdult) {
-                            !(attemptedAdultFingerprints[mangaId] == fingerprint &&
-                                !workMetadataService.persistedAdultVerdict(
-                                    isAnime = false,
-                                    entrySourceId = manga.source,
-                                    entryUrl = manga.url,
-                                    identityFingerprint = fingerprint,
-                                ))
+                            !(
+                                attemptedAdultFingerprints[mangaId] == fingerprint &&
+                                    !workMetadataService.persistedAdultVerdict(
+                                        isAnime = false,
+                                        entrySourceId = manga.source,
+                                        entryUrl = manga.url,
+                                        identityFingerprint = fingerprint,
+                                    )
+                                )
                         } else {
                             workMetadataService.persistedAdultVerdict(
                                 isAnime = false,
@@ -533,7 +538,8 @@ class MangaHistoryScreenModel(
         fallbackFingerprint: String,
     ): Nothing {
         val knownFingerprint = knownRow?.let { mangaFingerprint(it) }
-        val persistedNow = knownRow != null && knownFingerprint != null &&
+        val persistedNow = knownRow != null &&
+            knownFingerprint != null &&
             workMetadataService.persistedAdultVerdict(
                 isAnime = false,
                 entrySourceId = knownRow.source,
@@ -775,8 +781,11 @@ class MangaHistoryScreenModel(
                             }
                             var restoreChanged = false
                             synchronized(adultLock) {
-                                if ((retainedBefore || persistedBefore ||
-                                        adultAfterSettlement == true) &&
+                                if ((
+                                        retainedBefore ||
+                                            persistedBefore ||
+                                            adultAfterSettlement == true
+                                        ) &&
                                     adultMangaIds.add(mangaId)
                                 ) {
                                     restoreChanged = true
@@ -835,8 +844,11 @@ class MangaHistoryScreenModel(
                             // and expedites.
                             driftedAtMutation = true
                             driftedKnownRow = knownManga[mangaId]
-                            if ((retainedBefore || persistedBefore ||
-                                    adultAfterSettlement == true) &&
+                            if ((
+                                    retainedBefore ||
+                                        persistedBefore ||
+                                        adultAfterSettlement == true
+                                    ) &&
                                 adultMangaIds.add(mangaId)
                             ) {
                                 landingChanged = true

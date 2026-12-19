@@ -663,7 +663,8 @@ private data class TrackDateRemoverScreen(
                 ) {
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = navigator::pop) {
+                        onClick = navigator::pop,
+                    ) {
                         Text(text = stringResource(MR.strings.action_cancel))
                     }
                     FilledTonalButton(
@@ -869,7 +870,8 @@ private data class TrackerAnimeRemoveScreen(
                 ) {
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = navigator::pop) {
+                        onClick = navigator::pop,
+                    ) {
                         Text(text = stringResource(MR.strings.action_cancel))
                     }
                     FilledTonalButton(

@@ -469,16 +469,18 @@ object HomeScreen : Screen() {
                         layoutDirection = layoutDirection,
                         density = density,
                     )
-                    layout.lineCount <= 2 && label.split(NAV_SEGMENT_REGEX).all { segment ->
-                        val word = segment.trimEnd()
-                        word.isEmpty() || measurer.measure(
-                            text = AnnotatedString(word),
-                            style = style,
-                            softWrap = false,
-                            layoutDirection = layoutDirection,
-                            density = density,
-                        ).size.width <= availPx
-                    }
+                    layout.lineCount <= 2 &&
+                        label.split(NAV_SEGMENT_REGEX).all { segment ->
+                            val word = segment.trimEnd()
+                            word.isEmpty() ||
+                                measurer.measure(
+                                    text = AnnotatedString(word),
+                                    style = style,
+                                    softWrap = false,
+                                    layoutDirection = layoutDirection,
+                                    density = density,
+                                ).size.width <= availPx
+                        }
                 }
             }
             // The floor is an effective 10sp on screen: the
@@ -858,9 +860,13 @@ object HomeScreen : Screen() {
                                             .filter { item ->
                                                 synchronized(badgeLock) {
                                                     item.key !in attemptedAdultFingerprints &&
-                                                        (forceRetry ||
-                                                            (adultFailureCooldownUntilMs[item.fingerprint]
-                                                                ?: 0L) <= nowMs)
+                                                        (
+                                                            forceRetry ||
+                                                                (
+                                                                    adultFailureCooldownUntilMs[item.fingerprint]
+                                                                        ?: 0L
+                                                                    ) <= nowMs
+                                                            )
                                                 }
                                             }
                                             .sortedWith(
