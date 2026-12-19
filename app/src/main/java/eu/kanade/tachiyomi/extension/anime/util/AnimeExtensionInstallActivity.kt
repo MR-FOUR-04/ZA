@@ -23,8 +23,42 @@ class AnimeExtensionInstallActivity : Activity() {
     private var ignoreResult = false
     private var hasIgnoredResult = false
 
+    // Whether the system install prompt was already
+    // launched for this entry. Persisted across recreation
+    // (rotation, process death while the prompt shows):
+    // a recreated activity must wait for the prompt's
+    // result, never launch a second prompt or re-judge the
+    // tier gate against an install already in flight.
+    private var launchedPrompt = false
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_LAUNCHED_PROMPT, launchedPrompt)
+        outState.putBoolean(KEY_HAS_IGNORED_RESULT, hasIgnoredResult)
+        outState.putBoolean(KEY_IGNORE_RESULT, ignoreResult)
+        // nanoTime is boot-monotonic, so the deadline
+        // survives process death within the same boot.
+        outState.putLong(KEY_IGNORE_UNTIL_NANOS, ignoreUntil)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        if (savedInstanceState != null) {
+            launchedPrompt = savedInstanceState.getBoolean(KEY_LAUNCHED_PROMPT, false)
+            hasIgnoredResult = savedInstanceState.getBoolean(KEY_HAS_IGNORED_RESULT, false)
+            ignoreResult = savedInstanceState.getBoolean(KEY_IGNORE_RESULT, false)
+            ignoreUntil = savedInstanceState.getLong(KEY_IGNORE_UNTIL_NANOS, 0L)
+            if (launchedPrompt) {
+                // Recreated while the prompt is (or was) on
+                // screen: the system delivers its result to
+                // onActivityResult. Launching again would
+                // stack a duplicate prompt, and re-running
+                // the tier gate could settle this entry Idle
+                // while its install is still in flight.
+                return
+            }
+        }
 
         // Tier gate before the system install prompt is
         // launched: once the prompt is on screen it cannot be
@@ -74,6 +108,11 @@ class AnimeExtensionInstallActivity : Activity() {
             ignoreUntil = System.nanoTime() + 1.seconds.inWholeNanoseconds
         }
 
+        // Marked before the launch: the save that follows
+        // (this activity stopping behind the prompt)
+        // persists it, so a recreation from here on waits
+        // for the result instead of re-firing.
+        launchedPrompt = true
         try {
             startActivityForResult(installIntent, INSTALL_REQUEST_CODE)
         } catch (error: Exception) {
@@ -126,3 +165,7 @@ class AnimeExtensionInstallActivity : Activity() {
 }
 
 private const val INSTALL_REQUEST_CODE = 500
+private const val KEY_LAUNCHED_PROMPT = "launched_prompt"
+private const val KEY_HAS_IGNORED_RESULT = "has_ignored_result"
+private const val KEY_IGNORE_RESULT = "ignore_result"
+private const val KEY_IGNORE_UNTIL_NANOS = "ignore_until_nanos"

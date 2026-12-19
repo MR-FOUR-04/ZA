@@ -11,7 +11,7 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentSanitizer
 import eu.kanade.tachiyomi.extension.InstallStep
-import eu.kanade.tachiyomi.util.lang.use
+import eu.kanade.tachiyomi.extension.LivePackageInstallerSessions
 import eu.kanade.tachiyomi.util.system.getParcelableExtraCompat
 import eu.kanade.tachiyomi.util.system.getUriSize
 import kotlinx.coroutines.CoroutineScope
@@ -60,23 +60,34 @@ class PackageInstallerInstallerAnime(private val service: Service) : InstallerAn
             val entry = session.first
             when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
                 PackageInstaller.STATUS_PENDING_USER_ACTION -> {
-                    val userAction = intent.getParcelableExtraCompat<Intent>(Intent.EXTRA_INTENT)
-                        ?.run {
-                            // Doesn't actually needed as the receiver is actually not exported
-                            // But the warnings can't be suppressed without this
-                            IntentSanitizer.Builder()
-                                .allowAction(this.action!!)
-                                .allowExtra(PackageInstaller.EXTRA_SESSION_ID) { id -> id == session.second }
-                                .allowAnyComponent()
-                                .allowPackage {
-                                    // There is no way to check the actual installer name so allow all.
-                                    true
-                                }
-                                .build()
-                                .sanitizeByFiltering(this)
-                        }
+                    // Guarded end to end: a null action, a sanitizer
+                    // failure, or a missing installer activity settles
+                    // the entry Error instead of crashing onReceive.
+                    val userAction = try {
+                        intent.getParcelableExtraCompat<Intent>(Intent.EXTRA_INTENT)
+                            ?.let { rawAction ->
+                                val action = rawAction.action ?: return@let null
+                                // Doesn't actually needed as the receiver is actually not exported
+                                // But the warnings can't be suppressed without this
+                                IntentSanitizer.Builder()
+                                    .allowAction(action)
+                                    .allowExtra(PackageInstaller.EXTRA_SESSION_ID) { id -> id == session.second }
+                                    .allowAnyComponent()
+                                    .allowPackage {
+                                        // There is no way to check the actual installer name so allow all.
+                                        true
+                                    }
+                                    .build()
+                                    .sanitizeByFiltering(rawAction)
+                            }
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Failed to prepare install prompt for $intent" }
+                        null
+                    }
                     if (userAction == null) {
                         logcat(LogPriority.ERROR) { "Fatal error for $intent" }
+                        abandonSessionQuietly(session.second)
+                        activeSession.compareAndSet(session, null)
                         continueQueue(InstallStep.Error, entry)
                         return
                     }
@@ -102,10 +113,19 @@ class PackageInstallerInstallerAnime(private val service: Service) : InstallerAn
                         return
                     }
                     userAction.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    service.startActivity(userAction)
+                    try {
+                        service.startActivity(userAction)
+                    } catch (e: Exception) {
+                        logcat(LogPriority.ERROR, e) { "Failed to launch install prompt" }
+                        abandonSessionQuietly(session.second)
+                        activeSession.compareAndSet(session, null)
+                        continueQueue(InstallStep.Error, entry)
+                        return
+                    }
                 }
                 PackageInstaller.STATUS_FAILURE_ABORTED -> {
                     activeSession.compareAndSet(session, null)
+                    LivePackageInstallerSessions.unregister(session.second)
                     continueQueue(InstallStep.Idle, entry)
                 }
                 PackageInstaller.STATUS_SUCCESS -> {
@@ -113,10 +133,12 @@ class PackageInstallerInstallerAnime(private val service: Service) : InstallerAn
                     // recalled, which is the one window the
                     // tier observer cannot close.
                     activeSession.compareAndSet(session, null)
+                    LivePackageInstallerSessions.unregister(session.second)
                     continueQueue(InstallStep.Installed, entry)
                 }
                 else -> {
                     activeSession.compareAndSet(session, null)
+                    LivePackageInstallerSessions.unregister(session.second)
                     continueQueue(InstallStep.Error, entry)
                 }
             }
@@ -171,113 +193,166 @@ class PackageInstallerInstallerAnime(private val service: Service) : InstallerAn
             continueQueue(InstallStep.Idle, entry)
             return
         }
-        var tierAborted = false
-        var abandonedInactive = false
-        // This entry's own session pair, captured once and
-        // used for every read, abandon, and clear below: the
-        // shared slot may already hold the next entry's
-        // session by the time a late path here runs.
-        var entrySession: Pair<Entry, Int>? = null
-        try {
-            val installParams = PackageInstaller.SessionParams(
-                PackageInstaller.SessionParams.MODE_FULL_INSTALL,
-            )
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                installParams.setRequireUserAction(
-                    PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED,
+        // One retry for a vanished session (see the
+        // catch below): the attempt counter bounds the
+        // loop, every other path returns.
+        var attempt = 0
+        while (true) {
+            attempt++
+            var tierAborted = false
+            var abandonedInactive = false
+            // This entry's own session pair, captured once and
+            // used for every read, abandon, and clear below: the
+            // shared slot may already hold the next entry's
+            // session by the time a late path here runs.
+            var entrySession: Pair<Entry, Int>? = null
+            try {
+                val installParams = PackageInstaller.SessionParams(
+                    PackageInstaller.SessionParams.MODE_FULL_INSTALL,
                 )
-            }
-            // Re-check immediately before the session is
-            // created: a cancel that settled this entry
-            // since the entry check must not leave a live
-            // session behind it.
-            if (getActiveEntry() != entry) {
-                return
-            }
-            entrySession = entry to packageInstaller.createSession(installParams)
-            val ownSession = entrySession
-            activeSession.set(ownSession)
-            val fileSize = service.getUriSize(entry.uri) ?: throw IllegalStateException()
-            installParams.setSize(fileSize)
-
-            // Before the session write: a cancel that
-            // settled this entry since the session was
-            // created abandons it here, uncommitted and
-            // without re-settling.
-            if (getActiveEntry() != entry) {
-                abandonSessionQuietly(ownSession.second)
-                activeSession.compareAndSet(ownSession, null)
-                return
-            }
-            // Tier gate before the session write: a lowering
-            // since the check above aborts before the APK is
-            // copied into the session.
-            if (!tierPermitted(entry)) {
-                abandonSessionQuietly(ownSession.second)
-                activeSession.compareAndSet(ownSession, null)
-                continueQueue(InstallStep.Idle, entry)
-                return
-            }
-            val inputStream = service.contentResolver.openInputStream(entry.uri) ?: throw IllegalStateException()
-            val session = packageInstaller.openSession(ownSession.second)
-            val outputStream = session.openWrite(entry.downloadId.toString(), 0, fileSize)
-            session.use {
-                arrayOf(inputStream, outputStream).use {
-                    inputStream.copyTo(outputStream)
-                    session.fsync(outputStream)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    installParams.setRequireUserAction(
+                        PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED,
+                    )
                 }
-
-                // Immediately before the commit — the step
-                // that actually lands the package — the entry
-                // must still be the active one: a cancel that
-                // settled it during the copy abandons the
-                // session below, uncommitted.
+                // Re-check immediately before the session is
+                // created: a cancel that settled this entry
+                // since the entry check must not leave a live
+                // session behind it.
                 if (getActiveEntry() != entry) {
-                    abandonedInactive = true
-                } else if (!tierPermitted(entry)) {
-                    // Tier gate immediately before the commit.
-                    // A lowering during the copy aborts here:
-                    // the session is abandoned below,
-                    // uncommitted, so nothing lands and the
-                    // bulk run counts the package skipped by
-                    // the setting.
-                    tierAborted = true
-                } else {
-                    val intentSender = PendingIntent.getBroadcast(
-                        service,
-                        ownSession.second,
-                        Intent(INSTALL_ACTION).setPackage(service.packageName),
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0,
-                    ).intentSender
-                    session.commit(intentSender)
+                    return
                 }
-            }
-            if (abandonedInactive) {
-                // Already settled by the cancel: abandon
-                // the session and emit nothing again.
-                abandonSessionQuietly(ownSession.second)
-                activeSession.compareAndSet(ownSession, null)
+                entrySession = entry to packageInstaller.createSession(installParams)
+                val ownSession = entrySession
+                // Registered before the slot publishes it, so a
+                // service-start orphan sweep on either side can
+                // never mistake this live session for an orphan.
+                LivePackageInstallerSessions.register(ownSession.second)
+                activeSession.set(ownSession)
+                val fileSize = service.getUriSize(entry.uri) ?: throw IllegalStateException()
+                installParams.setSize(fileSize)
+
+                // Before the session write: a cancel that
+                // settled this entry since the session was
+                // created abandons it here, uncommitted and
+                // without re-settling.
+                if (getActiveEntry() != entry) {
+                    abandonSessionQuietly(ownSession.second)
+                    activeSession.compareAndSet(ownSession, null)
+                    return
+                }
+                // Tier gate before the session write: a lowering
+                // since the check above aborts before the APK is
+                // copied into the session.
+                if (!tierPermitted(entry)) {
+                    abandonSessionQuietly(ownSession.second)
+                    activeSession.compareAndSet(ownSession, null)
+                    continueQueue(InstallStep.Idle, entry)
+                    return
+                }
+                val session = packageInstaller.openSession(ownSession.second)
+                session.use {
+                    val inputStream = service.contentResolver.openInputStream(entry.uri)
+                        ?: throw IllegalStateException()
+                    inputStream.use { input ->
+                        val outputStream = session.openWrite(entry.downloadId.toString(), 0, fileSize)
+                        outputStream.use { output ->
+                            input.copyTo(output)
+                            session.fsync(output)
+                        }
+                    }
+
+                    // Immediately before the commit — the step
+                    // that actually lands the package — the entry
+                    // must still be the active one: a cancel that
+                    // settled it during the copy abandons the
+                    // session below, uncommitted.
+                    if (getActiveEntry() != entry) {
+                        abandonedInactive = true
+                    } else if (!tierPermitted(entry)) {
+                        // Tier gate immediately before the commit.
+                        // A lowering during the copy aborts here:
+                        // the session is abandoned below,
+                        // uncommitted, so nothing lands and the
+                        // bulk run counts the package skipped by
+                        // the setting.
+                        tierAborted = true
+                    } else {
+                        val intentSender = PendingIntent.getBroadcast(
+                            service,
+                            ownSession.second,
+                            Intent(INSTALL_ACTION).setPackage(service.packageName),
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0,
+                        ).intentSender
+                        session.commit(intentSender)
+                    }
+                }
+                if (abandonedInactive) {
+                    // Already settled by the cancel: abandon
+                    // the session and emit nothing again.
+                    abandonSessionQuietly(ownSession.second)
+                    activeSession.compareAndSet(ownSession, null)
+                    return
+                }
+                if (tierAborted) {
+                    abandonSessionQuietly(ownSession.second)
+                    activeSession.compareAndSet(ownSession, null)
+                    continueQueue(InstallStep.Idle, entry)
+                }
+                // Committed (or tier-aborted above): the
+                // result broadcast settles a committed
+                // entry; nothing retries past this point.
+                return
+            } catch (e: Exception) {
+                // A session that vanished under us — swept
+                // as an orphan in the create-to-register
+                // window before this attempt could claim
+                // it — fails open/write/commit with the
+                // session gone. That is not this entry's
+                // failure: while the entry is still active
+                // and tier-permitted, recreate the session,
+                // re-register it, and redo the copy once.
+                // Any other failure (session still there,
+                // entry settled, tier lowered) settles as
+                // before, and the retry never repeats.
+                val vanishedSession = entrySession?.takeIf { ownSession ->
+                    try {
+                        packageInstaller.getSessionInfo(ownSession.second) == null
+                    } catch (_: Exception) {
+                        false
+                    }
+                }
+                if (attempt == 1 &&
+                    vanishedSession != null &&
+                    getActiveEntry() == entry &&
+                    tierPermitted(entry)
+                ) {
+                    logcat(LogPriority.WARN, e) {
+                        "Session ${vanishedSession.second} vanished for ${entry.downloadId}; recreating once"
+                    }
+                    // The session is already gone: unregister
+                    // it (no abandon to attempt) and detach
+                    // its pair before the next attempt
+                    // publishes the recreated session.
+                    LivePackageInstallerSessions.unregister(vanishedSession.second)
+                    activeSession.compareAndSet(vanishedSession, null)
+                    continue
+                }
+                logcat(LogPriority.ERROR, e) { "Failed to install extension ${entry.downloadId} ${entry.uri}" }
+                entrySession?.let { ownSession ->
+                    abandonSessionQuietly(ownSession.second)
+                    activeSession.compareAndSet(ownSession, null)
+                }
+                // The tier observer may have abandoned this
+                // session mid-copy, which surfaces here as a
+                // failed commit: that is a tier abort (Idle),
+                // not an install failure.
+                continueQueue(
+                    if (tierPermitted(entry)) InstallStep.Error else InstallStep.Idle,
+                    entry,
+                )
                 return
             }
-            if (tierAborted) {
-                abandonSessionQuietly(ownSession.second)
-                activeSession.compareAndSet(ownSession, null)
-                continueQueue(InstallStep.Idle, entry)
-            }
-        } catch (e: Exception) {
-            logcat(LogPriority.ERROR, e) { "Failed to install extension ${entry.downloadId} ${entry.uri}" }
-            entrySession?.let { ownSession ->
-                abandonSessionQuietly(ownSession.second)
-                activeSession.compareAndSet(ownSession, null)
-            }
-            // The tier observer may have abandoned this
-            // session mid-copy, which surfaces here as a
-            // failed commit: that is a tier abort (Idle),
-            // not an install failure.
-            continueQueue(
-                if (tierPermitted(entry)) InstallStep.Error else InstallStep.Idle,
-                entry,
-            )
         }
     }
 
@@ -324,6 +399,10 @@ class PackageInstallerInstallerAnime(private val service: Service) : InstallerAn
     }
 
     private fun abandonSessionQuietly(sessionId: Int) {
+        // The session is dead or landing either way once
+        // abandon is attempted; it must not stay registered
+        // and shield a later orphan from cleanup.
+        LivePackageInstallerSessions.unregister(sessionId)
         try {
             packageInstaller.abandonSession(sessionId)
         } catch (e: Exception) {
@@ -335,6 +414,15 @@ class PackageInstallerInstallerAnime(private val service: Service) : InstallerAn
 
     override fun onDestroy() {
         service.unregisterReceiver(packageActionReceiver)
+        // The service is going away with its entry settled
+        // Error by the base destroy: abandon the active
+        // session so a committed-but-unanswered session
+        // cannot land after the UI already said Error, and
+        // unregister it so the next service start's orphan
+        // sweep sees the truth. A body still copying
+        // re-checks its entry inactive and abandons again,
+        // harmlessly.
+        activeSession.getAndSet(null)?.let { abandonSessionQuietly(it.second) }
         // The base settles the active entry; a body still
         // copying on IO sees it inactive at its next
         // re-check and abandons its session uncommitted.

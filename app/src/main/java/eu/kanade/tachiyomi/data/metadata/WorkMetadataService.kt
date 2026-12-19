@@ -33,6 +33,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.net.URLEncoder
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Resolves franchise metadata (characters + related works) for details
@@ -187,7 +188,10 @@ class WorkMetadataService(
 
     /** Memory entries carry their write time so they expire like disk. */
     private val memoryCache = mutableMapOf<String, Pair<Long, WorkMetadata>>()
-    private val negativeCache = mutableMapOf<String, Long>()
+
+    // Read and written from parallel metadata lookups outside
+    // [mutex], so it must be safe for concurrent access.
+    private val negativeCache = ConcurrentHashMap<String, Long>()
     private val mutex = Mutex()
 
     @Volatile

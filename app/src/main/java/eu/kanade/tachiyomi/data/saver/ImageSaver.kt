@@ -197,8 +197,16 @@ sealed interface Location {
         return when (this) {
             Cache -> context.cacheImageDir
             is Pictures -> {
+                // App-specific Pictures: writable on every API level
+                // without WRITE_EXTERNAL_STORAGE (the public Pictures
+                // path is dead on API 26-28 without that permission).
+                // save() still media-scans the file so it shows in
+                // galleries; API 29+ Pictures saves go through
+                // MediaStore instead and never reach this path.
+                val picturesRoot = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+                    ?: File(context.filesDir, Environment.DIRECTORY_PICTURES)
                 val file = File(
-                    Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
+                    picturesRoot,
                     context.stringResource(MR.strings.app_name),
                 )
                 if (relativePath.isNotEmpty()) {

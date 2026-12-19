@@ -36,6 +36,54 @@ class HttpServerService : Service() {
             return START_NOT_STICKY
         }
 
+        // Enter the foreground state first: the service is started via
+        // startForegroundService, which requires startForeground within
+        // a few seconds, and server startup must not eat that budget.
+        val stopIntent = Intent(this, HttpServerService::class.java).apply {
+            action = ACTION_STOP
+        }
+        val pendingStopIntent = PendingIntent.getService(
+            this,
+            0,
+            stopIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+        val builder = notificationBuilder(Notifications.CHANNEL_HTTP_SERVER) {
+            setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher))
+            setSmallIcon(R.drawable.ic_dns_24dp)
+            addAction(
+                R.drawable.ic_close_24dp,
+                stringResource(MR.strings.action_close),
+                pendingStopIntent,
+            )
+            setContentText(stringResource(AYMR.strings.http_server_is_running))
+            setAutoCancel(false)
+            setOngoing(true)
+            setUsesChronometer(true)
+        }
+
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(
+                    Notifications.ID_HTTP_SERVER,
+                    builder.build(),
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+                )
+            } else {
+                startForeground(Notifications.ID_HTTP_SERVER, builder.build())
+            }
+        } catch (e: Exception) {
+            // Post-budget (dataSync 6h cap spent) or background-start
+            // denial: stop cleanly instead of letting the exception
+            // kill the process.
+            logcat(LogPriority.ERROR, e) { "Failed to enter foreground; stopping http server" }
+            _isRunning.update { _ -> false }
+            httpServer?.stop()
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
         if (isRunning.value) {
             _isRunning.update { _ -> false }
             httpServer?.stop()
@@ -61,41 +109,28 @@ class HttpServerService : Service() {
         }
 
         _isRunning.update { _ -> true }
-        val stopIntent = Intent(this, HttpServerService::class.java).apply {
-            action = ACTION_STOP
-        }
-        val pendingStopIntent = PendingIntent.getService(
-            this,
-            0,
-            stopIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-
-        val builder = notificationBuilder(Notifications.CHANNEL_HTTP_SERVER) {
-            setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher))
-            setSmallIcon(R.drawable.ic_dns_24dp)
-            addAction(
-                R.drawable.ic_close_24dp,
-                stringResource(MR.strings.action_close),
-                pendingStopIntent,
-            )
-            setContentText(stringResource(AYMR.strings.http_server_is_running))
-            setAutoCancel(false)
-            setOngoing(true)
-            setUsesChronometer(true)
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(
-                Notifications.ID_HTTP_SERVER,
-                builder.build(),
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
-            )
-        } else {
-            startForeground(Notifications.ID_HTTP_SERVER, builder.build())
-        }
 
         return START_STICKY
+    }
+
+    // API 34 timeout callback. dataSync services get a cumulative
+    // 6h/24h budget on API 35+; without this the system kills the
+    // process (RemoteServiceException) with the server still
+    // running. Stop the server, surface the stopped state, and stop.
+    override fun onTimeout(startId: Int) {
+        handleTimeout()
+    }
+
+    // API 35+ timeout callback (dataSync budget): same clean stop.
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        handleTimeout()
+    }
+
+    private fun handleTimeout() {
+        logcat(LogPriority.ERROR) { "Http server service timed out by the system; stopping" }
+        _isRunning.update { _ -> false }
+        httpServer?.stop()
+        stopSelf()
     }
 
     override fun onDestroy() {

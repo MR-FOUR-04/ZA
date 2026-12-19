@@ -294,13 +294,18 @@ class MangaDownloadManager(
             if (removeQueued) {
                 downloader.removeFromQueue(manga)
             }
-            provider.findMangaDir(manga.title, source)?.delete()
+            // The manga can have directories in several known
+            // locations; delete every copy or the survivors
+            // reappear at the next cache renew.
+            provider.findMangaDirs(manga.title, source).forEach { it.delete() }
             cache.removeManga(manga)
 
-            // Delete source directory if empty
-            val sourceDir = provider.findSourceDir(source)
-            if (sourceDir?.listFiles()?.isEmpty() == true) {
-                sourceDir.delete()
+            // Delete source directories left empty, in every
+            // known location
+            val sourceDirs = provider.findSourceDirs(source)
+            val emptySourceDirs = sourceDirs.filter { it.listFiles()?.isEmpty() == true }
+            emptySourceDirs.forEach { it.delete() }
+            if (sourceDirs.isNotEmpty() && emptySourceDirs.size == sourceDirs.size) {
                 cache.removeSource(source)
             }
         }

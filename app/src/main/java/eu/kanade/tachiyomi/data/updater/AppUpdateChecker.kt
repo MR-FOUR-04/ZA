@@ -2,6 +2,7 @@ package eu.kanade.tachiyomi.data.updater
 
 import android.content.Context
 import eu.kanade.tachiyomi.BuildConfig
+import eu.kanade.tachiyomi.security.AppSignatureGuard
 import eu.kanade.tachiyomi.util.system.isPreviewBuildType
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.domain.release.interactor.GetApplicationRelease
@@ -18,6 +19,13 @@ class AppUpdateChecker {
         // }
 
         return withIOContext {
+            // A re-signed copy never enters the update path: an official
+            // update cannot install over a different signer, and
+            // offering one would mask the tampering.
+            if (AppSignatureGuard.isTampered(context)) {
+                return@withIOContext GetApplicationRelease.Result.NoNewUpdate
+            }
+
             val result = getApplicationRelease.await(
                 GetApplicationRelease.Arguments(
                     isPreviewBuildType,

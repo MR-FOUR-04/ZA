@@ -7,12 +7,14 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.net.toUri
 import eu.kanade.tachiyomi.core.common.Constants
+import eu.kanade.tachiyomi.data.backend.VerseUpdateChecker
 import eu.kanade.tachiyomi.data.backup.restore.BackupRestoreJob
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadManager
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadManager
 import eu.kanade.tachiyomi.data.library.anime.AnimeLibraryUpdateJob
 import eu.kanade.tachiyomi.data.library.manga.MangaLibraryUpdateJob
 import eu.kanade.tachiyomi.data.updater.AppUpdateDownloadJob
+import eu.kanade.tachiyomi.data.updater.AppUpdateNotifier
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.player.PlayerActivity
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
@@ -24,6 +26,7 @@ import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.runBlocking
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.launchIO
+import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.domain.download.service.DownloadPreferences
 import tachiyomi.domain.entries.anime.interactor.GetAnime
 import tachiyomi.domain.entries.anime.model.Anime
@@ -39,6 +42,7 @@ import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.domain.items.episode.model.toEpisodeUpdate
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -98,6 +102,8 @@ class NotificationReceiver : BroadcastReceiver() {
             ACTION_CANCEL_ANIMELIB_UPDATE -> cancelAnimelibUpdate(context)
             // Start downloading app update
             ACTION_START_APP_UPDATE -> startDownloadAppUpdate(context, intent)
+            // Install downloaded app update (re-verified before installing)
+            ACTION_INSTALL_APP_UPDATE -> installAppUpdate(context)
             // Cancel downloading app update
             ACTION_CANCEL_APP_UPDATE_DOWNLOAD -> cancelDownloadAppUpdate(context)
             // Open reader activity
@@ -282,7 +288,51 @@ class NotificationReceiver : BroadcastReceiver() {
 
     private fun startDownloadAppUpdate(context: Context, intent: Intent) {
         val url = intent.getStringExtra(AppUpdateDownloadJob.EXTRA_DOWNLOAD_URL) ?: return
-        AppUpdateDownloadJob.start(context, url)
+        if (!AppUpdateDownloadJob.start(context, url)) {
+            // Re-signed copy: surface the refusal instead of a silent no-op.
+            AppUpdateNotifier(context).onUpdateBlocked()
+        }
+    }
+
+    /**
+     * Trampoline for the install-prompt notification: re-derives the
+     * downloaded update and installs it through
+     * [AppUpdateDownloadJob.install], which re-verifies the file
+     * (signature guard, archive signer, version-bound SHA-256) before
+     * any installer intent fires. The notification itself never carries
+     * a direct installer intent, so a file swapped after the
+     * download-time verification cannot ride the prompt into the
+     * installer. Refusals cancel the prompt and say why.
+     */
+    private fun installAppUpdate(context: Context) {
+        val pending = goAsync()
+        launchIO {
+            try {
+                val update = AppUpdateDownloadJob.downloadedUpdate(context)
+                if (update == null) {
+                    context.cancelNotification(Notifications.ID_APP_UPDATE_PROMPT)
+                    return@launchIO
+                }
+                when (AppUpdateDownloadJob.install(context, update)) {
+                    AppUpdateDownloadJob.InstallResult.STARTED ->
+                        context.cancelNotification(Notifications.ID_APP_UPDATE_PROMPT)
+                    AppUpdateDownloadJob.InstallResult.VERIFICATION_FAILED -> {
+                        // install() already cancelled the prompt and
+                        // deleted the file; offer a fresh download.
+                        val url = runCatching {
+                            Injekt.get<VerseUpdateChecker>().cachedConfig()?.downloadUrl
+                        }.getOrNull().orEmpty()
+                        AppUpdateNotifier(context).onVerificationFailed(url)
+                    }
+                    AppUpdateDownloadJob.InstallResult.BLOCKED_TAMPERED ->
+                        AppUpdateNotifier(context).onUpdateBlocked()
+                    AppUpdateDownloadJob.InstallResult.FAILED ->
+                        withUIContext { context.toast(MR.strings.unknown_error) }
+                }
+            } finally {
+                pending.finish()
+            }
+        }
     }
 
     private fun cancelDownloadAppUpdate(context: Context) {
@@ -388,6 +438,7 @@ class NotificationReceiver : BroadcastReceiver() {
         private const val ACTION_CANCEL_ANIMELIB_UPDATE = "$ID.$NAME.CANCEL_ANIMELIB_UPDATE"
 
         private const val ACTION_START_APP_UPDATE = "$ID.$NAME.ACTION_START_APP_UPDATE"
+        private const val ACTION_INSTALL_APP_UPDATE = "$ID.$NAME.INSTALL_APP_UPDATE"
         private const val ACTION_CANCEL_APP_UPDATE_DOWNLOAD = "$ID.$NAME.CANCEL_APP_UPDATE_DOWNLOAD"
 
         private const val ACTION_MARK_AS_READ = "$ID.$NAME.MARK_AS_READ"
@@ -885,6 +936,27 @@ class NotificationReceiver : BroadcastReceiver() {
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                 )
             }
+        }
+
+        /**
+         * Returns [PendingIntent] that installs the downloaded app update
+         * through [installAppUpdate], which re-verifies the file before
+         * the installer fires. Used by the install-prompt notification
+         * instead of a direct installer intent.
+         *
+         * @param context context of application
+         * @return [PendingIntent]
+         */
+        internal fun installAppUpdatePendingBroadcast(context: Context): PendingIntent {
+            val intent = Intent(context, NotificationReceiver::class.java).apply {
+                action = ACTION_INSTALL_APP_UPDATE
+            }
+            return PendingIntent.getBroadcast(
+                context,
+                0,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
         }
 
         /**

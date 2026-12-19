@@ -11,6 +11,7 @@ import androidx.annotation.CallSuper
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import eu.kanade.domain.source.service.SourcePreferences
+import eu.kanade.tachiyomi.crash.CrashReporter
 import eu.kanade.tachiyomi.extension.InstallStep
 import eu.kanade.tachiyomi.extension.InstallTierGate
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
@@ -29,6 +30,7 @@ import logcat.LogPriority
 import tachiyomi.core.common.util.system.logcat
 import uy.kohesive.injekt.injectLazy
 import java.util.Collections
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
 /**
@@ -69,6 +71,19 @@ abstract class InstallerAnime(private val service: Service) {
     // the foreground notification, and its tier gate forever.
     private val watchdogJob = AtomicReference<Job?>(null)
 
+    // Set when the service is settling everything and
+    // stopping (system FGS timeout, service-start
+    // watchdog, destroy): checkQueue must never activate a
+    // fresh entry under a service that is going away.
+    private val shuttingDown = AtomicBoolean(false)
+
+    // The tier collector calls the open cancelEntry: it must
+    // not start during base construction, when subclass
+    // state it can touch is still uninitialized. It starts
+    // once, from the first addToQueue — after construction
+    // has completed and before any entry can activate.
+    private val tierCollectorStarted = AtomicBoolean(false)
+
     private val cancelReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val downloadId = intent.getLongExtra(EXTRA_DOWNLOAD_ID, -1).takeIf { it >= 0 } ?: return
@@ -90,6 +105,7 @@ abstract class InstallerAnime(private val service: Service) {
      * @param uri Uri of APK to install
      */
     fun addToQueue(downloadId: Long, uri: Uri, pkgName: String? = null) {
+        startTierCollectorOnce()
         // Baseline for the watchdog's landed witness, captured
         // before this entry installs: package presence at
         // settle time only proves this entry landed when the
@@ -297,6 +313,7 @@ abstract class InstallerAnime(private val service: Service) {
                 throw e
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e) { "Watchdog teardown failed for ${entry.downloadId}" }
+                CrashReporter.reportError(service, "extension-install", e)
             }
             // Version-aware witness: presence alone never
             // proves an update landed — a failed update whose
@@ -325,12 +342,111 @@ abstract class InstallerAnime(private val service: Service) {
     }
 
     /**
+     * Settles every entry this installer owns — the active
+     * one torn down first (its session abandoned, its
+     * Shizuku entry flagged) so nothing can still land —
+     * then stops the service. The system FGS timeout
+     * ([android.app.Service.onTimeout]) and the
+     * service-start watchdog both land here: the entries
+     * settle Error (a package that nevertheless landed is
+     * witnessed Installed by the claim settles and the
+     * installed-flow reconciliation), their tier gates
+     * settle through the terminal steps, and no fresh
+     * entry activates under a dying service. Idempotent:
+     * a second call only stops the service again.
+     */
+    fun settleAllAndStop() {
+        if (!shuttingDown.compareAndSet(false, true)) {
+            service.stopSelf()
+            return
+        }
+        watchdogJob.getAndSet(null)?.cancel()
+        // Snapshot under the queue mutex, serialized
+        // against checkQueue's activation decision and
+        // continueQueue's settle CAS: an entry is settled
+        // here or there, never both, never neither.
+        val (active, queued) = synchronized(queue) {
+            val activeEntry = waitingInstall.getAndSet(null)
+            val queuedEntries = queue.toList()
+            queue.clear()
+            activeEntry to queuedEntries
+        }
+        active?.let { entry ->
+            try {
+                onWatchdogTimeout(entry)
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Timeout teardown failed for ${entry.downloadId}" }
+            }
+            extensionManager.updateInstallStep(entry.downloadId, InstallStep.Error)
+        }
+        queued.forEach {
+            extensionManager.updateInstallStep(it.downloadId, InstallStep.Error)
+        }
+        service.stopSelf()
+    }
+
+    /**
+     * Service-start watchdog, armed in init — before any
+     * Shizuku permission wait begins — so a queue that
+     * never activates is bounded from service start, not
+     * only from activation. The per-entry watchdog covers
+     * an active entry; this covers the gap before
+     * activation: entries queued behind an unanswered
+     * Shizuku permission (ready stays false) would
+     * otherwise hold the foreground service until the
+     * system FGS timeout kills the process. Each tick, a
+     * non-empty queue with no active entry is a wedge —
+     * with ready true, checkQueue activates synchronously
+     * on every settle and enqueue, so that state is
+     * unreachable in healthy operation — and settles
+     * everything and stops. An active entry means the
+     * queue is progressing under its own watchdog, so the
+     * loop simply re-arms.
+     */
+    private fun startServiceWatchdog() {
+        tierScope.launch {
+            while (true) {
+                delay(InstallTierGate.INSTALL_TIMEOUT_MS)
+                // A wedge is a queue that cannot activate:
+                // entries waiting with no active entry while
+                // the installer is not ready (the Shizuku
+                // permission wait). With ready true,
+                // checkQueue activates synchronously on
+                // every enqueue and settle, so
+                // queued-with-no-active is only the instant
+                // between a settle and the next activation
+                // — never a wedge. The re-check after a
+                // short delay closes the remaining race: a
+                // permission grant landing on the tick
+                // activates its entry inside the window,
+                // and the re-check sees it active.
+                fun wedged(): Boolean = synchronized(queue) {
+                    queue.isNotEmpty() && waitingInstall.get() == null && !ready
+                }
+                if (wedged()) {
+                    delay(SERVICE_WATCHDOG_RECHECK_MS)
+                    if (wedged()) {
+                        logcat(LogPriority.ERROR) {
+                            "Install service watchdog: queue never activated (ready=$ready)"
+                        }
+                        settleAllAndStop()
+                        return@launch
+                    }
+                }
+            }
+        }
+    }
+
+    /**
      * Checks the queue. The provided service will be stopped if the queue is empty.
      * Will not be run when not ready.
      *
      * @see ready
      */
     fun checkQueue() {
+        if (shuttingDown.get()) {
+            return
+        }
         if (!ready) {
             return
         }
@@ -369,6 +485,7 @@ abstract class InstallerAnime(private val service: Service) {
      */
     @CallSuper
     open fun onDestroy() {
+        shuttingDown.set(true)
         tierScope.cancel()
         LocalBroadcastManager.getInstance(service).unregisterReceiver(cancelReceiver)
         // Snapshot under the queue mutex: a concurrent
@@ -473,16 +590,27 @@ abstract class InstallerAnime(private val service: Service) {
     init {
         val filter = IntentFilter(ACTION_CANCEL_QUEUE)
         LocalBroadcastManager.getInstance(service).registerReceiver(cancelReceiver, filter)
-        // Watch the content tier while an entry is active: the
-        // gate checks inside processEntry cover the moments
-        // before the write and before the commit, but a
-        // lowering after the commit (PackageInstaller) or
-        // during a long session write (Shizuku) must still
-        // stop the entry. cancelEntry abandons the session
-        // (PackageInstaller) or flags the entry so its
-        // pre-commit check aborts (Shizuku). Once the system
-        // reports the package landed, nothing can recall it;
-        // that landed remainder is the only unguarded window.
+        // Armed at construction — service start — so the
+        // Shizuku permission wait that begins in the
+        // subclass init below is already bounded.
+        startServiceWatchdog()
+    }
+
+    /**
+     * Starts the content-tier watch once, from the first
+     * [addToQueue]. Watch the content tier while an entry
+     * is active: the gate checks inside processEntry cover
+     * the moments before the write and before the commit,
+     * but a lowering after the commit (PackageInstaller)
+     * or during a long session write (Shizuku) must still
+     * stop the entry. cancelEntry abandons the session
+     * (PackageInstaller) or flags the entry so its
+     * pre-commit check aborts (Shizuku). Once the system
+     * reports the package landed, nothing can recall it;
+     * that landed remainder is the only unguarded window.
+     */
+    private fun startTierCollectorOnce() {
+        if (!tierCollectorStarted.compareAndSet(false, true)) return
         tierScope.launch {
             sourcePreferences.mangaContentTierChanges().collect {
                 val active = waitingInstall.get() ?: return@collect
@@ -494,6 +622,9 @@ abstract class InstallerAnime(private val service: Service) {
     }
 
     companion object {
+        /** Re-check gap before the service watchdog settles a wedged queue. */
+        private const val SERVICE_WATCHDOG_RECHECK_MS = 1000L
+
         private const val ACTION_CANCEL_QUEUE = "InstallerAnime.action.CANCEL_QUEUE"
         private const val EXTRA_DOWNLOAD_ID = "InstallerAnime.extra.DOWNLOAD_ID"
 

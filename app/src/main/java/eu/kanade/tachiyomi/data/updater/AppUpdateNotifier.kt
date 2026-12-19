@@ -4,11 +4,9 @@ import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.core.app.NotificationCompat
 import androidx.core.net.toUri
 import eu.kanade.tachiyomi.R
-import eu.kanade.tachiyomi.data.notification.NotificationHandler
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.util.system.notificationBuilder
@@ -32,6 +30,11 @@ internal class AppUpdateNotifier(private val context: Context) {
 
     fun cancel() {
         NotificationReceiver.dismissNotification(context, Notifications.ID_APP_UPDATER)
+    }
+
+    /** Cancels the install prompt, e.g. after verification refused the file. */
+    fun cancelInstallPrompt() {
+        NotificationReceiver.dismissNotification(context, Notifications.ID_APP_UPDATE_PROMPT)
     }
 
     @SuppressLint("LaunchActivityFromNotification")
@@ -112,12 +115,15 @@ internal class AppUpdateNotifier(private val context: Context) {
     }
 
     /**
-     * Call when apk download is finished.
-     *
-     * @param uri path location of apk.
+     * Call when apk download is finished. The install action routes
+     * through [NotificationReceiver], which re-verifies the downloaded
+     * file via [AppUpdateDownloadJob.install] before any installer
+     * intent fires; the notification never carries a direct installer
+     * intent for a file that could have been swapped since the
+     * download-time verification.
      */
-    fun promptInstall(uri: Uri) {
-        val installIntent = NotificationHandler.installApkPendingActivity(context, uri)
+    fun promptInstall() {
+        val installIntent = NotificationReceiver.installAppUpdatePendingBroadcast(context)
         with(notificationBuilder) {
             setContentText(context.stringResource(MR.strings.update_check_notification_download_complete))
             setSmallIcon(android.R.drawable.stat_sys_download_done)
@@ -142,6 +148,64 @@ internal class AppUpdateNotifier(private val context: Context) {
             )
         }
         notificationBuilder.show(Notifications.ID_APP_UPDATE_PROMPT)
+    }
+
+    /**
+     * Call when the downloaded apk does not match the safety code the
+     * backend published. The file has already been deleted; the user
+     * is told plainly and offered a fresh download.
+     *
+     * @param url web location of apk to download again.
+     */
+    fun onVerificationFailed(url: String) {
+        val message = context.stringResource(MR.strings.verse_update_verify_failed_message)
+        with(notificationBuilder) {
+            setContentTitle(context.stringResource(MR.strings.verse_update_verify_failed_title))
+            setContentText(message)
+            setStyle(NotificationCompat.BigTextStyle().bigText(message))
+            setSmallIcon(R.drawable.ic_warning_white_24dp)
+            setOnlyAlertOnce(false)
+            setProgress(0, 0, false)
+
+            clearActions()
+            addAction(
+                R.drawable.ic_refresh_24dp,
+                context.stringResource(MR.strings.action_retry),
+                NotificationReceiver.downloadAppUpdatePendingBroadcast(context, url),
+            )
+            addAction(
+                R.drawable.ic_close_24dp,
+                context.stringResource(MR.strings.action_cancel),
+                NotificationReceiver.dismissNotificationPendingBroadcast(context, Notifications.ID_APP_UPDATE_ERROR),
+            )
+        }
+        notificationBuilder.show(Notifications.ID_APP_UPDATE_ERROR)
+    }
+
+    /**
+     * Call when an update download finished inside a copy of Verse that
+     * failed the signing-certificate self-check. The file has already
+     * been deleted; updates stay off in this copy, so there is no
+     * retry action.
+     */
+    fun onUpdateBlocked() {
+        val message = context.stringResource(MR.strings.verse_update_blocked_tamper)
+        with(notificationBuilder) {
+            setContentTitle(context.stringResource(MR.strings.verse_tamper_title))
+            setContentText(message)
+            setStyle(NotificationCompat.BigTextStyle().bigText(message))
+            setSmallIcon(R.drawable.ic_warning_white_24dp)
+            setOnlyAlertOnce(false)
+            setProgress(0, 0, false)
+
+            clearActions()
+            addAction(
+                R.drawable.ic_close_24dp,
+                context.stringResource(MR.strings.action_cancel),
+                NotificationReceiver.dismissNotificationPendingBroadcast(context, Notifications.ID_APP_UPDATE_ERROR),
+            )
+        }
+        notificationBuilder.show(Notifications.ID_APP_UPDATE_ERROR)
     }
 
     /**
