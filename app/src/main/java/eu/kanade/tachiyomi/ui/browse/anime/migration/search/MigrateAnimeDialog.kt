@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,6 +32,7 @@ import eu.kanade.domain.entries.anime.interactor.UpdateAnime
 import eu.kanade.domain.entries.anime.model.hasCustomBackground
 import eu.kanade.domain.entries.anime.model.hasCustomCover
 import eu.kanade.presentation.components.IndicatorSize
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.animesource.AnimeSource
 import eu.kanade.tachiyomi.animesource.model.FetchType
 import eu.kanade.tachiyomi.data.cache.AnimeBackgroundCache
@@ -136,6 +138,7 @@ internal fun MigrateAnimeDialog(
                     horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
                 ) {
                     TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                         onClick = {
                             onDismissRequest()
                             onClickTitle()
@@ -146,6 +149,7 @@ internal fun MigrateAnimeDialog(
 
                     if (newAnime.fetchType != FetchType.Episodes) {
                         TextButton(
+                            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                             onClick = {
                                 onDismissRequest()
                                 onClickSeasons()
@@ -159,6 +163,7 @@ internal fun MigrateAnimeDialog(
 
                     if (canMigrate) {
                         TextButton(
+                            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                             onClick = {
                                 scope.launchIO {
                                     screenModel.migrateAnime(
@@ -174,6 +179,7 @@ internal fun MigrateAnimeDialog(
                             Text(text = stringResource(MR.strings.copy))
                         }
                         TextButton(
+                            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                             onClick = {
                                 scope.launchIO {
                                     screenModel.migrateAnime(

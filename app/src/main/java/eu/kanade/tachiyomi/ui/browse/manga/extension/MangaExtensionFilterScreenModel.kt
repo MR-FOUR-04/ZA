@@ -47,7 +47,15 @@ class MangaExtensionFilterScreenModel(
                     mutableState.update {
                         MangaExtensionFilterState.Success(
                             languages = extensionLanguages.toImmutableList(),
-                            enabledLanguages = enabledLanguages.toImmutableSet(),
+                            // Normalized to match the normalized
+                            // language rows: a legacy padded
+                            // code ("en ") checks the one
+                            // English row instead of leaving
+                            // it unchecked while ToggleLanguage
+                            // reads it as enabled.
+                            enabledLanguages = enabledLanguages.mapTo(mutableSetOf()) {
+                                it.trim().lowercase()
+                            }.toImmutableSet(),
                         )
                     }
                 }

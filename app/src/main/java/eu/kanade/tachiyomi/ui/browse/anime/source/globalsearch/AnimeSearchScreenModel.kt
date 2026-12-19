@@ -47,6 +47,9 @@ abstract class AnimeSearchScreenModel(
     private var searchJob: Job? = null
 
     private val enabledLanguages = sourcePreferences.enabledLanguages().get()
+    private val enabledLanguageKeys = enabledLanguages
+        .map { it.trim().lowercase() }
+        .toSet()
     private val disabledSources = sourcePreferences.disabledAnimeSources().get()
     protected val pinnedSources = sourcePreferences.pinnedAnimeSources().get()
 
@@ -84,7 +87,12 @@ abstract class AnimeSearchScreenModel(
 
     open fun getEnabledSources(): List<AnimeSource> {
         return sourceManager.getAll()
-            .filter { it.lang in enabledLanguages && "${it.id}" !in disabledSources }
+            .filter {
+                // Language codes compare trimmed and
+                // case-insensitively, as everywhere else.
+                it.lang.trim().lowercase() in enabledLanguageKeys &&
+                    "${it.id}" !in disabledSources
+            }
             .sortedWith(
                 compareBy(
                     { "${it.id}" !in pinnedSources },

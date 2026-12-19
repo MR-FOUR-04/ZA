@@ -20,14 +20,18 @@ import eu.kanade.domain.source.anime.interactor.GetAnimeIncognitoState
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.domain.track.anime.interactor.AddAnimeTracks
 import eu.kanade.presentation.util.ioCoroutineScope
+import eu.kanade.tachiyomi.animesource.model.AnimeFilter
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
 import eu.kanade.tachiyomi.data.cache.AnimeBackgroundCache
 import eu.kanade.tachiyomi.data.cache.AnimeCoverCache
+import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
+import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
 import eu.kanade.tachiyomi.util.removeBackgrounds
 import eu.kanade.tachiyomi.util.removeCovers
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -36,6 +40,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.core.common.preference.mapAsCheckboxState
 import tachiyomi.core.common.util.lang.launchIO
@@ -51,16 +56,19 @@ import tachiyomi.domain.items.episode.interactor.SetAnimeDefaultEpisodeFlags
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.anime.interactor.GetRemoteAnime
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
+import tachiyomi.domain.work.model.UnifiedSearchRules
+import tachiyomi.source.local.entries.anime.LocalAnimeSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.time.Instant
-import eu.kanade.tachiyomi.animesource.model.AnimeFilter as AnimeSourceModelFilter
 
 class BrowseAnimeSourceScreenModel(
     private val sourceId: Long,
     listingQuery: String?,
+    initialGenre: String? = null,
     sourceManager: AnimeSourceManager = Injekt.get(),
-    sourcePreferences: SourcePreferences = Injekt.get(),
+    private val sourcePreferences: SourcePreferences = Injekt.get(),
+    private val animeExtensionManager: AnimeExtensionManager = Injekt.get(),
     private val libraryPreferences: LibraryPreferences = Injekt.get(),
     private val coverCache: AnimeCoverCache = Injekt.get(),
     private val backgroundCache: AnimeBackgroundCache = Injekt.get(),
@@ -84,41 +92,146 @@ class BrowseAnimeSourceScreenModel(
         mutableState.update {
             var query: String? = null
             var listing = it.listing
+            val freshFilters = source.getFilterList()
 
             if (listing is Listing.Search) {
                 query = listing.query
-                listing = Listing.Search(query, source.getFilterList())
+                listing = Listing.Search(query, freshFilters)
             }
 
+            // A Search listing enforces the fresh
+            // defaults from the first frame, so the
+            // chip claims the genre they enforce by
+            // default instead of showing none while
+            // the results are already narrowed.
+            // Popular/Latest run unfiltered and
+            // claim nothing.
+            val claimedGenre = if (listing is Listing.Search) {
+                genreSelectionOf(freshFilters)
+            } else {
+                null
+            }
             it.copy(
                 listing = listing,
-                filters = source.getFilterList(),
+                filters = freshFilters,
                 toolbarQuery = query,
+                genreOptions = genreOptionsOf(freshFilters),
+                selectedGenre = claimedGenre,
+                appendedGenreOptions = appendedWith(
+                    current = it.appendedGenreOptions,
+                    options = genreOptionsOf(freshFilters),
+                    claimed = claimedGenre,
+                ),
             )
         }
 
         if (!getIncognitoState.await(source.id)) {
             sourcePreferences.lastUsedAnimeSource().set(source.id)
         }
+
+        // The tier gate follows this catalogue for its whole
+        // life, including time in the back stack: lowering the
+        // content setting elsewhere replaces the grid with the
+        // tier-hidden state on return, and raising it again
+        // restores the listing. The first value is computed
+        // synchronously so a hidden source never flashes its
+        // grid for a frame. An uninstall while this catalogue
+        // sits in the back stack is a different state — the
+        // source is gone, not tier-hidden — and is tracked
+        // beside it so the screen names the real reason.
+        mutableState.update {
+            val missing = isSourceMissing()
+            it.copy(
+                sourceMissing = missing,
+                tierHidden = !missing && isTierHidden(sourcePreferences.mangaContentTier()),
+            )
+        }
+        screenModelScope.launch {
+            combine(
+                sourcePreferences.mangaContentTierChanges(),
+                animeExtensionManager.installedExtensionsFlow,
+                animeExtensionManager.isInitialized,
+            ) { tier, _, _ -> tier }.collect { tier ->
+                mutableState.update {
+                    val missing = isSourceMissing()
+                    it.copy(
+                        sourceMissing = missing,
+                        tierHidden = !missing && isTierHidden(tier),
+                    )
+                }
+            }
+        }
+
+        // Arriving from a genre search opens the genre listing.
+        // Genre wins over a text listing query: when both arrive,
+        // the genre listing opens and the text query is ignored.
+        if (initialGenre != null) {
+            searchGenre(initialGenre)
+        }
+    }
+
+    /**
+     * True when the content setting hides this catalogue's
+     * source at [tier], judged by the same fail-closed rules as
+     * discovery: the extension's NSFW flag decides (18+ anime
+     * sources show only at the ALL tier), an unknown flag counts
+     * as NSFW, and the local source is always visible.
+     */
+    /**
+     * True when this catalogue's source is no longer installed
+     * (uninstalled while the screen sat in the back stack).
+     * The local source is built in and never missing. Until
+     * the extension manager finishes its first load the
+     * installed set is not evidence, so nothing is missing yet.
+     */
+    private fun isSourceMissing(): Boolean {
+        if (sourceId == LocalAnimeSource.ID) return false
+        if (!animeExtensionManager.isInitialized.value) return false
+        return animeExtensionManager.installedExtensionsFlow.value
+            .none { extension -> extension.sources.any { it.id == sourceId } }
+    }
+
+    private fun isTierHidden(tier: MangaContentTier): Boolean {
+        val warning = animeExtensionManager.installedExtensionsFlow.value
+            .firstOrNull { extension -> extension.sources.any { it.id == sourceId } }
+            ?.contentWarning
+        return !UnifiedSearchRules.isAnimeSourceVisible(
+            warning = warning,
+            tier = tier,
+            isLocalSource = sourceId == LocalAnimeSource.ID,
+        )
     }
 
     /**
      * Flow of Pager flow tied to [State.listing]
      */
-    private val hideInLibraryItems = sourcePreferences.hideInAnimeLibraryItems().get()
-    val animePagerFlowFlow = state.map { it.listing }
-        .distinctUntilChanged()
-        .map { listing ->
+    // The hide-in-library setting is read live, not frozen at
+    // init: toggling it in Settings re-derives the pager, so
+    // returning to this catalogue honors the new value.
+    val animePagerFlowFlow = combine(
+        state.map { it.listing }.distinctUntilChanged(),
+        sourcePreferences.hideInAnimeLibraryItems().changes(),
+    ) { listing, hideInLibraryItems -> listing to hideInLibraryItems }
+        .map { (listing, hideInLibraryItems) ->
             Pager(PagingConfig(pageSize = 25)) {
                 getRemoteAnime.subscribe(sourceId, listing.query ?: "", listing.filters)
             }.flow.map { pagingData ->
+                // Duplicate entries across pages are removed
+                // inside the paging source's load(), keyed by
+                // entry url: a stateful dedupe here would
+                // re-run when a cached generation is
+                // re-presented and filter the whole grid out.
+                // The only transform left is stateless — the
+                // hide-in-library preference reads each entry
+                // on its own, so replaying a generation yields
+                // the same items.
                 pagingData.map {
                     networkToLocalAnime.await(it.toDomainAnime(sourceId))
                         .let { localAnime -> getAnime.subscribe(localAnime.url, localAnime.source) }
                         .filterNotNull()
                         .stateIn(ioCoroutineScope)
                 }
-                    .filter { !hideInLibraryItems || !it.value.favorite }
+                    .filter { entry -> !hideInLibraryItems || !entry.value.favorite }
             }
                 .cachedIn(ioCoroutineScope)
         }
@@ -145,11 +258,287 @@ class BrowseAnimeSourceScreenModel(
     }
 
     fun resetFilters() {
-        mutableState.update { it.copy(filters = source.getFilterList()) }
+        mutableState.update {
+            it.copy(filters = source.getFilterList(), selectedGenre = null, sheetFilters = null)
+        }
     }
 
     fun setListing(listing: Listing) {
-        mutableState.update { it.copy(listing = listing, toolbarQuery = null) }
+        mutableState.update {
+            it.copy(listing = listing, toolbarQuery = null, selectedGenre = null)
+        }
+    }
+
+    /** The search field's ✕: back to the default Popular listing. */
+    fun clearSearch() {
+        resetFilters()
+        setListing(Listing.Popular)
+    }
+
+    /** Genre chip tap: a plain genre listing, or back to Popular for "All". */
+    fun selectGenre(genre: String?) {
+        if (genre == null) {
+            resetFilters()
+            setListing(Listing.Popular)
+        } else {
+            searchGenre(genre)
+        }
+    }
+
+    /**
+     * Option names of the source's genre filter, for the simplified
+     * genre chips: the filter named as a genre filter in its own
+     * language, falling back to any filter offering a known genre.
+     */
+    /**
+     * The source's genre filter itself: the filter named as a
+     * genre filter in its own language, falling back to any
+     * filter offering a known genre. Chip options and the
+     * enforced-genre reading both go through this one filter
+     * by identity, so a second filter that merely shares the
+     * same option names can never be mistaken for it.
+     */
+    /**
+     * True when a filter is named as a genre filter in
+     * its own language and offers settable options that
+     * are not format names: such a filter speaks for
+     * every option it offers, known genre or not,
+     * wherever the claim is counted or the unfiltered
+     * sheet seed is built.
+     */
+    private fun isGenreNamedFilter(filter: AnimeFilter<*>): Boolean {
+        return VerseGenres.isGenreNamedFilter(filter.name, genreOptionNames(filter))
+    }
+
+    private fun genreFilterOf(filters: AnimeFilterList): AnimeFilter<*>? {
+        val shapes = filters.map { filter ->
+            VerseGenres.GenreFilterShape(filter.name, genreOptionNames(filter))
+        }
+        return filters.getOrNull(VerseGenres.genreFilterIndex(shapes))
+    }
+
+    private fun genreOptionsOf(filters: AnimeFilterList): List<String> {
+        // Duplicate option names would produce duplicate
+        // genre-chip lazy keys: first occurrence wins. The
+        // dedupe is by option key (the option's part set),
+        // not exact spelling, so "Action" and "ACTION" (or
+        // "Romance" and "رومانسي") never render as two
+        // same-label chips, while a combined option
+        // ("Action, Adventure") stays its own chip beside
+        // the plain "Action" instead of hiding it. Only
+        // genre-speaking options become chips: a
+        // non-genre child inside the genre filter (a
+        // "Completed" status option) would enforce a
+        // state the claim cannot name, so its chip could
+        // never highlight — the filter sheet still lists
+        // it as a filter option; only the genre chips
+        // exclude it. No-genre sentinels ("All", "الكل",
+        // placeholders) have no speaking parts either, so
+        // this one filter covers them: the row's own All
+        // chip already covers them, and a source option
+        // literally named "all" or "more" must not
+        // collide with the row's sentinel keys or render
+        // a second All chip.
+        val genreFilter = genreFilterOf(filters) ?: return emptyList()
+        val primaryOrNamed = isPrimaryOrNamedGenreFilter(genreFilter, filters)
+        return genreOptionNames(genreFilter)
+            .filter { VerseGenres.isGenreSpeakingOption(it, primaryOrNamed) }
+            .distinctBy { VerseGenres.genreOptionKey(it) }
+    }
+
+    private fun genreOptionNames(filter: AnimeFilter<*>): List<String> {
+        return when (filter) {
+            // Only settable children are genre options.
+            is AnimeFilter.Group<*> -> filter.state.mapNotNull { child ->
+                when (child) {
+                    is AnimeFilter.TriState -> child.name
+                    is AnimeFilter.CheckBox -> child.name
+                    else -> null
+                }
+            }
+            is AnimeFilter.Select<*> -> filter.values.map { it.toString() }
+            else -> emptyList()
+        }
+    }
+
+    /**
+     * True when [filter] speaks for its options as genres in
+     * full: it is the source's genre filter (the one the chips
+     * come from) or it is named as a genre filter. Any other
+     * filter is a fallback and speaks only for its
+     * known-genre parts. Claim counting, chip-tap sibling
+     * clearing and the unfiltered sheet seed all judge
+     * "genre-speaking" through this one qualification, so
+     * clearing and counting can never disagree.
+     */
+    private fun isPrimaryOrNamedGenreFilter(
+        filter: AnimeFilter<*>,
+        filters: AnimeFilterList,
+    ): Boolean {
+        return filter === genreFilterOf(filters) || isGenreNamedFilter(filter)
+    }
+
+    /**
+     * The parts of one option name that speak as genres under
+     * the [primaryOrNamed] qualification. A primary or
+     * genre-named filter speaks for every part except
+     * no-genre sentinels and known non-genre vocabulary (a
+     * "Completed" status child is enforced by the results
+     * but is not a genre). A fallback filter speaks only for
+     * parts known to be genres: an unknown part of a
+     * combined fallback option ("Cyberpunk" in "Cyberpunk,
+     * Action") never speaks, so the option claims only its
+     * canonical part.
+     */
+    private fun speakingGenreParts(option: String, primaryOrNamed: Boolean): List<String> {
+        return VerseGenres.speakingGenreParts(option, primaryOrNamed)
+    }
+
+    /** True when an option speaks as at least one genre under the qualification. */
+    private fun isGenreSpeakingOption(option: String, primaryOrNamed: Boolean): Boolean {
+        return VerseGenres.isGenreSpeakingOption(option, primaryOrNamed)
+    }
+
+    /**
+     * The appended genre options after a new claim: a claimed
+     * genre the genre filter itself does not offer (enforced
+     * through a second filter) joins the appended set, so the
+     * chip row and the "More genres" sheet both list it — and
+     * keep listing it after it is toggled off, ready to be
+     * re-selected. Membership is by option key, so a claim
+     * the options already carry under another spelling never
+     * appends a duplicate.
+     */
+    private fun appendedWith(
+        current: List<String>,
+        options: List<String>,
+        claimed: String?,
+    ): List<String> {
+        if (claimed == null) return current
+        val claimedKey = VerseGenres.genreOptionKey(claimed)
+        val alreadyListed = options.any {
+            VerseGenres.genreOptionKey(it) == claimedKey
+        } || current.any { VerseGenres.genreOptionKey(it) == claimedKey }
+        return if (alreadyListed) current else current + claimed
+    }
+
+    /**
+     * The genre the applied filters actually enforce, or
+     * null when they enforce none or several. The chip
+     * never claims a genre the results do not enforce, and
+     * never claims one of several: a genre is claimed only
+     * when exactly one genre is enforced across all
+     * filters together — every genre-named filter speaks
+     * for all of its options, known genre or not, and a
+     * fallback filter speaks for its known-genre options
+     * (a genre set on a "Tags" group in the sheet is
+     * enforced by the results, so the chip reflects it
+     * rather than pretending no genre is on — but when two
+     * filters enforce two genres, claiming either one
+     * would lie about the other). A combined option
+     * ("Action, Adventure") enforces every genre it
+     * names, so it claims only when its parts are one
+     * genre, never its first part alone. The same genre
+     * enforced
+     * under two spellings is one genre. The claim takes
+     * the genre filter's own spelling when it offers that
+     * genre, so the chip that highlights is the chip that
+     * exists.
+     *
+     * A filter still sitting at its fresh-default state —
+     * a Select at its default index, a Group whose checked
+     * set equals its fresh default checked set — enforces
+     * its default genre on the results whether or not the
+     * user touched the sheet, so the chip claims it, and
+     * the same filter state claims the same genre however
+     * it was reached (chip tap, sheet apply, text search).
+     * No-genre sentinels ("All", placeholders) still read
+     * as no selection at any index, default or not. The
+     * enforced count keys on the genre key, so one genre
+     * enforced as "Romance" on one filter and "رومانسي"
+     * on another is one genre, and the claim takes the
+     * genre filter's spelling of it when offered.
+     */
+    private fun genreSelectionOf(filters: AnimeFilterList): String? {
+        // Enforced genres by key, each keeping the
+        // spelling that first enforced it, so the claim
+        // carries a real source spelling even when the
+        // genre filter does not offer that genre itself.
+        val enforcedByKey = linkedMapOf<String, String>()
+        filters.forEach { filter ->
+            val primaryOrNamed = isPrimaryOrNamedGenreFilter(filter, filters)
+            enforcedOptionNames(filter).forEach { option ->
+                // Only the parts that speak as genres enter
+                // the count: a fallback option's unknown
+                // parts and a status child ("Completed")
+                // inside a genre-named group are enforced
+                // by the results but are not genres, so
+                // they neither claim nor block a claim.
+                speakingGenreParts(option, primaryOrNamed).forEach { spelling ->
+                    enforcedByKey.getOrPut(VerseGenres.genreKey(spelling)) { spelling }
+                }
+            }
+        }
+        val claimed = enforcedByKey.entries.singleOrNull() ?: return null
+        // The claim takes the genre option whose part set is
+        // exactly the claimed genre: a combined option
+        // ("Action, Adventure") never stands in for the
+        // plain "Action" claim, and a plain option never
+        // stands in for a combined one.
+        return genreOptionsOf(filters).firstOrNull {
+            VerseGenres.genreOptionKey(it) == claimed.key
+        } ?: claimed.value
+    }
+
+    /**
+     * The genre options one filter enforces. No-genre
+     * sentinels never count at any position, and a Select
+     * state outside its options list counts as nothing.
+     * A filter at its fresh-default state enforces its
+     * default genre like any other state: the results
+     * enforce it whether or not the user touched it.
+     */
+    private fun enforcedOptionNames(filter: AnimeFilter<*>): List<String> {
+        return when (filter) {
+            is AnimeFilter.Group<*> ->
+                checkedOptionNames(filter).filterNot { isAllGenreOption(it) }
+            is AnimeFilter.Select<*> -> {
+                // A state outside the options list names no
+                // option at all: not a selection.
+                val value = filter.values.getOrNull(filter.state)?.toString()
+                    ?: return emptyList()
+                // An "All"/placeholder sentinel is not a
+                // selection at any index.
+                if (isAllGenreOption(value)) return emptyList()
+                listOf(value)
+            }
+            else -> emptyList()
+        }
+    }
+
+    /** Genre option names switched on in a Group filter. */
+    private fun checkedOptionNames(group: AnimeFilter.Group<*>): List<String> {
+        return group.state.mapNotNull { child ->
+            when (child) {
+                is AnimeFilter.TriState ->
+                    child.name.takeIf { child.state == AnimeFilter.TriState.STATE_INCLUDE }
+                is AnimeFilter.CheckBox -> child.name.takeIf { child.state }
+                else -> null
+            }
+        }
+    }
+
+    /**
+     * True when a value names "no genre" ("All" and its kin,
+     * placeholders like "Select genre", blanks) rather than
+     * a genre: such a value is a sentinel at any index,
+     * never a selection and never a chip.
+     */
+    private fun isAllGenreOption(value: String): Boolean {
+        // One sentinel list lives in VerseGenres; the
+        // catalogue reads it instead of keeping a copy
+        // that could drift from the claim's reading.
+        return VerseGenres.isSentinelOptionName(value)
     }
 
     fun setFilters(filters: AnimeFilterList) {
@@ -164,55 +553,201 @@ class BrowseAnimeSourceScreenModel(
         val input = state.value.listing as? Listing.Search
             ?: Listing.Search(query = null, filters = source.getFilterList())
 
+        // An identical text search never restarts: the IME action
+        // on an already-searched query keeps the current results.
+        if (query != null && filters == null && input.query == query) return
+
         mutableState.update {
+            val claimedGenre = when {
+                // Sheet filters applied: the chip follows what
+                // the sheet actually enforces, under the same
+                // default-state reading as a text search over
+                // Popular/Latest below — a filter still at its
+                // fresh-default state enforces its default
+                // genre on the results, so applying an
+                // untouched sheet claims that genre instead
+                // of pretending none is on. Sentinels ("All",
+                // placeholders) claim nothing at any index.
+                filters != null -> genreSelectionOf(filters)
+                // A text search keeps the listing's filters
+                // enforced, so the chip follows them too:
+                // typing over a genre listing is an honest
+                // text-within-genre search, and clearing the
+                // text keeps the genre it still enforces.
+                // The claim is derived from the enforced
+                // filters rather than kept, so it matches
+                // enforcement however the listing was
+                // reached — over a Search listing the
+                // filters are unchanged and the derivation
+                // returns the claim they already carried,
+                // and over Popular/Latest the input filters
+                // are fresh defaults whose default genre
+                // is claimed the same way a sheet apply
+                // claims it. The "All" chip stays honest
+                // the same way — it selects only on the
+                // plain Popular/Latest listings, never
+                // over a Search listing.
+                query != null -> genreSelectionOf(input.filters)
+                else -> it.selectedGenre
+            }
             it.copy(
                 listing = input.copy(
                     query = query ?: input.query,
                     filters = filters ?: input.filters,
+                    revision = input.revision + 1,
                 ),
+                // Applied filters become the state's filters too,
+                // so the sheet, the chip and the listing can never
+                // disagree about what is enforced.
+                filters = filters ?: it.filters,
                 toolbarQuery = query ?: input.query,
+                selectedGenre = claimedGenre,
+                appendedGenreOptions = appendedWith(
+                    current = it.appendedGenreOptions,
+                    options = it.genreOptions,
+                    claimed = claimedGenre,
+                ),
             )
         }
     }
 
     fun searchGenre(genreName: String) {
         val defaultFilters = source.getFilterList()
-        var genreExists = false
+        // The genre-named filter speaks first; any other filter
+        // offering the genre is the fallback. Either way the genre
+        // is set on a filter that actually offers it — the same
+        // target choice Unified search and Discover make, read
+        // from the one shared implementation in VerseGenres.
+        val shapes = defaultFilters.map { filter ->
+            VerseGenres.GenreFilterShape(filter.name, genreOptionNames(filter))
+        }
+        val targetIndex = VerseGenres.genreTargetIndex(shapes, genreName)
+        var matchedOption: String? = null
 
-        filter@ for (sourceFilter in defaultFilters) {
-            if (sourceFilter is AnimeSourceModelFilter.Group<*>) {
-                for (filter in sourceFilter.state) {
-                    if (filter is AnimeSourceModelFilter<*> && filter.name.equals(genreName, true)) {
-                        when (filter) {
-                            is AnimeSourceModelFilter.TriState -> filter.state = 1
-                            is AnimeSourceModelFilter.CheckBox -> filter.state = true
-                            else -> {}
-                        }
-                        genreExists = true
-                        break@filter
+        when (val target = defaultFilters.getOrNull(targetIndex)) {
+            is AnimeFilter.Group<*> -> {
+                // The genre exists only when a settable
+                // option was actually switched on; other
+                // children named like the genre never count.
+                // An option whose part set is exactly the
+                // tapped genre wins over a combined option
+                // that merely contains it, so tapping the
+                // plain "Action" chip never switches on
+                // "Action, Adventure".
+                val settable = target.state.mapNotNull { child ->
+                    when (child) {
+                        is AnimeFilter.TriState -> child
+                        is AnimeFilter.CheckBox -> child
+                        else -> null
                     }
                 }
-            } else if (sourceFilter is AnimeSourceModelFilter.Select<*>) {
-                val index = sourceFilter.values.filterIsInstance<String>()
-                    .indexOfFirst { it.equals(genreName, true) }
-
-                if (index != -1) {
-                    sourceFilter.state = index
-                    genreExists = true
-                    break
+                val matched = settable.getOrNull(
+                    VerseGenres.matchedOptionIndex(settable.map { it.name }, genreName),
+                )
+                if (matched != null) {
+                    when (matched) {
+                        is AnimeFilter.TriState -> {
+                            matched.state = AnimeFilter.TriState.STATE_INCLUDE
+                            matchedOption = matched.name
+                        }
+                        is AnimeFilter.CheckBox -> {
+                            matched.state = true
+                            matchedOption = matched.name
+                        }
+                        else -> {}
+                    }
+                    // A chip tap means THIS genre: genre-
+                    // speaking siblings in the matched group
+                    // switch off, so a default-checked Action
+                    // never rides along beside the tapped
+                    // Romance (the same enforcement Unified
+                    // search applies, so arriving here from
+                    // Unified lands on the same claim).
+                    // Non-genre children (a "Completed"
+                    // status default) and TriState exclusions
+                    // keep their state: they are not genre
+                    // claims, and the sheet shows them.
+                    // Sheet Apply is untouched by this: it
+                    // may still enforce several genres.
+                    val primaryOrNamed =
+                        VerseGenres.isPrimaryOrNamedGenreFilter(targetIndex, shapes)
+                    settable.forEach { child ->
+                        if (child === matched) return@forEach
+                        when (child) {
+                            is AnimeFilter.TriState -> if (
+                                child.state == AnimeFilter.TriState.STATE_INCLUDE &&
+                                isGenreSpeakingOption(child.name, primaryOrNamed)
+                            ) {
+                                child.state = AnimeFilter.TriState.STATE_IGNORE
+                            }
+                            is AnimeFilter.CheckBox -> if (
+                                child.state &&
+                                isGenreSpeakingOption(child.name, primaryOrNamed)
+                            ) {
+                                child.state = false
+                            }
+                            else -> Unit
+                        }
+                    }
                 }
             }
+            is AnimeFilter.Select<*> -> {
+                // Select values are not always Strings; the
+                // option's own text is what names the genre, and
+                // its index in the full values array is the state.
+                // An exact part-set value wins over a combined
+                // value that merely contains the genre.
+                val index = VerseGenres.matchedOptionIndex(
+                    target.values.map { it.toString() },
+                    genreName,
+                )
+                if (index >= 0) {
+                    target.state = index
+                    matchedOption = target.values[index].toString()
+                }
+            }
+            else -> Unit
         }
+
+        // The claim is derived from the resulting filters,
+        // exactly as a sheet apply or a text search derives
+        // it. The matched group's genre siblings were
+        // cleared above, so the tapped genre is the one
+        // enforced; a second genre can still ride along
+        // from another filter's defaults, and then no chip
+        // claims either one. A text fallback enforces only
+        // the fresh defaults beside the text query: when
+        // those defaults enforce a genre, the results are
+        // the text query narrowed by that genre and the
+        // claim names it — honest, even though the chip
+        // shows the default genre rather than the tapped
+        // one the text searched for.
+        val claimedGenre = genreSelectionOf(defaultFilters)
+
         mutableState.update {
-            val listing = if (genreExists) {
-                Listing.Search(query = null, filters = defaultFilters)
+            val revision = (it.listing as? Listing.Search)?.revision ?: 0
+            val listing = if (matchedOption != null) {
+                Listing.Search(query = null, filters = defaultFilters, revision = revision + 1)
             } else {
-                Listing.Search(query = genreName, filters = defaultFilters)
+                // No filter speaks this genre: search its name in
+                // the source's own language, shown as the plain
+                // text search it is.
+                Listing.Search(
+                    query = VerseGenres.textQueryFor(genreName, source.lang),
+                    filters = defaultFilters,
+                    revision = revision + 1,
+                )
             }
             it.copy(
                 filters = defaultFilters,
                 listing = listing,
                 toolbarQuery = listing.query,
+                selectedGenre = claimedGenre,
+                appendedGenreOptions = appendedWith(
+                    current = it.appendedGenreOptions,
+                    options = it.genreOptions,
+                    claimed = claimedGenre,
+                ),
             )
         }
     }
@@ -307,12 +842,146 @@ class BrowseAnimeSourceScreenModel(
         }
     }
 
+    /**
+     * Opens the filter sheet on a copy of the applied filters.
+     * Sheet edits touch only the copy: dismissing discards them,
+     * Reset resets the copy alone, and only Apply commits — so
+     * the genre chip and the results never move before Apply,
+     * and an abandoned edit can never leak into a later search.
+     * Over Popular/Latest the copy opens genre-unselected
+     * instead: those listings run unfiltered, so the sheet
+     * must not read the source's default genre as applied.
+     */
     fun openFilterSheet() {
-        setDialog(Dialog.Filter)
+        mutableState.update {
+            it.copy(
+                dialog = Dialog.Filter,
+                sheetFilters = if (it.listing is Listing.Search) {
+                    copyFilterStates(it.filters, source.getFilterList())
+                } else {
+                    unfilteredSheetFilters(source.getFilterList())
+                },
+            )
+        }
+    }
+
+    /**
+     * A fresh filter list with no genre selected: a genre
+     * Select at its All sentinel and genre-speaking Group
+     * options unchecked, so applying the untouched copy
+     * searches with no genre enforced and claims none.
+     * Only genre-speaking state clears — the same
+     * qualification the claim counts with: a non-genre
+     * child (a "Completed" status default inside a
+     * genre-named group) keeps its default, shown in the
+     * sheet and enforced honestly, and a TriState
+     * exclusion keeps excluding (an exclusion is not a
+     * genre claim). A genre Select offering no All
+     * sentinel cannot express "none"; it keeps its
+     * default, shown selected in the sheet, and the
+     * claim follows what it enforces.
+     */
+    private fun unfilteredSheetFilters(fresh: AnimeFilterList): AnimeFilterList {
+        fresh.forEach { filter ->
+            val primaryOrNamed = isPrimaryOrNamedGenreFilter(filter, fresh)
+            when (filter) {
+                is AnimeFilter.Group<*> -> filter.state.forEach { child ->
+                    when (child) {
+                        is AnimeFilter.TriState -> if (
+                            child.state == AnimeFilter.TriState.STATE_INCLUDE &&
+                            isGenreSpeakingOption(child.name, primaryOrNamed)
+                        ) {
+                            child.state = AnimeFilter.TriState.STATE_IGNORE
+                        }
+                        is AnimeFilter.CheckBox -> if (
+                            child.state &&
+                            isGenreSpeakingOption(child.name, primaryOrNamed)
+                        ) {
+                            child.state = false
+                        }
+                        else -> Unit
+                    }
+                }
+                is AnimeFilter.Select<*> -> {
+                    val speaksGenre = filter.values.any {
+                        isGenreSpeakingOption(it.toString(), primaryOrNamed)
+                    }
+                    if (speaksGenre) {
+                        val sentinel = filter.values.indexOfFirst {
+                            isAllGenreOption(it.toString())
+                        }
+                        if (sentinel >= 0) filter.state = sentinel
+                    }
+                }
+                else -> Unit
+            }
+        }
+        return fresh
+    }
+
+    /** Sheet edits land on the sheet copy only. */
+    fun setSheetFilters(filters: AnimeFilterList) {
+        mutableState.update { it.copy(sheetFilters = filters) }
+    }
+
+    /**
+     * Sheet Reset: the copy returns to the source defaults
+     * over a Search listing, or to the unfiltered seed over
+     * Popular/Latest. Over Popular/Latest that is exactly
+     * the state reopening the sheet would show; over a
+     * Search listing it is not — reopening shows the
+     * applied filters, while Reset deliberately goes back
+     * to the defaults. Chip and results wait for Apply.
+     */
+    fun resetSheetFilters() {
+        mutableState.update {
+            it.copy(
+                sheetFilters = if (it.listing is Listing.Search) {
+                    source.getFilterList()
+                } else {
+                    unfilteredSheetFilters(source.getFilterList())
+                },
+            )
+        }
+    }
+
+    /** Apply commits the sheet copy as the enforced filters. */
+    fun applySheetFilters() {
+        val sheet = state.value.sheetFilters ?: return
+        mutableState.update { it.copy(sheetFilters = null) }
+        search(filters = sheet)
+    }
+
+    /** Copies filter states onto a fresh filter list, matched by position and name. */
+    private fun copyFilterStates(from: AnimeFilterList, to: AnimeFilterList): AnimeFilterList {
+        from.zip(to).forEach { (source, target) -> copyFilterState(source, target) }
+        return to
+    }
+
+    private fun copyFilterState(from: AnimeFilter<*>, to: AnimeFilter<*>) {
+        if (from.name != to.name) return
+        when (to) {
+            is AnimeFilter.CheckBox -> if (from is AnimeFilter.CheckBox) to.state = from.state
+            is AnimeFilter.TriState -> if (from is AnimeFilter.TriState) to.state = from.state
+            is AnimeFilter.Text -> if (from is AnimeFilter.Text) to.state = from.state
+            is AnimeFilter.Select<*> -> if (from is AnimeFilter.Select<*>) to.state = from.state
+            is AnimeFilter.Sort -> if (from is AnimeFilter.Sort) to.state = from.state
+            is AnimeFilter.Group<*> -> if (from is AnimeFilter.Group<*>) {
+                val fromChildren = from.state.filterIsInstance<AnimeFilter<*>>()
+                val toChildren = to.state.filterIsInstance<AnimeFilter<*>>()
+                fromChildren.zip(toChildren).forEach { (source, target) ->
+                    copyFilterState(source, target)
+                }
+            }
+            else -> Unit
+        }
     }
 
     fun setDialog(dialog: Dialog?) {
-        mutableState.update { it.copy(dialog = dialog) }
+        // Closing the sheet without Apply discards its copy.
+        mutableState.update {
+            it.copy(dialog = dialog, sheetFilters = if (dialog == null) null else it.sheetFilters)
+        }
     }
 
     fun setToolbarQuery(query: String?) {
@@ -328,16 +997,29 @@ class BrowseAnimeSourceScreenModel(
             query = GetRemoteAnime.QUERY_LATEST,
             filters = AnimeFilterList(),
         )
-        data class Search(override val query: String?, override val filters: AnimeFilterList) : Listing(
+        data class Search(
+            override val query: String?,
+            override val filters: AnimeFilterList,
+            /**
+             * Bumped on every explicit search: filter objects are
+             * edited in place, so without a revision a re-applied
+             * filter set would compare equal and never reload.
+             */
+            val revision: Int = 0,
+        ) : Listing(
             query = query,
             filters = filters,
         )
 
         companion object {
             fun valueOf(query: String?): Listing {
-                return when (query) {
-                    GetRemoteAnime.QUERY_POPULAR -> Popular
-                    GetRemoteAnime.QUERY_LATEST -> Latest
+                return when {
+                    // "See all" and source rows arrive with no
+                    // query: they mean the Popular catalogue, not
+                    // a blank search with no chip selected.
+                    query.isNullOrBlank() -> Popular
+                    query == GetRemoteAnime.QUERY_POPULAR -> Popular
+                    query == GetRemoteAnime.QUERY_LATEST -> Latest
                     else -> Search(query = query, filters = AnimeFilterList()) // filters are filled in later
                 }
             }
@@ -359,8 +1041,24 @@ class BrowseAnimeSourceScreenModel(
     data class State(
         val listing: Listing,
         val filters: AnimeFilterList = AnimeFilterList(),
+        /** The filter sheet's working copy; null while the sheet is closed. */
+        val sheetFilters: AnimeFilterList? = null,
         val toolbarQuery: String? = null,
         val dialog: Dialog? = null,
+        val genreOptions: List<String> = emptyList(),
+        /**
+         * Claimed genres the genre filter itself does not
+         * offer (enforced through a second filter), kept so
+         * the chip row and the "More genres" sheet list them
+         * beside the filter's own options — including after
+         * they are toggled off, ready to re-select.
+         */
+        val appendedGenreOptions: List<String> = emptyList(),
+        val selectedGenre: String? = null,
+        /** The content setting hides this source; the grid gives way to the tier state. */
+        val tierHidden: Boolean = false,
+        /** The source was uninstalled; the missing-source state owns the screen. */
+        val sourceMissing: Boolean = false,
     ) {
         val isUserQuery get() = listing is Listing.Search && !listing.query.isNullOrEmpty()
     }

@@ -42,7 +42,10 @@ class AnimeSourcesFilterScreenModel(
                     mutableState.update {
                         State.Success(
                             items = languagesWithSources,
-                            enabledLanguages = enabledLanguages,
+                            // Normalized to match the normalized group keys.
+                            enabledLanguages = enabledLanguages.mapTo(mutableSetOf()) {
+                                it.trim().lowercase()
+                            },
                             disabledSources = disabledSources,
                         )
                     }
