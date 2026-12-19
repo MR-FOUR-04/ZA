@@ -4,8 +4,11 @@ import org.gradle.api.JavaVersion as GradleJavaVersion
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget as KotlinJvmTarget
 
 object AndroidConfig {
-    // 37 is required by ca.mpreg:imagedecoder:18 (AAR minCompileSdk). Target stays 36.
+    // 37.0 is required by ca.mpreg:imagedecoder:18 (AAR minCompileSdk). API 37 ships
+    // only as platforms;android-37.0, so the minor level is part of the compileSdk.
+    // Target stays 36.
     const val COMPILE_SDK = 37
+    const val COMPILE_SDK_MINOR = 0
     const val TARGET_SDK = 36
     const val MIN_SDK = 26
     const val NDK = "27.1.12297006"
