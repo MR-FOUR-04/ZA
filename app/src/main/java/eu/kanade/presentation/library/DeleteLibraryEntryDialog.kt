@@ -1,7 +1,13 @@
 package eu.kanade.presentation.library
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -9,7 +15,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import dev.icerock.moko.resources.StringResource
+import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
@@ -38,12 +49,15 @@ fun DeleteLibraryEntryDialog(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
         confirmButton = {
             TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 enabled = list.any { it.isChecked },
                 onClick = {
                     onDismissRequest()
@@ -56,11 +70,24 @@ fun DeleteLibraryEntryDialog(
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },
-        title = {
-            Text(text = stringResource(MR.strings.action_remove))
-        },
         text = {
-            Column {
+            // The title scrolls with the checkbox rows instead
+            // of sitting in the dialog's title slot: at short
+            // heights and large font scales the fixed chrome
+            // squeezed the text slot and clipped the rows. With
+            // the title as the first scroll item the buttons
+            // stay pinned and every row stays reachable; when
+            // everything fits there is no scroll range.
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+            ) {
+                Text(
+                    text = stringResource(MR.strings.action_remove),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Spacer(modifier = Modifier.height(16.dp))
                 list.forEach { state ->
                     LabeledCheckbox(
                         label = stringResource(state.value),

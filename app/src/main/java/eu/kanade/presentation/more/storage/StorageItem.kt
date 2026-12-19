@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.entries.components.ItemCover
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.util.toSize
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
@@ -148,6 +150,7 @@ private fun ItemDeleteDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
             TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = {
                     onDelete()
                     onDismissRequest()
@@ -159,6 +162,7 @@ private fun ItemDeleteDialog(
         },
         dismissButton = {
             TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = onDismissRequest,
                 content = {
                     Text(text = stringResource(MR.strings.action_cancel))

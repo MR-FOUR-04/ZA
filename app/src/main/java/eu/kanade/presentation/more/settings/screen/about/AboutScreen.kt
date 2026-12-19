@@ -2,33 +2,61 @@ package eu.kanade.presentation.more.settings.screen.about
 
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.presentation.components.AppBar
-import eu.kanade.presentation.more.LogoHeader
-import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
+import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.VerseSpacing
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.LocalBackPress
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.BuildConfig
+import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.updater.AppUpdateChecker
 import eu.kanade.tachiyomi.data.updater.RELEASE_URL
 import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
@@ -45,12 +73,9 @@ import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.release.interactor.GetApplicationRelease
 import tachiyomi.i18n.MR
-import tachiyomi.presentation.core.components.LinkIcon
-import tachiyomi.presentation.core.components.ScrollbarLazyColumn
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.icons.CustomIcons
-import tachiyomi.presentation.core.icons.Discord
 import tachiyomi.presentation.core.icons.Github
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -58,6 +83,10 @@ import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 
+/**
+ * About Verse: name, version, one credit line for AniList metadata (the
+ * only place that credit appears in the app), and labeled link rows.
+ */
 object AboutScreen : Screen() {
 
     @Composable
@@ -73,134 +102,213 @@ object AboutScreen : Screen() {
             topBar = { scrollBehavior ->
                 AppBar(
                     title = stringResource(MR.strings.pref_category_about),
-                    navigateUp = if (handleBack != null) handleBack::invoke else null,
+                    navigateUp = if (handleBack != null) handleBack::invoke else navigator::pop,
                     scrollBehavior = scrollBehavior,
                 )
             },
         ) { contentPadding ->
-            ScrollbarLazyColumn(
-                contentPadding = contentPadding,
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(contentPadding)
+                    .padding(horizontal = VerseSpacing.screen),
+                verticalArrangement = Arrangement.spacedBy(VerseSpacing.sectionGap),
             ) {
                 item {
-                    LogoHeader()
-                }
-
-                item {
-                    TextPreferenceWidget(
-                        title = stringResource(MR.strings.about_verse_title),
-                        subtitle = stringResource(MR.strings.about_verse_disclaimer),
-                        onPreferenceClick = {},
-                    )
-                }
-
-                item {
-                    TextPreferenceWidget(
-                        title = stringResource(MR.strings.version),
-                        subtitle = getVersionName(withBuildDate = true),
-                        onPreferenceClick = {
-                            val deviceInfo = CrashLogUtil(context).getDebugInfo()
-                            context.copyToClipboard("Debug information", deviceInfo)
-                        },
-                    )
-                }
-
-                if (updaterEnabled) {
-                    item {
-                        TextPreferenceWidget(
-                            title = stringResource(MR.strings.check_for_updates),
-                            widget = {
-                                AnimatedVisibility(visible = isCheckingUpdates) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(28.dp),
-                                        strokeWidth = 3.dp,
-                                    )
-                                }
-                            },
-                            onPreferenceClick = {
-                                if (!isCheckingUpdates) {
-                                    scope.launch {
-                                        isCheckingUpdates = true
-
-                                        checkVersion(
-                                            context = context,
-                                            onAvailableUpdate = { result ->
-                                                val updateScreen = NewUpdateScreen(
-                                                    versionName = result.release.version,
-                                                    changelogInfo = result.release.info,
-                                                    releaseLink = result.release.releaseLink,
-                                                    downloadLink = result.release.downloadLink,
-                                                )
-                                                navigator.push(updateScreen)
-                                            },
-                                            onFinish = {
-                                                isCheckingUpdates = false
-                                            },
-                                        )
-                                    }
-                                }
-                            },
-                        )
-                    }
-                }
-
-                if (!BuildConfig.DEBUG) {
-                    item {
-                        TextPreferenceWidget(
-                            title = stringResource(MR.strings.whats_new),
-                            onPreferenceClick = { uriHandler.openUri(RELEASE_URL) },
-                        )
-                    }
-                }
-
-                item {
-                    TextPreferenceWidget(
-                        title = stringResource(MR.strings.help_translate),
-                        onPreferenceClick = {
-                            uriHandler.openUri(
-                                "https://aniyomi.org/docs/contribute#translation",
-                            )
-                        },
-                    )
-                }
-
-                item {
-                    TextPreferenceWidget(
-                        title = stringResource(MR.strings.licenses),
-                        onPreferenceClick = { navigator.push(OpenSourceLicensesScreen()) },
-                    )
-                }
-
-                item {
-                    TextPreferenceWidget(
-                        title = stringResource(MR.strings.privacy_policy),
-                        onPreferenceClick = { uriHandler.openUri("https://aniyomi.org/privacy/") },
-                    )
-                }
-
-                item {
-                    Row(
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 8.dp),
-                        horizontalArrangement = Arrangement.Center,
+                            .padding(top = VerseSpacing.xl),
                     ) {
-                        LinkIcon(
-                            label = stringResource(MR.strings.website),
-                            icon = Icons.Outlined.Public,
-                            url = "https://aniyomi.org",
+                        Image(
+                            painter = painterResource(R.mipmap.ic_launcher),
+                            contentDescription = null,
+                            modifier = Modifier.size(72.dp),
                         )
-                        LinkIcon(
-                            label = "Discord",
-                            icon = CustomIcons.Discord,
-                            url = "https://discord.gg/F32UjdJZrR",
+                        Text(
+                            text = stringResource(MR.strings.about_verse_title),
+                            style = MaterialTheme.typography.headlineMedium,
                         )
-                        LinkIcon(
-                            label = "GitHub",
-                            icon = CustomIcons.Github,
-                            url = "https://github.com/aniyomiorg/aniyomi",
+                        Text(
+                            text = getVersionName(withBuildDate = false),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            text = stringResource(MR.strings.verse_profile_about_anilist_credit),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
                         )
                     }
                 }
+
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(VerseRadius.card),
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column {
+                            AboutRow(
+                                icon = Icons.Outlined.ContentCopy,
+                                label = stringResource(MR.strings.verse_profile_copy_debug),
+                                value = getVersionName(withBuildDate = true),
+                                showChevron = false,
+                                onClick = {
+                                    val deviceInfo = CrashLogUtil(context).getDebugInfo()
+                                    context.copyToClipboard("Debug information", deviceInfo)
+                                    context.toast(MR.strings.verse_copied)
+                                },
+                            )
+                            if (updaterEnabled) {
+                                AboutRow(
+                                    icon = Icons.Outlined.SystemUpdate,
+                                    label = stringResource(MR.strings.check_for_updates),
+                                    trailing = {
+                                        AnimatedVisibility(visible = isCheckingUpdates) {
+                                            CircularProgressIndicator(
+                                                color = verseGoldTextColor(),
+                                                modifier = Modifier.size(24.dp),
+                                                strokeWidth = 3.dp,
+                                            )
+                                        }
+                                    },
+                                    onClick = {
+                                        if (!isCheckingUpdates) {
+                                            scope.launch {
+                                                isCheckingUpdates = true
+                                                checkVersion(
+                                                    context = context,
+                                                    onAvailableUpdate = { result ->
+                                                        val updateScreen = NewUpdateScreen(
+                                                            versionName = result.release.version,
+                                                            changelogInfo = result.release.info,
+                                                            releaseLink = result.release.releaseLink,
+                                                            downloadLink = result.release.downloadLink,
+                                                        )
+                                                        navigator.push(updateScreen)
+                                                    },
+                                                    onFinish = {
+                                                        isCheckingUpdates = false
+                                                    },
+                                                )
+                                            }
+                                        }
+                                    },
+                                )
+                            }
+                            if (!BuildConfig.DEBUG) {
+                                AboutRow(
+                                    icon = Icons.Outlined.NewReleases,
+                                    label = stringResource(MR.strings.whats_new),
+                                    onClick = { uriHandler.openUri(RELEASE_URL) },
+                                )
+                            }
+                            AboutRow(
+                                icon = Icons.Outlined.Public,
+                                label = stringResource(MR.strings.website),
+                                value = "asgardverse.com",
+                                onClick = { uriHandler.openUri("https://asgardverse.com") },
+                            )
+                            AboutRow(
+                                icon = CustomIcons.Github,
+                                label = stringResource(MR.strings.verse_profile_github),
+                                value = "github.com/MR-FOUR-04/ZA",
+                                onClick = {
+                                    uriHandler.openUri("https://github.com/MR-FOUR-04/ZA")
+                                },
+                            )
+                            AboutRow(
+                                icon = Icons.Outlined.Code,
+                                label = stringResource(MR.strings.licenses),
+                                onClick = { navigator.push(OpenSourceLicensesScreen()) },
+                                showDivider = false,
+                            )
+                        }
+                    }
+                }
+
+                item { Spacer(modifier = Modifier.height(VerseSpacing.lg)) }
+            }
+        }
+    }
+
+    @Composable
+    private fun AboutRow(
+        icon: ImageVector,
+        label: String,
+        onClick: () -> Unit,
+        value: String? = null,
+        trailing: (@Composable () -> Unit)? = null,
+        showDivider: Boolean = true,
+        showChevron: Boolean = true,
+    ) {
+        Column {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onClick)
+                    .padding(horizontal = VerseSpacing.lg, vertical = VerseSpacing.md),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+                Spacer(modifier = Modifier.size(VerseSpacing.md))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.bodyLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (value != null) {
+                        Text(
+                            text = value,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+                if (trailing != null) {
+                    trailing()
+                    Spacer(modifier = Modifier.size(VerseSpacing.sm))
+                }
+                if (showChevron) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            if (showDivider) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = VerseSpacing.lg + 40.dp + VerseSpacing.md,
+                            end = VerseSpacing.lg,
+                        )
+                        .height(1.dp)
+                        .background(MaterialTheme.colorScheme.outlineVariant),
+                )
             }
         }
     }

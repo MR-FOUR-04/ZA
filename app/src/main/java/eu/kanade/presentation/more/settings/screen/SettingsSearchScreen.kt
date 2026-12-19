@@ -38,7 +38,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -159,7 +158,6 @@ class SettingsSearchScreen(
         ) { contentPadding ->
             SearchResult(
                 searchKey = textFieldState.text.toString(),
-                isPlayer = isPlayer,
                 listState = listState,
                 contentPadding = contentPadding,
             ) { result ->
@@ -173,7 +171,6 @@ class SettingsSearchScreen(
 @Composable
 private fun SearchResult(
     searchKey: String,
-    isPlayer: Boolean,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
     contentPadding: PaddingValues = PaddingValues(),
@@ -182,9 +179,12 @@ private fun SearchResult(
     if (searchKey.isEmpty()) return
 
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
-    val context = LocalContext.current
 
-    val index = if (isPlayer) getPlayerIndex() else getIndex() + getPlayerIndex()
+    // Player settings are the only searchable settings left: the
+    // old all-settings search entry is gone, and its index would
+    // have routed straight to legacy screens (the data screen
+    // included) outside Advanced.
+    val index = getPlayerIndex()
     val result by produceState<List<SearchResultItem>?>(initialValue = null, searchKey) {
         value = index.asSequence()
             .flatMap { settingsData ->
@@ -221,9 +221,6 @@ private fun SearchResult(
                             title = p.title,
                             breadcrumbs = getLocalizedBreadcrumb(
                                 nodes = buildList {
-                                    if (!isPlayer && settingsData.playerSettings) {
-                                        add(AYMR.strings.label_player_settings.getString(context))
-                                    }
                                     add(settingsData.title)
                                     if (categoryTitle != null) add(categoryTitle)
                                 },
@@ -287,24 +284,12 @@ private fun SearchResult(
 
 @Composable
 @NonRestartableComposable
-private fun getIndex() = settingScreens
-    .map { screen ->
-        SettingsData(
-            title = stringResource(screen.getTitleRes()),
-            route = screen,
-            contents = screen.getPreferences(),
-        )
-    }
-
-@Composable
-@NonRestartableComposable
 private fun getPlayerIndex() = playerSettingScreens
     .map { screen ->
         SettingsData(
             title = stringResource(screen.getTitleRes()),
             route = screen,
             contents = screen.getPreferences(),
-            playerSettings = true,
         )
     }
 
@@ -328,23 +313,10 @@ private val playerSettingScreens = listOf(
     PlayerSettingsAdvancedScreen,
 )
 
-private val settingScreens = listOf(
-    SettingsAppearanceScreen,
-    SettingsLibraryScreen,
-    SettingsReaderScreen,
-    SettingsDownloadScreen,
-    SettingsTrackingScreen,
-    SettingsBrowseScreen,
-    SettingsDataScreen,
-    SettingsSecurityScreen,
-    SettingsAdvancedScreen,
-)
-
 private data class SettingsData(
     val title: String,
     val route: VoyagerScreen,
     val contents: List<Preference>,
-    val playerSettings: Boolean = false,
 )
 
 private data class SearchResultItem(

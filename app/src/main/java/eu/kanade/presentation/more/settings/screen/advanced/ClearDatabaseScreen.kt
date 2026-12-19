@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FlipToBack
 import androidx.compose.material.icons.outlined.SelectAll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +33,7 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.browse.manga.components.MangaSourceIcon
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.collections.immutable.persistentListOf
@@ -74,6 +76,7 @@ class ClearDatabaseScreen : Screen() {
                         onDismissRequest = model::hideConfirmation,
                         confirmButton = {
                             TextButton(
+                                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                                 onClick = {
                                     scope.launchUI {
                                         model.removeMangaBySourceId()
@@ -87,7 +90,9 @@ class ClearDatabaseScreen : Screen() {
                             }
                         },
                         dismissButton = {
-                            TextButton(onClick = model::hideConfirmation) {
+                            TextButton(
+                                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                                onClick = model::hideConfirmation) {
                                 Text(text = stringResource(MR.strings.action_cancel))
                             }
                         },

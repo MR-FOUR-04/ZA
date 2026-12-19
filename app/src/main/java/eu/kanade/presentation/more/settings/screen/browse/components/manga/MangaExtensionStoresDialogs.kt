@@ -7,6 +7,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -20,6 +21,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import eu.kanade.presentation.theme.verseGoldTextColor
 import kotlinx.coroutines.delay
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
@@ -72,6 +74,7 @@ fun MangaExtensionStoreCreateDialog(
         },
         confirmButton = {
             TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 onClick = { onCreate(state.text.toString()) },
                 enabled = !processing && state.text.isNotEmpty() && !storeAlreadyExists,
             ) {
@@ -87,7 +90,9 @@ fun MangaExtensionStoreCreateDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -116,7 +121,9 @@ fun MangaExtensionStoreDeleteDialog(
             Text(text = stringResource(MR.strings.extensionStoresScreen_deleteStore_body, storeName, storeIndexUrl))
         },
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = {
                 onDelete()
                 onDismissRequest()
             }) {
@@ -124,7 +131,9 @@ fun MangaExtensionStoreDeleteDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -171,7 +180,9 @@ fun MangaExtensionStoreConfirmDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onCreate, enabled = !storeAlreadyExists && !processing) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onCreate, enabled = !storeAlreadyExists && !processing) {
                 Text(
                     text = stringResource(
                         resource = if (processing) {
@@ -184,7 +195,9 @@ fun MangaExtensionStoreConfirmDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },

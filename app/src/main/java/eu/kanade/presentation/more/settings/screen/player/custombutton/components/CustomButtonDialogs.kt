@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -26,6 +27,7 @@ import dev.icerock.moko.resources.StringResource
 import eu.kanade.presentation.more.settings.screen.player.editor.codeeditor.githubTheme
 import eu.kanade.presentation.more.settings.screen.player.editor.codeeditor.luaHighlight
 import eu.kanade.presentation.more.settings.screen.player.editor.codeeditor.toAnnotatedString
+import eu.kanade.presentation.theme.verseGoldTextColor
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.delay
 import tachiyomi.domain.custombuttons.model.CustomButton
@@ -80,6 +82,7 @@ fun CustomButtonButtonDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
             TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                 enabled = title.isNotEmpty() && content.text.isNotEmpty() && !titleAlreadyExists,
                 onClick = {
                     onAction(title, content.text, longPressContent.text, startUp.text)
@@ -90,7 +93,9 @@ fun CustomButtonButtonDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -223,7 +228,9 @@ fun CustomButtonDeleteDialog(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = {
                 onDelete()
                 onDismissRequest()
             }) {
@@ -231,7 +238,9 @@ fun CustomButtonDeleteDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },

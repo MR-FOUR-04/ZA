@@ -1,12 +1,16 @@
 package eu.kanade.presentation.more.settings.widget
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -22,7 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.ScrollbarLazyColumn
 import tachiyomi.presentation.core.i18n.stringResource
@@ -48,11 +55,30 @@ fun <T> ListPreferenceWidget(
     if (isDialogShown) {
         AlertDialog(
             onDismissRequest = { isDialogShown = false },
-            title = { Text(text = title) },
             text = {
+                // The title scrolls with the entries instead of
+                // sitting in the dialog's title slot: at short
+                // heights and large font scales the fixed chrome
+                // (the capped title box plus stacked buttons)
+                // squeezed the text slot to nothing and clipped
+                // the buttons. With the title as the first scroll
+                // item the buttons stay pinned and fully visible,
+                // and the whole title stays reachable; when
+                // everything fits there is no scroll range.
                 Box {
                     val state = rememberLazyListState()
                     ScrollbarLazyColumn(state = state) {
+                        item {
+                            Column {
+                                Text(
+                                    text = title,
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.semantics { heading() },
+                                )
+                                Spacer(modifier = Modifier.height(16.dp))
+                            }
+                        }
                         entries.forEach { current ->
                             val isSelected = value == current.key
                             item {
@@ -72,7 +98,9 @@ fun <T> ListPreferenceWidget(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { isDialogShown = false }) {
+                TextButton(
+                    colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                    onClick = { isDialogShown = false }) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
             },
@@ -104,7 +132,9 @@ private fun DialogRow(
         Text(
             text = label,
             style = MaterialTheme.typography.bodyLarge.merge(),
-            modifier = Modifier.padding(start = 24.dp),
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 24.dp),
         )
     }
 }

@@ -14,6 +14,7 @@ import androidx.compose.material.icons.outlined.FlipToBack
 import androidx.compose.material.icons.outlined.SelectAll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,7 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.browse.anime.components.AnimeSourceIcon
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.animesource.model.FetchType
 import eu.kanade.tachiyomi.util.system.toast
@@ -81,6 +83,7 @@ class ClearAnimeDatabaseScreen : Screen() {
                         onDismissRequest = model::hideConfirmation,
                         confirmButton = {
                             TextButton(
+                                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                                 onClick = {
                                     scope.launchUI {
                                         model.removeAnimeBySourceId()
@@ -94,7 +97,9 @@ class ClearAnimeDatabaseScreen : Screen() {
                             }
                         },
                         dismissButton = {
-                            TextButton(onClick = model::hideConfirmation) {
+                            TextButton(
+                                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                                onClick = model::hideConfirmation) {
                                 Text(text = stringResource(MR.strings.action_cancel))
                             }
                         },

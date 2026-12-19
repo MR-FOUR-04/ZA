@@ -1,10 +1,12 @@
 package eu.kanade.presentation.library.components
 
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.zIndex
+import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -15,6 +17,7 @@ internal fun GlobalSearchItem(
     modifier: Modifier = Modifier,
 ) {
     TextButton(
+        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
         modifier = modifier,
         onClick = onClick,
     ) {

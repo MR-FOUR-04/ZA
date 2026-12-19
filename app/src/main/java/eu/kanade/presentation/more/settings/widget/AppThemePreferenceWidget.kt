@@ -46,6 +46,7 @@ import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.domain.ui.model.AppTheme
 import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.theme.TachiyomiTheme
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.util.system.DeviceUtil
 import eu.kanade.tachiyomi.util.system.isDynamicColorAvailable
 import tachiyomi.core.common.preference.InMemoryPreferenceStore
@@ -118,7 +119,7 @@ private fun AppThemesList(
                         .fillMaxWidth()
                         .secondaryItemAlpha(),
                     textAlign = TextAlign.Center,
-                    maxLines = 2,
+                    maxLines = Int.MAX_VALUE,
                     minLines = 2,
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -139,7 +140,7 @@ fun AppThemePreviewItem(
             .border(
                 width = 4.dp,
                 color = if (selected) {
-                    MaterialTheme.colorScheme.primary
+                    verseGoldTextColor()
                 } else {
                     DividerDefaults.color
                 },
@@ -177,7 +178,7 @@ fun AppThemePreviewItem(
                     Icon(
                         imageVector = Icons.Filled.CheckCircle,
                         contentDescription = stringResource(MR.strings.selected),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = verseGoldTextColor(),
                     )
                 }
             }

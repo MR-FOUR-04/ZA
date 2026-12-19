@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
+import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 
 @Composable
@@ -22,7 +23,7 @@ fun TextPreferenceWidget(
     title: String? = null,
     subtitle: String? = null,
     icon: ImageVector? = null,
-    iconTint: Color = MaterialTheme.colorScheme.primary,
+    iconTint: Color = verseGoldTextColor(),
     widget: @Composable (() -> Unit)? = null,
     onPreferenceClick: (() -> Unit)? = null,
 ) {
@@ -37,7 +38,7 @@ fun TextPreferenceWidget(
                         .padding(horizontal = PrefsHorizontalPadding)
                         .secondaryItemAlpha(),
                     style = MaterialTheme.typography.bodySmall,
-                    maxLines = 10,
+                    maxLines = Int.MAX_VALUE,
                 )
             }
         } else {

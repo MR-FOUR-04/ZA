@@ -1,8 +1,12 @@
 package eu.kanade.presentation.history
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -11,8 +15,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
+import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.presentation.core.components.LabeledCheckbox
@@ -29,20 +38,32 @@ fun HistoryDeleteDialog(
     var removeEverything by remember { mutableStateOf(false) }
 
     AlertDialog(
-        title = {
-            Text(text = stringResource(MR.strings.action_remove))
-        },
         text = {
+            // The title scrolls with the body instead of sitting
+            // in the dialog's title slot: at short heights and
+            // large font scales the fixed chrome (title lines
+            // plus stacked buttons) squeezed the text slot and
+            // clipped the body and checkbox row. With the title
+            // as the first scroll item the buttons stay pinned
+            // and fully visible, and every line stays reachable;
+            // when everything fits there is no scroll range.
             Column(
-                verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+                modifier = Modifier.verticalScroll(rememberScrollState()),
             ) {
+                Text(
+                    text = stringResource(MR.strings.action_remove),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Spacer(modifier = Modifier.height(16.dp))
                 val subtitle = if (isManga) {
                     MR.strings.dialog_with_checkbox_remove_description
                 } else {
                     AYMR.strings.dialog_with_checkbox_remove_description_anime
                 }
                 Text(text = stringResource(subtitle))
-
+                Spacer(modifier = Modifier.height(MaterialTheme.padding.small))
                 LabeledCheckbox(
                     label = if (isManga) {
                         stringResource(AYMR.strings.dialog_with_checkbox_reset)
@@ -56,7 +77,9 @@ fun HistoryDeleteDialog(
         },
         onDismissRequest = onDismissRequest,
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = {
                 onDelete(removeEverything)
                 onDismissRequest()
             }) {
@@ -64,7 +87,9 @@ fun HistoryDeleteDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
@@ -77,15 +102,28 @@ fun HistoryDeleteAllDialog(
     onDelete: () -> Unit,
 ) {
     AlertDialog(
-        title = {
-            Text(text = stringResource(MR.strings.action_remove_everything))
-        },
         text = {
-            Text(text = stringResource(MR.strings.clear_history_confirmation))
+            // Title in the scroll slot, as in HistoryDeleteDialog:
+            // the fixed title chrome clipped the body at short
+            // heights and large font scales.
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+            ) {
+                Text(
+                    text = stringResource(MR.strings.action_remove_everything),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(text = stringResource(MR.strings.clear_history_confirmation))
+            }
         },
         onDismissRequest = onDismissRequest,
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = {
                 onDelete()
                 onDismissRequest()
             }) {
@@ -93,7 +131,9 @@ fun HistoryDeleteAllDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },

@@ -3,14 +3,22 @@ package eu.kanade.presentation.more.settings.screen.appearance
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,6 +32,9 @@ import androidx.core.os.LocaleListCompat
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.components.AppBar
+import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.VerseSpacing
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.util.system.LocaleHelper
@@ -43,6 +54,19 @@ class AppLanguageScreen : Screen() {
         val navigator = LocalNavigator.currentOrThrow
 
         val langs = remember { getLangs(context) }
+        var searchQuery by remember { mutableStateOf("") }
+        val visibleLangs = remember(langs, searchQuery) {
+            val query = searchQuery.trim()
+            if (query.isEmpty()) {
+                langs
+            } else {
+                langs.filter { lang ->
+                    lang.displayName.contains(query, ignoreCase = true) ||
+                        lang.localizedDisplayName?.contains(query, ignoreCase = true) == true ||
+                        lang.langTag.contains(query, ignoreCase = true)
+                }
+            }
+        }
         var currentLanguage by remember {
             mutableStateOf(AppCompatDelegate.getApplicationLocales().get(0)?.toLanguageTag() ?: "")
         }
@@ -65,10 +89,57 @@ class AppLanguageScreen : Screen() {
                 )
             },
         ) { contentPadding ->
-            LazyColumn(
-                modifier = Modifier.padding(contentPadding),
-            ) {
-                items(langs) {
+            Column(modifier = Modifier.padding(contentPadding)) {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    placeholder = {
+                        Text(text = stringResource(MR.strings.verse_language_search_hint))
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Outlined.Search,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    },
+                    trailingIcon = if (searchQuery.isNotEmpty()) {
+                        {
+                            IconButton(onClick = { searchQuery = "" }) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Close,
+                                    contentDescription = stringResource(
+                                        MR.strings.verse_language_clear_search,
+                                    ),
+                                )
+                            }
+                        }
+                    } else {
+                        null
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(VerseRadius.card),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                        focusedBorderColor = verseGoldTextColor(),
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = VerseSpacing.screen, vertical = VerseSpacing.sm),
+                )
+                if (visibleLangs.isEmpty()) {
+                    Text(
+                        text = stringResource(MR.strings.verse_language_no_results),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(
+                            horizontal = VerseSpacing.screen,
+                            vertical = VerseSpacing.lg,
+                        ),
+                    )
+                }
+                LazyColumn {
+                    items(visibleLangs) {
                     ListItem(
                         modifier = Modifier.clickable {
                             currentLanguage = it.langTag
@@ -84,11 +155,12 @@ class AppLanguageScreen : Screen() {
                                 Icon(
                                     imageVector = Icons.Default.Check,
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
+                                    tint = verseGoldTextColor(),
                                 )
                             }
                         },
                     )
+                    }
                 }
             }
         }

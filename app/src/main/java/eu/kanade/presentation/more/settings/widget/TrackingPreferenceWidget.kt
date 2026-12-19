@@ -44,7 +44,7 @@ fun TrackingPreferenceWidget(
                 modifier = Modifier
                     .weight(1f)
                     .padding(horizontal = 16.dp),
-                maxLines = 1,
+                maxLines = Int.MAX_VALUE,
                 style = MaterialTheme.typography.titleLarge,
                 fontSize = TitleFontSize,
             )

@@ -8,28 +8,30 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material.icons.rounded.CheckBoxOutlineBlank
-import androidx.compose.material.icons.rounded.DisabledByDefault
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import eu.kanade.presentation.theme.VerseSpacing
+import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.i18n.MR
-import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
@@ -45,14 +47,16 @@ fun ScanlatorFilterDialog(
     val mutableExcludedScanlators = remember(excludedScanlators) { excludedScanlators.toMutableStateList() }
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        title = { Text(text = stringResource(MR.strings.exclude_scanlators)) },
+        // The title matches the rows' language (Shown/Hidden), not
+        // the exclusion the old title named.
+        title = { Text(text = stringResource(MR.strings.verse_work_scanlators_title)) },
         text = textFunc@{
             if (sortedAvailableScanlators.isEmpty()) {
                 Text(text = stringResource(MR.strings.no_scanlators_found))
                 return@textFunc
             }
             Box {
-                val state = rememberLazyListState()
+                val state = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
                 LazyColumn(state = state) {
                     sortedAvailableScanlators.forEach { scanlator ->
                         item {
@@ -70,25 +74,41 @@ fun ScanlatorFilterDialog(
                                     .minimumInteractiveComponentSize()
                                     .clip(MaterialTheme.shapes.small)
                                     .fillMaxWidth()
-                                    .padding(horizontal = MaterialTheme.padding.small),
+                                    .padding(horizontal = VerseSpacing.sm),
                             ) {
+                                // Checked means Shown, everywhere: the
+                                // checkbox, its gold tint, the row label,
+                                // and the set OK returns all agree.
                                 Icon(
                                     imageVector = if (isExcluded) {
-                                        Icons.Rounded.DisabledByDefault
-                                    } else {
                                         Icons.Rounded.CheckBoxOutlineBlank
+                                    } else {
+                                        Icons.Rounded.CheckBox
                                     },
                                     tint = if (isExcluded) {
-                                        MaterialTheme.colorScheme.primary
+                                        MaterialTheme.colorScheme.onSurfaceVariant
                                     } else {
-                                        LocalContentColor.current
+                                        verseGoldTextColor()
                                     },
                                     contentDescription = null,
                                 )
                                 Text(
                                     text = scanlator,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    modifier = Modifier.padding(start = 24.dp),
+                                    modifier = Modifier
+                                        .padding(start = 24.dp)
+                                        .weight(1f),
+                                )
+                                Text(
+                                    text = stringResource(
+                                        if (isExcluded) {
+                                            MR.strings.verse_work_scanlator_hidden
+                                        } else {
+                                            MR.strings.verse_work_scanlator_shown
+                                        },
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                         }
@@ -108,20 +128,29 @@ fun ScanlatorFilterDialog(
                 }
             } else {
                 FlowRow {
-                    if (mutableExcludedScanlators.isEmpty()) {
-                        TextButton(onClick = { mutableExcludedScanlators.addAll(availableScanlators) }) {
-                            Text(text = stringResource(MR.strings.action_select_all))
-                        }
-                    } else {
-                        TextButton(onClick = mutableExcludedScanlators::clear) {
-                            Text(text = stringResource(MR.strings.action_reset))
-                        }
+                    // The buttons name what they do to the rows: Show
+                    // all checks every scanlator (excludes none), Hide
+                    // all unchecks every one (excludes all). OK is the
+                    // one gold primary; the rest stay neutral.
+                    TextButton(
+                        onClick = mutableExcludedScanlators::clear,
+                    ) {
+                        Text(text = stringResource(MR.strings.verse_work_scanlator_show_all))
+                    }
+                    TextButton(
+                        onClick = {
+                            mutableExcludedScanlators.clear()
+                            mutableExcludedScanlators.addAll(sortedAvailableScanlators)
+                        },
+                    ) {
+                        Text(text = stringResource(MR.strings.verse_work_scanlator_hide_all))
                     }
                     Spacer(modifier = Modifier.weight(1f))
                     TextButton(onClick = onDismissRequest) {
                         Text(text = stringResource(MR.strings.action_cancel))
                     }
                     TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                         onClick = {
                             onConfirm(mutableExcludedScanlators.toSet())
                             onDismissRequest()

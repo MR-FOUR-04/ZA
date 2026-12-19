@@ -5,18 +5,13 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
-import androidx.fragment.app.FragmentActivity
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.more.settings.Preference
 import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
-import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresScreen
 import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
-import eu.kanade.tachiyomi.util.system.AuthenticatorUtil.authenticate
 import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.persistentMapOf
 import mihon.domain.extension.anime.interactor.GetAnimeExtensionStoreCountAsFlow
 import mihon.domain.extension.manga.interactor.GetMangaExtensionStoreCountAsFlow
 import tachiyomi.core.common.i18n.stringResource
@@ -35,7 +30,6 @@ object SettingsBrowseScreen : SearchableSettings {
 
     @Composable
     override fun getPreferences(): List<Preference> {
-        val context = LocalContext.current
         val navigator = LocalNavigator.currentOrThrow
 
         val sourcePreferences = remember { Injekt.get<SourcePreferences>() }
@@ -79,51 +73,11 @@ object SettingsBrowseScreen : SearchableSettings {
                             navigator.push(MangaExtensionStoresScreen())
                         },
                     ),
-                    Preference.PreferenceItem.TextPreference(
-                        title = stringResource(MR.strings.communityStores_title),
-                        subtitle = stringResource(MR.strings.communityStores_settingsSubtitle),
-                        onClick = {
-                            navigator.push(CommunityStoresScreen())
-                        },
-                    ),
+                    // Community stores live in the Sources room; no
+                    // second entry point here (it only looped back).
                 ),
             ),
-            Preference.PreferenceGroup(
-                title = stringResource(MR.strings.pref_category_nsfw_content),
-                preferenceItems = persistentListOf(
-                    Preference.PreferenceItem.ListPreference(
-                        preference = sourcePreferences.mangaContentTierPreference(),
-                        entries = persistentMapOf(
-                            0 to stringResource(MR.strings.pref_manga_content_tier_safe_only),
-                            1 to stringResource(MR.strings.pref_manga_content_tier_safe_mixed),
-                            2 to stringResource(MR.strings.pref_manga_content_tier_all),
-                        ),
-                        title = stringResource(MR.strings.pref_manga_content_tier),
-                        onValueChanged = { newTier ->
-                            // Raising the tier keeps the old toggle's biometric gate.
-                            if (newTier > sourcePreferences.mangaContentTier().ordinal) {
-                                (context as FragmentActivity).authenticate(
-                                    title = context.stringResource(MR.strings.pref_category_nsfw_content),
-                                )
-                            } else {
-                                true
-                            }
-                        },
-                    ),
-                    Preference.PreferenceItem.SwitchPreference(
-                        preference = sourcePreferences.showNsfwSource(),
-                        title = stringResource(MR.strings.pref_show_nsfw_anime_source),
-                        onValueChanged = {
-                            (context as FragmentActivity).authenticate(
-                                title = context.stringResource(MR.strings.pref_category_nsfw_content),
-                            )
-                        },
-                    ),
-                    Preference.PreferenceItem.InfoPreference(
-                        stringResource(MR.strings.parental_controls_info),
-                    ),
-                ),
-            ),
+
         )
     }
 }

@@ -1,14 +1,21 @@
 package eu.kanade.presentation.entries.manga.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkRemove
@@ -18,34 +25,35 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.FileDownloadOff
 import androidx.compose.material.icons.outlined.RemoveDone
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.entries.components.DotSeparatorText
+import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import me.saket.swipe.SwipeableActionsBox
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.i18n.MR
-import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
-import tachiyomi.presentation.core.components.material.SECONDARY_ALPHA
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.selectedBackground
 
+/**
+ * Chapter row: number badge, title, date, read state, and download state.
+ * Every state is readable at a glance — no mystery icons.
+ */
 @Composable
 fun MangaChapterListItem(
     title: String,
@@ -65,13 +73,15 @@ fun MangaChapterListItem(
     onDownloadClick: ((ChapterDownloadAction) -> Unit)?,
     onChapterSwipe: (LibraryPreferences.ChapterSwipeAction) -> Unit,
     modifier: Modifier = Modifier,
+    chapterNumberLabel: String? = null,
+    isNextUnread: Boolean = false,
 ) {
     val start = getSwipeAction(
         action = chapterSwipeStartAction,
         read = read,
         bookmark = bookmark,
         downloadState = downloadStateProvider(),
-        background = MaterialTheme.colorScheme.primaryContainer,
+        background = MaterialTheme.colorScheme.surfaceContainerHigh,
         onSwipe = { onChapterSwipe(chapterSwipeStartAction) },
     )
     val end = getSwipeAction(
@@ -79,7 +89,7 @@ fun MangaChapterListItem(
         read = read,
         bookmark = bookmark,
         downloadState = downloadStateProvider(),
-        background = MaterialTheme.colorScheme.primaryContainer,
+        background = MaterialTheme.colorScheme.surfaceContainerHigh,
         onSwipe = { onChapterSwipe(chapterSwipeEndAction) },
     )
 
@@ -93,58 +103,134 @@ fun MangaChapterListItem(
         Row(
             modifier = modifier
                 .selectedBackground(selected)
+                .then(
+                    if (isNextUnread && !selected) {
+                        Modifier.background(
+                            MaterialTheme.colorScheme.surfaceContainerHigh,
+                        )
+                    } else {
+                        Modifier
+                    },
+                )
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = onLongClick,
                 )
                 .padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
+            // The badge slot is always reserved so titles never shift; it
+            // grows past 46dp for long numbers like 1000.5.
+            Box(
+                modifier = Modifier
+                    .widthIn(min = 46.dp)
+                    .height(46.dp)
+                    .clip(RoundedCornerShape(VerseRadius.cover))
+                    .background(
+                        if (isNextUnread) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerHigh
+                        },
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                val badgeLabel = chapterNumberLabel ?: "–"
+                Text(
+                    text = badgeLabel,
+                    style = if (badgeLabel.length >= 4) {
+                        MaterialTheme.typography.labelMedium
+                    } else {
+                        MaterialTheme.typography.labelLarge
+                    },
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    color = if (isNextUnread) {
+                        MaterialTheme.colorScheme.onPrimary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    modifier = Modifier.padding(horizontal = 6.dp),
+                )
+            }
+            Spacer(modifier = Modifier.width(12.dp))
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically,
-
                 ) {
-                    var textHeight by remember { mutableIntStateOf(0) }
                     if (!read) {
                         Icon(
                             imageVector = Icons.Filled.Circle,
                             contentDescription = stringResource(MR.strings.unread),
-                            modifier = Modifier
-                                .height(8.dp)
-                                .padding(end = 4.dp),
-                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.height(8.dp),
+                            tint = verseGoldTextColor(),
                         )
                     }
                     if (bookmark) {
                         Icon(
                             imageVector = Icons.Filled.Bookmark,
                             contentDescription = stringResource(MR.strings.action_filter_bookmarked),
-                            modifier = Modifier
-                                .sizeIn(maxHeight = with(LocalDensity.current) { textHeight.toDp() - 2.dp }),
-                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(16.dp),
+                            tint = verseGoldTextColor(),
                         )
                     }
                     Text(
                         text = title,
                         style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 1,
+                        fontWeight = if (read) FontWeight.Normal else FontWeight.Medium,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        onTextLayout = { textHeight = it.size.height },
-                        color = LocalContentColor.current.copy(alpha = if (read) DISABLED_ALPHA else 1f),
+                        color = if (read) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                        modifier = Modifier.weight(1f, fill = false),
                     )
+                    if (isNextUnread) {
+                        Text(
+                            text = stringResource(MR.strings.verse_work_next),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(MaterialTheme.colorScheme.primary)
+                                .padding(horizontal = 6.dp, vertical = 2.dp),
+                        )
+                    }
                 }
 
-                Row {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
                     val subtitleStyle = MaterialTheme.typography.bodySmall
                         .merge(
-                            color = LocalContentColor.current
-                                .copy(alpha = if (read) DISABLED_ALPHA else SECONDARY_ALPHA),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                ,
                         )
                     ProvideTextStyle(value = subtitleStyle) {
+                        if (read) {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = stringResource(MR.strings.verse_work_read_state),
+                                modifier = Modifier.size(14.dp),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                text = stringResource(MR.strings.verse_work_read_state),
+                                maxLines = 1,
+                            )
+                            if (date != null || readProgress != null || scanlator != null) {
+                                DotSeparatorText()
+                            }
+                        }
                         if (date != null) {
                             Text(
                                 text = date,
@@ -154,11 +240,13 @@ fun MangaChapterListItem(
                             if (readProgress != null || scanlator != null) DotSeparatorText()
                         }
                         if (readProgress != null) {
+                            // Progress keeps the subtitle weight (not the
+                            // dimmest alpha) so "Page 12" stays readable.
                             Text(
                                 text = readProgress,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                color = LocalContentColor.current.copy(alpha = DISABLED_ALPHA),
+                                fontWeight = FontWeight.Medium,
                             )
                             if (scanlator != null) DotSeparatorText()
                         }
@@ -167,23 +255,28 @@ fun MangaChapterListItem(
                                 text = scanlator,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
                         }
                     }
                 }
             }
 
-            ChapterDownloadIndicator(
-                enabled = downloadIndicatorEnabled,
-                modifier = Modifier.padding(start = 4.dp),
-                downloadStateProvider = downloadStateProvider,
-                downloadProgressProvider = downloadProgressProvider,
-                onClick = { onDownloadClick?.invoke(it) },
-            )
+            // No download handler (local/stub source): no dead icon at all.
+            if (onDownloadClick != null) {
+                ChapterDownloadIndicator(
+                    enabled = downloadIndicatorEnabled,
+                    modifier = Modifier.padding(start = 4.dp),
+                    downloadStateProvider = downloadStateProvider,
+                    downloadProgressProvider = downloadProgressProvider,
+                    onClick = onDownloadClick,
+                )
+            }
         }
     }
 }
 
+@Composable
 private fun getSwipeAction(
     action: LibraryPreferences.ChapterSwipeAction,
     read: Boolean,
@@ -195,12 +288,18 @@ private fun getSwipeAction(
     return when (action) {
         LibraryPreferences.ChapterSwipeAction.ToggleRead -> swipeAction(
             icon = if (!read) Icons.Outlined.Done else Icons.Outlined.RemoveDone,
+            contentDescription = stringResource(
+                if (!read) MR.strings.action_mark_as_read else MR.strings.action_mark_as_unread,
+            ),
             background = background,
             isUndo = read,
             onSwipe = onSwipe,
         )
         LibraryPreferences.ChapterSwipeAction.ToggleBookmark -> swipeAction(
             icon = if (!bookmark) Icons.Outlined.BookmarkAdd else Icons.Outlined.BookmarkRemove,
+            contentDescription = stringResource(
+                if (!bookmark) MR.strings.action_bookmark else MR.strings.action_remove_bookmark,
+            ),
             background = background,
             isUndo = bookmark,
             onSwipe = onSwipe,
@@ -211,6 +310,13 @@ private fun getSwipeAction(
                 MangaDownload.State.QUEUE, MangaDownload.State.DOWNLOADING -> Icons.Outlined.FileDownloadOff
                 MangaDownload.State.DOWNLOADED -> Icons.Outlined.Delete
             },
+            contentDescription = stringResource(
+                when (downloadState) {
+                    MangaDownload.State.DOWNLOADED -> MR.strings.action_delete
+                    MangaDownload.State.QUEUE, MangaDownload.State.DOWNLOADING -> MR.strings.action_cancel
+                    else -> MR.strings.action_download
+                },
+            ),
             background = background,
             onSwipe = onSwipe,
         )
@@ -221,6 +327,7 @@ private fun getSwipeAction(
 private fun swipeAction(
     onSwipe: () -> Unit,
     icon: ImageVector,
+    contentDescription: String,
     background: Color,
     isUndo: Boolean = false,
 ): me.saket.swipe.SwipeAction {
@@ -230,7 +337,7 @@ private fun swipeAction(
                 modifier = Modifier.padding(16.dp),
                 imageVector = icon,
                 tint = contentColorFor(background),
-                contentDescription = null,
+                contentDescription = contentDescription,
             )
         },
         background = background,
