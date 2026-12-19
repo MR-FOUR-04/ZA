@@ -1568,4 +1568,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">%1$s içinde bulundu — aşağıdaki sonuçlardan açın</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">Sorun raporları gönder</string>
+    <string name="pref_problem_reports_summary">Sorunların düzeltilmesine yardımcı olmak için anonim çökme raporlarını otomatik olarak gönder. Yalnızca teknik ayrıntılar gönderilir (hata türü, uygulama ve cihaz sürümü) — kitaplığınız, hesabınız veya okuma etkinliğiniz asla gönderilmez</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">Bu Verse kopyası gerçek olmayabilir</string>
+    <string name="verse_tamper_message">Verse kendini kontrol etti ve bu kopyanın oluşturulduktan sonra değiştirildiğini buldu. Birisi onu kopyalamış veya değiştirmiş olabilir. Güvenliğiniz için Verse\'i resmi indirme sayfasından tekrar alın. Bu kopyada güncellemeler kapalıdır.</string>
+    <string name="verse_tamper_get_official">Resmi Verse\'i alın</string>
+    <string name="verse_update_blocked_tamper">Bu Verse kopyası gerçek olmayabileceği için güncellemeler kapalıdır.</string>
+    <string name="verse_update_check_code">Güncelleme güvenlik kodu: %1$s</string>
+    <string name="verse_update_copy_code">Kodun tamamını kopyala</string>
+    <string name="verse_update_verify_failed_title">Güncelleme güvenliğiniz için durduruldu</string>
+    <string name="verse_update_verify_failed_message">İndirilen güncelleme, Verse\'in güvenlik koduyla eşleşmiyor; bu yüzden silindi ve kurulmayacak. Lütfen güncellemeyi resmi sayfadan tekrar indirin.</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">Depolama dolu</string>
+    <string name="verse_storage_full_body">Bu cihazda depolama alanı kalmadığı için Verse kitaplığını açamadı. Biraz alan boşaltıp tekrar deneyin.</string>
+    <string name="verse_storage_full_open_settings">Depolama ayarlarını aç</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">Depolama klasörünüz kullanılamıyor, bu nedenle bu yedek uygulama klasörüne kaydedildi.</string>
+    <string name="verse_storage_fallback_in_use">Depolama klasörü kullanılamıyor — şimdilik uygulama klasörü kullanılıyor</string>
 </resources>

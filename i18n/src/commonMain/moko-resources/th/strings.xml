@@ -1547,4 +1547,27 @@
 
     <!-- Verse -->
     <string name="verse_discover_found_in_explore">พบใน %1$s — เปิดจากผลลัพธ์ด้านล่าง</string>
+
+    <!-- Verse -->
+    <string name="pref_problem_reports">ส่งรายงานปัญหา</string>
+    <string name="pref_problem_reports_summary">ส่งรายงานการขัดข้องแบบไม่ระบุตัวตนโดยอัตโนมัติเพื่อช่วยแก้ไขปัญหา จะส่งเฉพาะรายละเอียดทางเทคนิคเท่านั้น (ประเภทข้อผิดพลาด เวอร์ชันแอปและอุปกรณ์) — ไม่เคยส่งคลังหนังสือ บัญชี หรือกิจกรรมการอ่านของคุณ</string>
+
+    <!-- Verse -->
+    <string name="verse_tamper_title">สำเนา Verse นี้อาจไม่ใช่ของแท้</string>
+    <string name="verse_tamper_message">Verse ได้ตรวจสอบตัวเองและพบว่าสำเนานี้ถูกเปลี่ยนแปลงหลังจากสร้างขึ้น อาจมีคนคัดลอกหรือแก้ไขมัน เพื่อความปลอดภัยของคุณ โปรดรับ Verse อีกครั้งจากหน้าดาวน์โหลดอย่างเป็นทางการ การอัปเดตถูกปิดในสำเนานี้</string>
+    <string name="verse_tamper_get_official">รับ Verse อย่างเป็นทางการ</string>
+    <string name="verse_update_blocked_tamper">การอัปเดตถูกปิดเนื่องจากสำเนา Verse นี้อาจไม่ใช่ของแท้</string>
+    <string name="verse_update_check_code">รหัสความปลอดภัยของการอัปเดต: %1$s</string>
+    <string name="verse_update_copy_code">คัดลอกรหัสทั้งหมด</string>
+    <string name="verse_update_verify_failed_title">หยุดการอัปเดตเพื่อความปลอดภัยของคุณ</string>
+    <string name="verse_update_verify_failed_message">การอัปเดตที่ดาวน์โหลดมาไม่ตรงกับรหัสความปลอดภัยจาก Verse จึงถูกลบและจะไม่ถูกติดตั้ง โปรดดาวน์โหลดการอัปเดตอีกครั้งจากหน้าอย่างเป็นทางการ</string>
+
+    <!-- Verse -->
+    <string name="verse_storage_full_title">พื้นที่เก็บข้อมูลเต็ม</string>
+    <string name="verse_storage_full_body">Verse ไม่สามารถเปิดคลังของตนได้เนื่องจากอุปกรณ์นี้พื้นที่เก็บข้อมูลหมด โปรดเพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
+    <string name="verse_storage_full_open_settings">เปิดการตั้งค่าพื้นที่เก็บข้อมูล</string>
+
+    <!-- Verse -->
+    <string name="verse_backup_saved_fallback">โฟลเดอร์จัดเก็บของคุณไม่พร้อมใช้งาน การสำรองข้อมูลนี้จึงถูกบันทึกไว้ในโฟลเดอร์แอปแทน</string>
+    <string name="verse_storage_fallback_in_use">โฟลเดอร์จัดเก็บไม่พร้อมใช้งาน — กำลังใช้โฟลเดอร์แอปในตอนนี้</string>
 </resources>
