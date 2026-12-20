@@ -15,7 +15,7 @@ BASE="https://raw.githubusercontent.com/MR-FOUR-04/AV/main"
 fetch() {
   local path="$1" expected="$2"
   mkdir -p "$(dirname "$path")"
-  curl -fsSL "$BASE/$path" -o "$path"
+  curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 "$BASE/$path" -o "$path"
   echo "$expected  $path" | sha256sum -c -
 }
 
