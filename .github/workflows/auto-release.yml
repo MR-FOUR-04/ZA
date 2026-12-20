@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build-and-release:
     name: Build and publish Verse APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
       ALIAS: ${{ secrets.ALIAS }}
@@ -25,12 +25,6 @@ jobs:
     steps:
       - name: Clone repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Diagnose sources
-        run: |
-          git rev-parse HEAD
-          wc -l core/common/src/main/java/eu/kanade/tachiyomi/core/security/SecurityPreferences.kt core/common/src/main/java/eu/kanade/tachiyomi/network/interceptor/UserAgentInterceptor.kt
-          sha256sum core/common/src/main/java/eu/kanade/tachiyomi/core/security/SecurityPreferences.kt
-          grep -rn "userAgentProvider" core/common/src || echo "NO userAgentProvider FOUND"
 
       - name: Fetch binary assets
         run: bash .github/scripts/fetch-binaries.sh
@@ -49,35 +43,23 @@ jobs:
           # GitHub Actions cache for the Gradle User Home only.
           cache-provider: basic
 
-      - name: Clear stale Kotlin caches
-        run: rm -rf ~/.gradle/caches/kotlin-dsl ~/.gradle/caches/build-cache-1 ~/.gradle/caches/transforms-* ~/.gradle/caches/*/transforms ~/.gradle/caches/journal-1 ~/.gradle/caches/modules-2/metadata-* ~/.gradle/daemon; find ~/.gradle/caches -maxdepth 3 -iname "*kotlin*" -exec rm -rf {} + 2>/dev/null || true
-
       - name: Set version code
         run: echo "VERSE_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
 
-      - name: Diagnose i18n generation
-        run: |
-          ./gradlew :i18n:assembleRelease --no-build-cache || true
-          wc -l i18n/build/generated/moko-resources/commonMain/src/tachiyomi/i18n/MR.kt i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt
-          grep -c "lock_always" i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt || echo "lock_always absent in androidMain MR.kt"
-          grep -n "lock_never\|pref_incognito_mode\|information_cloudflare_bypass_failure\|information_webview_outdated\|information_webview_required" i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt || echo "other 5 absent in androidMain MR.kt"
-          sed -n '930,945p' i18n/build/generated/moko-resources/androidMain/src/tachiyomi/i18n/MR.kt
-          grep -c "lock_always" i18n/build/generated/moko-resources/androidMain/res/values/multiplatform_strings.xml || echo "lock_always absent in base res"
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Install Android SDK 37
+        run: "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0"
 
       - name: Check code format
         run: ./gradlew spotlessCheck
-
-      - name: Install Android SDK 37
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;35.0.1"
-          test -d "$ANDROID_HOME/platforms/android-37" || cp -r "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37"
 
       - name: Build release APK
         run: ./gradlew assembleRelease -PverseVersionCode="$VERSE_VERSION_CODE" --no-build-cache
 
       - name: Run unit tests
-        run: ./gradlew testReleaseUnitTest
+        run: ./gradlew testReleaseUnitTest testAndroidHostTest
 
       - name: Sign APK with release key
         if: ${{ env.KEY_STORE_PASSWORD != '' }}
@@ -91,7 +73,7 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
             -in /tmp/verse-release.jks.enc -out /tmp/verse-release.jks \
             -pass pass:"$KEY_STORE_PASSWORD"
-          BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           "$BUILD_TOOLS/zipalign" -f -p 4 \
             app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk /tmp/asgardverse-aligned.apk
           "$BUILD_TOOLS/apksigner" sign \
@@ -120,7 +102,7 @@ jobs:
               -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
           fi
-          BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           "$BUILD_TOOLS/zipalign" -f -p 4 \
             app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk /tmp/asgardverse-aligned.apk
           "$BUILD_TOOLS/apksigner" sign \
@@ -132,7 +114,7 @@ jobs:
       - name: Verify APK signature and checksum
         run: |
           set -e
-          BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           "$BUILD_TOOLS/apksigner" verify --verbose asgardverse.apk
           echo "APK_SHA256=$(sha256sum asgardverse.apk | awk '{ print $1 }')" >> "$GITHUB_ENV"
           ls -lh asgardverse.apk
@@ -146,7 +128,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Publish to GitHub Releases
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           tag_name: latest
           name: Verse (latest)
