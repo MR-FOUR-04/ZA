@@ -329,7 +329,7 @@ fun SubtitleSettingsTypographyCard(
                                 MPVLib.setPropertyString("sub-border-style", it.value)
                                 selectingBorderStyle = false
                             },
-                            trailingContent = {
+                            trailingIcon = {
                                 if (borderStyle == it) {
                                     Icon(
                                         imageVector = Icons.Default.Check,

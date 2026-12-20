@@ -15,6 +15,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import logcat.LogPriority
 import rikka.shizuku.Shizuku
+import rikka.shizuku.ShizukuRemoteProcess
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.ext_installer_shizuku_stopped
@@ -261,8 +262,16 @@ class ShizukuInstallerManga(private val service: Service) : InstallerManga(servi
     }
 
     private fun exec(command: String, stdin: InputStream? = null): ShellResult {
-        @Suppress("DEPRECATION")
-        val process = Shizuku.newProcess(arrayOf("sh", "-c", command), null, null)
+        // Shizuku 13.1.5 made newProcess private; invoke it reflectively.
+        val process = Shizuku::class.java
+            .getDeclaredMethod(
+                "newProcess",
+                Array<String>::class.java,
+                Array<String>::class.java,
+                String::class.java,
+            )
+            .apply { isAccessible = true }
+            .invoke(null, arrayOf("sh", "-c", command), null, null) as ShizukuRemoteProcess
         if (stdin != null) {
             process.outputStream.use { stdin.copyTo(it) }
         }
