@@ -54,6 +54,8 @@ rmdir libs/mpv/src/main/jniLibs/jni/arm64-v8a libs/mpv/src/main/jniLibs/jni
 # Load-bearing: res + assets (PlayerActivity.copyAssets copies
 # subfont.ttf + cacert.pem from APK assets; tls-ca-file uses cacert)
 unzip -qo libs/aniyomi-mpv-lib-8.1.aar "res/*" "assets/*" -d libs/mpv/src/main
+# Spotless XML format requires a final newline; the AAR's values.xml lacks one.
+find libs/mpv/src/main/res -name "*.xml" -exec sh -c '[ -n "$(tail -c 1 "$1")" ] && echo >> "$1"' _ {} \;
 fetch ".github/assets/logo.png" "ecc6db7217cfde6e791d59f02699114b910dc4c2aa5c07d1d1c3b97916ddadb8"
 fetch ".idea/icon.png" "89706dd42584e4803bf80abe1878538604f55cdefc305b1a355bc432c97f0b45"
 fetch "app/src/debug/ic_launcher-playstore.png" "9b2006aa364726cdcf8997174e325c0746f96671a6de3f077534d8e2ed29baa2"
