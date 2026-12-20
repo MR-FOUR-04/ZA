@@ -16,6 +16,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.View
 import android.view.View.LAYER_TYPE_HARDWARE
 import android.view.WindowManager
 import android.widget.Toast
@@ -34,6 +35,7 @@ import androidx.core.content.getSystemService
 import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
 import androidx.core.transition.doOnEnd
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -42,7 +44,6 @@ import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView
 import com.google.android.material.elevation.SurfaceColors
 import com.google.android.material.transition.platform.MaterialContainerTransform
 import com.hippo.unifile.UniFile
-import dev.chrisbanes.insetter.applyInsetter
 import eu.kanade.core.util.ifMangaSourcesLoaded
 import eu.kanade.domain.base.BasePreferences
 import eu.kanade.presentation.reader.DisplayRefreshHost
@@ -813,14 +814,41 @@ class ReaderActivity : BaseActivity() {
     /**
      * Updates viewer inset depending on fullscreen reader preferences.
      */
+    private var insetView: View? = null
+    private var insetInitialPadding: IntArray? = null
+
     private fun updateViewerInset(fullscreen: Boolean) {
-        viewModel.state.value.viewer?.getView()?.applyInsetter {
-            if (!fullscreen) {
-                type(navigationBars = true, statusBars = true) {
-                    padding()
-                }
-            }
+        val view = viewModel.state.value.viewer?.getView() ?: return
+        if (insetView !== view) {
+            insetView = view
+            insetInitialPadding = intArrayOf(
+                view.paddingLeft,
+                view.paddingTop,
+                view.paddingRight,
+                view.paddingBottom,
+            )
         }
+        val initial = insetInitialPadding ?: return
+        // Pads the viewer by the status and navigation bars unless
+        // fullscreen; the view's own padding is always preserved
+        // and the insets are left unconsumed for child views.
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
+            if (fullscreen) {
+                v.setPadding(initial[0], initial[1], initial[2], initial[3])
+            } else {
+                val bars = insets.getInsets(
+                    WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars(),
+                )
+                v.setPadding(
+                    initial[0] + bars.left,
+                    initial[1] + bars.top,
+                    initial[2] + bars.right,
+                    initial[3] + bars.bottom,
+                )
+            }
+            insets
+        }
+        ViewCompat.requestApplyInsets(view)
     }
 
     /**

@@ -98,9 +98,12 @@ private fun CategoryContent(
             items = categoriesState,
             key = { category -> category.key },
         ) { category ->
-            ReorderableItem(reorderableState, category.key) {
+            ReorderableItem(
+                reorderableState,
+                category.key,
+                animateItemModifier = Modifier.animateItem(),
+            ) {
                 CategoryListItem(
-                    modifier = Modifier.animateItem(),
                     category = category,
                     onRename = { onClickRename(category) },
                     onHide = { onClickHide(category) },

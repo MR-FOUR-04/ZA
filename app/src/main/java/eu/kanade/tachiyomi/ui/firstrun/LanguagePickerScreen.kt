@@ -497,7 +497,7 @@ class LanguagePickerScreen : Screen() {
 
     private fun getLanguages(context: Context): List<LanguageOption> {
         val languages = mutableListOf<LanguageOption>()
-        val parser = context.resources.getXml(R.xml.locales_config)
+        val parser = context.resources.getXml(tachiyomi.i18n.R.xml.locales_config)
         var eventType = parser.eventType
         while (eventType != XmlPullParser.END_DOCUMENT) {
             if (eventType == XmlPullParser.START_TAG && parser.name == "locale") {

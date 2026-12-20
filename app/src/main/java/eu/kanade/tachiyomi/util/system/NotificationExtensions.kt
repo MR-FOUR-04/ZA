@@ -12,7 +12,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.NotificationManagerCompat.NotificationWithIdAndTag
 import androidx.core.content.PermissionChecker
 import androidx.core.content.getSystemService
-import eu.kanade.tachiyomi.R
 
 val Context.notificationManager: NotificationManager
     get() = getSystemService()!!
@@ -68,7 +67,7 @@ fun Context.notificationBuilder(
     block: (NotificationCompat.Builder.() -> Unit)? = null,
 ): NotificationCompat.Builder {
     val builder = NotificationCompat.Builder(this, channelId)
-        .setColor(getColor(R.color.accent_blue))
+        .setColor(getColor(tachiyomi.presentation.core.R.color.accent_blue))
     if (block != null) {
         builder.block()
     }

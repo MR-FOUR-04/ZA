@@ -126,9 +126,12 @@ private fun CustomButtonContent(
             items = customButtonsState,
             key = { customButton -> customButton.key },
         ) { customButton ->
-            ReorderableItem(reorderableState, customButton.key) {
+            ReorderableItem(
+                reorderableState,
+                customButton.key,
+                animateItemModifier = Modifier.animateItem(),
+            ) {
                 CustomButtonListItem(
-                    modifier = Modifier.animateItem(),
                     customButton = customButton,
                     isFavorite = customButton.isFavorite,
                     onTogglePrimary = { onClickPrimary(customButton) },

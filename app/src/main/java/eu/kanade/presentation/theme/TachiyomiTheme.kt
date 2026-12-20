@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.SoundEffectOnInteraction
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.domain.ui.model.AppTheme
 import eu.kanade.presentation.theme.colorscheme.BaseColorScheme
@@ -68,8 +69,13 @@ private fun BaseTachiyomiTheme(
         // system holds even if a legacy palette is somehow active.
         typography = VerseTypography,
         shapes = VerseShapes,
-        content = content,
-    )
+    ) {
+        // Compose 1.13 plays interaction click sounds by default;
+        // Verse has always been silent, so keep it that way.
+        SoundEffectOnInteraction(enabled = false) {
+            content()
+        }
+    }
 }
 
 @Composable

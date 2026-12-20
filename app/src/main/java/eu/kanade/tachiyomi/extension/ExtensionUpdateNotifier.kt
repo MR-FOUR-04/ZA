@@ -23,7 +23,7 @@ class ExtensionUpdateNotifier(
         ) {
             setContentTitle(
                 context.resources.getQuantityString(
-                    R.plurals.update_check_notification_ext_updates,
+                    tachiyomi.i18n.R.plurals.update_check_notification_ext_updates,
                     names.size,
                     names.size,
                 ),

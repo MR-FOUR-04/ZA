@@ -196,7 +196,7 @@ class MangaLibraryUpdateNotifier(
             } else {
                 setContentText(
                     context.resources.getQuantityString(
-                        R.plurals.notification_new_chapters_summary,
+                        tachiyomi.i18n.R.plurals.notification_new_chapters_summary,
                         updates.size,
                         updates.size,
                     ),
@@ -336,7 +336,7 @@ class MangaLibraryUpdateNotifier(
             0 -> {
                 // "1 new chapter" or "5 new chapters"
                 context.resources.getQuantityString(
-                    R.plurals.notification_chapters_generic,
+                    tachiyomi.i18n.R.plurals.notification_chapters_generic,
                     chapters.size,
                     chapters.size,
                 )
@@ -371,7 +371,7 @@ class MangaLibraryUpdateNotifier(
                         ", ",
                     )
                     context.resources.getQuantityString(
-                        R.plurals.notification_chapters_multiple_and_more,
+                        tachiyomi.i18n.R.plurals.notification_chapters_multiple_and_more,
                         remaining,
                         joinedChapterNumbers,
                         remaining,

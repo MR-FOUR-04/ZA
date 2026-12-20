@@ -14,7 +14,6 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.util.system.NetworkState
 import eu.kanade.tachiyomi.util.system.activeNetworkState
@@ -50,7 +49,7 @@ class AnimeDownloadJob(context: Context, workerParams: WorkerParameters) : Corou
 
     override suspend fun getForegroundInfo(): ForegroundInfo {
         val notification = applicationContext.notificationBuilder(Notifications.CHANNEL_DOWNLOADER_PROGRESS) {
-            setContentTitle(applicationContext.getString(R.string.download_notifier_downloader_title))
+            setContentTitle(applicationContext.getString(tachiyomi.i18n.R.string.download_notifier_downloader_title))
             setSmallIcon(android.R.drawable.stat_sys_download)
         }.build()
         return ForegroundInfo(
@@ -195,9 +194,9 @@ class AnimeDownloadJob(context: Context, workerParams: WorkerParameters) : Corou
     private fun networkReason(state: NetworkState): String {
         return applicationContext.getString(
             if (state.isOnline) {
-                R.string.download_notifier_text_only_wifi
+                tachiyomi.i18n.R.string.download_notifier_text_only_wifi
             } else {
-                R.string.download_notifier_no_network
+                tachiyomi.i18n.R.string.download_notifier_no_network
             },
         )
     }

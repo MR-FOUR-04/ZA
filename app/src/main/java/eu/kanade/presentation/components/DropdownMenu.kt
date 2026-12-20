@@ -62,7 +62,7 @@ fun RadioMenuItem(
     DropdownMenuItem(
         text = text,
         onClick = onClick,
-        trailingIcon = {
+        trailingContent = {
             if (isChecked) {
                 Icon(
                     imageVector = Icons.Outlined.RadioButtonChecked,
@@ -93,7 +93,7 @@ fun NestedMenuItem(
         DropdownMenuItem(
             text = text,
             onClick = { nestedExpanded = true },
-            trailingIcon = {
+            trailingContent = {
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.ArrowRight,
                     contentDescription = null,

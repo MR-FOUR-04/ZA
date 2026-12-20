@@ -2,8 +2,9 @@
 # Verse binary assets bootstrap.
 #
 # The Verse repository is text-only: the GitHub connector used to publish it
-# cannot upload binary files. The 31 binary assets below (Gradle wrapper jar,
-# tracker/source icons, widget previews, torrent test fixtures) are fetched
+# cannot upload binary files. The 35 binary assets below (Gradle wrapper jar,
+# tracker/source icons, widget previews, torrent test fixtures, native
+# library AARs) are fetched
 # at build time from the public AV repository (same project, same owner) and
 # verified against pinned SHA-256 checksums. The build fails loudly if any
 # download or checksum does not match.
@@ -27,6 +28,32 @@ unzip -qo libs/torrserver-16kb.aar classes.jar -d libs/torrserver
 unzip -qo libs/torrserver-16kb.aar "jni/arm64-v8a/*.so" -d libs/torrserver/src/main/jniLibs
 mv libs/torrserver/src/main/jniLibs/jni/arm64-v8a/*.so libs/torrserver/src/main/jniLibs/arm64-v8a/
 rmdir libs/torrserver/src/main/jniLibs/jni/arm64-v8a libs/torrserver/src/main/jniLibs/jni
+# libarchive 3.8.11 rebuild (NDK r30); BSD/Apache source: libs/libarchive-3.8.11-src.tar.gz in AV
+fetch "libs/libarchive-3.8.11.aar" "0925cf2befabee4e741ed1f560ccff7e1f635d0dbd3d2fdf4ecc5e829ce0a167"
+mkdir -p libs/libarchive/src/main/jniLibs/arm64-v8a
+unzip -qo libs/libarchive-3.8.11.aar classes.jar -d libs/libarchive
+unzip -qo libs/libarchive-3.8.11.aar "jni/arm64-v8a/*.so" -d libs/libarchive/src/main/jniLibs
+mv libs/libarchive/src/main/jniLibs/jni/arm64-v8a/*.so libs/libarchive/src/main/jniLibs/arm64-v8a/
+rmdir libs/libarchive/src/main/jniLibs/jni/arm64-v8a libs/libarchive/src/main/jniLibs/jni
+# QuickJS 2026-06-04 rebuild (NDK r30); MIT/Apache source: libs/quickjs-2026.06.04-src.tar.gz in AV
+fetch "libs/quickjs-2026.06.04.aar" "27299a4a620801497edde42b1db5cb3bc40fe54520e78690b66e8d1314a7a013"
+mkdir -p libs/quickjs/src/main/jniLibs/arm64-v8a
+unzip -qo libs/quickjs-2026.06.04.aar classes.jar -d libs/quickjs
+unzip -qo libs/quickjs-2026.06.04.aar "jni/arm64-v8a/*.so" -d libs/quickjs/src/main/jniLibs
+mv libs/quickjs/src/main/jniLibs/jni/arm64-v8a/*.so libs/quickjs/src/main/jniLibs/arm64-v8a/
+rmdir libs/quickjs/src/main/jniLibs/jni/arm64-v8a libs/quickjs/src/main/jniLibs/jni
+# mpv 8.1 rebuild (mpv v0.42.0 vs FFmpeg n8.1.3, NDK r30); source: libs/aniyomi-mpv-lib-8.1-src.tar.gz in AV
+fetch "libs/aniyomi-mpv-lib-8.1.aar" "747155c29c86f362345a05ed4516092ec0d19d9303fa38d69d2d343d735165cb"
+# Unpack the mpv AAR for the :libs:mpv wrapper module
+# (AGP rejects direct local .aar deps in library modules).
+mkdir -p libs/mpv/src/main/jniLibs/arm64-v8a
+unzip -qo libs/aniyomi-mpv-lib-8.1.aar classes.jar -d libs/mpv
+unzip -qo libs/aniyomi-mpv-lib-8.1.aar "jni/arm64-v8a/*.so" -d libs/mpv/src/main/jniLibs
+mv libs/mpv/src/main/jniLibs/jni/arm64-v8a/*.so libs/mpv/src/main/jniLibs/arm64-v8a/
+rmdir libs/mpv/src/main/jniLibs/jni/arm64-v8a libs/mpv/src/main/jniLibs/jni
+# Load-bearing: res + assets (PlayerActivity.copyAssets copies
+# subfont.ttf + cacert.pem from APK assets; tls-ca-file uses cacert)
+unzip -qo libs/aniyomi-mpv-lib-8.1.aar "res/*" "assets/*" -d libs/mpv/src/main
 fetch ".github/assets/logo.png" "ecc6db7217cfde6e791d59f02699114b910dc4c2aa5c07d1d1c3b97916ddadb8"
 fetch ".idea/icon.png" "89706dd42584e4803bf80abe1878538604f55cdefc305b1a355bc432c97f0b45"
 fetch "app/src/debug/ic_launcher-playstore.png" "9b2006aa364726cdcf8997174e325c0746f96671a6de3f077534d8e2ed29baa2"
@@ -54,7 +81,7 @@ fetch "app/src/main/res/mipmap-xxxhdpi/ic_local_source.webp" "6d0678196d3ea72eec
 fetch "core/common/src/test/resources/aniyomi/core/common/torrent/test-torrent-directory.torrent" "4d00df7310fd2a9eabe8ea4c8169c8ff6697e09f88a031912587516a3114f09c"
 fetch "core/common/src/test/resources/aniyomi/core/common/torrent/test-torrent-file.torrent" "786de5e7aa30cbdd6d0b0d7b21afc4eac7348eeb2a2cf06c1a1965cdd283ef6b"
 fetch "fastlane/metadata/android/en-US/images/icon.png" "ffbb645cae3c908f173cef2328738a30bef899b6a4b0d8b4b4ef8f7c4fcc1138"
-fetch "gradle/wrapper/gradle-wrapper.jar" "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f"
+fetch "gradle/wrapper/gradle-wrapper.jar" "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8"
 fetch "presentation-widget/src/main/res/drawable-nodpi/updates_grid_coverscreen_widget_preview.webp" "53a715b20c2e1e114db24b32ffa4764ca4d2991e7d8da2796270961419a97ef9"
 fetch "presentation-widget/src/main/res/drawable-nodpi/updates_grid_widget_preview.webp" "9c1b0594c6aca3d915aa528d9d52d0c2b4c1c36ceaa08b2aef585caf6599b8f0"
 
@@ -64,4 +91,4 @@ fetch "app/src/main/baseline-prof.txt" "608cfcf26e79d43b6616e7fd027864877a977448
 # restore it so ./gradlew can run in CI.
 chmod +x gradlew
 
-echo "All 31 fetched assets verified."
+echo "All 35 fetched assets verified."

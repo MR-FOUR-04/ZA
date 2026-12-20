@@ -214,7 +214,7 @@ class AnimeLibraryUpdateNotifier(
             } else {
                 setContentText(
                     context.resources.getQuantityString(
-                        R.plurals.notification_new_episodes_summary,
+                        tachiyomi.i18n.R.plurals.notification_new_episodes_summary,
                         updates.size,
                         updates.size,
                     ),
@@ -350,7 +350,7 @@ class AnimeLibraryUpdateNotifier(
             0 -> {
                 // "1 new episode" or "5 new episodes"
                 context.resources.getQuantityString(
-                    R.plurals.notification_episodes_generic,
+                    tachiyomi.i18n.R.plurals.notification_episodes_generic,
                     episodes.size,
                     episodes.size,
                 )
@@ -385,7 +385,7 @@ class AnimeLibraryUpdateNotifier(
                         ", ",
                     )
                     context.resources.getQuantityString(
-                        R.plurals.notification_episodes_multiple_and_more,
+                        tachiyomi.i18n.R.plurals.notification_episodes_multiple_and_more,
                         remaining,
                         joinedEpisodeNumbers,
                         remaining,

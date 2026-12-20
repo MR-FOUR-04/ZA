@@ -2,16 +2,23 @@ import mihon.buildlogic.Config
 import mihon.buildlogic.getBuildTime
 import mihon.buildlogic.getCommitCount
 import mihon.buildlogic.getGitSha
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
 
 plugins {
     id("mihon.android.application")
     id("mihon.android.application.compose")
-    id("com.github.zellius.shortcut-helper")
     kotlin("plugin.serialization")
     alias(libs.plugins.aboutLibraries)
 }
-
-shortcutHelper.setFilePath("./shortcuts.xml")
 
 android {
     namespace = "eu.kanade.tachiyomi"
@@ -124,13 +131,11 @@ android {
                 "liblibrary",
                 "libmpv",
                 "libplayer",
-                "libpostproc",
                 "libquickjs",
                 "libsqlite3x",
                 "libswresample",
                 "libswscale",
                 "libtorrserver",
-                "libxml2",
             )
                 .map { "**/$it.so" }
         }
@@ -159,11 +164,6 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
-
-        // Disable some unused things
-        aidl = false
-        renderScript = false
-        shaders = false
     }
 
     lint {
@@ -234,7 +234,6 @@ dependencies {
     implementation(androidx.constraintlayout)
     implementation(aniyomilibs.compose.constraintlayout)
     implementation(androidx.corektx)
-    implementation(androidx.localbroadcastmanager)
     implementation(androidx.splashscreen)
     implementation(androidx.recyclerview)
     implementation(androidx.viewpager)
@@ -250,7 +249,6 @@ dependencies {
 
     // Job scheduling
     implementation(androidx.workmanager)
-    implementation(androidx.workKtx)
 
     // RxJava
     implementation(libs.rxjava)
@@ -267,7 +265,6 @@ dependencies {
     implementation(libs.jsoup)
 
     // Disk
-    implementation(libs.disklrucache)
     implementation(libs.unifile)
 
     // Preferences
@@ -294,7 +291,6 @@ dependencies {
     implementation(libs.directionalviewpager) {
         exclude(group = "androidx.viewpager", module = "viewpager")
     }
-    implementation(libs.insetter)
     implementation(libs.bundles.richtext)
     implementation(libs.aboutLibraries.compose)
     implementation(libs.bundles.voyager)
@@ -314,14 +310,12 @@ dependencies {
     testImplementation(libs.bundles.test)
 
     // For detecting memory leaks; see https://square.github.io/leakcanary/
-    // debugImplementation(libs.leakcanary.android)
-
     implementation(libs.leakcanary.plumber)
 
     testImplementation(kotlinx.coroutines.test)
 
-    // mpv-android
-    implementation(aniyomilibs.aniyomi.mpv)
+    // mpv-android (in-house rebuild against FFmpeg n8.1.3, fetched from AV; see fetch-binaries.sh)
+    implementation(projects.libs.mpv)
     // FFmpeg-kit
     implementation(aniyomilibs.ffmpeg.kit)
     implementation(aniyomilibs.arthenica.smartexceptions)
@@ -335,23 +329,46 @@ dependencies {
 
 androidComponents {
     beforeVariants { variantBuilder ->
-        // Disables standardBenchmark
-        if (variantBuilder.buildType == "benchmark") {
-            variantBuilder.enable = variantBuilder.productFlavors.containsAll(
-                listOf("default" to "dev"),
-            )
-        }
+        // The benchmark buildType is disabled for the app (the macrobenchmark
+        // module benchmarks the release build via matchingFallbacks).
+        variantBuilder.enable = variantBuilder.buildType != "benchmark"
     }
-    onVariants(selector().withFlavor("default" to "standard")) {
-        // Only excluding in standard flavor because this breaks
-        // Layout Inspector's Compose tree
-        it.packaging.resources.excludes.add("META-INF/*.version")
+
+    onVariants { variant ->
+        val generateShortcuts = tasks.register<GenerateShortcutsTask>(
+            "generate${variant.name.replaceFirstChar { it.uppercase() }}Shortcuts",
+        ) {
+            templateFile.set(layout.projectDirectory.file("shortcuts.xml"))
+            applicationId.set(variant.applicationId)
+            outputDir.set(layout.buildDirectory.dir("generated/shortcuts/${variant.name}/res"))
+        }
+        variant.sources.res?.addGeneratedSourceDirectory(generateShortcuts) { it.outputDir }
     }
 }
 
-buildscript {
-    dependencies {
-        classpath(kotlinx.gradle)
+// Generates res/xml/shortcuts.xml per variant from the shortcuts.xml
+// template, injecting android:targetPackage=<variant applicationId> into
+// every <intent> element (replaces the android-shortcut-gradle plugin).
+abstract class GenerateShortcutsTask : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val templateFile: RegularFileProperty
+
+    @get:Input
+    abstract val applicationId: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val appId = applicationId.get()
+        val content = templateFile.get().asFile.readText()
+            .replace(Regex("<intent(?=[\\s>])"), "<intent android:targetPackage=\"$appId\"")
+        outputDir.file("xml/shortcuts.xml").get().asFile.apply {
+            parentFile.mkdirs()
+            writeText(content)
+        }
     }
 }
 

@@ -1,15 +1,13 @@
 package eu.kanade.tachiyomi.extension.manga.installer
 
 import android.app.Service
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import androidx.annotation.CallSuper
 import androidx.core.content.pm.PackageInfoCompat
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.crash.CrashReporter
 import eu.kanade.tachiyomi.extension.InstallStep
@@ -83,13 +81,6 @@ abstract class InstallerManga(private val service: Service) {
     // once, from the first addToQueue — after construction
     // has completed and before any entry can activate.
     private val tierCollectorStarted = AtomicBoolean(false)
-
-    private val cancelReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            val downloadId = intent.getLongExtra(EXTRA_DOWNLOAD_ID, -1).takeIf { it >= 0 } ?: return
-            cancelQueue(downloadId)
-        }
-    }
 
     /**
      * Installer readiness. If false, queue check will not run.
@@ -489,7 +480,7 @@ abstract class InstallerManga(private val service: Service) {
     open fun onDestroy() {
         shuttingDown.set(true)
         tierScope.cancel()
-        LocalBroadcastManager.getInstance(service).unregisterReceiver(cancelReceiver)
+        activeInstallers.remove(this)
         // Snapshot under the queue mutex: a concurrent
         // addToQueue or cancel must not mutate the list
         // mid-iteration. Every queued entry settles with a
@@ -590,8 +581,11 @@ abstract class InstallerManga(private val service: Service) {
     )
 
     init {
-        val filter = IntentFilter(ACTION_CANCEL_QUEUE)
-        LocalBroadcastManager.getInstance(service).registerReceiver(cancelReceiver, filter)
+        // Registered for cancel delivery from construction,
+        // like the broadcast receiver this replaces: delivery
+        // is posted to the main thread, so a cancel can only
+        // run after construction (and subclass init) finished.
+        activeInstallers.add(this)
         // Armed at construction — service start — so the
         // Shizuku permission wait that begins in the
         // subclass init below is already bounded.
@@ -627,18 +621,32 @@ abstract class InstallerManga(private val service: Service) {
         /** Re-check gap before the service watchdog settles a wedged queue. */
         private const val SERVICE_WATCHDOG_RECHECK_MS = 1000L
 
-        private const val ACTION_CANCEL_QUEUE = "Installer.action.CANCEL_QUEUE"
-        private const val EXTRA_DOWNLOAD_ID = "Installer.extra.DOWNLOAD_ID"
+        /**
+         * Installers currently alive, registered in init and
+         * removed in onDestroy. Cancel requests are delivered
+         * to every registered installer (each ignores IDs it
+         * does not own), preserving the in-process broadcast
+         * this replaced: asynchronous, main-thread, in order,
+         * and dropped when no installer is alive or the
+         * installer was destroyed before delivery.
+         */
+        private val activeInstallers = Collections.synchronizedSet(mutableSetOf<InstallerManga>())
+
+        private val mainHandler = Handler(Looper.getMainLooper())
 
         /**
          * Attempts to cancel the installation entry for the provided download ID.
          *
+         * @param context kept for call-site compatibility; delivery is
+         * in-process and needs no context.
          * @param downloadId Download ID as known by [MangaExtensionManager]
          */
         fun cancelInstallQueue(context: Context, downloadId: Long) {
-            val intent = Intent(ACTION_CANCEL_QUEUE)
-            intent.putExtra(EXTRA_DOWNLOAD_ID, downloadId)
-            LocalBroadcastManager.getInstance(context).sendBroadcast(intent)
+            if (downloadId < 0) return
+            mainHandler.post {
+                val installers = synchronized(activeInstallers) { activeInstallers.toList() }
+                installers.forEach { it.cancelQueue(downloadId) }
+            }
         }
     }
 }

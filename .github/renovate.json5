@@ -5,12 +5,29 @@
   // Watch every version catalog, not just aniyomi.versions.toml. Watching a
   // single catalog was the root cause of the 2026-12-19 freshness audit's
   // dependency staleness: the other catalogs were never auto-watched.
+  // Full-currency wave (2026-12-20): also watch the Gradle wrapper, the
+  // settings/root/module build files (plugin versions live there too:
+  // foojay in settings.gradle.kts), and the GitHub Actions workflows
+  // (SHA-pinned actions). includePaths restricts Renovate to these paths,
+  // so every currency surface must be listed.
   "includePaths": [
     "gradle/androidx.versions.toml",
     "gradle/aniyomi.versions.toml",
     "gradle/compose.versions.toml",
     "gradle/kotlinx.versions.toml",
     "gradle/libs.versions.toml",
+    "gradle/wrapper/gradle-wrapper.properties",
+    "gradle/gradle-daemon-jvm.properties",
+    "settings.gradle.kts",
+    "build.gradle.kts",
+    "buildSrc/build.gradle.kts",
+    "buildSrc/**/*.kts",
+    "**/build.gradle.kts",
+    ".github/workflows/*.yml",
   ],
+  // The wrapper jar is fetched from the AV repo at CI time (text-only ZA);
+  // Renovate wrapper PRs would try to commit a jar here. Wrapper currency is
+  // covered by the weekly audit instead (critic C2 P2-7).
+  "gradle-wrapper": { "enabled": false },
   "semanticCommits": "disabled",
 }

@@ -194,7 +194,7 @@ class BackupNotifier(private val context: Context) {
             setContentTitle(contentTitle)
             setContentText(
                 context.resources.getQuantityString(
-                    R.plurals.restore_completed_message,
+                    tachiyomi.i18n.R.plurals.restore_completed_message,
                     errorCount,
                     timeString,
                     errorCount,

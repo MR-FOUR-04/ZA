@@ -194,13 +194,25 @@ class AppModule(val app: Application) : InjektModule {
             }
         }
         addSingletonFactory {
-            XML {
-                defaultPolicy {
+            // xmlutil 1.0: XML.v1 starts from the recommended 1.0
+            // defaults, so every knob that differs from the pre-1.0
+            // compat defaults is pinned back to keep ComicInfo
+            // encode/decode semantics unchanged.
+            XML.v1 {
+                repairNamespaces = true
+                policy {
                     ignoreUnknownChildren()
+                    autoPolymorphic = true
+                    pedantic = false
+                    typeDiscriminatorName = null
+                    throwOnRepeatedElement = false
+                    isStrictAttributeNames = false
+                    isStrictOtherAttributes = false
+                    isStrictBoolean = false
+                    isXmlFloat = false
                 }
-                autoPolymorphic = true
                 xmlDeclMode = Charset
-                indent = 2
+                setIndent(2)
                 xmlVersion = XmlVersion.XML10
             }
         }
