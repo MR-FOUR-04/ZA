@@ -1,16 +1,41 @@
 package mihon.buildlogic.tasks
 
+import org.gradle.api.DefaultTask
 import org.gradle.api.Project
-import org.gradle.api.Task
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.tasks.CacheableTask
+import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.TaskProvider
-import java.io.File
+import org.gradle.kotlin.dsl.register
 
 private val emptyResourcesElement = "<resources>\\s*</resources>|<resources\\s*/>".toRegex()
 
-fun Project.getLocalesConfigTask(outputResourceDir: File): TaskProvider<Task> {
-    return tasks.register("generateLocalesConfig") {
-        val locales = fileTree("$projectDir/src/commonMain/moko-resources/")
-            .matching { include("**/strings.xml") }
+/**
+ * Generates `xml/locales_config.xml` (the per-app language picker config)
+ * from the moko-resources `strings.xml` files that carry translations.
+ *
+ * Wired into the Android variant sources via
+ * `variant.sources.res.addGeneratedSourceDirectory(task) { it.outputDir }`,
+ * so the generated res directory is merged by AGP like any other res source.
+ */
+@CacheableTask
+abstract class LocalesConfigTask : DefaultTask() {
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val stringsFiles: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val locales = stringsFiles.files
             .filterNot { it.readText().contains(emptyResourcesElement) }
             .map {
                 it.parentFile.name
@@ -28,9 +53,20 @@ fun Project.getLocalesConfigTask(outputResourceDir: File): TaskProvider<Task> {
         |</locale-config>
         """.trimMargin()
 
-        outputResourceDir.resolve("xml/locales_config.xml").apply {
+        outputDir.file("xml/locales_config.xml").get().asFile.apply {
             parentFile.mkdirs()
             writeText(content)
         }
+    }
+}
+
+fun Project.registerLocalesConfigTask(): TaskProvider<LocalesConfigTask> {
+    return tasks.register<LocalesConfigTask>("generateLocalesConfig") {
+        stringsFiles.from(
+            fileTree("$projectDir/src/commonMain/moko-resources/").matching {
+                include("**/strings.xml")
+            },
+        )
+        outputDir.set(layout.buildDirectory.dir("generated/mihon/android/res"))
     }
 }

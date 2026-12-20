@@ -1,6 +1,5 @@
 plugins {
     id("mihon.library")
-    kotlin("android")
     kotlin("plugin.serialization")
 }
 
@@ -10,6 +9,6 @@ android {
 
 dependencies {
     implementation(libs.jsoup)
-    implementation(libs.libarchive)
+    implementation(projects.libs.libarchive)
     implementation(libs.unifile)
 }

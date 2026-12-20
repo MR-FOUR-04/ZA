@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- moko-resources ships every locale; untranslated keys fall back to base,
+         so missing/extra translation checks do not apply to this module. -->
+    <issue id="MissingTranslation" severity="ignore" />
+    <issue id="ExtraTranslation" severity="ignore" />
+</lint>

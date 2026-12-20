@@ -1,15 +1,26 @@
-import mihon.buildlogic.generatedBuildDir
-import mihon.buildlogic.tasks.getLocalesConfigTask
+import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
+import mihon.buildlogic.tasks.registerLocalesConfigTask
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
-    id("mihon.library")
+    id("mihon.library.kmp")
     kotlin("multiplatform")
     alias(libs.plugins.moko)
 }
 
 kotlin {
-    androidTarget()
+    androidLibrary {
+        namespace = "tachiyomi.i18n"
+
+        // AGP 9 KMP: Android resources are opt-in (critic C2 P1-2).
+        androidResources {
+            enable = true
+        }
+
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
+    }
 
     applyDefaultHierarchyTemplate()
 
@@ -27,31 +38,14 @@ kotlin {
     }
 }
 
-val generatedAndroidResourceDir = generatedBuildDir.resolve("android/res")
-
-android {
-    namespace = "tachiyomi.i18n"
-
-    sourceSets {
-        val main by getting
-        main.res.srcDirs(
-            "src/commonMain/resources",
-            generatedAndroidResourceDir,
-        )
-    }
-
-    lint {
-        disable.addAll(listOf("MissingTranslation", "ExtraTranslation"))
-    }
-}
-
 multiplatformResources {
     resourcesPackage.set("tachiyomi.i18n")
 }
 
-tasks {
-    val localesConfigTask = project.getLocalesConfigTask(generatedAndroidResourceDir)
-    preBuild {
-        dependsOn(localesConfigTask)
+val localesConfigTask = registerLocalesConfigTask()
+
+extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
+    onVariants { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(localesConfigTask) { it.outputDir }
     }
 }

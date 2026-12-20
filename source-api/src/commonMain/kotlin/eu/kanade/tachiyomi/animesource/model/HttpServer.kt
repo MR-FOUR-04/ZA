@@ -4,7 +4,9 @@ import fi.iki.elonen.NanoHTTPD
 import logcat.LogPriority
 import tachiyomi.core.common.util.system.logcat
 
-open class HttpServer : NanoHTTPD(0) {
+// Loopback-only bind: the wildcard bind exposed this server to the LAN;
+// on-device players reach it via 127.0.0.1, so nothing else needs it.
+open class HttpServer : NanoHTTPD("127.0.0.1", 0) {
     val url: String
         get() = "http://localhost:$listeningPort"
 

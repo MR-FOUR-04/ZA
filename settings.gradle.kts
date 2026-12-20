@@ -1,18 +1,7 @@
 pluginManagement {
-    // R8 override (audit Wave 0): AGP 8.13.2 embeds R8 8.13.19, which
-    // supports Kotlin 2.3 metadata; Kotlin 2.4 requires R8 9.1.29+. The
-    // documented override prepends the R8 jar to the plugin classpath
-    // via pluginManagement.buildscript so its classes shadow the
-    // embedded ones. Verify in CI via compiler_version in the R8
-    // mapping file. Remove at the AGP 9 migration.
-    buildscript {
-        dependencies {
-            classpath("com.android.tools:r8:9.1.56")
-        }
-    }
     resolutionStrategy {
         eachPlugin {
-            val regex = "com.android.(library|application)".toRegex()
+            val regex = "com.android.(library|application|kotlin.multiplatform.library)".toRegex()
             if (regex matches requested.id.id) {
                 useModule("com.android.tools.build:gradle:${requested.version}")
             }
@@ -50,7 +39,7 @@ dependencyResolutionManagement {
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.9.0"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
@@ -58,6 +47,9 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "Aniyomi"
 include(":app")
 include(":libs:torrserver")
+include(":libs:mpv")
+include(":libs:libarchive")
+include(":libs:quickjs")
 include(":core-metadata")
 include(":core:archive")
 include(":core:common")

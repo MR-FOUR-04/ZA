@@ -1,6 +1,5 @@
 plugins {
     id("mihon.library")
-    kotlin("android")
     kotlin("plugin.serialization")
 }
 
@@ -37,7 +36,7 @@ dependencies {
     implementation(libs.image.decoder)
 
     implementation(libs.unifile)
-    implementation(libs.libarchive)
+    implementation(projects.libs.libarchive)
 
     api(kotlinx.coroutines.core)
     api(kotlinx.serialization.json)
@@ -50,8 +49,8 @@ dependencies {
     // Sort
     implementation(libs.natural.comparator)
 
-    // JavaScript engine
-    implementation(libs.bundles.js.engine)
+    // JavaScript engine (QuickJS 2026-06-04 rebuild, fetched from AV; see fetch-binaries.sh)
+    implementation(projects.libs.quickjs)
 
     // FFmpeg-kit
     implementation(aniyomilibs.ffmpeg.kit)

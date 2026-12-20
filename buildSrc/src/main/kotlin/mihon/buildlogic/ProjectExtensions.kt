@@ -1,6 +1,10 @@
 package mihon.buildlogic
 
+import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.dsl.BuildFeatures
 import com.android.build.api.dsl.CommonExtension
+import com.android.build.api.dsl.LibraryExtension
+import com.android.build.api.dsl.TestExtension
 import org.gradle.accessors.dm.LibrariesForAndroidx
 import org.gradle.accessors.dm.LibrariesForCompose
 import org.gradle.accessors.dm.LibrariesForKotlinx
@@ -14,7 +18,6 @@ import org.gradle.kotlin.dsl.provideDelegate
 import org.gradle.kotlin.dsl.the
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
-import org.jetbrains.kotlin.compose.compiler.gradle.ComposeFeatureFlag
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import java.io.File
 
@@ -23,27 +26,28 @@ val Project.compose get() = the<LibrariesForCompose>()
 val Project.kotlinx get() = the<LibrariesForKotlinx>()
 val Project.libs get() = the<LibrariesForLibs>()
 
-internal fun Project.configureAndroid(commonExtension: CommonExtension<*, *, *, *, *, *>) {
+internal fun Project.configureAndroid(commonExtension: CommonExtension) {
     commonExtension.apply {
-        compileSdk {
-            version = release(AndroidConfig.COMPILE_SDK) {
-                minorApiLevel = AndroidConfig.COMPILE_SDK_MINOR
-            }
-        }
+        // AGP 9: CommonExtension lost its block methods and defaultConfig/buildFeatures
+        // entirely; configure through properties + concrete extensions (critic C2 P0-1R).
+        compileSdk = AndroidConfig.COMPILE_SDK
+        compileSdkMinor = AndroidConfig.COMPILE_SDK_MINOR
         buildToolsVersion = AndroidConfig.BUILD_TOOLS
+        ndkVersion = AndroidConfig.NDK
 
-        defaultConfig {
-            minSdk = AndroidConfig.MIN_SDK
-            ndk {
-                version = AndroidConfig.NDK
-            }
-        }
-
-        compileOptions {
+        compileOptions.apply {
             sourceCompatibility = AndroidConfig.JavaVersion
             targetCompatibility = AndroidConfig.JavaVersion
             isCoreLibraryDesugaringEnabled = true
         }
+    }
+
+    // defaultConfig lives only on the concrete extensions in AGP 9.
+    when (commonExtension) {
+        is ApplicationExtension -> commonExtension.defaultConfig.minSdk = AndroidConfig.MIN_SDK
+        is LibraryExtension -> commonExtension.defaultConfig.minSdk = AndroidConfig.MIN_SDK
+        is TestExtension -> commonExtension.defaultConfig.minSdk = AndroidConfig.MIN_SDK
+        else -> error("configureAndroid on unsupported extension: ${commonExtension.javaClass}")
     }
 
     tasks.withType<KotlinCompile>().configureEach {
@@ -65,21 +69,25 @@ internal fun Project.configureAndroid(commonExtension: CommonExtension<*, *, *, 
     }
 }
 
-internal fun Project.configureCompose(commonExtension: CommonExtension<*, *, *, *, *, *>) {
+internal fun Project.configureCompose(commonExtension: CommonExtension) {
     pluginManager.apply(kotlinx.plugins.compose.compiler.get().pluginId)
 
-    commonExtension.apply {
-        buildFeatures {
-            compose = true
-        }
+    // buildFeatures lives only on the concrete extensions in AGP 9 (critic C2 P0-1R).
+    val buildFeatures: BuildFeatures = when (commonExtension) {
+        is ApplicationExtension -> commonExtension.buildFeatures
+        is LibraryExtension -> commonExtension.buildFeatures
+        else -> error("configureCompose on unsupported extension: ${commonExtension.javaClass}")
+    }
+    buildFeatures.compose = true
 
+    commonExtension.apply {
         dependencies {
             "implementation"(platform(compose.bom))
         }
     }
 
     extensions.configure<ComposeCompilerGradlePluginExtension> {
-        featureFlags.set(setOf(ComposeFeatureFlag.OptimizeNonSkippingGroups))
+        // OptimizeNonSkippingGroups is default-on and deprecated in Kotlin 2.5 (critic C2 P2-1).
 
         val enableMetrics = project.providers.gradleProperty("enableComposeCompilerMetrics").orNull.toBoolean()
         val enableReports = project.providers.gradleProperty("enableComposeCompilerReports").orNull.toBoolean()
@@ -98,6 +106,13 @@ internal fun Project.configureCompose(commonExtension: CommonExtension<*, *, *, 
 }
 
 internal fun Project.configureTest() {
+    dependencies {
+        // com.android.test (macrobenchmark) may not create testRuntimeOnly (critic C2 P2-5).
+        if (configurations.findByName("testRuntimeOnly") != null) {
+            "testRuntimeOnly"(libs.junit.platform.launcher)
+        }
+    }
+
     tasks.withType<Test> {
         useJUnitPlatform()
         testLogging {

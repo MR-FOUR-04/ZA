@@ -1,19 +1,18 @@
 [versions]
-# Kotlin 2.4.21 interim on AGP 8.13.2 (declared-supported: Gradle 7.6.3-9.7.0,
-# AGP 8.5.2-9.3.1). Kotlin 2.5.0 lands with AGP 9.4.1 (Wave 2): AGP 8.13.2's
-# bundled R8 8.13.19 supports Kotlin 2.3 metadata per Google's R8 table, and
-# Kotlin 2.4+ requires R8 9.1.29+ (Wave 0 R8 override). Verified 2026-12-19.
-kotlin_version = "2.4.0"
+# Kotlin 2.5.0 on AGP 9.5.3 (via plugin alignment) + Gradle 9.6.0.
+# AGP 9.5.3 bundles R8 >= 9.1.29, satisfying Kotlin 2.5 metadata; upstream
+# Mihon main runs this exact AGP/Kotlin pair (R4, verified 2026-12-20).
+kotlin_version = "2.5.0"
 serialization_version = "1.13.0"
-xml_serialization_version = "0.90.3"
-coroutines_version = "1.10.2"
+xml_serialization_version = "1.0.2.1"
+coroutines_version = "1.11.0"
 
 [libraries]
 reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin_version" }
 gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin_version" }
 compose-compiler-gradle = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin_version" }
 
-immutables = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version = "0.3.8" }
+immutables = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version = "0.5.2" }
 
 coroutines-bom = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-bom", version.ref = "coroutines_version" }
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines_version" }
@@ -32,6 +31,8 @@ coroutines = ["coroutines-core", "coroutines-android", "coroutines-guava"]
 serialization = ["serialization-json", "serialization-json-okio", "serialization-protobuf", "serialization-xml-core", "serialization-xml"]
 
 [plugins]
-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin_version" }
+# No org.jetbrains.kotlin.android entry: AGP 9 built-in Kotlin makes
+# applying it an error, and nothing referenced kotlinx.plugins.android
+# (grep-proven 2026-12-20 across buildSrc + all build files).
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin_version" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin_version" }

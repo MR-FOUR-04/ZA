@@ -1,13 +1,27 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
-    id("mihon.library")
+    id("mihon.library.kmp")
     kotlin("multiplatform")
     kotlin("plugin.serialization")
 }
 
 kotlin {
-    androidTarget()
+    androidLibrary {
+        namespace = "eu.kanade.tachiyomi.source"
+
+        // AGP 9 KMP: consumer keep rules publish opt-in (critic C2 P0-2).
+        optimization {
+            consumerKeepRules.apply {
+                publish = true
+                file("consumer-proguard.pro")
+            }
+        }
+
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
+    }
     sourceSets {
         val commonMain by getting {
             dependencies {
@@ -31,10 +45,11 @@ kotlin {
                 implementation(project.dependencies.platform(kotlinx.coroutines.bom))
             }
         }
-        val androidUnitTest by getting {
+        val androidHostTest by getting {
             dependencies {
                 implementation(libs.bundles.test)
                 implementation(kotlinx.coroutines.test)
+                runtimeOnly(libs.junit.platform.launcher)
             }
         }
     }
@@ -42,13 +57,5 @@ kotlin {
     @OptIn(ExperimentalKotlinGradlePluginApi::class)
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
-    }
-}
-
-android {
-    namespace = "eu.kanade.tachiyomi.source"
-
-    defaultConfig {
-        consumerProguardFile("consumer-proguard.pro")
     }
 }
