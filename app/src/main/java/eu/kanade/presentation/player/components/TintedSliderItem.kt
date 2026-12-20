@@ -27,8 +27,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderColors
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -101,13 +104,26 @@ fun TintedSlider(
     tint: Color = MaterialTheme.colorScheme.primaryContainer,
     interactionSource: MutableInteractionSource = MutableInteractionSource(),
 ) {
+    val sliderState = remember {
+        SliderState(
+            value = value,
+            steps = steps,
+            trackRange = valueRange,
+        )
+    }
+    LaunchedEffect(value) {
+        if (sliderState.value != value) {
+            sliderState.value = value
+        }
+    }
     Slider(
-        value = value,
-        onValueChange = onValueChange,
+        state = sliderState,
+        onValueChange = {
+            sliderState.value = it
+            onValueChange(it)
+        },
         modifier = modifier,
         enabled = enabled,
-        valueRange = valueRange,
-        steps = steps,
         onValueChangeFinished = onValueChangeFinished,
         colors = generateSliderColors(tint),
         interactionSource = interactionSource,

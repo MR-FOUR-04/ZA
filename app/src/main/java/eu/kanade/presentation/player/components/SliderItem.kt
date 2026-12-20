@@ -27,8 +27,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
@@ -73,9 +76,22 @@ fun SliderItem(
             Text(valueText)
         }
 
+        val sliderState = remember {
+            SliderState(
+                value = value.toFloat(),
+                steps = max - min,
+                trackRange = min.toFloat()..max.toFloat(),
+            )
+        }
+        LaunchedEffect(value) {
+            if (sliderState.value.toInt() != value) {
+                sliderState.value = value.toFloat()
+            }
+        }
         Slider(
-            value = value.toFloat(),
+            state = sliderState,
             onValueChange = {
+                sliderState.value = it
                 val newValue = it.toInt()
                 if (newValue != value) {
                     onChange(newValue)
@@ -83,8 +99,6 @@ fun SliderItem(
                 }
             },
             modifier = Modifier.weight(1.5f),
-            valueRange = min.toFloat()..max.toFloat(),
-            steps = max - min,
         )
     }
 }
@@ -122,9 +136,22 @@ fun SliderItem(
             Text(valueText)
         }
 
+        val sliderState = remember {
+            SliderState(
+                value = value,
+                steps = steps,
+                trackRange = min..max,
+            )
+        }
+        LaunchedEffect(value) {
+            if (sliderState.value != value) {
+                sliderState.value = value
+            }
+        }
         Slider(
-            value = value,
+            state = sliderState,
             onValueChange = {
+                sliderState.value = it
                 val newValue = it
                 if (newValue != value) {
                     onChange(newValue)
@@ -132,8 +159,6 @@ fun SliderItem(
                 }
             },
             modifier = Modifier.weight(1.5f),
-            valueRange = min..max,
-            steps = steps,
         )
     }
 }
@@ -190,7 +215,24 @@ fun VerticalSlider(
     onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val sliderState = remember {
+        SliderState(
+            value = value.toFloat(),
+            steps = 0,
+            trackRange = min.toFloat()..max.toFloat(),
+        )
+    }
+    LaunchedEffect(value) {
+        if (sliderState.value.toInt() != value) {
+            sliderState.value = value.toFloat()
+        }
+    }
     Slider(
+        state = sliderState,
+        onValueChange = {
+            sliderState.value = it
+            onValueChange(it.toInt())
+        },
         modifier = modifier
             .graphicsLayer {
                 rotationZ = 270f
@@ -211,9 +253,6 @@ fun VerticalSlider(
             }
             .width(180.dp)
             .height(50.dp),
-        value = value.toFloat(),
-        valueRange = min.toFloat()..max.toFloat(),
-        onValueChange = { onValueChange(it.toInt()) },
     )
 }
 
