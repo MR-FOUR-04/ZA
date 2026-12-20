@@ -22,20 +22,10 @@ allprojects {
                         attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
                     }
                 }
-                addVariant("androidApiElements") {
+                addVariant("androidApiElements", "androidRuntimeElements") {
                     attributes {
-                        attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
-                        attribute(
-                            TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE,
-                            objects.named(TargetJvmEnvironment.ANDROID),
-                        )
                         attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_API))
-                        attribute(
-                            Attribute.of("org.jetbrains.kotlin.platform.type", String::class.java),
-                            "androidJvm",
-                        )
                     }
-                    withDependenciesFrom("androidRuntimeElements")
                 }
             }
         }
