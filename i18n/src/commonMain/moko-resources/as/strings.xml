@@ -1614,4 +1614,23 @@
     <string name="verse_library_filter_reading">পঢ়ি থকা</string>
     <string name="verse_library_manage_downloads">পৰিচালনা</string>
     <string name="verse_library_storage_summary">%1$d ডাউনলোড · %2$s</string>
+    <string name="verse_ai_attach_image">ছবি সংলগ্ন কৰক</string>
+    <string name="verse_ai_drawer_history_empty">এতিয়ালৈকে কোনো বাৰ্তালাপ নাই</string>
+    <string name="verse_ai_drawer_new_chat">নতুন চেট</string>
+    <string name="verse_ai_drawer_saved_info">মোৰ সংৰক্ষিত তথ্য</string>
+    <string name="verse_ai_drawer_search_chats">চেট সন্ধান কৰক</string>
+    <string name="verse_ai_empty_subtitle">আপোনাৰ উৎসৰ পৰা এনিমে, মাংগা বা মানহুৱা বিচাৰক বা যিকোনো বিষয়ত কথা পাতক।</string>
+    <string name="verse_ai_empty_title">আজি আপোনাৰ কি মন গৈছে?</string>
+    <string name="verse_ai_error_daily_limit">আপুনি আজিৰ সীমাত উপনীত হৈছে। %1$s বজাত পুনৰ কথা পাতিব পাৰিব।</string>
+    <string name="verse_ai_error_unavailable">Verse AI-এ এতিয়া উত্তৰ দিব নোৱাৰিলে। অলপ পিছত চেষ্টা কৰক বা আপোনাৰ উৎস চাওক।</string>
+    <string name="verse_ai_input_placeholder">Verse AI-ক যিকোনো কথা সোধক…</string>
+    <string name="verse_ai_memories_empty">এতিয়ালৈকে একো সংৰক্ষিত নাই। চেটত স্বাভাৱিকভাৱে আপোনাৰ পছন্দ জনাওক।</string>
+    <string name="verse_ai_memories_subtitle">Verse AI-এ মনত ৰখা আপোনাৰ পছন্দসমূহ। আঁতৰাবলৈ মচক বুটামত টিপক।</string>
+    <string name="verse_ai_search_in_sources">উৎসত সন্ধান কৰক</string>
+    <string name="verse_ai_send">পঠিয়াওক</string>
+    <string name="verse_ai_step_searching">আপোনাৰ উৎস সন্ধান কৰা হৈছে</string>
+    <string name="verse_ai_step_understanding">আপোনাৰ অনুৰোধ বুজি লোৱা হৈছে</string>
+    <string name="verse_ai_step_writing">উত্তৰ লিখা হৈছে</string>
+    <string name="verse_ai_thinking">চিন্তা কৰি আছে</string>
+    <string name="verse_ai_video_not_supported">ভিডিঅ\' সমৰ্থিত নহয়। অনুগ্ৰহ কৰি কেৱল ছবি বাছনি কৰক।</string>
 </resources>

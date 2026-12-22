@@ -1136,4 +1136,23 @@
     <string name="verse_library_filter_reading">O\'qilmoqda</string>
     <string name="verse_library_manage_downloads">Boshqarish</string>
     <string name="verse_library_storage_summary">%1$d yuklab olingan · %2$s</string>
+    <string name="verse_ai_attach_image">Rasm biriktirish</string>
+    <string name="verse_ai_drawer_history_empty">Hozircha suhbatlar yo\'q</string>
+    <string name="verse_ai_drawer_new_chat">Yangi chat</string>
+    <string name="verse_ai_drawer_saved_info">Saqlangan ma\'lumotlarim</string>
+    <string name="verse_ai_drawer_search_chats">Chatlarni qidirish</string>
+    <string name="verse_ai_empty_subtitle">Manbalaringizdan anime, manga yoki manhva tavsiyalarini so\'rang yoki istalgan mavzuda suhbatlashing.</string>
+    <string name="verse_ai_empty_title">Bugun nima ko\'rgingiz yoki o\'qigingiz bor?</string>
+    <string name="verse_ai_error_daily_limit">Bugungi limitga yetdingiz. %1$s da yana yozishingiz mumkin.</string>
+    <string name="verse_ai_error_unavailable">Verse AI hozir javob bera olmadi. Birozdan keyin urinib ko\'ring yoki manbalaringizdan qidiring.</string>
+    <string name="verse_ai_input_placeholder">Verse AI dan istalgan narsani so\'rang…</string>
+    <string name="verse_ai_memories_empty">Hozircha hech narsa saqlanmagan. Chatda didingizni erkin ayting.</string>
+    <string name="verse_ai_memories_subtitle">Verse AI eslab qolgan afzalliklaringiz. Olib tashlash uchun o\'chirishni bosing.</string>
+    <string name="verse_ai_search_in_sources">Manbalardan qidirish</string>
+    <string name="verse_ai_send">Yuborish</string>
+    <string name="verse_ai_step_searching">Manbalaringizdan qidirilmoqda</string>
+    <string name="verse_ai_step_understanding">So\'rovingiz tushunilmoqda</string>
+    <string name="verse_ai_step_writing">Javob yozilmoqda</string>
+    <string name="verse_ai_thinking">O\'ylamoqda</string>
+    <string name="verse_ai_video_not_supported">Videolar qo\'llab-quvvatlanmaydi. Iltimos, faqat rasm tanlang.</string>
 </resources>

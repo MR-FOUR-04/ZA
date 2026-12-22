@@ -993,4 +993,23 @@
     <string name="verse_library_filter_reading">वाचत आहे</string>
     <string name="verse_library_manage_downloads">व्यवस्थापित करा</string>
     <string name="verse_library_storage_summary">%1$d डाउनलोड · %2$s</string>
+    <string name="verse_ai_attach_image">चित्र जोडा</string>
+    <string name="verse_ai_drawer_history_empty">अद्याप कोणतेही संभाषण नाही</string>
+    <string name="verse_ai_drawer_new_chat">नवीन चॅट</string>
+    <string name="verse_ai_drawer_saved_info">माझी जतन केलेली माहिती</string>
+    <string name="verse_ai_drawer_search_chats">चॅट शोधा</string>
+    <string name="verse_ai_empty_subtitle">तुमच्या स्रोतांमधून अ‍ॅनिमे, मांगा किंवा मान्हवा शिफारसी मागा किंवा कोणत्याही विषयावर गप्पा मारा.</string>
+    <string name="verse_ai_empty_title">आज तुम्हाला काय आवडेल?</string>
+    <string name="verse_ai_error_daily_limit">तुम्ही आजची मर्यादा गाठली आहे. तुम्ही %1$s वाजता पुन्हा चॅट करू शकता.</string>
+    <string name="verse_ai_error_unavailable">Verse AI सध्या उत्तर देऊ शकला नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा किंवा तुमच्या स्रोतांमध्ये शोधा.</string>
+    <string name="verse_ai_input_placeholder">Verse AI ला काहीही विचारा…</string>
+    <string name="verse_ai_memories_empty">अद्याप काहीही जतन केलेले नाही. चॅटमध्ये तुमची आवड सहज सांगा.</string>
+    <string name="verse_ai_memories_subtitle">Verse AI तुमच्यासाठी लक्षात ठेवत असलेल्या आवडी. काढण्यासाठी हटवा वर टॅप करा.</string>
+    <string name="verse_ai_search_in_sources">स्रोतांमध्ये शोधा</string>
+    <string name="verse_ai_send">पाठवा</string>
+    <string name="verse_ai_step_searching">तुमच्या स्रोतांमध्ये शोधत आहे</string>
+    <string name="verse_ai_step_understanding">तुमची विनंती समजून घेत आहे</string>
+    <string name="verse_ai_step_writing">उत्तर लिहित आहे</string>
+    <string name="verse_ai_thinking">विचार करत आहे</string>
+    <string name="verse_ai_video_not_supported">व्हिडिओ समर्थित नाहीत. कृपया फक्त चित्रे निवडा.</string>
 </resources>

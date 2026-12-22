@@ -1378,4 +1378,23 @@
     <string name="verse_library_filter_reading">Irakurtzen</string>
     <string name="verse_library_manage_downloads">Kudeatu</string>
     <string name="verse_library_storage_summary">%1$d deskargatuta · %2$s</string>
+    <string name="verse_ai_attach_image">Erantsi irudia</string>
+    <string name="verse_ai_drawer_history_empty">Oraindik ez dago elkarrizketarik</string>
+    <string name="verse_ai_drawer_new_chat">Txat berria</string>
+    <string name="verse_ai_drawer_saved_info">Nire gordetako informazioa</string>
+    <string name="verse_ai_drawer_search_chats">Bilatu txatak</string>
+    <string name="verse_ai_empty_subtitle">Eskatu anime, manga edo manhwa gomendioak zure iturrietatik, edo hitz egin edozeri buruz.</string>
+    <string name="verse_ai_empty_title">Zer duzu gogoan gaur?</string>
+    <string name="verse_ai_error_daily_limit">Gaurko mugara iritsi zara. %1$s-etan berriro hitz egin dezakezu.</string>
+    <string name="verse_ai_error_unavailable">Verse AI-k ezin izan du orain erantzun. Saiatu berriro laster edo bilatu zure iturrietan.</string>
+    <string name="verse_ai_input_placeholder">Galdetu edozer Verse AI-ri…</string>
+    <string name="verse_ai_memories_empty">Oraindik ez dago ezer gordeta. Aipatu zure hobespenak modu naturalean txatean.</string>
+    <string name="verse_ai_memories_subtitle">Verse AI-k zutaz gogoratzen dituen hobespenak. Sakatu ezabatu edozein kentzeko.</string>
+    <string name="verse_ai_search_in_sources">Bilatu iturrietan</string>
+    <string name="verse_ai_send">Bidali</string>
+    <string name="verse_ai_step_searching">Zure iturrietan bilatzen</string>
+    <string name="verse_ai_step_understanding">Zure eskaera ulertzen</string>
+    <string name="verse_ai_step_writing">Erantzuna idazten</string>
+    <string name="verse_ai_thinking">Pentsatzen</string>
+    <string name="verse_ai_video_not_supported">Bideoak ez dira onartzen. Mesedez, aukeratu irudiak bakarrik.</string>
 </resources>

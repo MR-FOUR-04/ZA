@@ -1615,4 +1615,23 @@
     <string name="verse_library_filter_reading">W trakcie</string>
     <string name="verse_library_manage_downloads">Zarządzaj</string>
     <string name="verse_library_storage_summary">%1$d pobrano · %2$s</string>
+    <string name="verse_ai_attach_image">Dołącz obraz</string>
+    <string name="verse_ai_drawer_history_empty">Brak rozmów</string>
+    <string name="verse_ai_drawer_new_chat">Nowy czat</string>
+    <string name="verse_ai_drawer_saved_info">Moje zapisane informacje</string>
+    <string name="verse_ai_drawer_search_chats">Szukaj czatów</string>
+    <string name="verse_ai_empty_subtitle">Poproś o polecenia anime, mangi lub manhwy ze swoich źródeł albo porozmawiaj o czymkolwiek.</string>
+    <string name="verse_ai_empty_title">Na co masz dziś ochotę?</string>
+    <string name="verse_ai_error_daily_limit">Osiągnięto dzisiejszy limit. Możesz ponownie pisać o %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI nie mógł teraz odpowiedzieć. Spróbuj ponownie za chwilę lub przeszukaj swoje źródła.</string>
+    <string name="verse_ai_input_placeholder">Zapytaj Verse AI o cokolwiek…</string>
+    <string name="verse_ai_memories_empty">Nic jeszcze nie zapisano. Wspomnij o swoich gustach naturalnie na czacie.</string>
+    <string name="verse_ai_memories_subtitle">Preferencje, które Verse AI pamięta dla Ciebie. Stuknij usuń, aby usunąć dowolny wpis.</string>
+    <string name="verse_ai_search_in_sources">Szukaj w źródłach</string>
+    <string name="verse_ai_send">Wyślij</string>
+    <string name="verse_ai_step_searching">Przeszukiwanie Twoich źródeł</string>
+    <string name="verse_ai_step_understanding">Rozumienie zapytania</string>
+    <string name="verse_ai_step_writing">Pisanie odpowiedzi</string>
+    <string name="verse_ai_thinking">Myśli</string>
+    <string name="verse_ai_video_not_supported">Filmy nie są obsługiwane. Wybierz tylko obrazy.</string>
 </resources>

@@ -1623,4 +1623,23 @@
     <string name="verse_library_filter_reading">Rozečteno</string>
     <string name="verse_library_manage_downloads">Spravovat</string>
     <string name="verse_library_storage_summary">%1$d staženo · %2$s</string>
+    <string name="verse_ai_attach_image">Přiložit obrázek</string>
+    <string name="verse_ai_drawer_history_empty">Zatím žádné konverzace</string>
+    <string name="verse_ai_drawer_new_chat">Nový chat</string>
+    <string name="verse_ai_drawer_saved_info">Moje uložené údaje</string>
+    <string name="verse_ai_drawer_search_chats">Hledat v chatech</string>
+    <string name="verse_ai_empty_subtitle">Požádejte o doporučení anime, mangy nebo manhwy ze svých zdrojů nebo si popovídejte o čemkoli.</string>
+    <string name="verse_ai_empty_title">Na co máte dnes náladu?</string>
+    <string name="verse_ai_error_daily_limit">Dosáhli jste dnešního limitu. Znovu si můžete psát v %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI teď nemohl odpovědět. Zkuste to prosím za chvíli nebo prohledejte své zdroje.</string>
+    <string name="verse_ai_input_placeholder">Zeptejte se Verse AI na cokoli…</string>
+    <string name="verse_ai_memories_empty">Zatím nic uloženo. Své preference jednoduše zmiňte v chatu.</string>
+    <string name="verse_ai_memories_subtitle">Preference, které si o vás Verse AI pamatuje. Klepnutím na smazat libovolnou odeberete.</string>
+    <string name="verse_ai_search_in_sources">Hledat ve zdrojích</string>
+    <string name="verse_ai_send">Odeslat</string>
+    <string name="verse_ai_step_searching">Prohledávám vaše zdroje</string>
+    <string name="verse_ai_step_understanding">Zpracovávám váš požadavek</string>
+    <string name="verse_ai_step_writing">Píšu odpověď</string>
+    <string name="verse_ai_thinking">Přemýšlím</string>
+    <string name="verse_ai_video_not_supported">Videa nejsou podporována. Vyberte prosím pouze obrázky.</string>
 </resources>

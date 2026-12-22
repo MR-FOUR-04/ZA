@@ -1093,4 +1093,23 @@
     <string name="verse_library_filter_reading">Læser</string>
     <string name="verse_library_manage_downloads">Administrer</string>
     <string name="verse_library_storage_summary">%1$d downloadet · %2$s</string>
+    <string name="verse_ai_attach_image">Vedhæft billede</string>
+    <string name="verse_ai_drawer_history_empty">Ingen samtaler endnu</string>
+    <string name="verse_ai_drawer_new_chat">Ny chat</string>
+    <string name="verse_ai_drawer_saved_info">Mine gemte oplysninger</string>
+    <string name="verse_ai_drawer_search_chats">Søg i chats</string>
+    <string name="verse_ai_empty_subtitle">Bed om anbefalinger til anime, manga eller manhwa fra dine kilder, eller chat om hvad som helst.</string>
+    <string name="verse_ai_empty_title">Hvad er du i humør til?</string>
+    <string name="verse_ai_error_daily_limit">Du har nået dagens grænse. Du kan chatte igen kl. %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI kunne ikke svare lige nu. Prøv igen om lidt, eller søg i dine kilder.</string>
+    <string name="verse_ai_input_placeholder">Spørg Verse AI om alt…</string>
+    <string name="verse_ai_memories_empty">Intet gemt endnu. Fortæl Verse AI om dine præferencer i chatten.</string>
+    <string name="verse_ai_memories_subtitle">Præferencer som Verse AI husker for dig. Tryk på slet for at fjerne et punkt.</string>
+    <string name="verse_ai_search_in_sources">Søg i kilder</string>
+    <string name="verse_ai_send">Send</string>
+    <string name="verse_ai_step_searching">Søger i dine kilder</string>
+    <string name="verse_ai_step_understanding">Forstår din forespørgsel</string>
+    <string name="verse_ai_step_writing">Skriver svar</string>
+    <string name="verse_ai_thinking">Tænker</string>
+    <string name="verse_ai_video_not_supported">Videoer understøttes ikke. Vælg venligst kun billeder.</string>
 </resources>

@@ -1128,4 +1128,23 @@
     <string name="verse_library_filter_reading">Чытаю</string>
     <string name="verse_library_manage_downloads">Кіраванне</string>
     <string name="verse_library_storage_summary">%1$d спампавана · %2$s</string>
+    <string name="verse_ai_attach_image">Прымацаваць выяву</string>
+    <string name="verse_ai_drawer_history_empty">Пакуль няма размоў</string>
+    <string name="verse_ai_drawer_new_chat">Новы чат</string>
+    <string name="verse_ai_drawer_saved_info">Мая захаваная інфармацыя</string>
+    <string name="verse_ai_drawer_search_chats">Пошук па чатах</string>
+    <string name="verse_ai_empty_subtitle">Прасіце парады па анімэ, манзе ці манхве з вашых крыніц або размаўляйце на любую тэму.</string>
+    <string name="verse_ai_empty_title">Што б вы хацелі сёння?</string>
+    <string name="verse_ai_error_daily_limit">Вы дасягнулі дзённага ліміту. Зможаце працягнуць а %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI зараз не можа адказаць. Паспрабуйце пазней або пашукайце ў крыніцах.</string>
+    <string name="verse_ai_input_placeholder">Спытайце Verse AI пра што заўгодна…</string>
+    <string name="verse_ai_memories_empty">Пакуль нічога не захавана. Проста расказвайце пра свае густы ў чаце.</string>
+    <string name="verse_ai_memories_subtitle">Упадабанні, якія памятае Verse AI. Націсніце выдаліць, каб прыбраць любы пункт.</string>
+    <string name="verse_ai_search_in_sources">Шукаць у крыніцах</string>
+    <string name="verse_ai_send">Адправіць</string>
+    <string name="verse_ai_step_searching">Пошук у вашых крыніцах</string>
+    <string name="verse_ai_step_understanding">Разуменне запыту</string>
+    <string name="verse_ai_step_writing">Напісанне адказу</string>
+    <string name="verse_ai_thinking">Думаю</string>
+    <string name="verse_ai_video_not_supported">Відэа не падтрымліваецца. Калі ласка, выбірайце толькі выявы.</string>
 </resources>

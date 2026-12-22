@@ -1523,4 +1523,23 @@
     <string name="verse_library_filter_reading">Lasu</string>
     <string name="verse_library_manage_downloads">Pārvaldīt</string>
     <string name="verse_library_storage_summary">%1$d lejupielādēti · %2$s</string>
+    <string name="verse_ai_attach_image">Pievienot attēlu</string>
+    <string name="verse_ai_drawer_history_empty">Vēl nav sarunu</string>
+    <string name="verse_ai_drawer_new_chat">Jauna saruna</string>
+    <string name="verse_ai_drawer_saved_info">Mana saglabātā informācija</string>
+    <string name="verse_ai_drawer_search_chats">Meklēt sarunas</string>
+    <string name="verse_ai_empty_subtitle">Prasiet anime, mangas vai manhvas ieteikumus no saviem avotiem vai tērzējiet par jebko.</string>
+    <string name="verse_ai_empty_title">Kam jums šodien noskaņojums?</string>
+    <string name="verse_ai_error_daily_limit">Esat sasniedzis šodienas limitu. Varēsiet turpināt plkst. %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI pašlaik nevarēja atbildēt. Mēģiniet drīz vēlreiz vai meklējiet savos avotos.</string>
+    <string name="verse_ai_input_placeholder">Jautājiet Verse AI jebko…</string>
+    <string name="verse_ai_memories_empty">Vēl nekas nav saglabāts. Vienkārši pieminiet savas vēlmes sarunā.</string>
+    <string name="verse_ai_memories_subtitle">Vēlmes, kuras Verse AI atceras par jums. Pieskarieties dzēst, lai noņemtu.</string>
+    <string name="verse_ai_search_in_sources">Meklēt avotos</string>
+    <string name="verse_ai_send">Sūtīt</string>
+    <string name="verse_ai_step_searching">Meklē jūsu avotos</string>
+    <string name="verse_ai_step_understanding">Izprot jūsu pieprasījumu</string>
+    <string name="verse_ai_step_writing">Raksta atbildi</string>
+    <string name="verse_ai_thinking">Domā</string>
+    <string name="verse_ai_video_not_supported">Video netiek atbalstīti. Lūdzu, izvēlieties tikai attēlus.</string>
 </resources>

@@ -1500,4 +1500,23 @@
     <string name="verse_library_filter_reading">בקריאה</string>
     <string name="verse_library_manage_downloads">ניהול</string>
     <string name="verse_library_storage_summary">%1$d הורדו · %2$s</string>
+    <string name="verse_ai_attach_image">צרף תמונה</string>
+    <string name="verse_ai_drawer_history_empty">אין שיחות עדיין</string>
+    <string name="verse_ai_drawer_new_chat">שיחה חדשה</string>
+    <string name="verse_ai_drawer_saved_info">המידע השמור שלי</string>
+    <string name="verse_ai_drawer_search_chats">חפש בשיחות</string>
+    <string name="verse_ai_empty_subtitle">בקש המלצות לאנימה, מנגה או מנהווה מהמקורות שלך, או שוחח על כל נושא.</string>
+    <string name="verse_ai_empty_title">למה יש לך חשק היום?</string>
+    <string name="verse_ai_error_daily_limit">הגעת למגבלה היומית. תוכל לשוחח שוב בשעה %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI לא הצליח להגיב כרגע. נסה שוב בקרוב או חפש במקורות שלך.</string>
+    <string name="verse_ai_input_placeholder">שאל את Verse AI כל דבר…</string>
+    <string name="verse_ai_memories_empty">אין מידע שמור עדיין. ספר על ההעדפות שלך באופן טבעי בשיחה.</string>
+    <string name="verse_ai_memories_subtitle">העדפות ש-Verse AI זוכר עבורך. הקש על מחק כדי להסיר כל פריט.</string>
+    <string name="verse_ai_search_in_sources">חפש במקורות</string>
+    <string name="verse_ai_send">שלח</string>
+    <string name="verse_ai_step_searching">מחפש במקורות שלך</string>
+    <string name="verse_ai_step_understanding">מבין את הבקשה שלך</string>
+    <string name="verse_ai_step_writing">כותב תשובה</string>
+    <string name="verse_ai_thinking">חושב</string>
+    <string name="verse_ai_video_not_supported">סרטונים אינם נתמכים. אנא בחר תמונות בלבד.</string>
 </resources>

@@ -1045,4 +1045,23 @@
     <string name="verse_library_filter_reading">ဖတ်နေဆဲ</string>
     <string name="verse_library_manage_downloads">စီမံရန်</string>
     <string name="verse_library_storage_summary">%1$d ဒေါင်းလုဒ် · %2$s</string>
+    <string name="verse_ai_attach_image">ပုံပူးတွဲရန်</string>
+    <string name="verse_ai_drawer_history_empty">စကားပြောဆိုမှု မရှိသေးပါ</string>
+    <string name="verse_ai_drawer_new_chat">စကားဝိုင်းအသစ်</string>
+    <string name="verse_ai_drawer_saved_info">ကျွန်ုပ်သိမ်းထားသောအချက်အလက်</string>
+    <string name="verse_ai_drawer_search_chats">စကားဝိုင်းရှာရန်</string>
+    <string name="verse_ai_empty_subtitle">သင့်အရင်းအမြစ်များမှ အန်နီမီ၊ မန်ဂါ သို့မဟုတ် မန်ဟွာ အကြံပြုချက်များတောင်းပါ သို့မဟုတ် မည်သည့်အကြောင်းမဆို စကားပြောပါ။</string>
+    <string name="verse_ai_empty_title">ဒီနေ့ ဘာကြည့်ချင် ဖတ်ချင်ပါသလဲ?</string>
+    <string name="verse_ai_error_daily_limit">ယနေ့ကန့်သတ်ချက် ပြည့်သွားပါပြီ။ %1$s တွင် ထပ်မံစကားပြောနိုင်ပါသည်။</string>
+    <string name="verse_ai_error_unavailable">Verse AI ယခုမဖြေကြားနိုင်ပါ။ ခဏနေပြီး ပြန်ကြိုးစားပါ သို့မဟုတ် အရင်းအမြစ်များတွင် ရှာဖွေပါ။</string>
+    <string name="verse_ai_input_placeholder">Verse AI ကို ဘာမဆိုမေးပါ…</string>
+    <string name="verse_ai_memories_empty">ဘာမှမသိမ်းရသေးပါ။ စကားပြောရင်း သင့်အကြိုက်များကို ပြောပြပါ။</string>
+    <string name="verse_ai_memories_subtitle">Verse AI မှတ်ထားသော သင့်အကြိုက်များ။ ဖယ်ရှားရန် ဖျက်ရန်ကို နှိပ်ပါ။</string>
+    <string name="verse_ai_search_in_sources">အရင်းအမြစ်များတွင် ရှာရန်</string>
+    <string name="verse_ai_send">ပို့ရန်</string>
+    <string name="verse_ai_step_searching">သင့်အရင်းအမြစ်များတွင် ရှာဖွေနေသည်</string>
+    <string name="verse_ai_step_understanding">သင့်တောင်းဆိုချက်ကို နားလည်နေသည်</string>
+    <string name="verse_ai_step_writing">အဖြေရေးနေသည်</string>
+    <string name="verse_ai_thinking">စဉ်းစားနေသည်</string>
+    <string name="verse_ai_video_not_supported">ဗီဒီယိုများကို မပံ့ပိုးပါ။ ပုံများကိုသာ ရွေးချယ်ပါ။</string>
 </resources>

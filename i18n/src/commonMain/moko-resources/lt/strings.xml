@@ -1464,4 +1464,23 @@
     <string name="verse_library_filter_reading">Skaitoma</string>
     <string name="verse_library_manage_downloads">Tvarkyti</string>
     <string name="verse_library_storage_summary">%1$d atsisiųsta · %2$s</string>
+    <string name="verse_ai_attach_image">Pridėti vaizdą</string>
+    <string name="verse_ai_drawer_history_empty">Pokalbių dar nėra</string>
+    <string name="verse_ai_drawer_new_chat">Naujas pokalbis</string>
+    <string name="verse_ai_drawer_saved_info">Mano išsaugota informacija</string>
+    <string name="verse_ai_drawer_search_chats">Ieškoti pokalbių</string>
+    <string name="verse_ai_empty_subtitle">Prašykite anime, mangos ar manhvos rekomendacijų iš savo šaltinių arba kalbėkitės apie bet ką.</string>
+    <string name="verse_ai_empty_title">Ko šiandien norėtumėte?</string>
+    <string name="verse_ai_error_daily_limit">Pasiekėte šios dienos limitą. Vėl galėsite rašyti %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI dabar negalėjo atsakyti. Bandykite vėliau arba ieškokite savo šaltiniuose.</string>
+    <string name="verse_ai_input_placeholder">Klauskite Verse AI bet ko…</string>
+    <string name="verse_ai_memories_empty">Kol kas nieko neišsaugota. Natūraliai paminėkite savo pomėgius pokalbyje.</string>
+    <string name="verse_ai_memories_subtitle">Pomėgiai, kuriuos Verse AI prisimena. Bakstelėkite ištrinti, kad pašalintumėte.</string>
+    <string name="verse_ai_search_in_sources">Ieškoti šaltiniuose</string>
+    <string name="verse_ai_send">Siųsti</string>
+    <string name="verse_ai_step_searching">Ieškoma jūsų šaltiniuose</string>
+    <string name="verse_ai_step_understanding">Suprantama jūsų užklausa</string>
+    <string name="verse_ai_step_writing">Rašomas atsakymas</string>
+    <string name="verse_ai_thinking">Galvoja</string>
+    <string name="verse_ai_video_not_supported">Vaizdo įrašai nepalaikomi. Pasirinkite tik vaizdus.</string>
 </resources>

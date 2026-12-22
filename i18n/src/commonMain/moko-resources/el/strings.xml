@@ -1628,4 +1628,23 @@
     <string name="verse_library_filter_reading">Ανάγνωση</string>
     <string name="verse_library_manage_downloads">Διαχείριση</string>
     <string name="verse_library_storage_summary">%1$d ληφθέντα · %2$s</string>
+    <string name="verse_ai_attach_image">Επισύναψη εικόνας</string>
+    <string name="verse_ai_drawer_history_empty">Δεν υπάρχουν συνομιλίες ακόμα</string>
+    <string name="verse_ai_drawer_new_chat">Νέα συνομιλία</string>
+    <string name="verse_ai_drawer_saved_info">Οι αποθηκευμένες πληροφορίες μου</string>
+    <string name="verse_ai_drawer_search_chats">Αναζήτηση συνομιλιών</string>
+    <string name="verse_ai_empty_subtitle">Ζητήστε προτάσεις anime, manga ή manhwa από τις πηγές σας ή συζητήστε για οτιδήποτε.</string>
+    <string name="verse_ai_empty_title">Τι έχετε διάθεση να δείτε ή να διαβάσετε;</string>
+    <string name="verse_ai_error_daily_limit">Φτάσατε το ημερήσιο όριο. Μπορείτε να συνομιλήσετε ξανά στις %1$s.</string>
+    <string name="verse_ai_error_unavailable">Το Verse AI δεν μπόρεσε να απαντήσει τώρα. Δοκιμάστε ξανά σε λίγο ή ψάξτε στις πηγές σας.</string>
+    <string name="verse_ai_input_placeholder">Ρωτήστε το Verse AI οτιδήποτε…</string>
+    <string name="verse_ai_memories_empty">Δεν έχει αποθηκευτεί τίποτα ακόμα. Πείτε τις προτιμήσεις σας φυσικά στη συνομιλία.</string>
+    <string name="verse_ai_memories_subtitle">Προτιμήσεις που θυμάται το Verse AI για εσάς. Πατήστε διαγραφή για να αφαιρέσετε οποιοδήποτε στοιχείο.</string>
+    <string name="verse_ai_search_in_sources">Αναζήτηση στις πηγές</string>
+    <string name="verse_ai_send">Αποστολή</string>
+    <string name="verse_ai_step_searching">Αναζήτηση στις πηγές σας</string>
+    <string name="verse_ai_step_understanding">Κατανόηση του αιτήματός σας</string>
+    <string name="verse_ai_step_writing">Σύνταξη απάντησης</string>
+    <string name="verse_ai_thinking">Σκέφτεται</string>
+    <string name="verse_ai_video_not_supported">Τα βίντεο δεν υποστηρίζονται. Επιλέξτε μόνο εικόνες.</string>
 </resources>

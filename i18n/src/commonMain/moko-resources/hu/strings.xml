@@ -1585,4 +1585,23 @@
     <string name="verse_library_filter_reading">Folyamatban</string>
     <string name="verse_library_manage_downloads">Kezelés</string>
     <string name="verse_library_storage_summary">%1$d letöltve · %2$s</string>
+    <string name="verse_ai_attach_image">Kép csatolása</string>
+    <string name="verse_ai_drawer_history_empty">Még nincsenek beszélgetések</string>
+    <string name="verse_ai_drawer_new_chat">Új csevegés</string>
+    <string name="verse_ai_drawer_saved_info">Mentett adataim</string>
+    <string name="verse_ai_drawer_search_chats">Csevegések keresése</string>
+    <string name="verse_ai_empty_subtitle">Kérj anime-, manga- vagy manhwa-ajánlásokat a forrásaidból, vagy beszélgess bármiről.</string>
+    <string name="verse_ai_empty_title">Mihez van ma kedved?</string>
+    <string name="verse_ai_error_daily_limit">Elérted a mai korlátot. %1$s-kor újra cseveghetsz.</string>
+    <string name="verse_ai_error_unavailable">A Verse AI most nem tudott válaszolni. Próbáld meg hamarosan újra, vagy böngéssz a forrásaid között.</string>
+    <string name="verse_ai_input_placeholder">Kérdezz bármit a Verse AI-tól…</string>
+    <string name="verse_ai_memories_empty">Még nincs mentett adat. Oszd meg az ízlésed természetesen a csevegésben.</string>
+    <string name="verse_ai_memories_subtitle">Preferenciák, amelyeket a Verse AI megjegyez neked. Koppints a törlésre bármelyik eltávolításához.</string>
+    <string name="verse_ai_search_in_sources">Keresés a forrásokban</string>
+    <string name="verse_ai_send">Küldés</string>
+    <string name="verse_ai_step_searching">Keresés a forrásaidban</string>
+    <string name="verse_ai_step_understanding">Kérés értelmezése</string>
+    <string name="verse_ai_step_writing">Válasz írása</string>
+    <string name="verse_ai_thinking">Gondolkodik</string>
+    <string name="verse_ai_video_not_supported">A videók nem támogatottak. Kérlek, csak képeket válassz.</string>
 </resources>

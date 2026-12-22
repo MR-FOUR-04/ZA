@@ -1382,4 +1382,23 @@
     <string name="verse_library_filter_reading">Вулаканнисем</string>
     <string name="verse_library_manage_downloads">Йĕркеле</string>
     <string name="verse_library_storage_summary">%1$d тиенĕ · %2$s</string>
+    <string name="verse_ai_attach_image">Ÿкерчĕк çыпăçтар</string>
+    <string name="verse_ai_drawer_history_empty">Калаçусем çук-ха</string>
+    <string name="verse_ai_drawer_new_chat">Çĕнĕ чат</string>
+    <string name="verse_ai_drawer_saved_info">Манăн сыхланă хыпар</string>
+    <string name="verse_ai_drawer_search_chats">Чатсенче шыра</string>
+    <string name="verse_ai_empty_subtitle">Хăвăр çăлкуçсенчен аниме, манга е манхва сĕнме ыйтăр е кирек мĕн çинчен калаçăр.</string>
+    <string name="verse_ai_empty_title">Паян мĕн кăмăллатăр?</string>
+    <string name="verse_ai_error_daily_limit">Паянхи лимита çитрĕр. %1$s тĕлнелле каллех çырма пултаратăр.</string>
+    <string name="verse_ai_error_unavailable">Verse AI халĕ хуравлаймарĕ. Кăшт каярах хăтланса пăхăр е çăлкуçсенче шырар.</string>
+    <string name="verse_ai_input_placeholder">Verse AI-ран кирек мĕн ыйтăр…</string>
+    <string name="verse_ai_memories_empty">Нимĕн те сыхламан-ха. Кăмăлусене чатра каласа парăр.</string>
+    <string name="verse_ai_memories_subtitle">Verse AI астуса юлнă кăмăлсем. Кăларма тĕп ту çине пусăр.</string>
+    <string name="verse_ai_search_in_sources">Çăлкуçсенче шыра</string>
+    <string name="verse_ai_send">Яр</string>
+    <string name="verse_ai_step_searching">Çăлкуçсенче шырать</string>
+    <string name="verse_ai_step_understanding">Ыйтăва ăнланать</string>
+    <string name="verse_ai_step_writing">Хурав çырать</string>
+    <string name="verse_ai_thinking">Шухăшлать</string>
+    <string name="verse_ai_video_not_supported">Видео май çук. Тархасшăн, ÿкерчĕксем кăна суйлăр.</string>
 </resources>

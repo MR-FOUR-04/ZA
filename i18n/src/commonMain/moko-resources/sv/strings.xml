@@ -1620,4 +1620,23 @@
     <string name="verse_library_filter_reading">Läser</string>
     <string name="verse_library_manage_downloads">Hantera</string>
     <string name="verse_library_storage_summary">%1$d nedladdade · %2$s</string>
+    <string name="verse_ai_attach_image">Bifoga bild</string>
+    <string name="verse_ai_drawer_history_empty">Inga konversationer än</string>
+    <string name="verse_ai_drawer_new_chat">Ny chatt</string>
+    <string name="verse_ai_drawer_saved_info">Min sparade info</string>
+    <string name="verse_ai_drawer_search_chats">Sök i chattar</string>
+    <string name="verse_ai_empty_subtitle">Be om anime-, manga- eller manhwa-tips från dina källor, eller chatta om vad som helst.</string>
+    <string name="verse_ai_empty_title">Vad är du sugen på?</string>
+    <string name="verse_ai_error_daily_limit">Du har nått dagens gräns. Du kan chatta igen kl. %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI kunde inte svara just nu. Försök igen snart eller sök i dina källor.</string>
+    <string name="verse_ai_input_placeholder">Fråga Verse AI vad som helst…</string>
+    <string name="verse_ai_memories_empty">Inget sparat än. Berätta om dina preferenser naturligt i chatten.</string>
+    <string name="verse_ai_memories_subtitle">Preferenser som Verse AI minns åt dig. Tryck på radera för att ta bort en punkt.</string>
+    <string name="verse_ai_search_in_sources">Sök i källor</string>
+    <string name="verse_ai_send">Skicka</string>
+    <string name="verse_ai_step_searching">Söker i dina källor</string>
+    <string name="verse_ai_step_understanding">Förstår din förfrågan</string>
+    <string name="verse_ai_step_writing">Skriver svar</string>
+    <string name="verse_ai_thinking">Tänker</string>
+    <string name="verse_ai_video_not_supported">Videor stöds inte. Välj endast bilder.</string>
 </resources>

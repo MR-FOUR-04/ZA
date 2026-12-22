@@ -1611,4 +1611,23 @@
     <string name="verse_library_filter_reading">Llegint</string>
     <string name="verse_library_manage_downloads">Gestiona</string>
     <string name="verse_library_storage_summary">%1$d baixats · %2$s</string>
+    <string name="verse_ai_attach_image">Adjunta una imatge</string>
+    <string name="verse_ai_drawer_history_empty">Encara no hi ha converses</string>
+    <string name="verse_ai_drawer_new_chat">Xat nou</string>
+    <string name="verse_ai_drawer_saved_info">La meva informació desada</string>
+    <string name="verse_ai_drawer_search_chats">Cerca xats</string>
+    <string name="verse_ai_empty_subtitle">Demana recomanacions d\'anime, manga o manhwa de les teves fonts o xerra sobre qualsevol tema.</string>
+    <string name="verse_ai_empty_title">De què tens ganes avui?</string>
+    <string name="verse_ai_error_daily_limit">Has arribat al límit d\'avui. Pots tornar a xerrar a les %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI no ha pogut respondre ara mateix. Torna-ho a provar aviat o cerca a les teves fonts.</string>
+    <string name="verse_ai_input_placeholder">Pregunta qualsevol cosa a Verse AI…</string>
+    <string name="verse_ai_memories_empty">Encara no hi ha res desat. Explica les teves preferències de forma natural al xat.</string>
+    <string name="verse_ai_memories_subtitle">Preferències que Verse AI recorda de tu. Toca suprimir per eliminar qualsevol element.</string>
+    <string name="verse_ai_search_in_sources">Cerca a les fonts</string>
+    <string name="verse_ai_send">Envia</string>
+    <string name="verse_ai_step_searching">Cercant a les teves fonts</string>
+    <string name="verse_ai_step_understanding">Entenent la teva sol·licitud</string>
+    <string name="verse_ai_step_writing">Escrivint resposta</string>
+    <string name="verse_ai_thinking">Pensant</string>
+    <string name="verse_ai_video_not_supported">Els vídeos no s\'admeten. Tria només imatges.</string>
 </resources>

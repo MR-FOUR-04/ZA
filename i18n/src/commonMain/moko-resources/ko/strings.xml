@@ -1564,4 +1564,23 @@
     <string name="verse_library_filter_reading">감상 중</string>
     <string name="verse_library_manage_downloads">관리</string>
     <string name="verse_library_storage_summary">%1$d개 다운로드 · %2$s</string>
+    <string name="verse_ai_attach_image">이미지 첨부</string>
+    <string name="verse_ai_drawer_history_empty">아직 대화가 없습니다</string>
+    <string name="verse_ai_drawer_new_chat">새 채팅</string>
+    <string name="verse_ai_drawer_saved_info">내 저장된 정보</string>
+    <string name="verse_ai_drawer_search_chats">채팅 검색</string>
+    <string name="verse_ai_empty_subtitle">소스에서 애니메이션, 만화, 웹툰 추천을 받거나 무엇이든 대화해 보세요.</string>
+    <string name="verse_ai_empty_title">오늘은 어떤 작품이 끌리나요?</string>
+    <string name="verse_ai_error_daily_limit">오늘의 대화 한도에 도달했습니다. %1$s에 다시 대화할 수 있습니다.</string>
+    <string name="verse_ai_error_unavailable">지금은 Verse AI가 응답할 수 없습니다. 잠시 후 다시 시도하거나 소스에서 검색해 보세요.</string>
+    <string name="verse_ai_input_placeholder">Verse AI에게 무엇이든 물어보세요…</string>
+    <string name="verse_ai_memories_empty">아직 저장된 정보가 없습니다. 채팅에서 취향을 자연스럽게 말해 주세요.</string>
+    <string name="verse_ai_memories_subtitle">Verse AI가 기억하는 내 취향입니다. 삭제를 눌러 언제든 지울 수 있습니다.</string>
+    <string name="verse_ai_search_in_sources">소스에서 검색</string>
+    <string name="verse_ai_send">보내기</string>
+    <string name="verse_ai_step_searching">소스 검색 중</string>
+    <string name="verse_ai_step_understanding">요청 이해 중</string>
+    <string name="verse_ai_step_writing">답변 작성 중</string>
+    <string name="verse_ai_thinking">생각 중</string>
+    <string name="verse_ai_video_not_supported">동영상은 지원되지 않습니다. 이미지만 선택해 주세요.</string>
 </resources>

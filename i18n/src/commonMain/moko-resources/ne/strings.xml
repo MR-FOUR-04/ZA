@@ -1628,4 +1628,23 @@
     <string name="verse_library_filter_reading">पढ्दै</string>
     <string name="verse_library_manage_downloads">व्यवस्थापन</string>
     <string name="verse_library_storage_summary">%1$d डाउनलोड · %2$s</string>
+    <string name="verse_ai_attach_image">तस्वीर संलग्न गर्नुहोस्</string>
+    <string name="verse_ai_drawer_history_empty">अहिलेसम्म कुनै कुराकानी छैन</string>
+    <string name="verse_ai_drawer_new_chat">नयाँ च्याट</string>
+    <string name="verse_ai_drawer_saved_info">मेरो सुरक्षित जानकारी</string>
+    <string name="verse_ai_drawer_search_chats">च्याट खोज्नुहोस्</string>
+    <string name="verse_ai_empty_subtitle">आफ्नो स्रोतबाट एनिमे, मंगा वा मान्हवा सुझाव माग्नुहोस् वा कुनै पनि विषयमा कुरा गर्नुहोस्।</string>
+    <string name="verse_ai_empty_title">आज के मन लागेको छ?</string>
+    <string name="verse_ai_error_daily_limit">तपाईं आजको सीमामा पुग्नुभएको छ। %1$s मा फेरि कुरा गर्न सक्नुहुन्छ।</string>
+    <string name="verse_ai_error_unavailable">Verse AI ले अहिले जवाफ दिन सकेन। केही बेरमा फेरि प्रयास गर्नुहोस् वा स्रोतमा खोज्नुहोस्।</string>
+    <string name="verse_ai_input_placeholder">Verse AI लाई जे पनि सोध्नुहोस्…</string>
+    <string name="verse_ai_memories_empty">अहिलेसम्म केही सुरक्षित छैन। च्याटमा स्वाभाविक रूपमा आफ्नो रोजाइ बताउनुहोस्।</string>
+    <string name="verse_ai_memories_subtitle">Verse AI ले सम्झिने तपाईंको रोजाइहरू। हटाउन मेटाउनुहोस् थिच्नुहोस्।</string>
+    <string name="verse_ai_search_in_sources">स्रोतमा खोज्नुहोस्</string>
+    <string name="verse_ai_send">पठाउनुहोस्</string>
+    <string name="verse_ai_step_searching">तपाईंको स्रोतमा खोजिँदैछ</string>
+    <string name="verse_ai_step_understanding">तपाईंको अनुरोध बुझिँदैछ</string>
+    <string name="verse_ai_step_writing">जवाफ लेखिँदैछ</string>
+    <string name="verse_ai_thinking">सोच्दैछ</string>
+    <string name="verse_ai_video_not_supported">भिडियो समर्थन गर्दैन। कृपया तस्वीर मात्र छान्नुहोस्।</string>
 </resources>

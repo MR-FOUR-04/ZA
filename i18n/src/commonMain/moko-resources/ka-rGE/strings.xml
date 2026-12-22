@@ -1202,4 +1202,23 @@
     <string name="verse_library_filter_reading">კითხვის პროცესში</string>
     <string name="verse_library_manage_downloads">მართვა</string>
     <string name="verse_library_storage_summary">%1$d ჩამოტვირთული · %2$s</string>
+    <string name="verse_ai_attach_image">სურათის მიმაგრება</string>
+    <string name="verse_ai_drawer_history_empty">საუბრები ჯერ არ არის</string>
+    <string name="verse_ai_drawer_new_chat">ახალი ჩატი</string>
+    <string name="verse_ai_drawer_saved_info">ჩემი შენახული ინფორმაცია</string>
+    <string name="verse_ai_drawer_search_chats">ჩატებში ძიება</string>
+    <string name="verse_ai_empty_subtitle">ითხოვეთ ანიმეს, მანგის ან მანჰვას რეკომენდაციები თქვენი წყაროებიდან, ან ისაუბრეთ ნებისმიერ თემაზე.</string>
+    <string name="verse_ai_empty_title">დღეს რისი განწყობა გაქვთ?</string>
+    <string name="verse_ai_error_daily_limit">დღევანდელ ლიმიტს მიაღწიეთ. საუბარს კვლავ შეძლებთ %1$s-ზე.</string>
+    <string name="verse_ai_error_unavailable">Verse AI-მ ახლა ვერ უპასუხა. სცადეთ ცოტა ხანში ან მოძებნეთ თქვენს წყაროებში.</string>
+    <string name="verse_ai_input_placeholder">ჰკითხეთ Verse AI-ს ნებისმიერი რამ…</string>
+    <string name="verse_ai_memories_empty">ჯერ არაფერია შენახული. ჩატში ბუნებრივად გაუზიარეთ თქვენი გემოვნება.</string>
+    <string name="verse_ai_memories_subtitle">პრეფერენციები, რომლებსაც Verse AI გახსოვთ. წასაშლელად დააჭირეთ წაშლას.</string>
+    <string name="verse_ai_search_in_sources">წყაროებში ძიება</string>
+    <string name="verse_ai_send">გაგზავნა</string>
+    <string name="verse_ai_step_searching">თქვენს წყაროებში ძიება</string>
+    <string name="verse_ai_step_understanding">მოთხოვნის გაანალიზება</string>
+    <string name="verse_ai_step_writing">პასუხის წერა</string>
+    <string name="verse_ai_thinking">ფიქრობს</string>
+    <string name="verse_ai_video_not_supported">ვიდეოები არ არის მხარდაჭერილი. აირჩიეთ მხოლოდ სურათები.</string>
 </resources>

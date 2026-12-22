@@ -1447,4 +1447,23 @@
     <string name="verse_library_filter_reading">Kesken</string>
     <string name="verse_library_manage_downloads">Hallitse</string>
     <string name="verse_library_storage_summary">%1$d ladattu · %2$s</string>
+    <string name="verse_ai_attach_image">Liitä kuva</string>
+    <string name="verse_ai_drawer_history_empty">Ei vielä keskusteluja</string>
+    <string name="verse_ai_drawer_new_chat">Uusi keskustelu</string>
+    <string name="verse_ai_drawer_saved_info">Tallennetut tietoni</string>
+    <string name="verse_ai_drawer_search_chats">Hae keskusteluja</string>
+    <string name="verse_ai_empty_subtitle">Pyydä anime-, manga- tai manhwa-suosituksia lähteistäsi tai juttele mistä tahansa.</string>
+    <string name="verse_ai_empty_title">Mihin olet tuulella?</string>
+    <string name="verse_ai_error_daily_limit">Olet saavuttanut päivän rajan. Voit jutella taas klo %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI ei pystynyt vastaamaan juuri nyt. Yritä pian uudelleen tai selaa lähteitäsi.</string>
+    <string name="verse_ai_input_placeholder">Kysy Verse AI:lta mitä tahansa…</string>
+    <string name="verse_ai_memories_empty">Ei vielä tallennettuja tietoja. Kerro mieltymyksistäsi luontevasti keskustelussa.</string>
+    <string name="verse_ai_memories_subtitle">Mieltymykset, jotka Verse AI muistaa puolestasi. Poista mikä tahansa napauttamalla poista.</string>
+    <string name="verse_ai_search_in_sources">Hae lähteistä</string>
+    <string name="verse_ai_send">Lähetä</string>
+    <string name="verse_ai_step_searching">Haetaan lähteistäsi</string>
+    <string name="verse_ai_step_understanding">Ymmärretään pyyntöäsi</string>
+    <string name="verse_ai_step_writing">Kirjoitetaan vastausta</string>
+    <string name="verse_ai_thinking">Miettii</string>
+    <string name="verse_ai_video_not_supported">Videoita ei tueta. Valitse vain kuvia.</string>
 </resources>

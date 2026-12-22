@@ -983,4 +983,23 @@
     <string name="verse_library_filter_reading">កំពុងអាន</string>
     <string name="verse_library_manage_downloads">គ្រប់គ្រង</string>
     <string name="verse_library_storage_summary">បានទាញយក %1$d · %2$s</string>
+    <string name="verse_ai_attach_image">ភ្ជាប់រូបភាព</string>
+    <string name="verse_ai_drawer_history_empty">មិនទាន់មានការសន្ទនាទេ</string>
+    <string name="verse_ai_drawer_new_chat">ជជែកថ្មី</string>
+    <string name="verse_ai_drawer_saved_info">ព័ត៌មានដែលបានរក្សាទុករបស់ខ្ញុំ</string>
+    <string name="verse_ai_drawer_search_chats">ស្វែងរកការជជែក</string>
+    <string name="verse_ai_empty_subtitle">សុំការណែនាំអានីមេ ម៉ាងហ្គា ឬម៉ាន់វ៉ាពីប្រភពរបស់អ្នក ឬជជែកអំពីអ្វីក៏បាន។</string>
+    <string name="verse_ai_empty_title">តើថ្ងៃនេះអ្នកចង់មើល ឬអានអ្វី?</string>
+    <string name="verse_ai_error_daily_limit">អ្នកបានដល់ដែនកំណត់ថ្ងៃនេះហើយ។ អ្នកអាចជជែកម្តងទៀតនៅម៉ោង %1$s។</string>
+    <string name="verse_ai_error_unavailable">Verse AI មិនអាចឆ្លើយតបបានទេឥឡូវនេះ។ សូមព្យាយាមម្តងទៀត ឬស្វែងរកក្នុងប្រភពរបស់អ្នក។</string>
+    <string name="verse_ai_input_placeholder">សួរ Verse AI អ្វីក៏បាន…</string>
+    <string name="verse_ai_memories_empty">មិនទាន់មានអ្វីរក្សាទុកទេ។ ប្រាប់ចំណូលចិត្តរបស់អ្នកដោយធម្មជាតិក្នុងការជជែក។</string>
+    <string name="verse_ai_memories_subtitle">ចំណូលចិត្តដែល Verse AI ចងចាំសម្រាប់អ្នក។ ចុចលុបដើម្បីយកចេញ។</string>
+    <string name="verse_ai_search_in_sources">ស្វែងរកក្នុងប្រភព</string>
+    <string name="verse_ai_send">ផ្ញើ</string>
+    <string name="verse_ai_step_searching">កំពុងស្វែងរកក្នុងប្រភពរបស់អ្នក</string>
+    <string name="verse_ai_step_understanding">កំពុងយល់ពីសំណើរបស់អ្នក</string>
+    <string name="verse_ai_step_writing">កំពុងសរសេរចម្លើយ</string>
+    <string name="verse_ai_thinking">កំពុងគិត</string>
+    <string name="verse_ai_video_not_supported">មិនគាំទ្រវីដេអូទេ។ សូមជ្រើសរើសតែរូបភាពប៉ុណ្ណោះ។</string>
 </resources>

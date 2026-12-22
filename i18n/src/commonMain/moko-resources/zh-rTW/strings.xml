@@ -1613,4 +1613,23 @@
     <string name="verse_library_filter_reading">閱讀中</string>
     <string name="verse_library_manage_downloads">管理</string>
     <string name="verse_library_storage_summary">已下載 %1$d · %2$s</string>
+    <string name="verse_ai_attach_image">附加圖片</string>
+    <string name="verse_ai_drawer_history_empty">尚無對話</string>
+    <string name="verse_ai_drawer_new_chat">新對話</string>
+    <string name="verse_ai_drawer_saved_info">我儲存的資訊</string>
+    <string name="verse_ai_drawer_search_chats">搜尋對話</string>
+    <string name="verse_ai_empty_subtitle">從你的來源取得動畫、漫畫或韓漫推薦，或聊聊任何話題。</string>
+    <string name="verse_ai_empty_title">今天想看點什麼？</string>
+    <string name="verse_ai_error_daily_limit">已達到今日聊天上限。你可以在 %1$s 後繼續對話。</string>
+    <string name="verse_ai_error_unavailable">Verse AI 暫時無法回覆。請稍後再試或直接在來源中搜尋。</string>
+    <string name="verse_ai_input_placeholder">向 Verse AI 詢問任何內容…</string>
+    <string name="verse_ai_memories_empty">尚未儲存任何資訊。在聊天中自然說出你的偏好即可。</string>
+    <string name="verse_ai_memories_subtitle">Verse AI 為你記住的偏好。點擊刪除即可移除任意項目。</string>
+    <string name="verse_ai_search_in_sources">在來源中搜尋</string>
+    <string name="verse_ai_send">傳送</string>
+    <string name="verse_ai_step_searching">正在搜尋你的來源</string>
+    <string name="verse_ai_step_understanding">正在理解你的需求</string>
+    <string name="verse_ai_step_writing">正在撰寫回覆</string>
+    <string name="verse_ai_thinking">思考中</string>
+    <string name="verse_ai_video_not_supported">不支援影片，請僅選擇圖片。</string>
 </resources>

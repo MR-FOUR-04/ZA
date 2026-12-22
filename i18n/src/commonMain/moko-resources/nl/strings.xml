@@ -1590,4 +1590,23 @@
     <string name="verse_library_filter_reading">Aan het lezen</string>
     <string name="verse_library_manage_downloads">Beheren</string>
     <string name="verse_library_storage_summary">%1$d gedownload · %2$s</string>
+    <string name="verse_ai_attach_image">Afbeelding bijvoegen</string>
+    <string name="verse_ai_drawer_history_empty">Nog geen gesprekken</string>
+    <string name="verse_ai_drawer_new_chat">Nieuwe chat</string>
+    <string name="verse_ai_drawer_saved_info">Mijn opgeslagen info</string>
+    <string name="verse_ai_drawer_search_chats">Chats doorzoeken</string>
+    <string name="verse_ai_empty_subtitle">Vraag om anime-, manga- of manhwa-aanbevelingen uit je bronnen of praat over van alles.</string>
+    <string name="verse_ai_empty_title">Waar heb je zin in?</string>
+    <string name="verse_ai_error_daily_limit">Je hebt de limiet voor vandaag bereikt. Om %1$s kun je weer chatten.</string>
+    <string name="verse_ai_error_unavailable">Verse AI kon nu niet antwoorden. Probeer het zo opnieuw of zoek in je bronnen.</string>
+    <string name="verse_ai_input_placeholder">Vraag Verse AI alles…</string>
+    <string name="verse_ai_memories_empty">Nog niets opgeslagen. Deel je voorkeuren gewoon tijdens het chatten.</string>
+    <string name="verse_ai_memories_subtitle">Voorkeuren die Verse AI voor je onthoudt. Tik op verwijderen om iets weg te halen.</string>
+    <string name="verse_ai_search_in_sources">Zoeken in bronnen</string>
+    <string name="verse_ai_send">Verzenden</string>
+    <string name="verse_ai_step_searching">Zoeken in je bronnen</string>
+    <string name="verse_ai_step_understanding">Je verzoek begrijpen</string>
+    <string name="verse_ai_step_writing">Antwoord schrijven</string>
+    <string name="verse_ai_thinking">Aan het denken</string>
+    <string name="verse_ai_video_not_supported">Video\'s worden niet ondersteund. Kies alleen afbeeldingen.</string>
 </resources>

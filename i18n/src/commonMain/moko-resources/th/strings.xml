@@ -1607,4 +1607,23 @@
     <string name="verse_library_filter_reading">กำลังอ่าน</string>
     <string name="verse_library_manage_downloads">จัดการ</string>
     <string name="verse_library_storage_summary">ดาวน์โหลดแล้ว %1$d · %2$s</string>
+    <string name="verse_ai_attach_image">แนบรูปภาพ</string>
+    <string name="verse_ai_drawer_history_empty">ยังไม่มีการสนทนา</string>
+    <string name="verse_ai_drawer_new_chat">แชทใหม่</string>
+    <string name="verse_ai_drawer_saved_info">ข้อมูลที่บันทึกไว้ของฉัน</string>
+    <string name="verse_ai_drawer_search_chats">ค้นหาแชท</string>
+    <string name="verse_ai_empty_subtitle">ขอคำแนะนำอนิเมะ มังงะ หรือมันฮวาจากแหล่งของคุณ หรือคุยเรื่องอะไรก็ได้</string>
+    <string name="verse_ai_empty_title">วันนี้อยากดูหรืออ่านแนวไหนดี?</string>
+    <string name="verse_ai_error_daily_limit">คุณใช้งานครบขีดจำกัดของวันนี้แล้ว สามารถแชทได้อีกครั้งเวลา %1$s</string>
+    <string name="verse_ai_error_unavailable">Verse AI ไม่สามารถตอบกลับได้ในขณะนี้ โปรดลองอีกครั้งในภายหลังหรือค้นหาในแหล่งของคุณ</string>
+    <string name="verse_ai_input_placeholder">ถามอะไรก็ได้กับ Verse AI…</string>
+    <string name="verse_ai_memories_empty">ยังไม่มีข้อมูลที่บันทึกไว้ บอกความชอบของคุณตามธรรมชาติในแชทได้เลย</string>
+    <string name="verse_ai_memories_subtitle">ความชอบที่ Verse AI จดจำไว้ให้คุณ แตะลบเพื่อนำรายการใดก็ได้ออก</string>
+    <string name="verse_ai_search_in_sources">ค้นหาในแหล่งที่มา</string>
+    <string name="verse_ai_send">ส่ง</string>
+    <string name="verse_ai_step_searching">กำลังค้นหาในแหล่งของคุณ</string>
+    <string name="verse_ai_step_understanding">กำลังทำความเข้าใจคำขอของคุณ</string>
+    <string name="verse_ai_step_writing">กำลังเขียนคำตอบ</string>
+    <string name="verse_ai_thinking">กำลังคิด</string>
+    <string name="verse_ai_video_not_supported">ไม่รองรับวิดีโอ โปรดเลือกรูปภาพเท่านั้น</string>
 </resources>

@@ -1481,4 +1481,23 @@
     <string name="verse_library_filter_reading">Оқылуда</string>
     <string name="verse_library_manage_downloads">Басқару</string>
     <string name="verse_library_storage_summary">%1$d жүктелген · %2$s</string>
+    <string name="verse_ai_attach_image">Сурет тіркеу</string>
+    <string name="verse_ai_drawer_history_empty">Әзірге әңгімелер жоқ</string>
+    <string name="verse_ai_drawer_new_chat">Жаңа чат</string>
+    <string name="verse_ai_drawer_saved_info">Менің сақталған ақпаратым</string>
+    <string name="verse_ai_drawer_search_chats">Чаттардан іздеу</string>
+    <string name="verse_ai_empty_subtitle">Дереккөздеріңізден аниме, манга немесе манхва ұсыныстарын сұраңыз не кез келген тақырыпта сөйлесіңіз.</string>
+    <string name="verse_ai_empty_title">Бүгін не қалайсыз?</string>
+    <string name="verse_ai_error_daily_limit">Бүгінгі шекке жеттіңіз. %1$s уақытында қайта жаза аласыз.</string>
+    <string name="verse_ai_error_unavailable">Verse AI қазір жауап бере алмады. Сәлден соң қайта көріңіз немесе дереккөздерден іздеңіз.</string>
+    <string name="verse_ai_input_placeholder">Verse AI-дан кез келген нәрсені сұраңыз…</string>
+    <string name="verse_ai_memories_empty">Әзірге ештеңе сақталмаған. Чатта талғамыңызды еркін айтыңыз.</string>
+    <string name="verse_ai_memories_subtitle">Verse AI есте сақтаған қалауларыңыз. Жою үшін өшіруді басыңыз.</string>
+    <string name="verse_ai_search_in_sources">Дереккөздерден іздеу</string>
+    <string name="verse_ai_send">Жіберу</string>
+    <string name="verse_ai_step_searching">Дереккөздеріңізден іздеуде</string>
+    <string name="verse_ai_step_understanding">Сұранысыңызды түсінуде</string>
+    <string name="verse_ai_step_writing">Жауап жазуда</string>
+    <string name="verse_ai_thinking">Ойлануда</string>
+    <string name="verse_ai_video_not_supported">Бейнелерге қолдау көрсетілмейді. Тек суреттерді таңдаңыз.</string>
 </resources>

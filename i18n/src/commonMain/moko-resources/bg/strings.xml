@@ -1420,4 +1420,23 @@
     <string name="verse_library_filter_reading">Чета</string>
     <string name="verse_library_manage_downloads">Управление</string>
     <string name="verse_library_storage_summary">%1$d изтеглени · %2$s</string>
+    <string name="verse_ai_attach_image">Прикачи изображение</string>
+    <string name="verse_ai_drawer_history_empty">Все още няма разговори</string>
+    <string name="verse_ai_drawer_new_chat">Нов чат</string>
+    <string name="verse_ai_drawer_saved_info">Запазената ми информация</string>
+    <string name="verse_ai_drawer_search_chats">Търсене в чатове</string>
+    <string name="verse_ai_empty_subtitle">Поискайте препоръки за аниме, манга или манхуа от източниците си или разговаряйте на всяка тема.</string>
+    <string name="verse_ai_empty_title">За какво сте в настроение?</string>
+    <string name="verse_ai_error_daily_limit">Достигнахте дневния лимит. Можете да пишете отново в %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI не успя да отговори в момента. Опитайте след малко или потърсете в източниците си.</string>
+    <string name="verse_ai_input_placeholder">Попитайте Verse AI всичко…</string>
+    <string name="verse_ai_memories_empty">Все още няма запазени данни. Споделяйте предпочитанията си свободно в чата.</string>
+    <string name="verse_ai_memories_subtitle">Предпочитанията, които Verse AI помни за вас. Докоснете изтриване, за да премахнете елемент.</string>
+    <string name="verse_ai_search_in_sources">Търси в източниците</string>
+    <string name="verse_ai_send">Изпрати</string>
+    <string name="verse_ai_step_searching">Търсене във вашите източници</string>
+    <string name="verse_ai_step_understanding">Разбиране на заявката</string>
+    <string name="verse_ai_step_writing">Писане на отговор</string>
+    <string name="verse_ai_thinking">Мисля</string>
+    <string name="verse_ai_video_not_supported">Видеата не се поддържат. Моля, изберете само изображения.</string>
 </resources>

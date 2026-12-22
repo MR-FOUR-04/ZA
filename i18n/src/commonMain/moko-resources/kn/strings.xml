@@ -1282,4 +1282,23 @@
     <string name="verse_library_filter_reading">ಓದುತ್ತಿರುವವು</string>
     <string name="verse_library_manage_downloads">ನಿರ್ವಹಿಸಿ</string>
     <string name="verse_library_storage_summary">%1$d ಡೌನ್‌ಲೋಡ್ · %2$s</string>
+    <string name="verse_ai_attach_image">ಚಿತ್ರ ಲಗತ್ತಿಸಿ</string>
+    <string name="verse_ai_drawer_history_empty">ಇನ್ನೂ ಯಾವುದೇ ಸಂಭಾಷಣೆಗಳಿಲ್ಲ</string>
+    <string name="verse_ai_drawer_new_chat">ಹೊಸ ಚಾಟ್</string>
+    <string name="verse_ai_drawer_saved_info">ನನ್ನ ಉಳಿಸಿದ ಮಾಹಿತಿ</string>
+    <string name="verse_ai_drawer_search_chats">ಚಾಟ್‌ಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="verse_ai_empty_subtitle">ನಿಮ್ಮ ಮೂಲಗಳಿಂದ ಅನಿಮೆ, ಮಂಗಾ ಅಥವಾ ಮನ್ಹ್ವಾ ಶಿಫಾರಸುಗಳನ್ನು ಕೇಳಿ ಅಥವಾ ಯಾವುದರ ಬಗ್ಗೆಯಾದರೂ ಮಾತನಾಡಿ.</string>
+    <string name="verse_ai_empty_title">ಇಂದು ನಿಮಗೆ ಏನು ಬೇಕು?</string>
+    <string name="verse_ai_error_daily_limit">ನೀವು ಇಂದಿನ ಮಿತಿಯನ್ನು ತಲುಪಿದ್ದೀರಿ. %1$s ಕ್ಕೆ ಮತ್ತೆ ಚಾಟ್ ಮಾಡಬಹುದು.</string>
+    <string name="verse_ai_error_unavailable">Verse AI ಇದೀಗ ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ನಿಮ್ಮ ಮೂಲಗಳಲ್ಲಿ ಹುಡುಕಿ.</string>
+    <string name="verse_ai_input_placeholder">Verse AI ಅನ್ನು ಏನಾದರೂ ಕೇಳಿ…</string>
+    <string name="verse_ai_memories_empty">ಇನ್ನೂ ಏನೂ ಉಳಿಸಲಾಗಿಲ್ಲ. ಚಾಟ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಆದ್ಯತೆಗಳನ್ನು ಸಹಜವಾಗಿ ತಿಳಿಸಿ.</string>
+    <string name="verse_ai_memories_subtitle">Verse AI ನಿಮಗಾಗಿ ನೆನಪಿಟ್ಟುಕೊಳ್ಳುವ ಆದ್ಯತೆಗಳು. ತೆಗೆದುಹಾಕಲು ಅಳಿಸಿ ಒತ್ತಿರಿ.</string>
+    <string name="verse_ai_search_in_sources">ಮೂಲಗಳಲ್ಲಿ ಹುಡುಕಿ</string>
+    <string name="verse_ai_send">ಕಳುಹಿಸಿ</string>
+    <string name="verse_ai_step_searching">ನಿಮ್ಮ ಮೂಲಗಳಲ್ಲಿ ಹುಡುಕಲಾಗುತ್ತಿದೆ</string>
+    <string name="verse_ai_step_understanding">ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲಾಗುತ್ತಿದೆ</string>
+    <string name="verse_ai_step_writing">ಉತ್ತರ ಬರೆಯಲಾಗುತ್ತಿದೆ</string>
+    <string name="verse_ai_thinking">ಯೋಚಿಸುತ್ತಿದೆ</string>
+    <string name="verse_ai_video_not_supported">ವೀಡಿಯೊಗಳಿಗೆ ಬೆಂಬಲವಿಲ್ಲ. ದಯವಿಟ್ಟು ಚಿತ್ರಗಳನ್ನು ಮಾತ್ರ ಆಯ್ಕೆಮಾಡಿ.</string>
 </resources>

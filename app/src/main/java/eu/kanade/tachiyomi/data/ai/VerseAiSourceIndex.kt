@@ -1,0 +1,243 @@
+package eu.kanade.tachiyomi.data.ai
+
+import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
+import eu.kanade.tachiyomi.animesource.model.SAnime
+import eu.kanade.tachiyomi.source.model.FilterList
+import eu.kanade.tachiyomi.source.model.SManga
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
+import tachiyomi.core.common.util.lang.withIOContext
+import tachiyomi.domain.ai.VerseAiCandidate
+import tachiyomi.domain.ai.VerseAiParser
+import tachiyomi.domain.entries.anime.interactor.GetLibraryAnime
+import tachiyomi.domain.entries.manga.interactor.GetLibraryManga
+import tachiyomi.domain.source.anime.service.AnimeSourceManager
+import tachiyomi.domain.source.manga.service.MangaSourceManager
+
+/**
+ * Builds and refreshes a source-grounded candidate pool strictly from the user's
+ * library and installed manga/anime sources, with bounded live-search fallback.
+ */
+class VerseAiSourceIndex(
+    private val store: VerseAiStore,
+    private val getLibraryManga: GetLibraryManga,
+    private val getLibraryAnime: GetLibraryAnime,
+    private val mangaSourceManager: MangaSourceManager,
+    private val animeSourceManager: AnimeSourceManager,
+) {
+
+    /**
+     * Collects up to [VerseAiParser.MAX_CANDIDATES] real works from:
+     * 1. User's library (manga/manhwa/anime)
+     * 2. Cached local catalog index from installed sources
+     * 3. Live popular/search probe across top installed sources when needed
+     */
+    suspend fun gatherCandidates(query: String): List<VerseAiCandidate> = withIOContext {
+        val pool = mutableListOf<VerseAiCandidate>()
+
+        // 1. User's library works
+        val libraryManga = getLibraryManga.await().distinctBy { it.manga.id }
+        for (lib in libraryManga) {
+            val m = lib.manga
+            val sourceName = mangaSourceManager.get(m.source)?.name.orEmpty()
+            pool.add(
+                VerseAiCandidate(
+                    id = "manga:${m.source}:${m.url}",
+                    title = m.title,
+                    type = inferMangaType(m.genre),
+                    status = mangaStatusLabel(m.status),
+                    chapters = lib.totalChapters.toInt(),
+                    genres = m.genre.orEmpty().take(6),
+                    sourceId = m.source,
+                    sourceName = sourceName,
+                    url = m.url,
+                    thumbnailUrl = m.thumbnailUrl,
+                    localId = m.id,
+                ),
+            )
+        }
+
+        val libraryAnime = getLibraryAnime.await().distinctBy { it.anime.id }
+        for (lib in libraryAnime) {
+            val a = lib.anime
+            val sourceName = animeSourceManager.get(a.source)?.name.orEmpty()
+            pool.add(
+                VerseAiCandidate(
+                    id = "anime:${a.source}:${a.url}",
+                    title = a.title,
+                    type = "anime",
+                    status = animeStatusLabel(a.status),
+                    chapters = lib.totalCount.toInt(),
+                    genres = a.genre.orEmpty().take(6),
+                    sourceId = a.source,
+                    sourceName = sourceName,
+                    url = a.url,
+                    thumbnailUrl = a.thumbnailUrl,
+                    localId = a.id,
+                ),
+            )
+        }
+
+        // 2. Cached catalog index from previously browsed/probed installed sources
+        val cached = store.loadSourceIndex()
+        pool.addAll(cached)
+
+        // 3. Live probe across top installed online sources (popular if index is thin + search fallback)
+        val liveProbed = probeInstalledSources(
+            query = extractSearchTerm(query),
+            includePopular = cached.size < 25,
+        )
+        if (liveProbed.isNotEmpty()) {
+            pool.addAll(liveProbed)
+            val mergedCache = (liveProbed + cached)
+                .distinctBy { it.id }
+                .take(300)
+            store.saveSourceIndex(mergedCache)
+        }
+
+        VerseAiParser.rankCandidates(query, pool, limit = VerseAiParser.MAX_CANDIDATES)
+    }
+
+    private suspend fun probeInstalledSources(
+        query: String,
+        includePopular: Boolean,
+    ): List<VerseAiCandidate> = coroutineScope {
+        val mangaSources = mangaSourceManager.getOnlineSources().take(MAX_LIVE_SOURCES_PER_KIND)
+        val animeSources = animeSourceManager.getOnlineSources().take(MAX_LIVE_SOURCES_PER_KIND)
+
+        val mangaJobs = mangaSources.map { source ->
+            async {
+                withTimeoutOrNull(SOURCE_PROBE_TIMEOUT_MS) {
+                    val found = mutableListOf<VerseAiCandidate>()
+                    if (query.length >= 2) {
+                        try {
+                            val page = source.getSearchManga(1, query, FilterList())
+                            page.mangas.take(8).forEach { s ->
+                                found.add(s.toCandidate(source.id, source.name))
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            // Ignore individual source search error
+                        }
+                    }
+                    if (includePopular) {
+                        try {
+                            val page = source.getPopularManga(1)
+                            page.mangas.take(10).forEach { s ->
+                                found.add(s.toCandidate(source.id, source.name))
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            // Ignore individual source popular error
+                        }
+                    }
+                    found
+                }.orEmpty()
+            }
+        }
+
+        val animeJobs = animeSources.map { source ->
+            async {
+                withTimeoutOrNull(SOURCE_PROBE_TIMEOUT_MS) {
+                    val found = mutableListOf<VerseAiCandidate>()
+                    if (query.length >= 2) {
+                        try {
+                            val page = source.getSearchAnime(1, query, AnimeFilterList())
+                            page.animes.take(8).forEach { s ->
+                                found.add(s.toCandidate(source.id, source.name))
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            // Ignore individual source search error
+                        }
+                    }
+                    if (includePopular) {
+                        try {
+                            val page = source.getPopularAnime(1)
+                            page.animes.take(10).forEach { s ->
+                                found.add(s.toCandidate(source.id, source.name))
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            // Ignore individual source popular error
+                        }
+                    }
+                    found
+                }.orEmpty()
+            }
+        }
+
+        (mangaJobs + animeJobs).awaitAll().flatten()
+    }
+
+    private fun SManga.toCandidate(sourceId: Long, sourceName: String): VerseAiCandidate {
+        val genreList = genres.take(6)
+        return VerseAiCandidate(
+            id = "manga:$sourceId:$url",
+            title = title,
+            type = inferMangaType(genreList),
+            status = mangaStatusLabel(status.toLong()),
+            genres = genreList,
+            sourceId = sourceId,
+            sourceName = sourceName,
+            url = url,
+            thumbnailUrl = thumbnail_url,
+        )
+    }
+
+    private fun SAnime.toCandidate(sourceId: Long, sourceName: String): VerseAiCandidate {
+        val genreList = getGenres().orEmpty().take(6)
+        return VerseAiCandidate(
+            id = "anime:$sourceId:$url",
+            title = title,
+            type = "anime",
+            status = animeStatusLabel(status.toLong()),
+            genres = genreList,
+            sourceId = sourceId,
+            sourceName = sourceName,
+            url = url,
+            thumbnailUrl = thumbnail_url,
+        )
+    }
+
+    private fun extractSearchTerm(rawQuery: String): String {
+        val cleaned = rawQuery.trim()
+        if (cleaned.length <= 40) return cleaned
+        return cleaned.split(Regex("""\s+""")).take(4).joinToString(" ")
+    }
+
+    private fun inferMangaType(genres: List<String>?): String {
+        val joined = genres.orEmpty().joinToString(" ").lowercase(java.util.Locale.ROOT)
+        return when {
+            joined.contains("manhwa") || joined.contains("webtoon") -> "manhwa"
+            joined.contains("manhua") -> "manhua"
+            else -> "manga"
+        }
+    }
+
+    private fun mangaStatusLabel(status: Long): String = when (status.toInt()) {
+        SManga.ONGOING -> "Ongoing"
+        SManga.COMPLETED -> "Completed"
+        SManga.ON_HIATUS -> "Hiatus"
+        else -> ""
+    }
+
+    private fun animeStatusLabel(status: Long): String = when (status.toInt()) {
+        SAnime.ONGOING -> "Ongoing"
+        SAnime.COMPLETED -> "Completed"
+        SAnime.ON_HIATUS -> "Hiatus"
+        else -> ""
+    }
+
+    private companion object {
+        const val MAX_LIVE_SOURCES_PER_KIND = 3
+        const val SOURCE_PROBE_TIMEOUT_MS = 4_000L
+    }
+}

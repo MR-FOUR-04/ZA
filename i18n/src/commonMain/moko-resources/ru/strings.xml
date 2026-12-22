@@ -1628,4 +1628,23 @@
     <string name="verse_library_filter_reading">Читаю</string>
     <string name="verse_library_manage_downloads">Управление</string>
     <string name="verse_library_storage_summary">%1$d скачано · %2$s</string>
+    <string name="verse_ai_attach_image">Прикрепить изображение</string>
+    <string name="verse_ai_drawer_history_empty">Пока нет чатов</string>
+    <string name="verse_ai_drawer_new_chat">Новый чат</string>
+    <string name="verse_ai_drawer_saved_info">Моя сохранённая информация</string>
+    <string name="verse_ai_drawer_search_chats">Поиск по чатам</string>
+    <string name="verse_ai_empty_subtitle">Просите рекомендации аниме, манги или манхвы из ваших источников или общайтесь на любые темы.</string>
+    <string name="verse_ai_empty_title">На что вы сегодня настроены?</string>
+    <string name="verse_ai_error_daily_limit">Вы достигли дневного лимита. Снова писать можно будет в %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI сейчас не смог ответить. Попробуйте чуть позже или поищите в своих источниках.</string>
+    <string name="verse_ai_input_placeholder">Спросите Verse AI о чём угодно…</string>
+    <string name="verse_ai_memories_empty">Пока ничего не сохранено. Просто делитесь предпочтениями в чате.</string>
+    <string name="verse_ai_memories_subtitle">Предпочтения, которые помнит Verse AI. Нажмите удалить, чтобы убрать любой пункт.</string>
+    <string name="verse_ai_search_in_sources">Искать в источниках</string>
+    <string name="verse_ai_send">Отправить</string>
+    <string name="verse_ai_step_searching">Поиск в ваших источниках</string>
+    <string name="verse_ai_step_understanding">Понимание запроса</string>
+    <string name="verse_ai_step_writing">Написание ответа</string>
+    <string name="verse_ai_thinking">Думаю</string>
+    <string name="verse_ai_video_not_supported">Видео не поддерживается. Пожалуйста, выберите только изображения.</string>
 </resources>

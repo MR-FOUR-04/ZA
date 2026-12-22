@@ -1611,4 +1611,23 @@
     <string name="verse_library_filter_reading">Čitam</string>
     <string name="verse_library_manage_downloads">Upravljaj</string>
     <string name="verse_library_storage_summary">%1$d preuzeto · %2$s</string>
+    <string name="verse_ai_attach_image">Priloži sliku</string>
+    <string name="verse_ai_drawer_history_empty">Još nema razgovora</string>
+    <string name="verse_ai_drawer_new_chat">Novi razgovor</string>
+    <string name="verse_ai_drawer_saved_info">Moji spremljeni podaci</string>
+    <string name="verse_ai_drawer_search_chats">Pretraži razgovore</string>
+    <string name="verse_ai_empty_subtitle">Zatraži preporuke za anime, mangu ili manhwu iz svojih izvora ili razgovaraj o bilo čemu.</string>
+    <string name="verse_ai_empty_title">Za što si raspoložen?</string>
+    <string name="verse_ai_error_daily_limit">Dosegnuo si današnji limit. Ponovno možeš pisati u %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI trenutno nije mogao odgovoriti. Pokušaj ponovno uskoro ili pretraži svoje izvore.</string>
+    <string name="verse_ai_input_placeholder">Pitaj Verse AI bilo što…</string>
+    <string name="verse_ai_memories_empty">Još ništa nije spremljeno. Spomeni svoje preferencije prirodno u razgovoru.</string>
+    <string name="verse_ai_memories_subtitle">Preferencije koje Verse AI pamti za tebe. Dodirni brisanje za uklanjanje stavke.</string>
+    <string name="verse_ai_search_in_sources">Pretraži u izvorima</string>
+    <string name="verse_ai_send">Pošalji</string>
+    <string name="verse_ai_step_searching">Pretraživanje tvojih izvora</string>
+    <string name="verse_ai_step_understanding">Razumijevanje zahtjeva</string>
+    <string name="verse_ai_step_writing">Pisanje odgovora</string>
+    <string name="verse_ai_thinking">Razmišljam</string>
+    <string name="verse_ai_video_not_supported">Videozapisi nisu podržani. Odaberi samo slike.</string>
 </resources>

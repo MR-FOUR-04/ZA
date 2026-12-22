@@ -1607,4 +1607,23 @@
     <string name="verse_library_filter_reading">A ler</string>
     <string name="verse_library_manage_downloads">Gerir</string>
     <string name="verse_library_storage_summary">%1$d transferidos · %2$s</string>
+    <string name="verse_ai_attach_image">Anexar imagem</string>
+    <string name="verse_ai_drawer_history_empty">Ainda sem conversas</string>
+    <string name="verse_ai_drawer_new_chat">Novo chat</string>
+    <string name="verse_ai_drawer_saved_info">As minhas informações guardadas</string>
+    <string name="verse_ai_drawer_search_chats">Pesquisar chats</string>
+    <string name="verse_ai_empty_subtitle">Pede recomendações de anime, manga ou manhwa das tuas fontes, ou conversa sobre qualquer tema.</string>
+    <string name="verse_ai_empty_title">O que te apetece hoje?</string>
+    <string name="verse_ai_error_daily_limit">Atingiste o limite de hoje. Podes voltar a conversar às %1$s.</string>
+    <string name="verse_ai_error_unavailable">O Verse AI não conseguiu responder agora. Tenta novamente em breve ou pesquisa nas tuas fontes.</string>
+    <string name="verse_ai_input_placeholder">Pergunta qualquer coisa ao Verse AI…</string>
+    <string name="verse_ai_memories_empty">Nada guardado ainda. Partilha as tuas preferências naturalmente no chat.</string>
+    <string name="verse_ai_memories_subtitle">Preferências que o Verse AI guarda para ti. Toca em eliminar para remover qualquer item.</string>
+    <string name="verse_ai_search_in_sources">Pesquisar nas fontes</string>
+    <string name="verse_ai_send">Enviar</string>
+    <string name="verse_ai_step_searching">A pesquisar nas tuas fontes</string>
+    <string name="verse_ai_step_understanding">A compreender o teu pedido</string>
+    <string name="verse_ai_step_writing">A escrever resposta</string>
+    <string name="verse_ai_thinking">A pensar</string>
+    <string name="verse_ai_video_not_supported">Vídeos não são suportados. Escolhe apenas imagens.</string>
 </resources>

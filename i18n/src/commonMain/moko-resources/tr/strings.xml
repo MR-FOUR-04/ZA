@@ -1628,4 +1628,23 @@
     <string name="verse_library_filter_reading">Okunuyor</string>
     <string name="verse_library_manage_downloads">Yönet</string>
     <string name="verse_library_storage_summary">%1$d indirildi · %2$s</string>
+    <string name="verse_ai_attach_image">Görsel ekle</string>
+    <string name="verse_ai_drawer_history_empty">Henüz sohbet yok</string>
+    <string name="verse_ai_drawer_new_chat">Yeni sohbet</string>
+    <string name="verse_ai_drawer_saved_info">Kayıtlı Bilgilerim</string>
+    <string name="verse_ai_drawer_search_chats">Sohbetlerde ara</string>
+    <string name="verse_ai_empty_subtitle">Kaynaklarından anime, manga veya manhwa önerileri iste ya da herhangi bir konuda sohbet et.</string>
+    <string name="verse_ai_empty_title">Bugün modun ne?</string>
+    <string name="verse_ai_error_daily_limit">Bugünkü limite ulaştın. %1$s itibarıyla tekrar sohbet edebilirsin.</string>
+    <string name="verse_ai_error_unavailable">Verse AI şu an yanıt veremedi. Birazdan tekrar dene veya kaynaklarında ara.</string>
+    <string name="verse_ai_input_placeholder">Verse AI\'a istediğini sor…</string>
+    <string name="verse_ai_memories_empty">Henüz kayıtlı bilgi yok. Tercihlerini sohbette doğalca paylaşabilirsin.</string>
+    <string name="verse_ai_memories_subtitle">Verse AI\'ın senin için hatırladığı tercihler. Kaldırmak için sil\'e dokun.</string>
+    <string name="verse_ai_search_in_sources">Kaynaklarda ara</string>
+    <string name="verse_ai_send">Gönder</string>
+    <string name="verse_ai_step_searching">Kaynaklarında aranıyor</string>
+    <string name="verse_ai_step_understanding">İsteğin anlaşılıyor</string>
+    <string name="verse_ai_step_writing">Yanıt yazılıyor</string>
+    <string name="verse_ai_thinking">Düşünüyor</string>
+    <string name="verse_ai_video_not_supported">Videolar desteklenmiyor. Lütfen yalnızca görsel seç.</string>
 </resources>

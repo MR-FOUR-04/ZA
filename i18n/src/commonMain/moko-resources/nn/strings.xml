@@ -1046,4 +1046,23 @@
     <string name="verse_library_filter_reading">Les</string>
     <string name="verse_library_manage_downloads">Handter</string>
     <string name="verse_library_storage_summary">%1$d nedlasta · %2$s</string>
+    <string name="verse_ai_attach_image">Legg ved bilete</string>
+    <string name="verse_ai_drawer_history_empty">Ingen samtalar enno</string>
+    <string name="verse_ai_drawer_new_chat">Ny chat</string>
+    <string name="verse_ai_drawer_saved_info">Min lagra info</string>
+    <string name="verse_ai_drawer_search_chats">Søk i chattar</string>
+    <string name="verse_ai_empty_subtitle">Be om anime-, manga- eller manhwa-tips frå kjeldene dine, eller prat om kva som helst.</string>
+    <string name="verse_ai_empty_title">Kva er du i humør til?</string>
+    <string name="verse_ai_error_daily_limit">Du har nådd grensa for i dag. Du kan chatte igjen kl. %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI kunne ikkje svare nett no. Prøv igjen snart eller søk i kjeldene dine.</string>
+    <string name="verse_ai_input_placeholder">Spør Verse AI om kva som helst…</string>
+    <string name="verse_ai_memories_empty">Ingenting lagra enno. Nemn preferansane dine naturleg i chatten.</string>
+    <string name="verse_ai_memories_subtitle">Preferansar Verse AI hugsar for deg. Trykk slett for å fjerne eit punkt.</string>
+    <string name="verse_ai_search_in_sources">Søk i kjelder</string>
+    <string name="verse_ai_send">Send</string>
+    <string name="verse_ai_step_searching">Søkjer i kjeldene dine</string>
+    <string name="verse_ai_step_understanding">Forstår førespurnaden din</string>
+    <string name="verse_ai_step_writing">Skriv svar</string>
+    <string name="verse_ai_thinking">Tenkjer</string>
+    <string name="verse_ai_video_not_supported">Videoar er ikkje støtta. Vel berre bilete.</string>
 </resources>

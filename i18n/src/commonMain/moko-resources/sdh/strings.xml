@@ -1015,4 +1015,23 @@
     <string name="verse_library_filter_reading">لە خوێندنەوەدا</string>
     <string name="verse_library_manage_downloads">بەڕێوەبردن</string>
     <string name="verse_library_storage_summary">%1$d داگیراو · %2$s</string>
+    <string name="verse_ai_attach_image">لکاندنی وێنە</string>
+    <string name="verse_ai_drawer_history_empty">هێشتا هیچ گفتوگۆیەک نییە</string>
+    <string name="verse_ai_drawer_new_chat">چاتی نوێ</string>
+    <string name="verse_ai_drawer_saved_info">زانیارییە پاشەکەوتکراوەکانم</string>
+    <string name="verse_ai_drawer_search_chats">گەڕان لە چاتەکاندا</string>
+    <string name="verse_ai_empty_subtitle">داوای پێشنیاری ئەنیمی، مانگا یان مانهوا لە سەرچاوەکانت بکە، یان لەسەر هەر بابەتێک قسە بکە.</string>
+    <string name="verse_ai_empty_title">ئەمڕۆ حەزت لە چییە؟</string>
+    <string name="verse_ai_error_daily_limit">گەیشتیتە سنووری ئەمڕۆ. دەتوانیت کاتژمێر %1$s دووبارە چات بکەیت.</string>
+    <string name="verse_ai_error_unavailable">Verse AI ئێستا نەیتوانی وەڵام بداتەوە. کەمێک دواتر هەوڵ بدەوە یان لە سەرچاوەکانتدا بگەڕێ.</string>
+    <string name="verse_ai_input_placeholder">هەر شتێک لە Verse AI بپرسە…</string>
+    <string name="verse_ai_memories_empty">هێشتا هیچ شتێک پاشەکەوت نەکراوە. حەزەکانت بە شێوەیەکی سروشتی لە چاتدا بڵێ.</string>
+    <string name="verse_ai_memories_subtitle">ئەو حەزانەی Verse AI بۆت بیر دەکاتەوە. بۆ سڕینەوەی هەر دانەیەک سڕینەوە دابگرە.</string>
+    <string name="verse_ai_search_in_sources">گەڕان لە سەرچاوەکاندا</string>
+    <string name="verse_ai_send">ناردن</string>
+    <string name="verse_ai_step_searching">گەڕان لە سەرچاوەکانتدا</string>
+    <string name="verse_ai_step_understanding">تێگەیشتن لە داواکارییەکەت</string>
+    <string name="verse_ai_step_writing">نووسینی وەڵام</string>
+    <string name="verse_ai_thinking">بیر دەکاتەوە</string>
+    <string name="verse_ai_video_not_supported">ڤیدیۆ پشتگیری ناکرێت. تکایە تەنها وێنە هەڵبژێرە.</string>
 </resources>

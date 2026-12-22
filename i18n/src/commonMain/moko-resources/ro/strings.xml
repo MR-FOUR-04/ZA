@@ -1613,4 +1613,23 @@
     <string name="verse_library_filter_reading">În curs</string>
     <string name="verse_library_manage_downloads">Gestionează</string>
     <string name="verse_library_storage_summary">%1$d descărcate · %2$s</string>
+    <string name="verse_ai_attach_image">Atașează imagine</string>
+    <string name="verse_ai_drawer_history_empty">Încă nu există conversații</string>
+    <string name="verse_ai_drawer_new_chat">Chat nou</string>
+    <string name="verse_ai_drawer_saved_info">Informațiile mele salvate</string>
+    <string name="verse_ai_drawer_search_chats">Caută conversații</string>
+    <string name="verse_ai_empty_subtitle">Cere recomandări de anime, manga sau manhwa din sursele tale sau discută despre orice.</string>
+    <string name="verse_ai_empty_title">De ce ai chef astăzi?</string>
+    <string name="verse_ai_error_daily_limit">Ai atins limita de azi. Poți discuta din nou la %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI nu a putut răspunde acum. Încearcă din nou curând sau caută în sursele tale.</string>
+    <string name="verse_ai_input_placeholder">Întreabă Verse AI orice…</string>
+    <string name="verse_ai_memories_empty">Nimic salvat încă. Menționează preferințele tale natural în chat.</string>
+    <string name="verse_ai_memories_subtitle">Preferințe pe care Verse AI le reține pentru tine. Apasă șterge pentru a elimina orice element.</string>
+    <string name="verse_ai_search_in_sources">Caută în surse</string>
+    <string name="verse_ai_send">Trimite</string>
+    <string name="verse_ai_step_searching">Căutare în sursele tale</string>
+    <string name="verse_ai_step_understanding">Înțelegerea cererii</string>
+    <string name="verse_ai_step_writing">Scrierea răspunsului</string>
+    <string name="verse_ai_thinking">Se gândește</string>
+    <string name="verse_ai_video_not_supported">Videoclipurile nu sunt acceptate. Alege doar imagini.</string>
 </resources>

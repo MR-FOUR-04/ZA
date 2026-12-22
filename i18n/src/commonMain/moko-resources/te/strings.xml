@@ -972,4 +972,23 @@
     <string name="verse_library_filter_reading">చదువుతున్నవి</string>
     <string name="verse_library_manage_downloads">నిర్వహించు</string>
     <string name="verse_library_storage_summary">%1$d డౌన్‌లోడ్ · %2$s</string>
+    <string name="verse_ai_attach_image">చిత్రాన్ని జోడించు</string>
+    <string name="verse_ai_drawer_history_empty">ఇంకా సంభాషణలు లేవు</string>
+    <string name="verse_ai_drawer_new_chat">కొత్త చాట్</string>
+    <string name="verse_ai_drawer_saved_info">నా సేవ్ చేసిన సమాచారం</string>
+    <string name="verse_ai_drawer_search_chats">చాట్‌లను వెతకండి</string>
+    <string name="verse_ai_empty_subtitle">మీ సోర్సుల నుండి అనిమే, మాంగా లేదా మన్హ్వా సిఫార్సులు అడగండి లేదా దేని గురించైనా మాట్లాడండి.</string>
+    <string name="verse_ai_empty_title">ఈరోజు మీ మూడ్ ఏంటి?</string>
+    <string name="verse_ai_error_daily_limit">మీరు ఈరోజు పరిమితిని చేరుకున్నారు. %1$s వద్ద మళ్లీ చాట్ చేయవచ్చు.</string>
+    <string name="verse_ai_error_unavailable">Verse AI ప్రస్తుతం స్పందించలేకపోయింది. కొద్దిసేపటి తర్వాత ప్రయత్నించండి లేదా మీ సోర్సుల్లో వెతకండి.</string>
+    <string name="verse_ai_input_placeholder">Verse AI ని ఏదైనా అడగండి…</string>
+    <string name="verse_ai_memories_empty">ఇంకా ఏమీ సేవ్ చేయలేదు. చాట్‌లో మీ ఇష్టాలను సహజంగా చెప్పండి.</string>
+    <string name="verse_ai_memories_subtitle">Verse AI మీ కోసం గుర్తుంచుకునే ఇష్టాలు. తొలగించడానికి తొలగించు నొక్కండి.</string>
+    <string name="verse_ai_search_in_sources">సోర్సుల్లో వెతకండి</string>
+    <string name="verse_ai_send">పంపు</string>
+    <string name="verse_ai_step_searching">మీ సోర్సుల్లో వెతుకుతోంది</string>
+    <string name="verse_ai_step_understanding">మీ అభ్యర్థనను అర్థం చేసుకుంటోంది</string>
+    <string name="verse_ai_step_writing">సమాధానం రాస్తోంది</string>
+    <string name="verse_ai_thinking">ఆలోచిస్తోంది</string>
+    <string name="verse_ai_video_not_supported">వీడియోలకు మద్దతు లేదు. దయచేసి చిత్రాలను మాత్రమే ఎంచుకోండి.</string>
 </resources>

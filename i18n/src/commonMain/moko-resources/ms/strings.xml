@@ -1565,4 +1565,23 @@
     <string name="verse_library_filter_reading">Membaca</string>
     <string name="verse_library_manage_downloads">Urus</string>
     <string name="verse_library_storage_summary">%1$d dimuat turun · %2$s</string>
+    <string name="verse_ai_attach_image">Lampirkan imej</string>
+    <string name="verse_ai_drawer_history_empty">Tiada perbualan lagi</string>
+    <string name="verse_ai_drawer_new_chat">Sembang baharu</string>
+    <string name="verse_ai_drawer_saved_info">Maklumat Tersimpan Saya</string>
+    <string name="verse_ai_drawer_search_chats">Cari sembang</string>
+    <string name="verse_ai_empty_subtitle">Minta cadangan anime, manga atau manhwa daripada sumber anda, atau berbual tentang apa sahaja.</string>
+    <string name="verse_ai_empty_title">Apa yang anda mahukan hari ini?</string>
+    <string name="verse_ai_error_daily_limit">Anda telah mencapai had hari ini. Anda boleh bersembang semula pada %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI tidak dapat membalas sekarang. Cuba lagi sebentar lagi atau cari dalam sumber anda.</string>
+    <string name="verse_ai_input_placeholder">Tanya apa sahaja kepada Verse AI…</string>
+    <string name="verse_ai_memories_empty">Tiada apa-apa disimpan lagi. Kongsikan pilihan anda secara semula jadi dalam sembang.</string>
+    <string name="verse_ai_memories_subtitle">Pilihan yang diingati Verse AI untuk anda. Ketik padam untuk membuang mana-mana item.</string>
+    <string name="verse_ai_search_in_sources">Cari dalam sumber</string>
+    <string name="verse_ai_send">Hantar</string>
+    <string name="verse_ai_step_searching">Mencari dalam sumber anda</string>
+    <string name="verse_ai_step_understanding">Memahami permintaan anda</string>
+    <string name="verse_ai_step_writing">Menulis balasan</string>
+    <string name="verse_ai_thinking">Berfikir</string>
+    <string name="verse_ai_video_not_supported">Video tidak disokong. Sila pilih imej sahaja.</string>
 </resources>

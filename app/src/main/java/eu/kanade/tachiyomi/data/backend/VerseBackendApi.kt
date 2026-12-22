@@ -2,12 +2,16 @@ package eu.kanade.tachiyomi.data.backend
 
 import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.network.await
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import tachiyomi.domain.ai.VerseAiChatRequest
+import tachiyomi.domain.ai.VerseAiChatResponse
+import tachiyomi.domain.ai.VerseAiLimitErrorResponse
 import tachiyomi.domain.backend.model.AddListItemRequest
 import tachiyomi.domain.backend.model.AnilistStatsResponse
 import tachiyomi.domain.backend.model.AvatarResponse
@@ -36,6 +40,13 @@ import tachiyomi.domain.backend.model.VerseSession
 import tachiyomi.domain.backend.model.WorkAggregate
 import java.io.IOException
 import java.net.URLEncoder
+import java.util.concurrent.TimeUnit
+
+sealed interface VerseAiChatResult {
+    data class Success(val response: VerseAiChatResponse) : VerseAiChatResult
+    data class DailyLimitReached(val resetAtMs: Long) : VerseAiChatResult
+    data object Unavailable : VerseAiChatResult
+}
 
 class VerseBackendException(
     val statusCode: Int,
@@ -259,6 +270,65 @@ class VerseBackendApi(
                 authenticated = true,
             ),
         )
+    }
+
+    // endregion
+
+    // region AI
+
+    private val aiClient by lazy {
+        client.newBuilder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(45, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
+            .build()
+    }
+
+    suspend fun aiChat(request: VerseAiChatRequest): VerseAiChatResult {
+        if (!config.isConfigured) return VerseAiChatResult.Unavailable
+        val bodyBytes = json.encodeToString(VerseAiChatRequest.serializer(), request)
+            .toByteArray(Charsets.UTF_8)
+        var retried = false
+        while (true) {
+            val session = validSession() ?: return VerseAiChatResult.Unavailable
+            val httpReq = Request.Builder()
+                .url(config.baseUrl + "/ai/chat")
+                .header("Accept", JSON_MEDIA_TYPE)
+                .header("Authorization", "Bearer ${session.accessToken}")
+                .post(bodyBytes.toRequestBody(JSON_MEDIA_TYPE.toMediaType()))
+                .build()
+            val (status, rawBody) = try {
+                aiClient.newCall(httpReq).await().use { response ->
+                    response.code to response.body?.string().orEmpty()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return VerseAiChatResult.Unavailable
+            }
+            if (status in 200..299) {
+                return try {
+                    VerseAiChatResult.Success(json.decodeFromString(rawBody))
+                } catch (_: Exception) {
+                    VerseAiChatResult.Unavailable
+                }
+            }
+            if (VerseAuthLogic.shouldRetryAfterRefresh(status, retried)) {
+                retried = true
+                if (refreshSession(force = true, failedAccessToken = session.accessToken)) continue
+            }
+            if (status == 429) {
+                val parsed = try {
+                    json.decodeFromString<VerseAiLimitErrorResponse>(rawBody)
+                } catch (_: Exception) {
+                    null
+                }
+                if (parsed?.error == "ai_daily_limit") {
+                    return VerseAiChatResult.DailyLimitReached(parsed.resetAt)
+                }
+            }
+            return VerseAiChatResult.Unavailable
+        }
     }
 
     // endregion

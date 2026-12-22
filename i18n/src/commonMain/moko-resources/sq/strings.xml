@@ -1478,4 +1478,23 @@
     <string name="verse_library_filter_reading">Duke lexuar</string>
     <string name="verse_library_manage_downloads">Menaxho</string>
     <string name="verse_library_storage_summary">%1$d të shkarkuara · %2$s</string>
+    <string name="verse_ai_attach_image">Bashkëngjit imazh</string>
+    <string name="verse_ai_drawer_history_empty">Ende pa biseda</string>
+    <string name="verse_ai_drawer_new_chat">Bisedë e re</string>
+    <string name="verse_ai_drawer_saved_info">Informacioni im i ruajtur</string>
+    <string name="verse_ai_drawer_search_chats">Kërko biseda</string>
+    <string name="verse_ai_empty_subtitle">Kërko rekomandime për anime, manga ose manhwa nga burimet e tua, ose bisedo për çdo gjë.</string>
+    <string name="verse_ai_empty_title">Për çfarë ke qejf sot?</string>
+    <string name="verse_ai_error_daily_limit">Ke arritur kufirin e sotëm. Mund të bisedosh sërish në %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI nuk mundi të përgjigjej tani. Provo sërish së shpejti ose kërko te burimet e tua.</string>
+    <string name="verse_ai_input_placeholder">Pyet Verse AI çfarëdo…</string>
+    <string name="verse_ai_memories_empty">Asgjë e ruajtur ende. Trego preferencat e tua natyrshëm në bisedë.</string>
+    <string name="verse_ai_memories_subtitle">Preferencat që Verse AI mban mend për ty. Prek fshi për të hequr çdo element.</string>
+    <string name="verse_ai_search_in_sources">Kërko në burime</string>
+    <string name="verse_ai_send">Dërgo</string>
+    <string name="verse_ai_step_searching">Duke kërkuar në burimet e tua</string>
+    <string name="verse_ai_step_understanding">Duke kuptuar kërkesën tënde</string>
+    <string name="verse_ai_step_writing">Duke shkruar përgjigjen</string>
+    <string name="verse_ai_thinking">Duke menduar</string>
+    <string name="verse_ai_video_not_supported">Videot nuk mbështeten. Zgjidh vetëm imazhe.</string>
 </resources>

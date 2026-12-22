@@ -1349,4 +1349,23 @@
     <string name="verse_library_filter_reading">पठनम्</string>
     <string name="verse_library_manage_downloads">प्रबन्धनम्</string>
     <string name="verse_library_storage_summary">%1$d अवतारितम् · %2$s</string>
+    <string name="verse_ai_attach_image">चित्रं संलग्नयतु</string>
+    <string name="verse_ai_drawer_history_empty">अद्यावधि संवादाः न सन्ति</string>
+    <string name="verse_ai_drawer_new_chat">नूतनसंवादः</string>
+    <string name="verse_ai_drawer_saved_info">मम रक्षितसूचना</string>
+    <string name="verse_ai_drawer_search_chats">संवादान् अन्विष्यतु</string>
+    <string name="verse_ai_empty_subtitle">स्वस्रोतस्भ्यः अनिमे, माङ्गा, मान्ह्वा वा परामर्शं पृच्छतु, अथवा किमपि संवदतु।</string>
+    <string name="verse_ai_empty_title">अद्य किम् इच्छति?</string>
+    <string name="verse_ai_error_daily_limit">अद्यतनसीमा प्राप्ता। %1$s समये पुनः संवदितुं शक्नोति।</string>
+    <string name="verse_ai_error_unavailable">Verse AI अधुना उत्तरं दातुं न अशक्नोत्। किञ्चित्कालानन्तरं पुनः प्रयतताम् वा स्रोतस्सु अन्विष्यतु।</string>
+    <string name="verse_ai_input_placeholder">Verse AI किमपि पृच्छतु…</string>
+    <string name="verse_ai_memories_empty">अद्यावधि किमपि न रक्षितम्। संवादे स्वपसन्दं सहजतया वदतु।</string>
+    <string name="verse_ai_memories_subtitle">Verse AI यत् स्मरति तत्। अपसारयितुं विलोपयतु स्पृशतु।</string>
+    <string name="verse_ai_search_in_sources">स्रोतस्सु अन्विष्यतु</string>
+    <string name="verse_ai_send">प्रेषयतु</string>
+    <string name="verse_ai_step_searching">भवतः स्रोतस्सु अन्वेषणम्</string>
+    <string name="verse_ai_step_understanding">प्रार्थनायाः अवगमनम्</string>
+    <string name="verse_ai_step_writing">उत्तरलेखनम्</string>
+    <string name="verse_ai_thinking">चिन्तयति</string>
+    <string name="verse_ai_video_not_supported">चलच्चित्राणि न समर्थितानि। कृपया चित्राणि एव चिनोतु।</string>
 </resources>

@@ -1493,4 +1493,23 @@
     <string name="verse_library_filter_reading">Legante</string>
     <string name="verse_library_manage_downloads">Administri</string>
     <string name="verse_library_storage_summary">%1$d elŝutitaj · %2$s</string>
+    <string name="verse_ai_attach_image">Alkroĉi bildon</string>
+    <string name="verse_ai_drawer_history_empty">Ankoraŭ neniuj konversacioj</string>
+    <string name="verse_ai_drawer_new_chat">Nova babilejo</string>
+    <string name="verse_ai_drawer_saved_info">Miaj konservitaj informoj</string>
+    <string name="verse_ai_drawer_search_chats">Serĉi babilojn</string>
+    <string name="verse_ai_empty_subtitle">Petu rekomendojn de animeo, mangao aŭ manhvao el viaj fontoj, aŭ babilu pri io ajn.</string>
+    <string name="verse_ai_empty_title">Kion vi emas hodiaŭ?</string>
+    <string name="verse_ai_error_daily_limit">Vi atingis la hodiaŭan limon. Vi povas babili denove je %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI ne povis respondi nun. Bonvolu provi denove baldaŭ aŭ serĉi en viaj fontoj.</string>
+    <string name="verse_ai_input_placeholder">Demandu al Verse AI ion ajn…</string>
+    <string name="verse_ai_memories_empty">Nenio konservita ankoraŭ. Diru viajn preferojn nature en babilo.</string>
+    <string name="verse_ai_memories_subtitle">Preferoj kiujn Verse AI memoras por vi. Frapetu forigi por forigi ajnan eron.</string>
+    <string name="verse_ai_search_in_sources">Serĉi en fontoj</string>
+    <string name="verse_ai_send">Sendi</string>
+    <string name="verse_ai_step_searching">Serĉante en viaj fontoj</string>
+    <string name="verse_ai_step_understanding">Komprenante vian peton</string>
+    <string name="verse_ai_step_writing">Skribante respondon</string>
+    <string name="verse_ai_thinking">Pensante</string>
+    <string name="verse_ai_video_not_supported">Filmetoj ne estas subtenataj. Bonvolu elekti nur bildojn.</string>
 </resources>
