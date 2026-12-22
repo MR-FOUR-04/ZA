@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.ui.library.unified
 
+import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.graphics.res.animatedVectorResource
@@ -34,6 +35,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -50,6 +52,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DoneAll
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.FilterAlt
 import androidx.compose.material.icons.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.MoreVert
@@ -58,6 +61,7 @@ import androidx.compose.material.icons.outlined.RemoveDone
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SelectAll
 import androidx.compose.material.icons.outlined.Shuffle
+import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -142,6 +146,7 @@ import eu.kanade.presentation.theme.components.VerseFilterChip
 import eu.kanade.presentation.theme.components.VersePrimaryButton
 import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import eu.kanade.presentation.theme.components.formatVerseRating
+import eu.kanade.presentation.theme.verseAccentTextColor
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.theme.verseShimmer
 import eu.kanade.presentation.util.Tab
@@ -152,6 +157,7 @@ import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import eu.kanade.tachiyomi.ui.home.HomeScreen
 import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.more.VerseDownloadsScreen
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -188,6 +194,7 @@ import tachiyomi.i18n.sort_direction_descending
 import tachiyomi.i18n.update_already_running
 import tachiyomi.i18n.updating_category
 import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_dl_sheet_downloaded
 import tachiyomi.i18n.verse_home_progress_chapters
 import tachiyomi.i18n.verse_home_progress_episodes
 import tachiyomi.i18n.verse_library_action_failed
@@ -206,6 +213,8 @@ import tachiyomi.i18n.verse_library_done
 import tachiyomi.i18n.verse_library_empty_sentence
 import tachiyomi.i18n.verse_library_error_sentence
 import tachiyomi.i18n.verse_library_filter
+import tachiyomi.i18n.verse_library_filter_favorites
+import tachiyomi.i18n.verse_library_filter_reading
 import tachiyomi.i18n.verse_library_identify_failed
 import tachiyomi.i18n.verse_library_identify_failed_soft
 import tachiyomi.i18n.verse_library_identifying
@@ -217,6 +226,7 @@ import tachiyomi.i18n.verse_library_list_show
 import tachiyomi.i18n.verse_library_list_will_show
 import tachiyomi.i18n.verse_library_lists_showing
 import tachiyomi.i18n.verse_library_lists_title
+import tachiyomi.i18n.verse_library_manage_downloads
 import tachiyomi.i18n.verse_library_more_options
 import tachiyomi.i18n.verse_library_new_list_hint
 import tachiyomi.i18n.verse_library_no_results_sentence
@@ -237,6 +247,7 @@ import tachiyomi.i18n.verse_library_selected_count
 import tachiyomi.i18n.verse_library_selected_hidden
 import tachiyomi.i18n.verse_library_selected_list_a11y
 import tachiyomi.i18n.verse_library_show_all
+import tachiyomi.i18n.verse_library_storage_summary
 import tachiyomi.i18n.verse_library_tier_hidden_count
 import tachiyomi.i18n.verse_library_tier_hidden_one
 import tachiyomi.i18n.verse_library_titles_all_lists
@@ -982,11 +993,13 @@ data object UnifiedLibraryTab : Tab {
                                 ) {
                                     LibraryFilterRow(
                                         selected = state.typeFilter,
+                                        selectedStatus = state.statusFilter,
                                         filterActive = state.sortMode != MangaLibrarySort.default ||
                                             state.allPages.firstOrNull {
                                                 it.category.key == selectedCategoryKey
                                             }?.category?.isSystem == false,
                                         onSelect = screenModel::setTypeFilter,
+                                        onSelectStatus = screenModel::setStatusFilter,
                                         onFilterClick = {
                                             filterSheetSession += 1
                                             showFilterSheet = true
@@ -1167,6 +1180,9 @@ data object UnifiedLibraryTab : Tab {
                                                     screenModel.setTypeFilter(
                                                         UnifiedLibraryScreenModel.LibraryTypeFilter.ALL,
                                                     )
+                                                    screenModel.setStatusFilter(
+                                                        UnifiedLibraryLogic.StatusFilter.ALL,
+                                                    )
                                                 },
                                                 secondaryLabel = stringResource(
                                                     MR.strings.verse_library_clear_search,
@@ -1179,7 +1195,9 @@ data object UnifiedLibraryTab : Tab {
 
                                     !anyEntries &&
                                         state.typeFilter ==
-                                        UnifiedLibraryScreenModel.LibraryTypeFilter.ALL -> {
+                                        UnifiedLibraryScreenModel.LibraryTypeFilter.ALL &&
+                                        state.statusFilter ==
+                                        UnifiedLibraryLogic.StatusFilter.ALL -> {
                                         LibraryTerminalState {
                                             if (state.typeMatchesInHiddenLists) {
                                                 // No type filter is hiding
@@ -1258,6 +1276,9 @@ data object UnifiedLibraryTab : Tab {
                                                             UnifiedLibraryScreenModel
                                                                 .LibraryTypeFilter.ALL,
                                                         )
+                                                        screenModel.setStatusFilter(
+                                                            UnifiedLibraryLogic.StatusFilter.ALL,
+                                                        )
                                                     },
                                                     icon = Icons.Outlined.FilterAlt,
                                                 )
@@ -1273,6 +1294,9 @@ data object UnifiedLibraryTab : Tab {
                                                         screenModel.setTypeFilter(
                                                             UnifiedLibraryScreenModel
                                                                 .LibraryTypeFilter.ALL,
+                                                        )
+                                                        screenModel.setStatusFilter(
+                                                            UnifiedLibraryLogic.StatusFilter.ALL,
                                                         )
                                                     },
                                                     icon = Icons.Outlined.FilterAlt,
@@ -1397,6 +1421,25 @@ data object UnifiedLibraryTab : Tab {
                                                 .weight(1f)
                                                 .fillMaxWidth(),
                                         ) {
+                                            if (
+                                                !state.selectionMode &&
+                                                (
+                                                    state.downloadedTitlesCount > 0 ||
+                                                        state.statusFilter ==
+                                                        UnifiedLibraryLogic.StatusFilter.DOWNLOADED
+                                                    )
+                                            ) {
+                                                item(
+                                                    key = "verse_library_storage_summary",
+                                                    span = { GridItemSpan(maxLineSpan) },
+                                                ) {
+                                                    LibraryStorageSummaryCard(
+                                                        downloadedTitlesCount = state.downloadedTitlesCount,
+                                                        totalDownloadedBytes = state.totalDownloadedBytes,
+                                                        onManageClick = { navigator.push(VerseDownloadsScreen()) },
+                                                    )
+                                                }
+                                            }
                                             items(page.entries, key = { it.key }) { entry ->
                                                 VerseLibraryCard(
                                                     entry = entry,
@@ -2588,11 +2631,23 @@ private fun librarySearchHintVisible(
 @Composable
 private fun LibraryFilterRow(
     selected: UnifiedLibraryScreenModel.LibraryTypeFilter,
+    selectedStatus: UnifiedLibraryLogic.StatusFilter,
     filterActive: Boolean,
     onSelect: (UnifiedLibraryScreenModel.LibraryTypeFilter) -> Unit,
+    onSelectStatus: (UnifiedLibraryLogic.StatusFilter) -> Unit,
     onFilterClick: () -> Unit,
     onSelectClick: () -> Unit,
 ) {
+    fun toggleStatus(target: UnifiedLibraryLogic.StatusFilter) {
+        onSelectStatus(
+            if (selectedStatus == target) {
+                UnifiedLibraryLogic.StatusFilter.ALL
+            } else {
+                target
+            },
+        )
+    }
+
     LazyRow(
         contentPadding = PaddingValues(
             horizontal = VerseSpacing.screen,
@@ -2603,8 +2658,33 @@ private fun LibraryFilterRow(
         item {
             VerseFilterChip(
                 label = stringResource(MR.strings.library_filter_all),
-                selected = selected == UnifiedLibraryScreenModel.LibraryTypeFilter.ALL,
-                onClick = { onSelect(UnifiedLibraryScreenModel.LibraryTypeFilter.ALL) },
+                selected = selected == UnifiedLibraryScreenModel.LibraryTypeFilter.ALL &&
+                    selectedStatus == UnifiedLibraryLogic.StatusFilter.ALL,
+                onClick = {
+                    onSelect(UnifiedLibraryScreenModel.LibraryTypeFilter.ALL)
+                    onSelectStatus(UnifiedLibraryLogic.StatusFilter.ALL)
+                },
+            )
+        }
+        item {
+            VerseFilterChip(
+                label = stringResource(MR.strings.verse_dl_sheet_downloaded),
+                selected = selectedStatus == UnifiedLibraryLogic.StatusFilter.DOWNLOADED,
+                onClick = { toggleStatus(UnifiedLibraryLogic.StatusFilter.DOWNLOADED) },
+            )
+        }
+        item {
+            VerseFilterChip(
+                label = stringResource(MR.strings.verse_library_filter_reading),
+                selected = selectedStatus == UnifiedLibraryLogic.StatusFilter.READING,
+                onClick = { toggleStatus(UnifiedLibraryLogic.StatusFilter.READING) },
+            )
+        }
+        item {
+            VerseFilterChip(
+                label = stringResource(MR.strings.verse_library_filter_favorites),
+                selected = selectedStatus == UnifiedLibraryLogic.StatusFilter.FAVORITES,
+                onClick = { toggleStatus(UnifiedLibraryLogic.StatusFilter.FAVORITES) },
             )
         }
         item {
@@ -2641,6 +2721,62 @@ private fun LibraryFilterRow(
                 selected = false,
                 onClick = onSelectClick,
             )
+        }
+    }
+}
+
+@Composable
+private fun LibraryStorageSummaryCard(
+    downloadedTitlesCount: Int,
+    totalDownloadedBytes: Long,
+    onManageClick: () -> Unit,
+) {
+    val context = LocalContext.current
+    val formattedSize = remember(totalDownloadedBytes) {
+        Formatter.formatShortFileSize(context, totalDownloadedBytes.coerceAtLeast(0L))
+    }
+    Surface(
+        shape = RoundedCornerShape(VerseRadius.card),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = VerseSpacing.xs),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = VerseSpacing.md, vertical = VerseSpacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Storage,
+                contentDescription = null,
+                tint = verseAccentTextColor(),
+                modifier = Modifier.size(18.dp),
+            )
+            Text(
+                text = stringResource(
+                    MR.strings.verse_library_storage_summary,
+                    downloadedTitlesCount,
+                    formattedSize,
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(
+                onClick = onManageClick,
+                contentPadding = PaddingValues(horizontal = VerseSpacing.sm, vertical = 0.dp),
+            ) {
+                Text(
+                    text = stringResource(MR.strings.verse_library_manage_downloads),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = verseAccentTextColor(),
+                )
+            }
         }
     }
 }
@@ -3157,6 +3293,33 @@ internal fun VerseLibraryCard(
                     ),
                 shape = RoundedCornerShape(VerseRadius.cover),
             )
+            if (entry.downloadCount > 0 && !isSelected) {
+                Surface(
+                    shape = RoundedCornerShape(VerseRadius.pill),
+                    color = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(6.dp),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Download,
+                            contentDescription = null,
+                            modifier = Modifier.size(12.dp),
+                        )
+                        Text(
+                            text = entry.downloadCount.toString(),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+            }
             if (entry.unreadCount > 0 && !isSelected) {
                 UnreadBadge(
                     count = entry.unreadCount,

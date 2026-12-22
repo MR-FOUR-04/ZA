@@ -158,10 +158,15 @@ data object DownloadsTab : Tab {
                                 modifier = Modifier.weight(1f, false),
                                 overflow = TextOverflow.Ellipsis,
                             )
-                            if (animeDownloadCount > 0) {
+                            val activeDownloadCount = if (state.currentPage == 0) {
+                                animeDownloadCount
+                            } else {
+                                mangaDownloadCount
+                            }
+                            if (activeDownloadCount > 0) {
                                 val pillAlpha = if (isSystemInDarkTheme()) 0.12f else 0.08f
                                 Pill(
-                                    text = "$animeDownloadCount",
+                                    text = "$activeDownloadCount",
                                     modifier = Modifier.padding(start = 4.dp),
                                     color = MaterialTheme.colorScheme.onBackground
                                         .copy(alpha = pillAlpha),

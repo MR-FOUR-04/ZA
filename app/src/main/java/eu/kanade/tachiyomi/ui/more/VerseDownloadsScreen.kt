@@ -15,21 +15,29 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.CleaningServices
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Pause
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -40,6 +48,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,21 +67,28 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import com.hippo.unifile.UniFile
 import eu.kanade.presentation.components.AppBar
+import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.more.settings.screen.SettingsDataScreen
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.components.VerseSecondaryButton
-import eu.kanade.presentation.theme.verseGoldTextColor
+import eu.kanade.presentation.theme.verseAccentTextColor
 import eu.kanade.presentation.util.Screen
+import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadCache
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadManager
+import eu.kanade.tachiyomi.data.download.manga.MangaDownloadCache
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadManager
 import eu.kanade.tachiyomi.ui.download.DownloadsTab
+import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
+import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import eu.kanade.tachiyomi.util.size
 import eu.kanade.tachiyomi.util.storage.DiskUtil
 import kotlinx.coroutines.CoroutineScope
@@ -81,28 +97,52 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.domain.download.service.DownloadPreferences
+import tachiyomi.domain.entries.anime.interactor.GetLibraryAnime
+import tachiyomi.domain.entries.anime.model.Anime
+import tachiyomi.domain.entries.anime.model.asAnimeCover
+import tachiyomi.domain.entries.manga.interactor.GetLibraryManga
+import tachiyomi.domain.entries.manga.model.Manga
+import tachiyomi.domain.entries.manga.model.asMangaCover
+import tachiyomi.domain.items.chapter.interactor.GetChaptersByMangaId
+import tachiyomi.domain.items.episode.interactor.GetEpisodesByAnimeId
+import tachiyomi.domain.source.anime.service.AnimeSourceManager
+import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.domain.storage.service.StoragePreferences
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_pause
+import tachiyomi.i18n.action_resume
 import tachiyomi.i18n.file_picker_error
 import tachiyomi.i18n.pref_category_downloads
 import tachiyomi.i18n.verse_cancel
 import tachiyomi.i18n.verse_delete
+import tachiyomi.i18n.verse_dl_sheet_downloading
+import tachiyomi.i18n.verse_dl_sheet_paused
+import tachiyomi.i18n.verse_downloads_active_queue
 import tachiyomi.i18n.verse_downloads_delete_all
 import tachiyomi.i18n.verse_downloads_delete_all_subtitle
 import tachiyomi.i18n.verse_downloads_delete_confirm
 import tachiyomi.i18n.verse_downloads_delete_failed
 import tachiyomi.i18n.verse_downloads_delete_partial
 import tachiyomi.i18n.verse_downloads_delete_still_working
+import tachiyomi.i18n.verse_downloads_delete_work_confirm
 import tachiyomi.i18n.verse_downloads_deleted
 import tachiyomi.i18n.verse_downloads_deleting
 import tachiyomi.i18n.verse_downloads_deleting_hide
+import tachiyomi.i18n.verse_downloads_downloaded_titles
+import tachiyomi.i18n.verse_downloads_free_space
+import tachiyomi.i18n.verse_downloads_free_space_confirm
+import tachiyomi.i18n.verse_downloads_free_space_done
+import tachiyomi.i18n.verse_downloads_free_space_none
+import tachiyomi.i18n.verse_downloads_free_space_subtitle
 import tachiyomi.i18n.verse_downloads_location
 import tachiyomi.i18n.verse_downloads_location_app_folder
 import tachiyomi.i18n.verse_downloads_location_loading
@@ -110,11 +150,13 @@ import tachiyomi.i18n.verse_downloads_see_titles
 import tachiyomi.i18n.verse_downloads_used
 import tachiyomi.i18n.verse_downloads_wifi_only
 import tachiyomi.i18n.verse_downloads_wifi_only_subtitle
+import tachiyomi.i18n.verse_downloads_work_meta
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
+import androidx.compose.runtime.collectAsState as collectFlowAsState
 
 /**
  * Downloads, in plain words: how much space downloads use, one button
@@ -135,6 +177,21 @@ class VerseDownloadsScreen : Screen() {
         val storageManager = remember { Injekt.get<StorageManager>() }
         val mangaDownloadManager = remember { Injekt.get<MangaDownloadManager>() }
         val animeDownloadManager = remember { Injekt.get<AnimeDownloadManager>() }
+        val mangaDownloadCache = remember { Injekt.get<MangaDownloadCache>() }
+        val animeDownloadCache = remember { Injekt.get<AnimeDownloadCache>() }
+        val getLibraryManga = remember { Injekt.get<GetLibraryManga>() }
+        val getLibraryAnime = remember { Injekt.get<GetLibraryAnime>() }
+        val getChaptersByMangaId = remember { Injekt.get<GetChaptersByMangaId>() }
+        val getEpisodesByAnimeId = remember { Injekt.get<GetEpisodesByAnimeId>() }
+        val mangaSourceManager = remember { Injekt.get<MangaSourceManager>() }
+        val animeSourceManager = remember { Injekt.get<AnimeSourceManager>() }
+
+        val mangaQueue by mangaDownloadManager.queueState.collectFlowAsState()
+        val animeQueue by animeDownloadManager.queueState.collectFlowAsState()
+        val mangaRunning by mangaDownloadManager.isDownloaderRunning.collectFlowAsState(initial = false)
+        val animeRunning by animeDownloadManager.isDownloaderRunning.collectFlowAsState(initial = false)
+        val mangaSpeed by mangaDownloadManager.downloadSpeedBytesPerSec.collectFlowAsState()
+        val animeSpeed by animeDownloadManager.downloadSpeedBytesPerSec.collectFlowAsState()
 
         val wifiOnly by downloadPreferences.downloadOnlyOverWifi().collectAsState()
         val storageDirPref = storagePreferences.baseStorageDirectory()
@@ -159,20 +216,36 @@ class VerseDownloadsScreen : Screen() {
         }
 
         var downloadBytes by remember { mutableLongStateOf(-1L) }
+        var downloadedWorks by remember { mutableStateOf<List<DownloadedWorkItem>>(emptyList()) }
         var isDeleting by remember { mutableStateOf(DownloadsSweep.isRunning) }
+        var isFreeingSpace by remember { mutableStateOf(false) }
         // The deleting dialog can be hidden without stopping
         // the sweep; it returns on the next delete. Saveable,
         // so a rotation mid-sweep does not reshow a dialog
         // the user already hid.
         var deletingDialogDismissed by rememberSaveable { mutableStateOf(false) }
         var showDeleteConfirm by remember { mutableStateOf(false) }
-        var sizeRefreshKey by remember { mutableStateOf(0) }
+        var showFreeSpaceConfirm by remember { mutableStateOf(false) }
+        var pendingDeleteWork by remember { mutableStateOf<DownloadedWorkItem?>(null) }
+        var sizeRefreshKey by remember { mutableIntStateOf(0) }
         val deletedText = stringResource(MR.strings.verse_downloads_deleted)
         val deleteFailedText = stringResource(MR.strings.verse_downloads_delete_failed)
         val deleteStillWorkingText = stringResource(
             MR.strings.verse_downloads_delete_still_working,
         )
         val deletePartialRes = MR.strings.verse_downloads_delete_partial
+        val freeSpaceNoneText = stringResource(MR.strings.verse_downloads_free_space_none)
+        val freeSpaceDoneRes = MR.strings.verse_downloads_free_space_done
+
+        // Refresh list and storage when download caches change.
+        LaunchedEffect(Unit) {
+            merge(
+                mangaDownloadCache.changes.drop(1),
+                animeDownloadCache.changes.drop(1),
+            ).collect {
+                sizeRefreshKey += 1
+            }
+        }
 
         // Measured from the downloads folders themselves — the
         // same source the delete verdict re-reads — so orphaned
@@ -181,8 +254,123 @@ class VerseDownloadsScreen : Screen() {
         // zero from an empty cache. Re-measured on re-entry and
         // whenever the location changes.
         LaunchedEffect(sizeRefreshKey, storageDir) {
-            downloadBytes = withIOContext {
-                storageManager.getKnownDownloadsDirectories().sumOf { it.size() }
+            val (totalBytes, works) = withIOContext {
+                val bytes = storageManager.getKnownDownloadsDirectories().sumOf { it.size() }
+                val mangaItems = getLibraryManga.await()
+                    .distinctBy { it.manga.id }
+                    .mapNotNull { lib ->
+                        val count = mangaDownloadManager.getDownloadCount(lib.manga)
+                        if (count <= 0) return@mapNotNull null
+                        DownloadedWorkItem.MangaWork(
+                            manga = lib.manga,
+                            downloadCount = count,
+                            sizeBytes = mangaDownloadManager.getDownloadSize(lib.manga),
+                        )
+                    }
+                val animeItems = getLibraryAnime.await()
+                    .distinctBy { it.anime.id }
+                    .mapNotNull { lib ->
+                        val count = animeDownloadManager.getDownloadCount(lib.anime)
+                        if (count <= 0) return@mapNotNull null
+                        DownloadedWorkItem.AnimeWork(
+                            anime = lib.anime,
+                            downloadCount = count,
+                            sizeBytes = animeDownloadManager.getDownloadSize(lib.anime),
+                        )
+                    }
+                bytes to (mangaItems + animeItems).sortedByDescending { it.sizeBytes }
+            }
+            downloadBytes = totalBytes
+            downloadedWorks = works
+        }
+
+        val freeUpSpace: () -> Unit = {
+            if (!isFreeingSpace && !isDeleting) {
+                isFreeingSpace = true
+                scope.launchIO {
+                    var removedCount = 0
+                    var freedBytes = 0L
+                    var succeeded = false
+                    try {
+                        val beforeBytes = storageManager.getKnownDownloadsDirectories().sumOf { it.size() }
+                        val mangaList = getLibraryManga.await().distinctBy { it.manga.id }
+                        for (lib in mangaList) {
+                            val manga = lib.manga
+                            if (mangaDownloadManager.getDownloadCount(manga) <= 0) continue
+                            val readDownloaded = getChaptersByMangaId.await(manga.id).filter { ch ->
+                                ch.read && mangaDownloadManager.isChapterDownloaded(
+                                    ch.name,
+                                    ch.scanlator,
+                                    manga.title,
+                                    manga.source,
+                                )
+                            }
+                            if (readDownloaded.isNotEmpty()) {
+                                val source = mangaSourceManager.getOrStub(manga.source)
+                                mangaDownloadManager.deleteChapters(readDownloaded, manga, source)
+                                removedCount += readDownloaded.size
+                            }
+                        }
+                        val animeList = getLibraryAnime.await().distinctBy { it.anime.id }
+                        for (lib in animeList) {
+                            val anime = lib.anime
+                            if (animeDownloadManager.getDownloadCount(anime) <= 0) continue
+                            val seenDownloaded = getEpisodesByAnimeId.await(anime.id).filter { ep ->
+                                ep.seen && animeDownloadManager.isEpisodeDownloaded(
+                                    ep.name,
+                                    ep.scanlator,
+                                    anime.title,
+                                    anime.source,
+                                )
+                            }
+                            if (seenDownloaded.isNotEmpty()) {
+                                val source = animeSourceManager.getOrStub(anime.source)
+                                animeDownloadManager.deleteEpisodes(seenDownloaded, anime, source)
+                                removedCount += seenDownloaded.size
+                            }
+                        }
+                        if (removedCount > 0) {
+                            delay(700)
+                        }
+                        val afterBytes = storageManager.getKnownDownloadsDirectories().sumOf { it.size() }
+                        freedBytes = (beforeBytes - afterBytes).coerceAtLeast(0L)
+                        sizeRefreshKey += 1
+                        succeeded = true
+                    } finally {
+                        isFreeingSpace = false
+                    }
+                    if (succeeded) {
+                        if (removedCount == 0) {
+                            snackbarHostState.showSnackbar(freeSpaceNoneText)
+                        } else {
+                            snackbarHostState.showSnackbar(
+                                context.stringResource(
+                                    freeSpaceDoneRes,
+                                    Formatter.formatFileSize(context, freedBytes),
+                                    removedCount,
+                                ),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        val deleteSingleWork: (DownloadedWorkItem) -> Unit = { item ->
+            scope.launchIO {
+                when (item) {
+                    is DownloadedWorkItem.MangaWork -> {
+                        val source = mangaSourceManager.getOrStub(item.manga.source)
+                        mangaDownloadManager.deleteManga(item.manga, source)
+                    }
+
+                    is DownloadedWorkItem.AnimeWork -> {
+                        val source = animeSourceManager.getOrStub(item.anime.source)
+                        animeDownloadManager.deleteAnime(item.anime, source)
+                    }
+                }
+                delay(500)
+                sizeRefreshKey += 1
             }
         }
 
@@ -340,6 +528,10 @@ class VerseDownloadsScreen : Screen() {
             }
         }
 
+        val activeQueueCount = mangaQueue.size + animeQueue.size
+        val isAnyDownloading = mangaRunning || animeRunning
+        val combinedSpeedBytesPerSec = mangaSpeed + animeSpeed
+
         Scaffold(
             topBar = { scrollBehavior ->
                 AppBar(
@@ -358,6 +550,25 @@ class VerseDownloadsScreen : Screen() {
                 verticalArrangement = Arrangement.spacedBy(VerseSpacing.sectionGap),
             ) {
                 item { Spacer(modifier = Modifier.height(VerseSpacing.xs)) }
+                if (activeQueueCount > 0) {
+                    item(key = "active_queue_card") {
+                        ActiveQueueCard(
+                            queueCount = activeQueueCount,
+                            isDownloading = isAnyDownloading,
+                            speedBytesPerSec = combinedSpeedBytesPerSec,
+                            onTogglePause = {
+                                if (isAnyDownloading) {
+                                    if (mangaRunning) mangaDownloadManager.pauseDownloads()
+                                    if (animeRunning) animeDownloadManager.pauseDownloads()
+                                } else {
+                                    if (mangaQueue.isNotEmpty()) mangaDownloadManager.startDownloads()
+                                    if (animeQueue.isNotEmpty()) animeDownloadManager.startDownloads()
+                                }
+                            },
+                            onOpenQueue = { navigator.push(DownloadsTab) },
+                        )
+                    }
+                }
                 item {
                     Surface(
                         shape = RoundedCornerShape(VerseRadius.card),
@@ -375,7 +586,7 @@ class VerseDownloadsScreen : Screen() {
                             Icon(
                                 imageVector = Icons.Outlined.Storage,
                                 contentDescription = null,
-                                tint = verseGoldTextColor(),
+                                tint = verseAccentTextColor(),
                                 modifier = Modifier.size(40.dp),
                             )
                             if (downloadBytes < 0L) {
@@ -400,6 +611,40 @@ class VerseDownloadsScreen : Screen() {
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
+                    }
+                }
+                if (downloadedWorks.isNotEmpty()) {
+                    item(key = "downloaded_works_header") {
+                        Text(
+                            text = stringResource(MR.strings.verse_downloads_downloaded_titles),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .padding(horizontal = VerseSpacing.xs)
+                                .semantics { heading() },
+                        )
+                    }
+                    items(
+                        items = downloadedWorks,
+                        key = { it.key },
+                    ) { work ->
+                        DownloadedWorkRow(
+                            item = work,
+                            enabled = !isDeleting && !isFreeingSpace,
+                            onClick = {
+                                when (work) {
+                                    is DownloadedWorkItem.MangaWork -> {
+                                        navigator.push(MangaScreen(work.manga.id))
+                                    }
+
+                                    is DownloadedWorkItem.AnimeWork -> {
+                                        navigator.push(AnimeScreen(work.anime.id))
+                                    }
+                                }
+                            },
+                            onDeleteClick = { pendingDeleteWork = work },
+                        )
                     }
                 }
                 item {
@@ -444,21 +689,121 @@ class VerseDownloadsScreen : Screen() {
                         color = MaterialTheme.colorScheme.surfaceContainer,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        DownloadsEntryRow(
-                            icon = Icons.Outlined.Delete,
-                            label = stringResource(MR.strings.verse_downloads_delete_all),
-                            subtitle = stringResource(
-                                MR.strings.verse_downloads_delete_all_subtitle,
-                            ),
-                            isDestructive = true,
-                            enabled = !isDeleting && downloadBytes > 0L,
-                            onClick = { showDeleteConfirm = true },
-                            showDivider = false,
-                        )
+                        Column {
+                            DownloadsEntryRow(
+                                icon = Icons.Outlined.CleaningServices,
+                                label = stringResource(MR.strings.verse_downloads_free_space),
+                                subtitle = stringResource(
+                                    MR.strings.verse_downloads_free_space_subtitle,
+                                ),
+                                enabled = !isDeleting && !isFreeingSpace && downloadBytes > 0L,
+                                onClick = { showFreeSpaceConfirm = true },
+                                showDivider = true,
+                            )
+                            DownloadsEntryRow(
+                                icon = Icons.Outlined.Delete,
+                                label = stringResource(MR.strings.verse_downloads_delete_all),
+                                subtitle = stringResource(
+                                    MR.strings.verse_downloads_delete_all_subtitle,
+                                ),
+                                isDestructive = true,
+                                enabled = !isDeleting && !isFreeingSpace && downloadBytes > 0L,
+                                onClick = { showDeleteConfirm = true },
+                                showDivider = false,
+                            )
+                        }
                     }
                 }
                 item { Spacer(modifier = Modifier.height(VerseSpacing.lg)) }
             }
+        }
+
+        if (showFreeSpaceConfirm) {
+            AlertDialog(
+                onDismissRequest = { showFreeSpaceConfirm = false },
+                text = {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(VerseSpacing.lg),
+                        modifier = Modifier.verticalScroll(rememberScrollState()),
+                    ) {
+                        Text(
+                            text = stringResource(MR.strings.verse_downloads_free_space),
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        Text(stringResource(MR.strings.verse_downloads_free_space_confirm))
+                    }
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            showFreeSpaceConfirm = false
+                            freeUpSpace()
+                        },
+                    ) {
+                        Text(stringResource(MR.strings.verse_downloads_free_space))
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = { showFreeSpaceConfirm = false },
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                    ) {
+                        Text(stringResource(MR.strings.verse_cancel))
+                    }
+                },
+            )
+        }
+
+        pendingDeleteWork?.let { target ->
+            AlertDialog(
+                onDismissRequest = { pendingDeleteWork = null },
+                text = {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(VerseSpacing.lg),
+                        modifier = Modifier.verticalScroll(rememberScrollState()),
+                    ) {
+                        Text(
+                            text = target.title,
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        Text(
+                            stringResource(
+                                MR.strings.verse_downloads_delete_work_confirm,
+                                target.title,
+                            ),
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            pendingDeleteWork = null
+                            deleteSingleWork(target)
+                        },
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                        ),
+                    ) {
+                        Text(stringResource(MR.strings.verse_delete))
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = { pendingDeleteWork = null },
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                    ) {
+                        Text(stringResource(MR.strings.verse_cancel))
+                    }
+                },
+            )
         }
 
         if (showDeleteConfirm) {
@@ -718,6 +1063,177 @@ private fun DownloadsDivider() {
             .height(1.dp)
             .background(MaterialTheme.colorScheme.outlineVariant),
     )
+}
+
+private sealed interface DownloadedWorkItem {
+    val key: String
+    val title: String
+    val downloadCount: Int
+    val sizeBytes: Long
+
+    data class MangaWork(
+        val manga: Manga,
+        override val downloadCount: Int,
+        override val sizeBytes: Long,
+    ) : DownloadedWorkItem {
+        override val key: String = "manga_${manga.id}"
+        override val title: String = manga.title
+    }
+
+    data class AnimeWork(
+        val anime: Anime,
+        override val downloadCount: Int,
+        override val sizeBytes: Long,
+    ) : DownloadedWorkItem {
+        override val key: String = "anime_${anime.id}"
+        override val title: String = anime.title
+    }
+}
+
+@Composable
+private fun ActiveQueueCard(
+    queueCount: Int,
+    isDownloading: Boolean,
+    speedBytesPerSec: Long,
+    onTogglePause: () -> Unit,
+    onOpenQueue: () -> Unit,
+) {
+    val context = LocalContext.current
+    val statusText = if (isDownloading) {
+        stringResource(MR.strings.verse_dl_sheet_downloading, queueCount)
+    } else {
+        stringResource(MR.strings.verse_dl_sheet_paused)
+    }
+    val speedText = if (isDownloading && speedBytesPerSec > 0L) {
+        "${Formatter.formatShortFileSize(context, speedBytesPerSec)}/s"
+    } else {
+        null
+    }
+    Surface(
+        shape = RoundedCornerShape(VerseRadius.card),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpenQueue),
+    ) {
+        Column(
+            modifier = Modifier.padding(VerseSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(VerseSpacing.md),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Download,
+                    contentDescription = null,
+                    tint = verseAccentTextColor(),
+                    modifier = Modifier.size(22.dp),
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(MR.strings.verse_downloads_active_queue),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        text = listOfNotNull(statusText, speedText).joinToString(" · "),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                IconButton(onClick = onTogglePause) {
+                    Icon(
+                        imageVector = if (isDownloading) {
+                            Icons.Outlined.Pause
+                        } else {
+                            Icons.Outlined.PlayArrow
+                        },
+                        contentDescription = stringResource(
+                            if (isDownloading) MR.strings.action_pause else MR.strings.action_resume,
+                        ),
+                        tint = verseAccentTextColor(),
+                    )
+                }
+            }
+            if (isDownloading) {
+                LinearProgressIndicator(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(3.dp)
+                        .clip(RoundedCornerShape(VerseRadius.pill)),
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DownloadedWorkRow(
+    item: DownloadedWorkItem,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    onDeleteClick: () -> Unit,
+) {
+    val context = LocalContext.current
+    val formattedSize = remember(item.sizeBytes) {
+        Formatter.formatShortFileSize(context, item.sizeBytes.coerceAtLeast(0L))
+    }
+    Surface(
+        shape = RoundedCornerShape(VerseRadius.card),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(enabled = enabled, onClick = onClick),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(VerseSpacing.md),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = VerseSpacing.md, vertical = VerseSpacing.sm),
+        ) {
+            ItemCover.Book(
+                data = when (item) {
+                    is DownloadedWorkItem.MangaWork -> item.manga.asMangaCover()
+                    is DownloadedWorkItem.AnimeWork -> item.anime.asAnimeCover()
+                },
+                modifier = Modifier.width(44.dp),
+                shape = RoundedCornerShape(VerseRadius.cover),
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = item.title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = stringResource(
+                        MR.strings.verse_downloads_work_meta,
+                        item.downloadCount,
+                        formattedSize,
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            IconButton(
+                onClick = onDeleteClick,
+                enabled = enabled,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Delete,
+                    contentDescription = stringResource(MR.strings.verse_delete),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
 }
 
 /**

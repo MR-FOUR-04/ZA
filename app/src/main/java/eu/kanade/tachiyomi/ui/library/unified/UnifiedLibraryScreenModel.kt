@@ -10,7 +10,9 @@ import eu.kanade.domain.items.chapter.interactor.SetReadStatus
 import eu.kanade.domain.items.episode.interactor.SetSeenStatus
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.components.SEARCH_DEBOUNCE_MILLIS
+import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadCache
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadManager
+import eu.kanade.tachiyomi.data.download.manga.MangaDownloadCache
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadManager
 import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
@@ -97,6 +99,8 @@ class UnifiedLibraryScreenModel(
     private val getEpisodesByAnimeId: GetEpisodesByAnimeId = Injekt.get(),
     private val mangaDownloadManager: MangaDownloadManager = Injekt.get(),
     private val animeDownloadManager: AnimeDownloadManager = Injekt.get(),
+    private val mangaDownloadCache: MangaDownloadCache = Injekt.get(),
+    private val animeDownloadCache: AnimeDownloadCache = Injekt.get(),
     private val libraryPreferences: LibraryPreferences = Injekt.get(),
     private val workMetadataService: WorkMetadataService = Injekt.get(),
     private val sourcePreferences: SourcePreferences = Injekt.get(),
@@ -221,6 +225,11 @@ class UnifiedLibraryScreenModel(
     /** Anime twin of [attemptedTypeFingerprints]. */
     private val attemptedAnimeFingerprints = mutableMapOf<Long, String>()
     private val typeResolutionVersion = MutableStateFlow(0)
+    private val downloadCacheVersion = MutableStateFlow(0)
+    private val downloadSizeLock = Any()
+    private var cachedDownloadSizeVersion = -1
+    private val cachedMangaDownloadSizes = mutableMapOf<Long, Long>()
+    private val cachedAnimeDownloadSizes = mutableMapOf<Long, Long>()
     private var collectJob: Job? = null
 
     @Volatile
@@ -232,6 +241,16 @@ class UnifiedLibraryScreenModel(
 
     init {
         startCollecting()
+        screenModelScope.launchIO {
+            mangaDownloadCache.changes.collect {
+                downloadCacheVersion.update { it + 1 }
+            }
+        }
+        screenModelScope.launchIO {
+            animeDownloadCache.changes.collect {
+                downloadCacheVersion.update { it + 1 }
+            }
+        }
         // Reconnect heals unresolved titles on its own: bounded
         // retries can exhaust while offline, and reconnecting
         // alone emits no library change to retry on.
@@ -316,7 +335,9 @@ class UnifiedLibraryScreenModel(
                     libraryPreferences.mangaSortingMode().changes(),
                     libraryPreferences.randomMangaSortSeed().changes(),
                     typeResolutionVersion,
-                ) { sort, seed, _ -> sort to seed },
+                    downloadCacheVersion,
+                    state.map { it.statusFilter }.distinctUntilChanged(),
+                ) { sort, seed, _, _, statusFilter -> Triple(sort, seed, statusFilter) },
                 // Tier + installed-extension warnings drive the
                 // known-adult filter live, exactly like Browse:
                 // lowering the tier or an extension's warning
@@ -366,14 +387,14 @@ class UnifiedLibraryScreenModel(
                         animeReady = animeReady && !animeIdFailure,
                     )
                 },
-            ) { inputs, sortAndSeed, tierInputs ->
+            ) { inputs, sortSeedAndStatus, tierInputs ->
                 val searchQuery = inputs.searchQuery
                 val typeFilter = inputs.typeFilter
                 val libraryManga = inputs.libraryManga
                 val libraryAnime = inputs.libraryAnime
                 val (visibleCategories, allCategories) = inputs.categories
                 val (mangaCategories, animeCategories) = visibleCategories
-                val (sort, seed) = sortAndSeed
+                val (sort, seed, statusFilter) = sortSeedAndStatus
                 val unifiedCategories = UnifiedLibraryLogic.mergeCategories(
                     mangaCategories = mangaCategories,
                     animeCategories = animeCategories,
@@ -393,6 +414,56 @@ class UnifiedLibraryScreenModel(
                     detectIdentityChangesLocked(libraryManga, libraryAnime)
                     resolvedAdult.toMap()
                 }
+                val cacheVersion = downloadCacheVersion.value
+                val mangaDownloadCounts = libraryManga.distinctBy { it.manga.id }.associate { item ->
+                    item.manga.id to mangaDownloadManager.getDownloadCount(item.manga)
+                }
+                val animeDownloadCounts = libraryAnime.distinctBy { it.anime.id }.associate { item ->
+                    item.anime.id to animeDownloadManager.getDownloadCount(item.anime)
+                }
+                val (mangaDownloadSizes, animeDownloadSizes) = synchronized(downloadSizeLock) {
+                    if (cachedDownloadSizeVersion != cacheVersion) {
+                        cachedMangaDownloadSizes.clear()
+                        cachedAnimeDownloadSizes.clear()
+                        cachedDownloadSizeVersion = cacheVersion
+                    }
+                    val mSizes = libraryManga.distinctBy { it.manga.id }.associate { item ->
+                        val count = mangaDownloadCounts[item.manga.id] ?: 0
+                        item.manga.id to if (count > 0) {
+                            cachedMangaDownloadSizes.getOrPut(item.manga.id) {
+                                mangaDownloadManager.getDownloadSize(item.manga)
+                            }
+                        } else {
+                            0L
+                        }
+                    }
+                    val aSizes = libraryAnime.distinctBy { it.anime.id }.associate { item ->
+                        val count = animeDownloadCounts[item.anime.id] ?: 0
+                        item.anime.id to if (count > 0) {
+                            cachedAnimeDownloadSizes.getOrPut(item.anime.id) {
+                                animeDownloadManager.getDownloadSize(item.anime)
+                            }
+                        } else {
+                            0L
+                        }
+                    }
+                    mSizes to aSizes
+                }
+                fun UnifiedLibraryLogic.Entry.withDownloads(): UnifiedLibraryLogic.Entry {
+                    return if (isAnime) {
+                        val id = anime!!.anime.id
+                        copy(
+                            downloadCount = animeDownloadCounts[id] ?: 0,
+                            downloadSizeBytes = animeDownloadSizes[id] ?: 0L,
+                        )
+                    } else {
+                        val id = manga!!.manga.id
+                        copy(
+                            downloadCount = mangaDownloadCounts[id] ?: 0,
+                            downloadSizeBytes = mangaDownloadSizes[id] ?: 0L,
+                        )
+                    }
+                }
                 // Counts cover the whole library (hidden lists
                 // included), matching the subtitle's scope; only
                 // the tier decides who is counted where.
@@ -400,15 +471,21 @@ class UnifiedLibraryScreenModel(
                 val visibleEntryKeys = mutableSetOf<String>()
                 val allDistinctEntries = (
                     libraryManga.distinctBy { it.manga.id }
-                        .map { UnifiedLibraryLogic.mangaEntry(it).withResolvedType() } +
+                        .map { UnifiedLibraryLogic.mangaEntry(it).withResolvedType().withDownloads() } +
                         libraryAnime.distinctBy { it.anime.id }
-                            .map { UnifiedLibraryLogic.animeEntry(it) }
+                            .map { UnifiedLibraryLogic.animeEntry(it).withDownloads() }
                     )
+                var downloadedTitlesCount = 0
+                var totalDownloadedBytes = 0L
                 allDistinctEntries.forEach { entry ->
                     if (hiddenByTier(entry, tierInputs, adultSnapshot)) {
                         hiddenAdultKeys += entry.key
                     } else {
                         visibleEntryKeys += entry.key
+                        if (entry.downloadCount > 0) {
+                            downloadedTitlesCount += 1
+                            totalDownloadedBytes += entry.downloadSizeBytes
+                        }
                     }
                 }
                 val pagesWithSearchMatches = mutableSetOf<String>()
@@ -418,7 +495,7 @@ class UnifiedLibraryScreenModel(
                         category = category,
                         mangaByCategoryId = mangaByCategory,
                         animeByCategoryId = animeByCategory,
-                    ).map { entry -> entry.withResolvedType() }
+                    ).map { entry -> entry.withResolvedType().withDownloads() }
                     // Known-adult titles leave before search and
                     // type matching, so no library search can
                     // surface a title the tier hides.
@@ -438,7 +515,10 @@ class UnifiedLibraryScreenModel(
                         totalCount = entries.size,
                         entries = UnifiedLibraryLogic.sortEntries(
                             UnifiedLibraryLogic.searchEntries(
-                                entries.filter { matchesTypeFilter(it, typeFilter) },
+                                entries.filter {
+                                    matchesTypeFilter(it, typeFilter) &&
+                                        UnifiedLibraryLogic.matchesStatusFilter(it, statusFilter)
+                                },
                                 searchQuery.orEmpty(),
                             ),
                             sort,
@@ -481,13 +561,19 @@ class UnifiedLibraryScreenModel(
                         ).isNotEmpty()
                 }
                 val typeMatchesInHiddenLists = tierVisibleEntries.any { entry ->
-                    inHiddenListOnly(entry) && matchesTypeFilter(entry, typeFilter)
+                    inHiddenListOnly(entry) &&
+                        matchesTypeFilter(entry, typeFilter) &&
+                        UnifiedLibraryLogic.matchesStatusFilter(entry, statusFilter)
                 }
 
                 val pages = allPages.filter { page ->
                     // Hide empty pages while searching/filtering; keep the
                     // full category list otherwise so pages stay stable.
-                    if (searchQuery.isNullOrEmpty() && typeFilter == LibraryTypeFilter.ALL) {
+                    if (
+                        searchQuery.isNullOrEmpty() &&
+                        typeFilter == LibraryTypeFilter.ALL &&
+                        statusFilter == UnifiedLibraryLogic.StatusFilter.ALL
+                    ) {
                         true
                     } else {
                         page.entries.isNotEmpty()
@@ -527,6 +613,8 @@ class UnifiedLibraryScreenModel(
                     hiddenCategories = hiddenCategories,
                     visibleCategoryCount = unifiedCategories.size,
                     totalCategoryCount = totalCategoryCount,
+                    downloadedTitlesCount = downloadedTitlesCount,
+                    totalDownloadedBytes = totalDownloadedBytes,
                 )
             }.catch {
                 mutableState.update { state ->
@@ -564,6 +652,8 @@ class UnifiedLibraryScreenModel(
                         typeMatchesInHiddenLists = computed.typeMatchesInHiddenLists,
                         extensionsReady = computed.extensionsReady,
                         sortMode = computed.sortMode,
+                        downloadedTitlesCount = computed.downloadedTitlesCount,
+                        totalDownloadedBytes = computed.totalDownloadedBytes,
                         scores = synchronized(resolveLock) { resolvedScores.toMap() },
                         failedTypeIds = failedSnapshots.first,
                         softFailedTypeIds = failedSnapshots.second,
@@ -1833,6 +1923,10 @@ class UnifiedLibraryScreenModel(
         mutableState.update { it.copy(typeFilter = filter) }
     }
 
+    fun setStatusFilter(filter: UnifiedLibraryLogic.StatusFilter) {
+        mutableState.update { it.copy(statusFilter = filter) }
+    }
+
     fun startSelection() {
         mutableState.update { it.copy(selectionActive = true) }
     }
@@ -2265,6 +2359,8 @@ class UnifiedLibraryScreenModel(
         val hiddenCategories: List<HiddenCategory>,
         val visibleCategoryCount: Int,
         val totalCategoryCount: Int,
+        val downloadedTitlesCount: Int,
+        val totalDownloadedBytes: Long,
     )
 
     /** Tier state for the known-adult filter, derived live. */
@@ -2318,6 +2414,9 @@ class UnifiedLibraryScreenModel(
         val extensionsReady: Boolean = false,
         val searchQuery: String? = null,
         val typeFilter: LibraryTypeFilter = LibraryTypeFilter.ALL,
+        val statusFilter: UnifiedLibraryLogic.StatusFilter = UnifiedLibraryLogic.StatusFilter.ALL,
+        val downloadedTitlesCount: Int = 0,
+        val totalDownloadedBytes: Long = 0L,
         val selection: Set<String> = emptySet(),
         val selectionActive: Boolean = false,
         val sortMode: MangaLibrarySort = MangaLibrarySort.default,

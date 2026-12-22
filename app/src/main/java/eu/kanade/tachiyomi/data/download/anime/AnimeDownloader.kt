@@ -37,7 +37,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -59,6 +61,7 @@ import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.download.DownloadSpeedTracker
 import tachiyomi.domain.download.service.DownloadPreferences
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.items.episode.model.Episode
@@ -72,6 +75,13 @@ import uy.kohesive.injekt.api.get
 import uy.kohesive.injekt.injectLazy
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+
+data class AnimeQualityFallback(
+    val animeTitle: String,
+    val episodeName: String,
+    val requestedResolution: Int,
+    val actualResolution: Int?,
+)
 
 /**
  * This class is the one in charge of downloading episodes.
@@ -101,6 +111,13 @@ class AnimeDownloader(
      */
     private val _queueState = MutableStateFlow<List<AnimeDownload>>(emptyList())
     val queueState = _queueState.asStateFlow()
+
+    private val speedTracker = DownloadSpeedTracker()
+    private val _downloadSpeedBytesPerSec = MutableStateFlow(0L)
+    val downloadSpeedBytesPerSec = _downloadSpeedBytesPerSec.asStateFlow()
+
+    private val _qualityFallbackEvent = MutableSharedFlow<AnimeQualityFallback>(extraBufferCapacity = 4)
+    val qualityFallbackEvent = _qualityFallbackEvent.asSharedFlow()
 
     /**
      * Notifier for the downloader state and progress.
@@ -210,6 +227,9 @@ class AnimeDownloader(
             notifier.onComplete()
         }
 
+        speedTracker.reset()
+        _downloadSpeedBytesPerSec.value = 0L
+
         AnimeDownloadJob.stop(context)
     }
 
@@ -221,6 +241,8 @@ class AnimeDownloader(
      */
     fun stopForWorkerStop() {
         cancelDownloaderJob()
+        speedTracker.reset()
+        _downloadSpeedBytesPerSec.value = 0L
         queueState.value
             .filter { it.status == AnimeDownload.State.DOWNLOADING }
             .forEach { it.status = AnimeDownload.State.ERROR }
@@ -246,6 +268,8 @@ class AnimeDownloader(
      */
     fun pause() {
         cancelDownloaderJob()
+        speedTracker.reset()
+        _downloadSpeedBytesPerSec.value = 0L
         queueState.value
             .filter { it.status == AnimeDownload.State.DOWNLOADING }
             .forEach { it.status = AnimeDownload.State.QUEUE }
@@ -429,14 +453,25 @@ class AnimeDownloader(
 
         try {
             if (download.video == null) {
-                // Pull video from network and add them to download object
+                // Pull video from network honoring user's default download quality
                 val hosters = EpisodeLoader.getHosters(download.episode, download.anime, download.source)
                 if (hosters.isEmpty()) {
                     throw Exception(context.stringResource(AYMR.strings.video_list_empty_error))
                 }
-                val bestVideo = HosterLoader.getBestVideo(download.source, hosters)
+                val preferredQuality = preferences.defaultAnimeDownloadQuality().get()
+                val selection = HosterLoader.getVideoForQuality(download.source, hosters, preferredQuality)
                     ?: throw Exception(context.stringResource(AYMR.strings.video_list_empty_error))
-                download.video = bestVideo
+                download.video = selection.chosen
+                if (selection.usedFallback && preferredQuality > 0) {
+                    _qualityFallbackEvent.tryEmit(
+                        AnimeQualityFallback(
+                            animeTitle = download.anime.title,
+                            episodeName = download.episode.name,
+                            requestedResolution = preferredQuality,
+                            actualResolution = selection.resolvedResolution,
+                        ),
+                    )
+                }
             }
 
             withIOContext {
@@ -665,6 +700,7 @@ class AnimeDownloader(
         }
 
         var duration = 0L
+        var lastReportedSize = 0L
 
         val logCallback = LogCallback { log ->
             if (log.level <= Level.AV_LOG_WARNING) {
@@ -679,6 +715,14 @@ class AnimeDownloader(
 
             if (duration != 0L && outTime > 0) {
                 download.progress = (100 * outTime / duration).toInt()
+            }
+            val currentSize = s.size
+            if (currentSize > lastReportedSize) {
+                val delta = currentSize - lastReportedSize
+                lastReportedSize = currentSize
+                val now = System.currentTimeMillis()
+                speedTracker.recordBytes(delta, now)
+                _downloadSpeedBytesPerSec.value = speedTracker.bytesPerSecond(now)
             }
         }
 

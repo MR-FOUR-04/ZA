@@ -11,6 +11,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.withContext
+import tachiyomi.domain.download.AnimeQualitySelector
 import kotlin.coroutines.cancellation.CancellationException
 
 class HosterLoader {
@@ -146,6 +147,71 @@ class HosterLoader {
                 }
             } catch (e: EarlyReturnException) {
                 e.video
+            }
+        }
+
+        suspend fun loadAvailableQualities(
+            source: AnimeSource,
+            hosterList: List<Hoster>,
+        ): List<AnimeQualitySelector.QualityOption> {
+            val videos = withContext(Dispatchers.IO) {
+                hosterList.map { hoster ->
+                    async {
+                        val state = EpisodeLoader.loadHosterVideos(source, hoster)
+                        if (state is HosterState.Ready) state.videoList else emptyList()
+                    }
+                }.awaitAll().flatten()
+            }
+            return AnimeQualitySelector.extractOptions(
+                candidates = videos,
+                resolutionOf = { it.resolution },
+                titleOf = { it.videoTitle },
+                bitrateOf = { it.bitrate },
+            )
+        }
+
+        suspend fun getVideoForQuality(
+            source: AnimeSource,
+            hosterList: List<Hoster>,
+            preferredResolution: Int,
+        ): AnimeQualitySelector.SelectionResult<Video>? {
+            if (preferredResolution == AnimeQualitySelector.QUALITY_AUTO) {
+                val best = getBestVideo(source, hosterList) ?: return null
+                return AnimeQualitySelector.SelectionResult(
+                    chosen = best,
+                    resolvedResolution = AnimeQualitySelector.parseResolution(best.resolution, best.videoTitle),
+                    usedFallback = false,
+                )
+            }
+
+            return withContext(Dispatchers.IO) {
+                val allVideos = hosterList.map { hoster ->
+                    async {
+                        val state = EpisodeLoader.loadHosterVideos(source, hoster)
+                        if (state is HosterState.Ready) state.videoList else emptyList()
+                    }
+                }.awaitAll().flatten().toMutableList()
+
+                while (allVideos.isNotEmpty()) {
+                    val picked = AnimeQualitySelector.selectCandidate(
+                        candidates = allVideos,
+                        preferredResolution = preferredResolution,
+                        resolutionOf = { it.resolution },
+                        titleOf = { it.videoTitle },
+                        isPreferred = { it.preferred },
+                    ) ?: break
+                    allVideos.remove(picked.chosen)
+
+                    val resolved = getResolvedVideo(source, picked.chosen)
+                    if (resolved?.videoUrl?.isNotEmpty() == true) {
+                        return@withContext AnimeQualitySelector.SelectionResult(
+                            chosen = resolved,
+                            resolvedResolution = picked.resolvedResolution,
+                            usedFallback = picked.usedFallback,
+                        )
+                    }
+                }
+                null
             }
         }
 

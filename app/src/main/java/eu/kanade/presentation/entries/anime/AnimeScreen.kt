@@ -55,6 +55,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -89,6 +90,7 @@ import eu.kanade.presentation.entries.components.EntryBottomActionMenu
 import eu.kanade.presentation.entries.components.EntryToolbar
 import eu.kanade.presentation.entries.components.ItemHeader
 import eu.kanade.presentation.entries.components.MissingItemCountListItem
+import eu.kanade.presentation.entries.components.VerseAnimeDownloadSheetHost
 import eu.kanade.presentation.entries.components.entrySortLabel
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseSpacing
@@ -246,6 +248,16 @@ fun AnimeScreen(
     val onSettingsClicked: (() -> Unit)? = {
         navigator.push(AnimeSourcePreferencesScreen(state.source.id))
     }.takeIf { state.source is ConfigurableAnimeSource }
+    var showDownloadSheet by rememberSaveable { mutableStateOf(false) }
+    val onOpenDownloadSheet: (() -> Unit)? = if (
+        onDownloadEpisode != null &&
+        state.anime.fetchType == FetchType.Episodes &&
+        state.episodes.isNotEmpty()
+    ) {
+        { showDownloadSheet = true }
+    } else {
+        null
+    }
 
     if (!isTabletUi) {
         AnimeScreenSmallImpl(
@@ -301,6 +313,7 @@ fun AnimeScreen(
             onRelatedAnimeClicked = onRelatedAnimeClicked,
             onRelatedAnimeLongClicked = onRelatedAnimeLongClicked,
             relatedAnimeDisplayMode = relatedAnimeDisplayMode,
+            onOpenDownloadSheet = onOpenDownloadSheet,
         )
     } else {
         AnimeScreenLargeImpl(
@@ -356,6 +369,15 @@ fun AnimeScreen(
             onRelatedAnimeClicked = onRelatedAnimeClicked,
             onRelatedAnimeLongClicked = onRelatedAnimeLongClicked,
             relatedAnimeDisplayMode = relatedAnimeDisplayMode,
+            onOpenDownloadSheet = onOpenDownloadSheet,
+        )
+    }
+
+    if (showDownloadSheet && onDownloadEpisode != null) {
+        VerseAnimeDownloadSheetHost(
+            state = state,
+            onDownloadEpisode = onDownloadEpisode,
+            onDismissRequest = { showDownloadSheet = false },
         )
     }
 }
@@ -375,6 +397,7 @@ private fun AnimeWorkHeader(
     onRefresh: (() -> Unit)?,
     appBarPadding: Dp,
     modifier: Modifier = Modifier,
+    onOpenDownloadSheet: (() -> Unit)? = null,
 ) {
     val anime = state.anime
     val metadata = state.metadata
@@ -476,6 +499,7 @@ private fun AnimeWorkHeader(
         // DESIGN.md §5 order: primary action first, then genres, then the
         // short synopsis. Sections carry their own 24dp top gap.
         Spacer(modifier = Modifier.height(VerseSpacing.screen))
+        val downloadedEpisodes = remember(state.episodes) { state.episodes.count { it.isDownloaded } }
         WorkPrimaryActions(
             primaryLabel = primaryLabel,
             primaryIcon = primaryIcon,
@@ -483,6 +507,8 @@ private fun AnimeWorkHeader(
             inLibrary = anime.favorite,
             onToggleLibrary = onAddToLibraryClicked,
             moreItems = moreItems,
+            onDownloadClick = onOpenDownloadSheet,
+            downloadedCount = downloadedEpisodes,
         )
         if (genres.isNotEmpty()) {
             Spacer(modifier = Modifier.height(VerseSpacing.screen))
@@ -878,6 +904,7 @@ private fun AnimeScreenSmallImpl(
     onRelatedAnimeClicked: (Anime) -> Unit,
     onRelatedAnimeLongClicked: (Anime) -> Unit,
     relatedAnimeDisplayMode: LibraryDisplayMode,
+    onOpenDownloadSheet: (() -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     val offsetGridPaddingPx = with(density) { GRID_PADDING.roundToPx() }
@@ -1080,6 +1107,7 @@ private fun AnimeScreenSmallImpl(
                             },
                             appBarPadding = topPadding,
                             modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                            onOpenDownloadSheet = onOpenDownloadSheet,
                         )
                     }
 
@@ -1415,6 +1443,7 @@ fun AnimeScreenLargeImpl(
     onRelatedAnimeClicked: (Anime) -> Unit,
     onRelatedAnimeLongClicked: (Anime) -> Unit,
     relatedAnimeDisplayMode: LibraryDisplayMode,
+    onOpenDownloadSheet: (() -> Unit)? = null,
 ) {
     val layoutDirection = LocalLayoutDirection.current
     val density = LocalDensity.current
@@ -1561,6 +1590,7 @@ fun AnimeScreenLargeImpl(
                                     }
                                 },
                                 appBarPadding = contentPadding.calculateTopPadding(),
+                                onOpenDownloadSheet = onOpenDownloadSheet,
                             )
                             // Same section order as the phone layout:
                             // franchise, related on source, characters,
