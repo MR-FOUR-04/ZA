@@ -1164,4 +1164,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">თქვენი საცავის საქაღალდე მიუწვდომელია, ამიტომ ეს სარეზერვო ასლი აპლიკაციის საქაღალდეში შეინახა.</string>
     <string name="verse_storage_fallback_in_use">საცავის საქაღალდე მიუწვდომელია — ჯერჯერობით აპლიკაციის საქაღალდე გამოიყენება</string>
+    <string name="crash_screen_description">%s-ში მოულოდნელი შეცდომა მოხდა. შეგიძლიათ შეინახოთ შეცდომის ჟურნალი და გაგზავნოთ contact@asgardverse.com-ზე.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">შედით Google-ით, რომ სთხოვოთ Verse AI-ს ანიმეს, მანგასა და მანჰვას რეკომენდაციები ან ისაუბროთ ნებისმიერ თემაზე.</string>
+    <string name="verse_ai_ready_body">თქვენი AI ასისტენტი შესულია და მზადაა. წყაროებთან დაკავშირებული სრული ჩატი მომდევნო განახლებაში გამოჩნდება.</string>
+    <string name="verse_about_support">მხარდაჭერა</string>
+    <string name="verse_about_partnerships">პარტნიორობა</string>
 </resources>

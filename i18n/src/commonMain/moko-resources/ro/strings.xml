@@ -625,7 +625,7 @@
     <string name="pref_reset_user_agent_string">Restabilirea șirului implicit de agent al utilizatorului</string>
     <string name="updates_last_update_info_just_now">Chiar acum</string>
     <string name="pref_verbose_logging">Consemnare verbală</string>
-    <string name="crash_screen_description">%s a întâmpinat o eroare neașteptată. Vă sugerăm să faceți o captură de ecran a acestui mesaj, să descărcați registrele de erori și apoi să le partajați prin intermediul canalului nostru de asistență pe Discord.</string>
+    <string name="crash_screen_description">%s a întâmpinat o eroare neașteptată. Poți salva jurnalele de eroare și le poți trimite la contact@asgardverse.com.</string>
     <string name="appwidget_unavailable_locked">Widgetul nu este disponibil atunci când este activată blocarea aplicației</string>
     <string name="pref_appearance_summary">Tema, formatul datei și al orei</string>
     <string name="pref_library_summary">Categorii, actualizări globale</string>
@@ -1576,4 +1576,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Folderul de stocare nu este disponibil, așa că această copie de rezervă a fost salvată în folderul aplicației.</string>
     <string name="verse_storage_fallback_in_use">Folderul de stocare nu este disponibil — deocamdată se folosește folderul aplicației</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Conectează-te cu Google pentru a cere Verse AI recomandări de anime, manga și manhwa sau pentru a discuta despre orice subiect.</string>
+    <string name="verse_ai_ready_body">Asistentul tău AI este conectat și pregătit. Chatul complet conectat la surse va sosi în următoarea actualizare.</string>
+    <string name="verse_about_support">Suport</string>
+    <string name="verse_about_partnerships">Parteneriate</string>
 </resources>

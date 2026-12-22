@@ -628,7 +628,7 @@
     <string name="pref_browse_summary">Sumber, ekstensi, pencarian global</string>
     <string name="pref_reader_summary">Mode membaca, tampilan, navigasi</string>
     <string name="pref_tracking_summary">Sinkronisasi progres searah, sinkronisasi yang ditingkatkan</string>
-    <string name="crash_screen_description">%s mengalami kesalahan tak terduga. Kami menyarankan Anda membagi log kerusakan di saluran dukungan kami di Discord.</string>
+    <string name="crash_screen_description">%s mengalami kesalahan tak terduga. Anda dapat menyimpan log crash dan mengirimkannya ke contact@asgardverse.com.</string>
     <string name="pref_downloads_summary">Unduh otomatis, unduh terlebih dahulu</string>
     <string name="pref_security_summary">Kunci aplikasi, amankan layar</string>
     <string name="pref_appearance_summary">Tema, format tanggal &amp; waktu</string>
@@ -1587,4 +1587,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Folder penyimpanan Anda tidak tersedia, jadi cadangan ini disimpan di folder aplikasi.</string>
     <string name="verse_storage_fallback_in_use">Folder penyimpanan tidak tersedia — untuk sementara menggunakan folder aplikasi</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Masuk dengan Google untuk meminta rekomendasi anime, manga, dan manhwa dari Verse AI atau mengobrol tentang topik apa pun.</string>
+    <string name="verse_ai_ready_body">Asisten AI Anda sudah masuk dan siap. Obrolan penuh yang terhubung dengan sumber hadir di pembaruan berikutnya.</string>
+    <string name="verse_about_support">Dukungan</string>
+    <string name="verse_about_partnerships">Kemitraan</string>
 </resources>

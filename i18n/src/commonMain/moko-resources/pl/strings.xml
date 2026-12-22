@@ -631,7 +631,7 @@
     <string name="label_local">Lokalne</string>
     <string name="label_downloaded">Pobrane</string>
     <string name="pref_invalidate_download_cache_summary">Wymuś ponowne sprawdzenie pobranych rozdziałów przez aplikację</string>
-    <string name="crash_screen_description">%s napotkał nieoczekiwany błąd. Sugerujemy podzielenie się logami crasha, a następnie udostępnienie ich na naszym kanale wsparcia na Discordzie.</string>
+    <string name="crash_screen_description">W aplikacji %s wystąpił nieoczekiwany błąd. Możesz zapisać logi awarii i wysłać je na adres contact@asgardverse.com.</string>
     <string name="pref_reader_summary">Tryb czytania, wyświetl, nawigacja</string>
     <string name="invalid_location">Nieprawidłowa lokalizacja: %s</string>
     <string name="action_display_show_continue_reading_button">Przycisk wznów czytanie</string>
@@ -1578,4 +1578,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Twój folder pamięci jest niedostępny, więc ta kopia zapasowa została zapisana w folderze aplikacji.</string>
     <string name="verse_storage_fallback_in_use">Folder pamięci niedostępny — na razie używany jest folder aplikacji</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Zaloguj się przez Google, aby poprosić Verse AI o rekomendacje anime, mangi i manhwy lub porozmawiać na dowolny temat.</string>
+    <string name="verse_ai_ready_body">Twój asystent AI jest zalogowany i gotowy. Pełny czat powiązany ze źródłami pojawi się w kolejnej aktualizacji.</string>
+    <string name="verse_about_support">Wsparcie</string>
+    <string name="verse_about_partnerships">Współpraca</string>
 </resources>

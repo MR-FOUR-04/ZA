@@ -1401,4 +1401,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Váš priečinok úložiska nie je dostupný, takže táto záloha bola uložená do priečinka aplikácie.</string>
     <string name="verse_storage_fallback_in_use">Priečinok úložiska nie je dostupný — zatiaľ sa používa priečinok aplikácie</string>
+    <string name="crash_screen_description">V aplikácii %s sa vyskytla neočakávaná chyba. Môžete uložiť záznamy o páde a poslať ich na contact@asgardverse.com.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Prihláste sa cez Google a požiadajte Verse AI o odporúčania anime, mangy a manhwy alebo sa porozprávajte na akúkoľvek tému.</string>
+    <string name="verse_ai_ready_body">Váš AI asistent je prihlásený a pripravený. Plný chat prepojený so zdrojmi príde v ďalšej aktualizácii.</string>
+    <string name="verse_about_support">Podpora</string>
+    <string name="verse_about_partnerships">Partnerstvá</string>
 </resources>

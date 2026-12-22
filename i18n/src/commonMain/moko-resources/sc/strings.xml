@@ -623,7 +623,7 @@
     <string name="missing_storage_permission">Permissu de archiviatzione non cuntzessu</string>
     <string name="skipped_reason_not_always_update">Brincadu ca sa sèrie non tenet bisòngiu de agiornamentos</string>
     <string name="action_search_hint">Chirca…</string>
-    <string name="crash_screen_description">%s at tentu un\'errore non prevìdidu. Ti cussigiamus de cumpartzire sos registros de sas serraduras anòmalas in su canale de suportu nostru de Discord.</string>
+    <string name="crash_screen_description">%s at agatadu un\'errore isetadu. Podes sarvare sos registros e los imbiare a contact@asgardverse.com.</string>
     <string name="crash_screen_restart_application">Torra a allùghere s\'aplicatzione</string>
     <string name="pref_appearance_summary">Tema, data e formadu de s\'ora</string>
     <string name="pref_library_summary">Categorias, agiornamentos globales, iscurrimentu de capìtulos</string>
@@ -1578,4 +1578,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Sa cartella de archiviazione tua no est disponìbile, duncas custa còpia de seguresa est istada sarvada in sa cartella de s\'aplicatzione.</string>
     <string name="verse_storage_fallback_in_use">Cartella de archiviazione no disponìbile — pro como s\'impreat sa cartella de s\'aplicatzione</string>
+    <string name="verse_nav_ai">IA</string>
+    <string name="verse_ai_title">Verse IA</string>
+    <string name="verse_ai_sign_in_body">Intra cun Google pro pedire a Verse IA cussìgios subra anime, manga e manhwa o pro chistionare de cale si siat tema.</string>
+    <string name="verse_ai_ready_body">S\'assistente tuo de IA est intradu e prontu. Sa chat cumpreta ligada a sas fontes at a arribbare in su pròssimu agiornamentu.</string>
+    <string name="verse_about_support">Suportu</string>
+    <string name="verse_about_partnerships">Collaboratziones</string>
 </resources>

@@ -626,7 +626,7 @@
     <string name="skipped_reason_not_always_update">Saltato perché la serie non richiede aggiornamenti</string>
     <string name="action_search_hint">Ricerca…</string>
     <string name="pref_appearance_summary">Tema, formato data e ora</string>
-    <string name="crash_screen_description">%s ha riscontrato un errore imprevisto. Ti suggeriamo di condividere il registro degli arresti anomali nel nostro canale di supporto su Discord.</string>
+    <string name="crash_screen_description">%s ha riscontrato un errore imprevisto. Puoi salvare i log dell\'errore e inviarli a contact@asgardverse.com.</string>
     <string name="pref_library_summary">Categorie, aggiornamenti globali, azioni di scorrimento capitoli</string>
     <string name="pref_downloads_summary">Download automatico, download anticipato</string>
     <string name="pref_browse_summary">Fonti, estensioni, ricerca globale</string>
@@ -1578,4 +1578,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">La tua cartella di archiviazione non è disponibile, quindi questo backup è stato salvato nella cartella dell\'app.</string>
     <string name="verse_storage_fallback_in_use">Cartella di archiviazione non disponibile — per ora viene usata la cartella dell\'app</string>
+    <string name="verse_nav_ai">IA</string>
+    <string name="verse_ai_title">Verse IA</string>
+    <string name="verse_ai_sign_in_body">Accedi con Google per chiedere a Verse IA consigli su anime, manga e manhwa o parlare di qualsiasi argomento.</string>
+    <string name="verse_ai_ready_body">Il tuo assistente IA è connesso e pronto. La chat completa collegata alle fonti arriverà nel prossimo aggiornamento.</string>
+    <string name="verse_about_support">Supporto</string>
+    <string name="verse_about_partnerships">Partnership</string>
 </resources>

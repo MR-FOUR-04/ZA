@@ -669,7 +669,7 @@
     <string name="pref_debug_info">Debug információ</string>
     <string name="popular">Felkapott</string>
     <string name="update_already_running">A frissités már folyamatban van</string>
-    <string name="crash_screen_description">%s hibába ütközött. A hiba üzenetet kérünk oszd meg velünk a Discord szerverünkön.</string>
+    <string name="crash_screen_description">A(z) %s váratlan hibába ütközött. Mentsd el az összeomlási naplót, és küldd el a contact@asgardverse.com címre.</string>
     <string name="track_remove_date_conf_title">Dátum eltávolítása?</string>
     <string name="crash_screen_restart_application">Applikáció újrainditása</string>
     <string name="label_titles_in_global_update">Globális frissítésben</string>
@@ -1548,4 +1548,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">A tárhelymappád nem érhető el, ezért ez a biztonsági mentés az alkalmazás mappájába került.</string>
     <string name="verse_storage_fallback_in_use">A tárhelymappa nem érhető el — egyelőre az alkalmazás mappája van használatban</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Jelentkezz be Google-lal, hogy anime-, manga- és manhwa-ajánlásokat kérj a Verse AI-tól, vagy bármiről beszélgess.</string>
+    <string name="verse_ai_ready_body">Az AI asszisztensed be van jelentkezve és készen áll. A forrásokra épülő teljes csevegés a következő frissítésben érkezik.</string>
+    <string name="verse_about_support">Támogatás</string>
+    <string name="verse_about_partnerships">Partnerség</string>
 </resources>

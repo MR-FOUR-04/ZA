@@ -636,7 +636,7 @@
     <string name="crash_screen_title">Aduhai!</string>
     <string name="crash_screen_restart_application">Mulakan semula aplikasi</string>
     <string name="pref_browse_summary">Sumber, sambungan, carian keseluruhan</string>
-    <string name="crash_screen_description">%s mengalami ralat tidak dijangka. Kami mencadangkan anda untuk kongsi log kerosakan pada Discord kami di saluran bantuan.</string>
+    <string name="crash_screen_description">%s mengalami ralat yang tidak dijangka. Anda boleh menyimpan log ranap dan menghantarnya ke contact@asgardverse.com.</string>
     <string name="unknown_title">Tajuk tidak diketahui</string>
     <string name="invalid_location">Lokasi tidak sah: %s</string>
     <string name="error_user_agent_string_invalid">Rentetan ejen pengguna tidak sah</string>
@@ -1528,4 +1528,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Folder storan anda tidak tersedia, jadi sandaran ini disimpan dalam folder aplikasi.</string>
     <string name="verse_storage_fallback_in_use">Folder storan tidak tersedia — menggunakan folder aplikasi buat masa ini</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Log masuk dengan Google untuk meminta cadangan anime, manga, dan manhwa daripada Verse AI atau berbual tentang sebarang topik.</string>
+    <string name="verse_ai_ready_body">Pembantu AI anda telah log masuk dan sedia. Sembang penuh yang disambungkan kepada sumber akan tiba dalam kemas kini seterusnya.</string>
+    <string name="verse_about_support">Sokongan</string>
+    <string name="verse_about_partnerships">Perkongsian</string>
 </resources>

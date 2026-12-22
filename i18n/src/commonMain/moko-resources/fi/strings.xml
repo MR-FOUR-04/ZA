@@ -621,7 +621,7 @@
     <string name="action_apply">Käytä</string>
     <string name="action_ok">OK</string>
     <string name="action_revert_to_default">Palauta oletus</string>
-    <string name="crash_screen_description">%s kohtasi odottamattoman virheen. Ehdotamme että jaat kaatumisen lokitiedot tukikanavallemme Discordissa.</string>
+    <string name="crash_screen_description">%s kohtasi odottamattoman virheen. Voit tallentaa kaatumislokit ja lähettää ne osoitteeseen contact@asgardverse.com.</string>
     <string name="delete_downloaded">Poista ladatut</string>
     <string name="create_backup_file_error">Varmuuskopiotiedoston luonti epäonnistui</string>
     <string name="confirm_add_duplicate_manga">Kirjastossasi on jo samanniminen merkintä.
@@ -1410,4 +1410,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Tallennuskansiosi ei ole käytettävissä, joten tämä varmuuskopio tallennettiin sovelluksen kansioon.</string>
     <string name="verse_storage_fallback_in_use">Tallennuskansio ei ole käytettävissä — käytetään toistaiseksi sovelluksen kansiota</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Kirjaudu sisään Googlella pyytääksesi Verse AI:lta anime-, manga- ja manhwa-suosituksia tai jutellaksesi mistä tahansa aiheesta.</string>
+    <string name="verse_ai_ready_body">Tekoälyavustajasi on kirjautunut sisään ja valmis. Täysi lähdepohjainen chat tulee seuraavassa päivityksessä.</string>
+    <string name="verse_about_support">Tuki</string>
+    <string name="verse_about_partnerships">Yhteistyö</string>
 </resources>

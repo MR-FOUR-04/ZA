@@ -659,7 +659,7 @@
     <string name="track_remove_start_date_conf_text">Dit gaat je eerder geselcteerde startdatum %s verwijderen</string>
     <string name="delete_downloaded">Download verwijderen</string>
     <string name="skipped_reason_not_always_update">Overgeslagen omdat deze serie geen updates vereist</string>
-    <string name="crash_screen_description">%s is een onverwachte fout tegengekomen. We raden u aan de crashlogboeken te delen in ons ondersteuningskanaal op Discord.</string>
+    <string name="crash_screen_description">Er is een onverwachte fout opgetreden in %s. Je kunt de crashlogs opslaan en sturen naar contact@asgardverse.com.</string>
     <string name="pref_debug_info">Foutopsporingsinformatie</string>
     <string name="label_completed_titles">Voltooide titels</string>
     <string name="pref_update_only_in_release_period">Buiten verwachte vrijgave periode</string>
@@ -1553,4 +1553,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Je opslagmap is niet beschikbaar, dus deze back-up is opgeslagen in de app-map.</string>
     <string name="verse_storage_fallback_in_use">Opslagmap niet beschikbaar — voorlopig wordt de app-map gebruikt</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Log in met Google om Verse AI om anime-, manga- en manhwa-aanbevelingen te vragen of over elk onderwerp te chatten.</string>
+    <string name="verse_ai_ready_body">Je AI-assistent is ingelogd en klaar. Volledige brongekoppelde chat volgt in de volgende update.</string>
+    <string name="verse_about_support">Ondersteuning</string>
+    <string name="verse_about_partnerships">Samenwerkingen</string>
 </resources>

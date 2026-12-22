@@ -1048,4 +1048,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Folder panyimpenan sampeyan ora kasedhiya, mula serepan iki disimpen ing folder aplikasi.</string>
     <string name="verse_storage_fallback_in_use">Folder panyimpenan ora kasedhiya — sauntara nganggo folder aplikasi</string>
+    <string name="crash_screen_description">%s ngalami kesalahan sing ora dikarepake. Sampeyan bisa nyimpen log crash lan ngirim menyang contact@asgardverse.com.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Mlebu nganggo Google kanggo njaluk rekomendasi anime, manga, lan manhwa saka Verse AI utawa ngobrol babagan topik apa wae.</string>
+    <string name="verse_ai_ready_body">Asisten AI sampeyan wis mlebu lan siap. Obrolan lengkap sing nyambung karo sumber bakal teka ing update sabanjure.</string>
+    <string name="verse_about_support">Dhukungan</string>
+    <string name="verse_about_partnerships">Kemitraan</string>
 </resources>

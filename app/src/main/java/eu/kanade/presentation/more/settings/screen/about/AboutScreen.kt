@@ -20,8 +20,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.BusinessCenter
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.SystemUpdate
@@ -46,6 +48,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -56,7 +59,7 @@ import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseSpacing
-import eu.kanade.presentation.theme.verseGoldTextColor
+import eu.kanade.presentation.theme.verseAccentTextColor
 import eu.kanade.presentation.util.LocalBackPress
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.BuildConfig
@@ -87,6 +90,8 @@ import tachiyomi.i18n.pref_category_about
 import tachiyomi.i18n.unknown_error
 import tachiyomi.i18n.update_check_eol
 import tachiyomi.i18n.update_check_no_new_updates
+import tachiyomi.i18n.verse_about_partnerships
+import tachiyomi.i18n.verse_about_support
 import tachiyomi.i18n.verse_copied
 import tachiyomi.i18n.verse_profile_about_anilist_credit
 import tachiyomi.i18n.verse_profile_copy_debug
@@ -142,7 +147,7 @@ object AboutScreen : Screen() {
                 },
                 confirmButton = {
                     TextButton(
-                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseAccentTextColor()),
                         onClick = { verifyFailed = false },
                     ) {
                         Text(text = stringResource(MR.strings.action_ok))
@@ -253,7 +258,7 @@ object AboutScreen : Screen() {
                                     trailing = {
                                         AnimatedVisibility(visible = isCheckingUpdates) {
                                             CircularProgressIndicator(
-                                                color = verseGoldTextColor(),
+                                                color = verseAccentTextColor(),
                                                 modifier = Modifier.size(24.dp),
                                                 strokeWidth = 3.dp,
                                             )
@@ -297,6 +302,18 @@ object AboutScreen : Screen() {
                                 onClick = { uriHandler.openUri("https://asgardverse.com") },
                             )
                             AboutRow(
+                                icon = Icons.Outlined.Email,
+                                label = stringResource(MR.strings.verse_about_support),
+                                value = SUPPORT_EMAIL,
+                                onClick = { openEmail(context, uriHandler, SUPPORT_EMAIL) },
+                            )
+                            AboutRow(
+                                icon = Icons.Outlined.BusinessCenter,
+                                label = stringResource(MR.strings.verse_about_partnerships),
+                                value = BUSINESS_EMAIL,
+                                onClick = { openEmail(context, uriHandler, BUSINESS_EMAIL) },
+                            )
+                            AboutRow(
                                 icon = CustomIcons.Github,
                                 label = stringResource(MR.strings.verse_profile_github),
                                 value = "github.com/MR-FOUR-04/ZA",
@@ -318,6 +335,23 @@ object AboutScreen : Screen() {
             }
         }
     }
+
+    private fun openEmail(
+        context: Context,
+        uriHandler: UriHandler,
+        email: String,
+    ) {
+        val opened = runCatching {
+            uriHandler.openUri("mailto:$email")
+        }.isSuccess
+        if (!opened) {
+            context.copyToClipboard(email, email)
+            context.toast(MR.strings.verse_copied)
+        }
+    }
+
+    private const val SUPPORT_EMAIL = "contact@asgardverse.com"
+    private const val BUSINESS_EMAIL = "business@asgardverse.com"
 
     @Composable
     private fun AboutRow(

@@ -638,7 +638,7 @@
     <string name="unknown_title">Nepoznat naslov</string>
     <string name="updates_last_update_info">Zadnje aktualiziranje biblioteke: %s</string>
     <string name="are_you_sure">Sigurno?</string>
-    <string name="crash_screen_description">Neočekivana greška u aplikaciji %s. Predlažemo da podijeliš zapis o prekidu rada aplikacije u našem kanalu za podršku na Discordu.</string>
+    <string name="crash_screen_description">%s je naišao na neočekivanu pogrešku. Možete spremiti zapise rušenja i poslati ih na contact@asgardverse.com.</string>
     <string name="label_overview_section">Pregled</string>
     <string name="label_completed_titles">Dovršene stavke</string>
     <string name="label_read_duration">Trajanje čitanja</string>
@@ -1574,4 +1574,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Vaša mapa za pohranu nije dostupna, pa je ova sigurnosna kopija spremljena u mapu aplikacije.</string>
     <string name="verse_storage_fallback_in_use">Mapa za pohranu nije dostupna — zasad se koristi mapa aplikacije</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Prijavite se putem Googlea kako biste od Verse AI zatražili preporuke za anime, mangu i manhwu ili razgovarali o bilo kojoj temi.</string>
+    <string name="verse_ai_ready_body">Vaš AI pomoćnik je prijavljen i spreman. Puni razgovor povezan s izvorima stiže u sljedećem ažuriranju.</string>
+    <string name="verse_about_support">Podrška</string>
+    <string name="verse_about_partnerships">Partnerstva</string>
 </resources>

@@ -5,27 +5,28 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Verse identity theme, codified in DESIGN.md: content-first darkness.
+ * Verse identity theme: content-first darkness with Brick Red accents.
  * Deep navy surfaces (Abyss -> Navy -> Raised) where covers supply the
- * color; gold marks only what the user can act on.
+ * color; brick red marks only what the user can act on.
  *
  * Dark tokens: Abyss #0A0F1E, Navy #111A30, Raised #1A2440,
- * Line #26325A, Gold #E8B84B, Gold Deep #C99A2E, On Gold #0A0F1E,
+ * Line #26325A, Brick Red #C94635, Brick Red Deep #A83526,
+ * On Brick Red #FFFFFF, Brick Red Text #F06E5B,
  * White #FFFFFF, Mist #A9B4D0, Faint #6E7CA3,
  * Error #F3727F, Info #6FB3FF.
  */
 internal object VerseColorScheme : BaseColorScheme() {
 
     override val darkScheme = darkColorScheme(
-        primary = Color(0xFFE8B84B), // Verse Gold: CTA fill, active state, rating
-        onPrimary = Color(0xFF0A0F1E), // On Gold
-        primaryContainer = Color(0xFFC99A2E), // Gold Deep (pressed)
-        onPrimaryContainer = Color(0xFF0A0F1E),
-        inversePrimary = Color(0xFFC99A2E),
-        secondary = Color(0xFFE8B84B), // Unread badge
-        onSecondary = Color(0xFF0A0F1E), // Unread badge text
-        secondaryContainer = Color(0xFFE8B84B), // Selected chip fill
-        onSecondaryContainer = Color(0xFF0A0F1E), // Selected chip text
+        primary = Color(0xFFC94635), // Verse Brick Red: CTA fill, badges, active chips (4.76:1 with white)
+        onPrimary = Color(0xFFFFFFFF), // White on Brick Red
+        primaryContainer = Color(0xFFA83526), // Brick Red Deep (pressed, 6.56:1 with white)
+        onPrimaryContainer = Color(0xFFFFFFFF),
+        inversePrimary = Color(0xFFA83526), // 6.56:1 on inverseSurface (#FFFFFF)
+        secondary = Color(0xFFC94635), // Unread badge
+        onSecondary = Color(0xFFFFFFFF), // Unread badge text
+        secondaryContainer = Color(0xFFC94635), // Selected chip fill
+        onSecondaryContainer = Color(0xFFFFFFFF), // Selected chip text
         tertiary = Color(0xFF6FB3FF), // Downloaded badge (Info)
         onTertiary = Color(0xFF0A0F1E), // Downloaded badge text
         tertiaryContainer = Color(0xFF1A2440), // Raised
@@ -53,15 +54,15 @@ internal object VerseColorScheme : BaseColorScheme() {
     )
 
     override val lightScheme = lightColorScheme(
-        primary = Color(0xFFE8B84B), // Gold unchanged (fill + on-gold text)
-        onPrimary = Color(0xFF0A0F1E),
-        primaryContainer = Color(0xFFC99A2E), // Gold Deep
-        onPrimaryContainer = Color(0xFF0A0F1E),
-        inversePrimary = Color(0xFFC99A2E),
-        secondary = Color(0xFFE8B84B), // Unread badge
-        onSecondary = Color(0xFF0A0F1E),
-        secondaryContainer = Color(0xFFE8B84B), // Selected chip fill
-        onSecondaryContainer = Color(0xFF0A0F1E),
+        primary = Color(0xFFC94635), // Verse Brick Red fill (4.76:1 with white)
+        onPrimary = Color(0xFFFFFFFF),
+        primaryContainer = Color(0xFFA83526), // Brick Red Deep (6.56:1 with white)
+        onPrimaryContainer = Color(0xFFFFFFFF),
+        inversePrimary = Color(0xFFF06E5B), // 6.06:1 on inverseSurface (#10162A)
+        secondary = Color(0xFFC94635), // Unread badge
+        onSecondary = Color(0xFFFFFFFF),
+        secondaryContainer = Color(0xFFC94635), // Selected chip fill
+        onSecondaryContainer = Color(0xFFFFFFFF),
         tertiary = Color(0xFF6FB3FF), // Downloaded badge (Info)
         onTertiary = Color(0xFF0A0F1E),
         tertiaryContainer = Color(0xFFEEF1F8), // Raised

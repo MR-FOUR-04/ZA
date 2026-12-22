@@ -655,7 +655,7 @@
     <string name="last_used_source">שומש לאחרונה</string>
     <string name="myanimelist_relogin">בבקשה התחבר ל-MAL שוב</string>
     <string name="label_completed_titles">פריטים שהושלמו</string>
-    <string name="crash_screen_description">%s נתקל בשגיאה בלתי צפויה. אנו ממליצים שתשתף את דוחות השגיאה שלך בערוץ התמיכה שלנו בדיסקורד.</string>
+    <string name="crash_screen_description">%s נתקלה בשגיאה בלתי צפויה. ניתן לשמור את יומני הקריסה ולשלוח אותם לכתובת contact@asgardverse.com.</string>
     <string name="label_read_chapters">נקראו</string>
     <string name="label_titles_section">פריטים</string>
     <string name="seconds_short">%d שניות</string>
@@ -1463,4 +1463,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">תיקיית האחסון שלך אינה זמינה, לכן גיבוי זה נשמר בתיקיית האפליקציה במקום זאת.</string>
     <string name="verse_storage_fallback_in_use">תיקיית האחסון אינה זמינה — כרגע נעשה שימוש בתיקיית האפליקציה</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">התחברו עם Google כדי לבקש מ-Verse AI המלצות לאנימה, מנגה ומנהוואה או לשוחח על כל נושא.</string>
+    <string name="verse_ai_ready_body">עוזר ה-AI שלכם מחובר ומוכן. צ\'אט מלא המחובר למקורות שלכם יגיע בעדכון הבא.</string>
+    <string name="verse_about_support">תמיכה</string>
+    <string name="verse_about_partnerships">שיתופי פעולה</string>
 </resources>

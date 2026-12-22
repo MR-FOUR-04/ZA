@@ -1404,4 +1404,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">پوشه ذخیره‌سازی شما در دسترس نیست، بنابراین این نسخه پشتیبان در پوشه برنامه ذخیره شد.</string>
     <string name="verse_storage_fallback_in_use">پوشه ذخیره‌سازی در دسترس نیست — فعلاً از پوشه برنامه استفاده می‌شود</string>
+    <string name="crash_screen_description">%s با یک خطای غیرمنتظره روبه‌رو شد. می‌توانید گزارش خطا را ذخیره کرده و به contact@asgardverse.com ارسال کنید.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">هوش مصنوعی Verse</string>
+    <string name="verse_ai_sign_in_body">با Google وارد شوید تا از هوش مصنوعی Verse پیشنهاد انیمه، مانگا و مانهوا بخواهید یا درباره هر موضوعی گفتگو کنید.</string>
+    <string name="verse_ai_ready_body">دستیار هوشمند شما وارد شده و آماده است. گفتگوی کامل متصل به منابع در به‌روزرسانی بعدی اضافه می‌شود.</string>
+    <string name="verse_about_support">پشتیبانی</string>
+    <string name="verse_about_partnerships">همکاری و تجارت</string>
 </resources>

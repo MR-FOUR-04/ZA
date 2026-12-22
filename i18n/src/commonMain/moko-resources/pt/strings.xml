@@ -647,7 +647,7 @@
     <string name="updates_last_update_info_just_now">Agora mesmo</string>
     <string name="crash_screen_restart_application">Reinicie o aplicativo</string>
     <string name="crash_screen_title">Ops!</string>
-    <string name="crash_screen_description">%s encontrou um erro inesperado. Sugerimos que você compartilhe os registros de falha em nosso canal de suporte no Discord.</string>
+    <string name="crash_screen_description">O %s encontrou um erro inesperado. Pode guardar os registos de falha e enviá-los para contact@asgardverse.com.</string>
     <string name="pref_downloads_summary">Descarga automática, descarga a frente</string>
     <string name="pref_tracking_summary">Sincronização de progresso unidirecional, sincronização aprimorada</string>
     <string name="pref_browse_summary">Fontes, extensões, pesquisa global</string>
@@ -1570,4 +1570,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">A sua pasta de armazenamento não está disponível, por isso esta cópia de segurança foi guardada na pasta da aplicação.</string>
     <string name="verse_storage_fallback_in_use">Pasta de armazenamento indisponível — a usar a pasta da aplicação por agora</string>
+    <string name="verse_nav_ai">IA</string>
+    <string name="verse_ai_title">Verse IA</string>
+    <string name="verse_ai_sign_in_body">Inicie sessão com o Google para pedir à Verse IA recomendações de anime, manga e manhwa ou conversar sobre qualquer assunto.</string>
+    <string name="verse_ai_ready_body">O seu assistente de IA tem sessão iniciada e está pronto. O chat completo ligado às suas fontes chega na próxima atualização.</string>
+    <string name="verse_about_support">Suporte</string>
+    <string name="verse_about_partnerships">Parcerias</string>
 </resources>

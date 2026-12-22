@@ -106,6 +106,7 @@ import tachiyomi.core.common.util.lang.launchUI
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.custombuttons.model.CustomButton
+import tachiyomi.domain.resume.VerseSmartResume
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_share
@@ -154,6 +155,10 @@ class PlayerActivity : BaseActivity(), PlayerHost {
     private var restoreAudioFocus: () -> Unit = {}
 
     private var hostRegistered = false
+    @Volatile
+    private var pendingVideoGeneration: Int = Int.MIN_VALUE
+    @Volatile
+    private var loadedEpisodeGeneration: Int = Int.MIN_VALUE
     private var pipRect: Rect? = null
     val isPipSupportedAndEnabled by lazy {
         packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE) &&
@@ -1425,15 +1430,24 @@ class PlayerActivity : BaseActivity(), PlayerHost {
 
         setHttpOptions(video)
 
-        if (viewModel.isLoadingEpisode.value) {
+        val isMidPlaybackStreamSwitch = generation != -1 && loadedEpisodeGeneration == generation
+        pendingVideoGeneration = generation
+
+        if (isMidPlaybackStreamSwitch) {
+            val exactStartSec = player.timePos?.toFloat()
+                ?: viewModel.currentEpisode.value?.let { it.last_second_seen / 1000F }
+            exactStartSec?.let {
+                MPVLib.command(arrayOf("set", "start", "$it"))
+            }
+        } else if (viewModel.isLoadingEpisode.value) {
             viewModel.currentEpisode.value?.let { episode ->
                 val preservePos = playerPreferences.preserveWatchingPosition().get()
-                val resumePosition = position
-                    ?: if (episode.seen && !preservePos) {
-                        0L
-                    } else {
-                        episode.last_second_seen
-                    }
+                val resumePosition = VerseSmartResume.computeAnimeResumePositionMs(
+                    lastSecondSeenMs = episode.last_second_seen,
+                    seen = episode.seen,
+                    preserveWatchingPosition = preservePos,
+                    explicitPositionMs = position,
+                )
                 MPVLib.command(arrayOf("set", "start", "${resumePosition / 1000F}"))
             }
         } else {
@@ -1710,6 +1724,10 @@ class PlayerActivity : BaseActivity(), PlayerHost {
     // at void is.xyz.mpv.MPVLib.event(int) (MPVLib.java:86)
     private fun fileLoaded() {
         if (player.isExiting) return
+        val generation = pendingVideoGeneration
+        if (generation != Int.MIN_VALUE && generation != -1) {
+            loadedEpisodeGeneration = generation
+        }
         setMpvOptions()
         setMpvMediaTitle()
         setupPlayerOrientation()

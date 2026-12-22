@@ -1055,4 +1055,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Din lagermappe er ikke tilgængelig, så denne sikkerhedskopi blev gemt i app-mappen i stedet.</string>
     <string name="verse_storage_fallback_in_use">Lagermappen er ikke tilgængelig — bruger app-mappen indtil videre</string>
+    <string name="crash_screen_description">%s stødte på en uventet fejl. Du kan gemme fejlloggen og sende den til contact@asgardverse.com.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Log ind med Google for at spørge Verse AI om anbefalinger til anime, manga og manhwa eller chatte om ethvert emne.</string>
+    <string name="verse_ai_ready_body">Din AI-assistent er logget ind og klar. Fuld kildebaseret chat kommer i næste opdatering.</string>
+    <string name="verse_about_support">Support</string>
+    <string name="verse_about_partnerships">Partnerskaber</string>
 </resources>

@@ -626,7 +626,7 @@
     <string name="pref_tracking_summary">Sincroniza tu progreso de lectura; unidireccional o mejorada</string>
     <string name="pref_downloads_summary">Descargas automáticas y por adelantado</string>
     <string name="pref_library_summary">Categorías, actualizaciones generales y acciones al deslizar el dedo</string>
-    <string name="crash_screen_description">%s se ha cerrado por un problema inesperado. Te sugerimos que compartas todos tus registros de depuración, enviándolos a nuestro canal de apoyo en Discord, en inglés.</string>
+    <string name="crash_screen_description">%s encontró un error inesperado. Puedes guardar los registros del fallo y enviarlos a contact@asgardverse.com.</string>
     <string name="pref_reader_summary">Modos de lectura, apariencia y navegación</string>
     <string name="pref_appearance_summary">Temas de colores y formatos de fecha</string>
     <string name="pref_advanced_summary">Informes de fallos y ahorro de batería</string>
@@ -1585,4 +1585,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Tu carpeta de almacenamiento no está disponible, así que esta copia de seguridad se guardó en la carpeta de la aplicación.</string>
     <string name="verse_storage_fallback_in_use">Carpeta de almacenamiento no disponible — por ahora se usa la carpeta de la aplicación</string>
+    <string name="verse_nav_ai">IA</string>
+    <string name="verse_ai_title">Verse IA</string>
+    <string name="verse_ai_sign_in_body">Inicia sesión con Google para pedir a Verse IA recomendaciones de anime, manga y manhwa o conversar sobre cualquier tema.</string>
+    <string name="verse_ai_ready_body">Tu asistente de IA ha iniciado sesión y está listo. El chat completo conectado a tus fuentes llegará pronto.</string>
+    <string name="verse_about_support">Soporte</string>
+    <string name="verse_about_partnerships">Colaboraciones</string>
 </resources>

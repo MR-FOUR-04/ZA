@@ -631,7 +631,7 @@
     <string name="pref_advanced_summary">傾印當機記錄、電池效能最佳化</string>
     <string name="crash_screen_restart_application">重新啟動應用程式</string>
     <string name="crash_screen_title">哎呀！</string>
-    <string name="crash_screen_description">「%s」發生了未預期的錯誤，我們建議你將崩潰日誌分享至我們位於 Discord 上的頻道</string>
+    <string name="crash_screen_description">%s 發生了未預期的錯誤。您可以儲存當機記錄並寄送至 contact@asgardverse.com。</string>
     <string name="pref_library_summary">類別、全域更新、目錄滑動動作</string>
     <string name="pref_browse_summary">來源、擴充套件、全域搜尋</string>
     <string name="invalid_location">無效的位置：%s</string>
@@ -1576,4 +1576,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">您的儲存資料夾無法使用，因此此備份已儲存到應用程式資料夾中。</string>
     <string name="verse_storage_fallback_in_use">儲存資料夾無法使用 — 暫時使用應用程式資料夾</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">使用 Google 登入，向 Verse AI 詢問動畫、漫畫與韓漫推薦，或暢聊任何主題。</string>
+    <string name="verse_ai_ready_body">您的 AI 助理已登入並準備就緒。完整支援已安裝來源的對話將在下次更新推出。</string>
+    <string name="verse_about_support">支援</string>
+    <string name="verse_about_partnerships">商務合作</string>
 </resources>

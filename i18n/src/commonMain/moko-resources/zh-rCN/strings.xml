@@ -626,7 +626,7 @@
     <string name="skipped_reason_not_always_update">已跳过，因为作品无需更新</string>
     <string name="action_search_hint">搜索…</string>
     <string name="crash_screen_title">哦豁！</string>
-    <string name="crash_screen_description">%s 发生了意外错误。建议你反馈时提供崩溃日志。</string>
+    <string name="crash_screen_description">%s 遇到了意外错误。您可以保存崩溃日志并发送至 contact@asgardverse.com。</string>
     <string name="crash_screen_restart_application">重启应用</string>
     <string name="pref_appearance_summary">主题 • 日期格式</string>
     <string name="pref_library_summary">分类 • 全局更新 • 目录左右滑动</string>
@@ -1587,4 +1587,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">您的存储文件夹不可用，因此此备份已保存到应用文件夹中。</string>
     <string name="verse_storage_fallback_in_use">存储文件夹不可用 — 暂时使用应用文件夹</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">使用 Google 登录，向 Verse AI 获取动漫、漫画和韩漫推荐，或畅聊任何话题。</string>
+    <string name="verse_ai_ready_body">您的 AI 助手已登录并准备就绪。完整支持已安装源的对话将在下次更新推出。</string>
+    <string name="verse_about_support">支持</string>
+    <string name="verse_about_partnerships">商务合作</string>
 </resources>

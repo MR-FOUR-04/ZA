@@ -619,7 +619,7 @@
     <string name="delete_category">Slett kategori</string>
     <string name="internal_error">InternalError: Sjekk krasjlogger for mer informasjon</string>
     <string name="crash_screen_title">Oops!</string>
-    <string name="crash_screen_description">%s fikk en uventet feil. Vi foreslår at du deler krasjloggene i vår støttekanal på Discord.</string>
+    <string name="crash_screen_description">%s støtte på en uventet feil. Du kan lagre feilloggene og sende dem til contact@asgardverse.com.</string>
     <string name="pref_app_language">Appspråk</string>
     <string name="description_placeholder">Ingen beskrivelse</string>
     <string name="action_search_hint">Søk…</string>
@@ -1531,4 +1531,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Lagringsmappen din er ikke tilgjengelig, så denne sikkerhetskopien ble lagret i app-mappen i stedet.</string>
     <string name="verse_storage_fallback_in_use">Lagringsmappen er ikke tilgjengelig — bruker app-mappen inntil videre</string>
+    <string name="verse_nav_ai">KI</string>
+    <string name="verse_ai_title">Verse KI</string>
+    <string name="verse_ai_sign_in_body">Logg inn med Google for å be Verse KI om anbefalinger på anime, manga og manhwa eller prate om et hvilket som helst tema.</string>
+    <string name="verse_ai_ready_body">KI-assistenten din er logget inn og klar. Full kildekoblet chat kommer i neste oppdatering.</string>
+    <string name="verse_about_support">Støtte</string>
+    <string name="verse_about_partnerships">Partnerskap</string>
 </resources>

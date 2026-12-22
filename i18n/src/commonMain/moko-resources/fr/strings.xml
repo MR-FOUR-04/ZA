@@ -636,7 +636,7 @@
     <string name="pref_library_summary">Catégories, mise à jour globale, faire glisser le chapitre</string>
     <string name="pref_reader_summary">Mode de lecture, affichage, navigation</string>
     <string name="pref_security_summary">Verrouillage des applications, écran sécurisé</string>
-    <string name="crash_screen_description">%s a rencontré une erreur inattendue. Nous vous suggérons de nous partager les rapports de plantage dans notre salon d\'assistance sur Discord.</string>
+    <string name="crash_screen_description">%s a rencontré une erreur inattendue. Vous pouvez enregistrer les journaux d\'erreur et les envoyer à contact@asgardverse.com.</string>
     <string name="invalid_location">Emplacement invalide : %s</string>
     <string name="error_user_agent_string_invalid">Chaîne d\'agent utilisateur invalide</string>
     <string name="unknown_title">Titre inconnu</string>
@@ -1574,4 +1574,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Votre dossier de stockage est indisponible, cette sauvegarde a donc été enregistrée dans le dossier de l\'application.</string>
     <string name="verse_storage_fallback_in_use">Dossier de stockage indisponible — le dossier de l\'application est utilisé pour le moment</string>
+    <string name="verse_nav_ai">IA</string>
+    <string name="verse_ai_title">Verse IA</string>
+    <string name="verse_ai_sign_in_body">Connectez-vous avec Google pour demander à Verse IA des recommandations d\'anime, de manga et de manhwa ou discuter de n\'importe quel sujet.</string>
+    <string name="verse_ai_ready_body">Votre assistant IA est connecté et prêt. La discussion complète reliée à vos sources arrive dans la prochaine mise à jour.</string>
+    <string name="verse_about_support">Assistance</string>
+    <string name="verse_about_partnerships">Partenariats</string>
 </resources>

@@ -1244,4 +1244,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">ನಿಮ್ಮ ಸಂಗ್ರಹಣಾ ಫೋಲ್ಡರ್ ಲಭ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಬ್ಯಾಕಪ್ ಅನ್ನು ಆ್ಯಪ್ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</string>
     <string name="verse_storage_fallback_in_use">ಸಂಗ್ರಹಣಾ ಫೋಲ್ಡರ್ ಲಭ್ಯವಿಲ್ಲ — ಸದ್ಯಕ್ಕೆ ಆ್ಯಪ್ ಫೋಲ್ಡರ್ ಬಳಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="crash_screen_description">%s ನಲ್ಲಿ ಅನಿರೀಕ್ಷಿತ ದೋಷ ಸಂಭವಿಸಿದೆ. ಕ್ರ್ಯಾಶ್ ಲಾಗ್‌ಗಳನ್ನು ಉಳಿಸಿ contact@asgardverse.com ಗೆ ಕಳುಹಿಸಿ.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">ಅನಿಮೆ, ಮಾಂಗಾ ಮತ್ತು ಮಾನ್ಹ್ವಾ ಶಿಫಾರಸುಗಳನ್ನು ಕೇಳಲು ಅಥವಾ ಯಾವುದೇ ವಿಷಯದ ಬಗ್ಗೆ ಚಾಟ್ ಮಾಡಲು Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
+    <string name="verse_ai_ready_body">ನಿಮ್ಮ AI ಸಹಾಯಕ ಸೈನ್ ಇನ್ ಆಗಿದ್ದು ಸಿದ್ಧವಾಗಿದೆ. ಮೂಲಗಳೊಂದಿಗೆ ಸಂಪೂರ್ಣ ಚಾಟ್ ಮುಂದಿನ ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಬರಲಿದೆ.</string>
+    <string name="verse_about_support">ಬೆಂಬಲ</string>
+    <string name="verse_about_partnerships">ಪಾಲುದಾರಿಕೆ</string>
 </resources>

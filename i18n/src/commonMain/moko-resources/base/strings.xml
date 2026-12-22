@@ -970,7 +970,7 @@
 
 
     <string name="crash_screen_title">Whoops!</string>
-    <string name="crash_screen_description">%s ran into an unexpected error. We suggest you share the crash logs in our support channel on Discord.</string>
+    <string name="crash_screen_description">%s ran into an unexpected error. You can save the crash logs and send them to contact@asgardverse.com.</string>
     <string name="crash_screen_restart_application">Restart the application</string>
 
 
@@ -1645,4 +1645,10 @@
     <string name="verse_storage_full_open_settings">Open storage settings</string>
     <string name="verse_backup_saved_fallback">Your storage folder is unavailable, so this backup was saved in the app folder instead.</string>
     <string name="verse_storage_fallback_in_use">Storage folder unavailable — using the app folder for now</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Sign in with Google to ask Verse AI for anime, manga, and manhwa recommendations or chat about any topic.</string>
+    <string name="verse_ai_ready_body">Your AI assistant is signed in and ready. Full source-aware chat is coming next.</string>
+    <string name="verse_about_support">Support</string>
+    <string name="verse_about_partnerships">Partnerships</string>
 </resources>

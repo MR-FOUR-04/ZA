@@ -933,4 +933,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">നിങ്ങളുടെ സ്റ്റോറേജ് ഫോൾഡർ ലഭ്യമല്ല, അതിനാൽ ഈ ബാക്കപ്പ് ആപ്പ് ഫോൾഡറിൽ സൂക്ഷിച്ചു.</string>
     <string name="verse_storage_fallback_in_use">സ്റ്റോറേജ് ഫോൾഡർ ലഭ്യമല്ല — തൽക്കാലം ആപ്പ് ഫോൾഡർ ഉപയോഗിക്കുന്നു</string>
+    <string name="crash_screen_description">%s-ൽ അപ്രതീക്ഷിത പിശക് സംഭവിച്ചു. ക്രാഷ് ലോഗുകൾ സേവ് ചെയ്ത് contact@asgardverse.com എന്ന വിലാസത്തിലേക്ക് അയയ്ക്കുക.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">അനിമേ, മാംഗ, മാൻഹ്വ ശുപാർശകൾ ചോദിക്കാനോ ഏത് വിഷയത്തിലും ചാറ്റ് ചെയ്യാനോ Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.</string>
+    <string name="verse_ai_ready_body">നിങ്ങളുടെ AI സഹായി സൈൻ ഇൻ ചെയ്ത് തയ്യാറാണ്. ഉറവിടങ്ങളുമായി ബന്ധിപ്പിച്ച പൂർണ്ണ ചാറ്റ് അടുത്ത അപ്‌ഡേറ്റിൽ എത്തും.</string>
+    <string name="verse_about_support">പിന്തുണ</string>
+    <string name="verse_about_partnerships">പങ്കാളിത്തം</string>
 </resources>

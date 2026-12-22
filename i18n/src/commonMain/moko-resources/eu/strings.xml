@@ -1340,4 +1340,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Zure biltegiratze-karpeta ez dago erabilgarri, beraz babeskopia hau aplikazioaren karpetan gorde da.</string>
     <string name="verse_storage_fallback_in_use">Biltegiratze-karpeta ez dago erabilgarri — oraingoz aplikazioaren karpeta erabiltzen da</string>
+    <string name="crash_screen_description">%s aplikazioak ustekabeko errorea izan du. Errore-erregistroak gorde eta contact@asgardverse.com helbidera bidal ditzakezu.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Hasi saioa Google-rekin Verse AI-ri anime, manga eta manhwa gomendioak eskatzeko edo edozein gairi buruz hitz egiteko.</string>
+    <string name="verse_ai_ready_body">Zure AI laguntzailea saioa hasita eta prest dago. Iturriekin lotutako txat osoa hurrengo eguneraketan dator.</string>
+    <string name="verse_about_support">Laguntza</string>
+    <string name="verse_about_partnerships">Lankidetzak</string>
 </resources>

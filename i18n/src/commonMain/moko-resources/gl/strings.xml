@@ -577,7 +577,7 @@
     <string name="manga_tracking_tab">En seguimento</string>
     <string name="reading">Lendo</string>
     <string name="download_notifier_text_only_wifi">Non hai ningunha conexión Wi-Fi dispoñible</string>
-    <string name="crash_screen_description">%s pechouse por un problema inesperado. Aconsellámoste que compartas os rexistros de erros na canle de soporte no Discord (en inglés).</string>
+    <string name="crash_screen_description">%s atopou un erro inesperado. Podes gardar os rexistros do fallo e envialos a contact@asgardverse.com.</string>
     <string name="crash_screen_restart_application">Reinicia a aplicación</string>
     <string name="source_filter_empty_screen">Non se atopou ninguna fonte instalada</string>
     <string name="download_queue_size_warning">Advertencia: As descargas pesadas poden facer que as fontes se volvan máis lentas e/ou bloqueen Mihon. Preme para saber máis.</string>
@@ -1575,4 +1575,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">O teu cartafol de almacenamento non está dispoñible, así que esta copia de seguridade gardouse no cartafol da aplicación.</string>
     <string name="verse_storage_fallback_in_use">Cartafol de almacenamento non dispoñible — polo momento úsase o cartafol da aplicación</string>
+    <string name="verse_nav_ai">IA</string>
+    <string name="verse_ai_title">Verse IA</string>
+    <string name="verse_ai_sign_in_body">Inicia sesión con Google para pedir a Verse IA recomendacións de anime, manga e manhwa ou falar sobre calquera tema.</string>
+    <string name="verse_ai_ready_body">O teu asistente de IA iniciou sesión e está listo. O chat completo conectado ás túas fontes chegará pronto.</string>
+    <string name="verse_about_support">Soporte</string>
+    <string name="verse_about_partnerships">Colaboracións</string>
 </resources>

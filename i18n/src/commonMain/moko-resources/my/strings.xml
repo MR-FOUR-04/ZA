@@ -1007,4 +1007,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">သင့်သိုလှောင်မှု ဖိုလ်ဒါကို မရနိုင်သောကြောင့် ဤအရန်ကူးကို အက်ပ်ဖိုလ်ဒါတွင် သိမ်းဆည်းထားပါသည်။</string>
     <string name="verse_storage_fallback_in_use">သိုလှောင်မှု ဖိုလ်ဒါ မရနိုင်ပါ — လောလောဆယ် အက်ပ်ဖိုလ်ဒါကို သုံးနေပါသည်</string>
+    <string name="crash_screen_description">%s တွင် မမျှော်လင့်ထားသော အမှားတစ်ခု ဖြစ်ပွားခဲ့သည်။ အမှားမှတ်တမ်းများကို သိမ်းဆည်းပြီး contact@asgardverse.com သို့ ပေးပို့နိုင်ပါသည်။</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">အန်နီမေး၊ မန်ဂါနှင့် မန်ဟွာ အကြံပြုချက်များ မေးမြန်းရန် သို့မဟုတ် မည်သည့်အကြောင်းအရာမဆို စကားပြောရန် Google ဖြင့် ဝင်ရောက်ပါ။</string>
+    <string name="verse_ai_ready_body">သင့် AI အကူအညီသည် ဝင်ရောက်ပြီး အဆင်သင့်ဖြစ်နေပါပြီ။ အရင်းအမြစ်ချိတ်ဆက် ချတ်အပြည့်အစုံသည် နောက်အပ်ဒိတ်တွင် ပါဝင်လာပါမည်။</string>
+    <string name="verse_about_support">အကူအညီ</string>
+    <string name="verse_about_partnerships">မိတ်ဖက်လုပ်ငန်း</string>
 </resources>

@@ -634,7 +634,7 @@
     <string name="pref_advanced_summary">Itambak ang mga crash log, pag-o-optimisa sa baterya</string>
     <string name="pref_library_summary">Mga kategorya, panlahatang update, pag-swipe ng kabanata</string>
     <string name="pref_browse_summary">Mga source, extension, panlahatang paghanap</string>
-    <string name="crash_screen_description">Nagkaroon ng hindi inaasahang error ang %s. Iminumungkahi naming ibahagi mo ang mga crash log sa aming support channel sa Discord.</string>
+    <string name="crash_screen_description">Nakaranas ng hindi inaasahang error ang %s. Maaari mong i-save ang crash logs at ipadala sa contact@asgardverse.com.</string>
     <string name="crash_screen_title">Ay Naku!</string>
     <string name="crash_screen_restart_application">Buksan muli ang app</string>
     <string name="invalid_location">Imbalidong lokasyon: %s</string>
@@ -1587,4 +1587,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Hindi available ang iyong storage folder, kaya ang backup na ito ay na-save sa folder ng app sa halip.</string>
     <string name="verse_storage_fallback_in_use">Hindi available ang storage folder — ginagamit muna ang folder ng app</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Mag-sign in gamit ang Google para humingi sa Verse AI ng mga rekomendasyon sa anime, manga, at manhwa o makipag-chat tungkol sa anumang paksa.</string>
+    <string name="verse_ai_ready_body">Naka-sign in at handa na ang iyong AI assistant. Parating na sa susunod na update ang buong chat na nakakonekta sa mga source.</string>
+    <string name="verse_about_support">Suporta</string>
+    <string name="verse_about_partnerships">Pakikipagtulungan</string>
 </resources>

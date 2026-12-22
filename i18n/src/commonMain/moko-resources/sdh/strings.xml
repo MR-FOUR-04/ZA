@@ -977,4 +977,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">پۆڵدەری هەڵگرتنەکەت بەردەست نییە، بۆیە ئەم پشتگیرییە لە پۆڵدەری ئەپەکەدا پاشەکەوت کرا.</string>
     <string name="verse_storage_fallback_in_use">پۆڵدەری هەڵگرتن بەردەست نییە — لە ئێستادا پۆڵدەری ئەپەکە بەکاردێت</string>
+    <string name="crash_screen_description">%s تووش هەڵەیگ چاوەڕواننەکریاگ هات. توەنید تۆمار هەڵەگان هەڵبگرید و بنێرید ئەڕا contact@asgardverse.com.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">وەگەرد Google بچوو ناو تا لە Verse AI پێشنیار ئەنیمێ، مانگا و مانهوا بخوازید یا دەربارەی هەر بابەتێگ قسە بکەید.</string>
+    <string name="verse_ai_ready_body">یارمەتیدەر AI تۆ چگەسە ناو و ئامادەس. وتووێژ تەواو پەیوەندیدار وە سەرچاوەگان لە وەشان دواتر تیەید.</string>
+    <string name="verse_about_support">پشتگیری</string>
+    <string name="verse_about_partnerships">هاوبەشی</string>
 </resources>

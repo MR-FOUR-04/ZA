@@ -636,7 +636,7 @@
     <string name="pref_tracking_summary">Tek yönlü ilerleme eşitlemesi, gelişmiş eşitleme</string>
     <string name="crash_screen_restart_application">Uygulamayı yeniden başlat</string>
     <string name="crash_screen_title">Tüh!</string>
-    <string name="crash_screen_description">%s beklenmeyen bir hatayla karşılaştı. Çökme günlüklerini Discord\'daki destek kanalımızda paylaşmanızı öneririz.</string>
+    <string name="crash_screen_description">%s beklenmeyen bir hatayla karşılaştı. Çökme günlüklerini kaydedip contact@asgardverse.com adresine gönderebilirsiniz.</string>
     <string name="unknown_title">Bilinmeyen başlık</string>
     <string name="invalid_location">Geçersiz konum: %s</string>
     <string name="error_user_agent_string_invalid">Geçersiz kullanıcı aracısı</string>
@@ -1591,4 +1591,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Depolama klasörünüz kullanılamıyor, bu nedenle bu yedek uygulama klasörüne kaydedildi.</string>
     <string name="verse_storage_fallback_in_use">Depolama klasörü kullanılamıyor — şimdilik uygulama klasörü kullanılıyor</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Verse AI\'dan anime, manga ve manhwa önerileri istemek veya herhangi bir konuda sohbet etmek için Google ile giriş yapın.</string>
+    <string name="verse_ai_ready_body">AI asistanınız giriş yaptı ve hazır. Kaynaklara bağlı tam sohbet bir sonraki güncellemede geliyor.</string>
+    <string name="verse_about_support">Destek</string>
+    <string name="verse_about_partnerships">İş Ortaklıkları</string>
 </resources>

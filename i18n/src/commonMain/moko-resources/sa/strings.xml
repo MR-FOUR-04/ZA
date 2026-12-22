@@ -1311,4 +1311,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">भवतः सञ्चयपुटं उपलब्धं नास्ति, अतः एषा प्रतिलिपिः अनुप्रयोगपुटे सञ्चिता।</string>
     <string name="verse_storage_fallback_in_use">सञ्चयपुटं उपलब्धं नास्ति — सम्प्रति अनुप्रयोगपुटम् उपयुज्यते</string>
+    <string name="crash_screen_description">%s मध्ये अप्रत्याशितः दोषः जातः। दोषलेखान् संगृह्य contact@asgardverse.com प्रति प्रेषयतु।</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">एनिमे, माङ्गा, मान्ह्वा च अनुशंसार्थं अथवा कस्मिंश्चित् विषये संवादाय Google द्वारा प्रविशतु।</string>
+    <string name="verse_ai_ready_body">भवतः AI सहायकः प्रविष्टः सज्जश्च अस्ति। पूर्णः स्रोतोयुक्तः संवादः आगामी अद्यतने आगमिष्यति।</string>
+    <string name="verse_about_support">सहाय्यम्</string>
+    <string name="verse_about_partnerships">सहभागिता</string>
 </resources>

@@ -623,7 +623,7 @@
     <string name="error_user_agent_string_blank">Рядок User agent не може бути пустим</string>
     <string name="popular">Популярне</string>
     <string name="auto_download_while_reading">Автоматичне завантаження під час читання</string>
-    <string name="crash_screen_description">%s зіткнулися з неочікуваною помилкою. Ми пропонуємо вам поділитися журналами збоїв у нашому каналі підтримки на Discord.</string>
+    <string name="crash_screen_description">У %s сталася неочікувана помилка. Ви можете зберегти журнали збою та надіслати їх на contact@asgardverse.com.</string>
     <string name="pref_appearance_summary">Тема, формат дати та часу</string>
     <string name="pref_library_summary">Категорії, глобальне оновлення, гортання розділів</string>
     <string name="pref_reader_summary">Режим читання, відображення, навігація</string>
@@ -1556,4 +1556,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Ваша тека сховища недоступна, тому цю резервну копію було збережено в теці застосунку.</string>
     <string name="verse_storage_fallback_in_use">Тека сховища недоступна — поки використовується тека застосунку</string>
+    <string name="verse_nav_ai">ШІ</string>
+    <string name="verse_ai_title">Verse ШІ</string>
+    <string name="verse_ai_sign_in_body">Увійдіть через Google, щоб запитувати у Verse ШІ рекомендації щодо аніме, манґи та манхви або спілкуватися на будь-яку тему.</string>
+    <string name="verse_ai_ready_body">Ваш ШІ-помічник увійшов і готовий до роботи. Повний чат із прив\'язкою до джерел з\'явиться в наступному оновленні.</string>
+    <string name="verse_about_support">Підтримка</string>
+    <string name="verse_about_partnerships">Партнерство</string>
 </resources>

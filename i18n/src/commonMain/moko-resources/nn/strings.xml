@@ -1008,4 +1008,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Lagringsmappa di er ikkje tilgjengeleg, så denne tryggleikskopien vart lagra i app-mappa i staden.</string>
     <string name="verse_storage_fallback_in_use">Lagringsmappa er ikkje tilgjengeleg — brukar app-mappa inntil vidare</string>
+    <string name="crash_screen_description">%s støyette på ein uventa feil. Du kan lagre feilloggane og sende dei til contact@asgardverse.com.</string>
+    <string name="verse_nav_ai">KI</string>
+    <string name="verse_ai_title">Verse KI</string>
+    <string name="verse_ai_sign_in_body">Logg inn med Google for å be Verse KI om tilrådingar for anime, manga og manhwa eller prate om kva tema som helst.</string>
+    <string name="verse_ai_ready_body">KI-assistenten din er logga inn og klar. Full kjeldekopla chat kjem i neste oppdatering.</string>
+    <string name="verse_about_support">Støtte</string>
+    <string name="verse_about_partnerships">Partnarskap</string>
 </resources>

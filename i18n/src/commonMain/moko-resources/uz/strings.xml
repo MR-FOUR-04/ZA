@@ -1098,4 +1098,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Saqlash papkangiz mavjud emas, shuning uchun bu zaxira nusxa ilova papkasiga saqlandi.</string>
     <string name="verse_storage_fallback_in_use">Saqlash papkasi mavjud emas — hozircha ilova papkasi ishlatilmoqda</string>
+    <string name="crash_screen_description">%s kutilmagan xatolikka uchradi. Xato jurnallarini saqlab, contact@asgardverse.com manziliga yuborishingiz mumkin.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Verse AI dan anime, manga va manhva tavsiyalarini so\'rash yoki istalgan mavzuda suhbatlashish uchun Google orqali kiring.</string>
+    <string name="verse_ai_ready_body">AI yordamchingiz tizimga kirdi va tayyor. Manbalarga bog\'langan to\'liq chat keyingi yangilanishda qo\'shiladi.</string>
+    <string name="verse_about_support">Qo\'llab-quvvatlash</string>
+    <string name="verse_about_partnerships">Hamkorlik</string>
 </resources>

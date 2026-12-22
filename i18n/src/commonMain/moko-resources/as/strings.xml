@@ -734,7 +734,7 @@
     <string name="not_installed">স্থাপন কৰা নহ\'ব</string>
     <string name="crash_screen_title">ওহো!</string>
     <string name="crash_screen_restart_application">অনুগ্রহ কৰি এপ্লিকেশ্বন পুনৰ আৰম্ভ কৰক</string>
-    <string name="crash_screen_description">%s অপ্ৰত্যাশিত ত্ৰুটিৰ সন্মুখীন হৈছে। আমি আপোনাক সুপারিশ কৰোঁ যে, Discord ত আমাৰ সহায় চেনেলত ক্ৰাশ লগবোৰ শ্বেয়াৰ কৰক।</string>
+    <string name="crash_screen_description">%s-ত এক অপ্রত্যাশিত ত্ৰুটি ঘটিছে। ক্ৰেশ্ব লগ সংৰক্ষণ কৰি contact@asgardverse.com-লৈ পঠিয়াওক।</string>
     <string name="label_overview_section">সাৰাংশ</string>
     <string name="label_completed_titles">সম্পন্ন ৰেকৰ্ড</string>
     <string name="label_read_duration">পঢ়াৰ সময়</string>
@@ -1577,4 +1577,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">আপোনাৰ সংৰক্ষণ ফোল্ডাৰ উপলব্ধ নহয়, সেয়েহে এই বেকআপটো তাৰ পৰিৱৰ্তে এপ ফোল্ডাৰত সংৰক্ষণ কৰা হৈছে।</string>
     <string name="verse_storage_fallback_in_use">সংৰক্ষণ ফোল্ডাৰ উপলব্ধ নহয় — এতিয়াৰ বাবে এপ ফোল্ডাৰ ব্যৱহাৰ কৰা হৈছে</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">এনিমে, মাংগা আৰু মানহুৱাৰ পৰামৰ্শ বিচাৰিবলৈ বা যিকোনো বিষয়ত কথা পাতিবলৈ Google-এৰে ছাইন ইন কৰক।</string>
+    <string name="verse_ai_ready_body">আপোনাৰ AI সহায়ক ছাইন ইন হৈছে আৰু সাজু। সম্পূৰ্ণ উৎস-ভিত্তিক চেট শীঘ্ৰেই আহি আছে।</string>
+    <string name="verse_about_support">সহায়</string>
+    <string name="verse_about_partnerships">অংশীদাৰিত্ব</string>
 </resources>

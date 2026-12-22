@@ -640,7 +640,7 @@
     <string name="error_user_agent_string_invalid">Netinkama naudotojo agento eilutė</string>
     <string name="unknown_title">Nežinomas pavadinimas</string>
     <string name="updates_last_update_info_just_now">Ką tik</string>
-    <string name="crash_screen_description">%s susidūrė su netikėta klaida. Siūlome padaryti šio pranešimo ekrano nuotrauką, išsisaugoti gedimų žurnalus ir pasidalyti tuo mūsų „Discord“ palaikymo kanale.</string>
+    <string name="crash_screen_description">%s susidūrė su netikėta klaida. Galite išsaugoti strigties žurnalus ir išsiųsti juos adresu contact@asgardverse.com.</string>
     <string name="are_you_sure">Ar esate tikri?</string>
     <string name="popular">Populiaru</string>
     <string name="crash_screen_title">Ups!</string>
@@ -1427,4 +1427,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Jūsų saugyklos aplankas nepasiekiamas, todėl ši atsarginė kopija išsaugota programos aplanke.</string>
     <string name="verse_storage_fallback_in_use">Saugyklos aplankas nepasiekiamas — kol kas naudojamas programos aplankas</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Prisijunkite per Google, kad galėtumėte prašyti Verse AI anime, mangos ir manhwos rekomendacijų arba kalbėtis bet kuria tema.</string>
+    <string name="verse_ai_ready_body">Jūsų AI asistentas prisijungęs ir pasiruošęs. Visas su šaltiniais susietas pokalbis pasirodys kitame atnaujinime.</string>
+    <string name="verse_about_support">Palaikymas</string>
+    <string name="verse_about_partnerships">Partnerystė</string>
 </resources>

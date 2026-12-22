@@ -634,7 +634,7 @@
     <string name="invalid_location">Ogiltig plats: %s</string>
     <string name="missing_storage_permission">Lagrings rättigheter inte tillagda</string>
     <string name="skipped_reason_not_always_update">Hoppat över för att serien inte behöver uppdateras</string>
-    <string name="crash_screen_description">%s stötte på ett oväntat fel. Vi föreslår att du delar med dig av kraschloggen i vår supportkanal på Discord.</string>
+    <string name="crash_screen_description">%s stötte på ett oväntat fel. Du kan spara kraschloggarna och skicka dem till contact@asgardverse.com.</string>
     <string name="pref_appearance_summary">Tema, datum och tids format</string>
     <string name="pref_browse_summary">Källor, tillägg, global sökning</string>
     <string name="crash_screen_restart_application">Starta om applikationen</string>
@@ -1583,4 +1583,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Din lagringsmapp är inte tillgänglig, så den här säkerhetskopian sparades i appmappen istället.</string>
     <string name="verse_storage_fallback_in_use">Lagringsmappen är inte tillgänglig — använder appmappen tills vidare</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Logga in med Google för att be Verse AI om rekommendationer för anime, manga och manhwa eller chatta om valfritt ämne.</string>
+    <string name="verse_ai_ready_body">Din AI-assistent är inloggad och redo. Full källkopplad chatt kommer i nästa uppdatering.</string>
+    <string name="verse_about_support">Support</string>
+    <string name="verse_about_partnerships">Partnerskap</string>
 </resources>

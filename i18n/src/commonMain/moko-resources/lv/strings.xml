@@ -667,7 +667,7 @@
     <string name="delete_category_confirmation">Vai vēlaties dzēst kategoriju \"%s\"?</string>
     <string name="track_error">%1$s kļūda: %2$s</string>
     <string name="update_already_running">Atjauninājums jau darbojas</string>
-    <string name="crash_screen_description">%s radās neparedzēta kļūda. Mēs iesakām dalīties ar avārijas žurnālu mūsu atbalsta kanālā Discord lietotnē.</string>
+    <string name="crash_screen_description">%s radās negaidīta kļūda. Varat saglabāt avārijas žurnālus un nosūtīt tos uz contact@asgardverse.com.</string>
     <string name="pref_page_rotate">Pagrieziet platas lapas, lai tās ietilptu</string>
     <string name="pref_page_rotate_invert">Apvērst orientācija pagrieztām platām lapām</string>
     <string name="split_tall_images">Sadalīt augstus attēlus</string>
@@ -1486,4 +1486,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Jūsu krātuves mape nav pieejama, tāpēc šī rezerves kopija tika saglabāta lietotnes mapē.</string>
     <string name="verse_storage_fallback_in_use">Krātuves mape nav pieejama — pagaidām tiek izmantota lietotnes mape</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Pierakstieties ar Google, lai lūgtu Verse AI anime, mangas un manhvas ieteikumus vai tērzētu par jebkuru tēmu.</string>
+    <string name="verse_ai_ready_body">Jūsu AI asistents ir pierakstījies un gatavs. Pilna tērzēšana ar avotu atbalstu būs pieejama nākamajā atjauninājumā.</string>
+    <string name="verse_about_support">Atbalsts</string>
+    <string name="verse_about_partnerships">Partnerība</string>
 </resources>

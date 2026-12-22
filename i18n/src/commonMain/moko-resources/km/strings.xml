@@ -945,4 +945,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">ថតផ្ទុករបស់អ្នកមិនអាចប្រើបានទេ ដូច្នេះការបម្រុងទុកនេះត្រូវបានរក្សាទុកក្នុងថតកម្មវិធីវិញ។</string>
     <string name="verse_storage_fallback_in_use">ថតផ្ទុកមិនអាចប្រើបាន — កំពុងប្រើថតកម្មវិធីជាបណ្តោះអាសន្ន</string>
+    <string name="crash_screen_description">%s បានជួបប្រទះកំហុសដែលមិននឹកស្មានដល់។ អ្នកអាចរក្សាទុកកំណត់ត្រាកំហុស ហើយផ្ញើទៅ contact@asgardverse.com។</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">ចូលដោយប្រើ Google ដើម្បីសួរ Verse AI អំពីការណែនាំអានីមេ ម៉ាងហ្គា និងម៉ាន់ហ្វា ឬជជែកអំពីប្រធានបទណាមួយ។</string>
+    <string name="verse_ai_ready_body">ជំនួយការ AI របស់អ្នកបានចូល និងរួចរាល់ហើយ។ ការជជែកពេញលេញភ្ជាប់ជាមួយប្រភពនឹងមកដល់ក្នុងកំណែបន្ទាប់។</string>
+    <string name="verse_about_support">ជំនួយ</string>
+    <string name="verse_about_partnerships">ភាពជាដៃគូ</string>
 </resources>

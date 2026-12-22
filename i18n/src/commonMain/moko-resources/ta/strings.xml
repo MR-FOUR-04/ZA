@@ -734,7 +734,7 @@
     <string name="clear_history_confirmation">நீங்கள் உறுதியாக இருக்கிறீர்களா? எல்லா வரலாற்றும் இழக்கப்படும்.</string>
     <string name="source_empty_screen">எந்த மூலமும் கிடைக்கவில்லை</string>
     <string name="crash_screen_title">அச்சச்சோ!</string>
-    <string name="crash_screen_description">%s எதிர்பாராத பிழையில் ஓடியது. மோதல் பதிவுகளை எங்கள் உதவி சேனலில் டிச்கார்டில் பகிர்ந்து கொள்ள பரிந்துரைக்கிறோம்.</string>
+    <string name="crash_screen_description">%s எதிர்பாராத பிழையைச் சந்தித்தது. பிழைப் பதிவுகளைச் சேமித்து contact@asgardverse.com க்கு அனுப்பலாம்.</string>
     <string name="crash_screen_restart_application">விண்ணப்பத்தை மறுதொடக்கம் செய்யுங்கள்</string>
     <string name="label_overview_section">கண்ணோட்டம்</string>
     <string name="source_filter_empty_screen">நிறுவப்பட்ட மூலமும் கிடைக்கவில்லை</string>
@@ -1564,4 +1564,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">உங்கள் சேமிப்பக கோப்புறை கிடைக்கவில்லை, எனவே இந்த காப்புப்பிரதி ஆப் கோப்புறையில் சேமிக்கப்பட்டது.</string>
     <string name="verse_storage_fallback_in_use">சேமிப்பக கோப்புறை கிடைக்கவில்லை — தற்போது ஆப் கோப்புறை பயன்படுத்தப்படுகிறது</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">அனிமே, மங்கா மற்றும் மன்ஹ்வா பரிந்துரைகளைக் கேட்க அல்லது எந்தத் தலைப்பிலும் உரையாட Google மூலம் உள்நுழையவும்.</string>
+    <string name="verse_ai_ready_body">உங்கள் AI உதவியாளர் உள்நுழைந்து தயாராக உள்ளார். மூலங்களுடன் இணைக்கப்பட்ட முழு உரையாடல் அடுத்த புதுப்பிப்பில் வரும்.</string>
+    <string name="verse_about_support">ஆதரவு</string>
+    <string name="verse_about_partnerships">கூட்டாண்மை</string>
 </resources>

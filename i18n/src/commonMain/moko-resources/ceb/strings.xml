@@ -1185,4 +1185,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Dili magamit ang imong folder sa storage, busa kini nga backup gitipigan sa folder sa app hinuon.</string>
     <string name="verse_storage_fallback_in_use">Dili magamit ang folder sa storage — ang folder sa app ang gigamit sa pagkakaron</string>
+    <string name="crash_screen_description">Nakasugat og wala damhang sayop ang %s. Mahimo nimong i-save ang crash logs ug ipadala sa contact@asgardverse.com.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Pag-sign in gamit ang Google aron mangutana sa Verse AI og rekomendasyon sa anime, manga, ug manhwa o makigsulti bahin sa bisan unsang topiko.</string>
+    <string name="verse_ai_ready_body">Naka-sign in ug andam na ang imong AI assistant. Ang hingpit nga chat nga nakakonektar sa mga tinubdan moabot sa sunod nga update.</string>
+    <string name="verse_about_support">Suporta</string>
+    <string name="verse_about_partnerships">Pakigtambayayong</string>
 </resources>

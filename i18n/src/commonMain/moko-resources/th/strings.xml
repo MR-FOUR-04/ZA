@@ -635,7 +635,7 @@
     <string name="pref_security_summary">การล็อกแอป, หน้าจอความปลอดภัย</string>
     <string name="pref_advanced_summary">ดัมพ์บันทึกข้อขัดข้อง, การเพิ่มประสิทธิภาพแบตเตอรี่</string>
     <string name="crash_screen_title">เกิดความผิดพลาด!</string>
-    <string name="crash_screen_description">%s เกิดข้อผิดพลาดอย่างไม่คาดคิด ขอแนะนำให้คุณแบ่งปันบันทึกข้อขัดข้อง แล้วส่งลงไปในช่องสนับสนุนของเราใน Discord</string>
+    <string name="crash_screen_description">%s พบข้อผิดพลาดที่ไม่คาดคิด คุณสามารถบันทึกบันทึกข้อผิดพลาดแล้วส่งไปที่ contact@asgardverse.com</string>
     <string name="invalid_location">ตำแหน่งไม่ถูกต้อง: %s</string>
     <string name="unknown_title">ไม่ทราบชื่อเรื่อง</string>
     <string name="crash_screen_restart_application">เริ่มแอปพลิเคชันใหม่</string>
@@ -1570,4 +1570,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">โฟลเดอร์จัดเก็บของคุณไม่พร้อมใช้งาน การสำรองข้อมูลนี้จึงถูกบันทึกไว้ในโฟลเดอร์แอปแทน</string>
     <string name="verse_storage_fallback_in_use">โฟลเดอร์จัดเก็บไม่พร้อมใช้งาน — กำลังใช้โฟลเดอร์แอปในตอนนี้</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">ลงชื่อเข้าใช้ด้วย Google เพื่อขอคำแนะนำอนิเมะ มังงะ และมันฮวาจาก Verse AI หรือคุยได้ทุกเรื่อง</string>
+    <string name="verse_ai_ready_body">ผู้ช่วย AI ของคุณลงชื่อเข้าใช้และพร้อมแล้ว แชตเต็มรูปแบบที่เชื่อมกับแหล่งข้อมูลจะมาในอัปเดตถัดไป</string>
+    <string name="verse_about_support">การสนับสนุน</string>
+    <string name="verse_about_partnerships">พันธมิตร</string>
 </resources>

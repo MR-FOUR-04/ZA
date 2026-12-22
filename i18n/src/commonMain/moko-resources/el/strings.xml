@@ -636,7 +636,7 @@
     <string name="crash_screen_restart_application">Επανεκκίνηση της εφαρμογής</string>
     <string name="pref_downloads_summary">Αυτόματη λήψη, λήψη εκ των προτέρων</string>
     <string name="pref_advanced_summary">Αρχεία καταγραφής σφαλμάτων, βελτιστοποιήσεις μπαταρίας</string>
-    <string name="crash_screen_description">Το %s αντιμετώπισε ένα απροσδόκητο σφάλμα. Σας προτείνουμε να μοιραστείτε τα αρχεία καταγραφής σφαλμάτων στο κανάλι υποστήριξης μας στο Discord.</string>
+    <string name="crash_screen_description">Το %s αντιμετώπισε ένα απρόσμενο σφάλμα. Μπορείτε να αποθηκεύσετε τα αρχεία καταγραφής και να τα στείλετε στο contact@asgardverse.com.</string>
     <string name="unknown_title">Άγνωστος τίτλος</string>
     <string name="invalid_location">Μη έγκυρη τοποθεσία: %s</string>
     <string name="error_user_agent_string_invalid">Μη έγκυρη συμβολοσειρά πράκτορα χρήστη</string>
@@ -1591,4 +1591,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Ο φάκελος αποθήκευσής σας δεν είναι διαθέσιμος, οπότε αυτό το αντίγραφο ασφαλείας αποθηκεύτηκε στον φάκελο της εφαρμογής.</string>
     <string name="verse_storage_fallback_in_use">Ο φάκελος αποθήκευσης δεν είναι διαθέσιμος — προς το παρόν χρησιμοποιείται ο φάκελος της εφαρμογής</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Συνδεθείτε με το Google για να ζητήσετε από το Verse AI προτάσεις για anime, manga και manhwa ή να συζητήσετε για οποιοδήποτε θέμα.</string>
+    <string name="verse_ai_ready_body">Ο βοηθός AI σας έχει συνδεθεί και είναι έτοιμος. Η πλήρης συνομιλία με τις πηγές έρχεται στην επόμενη ενημέρωση.</string>
+    <string name="verse_about_support">Υποστήριξη</string>
+    <string name="verse_about_partnerships">Συνεργασίες</string>
 </resources>

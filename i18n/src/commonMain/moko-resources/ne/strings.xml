@@ -613,7 +613,7 @@
 \nके तपाईं अझै जारी राख्न चाहनुहुन्छ?</string>
     <string name="reading_list">पढिरहेको सूची</string>
     <string name="updates_last_update_info">पुस्तकालय पछिल्लो पटक अपडेट गरिएको: %s</string>
-    <string name="crash_screen_description">%s एक अप्रत्याशित त्रुटिमा पर्यो। समर्थन को लागि हामी तपाईंलाई हाम्रो Discord को #support च्यानलमा crash logs शेगर गर्न सुझाव दिन्छौं।</string>
+    <string name="crash_screen_description">%s मा अप्रत्याशित त्रुटि आयो। तपाईं क्र्यास लग सुरक्षित गरी contact@asgardverse.com मा पठाउन सक्नुहुन्छ।</string>
     <string name="update_check_open">GitHub मा खोल्नुहोस्</string>
     <string name="pref_invalidate_download_cache_summary">डाउनलोड गरिएका अध्यायहरू पुन: जाँच गर्न एपलाई फोर्स गर्नुहोस्</string>
     <string name="pref_tracking_summary">एकतर्फी प्रगति सिंक, परिष्कृत सिंक</string>
@@ -1591,4 +1591,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">तपाईंको भण्डारण फोल्डर उपलब्ध छैन, त्यसैले यो ब्याकअप एप फोल्डरमा सुरक्षित गरियो।</string>
     <string name="verse_storage_fallback_in_use">भण्डारण फोल्डर उपलब्ध छैन — अहिलेका लागि एप फोल्डर प्रयोग भइरहेको छ</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">एनिमे, माङ्गा र मान्ह्वा सिफारिसहरू माग्न वा कुनै पनि विषयमा कुराकानी गर्न Google बाट साइन इन गर्नुहोस्।</string>
+    <string name="verse_ai_ready_body">तपाईंको AI सहायक साइन इन भइसकेको छ र तयार छ। स्रोतहरूसँग जोडिएको पूर्ण च्याट अर्को अपडेटमा आउँदैछ।</string>
+    <string name="verse_about_support">सहयोग</string>
+    <string name="verse_about_partnerships">साझेदारी</string>
 </resources>

@@ -1383,4 +1383,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">আপনার স্টোরেজ ফোল্ডারটি পাওয়া যাচ্ছে না, তাই এই ব্যাকআপটি পরিবর্তে অ্যাপ ফোল্ডারে সংরক্ষিত হয়েছে।</string>
     <string name="verse_storage_fallback_in_use">স্টোরেজ ফোল্ডার পাওয়া যাচ্ছে না — আপাতত অ্যাপ ফোল্ডার ব্যবহার করা হচ্ছে</string>
+    <string name="crash_screen_description">%s-এ একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। ক্র্যাশ লগ সংরক্ষণ করে contact@asgardverse.com-এ পাঠান।</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">অ্যানিমে, মাঙ্গা এবং মানহুয়ার সুপারিশ পেতে বা যেকোনো বিষয়ে চ্যাট করতে Google দিয়ে সাইন ইন করুন।</string>
+    <string name="verse_ai_ready_body">আপনার AI সহকারী সাইন ইন করা আছে এবং প্রস্তুত। সম্পূর্ণ সোর্স-ভিত্তিক চ্যাট পরবর্তী আপডেটে আসছে।</string>
+    <string name="verse_about_support">সহায়তা</string>
+    <string name="verse_about_partnerships">অংশীদারিত্ব</string>
 </resources>

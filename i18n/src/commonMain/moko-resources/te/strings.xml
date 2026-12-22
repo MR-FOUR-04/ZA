@@ -934,4 +934,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">మీ నిల్వ ఫోల్డర్ అందుబాటులో లేదు, కాబట్టి ఈ బ్యాకప్ యాప్ ఫోల్డర్‌లో సేవ్ చేయబడింది.</string>
     <string name="verse_storage_fallback_in_use">నిల్వ ఫోల్డర్ అందుబాటులో లేదు — ప్రస్తుతం యాప్ ఫోల్డర్ వాడుతోంది</string>
+    <string name="crash_screen_description">%s లో ఊహించని లోపం సంభవించింది. మీరు క్రాష్ లాగ్‌లను సేవ్ చేసి contact@asgardverse.com కు పంపవచ్చు.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">అనిమే, మాంగా మరియు మాన్హ్వా సిఫార్సులను అడగడానికి లేదా ఏ విషయంపైనా చాట్ చేయడానికి Google తో సైన్ ఇన్ చేయండి.</string>
+    <string name="verse_ai_ready_body">మీ AI అసిస్టెంట్ సైన్ ఇన్ అయి సిద్ధంగా ఉంది. మూలాలతో కూడిన పూర్తి చాట్ తదుపరి అప్‌డేట్‌లో వస్తుంది.</string>
+    <string name="verse_about_support">మద్దతు</string>
+    <string name="verse_about_partnerships">భాగస్వామ్యాలు</string>
 </resources>

@@ -636,7 +636,7 @@
     <string name="pref_advanced_summary">Exportar registros de travamento, otimizações de bateria</string>
     <string name="crash_screen_title">Ooops!</string>
     <string name="crash_screen_restart_application">Reiniciar o aplicativo</string>
-    <string name="crash_screen_description">%s teve um erro inesperado. Nós sugerimos que você compartilhe os registros de travamento em nosso canal de suporte no Discord.</string>
+    <string name="crash_screen_description">O %s encontrou um erro inesperado. Você pode salvar os registros do erro e enviá-los para contact@asgardverse.com.</string>
     <string name="unknown_title">Título desconhecido</string>
     <string name="invalid_location">Local inválido: %s</string>
     <string name="error_user_agent_string_invalid">Valor de user agent inválido</string>
@@ -1564,4 +1564,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Sua pasta de armazenamento não está disponível, então este backup foi salvo na pasta do aplicativo.</string>
     <string name="verse_storage_fallback_in_use">Pasta de armazenamento indisponível — usando a pasta do aplicativo por enquanto</string>
+    <string name="verse_nav_ai">IA</string>
+    <string name="verse_ai_title">Verse IA</string>
+    <string name="verse_ai_sign_in_body">Entre com o Google para pedir à Verse IA recomendações de anime, mangá e manhwa ou conversar sobre qualquer assunto.</string>
+    <string name="verse_ai_ready_body">Seu assistente de IA está conectado e pronto. O chat completo integrado às suas fontes chega na próxima atualização.</string>
+    <string name="verse_about_support">Suporte</string>
+    <string name="verse_about_partnerships">Parcerias</string>
 </resources>

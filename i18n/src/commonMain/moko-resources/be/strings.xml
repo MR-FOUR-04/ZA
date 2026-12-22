@@ -1090,4 +1090,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Ваша тэчка сховішча недаступная, таму гэтая рэзервовая копія была захавана ў тэчцы прыкладання.</string>
     <string name="verse_storage_fallback_in_use">Тэчка сховішча недаступная — пакуль выкарыстоўваецца тэчка прыкладання</string>
+    <string name="crash_screen_description">У %s адбылася нечаканая памылка. Захавайце журналы збою і адпраўце іх на contact@asgardverse.com.</string>
+    <string name="verse_nav_ai">ШІ</string>
+    <string name="verse_ai_title">Verse ШІ</string>
+    <string name="verse_ai_sign_in_body">Увайдзіце праз Google, каб прасіць у Verse ШІ парады па анімэ, манзе і манхве або размаўляць на любую тэму.</string>
+    <string name="verse_ai_ready_body">Ваш ШІ-памочнік увайшоў і гатовы да працы. Поўны чат з улікам крыніц з\'явіцца ў наступным абнаўленні.</string>
+    <string name="verse_about_support">Падтрымка</string>
+    <string name="verse_about_partnerships">Партнёрства</string>
 </resources>

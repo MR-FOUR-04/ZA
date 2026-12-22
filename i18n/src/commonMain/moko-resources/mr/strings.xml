@@ -955,4 +955,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">तुमचे स्टोरेज फोल्डर उपलब्ध नाही, म्हणून हा बॅकअप ॲप फोल्डरमध्ये जतन केला गेला.</string>
     <string name="verse_storage_fallback_in_use">स्टोरेज फोल्डर उपलब्ध नाही — सध्या ॲप फोल्डर वापरले जात आहे</string>
+    <string name="crash_screen_description">%s मध्ये अनपेक्षित त्रुटी आली. तुम्ही क्रॅश लॉग जतन करून contact@asgardverse.com वर पाठवू शकता.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">अॅनिमे, मांगा आणि मान्हवा शिफारसी विचारण्यासाठी किंवा कोणत्याही विषयावर गप्पा मारण्यासाठी Google द्वारे साइन इन करा.</string>
+    <string name="verse_ai_ready_body">तुमचा AI सहाय्यक साइन इन झाला असून तयार आहे. स्रोतांशी जोडलेला पूर्ण चॅट पुढील अपडेटमध्ये येत आहे.</string>
+    <string name="verse_about_support">मदत</string>
+    <string name="verse_about_partnerships">भागीदारी</string>
 </resources>

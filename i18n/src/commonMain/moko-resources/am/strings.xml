@@ -1017,4 +1017,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">የማከማቻ አቃፊዎ አይገኝም፣ ስለዚህ ይህ ምትኬ በምትኩ በመተግበሪያው አቃፊ ውስጥ ተቀምጧል።</string>
     <string name="verse_storage_fallback_in_use">የማከማቻ አቃፊ አይገኝም — ለጊዜው የመተግበሪያውን አቃፊ እየተጠቀምን ነው</string>
+    <string name="crash_screen_description">%s ያልተጠበቀ ስህተት አጋጥሞታል። የስህተት መዝገቦቹን አስቀምጠው ወደ contact@asgardverse.com ይላኩ።</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">ስለ አኒሜ፣ ማንጋ እና ማንዋ ምክሮች Verse AIን ለመጠየቅ ወይም ስለ ማንኛውም ርዕስ ለመወያየት በGoogle ይግቡ።</string>
+    <string name="verse_ai_ready_body">የAI ረዳትዎ ገብቷል እና ዝግጁ ነው። ሙሉ ከምንጮች ጋር የተገናኘ ውይይት በቅርቡ ይመጣል።</string>
+    <string name="verse_about_support">ድጋፍ</string>
+    <string name="verse_about_partnerships">አጋርነት</string>
 </resources>

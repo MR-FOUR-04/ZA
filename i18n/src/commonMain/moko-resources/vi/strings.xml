@@ -674,7 +674,7 @@
     <string name="pref_hide_in_library_items">Giấu những truyện đã có trong thư viện</string>
     <string name="minute_short">%d phút</string>
     <string name="download_notifier_cache_renewal">Đang kiểm tra những truyện đã tải xuống</string>
-    <string name="crash_screen_description">%s đã có lỗi. Bạn nên chia sẻ tệp báo lỗi tạm ở trong kênh hỗ trợ của chúng tôi trên Discord.</string>
+    <string name="crash_screen_description">%s đã gặp sự cố ngoài ý muốn. Bạn có thể lưu nhật ký lỗi và gửi tới contact@asgardverse.com.</string>
     <string name="action_update_category">Cập nhật danh mục</string>
     <string name="confirm_add_duplicate_manga">Truyện này đã có sẵn trong thư viện bạn.
 \n
@@ -1575,4 +1575,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Thư mục lưu trữ của bạn không khả dụng, vì vậy bản sao lưu này đã được lưu vào thư mục ứng dụng.</string>
     <string name="verse_storage_fallback_in_use">Thư mục lưu trữ không khả dụng — tạm thời dùng thư mục ứng dụng</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Đăng nhập bằng Google để hỏi Verse AI gợi ý anime, manga, manhwa hoặc trò chuyện về bất kỳ chủ đề nào.</string>
+    <string name="verse_ai_ready_body">Trợ lý AI của bạn đã đăng nhập và sẵn sàng. Trò chuyện đầy đủ gắn với nguồn sẽ có trong bản cập nhật tiếp theo.</string>
+    <string name="verse_about_support">Hỗ trợ</string>
+    <string name="verse_about_partnerships">Hợp tác</string>
 </resources>

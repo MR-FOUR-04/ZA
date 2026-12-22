@@ -1455,4 +1455,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Via stokada dosierujo ne haveblas, do ĉi tiu sekurkopio estis konservita en la aplikaĵa dosierujo anstataŭe.</string>
     <string name="verse_storage_fallback_in_use">Stokada dosierujo ne haveblas — provizore oni uzas la aplikaĵan dosierujon</string>
+    <string name="crash_screen_description">%s renkontis neatenditan eraron. Vi povas konservi la paneo-protokolojn kaj sendi ilin al contact@asgardverse.com.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Ensalutu per Google por peti al Verse AI rekomendojn pri animeo, mangao kaj manhvo aŭ babili pri iu ajn temo.</string>
+    <string name="verse_ai_ready_body">Via AI-asistanto estas ensalutinta kaj preta. Plena font-konscia babilejo venos en la sekva ĝisdatigo.</string>
+    <string name="verse_about_support">Subteno</string>
+    <string name="verse_about_partnerships">Partnerecoj</string>
 </resources>

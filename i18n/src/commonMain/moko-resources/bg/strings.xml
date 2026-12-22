@@ -573,7 +573,7 @@
     <string name="are_you_sure">Сигурни ли сте?</string>
     <string name="popular">Популярни</string>
     <string name="unfinished_list">Списък с незавършени</string>
-    <string name="crash_screen_description">%s се сблъска с неочаквана грешка. Препоръчваме да заснемете това съобщение, да запазите записите от крашовете и да ги споделите в нашия канал за поддръжка в Discord.</string>
+    <string name="crash_screen_description">%s срещна неочаквана грешка. Можете да запазите логовете на срива и да ги изпратите на contact@asgardverse.com.</string>
     <string name="updates_last_update_info">Последно обновяване на библиотеката: %1$s</string>
     <string name="reading_list">Списък за четене</string>
     <string name="cant_open_last_read_chapter">Не може да се отвори последната прочетена глава</string>
@@ -1383,4 +1383,10 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Папката ви за съхранение не е налична, затова това резервно копие беше запазено в папката на приложението.</string>
     <string name="verse_storage_fallback_in_use">Папката за съхранение не е налична — засега се използва папката на приложението</string>
+    <string name="verse_nav_ai">ИИ</string>
+    <string name="verse_ai_title">Verse ИИ</string>
+    <string name="verse_ai_sign_in_body">Влезте с Google, за да питате Verse ИИ за препоръки за аниме, манга и манхуа или да разговаряте по всяка тема.</string>
+    <string name="verse_ai_ready_body">Вашият ИИ асистент е влязъл и готов. Пълният чат с достъп до източниците идва в следващата актуализация.</string>
+    <string name="verse_about_support">Поддръжка</string>
+    <string name="verse_about_partnerships">Партньорства</string>
 </resources>

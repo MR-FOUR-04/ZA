@@ -1344,4 +1344,11 @@
     <!-- Verse -->
     <string name="verse_backup_saved_fallback">Сирĕн управа папки çук, çавăнпа ку резервлă копине приложени папкине упранă.</string>
     <string name="verse_storage_fallback_in_use">Управа папки çук — хальлĕхе приложени папкипе усă куратпăр</string>
+    <string name="crash_screen_description">%s кĕтмен йăнăшпа тĕл пулчĕ. Йăнăш логĕсене сыхласа contact@asgardverse.com адреспа ярса парăр.</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Аниме, манга тата манхва сĕнĕвĕсене илме е кирек мĕнле темăпа калаçма Google урлă кĕрĕр.</string>
+    <string name="verse_ai_ready_body">Сирĕн AI пулăшуçă кĕнĕ тата хатĕр. Çăлкуçсемпе çыхăннă тулли чат çитес çĕнетÿре пулать.</string>
+    <string name="verse_about_support">Пулăшу</string>
+    <string name="verse_about_partnerships">Партнерлăх</string>
 </resources>
