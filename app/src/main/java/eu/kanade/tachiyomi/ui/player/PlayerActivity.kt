@@ -155,8 +155,10 @@ class PlayerActivity : BaseActivity(), PlayerHost {
     private var restoreAudioFocus: () -> Unit = {}
 
     private var hostRegistered = false
+
     @Volatile
     private var pendingVideoGeneration: Int = Int.MIN_VALUE
+
     @Volatile
     private var loadedEpisodeGeneration: Int = Int.MIN_VALUE
     private var pipRect: Rect? = null
