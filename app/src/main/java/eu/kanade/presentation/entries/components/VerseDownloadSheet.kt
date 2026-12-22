@@ -157,7 +157,7 @@ fun VerseDownloadSheet(
     LaunchedEffect(Unit) {
         freeBytes = withIOContext {
             val dir = storageManager.getDownloadsDirectory()
-            DiskUtil.getAvailableStorageSpace(dir)
+            dir?.let { DiskUtil.getAvailableStorageSpace(it) } ?: -1L
         }
     }
 
