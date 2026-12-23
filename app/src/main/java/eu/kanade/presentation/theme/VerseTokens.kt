@@ -160,24 +160,38 @@ val VerseShapes = Shapes(
 @Composable
 fun verseSkeletonColor(): Color = MaterialTheme.colorScheme.surfaceContainerHigh
 
+val VerseBrickRed = Color(0xFFC94635)
+val VerseBrickRedDeep = Color(0xFFA83526)
+val VerseBrickRedTextDark = Color(0xFFF06E5B)
+val VerseBrickRedTextLight = Color(0xFFAE3525)
+
 /**
- * Gold for text and icons (DESIGN.md §2/§9.6). Gold #E8B84B reads at
- * 10.35:1 on the dark navy surfaces but only 1.72–1.84:1 on light
- * surfaces, so in the light theme gold text/icons use the deep gold
- * #7A5A12 (≥5.63:1 on every light surface). Gold FILLS (buttons,
- * indicators, stars on cover overlays) always stay #E8B84B with
- * on-gold content — use colorScheme.primary for those, this for
- * anything drawn as text or icon strokes on a surface.
+ * Verse accent color for text and icons drawn on surfaces.
+ * In the Brick Red palette, the fill token (#C94635) pairs with white
+ * text at 4.76:1, while text/icon strokes use #F06E5B on dark navy
+ * surfaces (5.17:1–6.44:1) and #AE3525 on light surfaces (5.57:1–6.30:1).
+ * Legacy palettes fall back to their own primary color.
  */
 @Composable
-fun verseGoldTextColor(): Color {
+fun verseAccentTextColor(): Color {
     val scheme = MaterialTheme.colorScheme
-    return if (scheme.background.luminance() < 0.5f) {
-        scheme.primary
+    return if (scheme.primary == VerseBrickRed) {
+        if (scheme.background.luminance() < 0.5f) {
+            VerseBrickRedTextDark
+        } else {
+            VerseBrickRedTextLight
+        }
     } else {
-        Color(0xFF7A5A12)
+        scheme.primary
     }
 }
+
+/**
+ * Compatibility alias for [verseAccentTextColor] so existing call sites
+ * automatically follow the Verse Brick Red accent tokens.
+ */
+@Composable
+fun verseGoldTextColor(): Color = verseAccentTextColor()
 
 /**
  * Highlight color swept across skeleton placeholders. Always lighter

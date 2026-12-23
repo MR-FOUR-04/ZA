@@ -6,12 +6,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 
 /**
- * Verse active-state accent: gold on dark surfaces, deep gold on
- * light ones (DESIGN.md gold-text rule), keyed to the app theme's
+ * Verse active-state accent: terracotta brick red on dark surfaces
+ * (#F06E5B, >=5.17:1 on navy) and deep brick red on light surfaces
+ * (#AE3525, >=5.57:1 on light canvas), keyed to the app theme's
  * background rather than the system theme.
  */
 val ColorScheme.active: Color
     @Composable
     get() {
-        return if (background.luminance() < 0.5f) Color(0xFFE8B84B) else Color(0xFF7A5A12)
+        return if (background.luminance() < 0.5f) Color(0xFFF06E5B) else Color(0xFFAE3525)
     }

@@ -22,6 +22,7 @@ import eu.kanade.tachiyomi.ui.reader.viewer.ViewerNavigation.NavigationRegion
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.resume.VerseSmartResume
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import uy.kohesive.injekt.injectLazy
@@ -72,6 +73,11 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
      */
     private var currentPage: Any? = null
 
+    private val scrollPositionStore = WebtoonScrollPositionStore(activity.applicationContext)
+
+    private var pendingSmartResumeChapterId: Long? = null
+    private var pendingSmartResumeMinPage: Int = -1
+
     private val threshold: Int =
         Injekt.get<ReaderPreferences>()
             .readerHideThreshold()
@@ -88,7 +94,17 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
         recycler.adapter = adapter
         recycler.addOnScrollListener(
             object : RecyclerView.OnScrollListener() {
+                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                    if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                        saveCurrentScrollOffset()
+                    }
+                }
+
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    if (dy != 0) {
+                        pendingSmartResumeChapterId = null
+                        pendingSmartResumeMinPage = -1
+                    }
                     onScrolled()
 
                     if ((dy > threshold || dy < -threshold) && activity.viewModel.state.value.menuVisible) {
@@ -197,6 +213,7 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
      * Destroys this viewer. Called when leaving the reader or swapping viewers.
      */
     override fun destroy() {
+        saveCurrentScrollOffset()
         super.destroy()
         scope.cancel()
     }
@@ -246,7 +263,35 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
         if (recycler.isGone) {
             logcat { "Recycler first layout" }
             val pages = chapters.currChapter.pages ?: return
-            moveToPage(pages[min(chapters.currChapter.requestedPage, pages.lastIndex)])
+            if (pages.isEmpty()) return
+            val targetPageIndex = min(chapters.currChapter.requestedPage, pages.lastIndex).coerceAtLeast(0)
+            val chapterId = chapters.currChapter.chapter.id
+            val isChapterRead = chapters.currChapter.chapter.read
+            val saved = if (chapterId != null && !isChapterRead) {
+                scrollPositionStore.load(chapterId)
+            } else {
+                null
+            }
+            val viewportHeightPx = recycler.height.takeIf { it > 0 }
+                ?: activity.resources.displayMetrics.heightPixels
+            val plan = VerseSmartResume.computeWebtoonResumePlan(
+                targetPageIndex = targetPageIndex,
+                pageCount = pages.size,
+                savedAnchorPageIndex = saved?.anchorPageIndex,
+                savedAnchorTopOffsetPx = saved?.anchorTopOffsetPx,
+                savedLastReadPageIndex = saved?.lastReadPageIndex,
+                viewportHeightPx = viewportHeightPx,
+                isChapterRead = isChapterRead,
+            )
+            if (plan.offsetPx != 0 || plan.pageIndex != targetPageIndex) {
+                pendingSmartResumeChapterId = chapterId
+                pendingSmartResumeMinPage = targetPageIndex
+                currentPage = pages[targetPageIndex]
+            } else {
+                pendingSmartResumeChapterId = null
+                pendingSmartResumeMinPage = -1
+            }
+            moveToPage(pages[plan.pageIndex], offsetPx = plan.offsetPx)
             recycler.isVisible = true
         }
     }
@@ -255,9 +300,15 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
      * Tells this viewer to move to the given [page].
      */
     override fun moveToPage(page: ReaderPage) {
+        pendingSmartResumeChapterId = null
+        pendingSmartResumeMinPage = -1
+        moveToPage(page, offsetPx = 0)
+    }
+
+    private fun moveToPage(page: ReaderPage, offsetPx: Int) {
         val position = adapter.items.indexOf(page)
         if (position != -1) {
-            layoutManager.scrollToPositionWithOffset(position, 0)
+            layoutManager.scrollToPositionWithOffset(position, offsetPx)
             if (layoutManager.findLastEndVisibleItemPosition() == -1) {
                 onScrolled(pos = position)
             }
@@ -266,9 +317,49 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
         }
     }
 
+    private fun saveCurrentScrollOffset() {
+        if (recycler.isGone || activity.viewModel.isIncognitoMode) return
+        val chapter = adapter.currentChapter ?: return
+        val chapterId = chapter.chapter.id ?: return
+        if (chapter.chapter.read) {
+            scrollPositionStore.clear(chapterId)
+            return
+        }
+        val firstVisible = layoutManager.findFirstVisibleItemPosition()
+        val lastVisible = layoutManager.findLastVisibleItemPosition()
+        if (firstVisible == RecyclerView.NO_POSITION || lastVisible == RecyclerView.NO_POSITION) return
+        val lastEndItem = adapter.items.getOrNull(layoutManager.findLastEndVisibleItemPosition()) as? ReaderPage
+        val lastReadPageIndex = if (lastEndItem != null && lastEndItem.chapter == chapter) {
+            lastEndItem.index
+        } else {
+            chapter.chapter.last_page_read
+        }
+        for (adapterPos in firstVisible..lastVisible) {
+            val item = adapter.items.getOrNull(adapterPos) as? ReaderPage ?: continue
+            if (item.chapter != chapter) continue
+            val view = layoutManager.findViewByPosition(adapterPos) ?: continue
+            scrollPositionStore.save(
+                chapterId = chapterId,
+                anchorPageIndex = item.index,
+                anchorTopOffsetPx = view.top,
+                lastReadPageIndex = lastReadPageIndex,
+            )
+            return
+        }
+    }
+
     fun onScrolled(pos: Int? = null) {
         val position = pos ?: layoutManager.findLastEndVisibleItemPosition()
         val item = adapter.items.getOrNull(position)
+        val guardedChapterId = pendingSmartResumeChapterId
+        if (
+            guardedChapterId != null &&
+            item is ReaderPage &&
+            item.chapter.chapter.id == guardedChapterId &&
+            item.index < pendingSmartResumeMinPage
+        ) {
+            return
+        }
         val allowPreload = checkAllowPreload(item as? ReaderPage)
         if (item != null && currentPage != item) {
             currentPage = item
@@ -287,6 +378,7 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
             recycler.smoothScrollBy(0, -scrollDistance)
         } else {
             recycler.scrollBy(0, -scrollDistance)
+            saveCurrentScrollOffset()
         }
     }
 
@@ -298,6 +390,7 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
             recycler.smoothScrollBy(0, scrollDistance)
         } else {
             recycler.scrollBy(0, scrollDistance)
+            saveCurrentScrollOffset()
         }
     }
 

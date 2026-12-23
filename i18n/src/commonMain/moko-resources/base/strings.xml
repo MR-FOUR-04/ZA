@@ -970,7 +970,7 @@
 
 
     <string name="crash_screen_title">Whoops!</string>
-    <string name="crash_screen_description">%s ran into an unexpected error. We suggest you share the crash logs in our support channel on Discord.</string>
+    <string name="crash_screen_description">%s ran into an unexpected error. You can save the crash logs and send them to contact@asgardverse.com.</string>
     <string name="crash_screen_restart_application">Restart the application</string>
 
 
@@ -1645,4 +1645,60 @@
     <string name="verse_storage_full_open_settings">Open storage settings</string>
     <string name="verse_backup_saved_fallback">Your storage folder is unavailable, so this backup was saved in the app folder instead.</string>
     <string name="verse_storage_fallback_in_use">Storage folder unavailable — using the app folder for now</string>
+    <string name="verse_nav_ai">AI</string>
+    <string name="verse_ai_title">Verse AI</string>
+    <string name="verse_ai_sign_in_body">Sign in with Google to ask Verse AI for anime, manga, and manhwa recommendations or chat about any topic.</string>
+    <string name="verse_ai_ready_body">Your AI assistant is signed in and ready. Full source-aware chat is coming next.</string>
+    <string name="verse_about_support">Support</string>
+    <string name="verse_about_partnerships">Partnerships</string>
+    <string name="verse_dl_sheet_all">All</string>
+    <string name="verse_dl_sheet_auto_quality">Auto</string>
+    <string name="verse_dl_sheet_download_all">Download all</string>
+    <string name="verse_dl_sheet_download_selected">Download selected</string>
+    <string name="verse_dl_sheet_downloaded">Downloaded</string>
+    <string name="verse_dl_sheet_downloading">Downloading (%1$d)</string>
+    <string name="verse_dl_sheet_empty_filter">Nothing matches this filter</string>
+    <string name="verse_dl_sheet_eta_min">~%1$d min left</string>
+    <string name="verse_dl_sheet_eta_sec">~%1$d sec left</string>
+    <string name="verse_dl_sheet_free_space">Free: %1$s</string>
+    <string name="verse_dl_sheet_not_downloaded">Not downloaded</string>
+    <string name="verse_dl_sheet_paused">Paused</string>
+    <string name="verse_dl_sheet_quality">Quality</string>
+    <string name="verse_dl_sheet_quality_fallback">%1$s unavailable for %2$s — using %3$s</string>
+    <string name="verse_dl_sheet_quality_loading">Checking available qualities…</string>
+    <string name="verse_dl_sheet_queued">Queued</string>
+    <string name="verse_dl_sheet_selected_summary">%1$d selected · ~%2$s</string>
+    <string name="verse_dl_sheet_used_space">Used: %1$s</string>
+    <string name="verse_downloads_active_queue">Active downloads</string>
+    <string name="verse_downloads_delete_work_confirm">Delete all downloaded files for %1$s? Your reading and watching progress will stay in your library.</string>
+    <string name="verse_downloads_downloaded_titles">Downloaded titles</string>
+    <string name="verse_downloads_free_space">Free up space</string>
+    <string name="verse_downloads_free_space_confirm">Remove downloaded files for chapters you have read and episodes you have watched? Your library and progress will not be affected.</string>
+    <string name="verse_downloads_free_space_done">Freed %1$s (%2$d items removed)</string>
+    <string name="verse_downloads_free_space_none">No read chapters or watched episodes to remove</string>
+    <string name="verse_downloads_free_space_subtitle">Delete read chapters and watched episodes</string>
+    <string name="verse_downloads_work_meta">%1$d downloaded · %2$s</string>
+    <string name="verse_library_filter_favorites">Favorites</string>
+    <string name="verse_library_filter_reading">Reading</string>
+    <string name="verse_library_manage_downloads">Manage</string>
+    <string name="verse_library_storage_summary">%1$d downloaded · %2$s</string>
+    <string name="verse_ai_attach_image">Attach image</string>
+    <string name="verse_ai_drawer_history_empty">No conversations yet</string>
+    <string name="verse_ai_drawer_new_chat">New chat</string>
+    <string name="verse_ai_drawer_saved_info">My Saved Info</string>
+    <string name="verse_ai_drawer_search_chats">Search chats</string>
+    <string name="verse_ai_empty_subtitle">Ask for anime, manga, or manhwa picks from your sources, or chat about anything.</string>
+    <string name="verse_ai_empty_title">What are you in the mood for?</string>
+    <string name="verse_ai_error_daily_limit">You have reached today\'s limit. You can chat again at %1$s.</string>
+    <string name="verse_ai_error_unavailable">Verse AI could not respond right now. Please try again shortly or browse your sources.</string>
+    <string name="verse_ai_input_placeholder">Ask Verse AI anything…</string>
+    <string name="verse_ai_memories_empty">Nothing saved yet. Tell Verse AI your preferences naturally in chat.</string>
+    <string name="verse_ai_memories_subtitle">Preferences Verse AI remembers for you. Tap delete to remove any item.</string>
+    <string name="verse_ai_search_in_sources">Search in sources</string>
+    <string name="verse_ai_send">Send</string>
+    <string name="verse_ai_step_searching">Searching your sources</string>
+    <string name="verse_ai_step_understanding">Understanding your request</string>
+    <string name="verse_ai_step_writing">Writing reply</string>
+    <string name="verse_ai_thinking">Thinking</string>
+    <string name="verse_ai_video_not_supported">Videos are not supported. Please choose images only.</string>
 </resources>

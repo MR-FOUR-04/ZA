@@ -87,7 +87,6 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_cancel
 import tachiyomi.i18n.action_ok
 import tachiyomi.i18n.action_retry
-import tachiyomi.i18n.communityStores_arabicVerified
 import tachiyomi.i18n.communityStores_descAmrkmn
 import tachiyomi.i18n.communityStores_descBilalmesk
 import tachiyomi.i18n.communityStores_descGeneric
@@ -1357,13 +1356,6 @@ fun StoreCard(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            if (entry.hasVerifiedArabic) {
-                                Text(
-                                    text = stringResource(MR.strings.communityStores_arabicVerified),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
                             Text(
                                 text = stringResource(
                                     MR.strings.communityStores_origin,

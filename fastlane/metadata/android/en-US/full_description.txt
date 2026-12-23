@@ -1,13 +1,13 @@
-Verse is a free, open-source reader and player for manga, manhwa, manhua and anime on Android. It hosts no content of its own: you add the sources you want to read and watch from, and Verse gives you one library, one reader and one player for all of them.
+Verse is a free Android app for reading manga and manhwa and watching anime. Enjoy one unified library, a smooth reader, a powerful video player, and franchise pages that connect seasons, movies, and manga in one place.
 <h3>Features</h3>
 <ul>
-<li>Read and watch from sources you add yourself — Verse ships empty and hosts nothing.</li>
-<li>A configurable reader with multiple viewers, reading directions and page layouts.</li>
-<li>A configurable player built on mpv-android, with skip-intro support and playback settings.</li>
-<li>Discovery across your sources, with trending titles and genre filters.</li>
+<li>One unified library for manga, manhwa, manhua, and anime.</li>
+<li>A configurable reader with vertical scroll, multiple reading directions, and smooth resume.</li>
+<li>A configurable video player built on mpv-android with skip-intro support and playback controls.</li>
+<li>Unified discovery with trending titles, franchise pages, and genre filters.</li>
 <li>Tracker support: MyAnimeList, AniList, Kitsu, MangaUpdates, Shikimori, Simkl, and Bangumi.</li>
-<li>Lists and categories to organize your library, with scheduled updates for new chapters and episodes.</li>
-<li>Light and dark themes, and an interface available in 67 languages.</li>
-<li>Backups you control, stored locally or in your own cloud service.</li>
+<li>Lists, categories, and scheduled updates for new chapters and episodes.</li>
+<li>Light and dark themes, with an interface available in 67 languages.</li>
+<li>Local and cloud backups under your control.</li>
 </ul>
-Verse is free and open source. It contains no ads and no hosted catalog: what you can read and watch depends entirely on the sources you choose to add.
+Support: contact@asgardverse.com · Partnerships: business@asgardverse.com

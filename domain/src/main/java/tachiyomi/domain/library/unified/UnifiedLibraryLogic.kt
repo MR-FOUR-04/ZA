@@ -22,6 +22,13 @@ object UnifiedLibraryLogic {
         MANHWA,
     }
 
+    enum class StatusFilter {
+        ALL,
+        DOWNLOADED,
+        READING,
+        FAVORITES,
+    }
+
     /** One row of the unified library, wrapping either a manga or an anime. */
     data class Entry(
         val manga: LibraryManga?,
@@ -42,6 +49,8 @@ object UnifiedLibraryLogic {
         val readCount: Long,
         val latestUpload: Long = 0,
         val fetchedAt: Long = 0,
+        val downloadCount: Int = 0,
+        val downloadSizeBytes: Long = 0L,
     ) {
         val isAnime: Boolean
             get() = anime != null
@@ -213,6 +222,16 @@ object UnifiedLibraryLogic {
             TypeFilter.MANGA ->
                 entry.type != WorkType.ANIME &&
                     (entry.type != WorkType.MANHWA || unresolvedManga)
+        }
+    }
+
+    /** Status filter chip matching (All / Downloaded / Reading / Favorites). */
+    fun matchesStatusFilter(entry: Entry, filter: StatusFilter): Boolean {
+        return when (filter) {
+            StatusFilter.ALL -> true
+            StatusFilter.DOWNLOADED -> entry.downloadCount > 0
+            StatusFilter.READING -> entry.readCount > 0 && entry.unreadCount > 0
+            StatusFilter.FAVORITES -> entry.manga?.manga?.favorite == true || entry.anime?.anime?.favorite == true
         }
     }
 

@@ -226,6 +226,8 @@ class ReaderViewModel @JvmOverloads constructor(
     }
 
     private val incognitoMode: Boolean by lazy { getIncognitoState.await(manga?.source) }
+    val isIncognitoMode: Boolean
+        get() = incognitoMode
     private val downloadAheadAmount = downloadPreferences.autoDownloadWhileReading().get()
 
     init {

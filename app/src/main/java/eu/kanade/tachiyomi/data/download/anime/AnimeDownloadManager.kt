@@ -65,6 +65,12 @@ class AnimeDownloadManager(
     val queueState
         get() = downloader.queueState
 
+    val downloadSpeedBytesPerSec
+        get() = downloader.downloadSpeedBytesPerSec
+
+    val qualityFallbackEvent
+        get() = downloader.qualityFallbackEvent
+
     // For use by DownloadService only
     fun downloaderStart() = downloader.start()
     fun downloaderStop(reason: String? = null) = downloader.stop(reason)

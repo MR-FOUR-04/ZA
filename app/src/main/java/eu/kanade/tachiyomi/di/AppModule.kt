@@ -17,6 +17,8 @@ import dataanime.Episodes
 import eu.kanade.domain.track.anime.store.DelayedAnimeTrackingStore
 import eu.kanade.domain.track.manga.store.DelayedMangaTrackingStore
 import eu.kanade.tachiyomi.BuildConfig
+import eu.kanade.tachiyomi.data.ai.VerseAiSourceIndex
+import eu.kanade.tachiyomi.data.ai.VerseAiStore
 import eu.kanade.tachiyomi.data.backend.NoOpVersePushTokenProvider
 import eu.kanade.tachiyomi.data.backend.VerseAuthManager
 import eu.kanade.tachiyomi.data.backend.VerseBackendApi
@@ -234,6 +236,8 @@ class AppModule(val app: Application) : InjektModule {
         addSingletonFactory { VerseTokenStore(app, get()) }
         addSingletonFactory { VerseLocalSocialStore(app, get()) }
         addSingletonFactory { VerseBackendApi(get(), get(), get(), get()) }
+        addSingletonFactory { VerseAiStore(app, get()) }
+        addSingletonFactory { VerseAiSourceIndex(get(), get(), get(), get(), get()) }
         addSingletonFactory {
             VerseAuthManager(
                 context = app,

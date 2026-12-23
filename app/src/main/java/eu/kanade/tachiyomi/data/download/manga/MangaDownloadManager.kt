@@ -67,6 +67,9 @@ class MangaDownloadManager(
     val queueState
         get() = downloader.queueState
 
+    val downloadSpeedBytesPerSec
+        get() = downloader.downloadSpeedBytesPerSec
+
     // For use by DownloadService only
     fun downloaderStart() = downloader.start()
     fun downloaderStop(reason: String? = null) = downloader.stop(reason)

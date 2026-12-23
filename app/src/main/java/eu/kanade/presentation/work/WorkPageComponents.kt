@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.ZoomIn
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -62,6 +64,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
@@ -87,6 +90,7 @@ import eu.kanade.presentation.theme.components.SectionHeader
 import eu.kanade.presentation.theme.components.SkeletonRow
 import eu.kanade.presentation.theme.components.VersePrimaryButton
 import eu.kanade.presentation.theme.components.VerseSecondaryButton
+import eu.kanade.presentation.theme.verseAccentTextColor
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.theme.verseShimmer
 import eu.kanade.tachiyomi.source.model.SManga
@@ -96,6 +100,7 @@ import tachiyomi.domain.work.model.RelationKind
 import tachiyomi.domain.work.model.WorkCharacter
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_download
 import tachiyomi.i18n.action_retry
 import tachiyomi.i18n.action_webview_refresh
 import tachiyomi.i18n.add_to_library
@@ -498,6 +503,8 @@ fun WorkPrimaryActions(
     moreItems: List<WorkMenuItem>,
     modifier: Modifier = Modifier,
     primaryEnabled: Boolean = true,
+    onDownloadClick: (() -> Unit)? = null,
+    downloadedCount: Int = 0,
 ) {
     Column(
         modifier = modifier
@@ -505,13 +512,33 @@ fun WorkPrimaryActions(
             .padding(horizontal = VerseSpacing.screen),
         verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
     ) {
-        VersePrimaryButton(
-            text = primaryLabel,
-            onClick = onPrimary,
-            icon = primaryIcon,
-            enabled = primaryEnabled,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        if (onDownloadClick != null) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                VersePrimaryButton(
+                    text = primaryLabel,
+                    onClick = onPrimary,
+                    icon = primaryIcon,
+                    enabled = primaryEnabled,
+                    modifier = Modifier.weight(1f),
+                )
+                WorkDownloadActionButton(
+                    downloadedCount = downloadedCount,
+                    onClick = onDownloadClick,
+                )
+            }
+        } else {
+            VersePrimaryButton(
+                text = primaryLabel,
+                onClick = onPrimary,
+                icon = primaryIcon,
+                enabled = primaryEnabled,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         if (onToggleLibrary != null || moreItems.isNotEmpty()) {
             // Action-oriented toggle label: it says what tapping
             // does. The filled heart marks the in-library state.
@@ -598,6 +625,48 @@ fun WorkPrimaryActions(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Download pill button placed beside the Read/Watch primary action. */
+@Composable
+private fun WorkDownloadActionButton(
+    downloadedCount: Int,
+    onClick: () -> Unit,
+) {
+    val label = stringResource(MR.strings.action_download)
+    Surface(
+        shape = RoundedCornerShape(VerseRadius.pill),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier
+            .sizeIn(minWidth = 52.dp, minHeight = 52.dp)
+            .clip(RoundedCornerShape(VerseRadius.pill))
+            .semantics {
+                role = Role.Button
+                contentDescription = label
+            }
+            .clickable(onClick = onClick),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Download,
+                contentDescription = null,
+                tint = verseAccentTextColor(),
+                modifier = Modifier.size(22.dp),
+            )
+            if (downloadedCount > 0) {
+                Text(
+                    text = if (downloadedCount > 999) "999+" else downloadedCount.toString(),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
             }
         }
     }

@@ -55,6 +55,8 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.core.metadata.comicinfo.COMIC_INFO_FILE
 import tachiyomi.core.metadata.comicinfo.ComicInfo
 import tachiyomi.domain.category.manga.interactor.GetMangaCategories
+import tachiyomi.domain.download.AdaptiveDownloadPolicy
+import tachiyomi.domain.download.DownloadSpeedTracker
 import tachiyomi.domain.download.service.DownloadPreferences
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.items.chapter.model.Chapter
@@ -116,6 +118,12 @@ class MangaDownloader(
      * The throttler used to control the download speed.
      */
     private val throttler = Throttler()
+
+    private val throttleLock = Any()
+    private val sourceThrottleStates = mutableMapOf<Long, AdaptiveDownloadPolicy.SourceThrottleState>()
+    private val speedTracker = DownloadSpeedTracker()
+    private val _downloadSpeedBytesPerSec = MutableStateFlow(0L)
+    val downloadSpeedBytesPerSec = _downloadSpeedBytesPerSec.asStateFlow()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var downloaderJob: Job? = null
@@ -220,6 +228,8 @@ class MangaDownloader(
         }
 
         isPaused = false
+        speedTracker.reset()
+        _downloadSpeedBytesPerSec.value = 0L
 
         MangaDownloadJob.stop(context)
     }
@@ -232,6 +242,8 @@ class MangaDownloader(
      */
     fun stopForWorkerStop() {
         cancelDownloaderJob()
+        speedTracker.reset()
+        _downloadSpeedBytesPerSec.value = 0L
         queueState.value
             .filter { it.status == MangaDownload.State.DOWNLOADING }
             .forEach { it.status = MangaDownload.State.ERROR }
@@ -257,6 +269,8 @@ class MangaDownloader(
      */
     fun pause() {
         cancelDownloaderJob()
+        speedTracker.reset()
+        _downloadSpeedBytesPerSec.value = 0L
         queueState.value
             .filter { it.status == MangaDownload.State.DOWNLOADING }
             .forEach { it.status = MangaDownload.State.QUEUE }
@@ -459,10 +473,12 @@ class MangaDownloader(
 
             download.status = MangaDownload.State.DOWNLOADING
 
-            // Start downloading images, consider we can have downloaded images already
-            // Concurrently do 2 pages at a time
+            // Start downloading images, consider we can have downloaded images already.
+            // Adaptive concurrency starts at 4 parallel pages (up to 6 when healthy)
+            // and automatically steps down if the source throttles.
+            val pageConcurrency = currentSourceConcurrency(download.source.id)
             pageList.asFlow()
-                .flatMapMerge(concurrency = 2) { page ->
+                .flatMapMerge(concurrency = pageConcurrency) { page ->
                     flow {
                         // Fetch image URL if necessary
                         if (page.imageUrl.isNullOrEmpty()) {
@@ -603,6 +619,10 @@ class MangaDownloader(
         page.progress = 0
         var firstAttempt = true
         return flow {
+            val backoffWaitMs = remainingSourceBackoffMs(source.id)
+            if (backoffWaitMs > 0L) {
+                delay(backoffWaitMs)
+            }
             if (firstAttempt) {
                 // Drop partials left by earlier runs: the image URL may have
                 // changed since, so range-resuming them could splice two
@@ -664,6 +684,13 @@ class MangaDownloader(
                     throttledSource.saveTo(output)
                 }
                 throttledSource.close()
+                val writtenBytes = (file.length() - existingSize).coerceAtLeast(0L)
+                if (writtenBytes > 0L) {
+                    val now = System.currentTimeMillis()
+                    speedTracker.recordBytes(writtenBytes, now)
+                    _downloadSpeedBytesPerSec.value = speedTracker.bytesPerSecond(now)
+                }
+                recordSourceSuccess(source.id)
                 val extension = getImageExtension(response, file)
                 if (!file.renameTo("$filename.$extension")) {
                     // The page is not finalized under its real name; fail so
@@ -678,10 +705,13 @@ class MangaDownloader(
             }
             emit(file)
         }
-            // Retry 3 times, waiting 2, 4 and 8 seconds between attempts.
-            .retryWhen { _, attempt ->
+            // Retry 3 times with adaptive per-source backoff (honoring HTTP 429/503 Retry-After).
+            .retryWhen { cause, attempt ->
+                val httpCode = (cause as? HttpException)?.code
+                val retryAfter = (cause as? HttpException)?.retryAfterSeconds
+                val waitMs = recordSourceFailure(source.id, httpCode, retryAfter)
                 if (attempt < 3) {
-                    delay((2L shl attempt.toInt()) * 1000)
+                    delay(maxOf(waitMs, (2L shl attempt.toInt()) * 1000))
                     true
                 } else {
                     false
@@ -689,6 +719,30 @@ class MangaDownloader(
             }
             .flowOn(Dispatchers.IO)
             .first()
+    }
+
+    private fun currentSourceConcurrency(sourceId: Long): Int = synchronized(throttleLock) {
+        sourceThrottleStates[sourceId]?.concurrency ?: AdaptiveDownloadPolicy.DEFAULT_PAGE_CONCURRENCY
+    }
+
+    private fun remainingSourceBackoffMs(sourceId: Long): Long = synchronized(throttleLock) {
+        val state = sourceThrottleStates[sourceId] ?: return 0L
+        AdaptiveDownloadPolicy.remainingBackoffMs(state, System.currentTimeMillis())
+    }
+
+    private fun recordSourceSuccess(sourceId: Long) = synchronized(throttleLock) {
+        val current = sourceThrottleStates[sourceId] ?: AdaptiveDownloadPolicy.SourceThrottleState()
+        sourceThrottleStates[sourceId] = AdaptiveDownloadPolicy.onSuccess(current)
+    }
+
+    private fun recordSourceFailure(sourceId: Long, httpCode: Int?, retryAfterSeconds: Long?): Long {
+        return synchronized(throttleLock) {
+            val now = System.currentTimeMillis()
+            val current = sourceThrottleStates[sourceId] ?: AdaptiveDownloadPolicy.SourceThrottleState()
+            val updated = AdaptiveDownloadPolicy.onFailure(current, httpCode, retryAfterSeconds, now)
+            sourceThrottleStates[sourceId] = updated
+            AdaptiveDownloadPolicy.remainingBackoffMs(updated, now)
+        }
     }
 
     /**

@@ -50,6 +50,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -74,6 +75,7 @@ import eu.kanade.presentation.entries.components.EntryBottomActionMenu
 import eu.kanade.presentation.entries.components.EntryToolbar
 import eu.kanade.presentation.entries.components.ItemHeader
 import eu.kanade.presentation.entries.components.MissingItemCountListItem
+import eu.kanade.presentation.entries.components.VerseMangaDownloadSheetHost
 import eu.kanade.presentation.entries.components.entrySortLabel
 import eu.kanade.presentation.entries.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.entries.manga.components.MangaChapterListItem
@@ -209,6 +211,12 @@ fun MangaScreen(
     val onSettingsClicked: (() -> Unit)? = {
         navigator.push(MangaSourcePreferencesScreen(state.source.id))
     }.takeIf { state.source is ConfigurableSource }
+    var showDownloadSheet by rememberSaveable { mutableStateOf(false) }
+    val onOpenDownloadSheet: (() -> Unit)? = if (onDownloadChapter != null && state.chapters.isNotEmpty()) {
+        { showDownloadSheet = true }
+    } else {
+        null
+    }
 
     if (!isTabletUi) {
         MangaScreenSmallImpl(
@@ -255,6 +263,7 @@ fun MangaScreen(
             onVerseCreateListAndAdd = onVerseCreateListAndAdd,
             onVerseSignInClick = onVerseSignInClick,
             onManualMatchClick = onManualMatchClick,
+            onOpenDownloadSheet = onOpenDownloadSheet,
         )
     } else {
         MangaScreenLargeImpl(
@@ -301,6 +310,15 @@ fun MangaScreen(
             onVerseCreateListAndAdd = onVerseCreateListAndAdd,
             onVerseSignInClick = onVerseSignInClick,
             onManualMatchClick = onManualMatchClick,
+            onOpenDownloadSheet = onOpenDownloadSheet,
+        )
+    }
+
+    if (showDownloadSheet && onDownloadChapter != null) {
+        VerseMangaDownloadSheetHost(
+            state = state,
+            onDownloadChapter = onDownloadChapter,
+            onDismissRequest = { showDownloadSheet = false },
         )
     }
 }
@@ -319,6 +337,7 @@ private fun MangaWorkHeader(
     onSearch: (query: String, global: Boolean) -> Unit,
     onRefresh: (() -> Unit)?,
     appBarPadding: Dp,
+    onOpenDownloadSheet: (() -> Unit)? = null,
 ) {
     val manga = state.manga
     val metadata = state.metadata
@@ -407,6 +426,7 @@ private fun MangaWorkHeader(
         // DESIGN.md §5 order: primary action first, then genres, then the
         // short synopsis. Sections carry their own 24dp top gap.
         Spacer(modifier = Modifier.height(VerseSpacing.screen))
+        val downloadedChapters = remember(state.chapters) { state.chapters.count { it.isDownloaded } }
         WorkPrimaryActions(
             primaryLabel = primaryLabel,
             primaryIcon = primaryIcon,
@@ -414,6 +434,8 @@ private fun MangaWorkHeader(
             inLibrary = manga.favorite,
             onToggleLibrary = onAddToLibraryClicked,
             moreItems = moreItems,
+            onDownloadClick = onOpenDownloadSheet,
+            downloadedCount = downloadedChapters,
         )
         if (genres.isNotEmpty()) {
             Spacer(modifier = Modifier.height(VerseSpacing.screen))
@@ -686,6 +708,7 @@ private fun MangaScreenSmallImpl(
     onVerseCreateListAndAdd: (title: String, visibility: String) -> Unit = { _, _ -> },
     onVerseSignInClick: () -> Unit = {},
     onManualMatchClick: () -> Unit = {},
+    onOpenDownloadSheet: (() -> Unit)? = null,
 ) {
     val chapterListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
 
@@ -861,6 +884,7 @@ private fun MangaScreenSmallImpl(
                             // the single Refresh; the synopsis stays quiet.
                             onRefresh = onRefresh.takeIf { state.chapters.isNotEmpty() },
                             appBarPadding = topPadding,
+                            onOpenDownloadSheet = onOpenDownloadSheet,
                         )
                     }
 
@@ -1046,6 +1070,7 @@ fun MangaScreenLargeImpl(
     onVerseCreateListAndAdd: (title: String, visibility: String) -> Unit = { _, _ -> },
     onVerseSignInClick: () -> Unit = {},
     onManualMatchClick: () -> Unit = {},
+    onOpenDownloadSheet: (() -> Unit)? = null,
 ) {
     val layoutDirection = LocalLayoutDirection.current
     val density = LocalDensity.current
@@ -1175,6 +1200,7 @@ fun MangaScreenLargeImpl(
                             onSearch = onSearch,
                             onRefresh = onRefresh.takeIf { state.chapters.isNotEmpty() },
                             appBarPadding = contentPadding.calculateTopPadding(),
+                            onOpenDownloadSheet = onOpenDownloadSheet,
                         )
                         // Same section order as the phone layout:
                         // franchise, characters, related, ratings.

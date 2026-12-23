@@ -235,4 +235,19 @@ class UnifiedLibraryLogicTest {
         entry("x", read = 5, total = 0).progress shouldBe 0f
         entry("x", read = 20, total = 10).progress shouldBe 1f
     }
+
+    @Test
+    fun `matchesStatusFilter filters downloaded and actively reading entries`() {
+        val downloaded = entry("dl", read = 0, unread = 5).copy(downloadCount = 3)
+        val reading = entry("reading", read = 2, unread = 4)
+        val finished = entry("done", read = 10, unread = 0)
+
+        UnifiedLibraryLogic.matchesStatusFilter(downloaded, UnifiedLibraryLogic.StatusFilter.ALL) shouldBe true
+        UnifiedLibraryLogic.matchesStatusFilter(downloaded, UnifiedLibraryLogic.StatusFilter.DOWNLOADED) shouldBe true
+        UnifiedLibraryLogic.matchesStatusFilter(reading, UnifiedLibraryLogic.StatusFilter.DOWNLOADED) shouldBe false
+
+        UnifiedLibraryLogic.matchesStatusFilter(reading, UnifiedLibraryLogic.StatusFilter.READING) shouldBe true
+        UnifiedLibraryLogic.matchesStatusFilter(finished, UnifiedLibraryLogic.StatusFilter.READING) shouldBe false
+        UnifiedLibraryLogic.matchesStatusFilter(downloaded, UnifiedLibraryLogic.StatusFilter.READING) shouldBe false
+    }
 }

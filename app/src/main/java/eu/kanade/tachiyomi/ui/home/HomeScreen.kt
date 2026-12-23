@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CollectionsBookmark
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Home
@@ -64,12 +66,13 @@ import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
 import cafe.adriel.voyager.navigator.tab.TabNavigator
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.domain.ui.UiPreferences
-import eu.kanade.presentation.theme.verseGoldTextColor
+import eu.kanade.presentation.theme.verseAccentTextColor
 import eu.kanade.presentation.util.Screen
 import eu.kanade.presentation.util.isTabletUi
 import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
 import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
+import eu.kanade.tachiyomi.ui.ai.VerseAiTab
 import eu.kanade.tachiyomi.ui.browse.BrowseTab
 import eu.kanade.tachiyomi.ui.download.DownloadsTab
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
@@ -118,13 +121,14 @@ import uy.kohesive.injekt.api.get
 import uy.kohesive.injekt.injectLazy
 
 /**
- * Verse navigation shell (UI rebuild).
+ * Verse navigation shell.
  *
- * Bottom bar (icons always labeled): Home | Discover | Library | Profile.
+ * Bottom bar (icons always labeled): Home | Discover | AI | Library | Profile.
  *
  * Tab -> screen map:
  * - Home     -> [HomeTab]
  * - Discover -> [BrowseTab] (titles itself "Discover")
+ * - AI       -> [VerseAiTab]
  * - Library  -> [UnifiedLibraryTab]
  * - Profile  -> [VerseProfileTab]
  *
@@ -160,10 +164,11 @@ object HomeScreen : Screen() {
 
     private val uiPreferences: UiPreferences by injectLazy()
 
-    /** The four Verse tabs, in bottom-bar order. */
+    /** The five Verse tabs, in bottom-bar order. */
     private val tabs: List<eu.kanade.presentation.util.Tab> = listOf(
         HomeTab,
         BrowseTab,
+        VerseAiTab,
         UnifiedLibraryTab,
         VerseProfileTab,
     )
@@ -279,6 +284,8 @@ object HomeScreen : Screen() {
                         when (it) {
                             is Tab.Home -> tabNavigator.current = HomeTab
 
+                            is Tab.Ai -> tabNavigator.current = VerseAiTab
+
                             is Tab.AnimeLib -> {
                                 tabNavigator.current = UnifiedLibraryTab
                                 it.animeIdToOpen?.let { id -> navigator.push(AnimeScreen(id)) }
@@ -337,8 +344,8 @@ object HomeScreen : Screen() {
         NavigationBarItem(
             selected = selected,
             colors = NavigationBarItemDefaults.colors(
-                selectedIconColor = verseGoldTextColor(),
-                selectedTextColor = verseGoldTextColor(),
+                selectedIconColor = verseAccentTextColor(),
+                selectedTextColor = verseAccentTextColor(),
                 indicatorColor = Color.Transparent,
                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -382,8 +389,8 @@ object HomeScreen : Screen() {
         NavigationRailItem(
             selected = selected,
             colors = NavigationRailItemDefaults.colors(
-                selectedIconColor = verseGoldTextColor(),
-                selectedTextColor = verseGoldTextColor(),
+                selectedIconColor = verseAccentTextColor(),
+                selectedTextColor = verseAccentTextColor(),
                 indicatorColor = Color.Transparent,
                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -414,16 +421,16 @@ object HomeScreen : Screen() {
     }
 
     /**
-     * One shared label style for all four nav items, sized
+     * One shared label style for all five nav items, sized
      * so every label fits whole. At the shipped 13sp the
      * one-line cap ellipsized labels even at fontScale 1.0
      * (Georgian Library, Tamil Discover at 320dp), and the
      * Arabic Profile label truncated at fontScale 1.6 at
      * every width. Labels may now take two lines, and the
      * shared size shrinks in measured steps — the largest
-     * size at which all four labels fit two lines with no
+     * size at which all five labels fit two lines with no
      * word broken inside [labelMaxWidth] — down to an
-     * effective 10sp floor, so the four labels always
+     * effective 10sp floor, so the five labels always
      * match each other and none loses glyphs. The bar
      * grows past 80dp when two lines need it (the Scaffold
      * inset follows the measured bar height), the items
@@ -1205,7 +1212,7 @@ object HomeScreen : Screen() {
         ) {
             // One icon set for the whole bar: Material outlined
             // icons, filled when the tab is active, one stroke
-            // weight across Home/Discover/Library/Profile.
+            // weight across Home/Discover/AI/Library/Profile.
             val selected = LocalTabNavigator.current.current::class == tab::class
             val unifiedIcon = verseNavIcon(tab, selected)
             // Icon carries no description: the visible tab label
@@ -1241,6 +1248,10 @@ object HomeScreen : Screen() {
             HomeTab::class.isInstance(tab) -> if (selected) Icons.Filled.Home else Icons.Outlined.Home
 
             BrowseTab::class.isInstance(tab) -> if (selected) Icons.Filled.Explore else Icons.Outlined.Explore
+
+            VerseAiTab::class.isInstance(tab) -> {
+                if (selected) Icons.Filled.AutoAwesome else Icons.Outlined.AutoAwesome
+            }
 
             UnifiedLibraryTab::class.isInstance(tab) -> {
                 if (selected) Icons.Filled.CollectionsBookmark else Icons.Outlined.CollectionsBookmark
@@ -1299,6 +1310,7 @@ object HomeScreen : Screen() {
 
     sealed interface Tab {
         data object Home : Tab
+        data object Ai : Tab
         data class AnimeLib(val animeIdToOpen: Long? = null) : Tab
         data class Library(val mangaIdToOpen: Long? = null) : Tab
         data object Updates : Tab
