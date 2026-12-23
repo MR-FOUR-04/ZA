@@ -26,6 +26,8 @@ private val franchiseChainKinds = setOf(
     RelationKind.PREQUEL,
     RelationKind.PARENT,
     RelationKind.SEQUEL,
+    RelationKind.SIDE_STORY,
+    RelationKind.SPIN_OFF,
 )
 
 /**
@@ -47,17 +49,10 @@ private fun RelatedWork.identityKey(): String =
         ?: "title-${tachiyomi.domain.work.model.TitleNormalizer.normalize(title)}"
 
 /**
- * Builds the watch/read chain: chain members and the current work
- * merged into one list, deduped by identity, numbered by year across
- * the whole chain (relation order breaks year ties).
- *
- * The self card is the work the user opened, so it carries the opened
- * work's own title and cover unless the metadata identity is exact
- * (confidence 3). An adult self card below the ALL tier also uses the
- * opened work's cover and title: provider artwork for an adult work
- * never surfaces below ALL, not even as "you are here".
- * [excludedNormalizedTitles] drops provider entries the page already
- * shows from another relation source, so nothing appears twice.
+ * Builds the watch/read order across the whole franchise:
+ * prequels/parents -> this work -> sequels -> side stories -> spin-offs,
+ * breaking ties by release year so prequels are always ordered before sequels
+ * even if released later in real-world chronology.
  */
 fun franchiseChain(
     metadata: WorkMetadata,
@@ -81,9 +76,13 @@ fun franchiseChain(
     if (chainMembers.isEmpty()) return emptyList()
 
     fun relationRank(related: RelatedWork?): Int = when (related?.relation) {
-        RelationKind.PREQUEL, RelationKind.PARENT -> 0
-        null -> 1
-        else -> 2
+        RelationKind.PREQUEL -> 0
+        RelationKind.PARENT -> 1
+        null -> 2
+        RelationKind.SEQUEL -> 3
+        RelationKind.SIDE_STORY -> 4
+        RelationKind.SPIN_OFF -> 5
+        else -> 6
     }
 
     val useOpenedSelf = metadata.matchConfidence != 3 || (metadata.isAdult && !showAdult)
@@ -95,8 +94,8 @@ fun franchiseChain(
     )
     val merged = chainMembers.map { WorkFranchiseItem(it.title, it.coverUrl, it.year, it) } + self
     return merged.sortedWith(
-        compareBy<WorkFranchiseItem> { it.year ?: metadata.year ?: Int.MAX_VALUE }
-            .thenBy { relationRank(it.related) }
+        compareBy<WorkFranchiseItem> { relationRank(it.related) }
+            .thenBy { it.year ?: metadata.year ?: Int.MAX_VALUE }
             .thenBy(String.CASE_INSENSITIVE_ORDER) { it.title },
     )
 }

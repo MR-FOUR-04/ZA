@@ -867,6 +867,7 @@ data class WorkDetailsScreen(
                                     statusText = displayStatus,
                                     formatText = workFormatLabel(
                                         trustedMetadata?.format,
+                                        displayType,
                                     ).takeIf { !adultHidden },
                                     countText = null,
                                     onCoverClick = null,
@@ -899,7 +900,7 @@ data class WorkDetailsScreen(
                                 ratingLabel = heroRating?.second,
                                 year = displayYear,
                                 statusText = displayStatus,
-                                formatText = workFormatLabel(trustedMetadata?.format)
+                                formatText = workFormatLabel(trustedMetadata?.format, displayType)
                                     .takeIf { !adultHidden },
                                 countText = null,
                                 onCoverClick = null,
@@ -1127,7 +1128,7 @@ data class WorkDetailsScreen(
                                         value = workTypeLabel(displayType),
                                     ),
                                 )
-                                workFormatLabel(trustedMetadata?.format)?.let { format ->
+                                workFormatLabel(trustedMetadata?.format, displayType)?.let { format ->
                                     add(
                                         WorkFact(
                                             label = stringResource(MR.strings.verse_work_format),

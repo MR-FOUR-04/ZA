@@ -414,7 +414,7 @@ private fun MangaWorkHeader(
             ratingLabel = heroRating?.second,
             year = identityProviderMetadata?.year,
             statusText = statusText,
-            formatText = workFormatLabel(identityProviderMetadata?.format),
+            formatText = workFormatLabel(identityProviderMetadata?.format, workType),
             countText = if (totalChapters > 0) {
                 pluralStringResource(MR.plurals.manga_num_chapters, count = totalChapters, totalChapters)
             } else {

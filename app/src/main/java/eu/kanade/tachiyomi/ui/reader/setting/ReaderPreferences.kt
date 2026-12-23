@@ -54,6 +54,8 @@ class ReaderPreferences(
 
     fun showReadingMode() = preferenceStore.getBoolean("pref_show_reading_mode", true)
 
+    fun readerModeHintSeen() = preferenceStore.getBoolean("pref_verse_reader_mode_hint_seen", false)
+
     fun fullscreen() = preferenceStore.getBoolean("fullscreen", true)
 
     fun cutoutShort() = preferenceStore.getBoolean("cutout_short", true)

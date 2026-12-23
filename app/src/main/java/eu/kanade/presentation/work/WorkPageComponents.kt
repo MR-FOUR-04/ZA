@@ -1130,17 +1130,30 @@ fun WorkCharactersRow(
                             .size(56.dp)
                             .clip(CircleShape)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        AsyncImage(
-                            model = character.imageUrl,
-                            // The name Text directly below carries
-                            // the character's name; the portrait is
-                            // decorative so TalkBack does not stop
-                            // on it twice.
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize(),
+                        val initial = character.name.trim().firstOrNull()?.uppercase() ?: "?"
+                        Text(
+                            text = initial,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        val validUrl = character.imageUrl?.takeIf { url ->
+                            url.isNotBlank() && !url.contains("default.jpg", ignoreCase = true)
+                        }
+                        if (validUrl != null) {
+                            AsyncImage(
+                                model = validUrl,
+                                // The name Text directly below carries
+                                // the character's name; the portrait is
+                                // decorative so TalkBack does not stop
+                                // on it twice.
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
                     }
                     Text(
                         text = character.name,
@@ -1548,9 +1561,18 @@ fun workProviderStatusLabel(rawStatus: String?): String? {
 
 /** Provider format (TV, MOVIE, ONE_SHOT, Manhwa…) as a localized label. */
 @Composable
-fun workFormatLabel(rawFormat: String?): String? {
+fun workFormatLabel(
+    rawFormat: String?,
+    workType: WorkType? = null,
+): String? {
     val raw = rawFormat?.takeIf { it.isNotBlank() } ?: return null
-    return when (raw.uppercase().replace('-', '_').replace(' ', '_')) {
+    val normalized = raw.uppercase().replace('-', '_').replace(' ', '_')
+    // AniList reports generic "MANGA" format for Korean manhwa and Chinese manhua;
+    // omit it so the UI never contradicts the Manhwa / Manhua badge.
+    if (normalized == "MANGA" && (workType == WorkType.MANHWA || workType == WorkType.MANHUA)) {
+        return null
+    }
+    return when (normalized) {
         "TV" -> stringResource(MR.strings.verse_work_format_tv)
         "TV_SHORT" -> stringResource(MR.strings.verse_work_format_tv_short)
         "MOVIE" -> stringResource(MR.strings.verse_work_format_movie)

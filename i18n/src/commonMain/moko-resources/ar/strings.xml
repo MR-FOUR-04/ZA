@@ -1012,7 +1012,7 @@
     <string name="verse_work_average_rating">متوسط التقييم</string>
     <string name="verse_work_find_hint">ابحث في مصادرك عن هذا العمل.</string>
     <string name="verse_work_also_known_as">يُعرف أيضاً بـ</string>
-    <string name="verse_work_format">النوع</string>
+    <string name="verse_work_format">الصيغة</string>
     <string name="verse_work_year">السنة</string>
     <string name="verse_work_next_update">التحديث التالي</string>
     <string name="verse_work_related_on_source">مرتبط في هذا المصدر</string>
@@ -1176,9 +1176,9 @@
     <string name="verse_work_find_other_sources">البحث في مصادر أخرى</string>
     <string name="verse_work_format_doujinshi">Doujinshi</string>
     <string name="verse_work_format_light_novel">رواية خفيفة</string>
-    <string name="verse_work_format_manga">Manga</string>
-    <string name="verse_work_format_manhua">Manhua</string>
-    <string name="verse_work_format_manhwa">Manhwa</string>
+    <string name="verse_work_format_manga">مانغا</string>
+    <string name="verse_work_format_manhua">مانها</string>
+    <string name="verse_work_format_manhwa">مانهوا</string>
     <string name="verse_work_format_movie">فيلم</string>
     <string name="verse_work_format_music">موسيقى</string>
     <string name="verse_work_format_novel">رواية</string>
@@ -1623,4 +1623,7 @@
     <string name="verse_picker_loading">جارٍ تحميل المصادر المتاحة...</string>
     <string name="verse_picker_empty_lang">لم يتم العثور على مصادر لهذه اللغة حالياً. جرّب لغة أخرى أو أعد المحاولة.</string>
     <string name="verse_sources_advanced_stores">المتاجر المتقدمة والإضافات</string>
+    <string name="verse_reader_mode_tip">تفتح المانهوا تلقائياً بوضع التمرير العمودي المتواصل. يمكنك تغيير نمط القراءة أو الإعدادات في أي وقت من زر الإعدادات.</string>
+    <string name="verse_reader_mode_tip_settings">الإعدادات</string>
+    <string name="verse_reader_mode_tip_dismiss">فهمت</string>
 </resources>

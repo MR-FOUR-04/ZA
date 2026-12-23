@@ -78,6 +78,31 @@ import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import java.util.Locale
 
+private fun popularSourceRank(item: LanguageSourceItem): Int {
+    val key = "${item.name} ${item.pkgName.substringAfterLast('.')}".lowercase(Locale.ROOT)
+    val prioritized = listOf(
+        // Arabic manga & manhwa favorites
+        "teamx", "team x", "azora", "azoramoon", "3asq", "asq", "mangalek", "lekmanga",
+        "mangaswat", "swatmanga", "olympus", "dilar", "mangastarz", "queenscans",
+        "lavascans", "gmanga", "areamanga", "areascans", "kenmanga", "onma",
+        // Arabic anime favorites
+        "witanime", "anime4up", "anime3rb", "animelek", "animeblkom", "animeslayer",
+        "okanime", "xsanime", "animewitcher",
+        // English & global manga/manhwa favorites
+        "mangadex", "asura", "flame", "reaper", "luminous", "manhwatop", "toonily",
+        "manganato", "mangakakalot", "mangasee", "manga4life", "weebcentral", "bato",
+        "comick", "mangaplus", "webtoons",
+        // English & global anime favorites
+        "hianime", "aniwatch", "animepahe", "gogoanime", "allanime", "anikoto",
+        "animeonsen", "anidap", "anizone", "miruro", "anikai",
+        // French / Spanish / Portuguese favorites
+        "sushiscan", "scantrad", "mangascantrad", "anime-sama", "voiranime",
+        "tmo", "lectormanga", "olympusscanlation", "monoschinos", "animeflv",
+    )
+    val idx = prioritized.indexOfFirst { token -> key.contains(token) }
+    return if (idx >= 0) idx else Int.MAX_VALUE
+}
+
 private const val PICKER_ALL_LANG = "__all__"
 private const val PICKER_SIDE_ALL = 0
 private const val PICKER_SIDE_MANGA = 1
@@ -163,6 +188,7 @@ internal fun LanguageSourcePickerCard(
                 compareByDescending<LanguageSourceItem> { item ->
                     selectedLang != PICKER_ALL_LANG && item.lang.substringBefore('-') == selectedLang
                 }
+                    .thenBy { popularSourceRank(it) }
                     .thenByDescending { it.installed }
                     .thenBy { it.name.lowercase(Locale.ROOT) },
             )

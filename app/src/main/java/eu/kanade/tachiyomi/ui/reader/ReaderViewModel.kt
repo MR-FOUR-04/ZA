@@ -669,15 +669,47 @@ class ReaderViewModel @JvmOverloads constructor(
     }
 
     /**
-     * Returns the viewer position used by this manga or the default one.
+     * Returns the viewer position used by this manga or the resolved default.
+     * Manhwa, manhua, webtoon, and long-strip titles automatically default to
+     * vertical continuous scrolling ([ReadingMode.WEBTOON]) instead of paged mode.
      */
     fun getMangaReadingMode(resolveDefault: Boolean = true): Int {
         val default = readerPreferences.defaultReadingMode().get()
         val readingMode = ReadingMode.fromPreference(manga?.readingMode?.toInt())
         return when {
-            resolveDefault && readingMode == ReadingMode.DEFAULT -> default
+            resolveDefault && readingMode == ReadingMode.DEFAULT -> {
+                if (isWebtoonLikeManga(manga)) {
+                    ReadingMode.WEBTOON.flagValue
+                } else {
+                    default
+                }
+            }
             else -> manga?.readingMode?.toInt() ?: default
         }
+    }
+
+    private fun isWebtoonLikeManga(entry: tachiyomi.domain.entries.manga.model.Manga?): Boolean {
+        if (entry == null) return false
+        val genreText = entry.genre.orEmpty().joinToString(" ").lowercase(java.util.Locale.ROOT)
+        val titleText = entry.title.lowercase(java.util.Locale.ROOT)
+        val webtoonKeywords = listOf(
+            "manhwa",
+            "manhua",
+            "webtoon",
+            "long strip",
+            "long-strip",
+            "full color",
+            "korean",
+            "chinese",
+            "مانهوا",
+            "مانها",
+            "ويبتون",
+            "ويب تون",
+            "تلوين كامل",
+            "ملون",
+            "شريط طويل",
+        )
+        return webtoonKeywords.any { kw -> genreText.contains(kw) || titleText.contains(kw) }
     }
 
     /**

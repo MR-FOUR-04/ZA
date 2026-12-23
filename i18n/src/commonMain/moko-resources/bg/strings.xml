@@ -1451,4 +1451,7 @@
     <string name="verse_picker_loading">Loading available sources...</string>
     <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
     <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
+    <string name="verse_reader_mode_tip">Manhwa opens in vertical scroll automatically. You can switch reading mode or customize layout anytime from Reader Settings.</string>
+    <string name="verse_reader_mode_tip_settings">Settings</string>
+    <string name="verse_reader_mode_tip_dismiss">Got it</string>
 </resources>

@@ -1642,4 +1642,7 @@
     <string name="verse_picker_loading">Chargement des sources disponibles...</string>
     <string name="verse_picker_empty_lang">Aucune source trouvée pour cette langue pour le moment.</string>
     <string name="verse_sources_advanced_stores">Boutiques avancées et extensions</string>
+    <string name="verse_reader_mode_tip">Les manhwas s\'ouvrent en défilement vertical automatiquement. Changez le mode de lecture à tout moment depuis les paramètres.</string>
+    <string name="verse_reader_mode_tip_settings">Paramètres</string>
+    <string name="verse_reader_mode_tip_dismiss">Compris</string>
 </resources>
