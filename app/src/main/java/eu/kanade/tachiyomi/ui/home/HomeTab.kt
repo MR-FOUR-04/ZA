@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -1388,41 +1389,18 @@ private fun HeroScaffold(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                // Minimum, not exact: at large font scales the
-                // bottom-anchored text column needs more than the
-                // 16:9 height, and the hero (a LazyColumn item)
-                // grows instead of clipping the chip and title.
-                // The artwork layers use matchParentSize, not
-                // fillMaxSize: under the pager's unbounded height
-                // fillMaxSize would collapse, while
-                // matchParentSize fills the grown box.
                 .heightIn(min = heroHeight)
-                .clip(RoundedCornerShape(VerseRadius.hero)),
+                .clip(RoundedCornerShape(VerseRadius.hero))
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
         ) {
-            if (coverData == null) {
-                // No artwork at all: static error art, never an
-                // endless shimmer.
-                Image(
-                    painter = rememberResourceBitmapPainter(id = R.drawable.cover_error),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.matchParentSize(),
-                )
-            } else {
-                // Shimmer behind the image (visible while the artwork
-                // loads); the image itself carries no placeholder,
-                // only error art if the load fails.
-                Box(modifier = Modifier.matchParentSize().verseShimmer())
+            // Soft ambient backdrop derived from the same cover artwork so the
+            // hero card feels rich and cohesive while the crisp full poster
+            // below remains 100% uncropped.
+            if (coverData != null) {
                 AsyncImage(
                     model = coverData,
-                    // The title text below already names the hero; a
-                    // second description here would make TalkBack
-                    // repeat it.
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    // No opaque placeholder: the shimmer behind stays
-                    // visible until the artwork arrives.
-                    error = rememberResourceBitmapPainter(id = R.drawable.cover_error),
                     modifier = Modifier.matchParentSize(),
                 )
             }
@@ -1430,97 +1408,95 @@ private fun HeroScaffold(
                 modifier = Modifier
                     .matchParentSize()
                     .background(
-                        // Legibility scrim, not decoration: the stops
-                        // keep black at 0.75+ behind the whole text
-                        // block (chip, title, meta, buttons) in both
-                        // themes, so white text stays readable over
-                        // bright artwork, while the top of the banner
-                        // still shows through.
                         Brush.verticalGradient(
                             colorStops = arrayOf(
-                                0f to Color.Black.copy(alpha = 0.35f),
-                                0.20f to Color.Black.copy(alpha = 0.60f),
-                                0.40f to Color.Black.copy(alpha = 0.82f),
-                                0.65f to Color.Black.copy(alpha = 0.92f),
-                                1f to Color.Black.copy(alpha = 0.96f),
+                                0f to Color(0xFF0B1226).copy(alpha = 0.76f),
+                                0.55f to Color(0xFF0B1226).copy(alpha = 0.88f),
+                                1f to Color(0xFF0B1226).copy(alpha = 0.96f),
                             ),
                         ),
                     ),
             )
             Column(
                 modifier = Modifier
-                    .align(Alignment.BottomStart)
                     .fillMaxWidth()
                     .padding(VerseSpacing.lg),
             ) {
-                if (type != null) {
-                    HeroTypeChip(type = type)
-                    Spacer(modifier = Modifier.height(VerseSpacing.sm))
-                } else {
-                    // Reserve the chip's height so the hero stays
-                    // the same size whether the chip shows or not.
-                    Spacer(
-                        modifier = Modifier.height(heroChipHeight(heroWidth) + VerseSpacing.sm),
-                    )
-                }
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.displaySmall,
-                    color = Color.White,
-                    // Always reserve two lines: a one-line title must
-                    // not shrink the hero and shift the rows below
-                    // when the carousel rotates to a two-line title.
-                    minLines = 2,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (metaText.isNotEmpty()) {
-                    Row(
-                        modifier = Modifier.padding(top = VerseSpacing.xs),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(VerseSpacing.md),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    // Full uncropped 2:3 poster artwork so faces, logos, and
+                    // characters are always completely visible.
+                    Box(
+                        modifier = Modifier
+                            .width(104.dp)
+                            .aspectRatio(VerseCover.ASPECT_RATIO)
+                            .clip(RoundedCornerShape(VerseRadius.cover))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                     ) {
-                        // The star marks a score; progress text (Continue
-                        // hero) is not a score and gets no star.
-                        if (showStar) {
-                            Icon(
-                                imageVector = Icons.Filled.Star,
+                        if (coverData == null) {
+                            Image(
+                                painter = rememberResourceBitmapPainter(id = R.drawable.cover_error),
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp),
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.matchParentSize(),
+                            )
+                        } else {
+                            Box(modifier = Modifier.matchParentSize().verseShimmer())
+                            AsyncImage(
+                                model = coverData,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                error = rememberResourceBitmapPainter(id = R.drawable.cover_error),
+                                modifier = Modifier.matchParentSize(),
+                            )
+                        }
+                    }
+                    Column(
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        if (type != null) {
+                            HeroTypeChip(type = type)
+                            Spacer(modifier = Modifier.height(VerseSpacing.sm))
+                        } else {
+                            Spacer(
+                                modifier = Modifier.height(heroChipHeight(heroWidth) + VerseSpacing.sm),
                             )
                         }
                         Text(
-                            text = metaText,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White.copy(alpha = 0.9f),
-                            minLines = 1,
-                            // Unbounded, budgeted in heroMetaHeight:
-                            // progress counts reach four digits in
-                            // real libraries, and the one-line cap
-                            // ellipsized the count in 87 locale
-                            // cells at 320dp/fontScale 2.0; even a
-                            // two-line cap ellipsizes the Malayalam
-                            // and Tamil progress strings, which
-                            // need three lines there.
-                            maxLines = Int.MAX_VALUE,
+                            text = title,
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = Color.White,
+                            minLines = 2,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis,
                         )
+                        if (metaText.isNotEmpty()) {
+                            Row(
+                                modifier = Modifier.padding(top = VerseSpacing.xs),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
+                            ) {
+                                if (showStar) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Star,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
+                                Text(
+                                    text = metaText,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = Color.White.copy(alpha = 0.9f),
+                                    minLines = 1,
+                                    maxLines = Int.MAX_VALUE,
+                                )
+                            }
+                        }
                     }
-                } else {
-                    // Reserve the meta line even when there is no
-                    // meta text, keeping the hero height constant
-                    // across pages.
-                    Spacer(
-                        modifier = Modifier
-                            .padding(top = VerseSpacing.xs)
-                            .height(heroMetaHeight(heroWidth)),
-                    )
-                }
-                if (progress <= 0f) {
-                    // Reserve the progress bar's space so the
-                    // featured hero, the Continue hero, and the
-                    // skeleton share one height (see heroMinHeight).
-                    Spacer(modifier = Modifier.height(VerseSpacing.md + 4.dp))
                 }
                 if (progress > 0f) {
                     LinearProgressIndicator(
@@ -1534,21 +1510,6 @@ private fun HeroScaffold(
                         trackColor = Color.White.copy(alpha = 0.3f),
                     )
                 }
-                // Stacked, the gold primary keeps the full row on
-                // top — it is the hero's one primary action — and
-                // the secondary sits below it at full width, so
-                // both labels get every dp the hero offers and
-                // wrap whole instead of breaking mid-word (Arabic
-                // joined letters split under the old squeeze).
-                // Side by side survives only where the ported
-                // text-fit arithmetic shows both labels intact on
-                // one line. Labels wrap without a cap in both
-                // shapes (shared buttons), the
-                // primary keeps its 52dp floor and the secondary
-                // its 48dp floor, and TalkBack order is primary,
-                // then secondary, either way. A hero with no
-                // secondary (featured) keeps the single
-                // full-width row in both shapes.
                 if (stackedButtons && secondaryLabel != null && onSecondary != null) {
                     Column(
                         modifier = Modifier.padding(top = VerseSpacing.lg),
@@ -1571,8 +1532,6 @@ private fun HeroScaffold(
                         horizontalArrangement = Arrangement.spacedBy(VerseSpacing.md),
                         modifier = Modifier.padding(top = VerseSpacing.lg),
                     ) {
-                        // Primary takes the remaining width beside
-                        // the secondary's intrinsic width.
                         VersePrimaryButton(
                             text = primaryLabel,
                             onClick = onPrimary,

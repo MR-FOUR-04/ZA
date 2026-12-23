@@ -3,8 +3,6 @@ package eu.kanade.tachiyomi.ui.library.unified
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.graphics.res.animatedVectorResource
-import androidx.compose.animation.graphics.vector.AnimatedImageVector
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -274,24 +272,13 @@ import tachiyomi.presentation.core.i18n.stringResource
  */
 data object UnifiedLibraryTab : Tab {
 
-    @androidx.compose.animation.graphics.ExperimentalAnimationGraphicsApi
     override val options: TabOptions
         @Composable
-        get() {
-            val isSelected =
-                cafe.adriel.voyager.navigator.tab.LocalTabNavigator.current.current.key == key
-            val image = AnimatedImageVector.animatedVectorResource(
-                eu.kanade.tachiyomi.R.drawable.anim_library_enter,
-            )
-            return TabOptions(
-                index = 2u,
-                title = stringResource(MR.strings.label_library),
-                icon = androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter(
-                    image,
-                    isSelected,
-                ),
-            )
-        }
+        get() = TabOptions(
+            index = 2u,
+            title = stringResource(MR.strings.label_library),
+            icon = null,
+        )
 
     private val requestScrollTopEvent = kotlinx.coroutines.channels.Channel<Unit>(
         kotlinx.coroutines.channels.Channel.CONFLATED,

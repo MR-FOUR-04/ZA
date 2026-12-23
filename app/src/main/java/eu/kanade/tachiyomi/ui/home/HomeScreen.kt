@@ -1,14 +1,9 @@
 package eu.kanade.tachiyomi.ui.home
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.RowScope
@@ -157,7 +152,6 @@ object HomeScreen : Screen() {
         badgeRetryTick.update { it + 1 }
     }
 
-    private const val TAB_FADE_DURATION = 200
     private const val TAB_NAVIGATOR_KEY = "HomeTabs"
 
     /** Split points for unbreakable label segments: after space, hyphen, slash. */
@@ -249,17 +243,9 @@ object HomeScreen : Screen() {
                             .padding(contentPadding)
                             .consumeWindowInsets(contentPadding),
                     ) {
-                        AnimatedContent(
-                            targetState = tabNavigator.current,
-                            transitionSpec = {
-                                fadeIn(animationSpec = tween(durationMillis = TAB_FADE_DURATION)) togetherWith
-                                    fadeOut(animationSpec = tween(durationMillis = TAB_FADE_DURATION))
-                            },
-                            label = "tabContent",
-                        ) {
-                            tabNavigator.saveableState(key = "currentTab", it) {
-                                it.Content()
-                            }
+                        val currentTab = tabNavigator.current
+                        tabNavigator.saveableState(key = "currentTab", currentTab) {
+                            currentTab.Content()
                         }
                     }
                 }

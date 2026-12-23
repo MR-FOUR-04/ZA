@@ -124,6 +124,97 @@ object CrashReporter {
         }
     }
 
+    /**
+     * Captures Android 11+ OS-level process exit reasons (native crashes,
+     * uncaught Java crashes that bypassed GlobalExceptionHandler, ANRs,
+     * and low-memory kills) so even native/MIUI crashes are diagnosed.
+     */
+    fun reportRecentOsExitsAsync(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+        runCatching {
+            val appContext = context.applicationContext
+            thread(name = "verse-exit-info", isDaemon = true) {
+                runCatching { reportRecentOsExits(appContext) }
+            }
+        }
+    }
+
+    private fun reportRecentOsExits(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+        if (!isEnabled(context)) return
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager ?: return
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val lastTs = prefs.getLong("last-exit-ts", 0L)
+        val exits = am.getHistoricalProcessExitReasons(context.packageName, 0, 5)
+            .filter { info ->
+                info.timestamp > lastTs && info.reason in setOf(
+                    android.app.ApplicationExitInfo.REASON_CRASH,
+                    android.app.ApplicationExitInfo.REASON_CRASH_NATIVE,
+                    android.app.ApplicationExitInfo.REASON_ANR,
+                    android.app.ApplicationExitInfo.REASON_LOW_MEMORY,
+                    android.app.ApplicationExitInfo.REASON_SIGNALED,
+                )
+            }
+            .sortedBy { it.timestamp }
+        if (exits.isEmpty()) return
+
+        var newestTs = lastTs
+        val packageInfo = runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0)
+        }.getOrNull()
+        val versionCode = packageInfo?.let { PackageInfoCompat.getLongVersionCode(it).toInt() } ?: 0
+        val versionName = packageInfo?.versionName ?: ""
+
+        for (info in exits) {
+            if (info.timestamp > newestTs) newestTs = info.timestamp
+            val reasonName = when (info.reason) {
+                android.app.ApplicationExitInfo.REASON_CRASH -> "CRASH"
+                android.app.ApplicationExitInfo.REASON_CRASH_NATIVE -> "CRASH_NATIVE"
+                android.app.ApplicationExitInfo.REASON_ANR -> "ANR"
+                android.app.ApplicationExitInfo.REASON_LOW_MEMORY -> "LOW_MEMORY"
+                android.app.ApplicationExitInfo.REASON_SIGNALED -> "SIGNALED"
+                else -> "OTHER_${info.reason}"
+            }
+            val traceLines = buildList {
+                add("Reason: $reasonName status=${info.status} importance=${info.importance}")
+                add("Process: ${info.processName}")
+                info.description?.takeIf { it.isNotBlank() }?.let { add("Description: ${it.take(300)}") }
+                runCatching {
+                    info.traceInputStream?.bufferedReader()?.use { reader ->
+                        var count = 0
+                        while (count < 120) {
+                            val line = reader.readLine() ?: break
+                            if (line.isNotBlank()) {
+                                add(line.take(300))
+                                count++
+                            }
+                        }
+                    }
+                }
+            }
+            val trace = traceLines.joinToString("\n").take(MAX_TRACE_CHARS)
+            val exceptionClass = "os.exit.$reasonName"
+            val fp = fingerprint(exceptionClass, trace)
+            val json = JSONObject()
+                .put("reportId", UUID.randomUUID().toString())
+                .put("installId", installId(context))
+                .put("crashedAt", info.timestamp)
+                .put("appVersionCode", versionCode)
+                .put("appVersionName", versionName)
+                .put("androidSdk", Build.VERSION.SDK_INT)
+                .put("deviceManufacturer", Build.MANUFACTURER ?: "")
+                .put("deviceModel", Build.MODEL ?: "")
+                .put("reportType", "crash")
+                .put("context", "os-exit-info")
+                .put("isFatal", true)
+                .put("exceptionClass", exceptionClass)
+                .put("fingerprint", fp)
+                .put("stackTrace", trace)
+            post(json.toString())
+        }
+        prefs.edit().putLong("last-exit-ts", newestTs).apply()
+    }
+
     private fun uploadPending(context: Context) {
         if (!isEnabled(context)) {
             purgePending(context)

@@ -158,7 +158,6 @@ import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.http_server_start_failure
 import tachiyomi.i18n.unknown_error
 import tachiyomi.i18n.update_check_notification_download_complete
-import tachiyomi.i18n.updated_version
 import tachiyomi.i18n.verse_copied
 import tachiyomi.i18n.verse_storage_full_body
 import tachiyomi.i18n.verse_storage_full_open_settings
@@ -177,7 +176,6 @@ import tachiyomi.i18n.verse_update_required_message
 import tachiyomi.i18n.verse_update_required_title
 import tachiyomi.i18n.verse_update_verify_failed_message
 import tachiyomi.i18n.verse_update_verify_failed_title
-import tachiyomi.i18n.whats_new
 import tachiyomi.mi.data.AnimeDatabase
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.util.collectAsState
@@ -216,7 +214,7 @@ class MainActivity : BaseActivity() {
 
         super.onCreate(savedInstanceState)
 
-        val didMigration = Migrator.awaitAndRelease()
+        Migrator.awaitAndRelease()
 
         // Do not let the launcher create a new activity http://stackoverflow.com/questions/16283079
         if (!isTaskRoot) {
@@ -385,43 +383,6 @@ class MainActivity : BaseActivity() {
                     onFinished = {
                         preferences.firstRunV2TourDone().set(true)
                         firstRunDone = preferences.firstRunV2LanguageDone().get()
-                    },
-                )
-            }
-
-            var showChangelog by remember {
-                mutableStateOf(
-                    ChangelogDecision.shouldShow(
-                        previousVersionCode = Migrator.previousVersionCode,
-                        currentVersionCode = BuildConfig.VERSION_CODE,
-                        didMigration = didMigration,
-                        isDebug = BuildConfig.DEBUG,
-                    ),
-                )
-            }
-            if (showChangelog && firstRunDone) {
-                AlertDialog(
-                    onDismissRequest = { showChangelog = false },
-                    title = {
-                        Text(
-                            text = stringResource(MR.strings.updated_version, BuildConfig.VERSION_NAME),
-                        )
-                    },
-                    dismissButton = {
-                        TextButton(
-                            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = { openInBrowser(RELEASE_URL) },
-                        ) {
-                            Text(text = stringResource(MR.strings.whats_new))
-                        }
-                    },
-                    confirmButton = {
-                        TextButton(
-                            colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = { showChangelog = false },
-                        ) {
-                            Text(text = stringResource(MR.strings.action_ok))
-                        }
                     },
                 )
             }

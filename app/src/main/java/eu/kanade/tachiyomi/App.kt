@@ -133,6 +133,7 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
             AppSignatureGuard.status(applicationContext)
         }
         sendDailyAnonymousAnalyticsPing()
+        CrashReporter.reportRecentOsExitsAsync(applicationContext)
 
         // A restore queued before a process death resumes here:
         // the pending record survives, the wait does not.

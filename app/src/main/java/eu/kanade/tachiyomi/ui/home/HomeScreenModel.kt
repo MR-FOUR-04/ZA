@@ -1706,9 +1706,25 @@ class HomeScreenModel(
                     // last writer must still be tier-current.
                     val writeTier = sourcePreferences.mangaContentTier()
                     val writeShowAdult = writeTier == MangaContentTier.ALL
-                    val writeTrending = rawTrending.filter { writeShowAdult || !it.isAdult }
+                    val baseTrending = rawTrending.filter { writeShowAdult || !it.isAdult }
+                    val writeTrending = shuffleForCurrentSixHourWindow(baseTrending)
+                    val writeFeatured = shuffleForCurrentSixHourWindow(
+                        baseTrending.distinctBy { work -> work.anilistId },
+                        salt = 31L,
+                    ).take(FEATURED_COUNT)
                     val writePopular = freshPopular.mapNotNull { row ->
-                        visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())
+                        visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())?.let { visible ->
+                            visible.copy(
+                                mangaItems = shuffleForCurrentSixHourWindow(
+                                    visible.mangaItems,
+                                    salt = visible.sourceId,
+                                ),
+                                animeItems = shuffleForCurrentSixHourWindow(
+                                    visible.animeItems,
+                                    salt = visible.sourceId,
+                                ),
+                            )
+                        }
                     }
                     it.copy(
                         // Both network-backed rows empty after a load
@@ -1718,12 +1734,7 @@ class HomeScreenModel(
                         loadFailed = writeTrending.isEmpty() && writePopular.isEmpty(),
                         hasLoadedOnce = true,
                         trending = writeTrending,
-                        // Hero source decided once per load, here,
-                        // so the hero never swaps mid-refresh.
-                        // Deduped by work id before the cap, so
-                        // the hero never rotates one work twice.
-                        featured = writeTrending.distinctBy { it.anilistId }
-                            .take(FEATURED_COUNT),
+                        featured = writeFeatured,
                         popularRows = writePopular,
                     )
                 }
@@ -2638,7 +2649,17 @@ class HomeScreenModel(
         val adult: Map<String, Boolean>,
     )
 
+    private fun <T> shuffleForCurrentSixHourWindow(
+        items: List<T>,
+        salt: Long = 0L,
+    ): List<T> {
+        if (items.size <= 1) return items
+        val slot = System.currentTimeMillis() / SIX_HOUR_MS
+        return items.shuffled(kotlin.random.Random(slot * 1_000_003L + salt))
+    }
+
     private companion object {
+        const val SIX_HOUR_MS = 6L * 60L * 60L * 1000L
         const val POPULAR_TIMEOUT_MS = 10_000L
         const val POPULAR_ROW_SIZE = 15
         const val FEATURED_COUNT = 5
