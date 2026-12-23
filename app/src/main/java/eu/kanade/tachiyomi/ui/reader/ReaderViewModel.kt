@@ -684,6 +684,7 @@ class ReaderViewModel @JvmOverloads constructor(
                     default
                 }
             }
+
             else -> manga?.readingMode?.toInt() ?: default
         }
     }
