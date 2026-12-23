@@ -1892,28 +1892,6 @@ private fun heroButtonBlockHeight(heroWidth: Dp): Dp {
     val detailsTextWidth = with(density) {
         textMeasurer.measure(detailsLabel, labelStyle).size.width.toDp()
     }
-    // The M3 button's 58dp minimum width flcked = rowWidth < HERO_BUTTON_STACK_ROW_WIDTH || density.fontScale > 1f
-
-    fun buttonHeight(text: String, availableWidth: Dp, floor: Dp): Dp {
-        // Unbounded, matching the Verse buttons' label cap:
-        // the budget must predict every line the button will
-        // render, or the skeleton-to-hero jump reopens.
-        val textHeight = heroMeasuredTextHeight(
-            textMeasurer,
-            density,
-            text,
-            labelStyle,
-            availableWidth,
-            Int.MAX_VALUE,
-        )
-        return maxOf(floor, textHeight + 16.dp)
-    }
-
-    val buttonPadding = 48.dp
-    val primaryIconSpace = 28.dp
-    val detailsTextWidth = with(density) {
-        textMeasurer.measure(detailsLabel, labelStyle).size.width.toDp()
-    }
     // The M3 button's 58dp minimum width floors the
     // secondary beside the primary, so the primary's
     // remainder is budgeted against the floored width.
