@@ -1715,12 +1715,12 @@ class HomeScreenModel(
                     val writePopular = freshPopular.mapNotNull { row ->
                         visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())?.let { visible ->
                             visible.copy(
-                                mangaItems = shuffleForCurrentSixHourWindow(
-                                    visible.mangaItems,
+                                mangaEntries = shuffleForCurrentSixHourWindow(
+                                    visible.mangaEntries,
                                     salt = visible.sourceId,
                                 ),
-                                animeItems = shuffleForCurrentSixHourWindow(
-                                    visible.animeItems,
+                                animeEntries = shuffleForCurrentSixHourWindow(
+                                    visible.animeEntries,
                                     salt = visible.sourceId,
                                 ),
                             )
