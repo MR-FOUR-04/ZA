@@ -406,9 +406,9 @@ internal fun VerseAiSearchPickCard(
         val service = uy.kohesive.injekt.Injekt.get<eu.kanade.tachiyomi.data.metadata.WorkMetadataService>()
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             runCatching {
-                service.getMetadata(title, isAnime = true)
+                service.getMetadata(title, isAnime = true, anilistId = null)
                     ?.takeIf { !it.coverUrl.isNullOrBlank() }
-                    ?: service.getMetadata(title, isAnime = false)
+                    ?: service.getMetadata(title, isAnime = false, anilistId = null)
             }.getOrNull()
         }
     }
