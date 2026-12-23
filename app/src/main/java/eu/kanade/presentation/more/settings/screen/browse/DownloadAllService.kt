@@ -59,14 +59,19 @@ class DownloadAllService : Service() {
                 setContentIntent(contentIntent)
             }
         }.build()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(
-                Notifications.ID_DOWNLOAD_ALL,
-                notification,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
-            )
-        } else {
-            startForeground(Notifications.ID_DOWNLOAD_ALL, notification)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(
+                    Notifications.ID_DOWNLOAD_ALL,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+                )
+            } else {
+                startForeground(Notifications.ID_DOWNLOAD_ALL, notification)
+            }
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to promote DownloadAllService to foreground" }
+            stopSelf()
         }
     }
 

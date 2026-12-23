@@ -282,26 +282,35 @@ fun VerseTourOverlay(
     fun next() {
         when (stepIndex) {
             0 -> {
-                scope.launch { HomeScreen.openTab(HomeScreen.Tab.Browse()) }
                 VerseTourController.setStep(1)
+                scope.launch {
+                    withFrameNanos {}
+                    HomeScreen.openTab(HomeScreen.Tab.Browse())
+                }
             }
 
             1 -> {
                 // The spotlight must wait for the download button's
                 // fresh position, not a stale rect from an earlier visit.
                 VerseTourController.clearTarget(VerseTourController.TARGET_DOWNLOAD_ALL)
-                if (navigator.lastItem !is SourcesScreen) {
-                    navigator.push(SourcesScreen())
-                }
                 VerseTourController.setStep(2)
+                scope.launch {
+                    withFrameNanos {}
+                    if (navigator.lastItem !is SourcesScreen) {
+                        navigator.push(SourcesScreen())
+                    }
+                }
             }
 
             2 -> {
-                if (navigator.lastItem is SourcesScreen) {
-                    navigator.pop()
-                }
-                scope.launch { HomeScreen.openTab(HomeScreen.Tab.Library()) }
                 VerseTourController.setStep(3)
+                scope.launch {
+                    withFrameNanos {}
+                    if (navigator.lastItem is SourcesScreen) {
+                        navigator.pop()
+                    }
+                    HomeScreen.openTab(HomeScreen.Tab.Library())
+                }
             }
 
             3 -> VerseTourController.setStep(4)
@@ -324,7 +333,10 @@ fun VerseTourOverlay(
         // Step 3 must show the real Sources room even if the user reached
         // it through a replay from Settings.
         if (stepIndex == 2 && navigator.lastItem !is SourcesScreen) {
-            navigator.push(SourcesScreen())
+            withFrameNanos {}
+            if (navigator.lastItem !is SourcesScreen) {
+                navigator.push(SourcesScreen())
+            }
         }
         // Accessibility focus lands on the card at every
         // step, so a screen-reader user starts from the
@@ -341,10 +353,7 @@ fun VerseTourOverlay(
     // initial Offset.Zero would draw the spotlight hole
     // shifted by the popup window's origin for one frame.
     var overlayMeasured by remember { mutableStateOf(false) }
-    // Keyed by step: each step's card re-measures before
-    // it is placed, so a taller previous card can never
-    // position the next step's card for a frame.
-    var cardHeightPx by remember(stepIndex) { mutableIntStateOf(0) }
+    var cardHeightPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val targetRect = if (!overlayMeasured) {
         null
@@ -407,25 +416,25 @@ fun VerseTourOverlay(
                 )
             }
             val ringColor = MaterialTheme.colorScheme.primary
+            val scrimPath = remember { Path() }
 
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
                     .clearAndSetSemantics {},
             ) {
-                val path = Path().apply {
-                    fillType = PathFillType.EvenOdd
-                    addRect(Rect(0f, 0f, size.width, size.height))
-                    if (hole != null) {
-                        addRoundRect(
-                            RoundRect(
-                                rect = hole,
-                                cornerRadius = CornerRadius(VerseRadius.card.toPx()),
-                            ),
-                        )
-                    }
+                scrimPath.reset()
+                scrimPath.fillType = PathFillType.EvenOdd
+                scrimPath.addRect(Rect(0f, 0f, size.width, size.height))
+                if (hole != null) {
+                    scrimPath.addRoundRect(
+                        RoundRect(
+                            rect = hole,
+                            cornerRadius = CornerRadius(VerseRadius.card.toPx()),
+                        ),
+                    )
                 }
-                drawPath(path = path, color = Color.Black.copy(alpha = 0.72f))
+                drawPath(path = scrimPath, color = Color.Black.copy(alpha = 0.72f))
                 if (hole != null) {
                     drawRoundRect(
                         color = ringColor,

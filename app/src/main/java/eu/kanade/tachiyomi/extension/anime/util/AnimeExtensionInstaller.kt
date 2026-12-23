@@ -21,6 +21,9 @@ import eu.kanade.tachiyomi.extension.InstallTierGate
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
 import eu.kanade.tachiyomi.extension.anime.installer.InstallerAnime
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
+import eu.kanade.tachiyomi.network.GET
+import eu.kanade.tachiyomi.network.NetworkHelper
+import eu.kanade.tachiyomi.network.await
 import eu.kanade.tachiyomi.util.storage.getUriCompat
 import eu.kanade.tachiyomi.util.system.isPackageInstalled
 import eu.kanade.tachiyomi.util.system.notify
@@ -49,6 +52,7 @@ import uy.kohesive.injekt.api.get
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -104,6 +108,7 @@ internal class AnimeExtensionInstaller(private val context: Context) {
     private val privateScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val privateInstalls = ConcurrentHashMap.newKeySet<Long>()
     private val privateCancels = ConcurrentHashMap.newKeySet<Long>()
+    private val nextPrivateDownloadId = AtomicLong(-1L)
 
     private val extensionInstaller = Injekt.get<BasePreferences>().extensionInstaller()
 
@@ -124,6 +129,10 @@ internal class AnimeExtensionInstaller(private val context: Context) {
         val oldDownload = activeDownloads[pkgName]
         if (oldDownload != null) {
             deleteDownload(pkgName)
+        }
+
+        if (extensionInstaller.get() == BasePreferences.ExtensionInstaller.PRIVATE) {
+            return downloadAndInstallPrivate(url, extension, onDownloadEnqueued)
         }
 
         // Register the receiver after removing (and unregistering) the previous download
@@ -158,6 +167,101 @@ internal class AnimeExtensionInstaller(private val context: Context) {
         downloadsStateFlows[id] = downloadStateFlow
 
         return installFlow(id, downloadStateFlow)
+    }
+
+    /**
+     * Downloads and installs a PRIVATE extension strictly inside app-private [Context.getCacheDir]
+     * via OkHttp so no APK files ever appear in the device's Downloads or Recent Files.
+     */
+    private fun downloadAndInstallPrivate(
+        url: String,
+        extension: AnimeExtension,
+        onDownloadEnqueued: (Long) -> Unit,
+    ): Flow<InstallStep> {
+        val pkgName = extension.pkgName
+        val id = nextPrivateDownloadId.getAndDecrement()
+        val downloadStateFlow = MutableStateFlow(InstallStep.Pending)
+        activeDownloads[pkgName] = id
+        downloadsStateFlows[id] = downloadStateFlow
+        privateInstalls += id
+
+        try {
+            onDownloadEnqueued(id)
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Download-enqueued callback failed for $pkgName" }
+        }
+
+        privateScope.launch {
+            val extensionManager = Injekt.get<AnimeExtensionManager>()
+            val tempFile = File(context.cacheDir, "ext_private_anime_$id.apk")
+            try {
+                if (gateEntryDownloads.putIfAbsent(id, pkgName) != null) return@launch
+                InstallTierGate.onInstallerEntryStarted(pkgName, id, watchdogBounded = false)
+                if (!InstallTierGate.isPermitted(pkgName, id) || id in privateCancels) {
+                    extensionManager.updateInstallStep(id, InstallStep.Idle)
+                    return@launch
+                }
+
+                downloadStateFlow.value = InstallStep.Downloading
+                val response = Injekt.get<NetworkHelper>().client.newCall(GET(url)).await()
+                val ok = response.use { res ->
+                    if (!res.isSuccessful) return@use false
+                    val body = res.body ?: return@use false
+                    body.byteStream().use { input ->
+                        tempFile.outputStream().use { output ->
+                            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                            while (true) {
+                                if (id in privateCancels) return@use false
+                                val read = input.read(buffer)
+                                if (read < 0) break
+                                output.write(buffer, 0, read)
+                            }
+                        }
+                    }
+                    true
+                }
+
+                if (id in privateCancels) {
+                    extensionManager.updateInstallStep(id, InstallStep.Idle)
+                    return@launch
+                }
+                if (!ok) {
+                    extensionManager.updateInstallStep(id, InstallStep.Error)
+                    return@launch
+                }
+
+                downloadStateFlow.value = InstallStep.Installing
+                if (!InstallTierGate.isPermitted(pkgName, id)) {
+                    extensionManager.updateInstallStep(id, InstallStep.Idle)
+                } else if (
+                    AnimeExtensionLoader.installPrivateExtensionFile(context, tempFile) {
+                        id in privateCancels
+                    }
+                ) {
+                    extensionManager.updateInstallStep(id, InstallStep.Installed)
+                } else if (id in privateCancels) {
+                    extensionManager.updateInstallStep(id, InstallStep.Idle)
+                } else {
+                    extensionManager.updateInstallStep(id, InstallStep.Error)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Private anime extension download/install failed for $pkgName" }
+                extensionManager.updateInstallStep(id, InstallStep.Error)
+            } finally {
+                tempFile.delete()
+                privateInstalls -= id
+                privateCancels -= id
+            }
+        }
+
+        return downloadStateFlow
+            .transformWhile { step ->
+                emit(step)
+                !step.isCompleted()
+            }
+            .onCompletion { deleteDownload(pkgName) }
     }
 
     /**
@@ -592,7 +696,9 @@ internal class AnimeExtensionInstaller(private val context: Context) {
      */
     fun cancelInstall(pkgName: String) {
         val downloadId = activeDownloads[pkgName] ?: return
-        downloadManager.remove(downloadId)
+        if (downloadId > 0L) {
+            downloadManager.remove(downloadId)
+        }
         InstallerAnime.cancelInstallQueue(context, downloadId)
         if (downloadId in privateInstalls) {
             // A PRIVATE entry owns this install and has no
@@ -678,7 +784,9 @@ internal class AnimeExtensionInstaller(private val context: Context) {
     private fun deleteDownload(pkgName: String) {
         val downloadId = activeDownloads.remove(pkgName)
         if (downloadId != null) {
-            downloadManager.remove(downloadId)
+            if (downloadId > 0L) {
+                downloadManager.remove(downloadId)
+            }
             downloadsStateFlows.remove(downloadId)
         }
         if (activeDownloads.isEmpty()) {

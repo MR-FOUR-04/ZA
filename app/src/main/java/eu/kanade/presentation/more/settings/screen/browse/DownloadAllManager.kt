@@ -79,7 +79,7 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 object DownloadAllManager {
 
-    const val MAX_EXTENSIONS_PER_STORE = 12
+    const val MAX_EXTENSIONS_PER_STORE = 5
 
     /** Backup copy of the Yuzono anime store; never a download target. */
     const val MIRROR_STORE_ID = "amrkmn-x-anime"
@@ -1301,25 +1301,17 @@ object DownloadAllManager {
      * dropped instead of looping.
      */
     fun resumeInterruptedRun() {
-        // Main process only: App.onCreate also runs in
-        // the :error_handler process, and a resume from
-        // both processes at once would run the same run
-        // twice and double-install.
         if (!Injekt.get<Application>().isMainProcess()) return
         if (_progress.value != null) return
         val record = loadRunRecord() ?: return
-        val ageMs = System.currentTimeMillis() - record.startedAtMs
-        if (ageMs > RUN_RECORD_MAX_AGE_MS || record.resumeAttempts >= MAX_RUN_RESUME_ATTEMPTS) {
-            logcat(LogPriority.ERROR) {
-                "Dropping stale download-all run record (ageMs=$ageMs, attempts=${record.resumeAttempts})"
-            }
-            clearPersistedRunRecord()
-            return
+        // Do not auto-restart a bulk install that was killed by the OS (e.g. MIUI LMK):
+        // silently re-running it on App.onCreate traps the user in a repeated crash loop.
+        // Drop the stale record cleanly so the app starts stably; the user can tap
+        // Download All again whenever they choose.
+        logcat(LogPriority.INFO) {
+            "Clearing interrupted download-all run record (installed=${record.installed})"
         }
-        startInternal(
-            record.enabledIds,
-            record.copy(resumeAttempts = record.resumeAttempts + 1),
-        )
+        clearPersistedRunRecord()
     }
 
     fun start(enabledIds: Set<String>) {
