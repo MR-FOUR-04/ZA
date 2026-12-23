@@ -1890,8 +1890,6 @@ data class WorkDetailsScreen(
                         )
                     }
 
-
-
                     if (displayGenres.isNotEmpty()) {
                         item(key = "genres", contentType = "genres") {
                             WorkGenreChips(
@@ -2035,7 +2033,6 @@ data class WorkDetailsScreen(
                             )
                         }
                     }
-
                 }
             }
         }
