@@ -2168,5 +2168,3 @@ private val HERO_TITLE_SCRIPT_PROBES = listOf(
  */
 private val HERO_BUTTON_STACK_ROW_WIDTH = 368.dp
 private val HERO_MAX_WIDTH = 720.dp
-
-/** Top 10 overlap geometry: cover + the numeral peeking behind it. */
