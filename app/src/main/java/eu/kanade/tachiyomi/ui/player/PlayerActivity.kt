@@ -913,7 +913,7 @@ class PlayerActivity : BaseActivity(), PlayerHost {
     override fun currentRequestedOrientation(): Int = requestedOrientation
 
     override fun setRequestedOrientation(orientation: Int) {
-        requestedOrientation = orientation
+        super.setRequestedOrientation(orientation)
     }
 
     // Resolves against this activity's context, which carries the
