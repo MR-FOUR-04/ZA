@@ -1630,4 +1630,9 @@
     <string name="verse_ai_step_writing">Escrivint resposta</string>
     <string name="verse_ai_thinking">Pensant</string>
     <string name="verse_ai_video_not_supported">Els vídeos no s\'admeten. Tria només imatges.</string>
+    <string name="verse_work_translate">Translate</string>
+    <string name="verse_work_translating">Translating...</string>
+    <string name="verse_work_show_original">Show original</string>
+    <string name="verse_work_translate_error">Could not translate right now</string>
+    <string name="verse_work_upcoming">Not released yet</string>
 </resources>

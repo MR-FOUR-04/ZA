@@ -83,6 +83,8 @@ data class RelatedWork(
     val relation: RelationKind,
     /** Provider 18+ flag; unknown values fail closed (hidden below ALL). */
     val isAdult: Boolean = true,
+    /** AniList release status (e.g. NOT_YET_RELEASED, RELEASING, FINISHED). */
+    val status: String? = null,
 )
 
 /** AniList relation types, reduced to what the related section displays. */

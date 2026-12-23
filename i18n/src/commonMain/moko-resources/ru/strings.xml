@@ -1647,4 +1647,9 @@
     <string name="verse_ai_step_writing">Написание ответа</string>
     <string name="verse_ai_thinking">Думаю</string>
     <string name="verse_ai_video_not_supported">Видео не поддерживается. Пожалуйста, выберите только изображения.</string>
+    <string name="verse_work_translate">Перевести</string>
+    <string name="verse_work_translating">Перевод...</string>
+    <string name="verse_work_show_original">Показать оригинал</string>
+    <string name="verse_work_translate_error">Не удалось перевести сейчас</string>
+    <string name="verse_work_upcoming">Ещё не вышло</string>
 </resources>

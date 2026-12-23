@@ -39,7 +39,9 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -51,6 +53,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -93,8 +96,10 @@ import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import eu.kanade.presentation.theme.verseAccentTextColor
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.theme.verseShimmer
+import eu.kanade.tachiyomi.data.backend.VerseTranslator
 import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
+import kotlinx.coroutines.launch
 import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.domain.work.model.RelationKind
 import tachiyomi.domain.work.model.WorkCharacter
@@ -143,6 +148,11 @@ import tachiyomi.i18n.verse_work_remove_from_library
 import tachiyomi.i18n.verse_work_role_background
 import tachiyomi.i18n.verse_work_role_main
 import tachiyomi.i18n.verse_work_role_supporting
+import tachiyomi.i18n.verse_work_show_original
+import tachiyomi.i18n.verse_work_translate
+import tachiyomi.i18n.verse_work_translate_error
+import tachiyomi.i18n.verse_work_translating
+import tachiyomi.i18n.verse_work_upcoming
 import tachiyomi.i18n.verse_work_view_cover
 import tachiyomi.i18n.verse_work_you_are_here
 import tachiyomi.i18n.work_also_available_as
@@ -858,8 +868,19 @@ fun WorkSynopsis(
         }
         var expanded by rememberSaveable(text) { mutableStateOf(false) }
         var hasOverflow by remember(text) { mutableStateOf(false) }
+        var translatedText by rememberSaveable(text) { mutableStateOf<String?>(null) }
+        var showTranslated by rememberSaveable(text) { mutableStateOf(false) }
+        var isTranslating by remember(text) { mutableStateOf(false) }
+        var translateError by remember(text) { mutableStateOf(false) }
+        val scope = rememberCoroutineScope()
+        val canTranslate = remember(text) { VerseTranslator.shouldShowTranslateButton(text) }
+        val displayedText = if (showTranslated && !translatedText.isNullOrBlank()) {
+            translatedText!!
+        } else {
+            text
+        }
         Text(
-            text = text,
+            text = displayedText,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = if (expanded) Int.MAX_VALUE else 4,
@@ -869,24 +890,92 @@ fun WorkSynopsis(
             },
             modifier = Modifier.padding(horizontal = VerseSpacing.screen),
         )
-        if (hasOverflow || expanded) {
-            TextButton(
-                colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                onClick = { expanded = !expanded },
+        if (hasOverflow || expanded || canTranslate) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
                 modifier = Modifier.padding(horizontal = VerseSpacing.sm),
             ) {
-                Text(
-                    text = stringResource(
-                        if (expanded) MR.strings.verse_work_read_less else MR.strings.verse_work_read_more,
-                    ),
-                    style = MaterialTheme.typography.labelLarge,
-                )
-                Icon(
-                    imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                )
+                if (hasOverflow || expanded) {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        onClick = { expanded = !expanded },
+                    ) {
+                        Text(
+                            text = stringResource(
+                                if (expanded) MR.strings.verse_work_read_less else MR.strings.verse_work_read_more,
+                            ),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                        Icon(
+                            imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                }
+                if (canTranslate) {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
+                        enabled = !isTranslating,
+                        onClick = {
+                            if (showTranslated) {
+                                showTranslated = false
+                                translateError = false
+                            } else if (!translatedText.isNullOrBlank()) {
+                                showTranslated = true
+                                translateError = false
+                            } else {
+                                isTranslating = true
+                                translateError = false
+                                scope.launch {
+                                    val result = VerseTranslator.translateToAppLanguage(text)
+                                    isTranslating = false
+                                    if (result != null) {
+                                        translatedText = result
+                                        showTranslated = true
+                                    } else {
+                                        translateError = true
+                                    }
+                                }
+                            }
+                        },
+                    ) {
+                        if (isTranslating) {
+                            CircularProgressIndicator(
+                                strokeWidth = 2.dp,
+                                color = verseGoldTextColor(),
+                                modifier = Modifier.size(16.dp),
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Outlined.Translate,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(VerseSpacing.xs))
+                        Text(
+                            text = stringResource(
+                                when {
+                                    isTranslating -> MR.strings.verse_work_translating
+                                    showTranslated -> MR.strings.verse_work_show_original
+                                    else -> MR.strings.verse_work_translate
+                                },
+                            ),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
+                }
             }
+        }
+        if (translateError) {
+            Text(
+                text = stringResource(MR.strings.verse_work_translate_error),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.padding(horizontal = VerseSpacing.screen),
+            )
         }
     }
 }
@@ -1092,8 +1181,10 @@ fun WorkRelatedRow(
             horizontalArrangement = Arrangement.spacedBy(VerseSpacing.coverGap),
         ) {
             items(related) { item ->
-                // One metadata line: relation and year; the type rides the
-                // cover badge, matching the app-wide cover card.
+                val isUpcoming = item.status == "NOT_YET_RELEASED"
+                val upcomingLabel = if (isUpcoming) stringResource(MR.strings.verse_work_upcoming) else null
+                // One metadata line: relation (+ upcoming status if unreleased) and year;
+                // the type rides the cover badge, matching the app-wide cover card.
                 CoverCard(
                     coverData = item.coverUrl,
                     title = item.title,
@@ -1101,7 +1192,11 @@ fun WorkRelatedRow(
                     badge = workTypeLabel(item.type),
                     subtitle = buildString {
                         append(workRelationLabel(item.relation))
-                        item.year?.let { append(" · $it") }
+                        if (upcomingLabel != null) {
+                            append(" · $upcomingLabel")
+                        } else {
+                            item.year?.let { append(" · $it") }
+                        }
                     },
                     width = VerseCover.rowWidth,
                 )
@@ -1117,6 +1212,12 @@ fun WorkAdaptationBanner(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val isUpcoming = adaptation.status == "NOT_YET_RELEASED"
+    val adaptationLabel = if (isUpcoming) {
+        "${workTypeLabel(adaptation.type)} (${stringResource(MR.strings.verse_work_upcoming)})"
+    } else {
+        workTypeLabel(adaptation.type)
+    }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(VerseRadius.card),
@@ -1143,7 +1244,7 @@ fun WorkAdaptationBanner(
                 Text(
                     text = stringResource(
                         MR.strings.work_also_available_as,
-                        workTypeLabel(adaptation.type),
+                        adaptationLabel,
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,

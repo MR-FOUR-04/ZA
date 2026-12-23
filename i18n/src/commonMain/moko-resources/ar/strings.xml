@@ -1611,4 +1611,9 @@
     <string name="verse_ai_step_writing">كتابة الرد</string>
     <string name="verse_ai_thinking">في وضع التفكير</string>
     <string name="verse_ai_video_not_supported">الفيديوهات غير مدعومة. يرجى اختيار صور فقط.</string>
+    <string name="verse_work_translate">ترجمة القصة</string>
+    <string name="verse_work_translating">جاري الترجمة...</string>
+    <string name="verse_work_show_original">عرض الأصل</string>
+    <string name="verse_work_translate_error">تعذّرت الترجمة حالياً</string>
+    <string name="verse_work_upcoming">لم ينزل بعد</string>
 </resources>

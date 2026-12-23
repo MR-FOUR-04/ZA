@@ -1620,4 +1620,9 @@
     <string name="verse_ai_step_writing">Escrevendo resposta</string>
     <string name="verse_ai_thinking">Pensando</string>
     <string name="verse_ai_video_not_supported">Vídeos não são suportados. Escolha apenas imagens.</string>
+    <string name="verse_work_translate">Traduzir</string>
+    <string name="verse_work_translating">Traduzindo...</string>
+    <string name="verse_work_show_original">Mostrar original</string>
+    <string name="verse_work_translate_error">Não foi possível traduzir agora</string>
+    <string name="verse_work_upcoming">Ainda não lançado</string>
 </resources>

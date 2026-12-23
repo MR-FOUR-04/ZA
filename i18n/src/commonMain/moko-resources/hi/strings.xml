@@ -1478,4 +1478,9 @@
     <string name="verse_ai_step_writing">उत्तर लिखा जा रहा है</string>
     <string name="verse_ai_thinking">सोच रहा है</string>
     <string name="verse_ai_video_not_supported">वीडियो समर्थित नहीं हैं। कृपया केवल चित्र चुनें।</string>
+    <string name="verse_work_translate">अनुवाद करें</string>
+    <string name="verse_work_translating">अनुवाद हो रहा है...</string>
+    <string name="verse_work_show_original">मूल दिखाएँ</string>
+    <string name="verse_work_translate_error">अभी अनुवाद नहीं हो सका</string>
+    <string name="verse_work_upcoming">अभी रिलीज़ नहीं हुआ</string>
 </resources>

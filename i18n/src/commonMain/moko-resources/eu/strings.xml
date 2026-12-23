@@ -1397,4 +1397,9 @@
     <string name="verse_ai_step_writing">Erantzuna idazten</string>
     <string name="verse_ai_thinking">Pentsatzen</string>
     <string name="verse_ai_video_not_supported">Bideoak ez dira onartzen. Mesedez, aukeratu irudiak bakarrik.</string>
+    <string name="verse_work_translate">Translate</string>
+    <string name="verse_work_translating">Translating...</string>
+    <string name="verse_work_show_original">Show original</string>
+    <string name="verse_work_translate_error">Could not translate right now</string>
+    <string name="verse_work_upcoming">Not released yet</string>
 </resources>

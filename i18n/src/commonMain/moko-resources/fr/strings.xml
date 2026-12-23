@@ -1630,4 +1630,9 @@
     <string name="verse_ai_step_writing">Rédaction de la réponse</string>
     <string name="verse_ai_thinking">Réflexion</string>
     <string name="verse_ai_video_not_supported">Les vidéos ne sont pas prises en charge. Choisis uniquement des images.</string>
+    <string name="verse_work_translate">Traduire</string>
+    <string name="verse_work_translating">Traduction...</string>
+    <string name="verse_work_show_original">Afficher l\'original</string>
+    <string name="verse_work_translate_error">Impossible de traduire pour le moment</string>
+    <string name="verse_work_upcoming">Pas encore sorti</string>
 </resources>

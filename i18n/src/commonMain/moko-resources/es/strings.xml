@@ -1641,4 +1641,9 @@
     <string name="verse_ai_step_writing">Escribiendo respuesta</string>
     <string name="verse_ai_thinking">Pensando</string>
     <string name="verse_ai_video_not_supported">No se admiten videos. Elige solo imágenes.</string>
+    <string name="verse_work_translate">Traducir</string>
+    <string name="verse_work_translating">Traduciendo...</string>
+    <string name="verse_work_show_original">Ver original</string>
+    <string name="verse_work_translate_error">No se pudo traducir ahora</string>
+    <string name="verse_work_upcoming">Aún no estrenado</string>
 </resources>

@@ -1583,4 +1583,9 @@
     <string name="verse_ai_step_writing">답변 작성 중</string>
     <string name="verse_ai_thinking">생각 중</string>
     <string name="verse_ai_video_not_supported">동영상은 지원되지 않습니다. 이미지만 선택해 주세요.</string>
+    <string name="verse_work_translate">Translate</string>
+    <string name="verse_work_translating">Translating...</string>
+    <string name="verse_work_show_original">Show original</string>
+    <string name="verse_work_translate_error">Could not translate right now</string>
+    <string name="verse_work_upcoming">Not released yet</string>
 </resources>

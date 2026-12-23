@@ -1647,4 +1647,9 @@
     <string name="verse_ai_step_writing">Yanıt yazılıyor</string>
     <string name="verse_ai_thinking">Düşünüyor</string>
     <string name="verse_ai_video_not_supported">Videolar desteklenmiyor. Lütfen yalnızca görsel seç.</string>
+    <string name="verse_work_translate">Çevir</string>
+    <string name="verse_work_translating">Çevriliyor...</string>
+    <string name="verse_work_show_original">Orijinali göster</string>
+    <string name="verse_work_translate_error">Şu anda çevrilemedi</string>
+    <string name="verse_work_upcoming">Henüz çıkmadı</string>
 </resources>

@@ -990,4 +990,9 @@
     <string name="verse_ai_step_writing">മറുപടി എഴുതുന്നു</string>
     <string name="verse_ai_thinking">ചിന്തിക്കുന്നു</string>
     <string name="verse_ai_video_not_supported">വീഡിയോകൾ പിന്തുണയ്ക്കുന്നില്ല. ദയവായി ചിത്രങ്ങൾ മാത്രം തിരഞ്ഞെടുക്കുക.</string>
+    <string name="verse_work_translate">Translate</string>
+    <string name="verse_work_translating">Translating...</string>
+    <string name="verse_work_show_original">Show original</string>
+    <string name="verse_work_translate_error">Could not translate right now</string>
+    <string name="verse_work_upcoming">Not released yet</string>
 </resources>

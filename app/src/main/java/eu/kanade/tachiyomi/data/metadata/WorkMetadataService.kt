@@ -2378,6 +2378,7 @@ class WorkMetadataService(
                   synonyms
                   coverImage { large }
                   isAdult
+                  status
                 }
               }
             }
@@ -2570,6 +2571,7 @@ private data class AniListMedia(
                 coverUrl = node.coverImage?.large,
                 relation = RelationKind.fromAniList(edge.relationType),
                 isAdult = node.isAdult != false,
+                status = node.status,
             )
         }.sortedBy { RelationKind.displayOrder.indexOf(it.relation) }
 
@@ -2766,6 +2768,7 @@ private data class WorkMetadataDto(
                 relation = runCatching { RelationKind.valueOf(it.relation) }
                     .getOrDefault(RelationKind.OTHER),
                 isAdult = it.isAdult,
+                status = it.status,
             )
         },
     )
@@ -2800,6 +2803,7 @@ private data class WorkMetadataDto(
                     coverUrl = it.coverUrl,
                     relation = it.relation.name,
                     isAdult = it.isAdult,
+                    status = it.status,
                 )
             },
         )
@@ -2823,6 +2827,7 @@ private data class RelatedDto(
     // Fail closed, as in WorkMetadataDto: pre-field caches hide
     // below ALL instead of surfacing as safe.
     val isAdult: Boolean = true,
+    val status: String? = null,
 )
 
 /**
