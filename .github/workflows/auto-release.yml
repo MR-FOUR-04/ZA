@@ -119,6 +119,39 @@ jobs:
           echo "APK_SHA256=$(sha256sum asgardverse.apk | awk '{ print $1 }')" >> "$GITHUB_ENV"
           ls -lh asgardverse.apk
 
+      - name: Generate and verify delta patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          PREV_VC="$(gh release view latest --json body -q '.body' 2>/dev/null | sed -nE 's/^- Version code: ([0-9]+).*/\1/p' | head -n1 || true)"
+          echo "PREV_VERSION_CODE=$PREV_VC"
+          rm -f /tmp/prev-asgardverse.apk asgardverse-delta.vpatch
+          if [ -n "$PREV_VC" ] && [ "$PREV_VC" -lt "$VERSE_VERSION_CODE" ]; then
+            if gh release download latest --pattern asgardverse.apk --output /tmp/prev-asgardverse.apk 2>/dev/null; then
+              if python3 .github/scripts/make-delta.py /tmp/prev-asgardverse.apk asgardverse.apk asgardverse-delta.vpatch "$PREV_VC" "$VERSE_VERSION_CODE"; then
+                FULL_BYTES="$(stat -c%s asgardverse.apk)"
+                DELTA_BYTES="$(stat -c%s asgardverse-delta.vpatch)"
+                MAX_DELTA=$((FULL_BYTES * 80 / 100))
+                if [ "$DELTA_BYTES" -lt "$MAX_DELTA" ]; then
+                  DELTA_SHA="$(sha256sum asgardverse-delta.vpatch | awk '{ print $1 }')"
+                  echo "DELTA_FROM_VERSION_CODE=$PREV_VC" >> "$GITHUB_ENV"
+                  echo "DELTA_SHA256=$DELTA_SHA" >> "$GITHUB_ENV"
+                  echo "DELTA_SIZE_BYTES=$DELTA_BYTES" >> "$GITHUB_ENV"
+                  echo "DELTA_INFO=- Delta patch: \`$PREV_VC -> $VERSE_VERSION_CODE\` ($DELTA_BYTES bytes, SHA-256: \`$DELTA_SHA\`)" >> "$GITHUB_ENV"
+                  ls -lh asgardverse-delta.vpatch
+                else
+                  echo "Delta patch too large ($DELTA_BYTES >= $MAX_DELTA); skipping."
+                  rm -f asgardverse-delta.vpatch
+                fi
+              else
+                echo "Delta patch generation/verification failed; skipping."
+                rm -f asgardverse-delta.vpatch
+              fi
+            fi
+          fi
+          rm -f /tmp/prev-asgardverse.apk
+
       - name: Upload mapping
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -138,12 +171,18 @@ jobs:
             - Commit: ${{ github.sha }}
             - Version code: ${{ env.VERSE_VERSION_CODE }}
             - SHA-256: `${{ env.APK_SHA256 }}`
+            ${{ env.DELTA_INFO }}
 
             Download `asgardverse.apk` below and install it on Android
-            (arm64 build for modern phones).
+            (arm64 build for modern phones). Existing users updating from
+            inside the app automatically receive the small delta patch when
+            available.
             NSFW sources are hidden by default; they only appear if you enable
             them yourself in Settings > Browse, or install an extension manually.
-          files: asgardverse.apk
+          files: |
+            asgardverse.apk
+            asgardverse-delta.vpatch
+          fail_on_unmatched_files: false
           overwrite_files: true
           draft: false
           prerelease: false

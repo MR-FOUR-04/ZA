@@ -296,4 +296,14 @@ data class VerseRemoteConfig(
      * unverified rather than being blocked on a missing server value.
      */
     val apkSha256: String = "",
+    /** Optional VDLT1 binary delta patch URL for small in-app updates. */
+    val deltaUrl: String = "",
+    /** Base version code required to apply [deltaUrl]. */
+    val deltaFromVersionCode: Int = 0,
+    /** Target version code produced by [deltaUrl]. */
+    val deltaToVersionCode: Int = 0,
+    /** SHA-256 (hex) of the `.vpatch` file at [deltaUrl]. */
+    val deltaSha256: String = "",
+    /** Size in bytes of the `.vpatch` file at [deltaUrl]. */
+    val deltaSizeBytes: Long = 0L,
 )

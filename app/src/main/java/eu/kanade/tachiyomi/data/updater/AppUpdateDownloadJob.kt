@@ -113,18 +113,22 @@ class AppUpdateDownloadJob(private val context: Context, workerParams: WorkerPar
         }
 
         try {
-            // Download the new update.
-            val response = network.client.newCachelessCallWithProgress(GET(url), progressListener)
-                .await()
-
-            // File where the apk will be saved.
             val apkFile = updateApkFile(context)
+            // Try a tiny VDLT1 delta patch first when the backend publishes one
+            // for this exact installed version. Any failure silently falls back
+            // to downloading the full APK so updates never break.
+            val appliedDelta = tryDownloadAndApplyDelta(apkFile, progressListener)
+            if (!appliedDelta) {
+                // Download the full update APK.
+                val response = network.client.newCachelessCallWithProgress(GET(url), progressListener)
+                    .await()
 
-            if (response.isSuccessful) {
-                response.body.source().saveTo(apkFile)
-            } else {
-                response.close()
-                throw Exception("Unsuccessful response")
+                if (response.isSuccessful) {
+                    response.body.source().saveTo(apkFile)
+                } else {
+                    response.close()
+                    throw Exception("Unsuccessful response")
+                }
             }
             // The internal copy supersedes any update left in the legacy
             // cache locations by an older build.
@@ -184,6 +188,66 @@ class AppUpdateDownloadJob(private val context: Context, workerParams: WorkerPar
             } else {
                 notifier.onDownloadError(url)
             }
+        }
+    }
+
+    /**
+     * Attempts to download and apply a VDLT1 delta patch for the currently
+     * installed version. Returns true only when [outputApk] holds a complete,
+     * reconstructed target APK; any error cleans up temp files and returns
+     * false so the caller seamlessly falls back to the full APK download.
+     */
+    private suspend fun tryDownloadAndApplyDelta(
+        outputApk: File,
+        progressListener: ProgressListener,
+    ): Boolean {
+        val checker = runCatching { Injekt.get<VerseUpdateChecker>() }.getOrNull() ?: return false
+        val config = checker.refreshConfig() ?: checker.cachedConfig() ?: return false
+        val deltaUrl = config.deltaUrl
+        if (deltaUrl.isBlank()) return false
+        if (config.deltaFromVersionCode != BuildConfig.VERSION_CODE) return false
+        if (config.deltaToVersionCode <= BuildConfig.VERSION_CODE) return false
+
+        val patchFile = File(context.cacheDir, "update.vpatch")
+        val tempApk = File(context.filesDir, "update.apk.tmp")
+        return try {
+            val response = network.client.newCachelessCallWithProgress(GET(deltaUrl), progressListener).await()
+            if (!response.isSuccessful) {
+                response.close()
+                return false
+            }
+            response.body.source().saveTo(patchFile)
+
+            if (VerseUpdateIntegrity.isVerifiable(config.deltaSha256)) {
+                val check = VerseUpdateIntegrity.verifyApk(patchFile, config.deltaSha256)
+                if (check == VerseUpdateIntegrity.Verification.MISMATCH) {
+                    return false
+                }
+            }
+
+            val installedApk = File(context.applicationInfo.sourceDir)
+            VerseDeltaPatcher.applyPatch(
+                oldApk = installedApk,
+                patchFile = patchFile,
+                outputApk = tempApk,
+                expectedFromVersionCode = config.deltaFromVersionCode,
+                expectedToVersionCode = config.deltaToVersionCode,
+            )
+
+            deleteQuietly(outputApk)
+            if (!tempApk.renameTo(outputApk)) {
+                tempApk.copyTo(outputApk, overwrite = true)
+                deleteQuietly(tempApk)
+            }
+            true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            logcat(LogPriority.WARN, e) { "Delta update failed; falling back to full APK" }
+            false
+        } finally {
+            deleteQuietly(patchFile)
+            deleteQuietly(tempApk)
         }
     }
 

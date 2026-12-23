@@ -684,7 +684,11 @@ class MainActivity : BaseActivity() {
                     confirmButton = {
                         TextButton(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = { context.openInBrowser(downloadUrl) },
+                            onClick = {
+                                if (!AppUpdateDownloadJob.start(context, downloadUrl)) {
+                                    context.openInBrowser(downloadUrl)
+                                }
+                            },
                         ) {
                             Text(text = stringResource(MR.strings.verse_update_now))
                         }
@@ -726,7 +730,13 @@ class MainActivity : BaseActivity() {
                         confirmButton = {
                             TextButton(
                                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                                onClick = { context.openInBrowser(downloadUrl) },
+                                onClick = {
+                                    if (AppUpdateDownloadJob.start(context, downloadUrl)) {
+                                        softDismissed = true
+                                    } else {
+                                        context.openInBrowser(downloadUrl)
+                                    }
+                                },
                             ) {
                                 Text(text = stringResource(MR.strings.verse_update_now))
                             }
