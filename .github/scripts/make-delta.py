@@ -169,8 +169,8 @@ def generate_patch(old_path: str, new_path: str, out_path: str, from_vc: int, to
 
             pos = 0
             while pos < new_size:
-                # Advance sorted ZIP entry pointer.
-                while start_idx < len(sorted_starts) and sorted_starts[start_idx] < pos:
+                # Advance sorted ZIP entry pointer strictly past current pos.
+                while start_idx < len(sorted_starts) and sorted_starts[start_idx] <= pos:
                     start_idx += 1
 
                 # Try ZIP entry exact offset match first if right at an entry start.
@@ -205,7 +205,7 @@ def generate_patch(old_path: str, new_path: str, out_path: str, from_vc: int, to
                 else:
                     # Jump up to the next ZIP entry start or BLOCK_SIZE boundary.
                     next_stop = pos + min(BLOCK_SIZE, new_size - pos)
-                    if start_idx < len(sorted_starts) and sorted_starts[start_idx] < next_stop:
+                    if start_idx < len(sorted_starts) and pos < sorted_starts[start_idx] < next_stop:
                         next_stop = sorted_starts[start_idx]
                     pending_lit.extend(new_mv[pos:next_stop])
                     pos = next_stop
