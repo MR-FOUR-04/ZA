@@ -1,9 +1,5 @@
 package eu.kanade.tachiyomi.ui.sources
 
-import android.Manifest
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,6 +28,8 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Shield
@@ -62,7 +60,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.content.PermissionChecker
 import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
@@ -71,7 +68,6 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabbedScreen
 import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresScreenModel
 import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresState
-import eu.kanade.presentation.more.settings.screen.browse.DownloadAllManager
 import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.components.SectionHeader
@@ -117,6 +113,7 @@ import tachiyomi.i18n.sources_none_installed
 import tachiyomi.i18n.sources_open_source
 import tachiyomi.i18n.sources_search_hint
 import tachiyomi.i18n.sources_updates_count
+import tachiyomi.i18n.verse_sources_advanced_stores
 import tachiyomi.i18n.verse_sources_clear_search
 import tachiyomi.i18n.verse_sources_extensions_off
 import tachiyomi.i18n.verse_sources_hero_title
@@ -175,39 +172,9 @@ data class SourcesScreen(
 
         val context = LocalContext.current
 
-        // With the LEGACY installer, an install prompt that lands
-        // while the app is backgrounded is surfaced through a
-        // notification; without POST_NOTIFICATIONS that prompt is
-        // silently dropped and the entry stalls. Ask for the
-        // permission at the moment Download All is tapped (the
-        // same contextual pattern as the app-update download).
-        // The run starts either way: in the foreground the prompt
-        // launches directly and needs no notification. The
-        // request lives here because only the composition has an
-        // Activity context to launch it from; the screen model
-        // stays permission-free.
-        val notificationPermissionLauncher = rememberLauncherForActivityResult(
-            ActivityResultContracts.RequestPermission(),
-        ) {
-            storesModel.downloadAll()
-        }
-        val onDownloadAll: () -> Unit = {
-            val needsNotificationPermission =
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                    DownloadAllManager.legacyInstallerSelected() &&
-                    PermissionChecker.checkSelfPermission(
-                        context,
-                        Manifest.permission.POST_NOTIFICATIONS,
-                    ) != PermissionChecker.PERMISSION_GRANTED
-            if (needsNotificationPermission) {
-                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            } else {
-                storesModel.downloadAll()
-            }
-        }
-
         var optionsSource by remember { mutableStateOf<SourcesScreenModel.SourceItem?>(null) }
         var showTierDialog by remember { mutableStateOf(false) }
+        var showAdvancedStores by remember { mutableStateOf(false) }
 
         val sourcePreferences = remember { Injekt.get<SourcePreferences>() }
         val contentTier by sourcePreferences.mangaContentTierChanges()
@@ -215,6 +182,12 @@ data class SourcesScreen(
 
         val listState = rememberLazyListState()
         val scope = rememberCoroutineScope()
+
+        LaunchedEffect(storesSuccess != null) {
+            if (storesSuccess != null) {
+                storesModel.ensureCoreCatalogsSynced()
+            }
+        }
 
         LaunchedEffect(initialSection) {
             when (initialSection) {
@@ -224,19 +197,7 @@ data class SourcesScreen(
             }
         }
 
-        val recommendedStores = DownloadAllManager.recommendedEntries
-        val allInstalled = storesSuccess != null &&
-            recommendedStores.isNotEmpty() &&
-            recommendedStores.all { it.id in storesSuccess.installedStoreIds }
         val downloadAllActive = storesSuccess?.downloadAll != null
-        val tierBlocked = storesSuccess != null &&
-            storesSuccess.downloadAllCountComplete &&
-            storesSuccess.downloadAllCount == 0
-        // A recommended store whose whole catalog the content
-        // setting blocks counts as installed, so the hero needs
-        // this separately to blame the setting, not the user.
-        val tierEmptyPresent = storesSuccess != null &&
-            recommendedStores.any { it.id in storesSuccess.tierEmptyStoreIds }
 
         // "Manage extensions" lands on the side that actually
         // has the problem: anime-only disabled goes to the anime
@@ -251,10 +212,6 @@ data class SourcesScreen(
             }
         }
 
-        // Guidance inside Your sources, keyed on extension
-        // sources: the always-present locals are listed either
-        // way, so the section explains itself instead of
-        // claiming "no sources" over a list of local files.
         val showOnlyLocalGuidance = !state.isLoading &&
             !state.error &&
             !state.hasInstalledExtensionSources &&
@@ -269,32 +226,7 @@ data class SourcesScreen(
             state.searchQuery.isEmpty() &&
             (state.disabledMangaExtensionCount > 0 || state.disabledAnimeExtensionCount > 0)
 
-        // Index of the first stores header, mirroring the items
-        // below in order, so the empty-sources action can scroll
-        // straight to the stores.
-        val storesHeaderIndex = run {
-            var index = 0
-            index++ // hero
-            index++ // content setting row
-            index++ // Your sources header
-            if (!state.isLoading && !state.error && state.hiddenByTierCount > 0) index++
-            if (!state.isLoading && !state.error && state.sources.isNotEmpty()) index++
-            when {
-                state.isLoading -> index++
-
-                state.error -> index++
-
-                state.sources.isEmpty() -> if (state.hiddenByTierCount == 0) index++
-
-                else -> {
-                    if (showOnlyLocalGuidance || showExtensionsOffGuidance) index++
-                    if (state.filteredSources.isEmpty()) index++
-                    if (state.mangaSources.isNotEmpty()) index += 1 + state.mangaSources.size
-                    if (state.animeSources.isNotEmpty()) index += 1 + state.animeSources.size
-                }
-            }
-            index
-        }
+        val storesHeaderIndex = 0
 
         Scaffold(
             topBar = { scrollBehavior ->
@@ -320,7 +252,7 @@ data class SourcesScreen(
                     .padding(paddingValues),
                 contentPadding = PaddingValues(bottom = MaterialTheme.padding.large),
             ) {
-                item(key = "download-all") {
+                item(key = "language-source-picker") {
                     when {
                         storesState is CommunityStoresState.Error -> SourcesHeroError(
                             onRetry = storesModel::retry,
@@ -333,39 +265,27 @@ data class SourcesScreen(
                                     horizontal = MaterialTheme.padding.medium,
                                     vertical = MaterialTheme.padding.small,
                                 )
-                                .height(148.dp)
+                                .height(180.dp)
                                 .clip(RoundedCornerShape(VerseRadius.card))
                                 .verseShimmer()
-                                // The tour's Sources step spotlights
-                                // the hero area even while it is
-                                // still loading: the hole lands on
-                                // the shimmer and moves to the real
-                                // button when the card replaces it,
-                                // instead of the step waiting on a
-                                // target that has not rendered.
                                 .tourTarget(VerseTourController.TARGET_DOWNLOAD_ALL),
                         )
 
-                        else -> storesSuccess?.let { success ->
-                            DownloadAllCard(
-                                isDownloading = downloadAllActive,
-                                summary = success.downloadSummary,
-                                allInstalled = allInstalled,
-                                sourcesLoaded = !state.isLoading && !state.error,
-                                extensionsReady = state.extensionsReady,
-                                hasExtensionSources = state.hasExtensionSources,
-                                hasEnabledExtensionSources = state.hasEnabledExtensionSources,
-                                hasInstalledExtensionSources = state.hasInstalledExtensionSources,
-                                hiddenByTierCount = state.hiddenByTierCount,
-                                tierBlocked = tierBlocked,
-                                tierEmptyPresent = tierEmptyPresent,
-                                planCount = success.downloadAllCount,
-                                planStoreCount = success.downloadAllStoreCount,
-                                planComplete = success.downloadAllCountComplete,
-                                onDownloadAll = onDownloadAll,
-                                onOpenTierSettings = { showTierDialog = true },
-                                onOpenExtensions = openExtensions,
-                                onDismissSummary = storesModel::dismissDownloadSummary,
+                        else -> {
+                            val success = storesSuccess
+                            val isSyncing = success.enablingIds.isNotEmpty() ||
+                                success.fetchingStoreIds.isNotEmpty() ||
+                                success.loadingStoreIds.isNotEmpty()
+                            LanguageSourcePickerCard(
+                                sources = success.catalogSources,
+                                isSyncing = isSyncing,
+                                installingPkgs = success.allInstallingPkgs,
+                                failedPkgs = success.failedExtensionPkgs,
+                                onInstall = { item ->
+                                    storesModel.installExtension(item.store, item.pkgName)
+                                },
+                                onCancelInstall = storesModel::cancelExtensionInstall,
+                                onRetrySync = storesModel::retry,
                             )
                         }
                     }
@@ -665,159 +585,193 @@ data class SourcesScreen(
                     }
                 }
 
-                if (storesSuccess == null && storesState !is CommunityStoresState.Error) {
-                    item(key = "stores-loading-header") {
-                        SectionHeader(
-                            title = stringResource(MR.strings.communityStores_sectionManga),
-                            subtitle = stringResource(MR.strings.verse_stores_intro_short),
-                        )
+                item(key = "advanced-stores-toggle") {
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(MR.strings.verse_sources_advanced_stores),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        },
+                        leadingContent = {
+                            Icon(
+                                imageVector = Icons.Outlined.Extension,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        },
+                        trailingContent = {
+                            Icon(
+                                imageVector = if (showAdvancedStores) {
+                                    Icons.Outlined.ExpandLess
+                                } else {
+                                    Icons.Outlined.ExpandMore
+                                },
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        },
+                        modifier = Modifier.clickable {
+                            showAdvancedStores = !showAdvancedStores
+                        },
+                    )
+                }
+
+                if (showAdvancedStores) {
+                    if (storesSuccess == null && storesState !is CommunityStoresState.Error) {
+                        item(key = "stores-loading-header") {
+                            SectionHeader(
+                                title = stringResource(MR.strings.communityStores_sectionManga),
+                                subtitle = stringResource(MR.strings.verse_stores_intro_short),
+                            )
+                        }
+                        item(key = "stores-loading") {
+                            Column(
+                                modifier = Modifier.padding(horizontal = MaterialTheme.padding.medium),
+                                verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+                            ) {
+                                repeat(3) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(96.dp)
+                                            .clip(RoundedCornerShape(VerseRadius.card))
+                                            .verseShimmer(),
+                                    )
+                                }
+                            }
+                        }
                     }
-                    item(key = "stores-loading") {
-                        Column(
-                            modifier = Modifier.padding(horizontal = MaterialTheme.padding.medium),
-                            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
-                        ) {
-                            repeat(3) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(96.dp)
-                                        .clip(RoundedCornerShape(VerseRadius.card))
-                                        .verseShimmer(),
+
+                    if (storesSuccess != null) {
+                        val success = storesSuccess
+                        for (side in listOf(CommunityStore.Side.MANGA, CommunityStore.Side.ANIME)) {
+                            val entries = CommunityStoreCatalog.bySide(side).filter { !it.selfHosted }
+                            item(key = "stores-header-$side") {
+                                SectionHeader(
+                                    title = stringResource(
+                                        if (side == CommunityStore.Side.ANIME) {
+                                            MR.strings.communityStores_sectionAnime
+                                        } else {
+                                            MR.strings.communityStores_sectionManga
+                                        },
+                                    ),
+                                    subtitle = if (side == CommunityStore.Side.MANGA) {
+                                        stringResource(MR.strings.verse_stores_intro_short)
+                                    } else {
+                                        null
+                                    },
+                                )
+                            }
+                            items(entries, key = { "store-${it.id}" }) { entry ->
+                                StoreCard(
+                                    entry = entry,
+                                    enabled = entry.id in success.enabledIds,
+                                    installed = entry.id in success.installedStoreIds,
+                                    installing = entry.id in success.installingStoreIds,
+                                    choosing = entry.id in success.enablingIds,
+                                    loading = entry.id in success.loadingStoreIds,
+                                    emptyFetch = entry.id in success.emptyFetchStoreIds,
+                                    tierEmpty = entry.id in success.tierEmptyStoreIds,
+                                    fetching = entry.id in success.fetchingStoreIds,
+                                    downloadAllActive = downloadAllActive,
+                                    extensions = success.storeExtensions[entry.id].orEmpty(),
+                                    curatedCount = success.curatedCounts[entry.id],
+                                    installingExtensionPkgs = success.allInstallingPkgs,
+                                    plannedExtensionPkgs = success.plannedPkgs,
+                                    failedExtensionPkgs = success.failedExtensionPkgs,
+                                    failure = success.failures[entry.id],
+                                    onInstall = { storesModel.installStore(entry) },
+                                    onStop = { storesModel.cancelStoreRun(entry) },
+                                    onChooseExtensions = { storesModel.enableStoreOnly(entry) },
+                                    onInstallExtension = { pkgName ->
+                                        storesModel.installExtension(entry, pkgName)
+                                    },
+                                    onCancelExtension = { pkgName ->
+                                        storesModel.cancelExtensionInstall(pkgName)
+                                    },
+                                    onRetryStore = { storesModel.retryStore(entry) },
+                                    onOpenTierSettings = { showTierDialog = true },
+                                    onOpenMangaRepos = { navigator.push(MangaExtensionStoresScreen()) },
+                                    modifier = Modifier.animateItem(),
+                                )
+                            }
+                        }
+
+                        val selfHostedEntries = CommunityStoreCatalog.entries.filter { it.selfHosted }
+                        if (selfHostedEntries.isNotEmpty()) {
+                            item(key = "self-hosted-header") {
+                                SectionHeader(
+                                    title = stringResource(MR.strings.verse_stores_self_hosted_title),
+                                    subtitle = stringResource(MR.strings.verse_stores_self_hosted_intro),
+                                )
+                            }
+                            items(selfHostedEntries, key = { "store-${it.id}" }) { entry ->
+                                StoreCard(
+                                    entry = entry,
+                                    enabled = entry.id in success.enabledIds,
+                                    installed = entry.id in success.installedStoreIds,
+                                    installing = entry.id in success.installingStoreIds,
+                                    choosing = entry.id in success.enablingIds,
+                                    loading = entry.id in success.loadingStoreIds,
+                                    emptyFetch = entry.id in success.emptyFetchStoreIds,
+                                    tierEmpty = entry.id in success.tierEmptyStoreIds,
+                                    fetching = entry.id in success.fetchingStoreIds,
+                                    downloadAllActive = downloadAllActive,
+                                    extensions = success.storeExtensions[entry.id].orEmpty(),
+                                    curatedCount = success.curatedCounts[entry.id],
+                                    installingExtensionPkgs = success.allInstallingPkgs,
+                                    plannedExtensionPkgs = success.plannedPkgs,
+                                    failedExtensionPkgs = success.failedExtensionPkgs,
+                                    failure = success.failures[entry.id],
+                                    onInstall = { storesModel.installStore(entry) },
+                                    onStop = { storesModel.cancelStoreRun(entry) },
+                                    onChooseExtensions = { storesModel.enableStoreOnly(entry) },
+                                    onInstallExtension = { pkgName ->
+                                        storesModel.installExtension(entry, pkgName)
+                                    },
+                                    onCancelExtension = { pkgName ->
+                                        storesModel.cancelExtensionInstall(pkgName)
+                                    },
+                                    onRetryStore = { storesModel.retryStore(entry) },
+                                    onOpenTierSettings = { showTierDialog = true },
+                                    onOpenMangaRepos = { navigator.push(MangaExtensionStoresScreen()) },
+                                    modifier = Modifier.animateItem(),
                                 )
                             }
                         }
                     }
-                }
 
-                if (storesSuccess != null) {
-                    val success = storesSuccess
-                    // Manga before anime: Verse is manhwa-first.
-                    for (side in listOf(CommunityStore.Side.MANGA, CommunityStore.Side.ANIME)) {
-                        val entries = CommunityStoreCatalog.bySide(side).filter { !it.selfHosted }
-                        item(key = "stores-header-$side") {
-                            SectionHeader(
-                                title = stringResource(
-                                    if (side == CommunityStore.Side.ANIME) {
-                                        MR.strings.communityStores_sectionAnime
-                                    } else {
-                                        MR.strings.communityStores_sectionManga
-                                    },
-                                ),
-                                subtitle = if (side == CommunityStore.Side.MANGA) {
-                                    stringResource(MR.strings.verse_stores_intro_short)
-                                } else {
-                                    null
-                                },
-                            )
-                        }
-                        items(entries, key = { "store-${it.id}" }) { entry ->
-                            StoreCard(
-                                entry = entry,
-                                enabled = entry.id in success.enabledIds,
-                                installed = entry.id in success.installedStoreIds,
-                                installing = entry.id in success.installingStoreIds,
-                                choosing = entry.id in success.enablingIds,
-                                loading = entry.id in success.loadingStoreIds,
-                                emptyFetch = entry.id in success.emptyFetchStoreIds,
-                                tierEmpty = entry.id in success.tierEmptyStoreIds,
-                                fetching = entry.id in success.fetchingStoreIds,
-                                downloadAllActive = downloadAllActive,
-                                extensions = success.storeExtensions[entry.id].orEmpty(),
-                                curatedCount = success.curatedCounts[entry.id],
-                                installingExtensionPkgs = success.allInstallingPkgs,
-                                plannedExtensionPkgs = success.plannedPkgs,
-                                failedExtensionPkgs = success.failedExtensionPkgs,
-                                failure = success.failures[entry.id],
-                                onInstall = { storesModel.installStore(entry) },
-                                onStop = { storesModel.cancelStoreRun(entry) },
-                                onChooseExtensions = { storesModel.enableStoreOnly(entry) },
-                                onInstallExtension = { pkgName ->
-                                    storesModel.installExtension(entry, pkgName)
-                                },
-                                onCancelExtension = { pkgName ->
-                                    storesModel.cancelExtensionInstall(pkgName)
-                                },
-                                onRetryStore = { storesModel.retryStore(entry) },
-                                onOpenTierSettings = { showTierDialog = true },
-                                onOpenMangaRepos = { navigator.push(MangaExtensionStoresScreen()) },
-                                modifier = Modifier.animateItem(),
-                            )
-                        }
+                    item(key = "extensions-header") {
+                        SectionHeader(title = stringResource(MR.strings.sources_add_extensions))
                     }
 
-                    val selfHostedEntries = CommunityStoreCatalog.entries.filter { it.selfHosted }
-                    if (selfHostedEntries.isNotEmpty()) {
-                        item(key = "self-hosted-header") {
-                            SectionHeader(
-                                title = stringResource(MR.strings.verse_stores_self_hosted_title),
-                                subtitle = stringResource(MR.strings.verse_stores_self_hosted_intro),
-                            )
-                        }
-                        items(selfHostedEntries, key = { "store-${it.id}" }) { entry ->
-                            StoreCard(
-                                entry = entry,
-                                enabled = entry.id in success.enabledIds,
-                                installed = entry.id in success.installedStoreIds,
-                                installing = entry.id in success.installingStoreIds,
-                                choosing = entry.id in success.enablingIds,
-                                loading = entry.id in success.loadingStoreIds,
-                                emptyFetch = entry.id in success.emptyFetchStoreIds,
-                                tierEmpty = entry.id in success.tierEmptyStoreIds,
-                                fetching = entry.id in success.fetchingStoreIds,
-                                downloadAllActive = downloadAllActive,
-                                extensions = success.storeExtensions[entry.id].orEmpty(),
-                                curatedCount = success.curatedCounts[entry.id],
-                                installingExtensionPkgs = success.allInstallingPkgs,
-                                plannedExtensionPkgs = success.plannedPkgs,
-                                failedExtensionPkgs = success.failedExtensionPkgs,
-                                failure = success.failures[entry.id],
-                                onInstall = { storesModel.installStore(entry) },
-                                onStop = { storesModel.cancelStoreRun(entry) },
-                                onChooseExtensions = { storesModel.enableStoreOnly(entry) },
-                                onInstallExtension = { pkgName ->
-                                    storesModel.installExtension(entry, pkgName)
-                                },
-                                onCancelExtension = { pkgName ->
-                                    storesModel.cancelExtensionInstall(pkgName)
-                                },
-                                onRetryStore = { storesModel.retryStore(entry) },
-                                onOpenTierSettings = { showTierDialog = true },
-                                onOpenMangaRepos = { navigator.push(MangaExtensionStoresScreen()) },
-                                modifier = Modifier.animateItem(),
-                            )
-                        }
+                    item(key = "manga-extensions") {
+                        NavigationRow(
+                            title = stringResource(MR.strings.sources_manga_extensions),
+                            subtitle = extensionsSubtitle(
+                                available = state.mangaAvailableCount,
+                                updates = state.mangaUpdatesCount,
+                                untrusted = state.mangaUntrustedCount,
+                            ),
+                            icon = { Icon(Icons.Outlined.Extension, contentDescription = null) },
+                            onClick = { navigator.push(MangaExtensionsScreen()) },
+                        )
                     }
-                }
 
-                item(key = "extensions-header") {
-                    SectionHeader(title = stringResource(MR.strings.sources_add_extensions))
-                }
-
-                item(key = "manga-extensions") {
-                    NavigationRow(
-                        title = stringResource(MR.strings.sources_manga_extensions),
-                        subtitle = extensionsSubtitle(
-                            available = state.mangaAvailableCount,
-                            updates = state.mangaUpdatesCount,
-                            untrusted = state.mangaUntrustedCount,
-                        ),
-                        icon = { Icon(Icons.Outlined.Extension, contentDescription = null) },
-                        onClick = { navigator.push(MangaExtensionsScreen()) },
-                    )
-                }
-
-                item(key = "anime-extensions") {
-                    NavigationRow(
-                        title = stringResource(MR.strings.sources_anime_extensions),
-                        subtitle = extensionsSubtitle(
-                            available = state.animeAvailableCount,
-                            updates = state.animeUpdatesCount,
-                            untrusted = state.animeUntrustedCount,
-                        ),
-                        icon = { Icon(Icons.Outlined.Extension, contentDescription = null) },
-                        onClick = { navigator.push(AnimeExtensionsScreen()) },
-                    )
+                    item(key = "anime-extensions") {
+                        NavigationRow(
+                            title = stringResource(MR.strings.sources_anime_extensions),
+                            subtitle = extensionsSubtitle(
+                                available = state.animeAvailableCount,
+                                updates = state.animeUpdatesCount,
+                                untrusted = state.animeUntrustedCount,
+                            ),
+                            icon = { Icon(Icons.Outlined.Extension, contentDescription = null) },
+                            onClick = { navigator.push(AnimeExtensionsScreen()) },
+                        )
+                    }
                 }
             }
         }

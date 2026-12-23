@@ -35,9 +35,28 @@ class VerseAiParserTest {
     }
 
     @Test
+    fun `parseMessageSegments parses SEARCH picks for direct in-app search`() {
+        val reply = """
+            Great Chinese manhua picks:
+
+            [[SEARCH:Martial Peak]]
+            Classic cultivation adventure.
+
+            [[SEARCH:Magic Emperor]]
+            Smart, ruthless protagonist.
+        """.trimIndent()
+
+        val segments = VerseAiParser.parseMessageSegments(reply, emptyList())
+        segments shouldHaveSize 5
+        (segments[1] as VerseAiSegment.SearchPick).title shouldBe "Martial Peak"
+        (segments[3] as VerseAiSegment.SearchPick).title shouldBe "Magic Emperor"
+    }
+
+    @Test
     fun `detectRecommendationIntent distinguishes media requests from general chat`() {
         VerseAiParser.detectRecommendationIntent("رشحلي مانهوا أكشن قوية") shouldBe true
         VerseAiParser.detectRecommendationIntent("Recommend a dark fantasy anime") shouldBe true
+        VerseAiParser.detectRecommendationIntent("ولحين", listOf("اريد بعض ترشيحات للمانهوا صينية")) shouldBe true
         VerseAiParser.detectRecommendationIntent("How do I make Algerian couscous?") shouldBe false
         VerseAiParser.detectRecommendationIntent("Explain photosynthesis simply") shouldBe false
     }

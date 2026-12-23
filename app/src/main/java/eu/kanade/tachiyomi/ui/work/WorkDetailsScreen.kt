@@ -4,10 +4,8 @@ import android.content.Intent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -17,7 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Tune
@@ -40,18 +37,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextMeasurer
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.isFinite
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.components.AppBar
@@ -90,7 +77,6 @@ import eu.kanade.tachiyomi.data.metadata.WorkMetadataService.MetadataResult
 import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import eu.kanade.tachiyomi.ui.profile.VerseProfileScreen
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
-import eu.kanade.tachiyomi.util.system.openInBrowser
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -110,7 +96,6 @@ import tachiyomi.i18n.verse_work_find_hint
 import tachiyomi.i18n.verse_work_format
 import tachiyomi.i18n.verse_work_hidden_title
 import tachiyomi.i18n.verse_work_list_failed
-import tachiyomi.i18n.verse_work_open_anilist
 import tachiyomi.i18n.verse_work_rating_failed
 import tachiyomi.i18n.verse_work_tier_checking
 import tachiyomi.i18n.verse_work_tier_hidden
@@ -766,25 +751,10 @@ data class WorkDetailsScreen(
                 openInSources(related.title, related.titleVariants)
             }
         }
-        val openInBrowser: () -> Unit = {
-            val kind = if (isAnime) "anime" else "manga"
-            val url = "https://anilist.co/$kind/$confidentAnilistId"
-            // Guarded wrapper: a raw ACTION_VIEW crashes with
-            // ActivityNotFoundException when no browser resolves it.
-            context.openInBrowser(url)
-        }
         val shareWork: () -> Unit = {
-            // The link rides along only for exact identity; otherwise
-            // the share is the opened work's title alone.
-            val text = if (confidentAnilistId != null) {
-                val kind = if (isAnime) "anime" else "manga"
-                "$displayTitle\nhttps://anilist.co/$kind/$confidentAnilistId"
-            } else {
-                displayTitle
-            }
             val intent = Intent(Intent.ACTION_SEND).apply {
                 this.type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, text)
+                putExtra(Intent.EXTRA_TEXT, displayTitle)
             }
             try {
                 context.startActivity(Intent.createChooser(intent, displayTitle))
@@ -1071,90 +1041,12 @@ data class WorkDetailsScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            // Share/AniList pair, measured like the
-                            // work-page toggle row: equal halves
-                            // starved the AniList label to 8 lines
-                            // inside 64dp (Tamil, 320dp/fontScale
-                            // 2.0), so the halves survive only where
-                            // both labels fit three lines with no
-                            // word broken; elsewhere Share stacks
-                            // full-width above AniList full-width.
-                            // Order, actions, and 48dp floors are
-                            // the same in both shapes; Share alone
-                            // already spans the row.
-                            val shareLabel = stringResource(MR.strings.action_share)
-                            val anilistLabel = if (confidentAnilistId != null) {
-                                stringResource(MR.strings.verse_work_open_anilist)
-                            } else {
-                                null
-                            }
-                            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                                val labelStyle = MaterialTheme.typography.labelLarge
-                                val density = LocalDensity.current
-                                val layoutDirection = LocalLayoutDirection.current
-                                val measurer = rememberTextMeasurer()
-                                val stacked = remember(
-                                    shareLabel,
-                                    anilistLabel,
-                                    maxWidth,
-                                    measurer,
-                                    density.density,
-                                    density.fontScale,
-                                    layoutDirection,
-                                    labelStyle,
-                                ) {
-                                    workDetailsActionsStacked(
-                                        measurer = measurer,
-                                        density = density,
-                                        layoutDirection = layoutDirection,
-                                        labelStyle = labelStyle,
-                                        shareLabel = shareLabel,
-                                        anilistLabel = anilistLabel,
-                                        rowWidth = maxWidth,
-                                    )
-                                }
-                                if (stacked && anilistLabel != null) {
-                                    Column(
-                                        verticalArrangement = Arrangement.spacedBy(
-                                            VerseSpacing.sm,
-                                        ),
-                                    ) {
-                                        VerseSecondaryButton(
-                                            text = shareLabel,
-                                            onClick = shareWork,
-                                            icon = Icons.Outlined.Share,
-                                            modifier = Modifier.fillMaxWidth(),
-                                        )
-                                        VerseSecondaryButton(
-                                            text = anilistLabel,
-                                            onClick = openInBrowser,
-                                            icon = Icons.Outlined.Public,
-                                            modifier = Modifier.fillMaxWidth(),
-                                        )
-                                    }
-                                } else {
-                                    Row(
-                                        horizontalArrangement = Arrangement.spacedBy(
-                                            VerseSpacing.sm,
-                                        ),
-                                    ) {
-                                        VerseSecondaryButton(
-                                            text = shareLabel,
-                                            onClick = shareWork,
-                                            icon = Icons.Outlined.Share,
-                                            modifier = Modifier.weight(1f),
-                                        )
-                                        if (anilistLabel != null) {
-                                            VerseSecondaryButton(
-                                                text = anilistLabel,
-                                                onClick = openInBrowser,
-                                                icon = Icons.Outlined.Public,
-                                                modifier = Modifier.weight(1f),
-                                            )
-                                        }
-                                    }
-                                }
-                            }
+                            VerseSecondaryButton(
+                                text = stringResource(MR.strings.action_share),
+                                onClick = shareWork,
+                                icon = Icons.Outlined.Share,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
                         }
                     }
 
@@ -1319,21 +1211,19 @@ data class WorkDetailsScreen(
                             ratingState = displayRatingState,
                             isSignedIn = verseSignedIn,
                             lists = verseLists,
-                            ratingsAvailable = confidentAnilistId != null || loading,
+                            ratingsAvailable = confidentAnilistId != null || loading ||
+                                (trustedMetadata?.averageScore ?: averageScore) != null,
                             ratingsRetryable = jikanOnlyIdentity,
-                            // A failed metadata load is transient:
-                            // the section says load-failed (the
-                            // screen error state's Retry above
-                            // stays the one Retry), never the
-                            // terminal unavailable copy.
                             ratingsLoadFailed = loadFailed,
                             onRetryRatings = {
-                                // Retry re-runs identity resolution
-                                // and the ratings load together.
                                 reloadKey++
                                 ratingsReloadKey++
                             },
                             loadGeneration = socialLoadGeneration,
+                            globalScore = trustedMetadata?.averageScore ?: averageScore,
+                            globalScoreIsMal = trustedMetadata?.let {
+                                it.averageScore != null && it.anilistId == null && it.malId != null
+                            } == true,
                             onRate = { score, reaction ->
                                 // No confident id: zero writes.
                                 val tapIdentity = confidentAnilistId
@@ -2174,82 +2064,3 @@ data class WorkDetailsScreen(
         }
     }
 }
-
-/**
- * True when the Share/AniList pair stacks: the equal halves survive
- * only where both labels fit three lines with no word broken at
- * the half width. Share alone (no confident AniList id) already
- * spans the row, and an unbounded row (no call site has one) keeps
- * the halves.
- */
-private fun workDetailsActionsStacked(
-    measurer: TextMeasurer,
-    density: Density,
-    layoutDirection: LayoutDirection,
-    labelStyle: TextStyle,
-    shareLabel: String,
-    anilistLabel: String?,
-    rowWidth: Dp,
-): Boolean {
-    if (anilistLabel == null || !rowWidth.isFinite) return false
-    val rowPx = with(density) { rowWidth.roundToPx() }
-    // VerseSecondaryButton chrome around the label: M3 horizontal
-    // padding on both sides, the 20dp icon, and its spacer.
-    val chromePx = with(density) { (24.dp * 2 + 20.dp + VerseSpacing.sm).roundToPx() }
-    val gapPx = with(density) { VerseSpacing.sm.roundToPx() }
-    val halfAvailPx = (rowPx - gapPx) / 2 - chromePx
-    fun fits(text: String): Boolean {
-        return workDetailsLabelFits(
-            measurer,
-            density,
-            layoutDirection,
-            text,
-            labelStyle,
-            halfAvailPx,
-            3,
-        )
-    }
-    return !(fits(shareLabel) && fits(anilistLabel))
-}
-
-/**
- * True when [text] fits [maxWidthPx] in at most [maxLines] lines
- * with no word broken: the wrapped line count bounds the height,
- * and the widest unbreakable segment (split after spaces, hyphens
- * and slashes, where line breaking may split) covers mid-word
- * breaks the line count hides. Scripts without spaces read as one
- * segment and fail safe toward stacking.
- */
-private fun workDetailsLabelFits(
-    measurer: TextMeasurer,
-    density: Density,
-    layoutDirection: LayoutDirection,
-    text: String,
-    style: TextStyle,
-    maxWidthPx: Int,
-    maxLines: Int,
-): Boolean {
-    if (maxWidthPx <= 0) return false
-    val layout = measurer.measure(
-        text = AnnotatedString(text),
-        style = style,
-        constraints = Constraints(maxWidth = maxWidthPx),
-        layoutDirection = layoutDirection,
-        density = density,
-    )
-    if (layout.lineCount > maxLines) return false
-    return text.split(WORK_DETAILS_SEGMENT_REGEX).all { segment ->
-        val word = segment.trimEnd()
-        word.isEmpty() ||
-            measurer.measure(
-                text = AnnotatedString(word),
-                style = style,
-                softWrap = false,
-                layoutDirection = layoutDirection,
-                density = density,
-            ).size.width <= maxWidthPx
-    }
-}
-
-/** Split points for unbreakable segments: after space, hyphen, slash. */
-private val WORK_DETAILS_SEGMENT_REGEX = Regex("(?<=[\\s\\-/])")

@@ -177,7 +177,18 @@ class VerseAiScreenModel(
         if (prompt.isEmpty() && imagesToSend.isEmpty()) return
 
         val appContext = context.applicationContext
-        val isRecIntent = VerseAiParser.detectRecommendationIntent(prompt)
+        val recentUserMessages = currentState.activeConversation
+            ?.messages
+            .orEmpty()
+            .filter { it.role == "user" && !it.isError }
+            .map { it.content }
+            .takeLast(3)
+        val isRecIntent = VerseAiParser.detectRecommendationIntent(prompt, recentUserMessages)
+        val searchQueryForSources = if (VerseAiParser.detectRecommendationIntent(prompt)) {
+            prompt
+        } else {
+            recentUserMessages.lastOrNull { VerseAiParser.detectRecommendationIntent(it) } ?: prompt
+        }
         val initialSteps = buildSteps(
             includeSearch = isRecIntent,
             understanding = VerseAiStepStatus.ACTIVE,
@@ -262,7 +273,7 @@ class VerseAiScreenModel(
                             ),
                         )
                     }
-                    sourceIndex.gatherCandidates(prompt)
+                    sourceIndex.gatherCandidates(searchQueryForSources)
                 } else {
                     emptyList()
                 }

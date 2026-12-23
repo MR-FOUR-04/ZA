@@ -1303,7 +1303,7 @@
     <string name="verse_source_queued">En cola</string>
     <string name="verse_source_hidden_by_tier">Instalado — oculto por tu ajuste de contenido</string>
     <string name="verse_language_no_match">Ningún idioma coincide con «%1$s».</string>
-    <string name="verse_tour_sources_hint">Este botón consigue tus fuentes. Después del recorrido, tócalo — o elige las tuyas abajo.</string>
+    <string name="verse_tour_sources_hint">Elige tu idioma aquí e instala solo las fuentes de manga y anime que quieras, una por una.</string>
     <string name="verse_store_search_hint">Buscar extensiones</string>
     <string name="verse_store_no_extension_match">Ninguna extensión coincide con «%1$s».</string>
 
@@ -1646,4 +1646,11 @@
     <string name="verse_work_show_original">Ver original</string>
     <string name="verse_work_translate_error">No se pudo traducir ahora</string>
     <string name="verse_work_upcoming">Aún no estrenado</string>
+    <string name="verse_picker_title">Elige el idioma de las fuentes</string>
+    <string name="verse_picker_subtitle">Elige un idioma e instala solo las fuentes que quieras, una por una.</string>
+    <string name="verse_picker_all_languages">Todos</string>
+    <string name="verse_picker_show_all">Mostrar todo (%1$d)</string>
+    <string name="verse_picker_loading">Cargando fuentes disponibles...</string>
+    <string name="verse_picker_empty_lang">Aún no se encontraron fuentes para este idioma.</string>
+    <string name="verse_sources_advanced_stores">Tiendas avanzadas y extensiones</string>
 </resources>

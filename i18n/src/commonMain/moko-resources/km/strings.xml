@@ -663,7 +663,7 @@
     <string name="verse_source_queued">នៅក្នុងជួរ</string>
     <string name="verse_source_hidden_by_tier">បានដំឡើង — លាក់ដោយការកំណត់មាតិការបស់អ្នក</string>
     <string name="verse_language_no_match">គ្មានភាសាណាដែលត្រូវនឹង «%1$s» ទេ។</string>
-    <string name="verse_tour_sources_hint">ប៊ូតុងនេះយកប្រភពរបស់អ្នក។ បន្ទាប់ពីដំណើរទស្សនកិច្ច សូមចុចវា — ឬជ្រើសរើសប្រភពរបស់អ្នកនៅខាងក្រោម។</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">ស្វែងរកផ្នែកបន្ថែម</string>
     <string name="verse_store_no_extension_match">គ្មានផ្នែកបន្ថែមណាដែលត្រូវនឹង «%1$s» ទេ។</string>
 
@@ -1007,4 +1007,11 @@
     <string name="verse_work_show_original">Show original</string>
     <string name="verse_work_translate_error">Could not translate right now</string>
     <string name="verse_work_upcoming">Not released yet</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>

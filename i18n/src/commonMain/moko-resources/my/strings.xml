@@ -725,7 +725,7 @@
     <string name="verse_source_queued">တန်းစီထားသည်</string>
     <string name="verse_source_hidden_by_tier">တပ်ဆင်ပြီး — သင့်အကြောင်းအရာဆက်တင်က ဖုံးကွယ်ထားသည်</string>
     <string name="verse_language_no_match">မည်သည့်ဘာသာစကားမျှ “%1$s” နှင့် မကိုက်ညီပါ။</string>
-    <string name="verse_tour_sources_hint">ဤခလုတ်သည် သင့်ရင်းမြစ်များကို ရယူပေးသည်။ လေ့လာမှုပြီးနောက် ၎င်းကို နှိပ်ပါ — သို့မဟုတ် အောက်တွင် သင့်ကိုယ်ပိုင်ရင်းမြစ်များကို ရွေးပါ။</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">တိုးချဲ့မှုများ ရှာဖွေပါ</string>
     <string name="verse_store_no_extension_match">မည်သည့်တိုးချဲ့မှုမျှ “%1$s” နှင့် မကိုက်ညီပါ။</string>
 
@@ -1069,4 +1069,11 @@
     <string name="verse_work_show_original">Show original</string>
     <string name="verse_work_translate_error">Could not translate right now</string>
     <string name="verse_work_upcoming">Not released yet</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>

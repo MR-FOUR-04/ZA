@@ -1273,7 +1273,7 @@
     <string name="verse_source_queued">في الانتظار</string>
     <string name="verse_source_hidden_by_tier">مثبّت — مخفي بسبب إعداد المحتوى لديك</string>
     <string name="verse_language_no_match">لا توجد لغة تطابق «%1$s».</string>
-    <string name="verse_tour_sources_hint">هذا الزر يجلب مصادرك. بعد الجولة اضغط عليه — أو اختر مصادرك بنفسك بالأسفل.</string>
+    <string name="verse_tour_sources_hint">اختر لغتك من هنا وثبّت مصادر المانغا والأنمي التي تريدها واحداً تلو الآخر بضغطة زر.</string>
     <string name="verse_store_search_hint">ابحث في الإضافات</string>
     <string name="verse_store_no_extension_match">لا توجد إضافات تطابق «%1$s».</string>
 
@@ -1616,4 +1616,11 @@
     <string name="verse_work_show_original">عرض الأصل</string>
     <string name="verse_work_translate_error">تعذّرت الترجمة حالياً</string>
     <string name="verse_work_upcoming">لم ينزل بعد</string>
+    <string name="verse_picker_title">اختر لغة المصادر</string>
+    <string name="verse_picker_subtitle">اختر لغتك ثم ثبّت المصادر التي تريدها واحداً تلو الآخر بضغطة زر.</string>
+    <string name="verse_picker_all_languages">الكل</string>
+    <string name="verse_picker_show_all">عرض الكل (%1$d)</string>
+    <string name="verse_picker_loading">جارٍ تحميل المصادر المتاحة...</string>
+    <string name="verse_picker_empty_lang">لم يتم العثور على مصادر لهذه اللغة حالياً. جرّب لغة أخرى أو أعد المحاولة.</string>
+    <string name="verse_sources_advanced_stores">المتاجر المتقدمة والإضافات</string>
 </resources>

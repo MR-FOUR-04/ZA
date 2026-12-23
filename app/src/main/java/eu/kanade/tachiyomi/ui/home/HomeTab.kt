@@ -1249,9 +1249,10 @@ private fun HomeHeroCarousel(
                     contentAlignment = Alignment.Center,
                 ) {
                     HeroScaffold(
-                        // 16:9 banner when AniList has one; the cover
-                        // (with scrim) is the fallback artwork.
+                        // Wide banner as blurred ambient backdrop; crisp vertical
+                        // coverUrl as the 2:3 poster so artwork is never cropped.
                         coverData = work.bannerUrl ?: work.coverUrl,
+                        posterData = work.coverUrl,
                         title = work.title,
                         type = work.type,
                         metaText = buildString {
@@ -1361,6 +1362,7 @@ private fun HeroScaffold(
     primaryIcon: ImageVector = Icons.Filled.PlayArrow,
     secondaryLabel: String? = null,
     onSecondary: (() -> Unit)? = null,
+    posterData: Any? = coverData,
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -1393,7 +1395,7 @@ private fun HeroScaffold(
                 .clip(RoundedCornerShape(VerseRadius.hero))
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh),
         ) {
-            // Soft ambient backdrop derived from the same cover artwork so the
+            // Soft ambient backdrop derived from banner or cover artwork so the
             // hero card feels rich and cohesive while the crisp full poster
             // below remains 100% uncropped.
             if (coverData != null) {
@@ -1427,7 +1429,7 @@ private fun HeroScaffold(
                     horizontalArrangement = Arrangement.spacedBy(VerseSpacing.md),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    // Full uncropped 2:3 poster artwork so faces, logos, and
+                    // Full uncropped 2:3 vertical poster artwork so faces, logos, and
                     // characters are always completely visible.
                     Box(
                         modifier = Modifier
@@ -1436,7 +1438,8 @@ private fun HeroScaffold(
                             .clip(RoundedCornerShape(VerseRadius.cover))
                             .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                     ) {
-                        if (coverData == null) {
+                        val effectivePoster = posterData ?: coverData
+                        if (effectivePoster == null) {
                             Image(
                                 painter = rememberResourceBitmapPainter(id = R.drawable.cover_error),
                                 contentDescription = null,
@@ -1446,7 +1449,7 @@ private fun HeroScaffold(
                         } else {
                             Box(modifier = Modifier.matchParentSize().verseShimmer())
                             AsyncImage(
-                                model = coverData,
+                                model = effectivePoster,
                                 contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 error = rememberResourceBitmapPainter(id = R.drawable.cover_error),

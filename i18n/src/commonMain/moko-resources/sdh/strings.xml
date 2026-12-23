@@ -691,7 +691,7 @@
     <string name="verse_source_queued">لە ڕیزە</string>
     <string name="verse_source_hidden_by_tier">دامەزراوە — بە ڕێکخستنی ناوەڕۆکەکەت شاردراوەتەوە</string>
     <string name="verse_language_no_match">هیچ زمانێک لەگەڵ «%1$s» ناگونجێت.</string>
-    <string name="verse_tour_sources_hint">ئەم دوگمەیە سەرچاوەکانت دەهێنێت. دوای گەشتەکە دایبگرە — یان لە خوارەوە هی خۆت هەڵبژێرە.</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">پێوەکراوەکان بگەڕێ</string>
     <string name="verse_store_no_extension_match">هیچ پێوەکراوێک لەگەڵ «%1$s» ناگونجێت.</string>
 
@@ -1039,4 +1039,11 @@
     <string name="verse_work_show_original">Show original</string>
     <string name="verse_work_translate_error">Could not translate right now</string>
     <string name="verse_work_upcoming">Not released yet</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>

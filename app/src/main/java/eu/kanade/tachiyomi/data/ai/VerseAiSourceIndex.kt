@@ -105,8 +105,13 @@ class VerseAiSourceIndex(
         query: String,
         includePopular: Boolean,
     ): List<VerseAiCandidate> = coroutineScope {
-        val mangaSources = mangaSourceManager.getOnlineSources().take(MAX_LIVE_SOURCES_PER_KIND)
-        val animeSources = animeSourceManager.getOnlineSources().take(MAX_LIVE_SOURCES_PER_KIND)
+        val appLang = java.util.Locale.getDefault().language.lowercase(java.util.Locale.ROOT)
+        val mangaSources = mangaSourceManager.getOnlineSources()
+            .sortedByDescending { it.lang.equals(appLang, ignoreCase = true) }
+            .take(MAX_LIVE_SOURCES_PER_KIND)
+        val animeSources = animeSourceManager.getOnlineSources()
+            .sortedByDescending { it.lang.equals(appLang, ignoreCase = true) }
+            .take(MAX_LIVE_SOURCES_PER_KIND)
 
         val mangaJobs = mangaSources.map { source ->
             async {
@@ -237,7 +242,7 @@ class VerseAiSourceIndex(
     }
 
     private companion object {
-        const val MAX_LIVE_SOURCES_PER_KIND = 3
-        const val SOURCE_PROBE_TIMEOUT_MS = 4_000L
+        const val MAX_LIVE_SOURCES_PER_KIND = 5
+        const val SOURCE_PROBE_TIMEOUT_MS = 5_000L
     }
 }

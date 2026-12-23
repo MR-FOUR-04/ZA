@@ -1294,7 +1294,7 @@
     <string name="verse_source_queued">排隊中</string>
     <string name="verse_source_hidden_by_tier">已安裝 — 被你的內容設定隱藏</string>
     <string name="verse_language_no_match">沒有語言與“%1$s”相符。</string>
-    <string name="verse_tour_sources_hint">此按鈕可取得你的來源。導覽結束後點按它 — 或在下方自行選擇。</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">搜尋擴充功能</string>
     <string name="verse_store_no_extension_match">沒有擴充功能與“%1$s”相符。</string>
 
@@ -1637,4 +1637,11 @@
     <string name="verse_work_show_original">Show original</string>
     <string name="verse_work_translate_error">Could not translate right now</string>
     <string name="verse_work_upcoming">Not released yet</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>

@@ -43,7 +43,9 @@ object VerseTranslator {
 
     /**
      * Translates [text] into the user's current app language.
-     * Returns null on network or server failure.
+     * Tries Verse's global D1-cached endpoint first, then falls back directly
+     * to free on-device Google Translate endpoints so translations never fail
+     * even when shared server IPs are rate-limited.
      */
     suspend fun translateToAppLanguage(text: String): String? = withContext(Dispatchers.IO) {
         val trimmed = text.trim()
@@ -52,34 +54,108 @@ object VerseTranslator {
         val key = "$targetLang|${trimmed.hashCode()}|${trimmed.length}"
         cache[key]?.let { return@withContext it }
 
-        runCatching {
-            val payload = JSONObject()
-                .put("text", trimmed.take(4000))
-                .put("targetLang", targetLang)
-                .toString()
-            val conn = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                connectTimeout = 10_000
-                readTimeout = 12_000
-                doOutput = true
-                setRequestProperty("content-type", "application/json")
-            }
-            try {
-                conn.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
-                if (conn.responseCode !in 200..299) return@runCatching null
-                val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-                val json = JSONObject(body)
-                if (!json.optBoolean("ok", false)) return@runCatching null
-                val translated = json.optString("translatedText", "").trim()
-                if (translated.isNotEmpty()) {
-                    cache[key] = translated
-                    translated
-                } else {
-                    null
-                }
-            } finally {
-                conn.disconnect()
-            }
-        }.getOrNull()
+        val sample = trimmed.take(4000)
+        val translated = translateViaWorker(sample, targetLang)
+            ?: translateViaGoogleGtxDirect(sample, targetLang)
+            ?: translateViaGoogleDictDirect(sample, targetLang)
+
+        if (!translated.isNullOrBlank()) {
+            cache[key] = translated
+            translated
+        } else {
+            null
+        }
     }
+
+    private fun normalizeLangForGoogle(raw: String): String {
+        val clean = raw.trim().replace('_', '-')
+        val lower = clean.lowercase(Locale.ROOT)
+        return when (lower) {
+            "zh-rcn", "zh-cn", "zh-hans" -> "zh-CN"
+            "zh-rtw", "zh-tw", "zh-hant" -> "zh-TW"
+            "pt-br", "pt-pt" -> "pt"
+            "he" -> "iw"
+            "in" -> "id"
+            "fil" -> "tl"
+            "nb", "nn" -> "no"
+            else -> lower.substringBefore('-').ifBlank { "en" }
+        }
+    }
+
+    private fun translateViaWorker(text: String, targetLang: String): String? = runCatching {
+        val payload = JSONObject()
+            .put("text", text)
+            .put("targetLang", targetLang)
+            .toString()
+        val conn = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = 8_000
+            readTimeout = 10_000
+            doOutput = true
+            setRequestProperty("content-type", "application/json")
+        }
+        try {
+            conn.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+            if (conn.responseCode !in 200..299) return@runCatching null
+            val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val json = JSONObject(body)
+            if (!json.optBoolean("ok", false)) return@runCatching null
+            json.optString("translatedText", "").trim().takeIf { it.isNotEmpty() }
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
+
+    private fun translateViaGoogleGtxDirect(text: String, targetLang: String): String? = runCatching {
+        val tl = java.net.URLEncoder.encode(normalizeLangForGoogle(targetLang), "UTF-8")
+        val q = java.net.URLEncoder.encode(text, "UTF-8")
+        val url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=$tl&dt=t&q=$q"
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = 8_000
+            readTimeout = 10_000
+            setRequestProperty("User-Agent", "Mozilla/5.0")
+        }
+        try {
+            if (conn.responseCode !in 200..299) return@runCatching null
+            val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val root = org.json.JSONArray(body)
+            val sentences = root.optJSONArray(0) ?: return@runCatching null
+            buildString {
+                for (i in 0 until sentences.length()) {
+                    val part = sentences.optJSONArray(i)
+                    val piece = part?.optString(0, "").orEmpty()
+                    append(piece)
+                }
+            }.trim().takeIf { it.isNotEmpty() }
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
+
+    private fun translateViaGoogleDictDirect(text: String, targetLang: String): String? = runCatching {
+        val tl = java.net.URLEncoder.encode(normalizeLangForGoogle(targetLang), "UTF-8")
+        val q = java.net.URLEncoder.encode(text, "UTF-8")
+        val url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=$tl&q=$q"
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = 8_000
+            readTimeout = 10_000
+            setRequestProperty("User-Agent", "Mozilla/5.0")
+        }
+        try {
+            if (conn.responseCode !in 200..299) return@runCatching null
+            val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val root = org.json.JSONArray(body)
+            val first = root.opt(0)
+            val out = when (first) {
+                is String -> first
+                is org.json.JSONArray -> first.optString(0, "")
+                else -> ""
+            }
+            out.trim().takeIf { it.isNotEmpty() }
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
 }

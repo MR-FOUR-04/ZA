@@ -651,7 +651,7 @@
     <string name="verse_source_queued">ക്യൂവിൽ</string>
     <string name="verse_source_hidden_by_tier">ഇൻസ്റ്റാൾ ചെയ്തു — നിങ്ങളുടെ ഉള്ളടക്ക ക്രമീകരണം മറച്ചിരിക്കുന്നു</string>
     <string name="verse_language_no_match">ഒരു ഭാഷയും “%1$s” എന്നതുമായി പൊരുത്തപ്പെടുന്നില്ല.</string>
-    <string name="verse_tour_sources_hint">ഈ ബട്ടൺ നിങ്ങളുടെ ഉറവിടങ്ങൾ കൊണ്ടുവരുന്നു. ടൂറിന് ശേഷം അതിൽ തൊടുക — അല്ലെങ്കിൽ താഴെ നിങ്ങളുടേത് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">വിപുലീകരണങ്ങൾ തിരയുക</string>
     <string name="verse_store_no_extension_match">ഒരു വിപുലീകരണവും “%1$s” എന്നതുമായി പൊരുത്തപ്പെടുന്നില്ല.</string>
 
@@ -995,4 +995,11 @@
     <string name="verse_work_show_original">Show original</string>
     <string name="verse_work_translate_error">Could not translate right now</string>
     <string name="verse_work_upcoming">Not released yet</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>

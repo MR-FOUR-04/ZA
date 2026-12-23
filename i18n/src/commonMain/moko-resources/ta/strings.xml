@@ -1282,7 +1282,7 @@
     <string name="verse_source_queued">வரிசையில்</string>
     <string name="verse_source_hidden_by_tier">நிறுவப்பட்டது — உங்கள் உள்ளடக்க அமைப்பால் மறைக்கப்பட்டது</string>
     <string name="verse_language_no_match">எந்த மொழியும் “%1$s” உடன் பொருந்தவில்லை.</string>
-    <string name="verse_tour_sources_hint">இந்தப் பொத்தான் உங்கள் மூலங்களைப் பெறுகிறது. சுற்றுப்பயணத்திற்குப் பிறகு அதைத் தொடவும் — அல்லது கீழே உங்களுடையதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">நீட்டிப்புகளைத் தேடவும்</string>
     <string name="verse_store_no_extension_match">எந்த நீட்டிப்பும் “%1$s” உடன் பொருந்தவில்லை.</string>
 
@@ -1625,4 +1625,11 @@
     <string name="verse_work_show_original">Show original</string>
     <string name="verse_work_translate_error">Could not translate right now</string>
     <string name="verse_work_upcoming">Not released yet</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>

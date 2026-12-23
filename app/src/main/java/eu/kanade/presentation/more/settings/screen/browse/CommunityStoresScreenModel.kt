@@ -18,7 +18,6 @@ import mihon.domain.communitystore.CommunityStoreMatcher
 import mihon.domain.communitystore.model.CommunityStore
 import mihon.domain.extension.anime.interactor.GetAnimeExtensionStores
 import mihon.domain.extension.manga.interactor.GetMangaExtensionStores
-import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.system.logcat
 import uy.kohesive.injekt.Injekt
@@ -252,12 +251,39 @@ class CommunityStoresScreenModel(
         val plannedPkgs: Set<String>,
     )
 
+    private var coreCatalogsSynced = false
+
+    /**
+     * Silently enables the healthy core Manga & Anime catalogs (without bulk
+     * downloading any APKs) so the Language-First Source Picker immediately
+     * populates with real sources users can install one by one.
+     */
+    fun ensureCoreCatalogsSynced() {
+        if (coreCatalogsSynced) return
+        coreCatalogsSynced = true
+        val coreIds = setOf("keiyoushi", "bilalmesk", "yuzono-anime", "project-nox-anime")
+        screenModelScope.launchIO {
+            try {
+                CommunityStoreCatalog.entries
+                    .filter { it.id in coreIds && it.id !in enabledIdsSnapshot }
+                    .forEach { entry ->
+                        DownloadAllManager.enableStoreOnly(entry, enabledIdsSnapshot)
+                    }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Non-fatal: already-enabled stores still populate the picker.
+            }
+        }
+    }
+
     /** Rebuilds per-store extension lists and store states from the snapshots. */
     private fun refreshDerived() {
         val fetchedSides = DownloadAllManager.fetchedSides.value
         val storeExtensions = CommunityStoreCatalog.entries.associate { entry ->
             entry.id to extensionsFor(entry)
         }
+        val catalogSources = buildCatalogSources()
         // Beginner-facing progress counts the recommended set, not
         // the store's whole catalog ("12 of 800" reads unfinished).
         val curatedCounts = CommunityStoreCatalog.entries.associate { entry ->
@@ -289,23 +315,9 @@ class CommunityStoresScreenModel(
                     }
 
                     else -> {
-                        // Installed extensions the tier now hides are
-                        // in [allowed] but not in the curated members.
-                        // When no tier-allowed member is left to
-                        // install, the store is done — never loop.
                         val members = curatedMembersFor(entry)
                         when {
-                            // No curated member at all: everything
-                            // the store offers is blocked for bulk
-                            // installs at this tier (e.g. only
-                            // unspecified-warning extensions below
-                            // ALL, which the list still shows for
-                            // manual installs). That is the
-                            // tier-empty state with its
-                            // change-setting action — never a
-                            // vacuous "Installed" over an empty set.
                             members.isEmpty() -> tierEmptyStores += entry.id
-
                             members.all { it.installed } -> installedStores += entry.id
                         }
                     }
@@ -320,6 +332,7 @@ class CommunityStoresScreenModel(
                     emptyFetchStoreIds = emptyFetchStores,
                     loadingStoreIds = loadingStores,
                     storeExtensions = storeExtensions,
+                    catalogSources = catalogSources,
                     curatedCounts = curatedCounts,
                     downloadAll = DownloadAllManager.progress.value,
                     downloadSummary = DownloadAllManager.summary.value,
@@ -339,6 +352,7 @@ class CommunityStoresScreenModel(
                     emptyFetchStoreIds = emptyFetchStores,
                     loadingStoreIds = loadingStores,
                     storeExtensions = storeExtensions,
+                    catalogSources = catalogSources,
                     curatedCounts = curatedCounts,
                 )
 
@@ -346,6 +360,63 @@ class CommunityStoresScreenModel(
             }
         }
         schedulePlanCount()
+    }
+
+    private fun buildCatalogSources(): List<LanguageSourceItem> {
+        val allowedWarnings = sourcePreferences.mangaContentTier().enabledWarnings()
+        val seenPkgs = mutableSetOf<String>()
+        val items = mutableListOf<LanguageSourceItem>()
+        val publicStores = CommunityStoreCatalog.entries.filter { !it.selfHosted }
+
+        // Manga / Manhwa / Manhua sources
+        for (extension in mangaAvailable) {
+            val installed = extension.pkgName in mangaInstalledPkgs
+            if (!installed && extension.contentWarning !in allowedWarnings) continue
+            val store = publicStores.firstOrNull {
+                it.side == CommunityStore.Side.MANGA && belongsTo(extension, it)
+            } ?: continue
+            if (!seenPkgs.add(extension.pkgName)) continue
+            items.add(
+                LanguageSourceItem(
+                    pkgName = extension.pkgName,
+                    name = extension.name,
+                    iconUrl = extension.iconUrl,
+                    lang = extension.lang.trim().lowercase().ifBlank { "all" },
+                    side = CommunityStore.Side.MANGA,
+                    store = store,
+                    installed = installed,
+                ),
+            )
+        }
+
+        // Anime sources (excluding live-action short-drama & Hollywood movie junk)
+        for (extension in animeAvailable) {
+            if (mihon.domain.extension.NonAnimeExtensionFilter.isNonAnimeJunk(extension.name, extension.pkgName)) {
+                continue
+            }
+            val installed = extension.pkgName in animeInstalledPkgs
+            if (!installed && extension.contentWarning !in allowedWarnings) continue
+            val store = publicStores.firstOrNull {
+                it.side == CommunityStore.Side.ANIME && belongsTo(extension, it)
+            } ?: continue
+            if (!seenPkgs.add(extension.pkgName)) continue
+            items.add(
+                LanguageSourceItem(
+                    pkgName = extension.pkgName,
+                    name = extension.name,
+                    iconUrl = extension.iconUrl,
+                    lang = extension.lang.trim().lowercase().ifBlank { "all" },
+                    side = CommunityStore.Side.ANIME,
+                    store = store,
+                    installed = installed,
+                ),
+            )
+        }
+
+        return items.sortedWith(
+            compareByDescending<LanguageSourceItem> { it.installed }
+                .thenBy { it.name.lowercase() },
+        )
     }
 
     /** Recomputes the exact pre-tap download-all total from the snapshots. */
@@ -401,6 +472,9 @@ class CommunityStoresScreenModel(
             CommunityStore.Side.ANIME ->
                 DownloadAllManager
                     .curatedAnimeMembers(animeAvailable, entry)
+                    .filterNot {
+                        mihon.domain.extension.NonAnimeExtensionFilter.isNonAnimeJunk(it.name, it.pkgName)
+                    }
                     .map {
                         StoreExtensionItem(
                             pkgName = it.pkgName,
@@ -430,23 +504,6 @@ class CommunityStoresScreenModel(
         )
     }
 
-    /**
-     * The manual-list display filter for one store's rows.
-     *
-     * Deliberately NOT the bulk curation predicate: this checks
-     * only the declared warning ([MangaContentTier]'s enabled
-     * warnings on either side; MIXED shows below ALL),
-     * while bulk installs go through DownloadAllManager's
-     * mangaPermitted/animePermitted, which additionally skip
-     * unspecified-warning extensions below the top tier so a
-     * one-tap run never lands a source the tier then hides.
-     * The list is the user's own picking surface, so
-     * unspecified extensions stay visible here for manual
-     * install — a single explicit tap remains the user's
-     * choice. Do not "align" the two predicates: routing this
-     * list through the bulk predicate would hide unspecified
-     * extensions from manual install entirely.
-     */
     private fun extensionsFor(entry: CommunityStore): List<StoreExtensionItem> {
         return when (entry.side) {
             CommunityStore.Side.MANGA -> {
@@ -471,6 +528,9 @@ class CommunityStoresScreenModel(
                 val allowedWarnings = sourcePreferences.mangaContentTier().enabledWarnings()
                 animeAvailable
                     .filter { belongsTo(it, entry) }
+                    .filterNot {
+                        mihon.domain.extension.NonAnimeExtensionFilter.isNonAnimeJunk(it.name, it.pkgName)
+                    }
                     .filter { it.pkgName in animeInstalledPkgs || it.contentWarning in allowedWarnings }
                     .map { extension ->
                         val installed = extension.pkgName in animeInstalledPkgs
@@ -555,6 +615,11 @@ class CommunityStoresScreenModel(
     /** Install a single extension; see [DownloadAllManager.installExtension]. */
     fun installExtension(entry: CommunityStore, pkgName: String) {
         if (state.value !is CommunityStoresState.Success) return
+        if (DownloadAllManager.installPermissionMissing()) {
+            updateSuccessState { it.copy(installPermissionNeeded = true) }
+            return
+        }
+        updateSuccessState { it.copy(installPermissionNeeded = false) }
         DownloadAllManager.installExtension(entry, pkgName, enabledIdsSnapshot)
     }
 
@@ -653,6 +718,18 @@ data class StoreExtensionItem(
     val hiddenByTier: Boolean = false,
 )
 
+/** One extension row in the Language-First Source Picker. */
+@Immutable
+data class LanguageSourceItem(
+    val pkgName: String,
+    val name: String,
+    val iconUrl: String,
+    val lang: String,
+    val side: CommunityStore.Side,
+    val store: CommunityStore,
+    val installed: Boolean,
+)
+
 sealed class CommunityStoresState {
 
     @Immutable
@@ -678,6 +755,7 @@ sealed class CommunityStoresState {
         val downloadAllStoreCount: Int = 0,
         val downloadAllCountComplete: Boolean = false,
         val storeExtensions: Map<String, List<StoreExtensionItem>> = emptyMap(),
+        val catalogSources: List<LanguageSourceItem> = emptyList(),
         val curatedCounts: Map<String, CuratedStoreCount> = emptyMap(),
         val managerInstallingPkgs: Set<String> = emptySet(),
         val plannedPkgs: Set<String> = emptySet(),

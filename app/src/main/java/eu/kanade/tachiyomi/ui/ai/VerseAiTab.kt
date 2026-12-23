@@ -430,6 +430,14 @@ private fun VerseAiChatContent(
                             VerseAiMessageItem(
                                 message = msg,
                                 onCardClick = openCard,
+                                onSearchPickClick = { pickTitle ->
+                                    navigator.push(
+                                        UnifiedSearchScreen(
+                                            initialQuery = pickTitle,
+                                            autoOpenSingleExact = true,
+                                        ),
+                                    )
+                                },
                                 onSearchInSources = {
                                     scope.launch { HomeScreen.openTab(HomeScreen.Tab.Browse()) }
                                 },
@@ -572,6 +580,7 @@ private fun VerseAiChatContent(
 private fun VerseAiMessageItem(
     message: VerseAiMessage,
     onCardClick: (VerseAiCardRef) -> Unit,
+    onSearchPickClick: (String) -> Unit,
     onSearchInSources: () -> Unit,
 ) {
     if (message.role == "user") {
@@ -652,6 +661,7 @@ private fun VerseAiMessageItem(
     val segments = remember(message.content, message.cards) {
         VerseAiParser.parseMessageSegments(message.content, message.cards)
     }
+    val searchPickSubtitle = stringResource(MR.strings.verse_ai_search_in_sources)
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
@@ -677,6 +687,14 @@ private fun VerseAiMessageItem(
                     VerseAiWorkCard(
                         card = segment.card,
                         onClick = { onCardClick(segment.card) },
+                    )
+                }
+
+                is VerseAiSegment.SearchPick -> {
+                    VerseAiSearchPickCard(
+                        title = segment.title,
+                        subtitle = searchPickSubtitle,
+                        onClick = { onSearchPickClick(segment.title) },
                     )
                 }
             }

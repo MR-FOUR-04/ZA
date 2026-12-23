@@ -1139,7 +1139,7 @@
     <string name="verse_source_queued">कतार में</string>
     <string name="verse_source_hidden_by_tier">इंस्टॉल हुआ — आपकी सामग्री सेटिंग ने छिपाया है</string>
     <string name="verse_language_no_match">कोई भाषा “%1$s” से मेल नहीं खाती।</string>
-    <string name="verse_tour_sources_hint">यह बटन आपके स्रोत लाता है। टूर के बाद इसे दबाएँ — या नीचे अपने स्रोत चुनें।</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">एक्सटेंशन खोजें</string>
     <string name="verse_store_no_extension_match">कोई एक्सटेंशन “%1$s” से मेल नहीं खाता।</string>
 
@@ -1483,4 +1483,11 @@
     <string name="verse_work_show_original">मूल दिखाएँ</string>
     <string name="verse_work_translate_error">अभी अनुवाद नहीं हो सका</string>
     <string name="verse_work_upcoming">अभी रिलीज़ नहीं हुआ</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>

@@ -1097,7 +1097,7 @@
     <string name="verse_source_queued">На опашка</string>
     <string name="verse_source_hidden_by_tier">Инсталирано — скрито от настройката ви за съдържание</string>
     <string name="verse_language_no_match">Няма език, който да съвпада с „%1$s“.</string>
-    <string name="verse_tour_sources_hint">Този бутон добавя вашите източници. След обиколката го докоснете — или изберете свои по-долу.</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">Търсене на разширения</string>
     <string name="verse_store_no_extension_match">Няма разширения, които да съвпадат с „%1$s“.</string>
 
@@ -1444,4 +1444,11 @@
     <string name="verse_work_show_original">Show original</string>
     <string name="verse_work_translate_error">Could not translate right now</string>
     <string name="verse_work_upcoming">Not released yet</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>

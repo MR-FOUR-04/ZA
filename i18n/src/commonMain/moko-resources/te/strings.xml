@@ -648,7 +648,7 @@
     <string name="verse_source_queued">క్యూలో ఉంది</string>
     <string name="verse_source_hidden_by_tier">ఇన్‌స్టాల్ అయింది — మీ కంటెంట్ సెట్టింగ్ దాచింది</string>
     <string name="verse_language_no_match">ఏ భాషా “%1$s” తో సరిపోలలేదు.</string>
-    <string name="verse_tour_sources_hint">ఈ బటన్ మీ మూలాలను తెస్తుంది. పర్యటన తర్వాత దానిని నొక్కండి — లేదా క్రింద మీ సొంతవి ఎంచుకోండి.</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">పొడిగింపులను వెతకండి</string>
     <string name="verse_store_no_extension_match">ఏ పొడిగింపూ “%1$s” తో సరిపోలలేదు.</string>
 
@@ -996,4 +996,11 @@
     <string name="verse_work_show_original">Show original</string>
     <string name="verse_work_translate_error">Could not translate right now</string>
     <string name="verse_work_upcoming">Not released yet</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>

@@ -141,7 +141,6 @@ import tachiyomi.i18n.verse_work_more
 import tachiyomi.i18n.verse_work_no_description
 import tachiyomi.i18n.verse_work_rating_anilist
 import tachiyomi.i18n.verse_work_rating_mal
-import tachiyomi.i18n.verse_work_rating_verse
 import tachiyomi.i18n.verse_work_read_less
 import tachiyomi.i18n.verse_work_read_more
 import tachiyomi.i18n.verse_work_remove_from_library
@@ -262,17 +261,18 @@ fun WorkHeroHeader(
             modifier = Modifier.fillMaxSize(),
         )
         // Legibility scrim only: canvas color fading in from the bottom
-        // (and a short band at the top for the app bar), never decoration.
+        // (and a protective band at the top/middle so bright banners never
+        // wash out white title text).
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(
-                            canvas.copy(alpha = 0.55f),
-                            Color.Transparent,
-                            canvas.copy(alpha = 0.88f),
-                            canvas,
+                        colorStops = arrayOf(
+                            0f to canvas.copy(alpha = 0.68f),
+                            0.35f to canvas.copy(alpha = 0.42f),
+                            0.72f to canvas.copy(alpha = 0.88f),
+                            1f to canvas,
                         ),
                     ),
                 ),
@@ -1599,10 +1599,6 @@ fun workHeroRating(
     metadataAverageScore: Int?,
     metadataScoreIsMal: Boolean = false,
 ): Pair<Double, String>? {
-    val verseAverage = ratingState?.aggregate?.takeIf { it.count > 0 }?.average
-    if (verseAverage != null) {
-        return verseAverage to stringResource(MR.strings.verse_work_rating_verse)
-    }
     val metadataAverage = metadataAverageScore?.let { it / 10.0 }
     if (metadataAverage != null) {
         return metadataAverage to stringResource(

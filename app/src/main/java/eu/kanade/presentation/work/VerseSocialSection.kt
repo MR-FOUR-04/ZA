@@ -58,7 +58,6 @@ import eu.kanade.tachiyomi.data.backend.VerseWorkRatingState
 import kotlinx.coroutines.delay
 import tachiyomi.domain.backend.model.CreateListRequest
 import tachiyomi.domain.backend.model.VerseListResponse
-import tachiyomi.domain.backend.model.VerseReactions
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_retry
 import tachiyomi.i18n.loading
@@ -71,38 +70,15 @@ import tachiyomi.i18n.verse_list_title_hint
 import tachiyomi.i18n.verse_no_lists_yet
 import tachiyomi.i18n.verse_rating_anilist
 import tachiyomi.i18n.verse_ratings
-import tachiyomi.i18n.verse_reaction_cry
-import tachiyomi.i18n.verse_reaction_dislike
-import tachiyomi.i18n.verse_reaction_fire
-import tachiyomi.i18n.verse_reaction_like
-import tachiyomi.i18n.verse_reaction_love
-import tachiyomi.i18n.verse_reaction_meh
 import tachiyomi.i18n.verse_work_average_rating
-import tachiyomi.i18n.verse_work_be_first
 import tachiyomi.i18n.verse_work_list_visibility
-import tachiyomi.i18n.verse_work_ratings_count
+import tachiyomi.i18n.verse_work_rating_mal
 import tachiyomi.i18n.verse_work_ratings_load_failed
-import tachiyomi.i18n.verse_work_ratings_summary
 import tachiyomi.i18n.verse_work_ratings_unavailable
-import tachiyomi.i18n.verse_work_reaction_count
-import tachiyomi.i18n.verse_work_sign_in
-import tachiyomi.i18n.verse_work_sign_in_prompt
-import tachiyomi.i18n.verse_work_tap_again_remove
-import tachiyomi.i18n.verse_work_verse_average
-import tachiyomi.i18n.verse_work_your_rating
-import tachiyomi.i18n.verse_work_your_reaction
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**
- * Verse ratings and lists for work pages, rebuilt beginner-safe.
- *
- * While ratings load, only a skeleton shows — no controls for anyone, so
- * signed-in users never see a sign-in prompt flash and signed-out users
- * never see live rating chips. Signed out: one plain sentence and one
- * Sign in button. Signed in: labeled rating controls driven directly by
- * [ratingState] (the owner updates it optimistically and rolls back on
- * failure). Averages always carry their provenance label. Gold appears
- * only on the rating star and the selected chips (active state).
+ * Global ratings (AniList / MyAnimeList) and custom lists for work pages.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -115,40 +91,13 @@ fun VerseSocialSection(
     onCreateListAndAdd: (title: String, visibility: String) -> Unit,
     modifier: Modifier = Modifier,
     onSignInClick: () -> Unit = {},
-    /**
-     * False when this work has no confident identity to attach ratings
-     * to: the section shows an honest unavailable state and offers no
-     * writes at all.
-     */
     ratingsAvailable: Boolean = true,
-    /**
-     * True when ratings are unavailable but re-running identity
-     * resolution may find an id (a Jikan-only identity, or a failed
-     * metadata lookup): the unavailable state then offers Retry.
-     */
     ratingsRetryable: Boolean = false,
-    /**
-     * True when ratings are unavailable because the metadata lookup
-     * itself failed — a transient failure, not a resolved no-match:
-     * the unavailable state then uses load-failure copy instead of
-     * the terminal "not available for this title", with or without
-     * this section's own Retry (a screen whose error state already
-     * offers Retry keeps that single Retry and still gets honest
-     * transient copy here). A resolved identity without an AniList
-     * id (Jikan-only) and a true no-match keep the terminal copy.
-     */
     ratingsLoadFailed: Boolean = false,
     onRetryRatings: () -> Unit = {},
-    /**
-     * Incremented by the caller every time a metadata/social
-     * load lands, including landings whose values equal the
-     * previous state. Retry feedback settles on it: a retry
-     * during a provider cooldown fails fast and republishes
-     * state equal to what was already shown, so effect keys on
-     * the values alone never move and the button would wedge
-     * disabled until the safety timeout.
-     */
     loadGeneration: Int = 0,
+    globalScore: Int? = null,
+    globalScoreIsMal: Boolean = false,
 ) {
     // Saveable: rotation keeps the add-to-list dialog (and the
     // retry feedback below) instead of dropping the user back to
@@ -271,166 +220,38 @@ fun VerseSocialSection(
                     return@Column
                 }
 
-                // A stale aggregate predates the just-saved
-                // rating (its refetch failed): the Verse
-                // average and reaction counts must not
-                // present as current while it rides along.
-                // The saved chip below stays — it is the
-                // truth — and the AniList fallback still
-                // shows under its own label; the owner's
-                // background refetch restores the Verse
-                // numbers.
-                val aggregateStale = ratingState.aggregateStale
-                val verseAverage = ratingState.aggregate?.average
-                val verseCount = ratingState.aggregate?.count ?: 0
+                // Show global ratings (AniList / MyAnimeList) instead of
+                // lonely per-user Verse self-ratings or reactions.
                 val anilistAverage = ratingState.anilistStats?.averageScore
+                val effectiveGlobalScore = globalScore ?: anilistAverage
+                val showMalLabel = globalScore != null && globalScoreIsMal
                 when {
-                    !aggregateStale && ratingState.hasVerseRatings && verseAverage != null -> {
+                    effectiveGlobalScore != null && showMalLabel -> {
                         RatingSummary(
-                            text = stringResource(
-                                MR.strings.verse_work_ratings_summary,
-                                formatWorkRating(verseAverage),
-                                verseCount,
-                            ),
-                            suffix = stringResource(MR.strings.verse_work_verse_average),
+                            text = formatWorkRating(effectiveGlobalScore / 10.0),
+                            suffix = stringResource(MR.strings.verse_work_rating_mal),
                         )
                     }
 
-                    !aggregateStale && ratingState.hasVerseRatings -> {
-                        // Ratings exist but no average was reported: show the
-                        // count, never a fabricated 0.0.
-                        RatingSummary(
-                            text = stringResource(MR.strings.verse_work_ratings_count, verseCount),
-                            suffix = stringResource(MR.strings.verse_work_verse_average),
-                        )
-                    }
-
-                    anilistAverage != null -> {
+                    effectiveGlobalScore != null -> {
                         RatingSummary(
                             text = stringResource(
                                 MR.strings.verse_rating_anilist,
-                                formatWorkRating(anilistAverage / 10.0),
+                                formatWorkRating(effectiveGlobalScore / 10.0),
                             ),
                         )
-                    }
-
-                    aggregateStale -> {
-                        // Stale with no AniList fallback: say
-                        // nothing about the average rather
-                        // than "be the first" over ratings
-                        // that exist. The refetch restores
-                        // the summary.
                     }
 
                     else -> {
                         Text(
-                            text = stringResource(MR.strings.verse_work_be_first),
+                            text = stringResource(MR.strings.verse_work_ratings_unavailable),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
 
-                val reactionCounts = (
-                    if (aggregateStale) {
-                        emptyMap()
-                    } else {
-                        ratingState.aggregate?.reactions.orEmpty()
-                    }
-                    )
-                    .filterValues { it > 0 }
-                    .entries
-                    .sortedByDescending { it.value }
-                if (reactionCounts.isNotEmpty()) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
-                        verticalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
-                    ) {
-                        reactionCounts.forEach { (reaction, count) ->
-                            Surface(
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                shape = RoundedCornerShape(VerseRadius.pill),
-                            ) {
-                                Text(
-                                    text = stringResource(
-                                        MR.strings.verse_work_reaction_count,
-                                        reactionLabel(reaction),
-                                        count,
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.padding(
-                                        horizontal = VerseSpacing.md,
-                                        vertical = VerseSpacing.xs,
-                                    ),
-                                )
-                            }
-                        }
-                    }
-                }
-
-                if (!isSignedIn) {
-                    Text(
-                        text = stringResource(MR.strings.verse_work_sign_in_prompt),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    VerseSecondaryButton(
-                        text = stringResource(MR.strings.verse_work_sign_in),
-                        onClick = onSignInClick,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                } else {
-                    Text(
-                        text = stringResource(MR.strings.verse_work_your_rating),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    FlowRow(
-                        maxItemsInEachRow = 5,
-                        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
-                        verticalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
-                    ) {
-                        (1..10).forEach { score ->
-                            VerseRatingChip(
-                                selected = ratingState.myScore == score,
-                                label = score.toString(),
-                                onClick = {
-                                    onRate(
-                                        if (ratingState.myScore == score) null else score,
-                                        ratingState.myReaction,
-                                    )
-                                },
-                            )
-                        }
-                    }
-                    Text(
-                        text = stringResource(MR.strings.verse_work_your_reaction),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
-                        verticalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
-                    ) {
-                        VerseReactions.all.forEach { reaction ->
-                            VerseRatingChip(
-                                selected = ratingState.myReaction == reaction,
-                                label = reactionLabel(reaction),
-                                onClick = {
-                                    onRate(
-                                        ratingState.myScore,
-                                        if (ratingState.myReaction == reaction) null else reaction,
-                                    )
-                                },
-                            )
-                        }
-                    }
-                    if (ratingState.myScore != null || ratingState.myReaction != null) {
-                        Text(
-                            text = stringResource(MR.strings.verse_work_tap_again_remove),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                if (isSignedIn) {
                     VerseSecondaryButton(
                         text = stringResource(MR.strings.verse_add_to_list),
                         onClick = { showListDialog = true },
@@ -549,17 +370,6 @@ private fun RatingSummary(
             )
         }
     }
-}
-
-@Composable
-private fun reactionLabel(reaction: String): String = when (reaction) {
-    VerseReactions.LOVE -> stringResource(MR.strings.verse_reaction_love)
-    VerseReactions.LIKE -> stringResource(MR.strings.verse_reaction_like)
-    VerseReactions.FIRE -> stringResource(MR.strings.verse_reaction_fire)
-    VerseReactions.CRY -> stringResource(MR.strings.verse_reaction_cry)
-    VerseReactions.MEH -> stringResource(MR.strings.verse_reaction_meh)
-    VerseReactions.DISLIKE -> stringResource(MR.strings.verse_reaction_dislike)
-    else -> reaction
 }
 
 @OptIn(ExperimentalLayoutApi::class)

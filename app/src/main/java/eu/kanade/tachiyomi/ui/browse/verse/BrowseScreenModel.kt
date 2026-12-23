@@ -282,11 +282,12 @@ class BrowseScreenModel(
                         .toMap()
                     val manga = enabledMangaSources
                         .filter { source ->
-                            UnifiedSearchRules.isMangaSourceVisible(
-                                warning = mangaWarnings[source.id],
-                                tier = tier,
-                                isLocalSource = source.id == LocalMangaSource.ID,
-                            )
+                            source.id != LocalMangaSource.ID &&
+                                UnifiedSearchRules.isMangaSourceVisible(
+                                    warning = mangaWarnings[source.id],
+                                    tier = tier,
+                                    isLocalSource = false,
+                                )
                         }
                         .mapNotNull { source ->
                             // Language codes are trimmed once, at
@@ -313,11 +314,13 @@ class BrowseScreenModel(
                         }
                     val anime = enabledAnimeSources
                         .filter { source ->
-                            UnifiedSearchRules.isAnimeSourceVisible(
-                                warning = animeWarnings[source.id],
-                                tier = tier,
-                                isLocalSource = source.id == LocalAnimeSource.ID,
-                            )
+                            source.id != LocalAnimeSource.ID &&
+                                !mihon.domain.extension.NonAnimeExtensionFilter.isNonAnimeJunk(source.name) &&
+                                UnifiedSearchRules.isAnimeSourceVisible(
+                                    warning = animeWarnings[source.id],
+                                    tier = tier,
+                                    isLocalSource = false,
+                                )
                         }
                         .mapNotNull { source ->
                             runCatching {

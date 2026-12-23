@@ -109,4 +109,5 @@ data class VerseAiThinkingStep(
 sealed interface VerseAiSegment {
     data class Text(val content: String) : VerseAiSegment
     data class Card(val card: VerseAiCardRef) : VerseAiSegment
+    data class SearchPick(val title: String) : VerseAiSegment
 }

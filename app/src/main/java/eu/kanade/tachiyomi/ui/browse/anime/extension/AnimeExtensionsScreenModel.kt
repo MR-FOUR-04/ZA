@@ -162,6 +162,7 @@ class AnimeExtensionsScreenModel(
                     }
 
                     val languagesWithExtensions = _available
+                        .filter { !mihon.domain.extension.NonAnimeExtensionFilter.isNonAnimeJunk(it.name, it.pkgName) }
                         .filter(queryFilter(searchQuery))
                         // Group by the normalized code so "en " and "en"
                         // share one section instead of two "English" rows.

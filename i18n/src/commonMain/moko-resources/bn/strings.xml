@@ -1101,7 +1101,7 @@
     <string name="verse_source_queued">সারিতে আছে</string>
     <string name="verse_source_hidden_by_tier">ইনস্টল হয়েছে — আপনার বিষয়বস্তু সেটিং লুকিয়ে রেখেছে</string>
     <string name="verse_language_no_match">কোনো ভাষা “%1$s”-এর সঙ্গে মেলে না।</string>
-    <string name="verse_tour_sources_hint">এই বোতামটি আপনার উৎস আনে। ভ্রমণের পরে এতে ট্যাপ করুন — অথবা নিচে নিজেরগুলো বেছে নিন।</string>
+    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
     <string name="verse_store_search_hint">এক্সটেনশন খুঁজুন</string>
     <string name="verse_store_no_extension_match">কোনো এক্সটেনশন “%1$s”-এর সঙ্গে মেলে না।</string>
 
@@ -1445,4 +1445,11 @@
     <string name="verse_work_show_original">Show original</string>
     <string name="verse_work_translate_error">Could not translate right now</string>
     <string name="verse_work_upcoming">Not released yet</string>
+    <string name="verse_picker_title">Choose source language</string>
+    <string name="verse_picker_subtitle">Pick a language and install only the sources you want, one by one.</string>
+    <string name="verse_picker_all_languages">All</string>
+    <string name="verse_picker_show_all">Show all (%1$d)</string>
+    <string name="verse_picker_loading">Loading available sources...</string>
+    <string name="verse_picker_empty_lang">No sources found for this language yet. Try another language or refresh.</string>
+    <string name="verse_sources_advanced_stores">Advanced stores and extensions</string>
 </resources>
