@@ -51,6 +51,9 @@
 
 ##---------------Begin: proguard configuration for okhttp  ----------
 -keepclasseswithmembers class okhttp3.MultipartBody$Builder { *; }
+-keep class com.squareup.zstd.** { *; }
+-keep class okhttp3.zstd.** { *; }
+-keep class okhttp3.CompressionInterceptor { *; }
 ##---------------End: proguard configuration for okhttp  ----------
 
 ##---------------Begin: proguard configuration for kotlinx.serialization  ----------

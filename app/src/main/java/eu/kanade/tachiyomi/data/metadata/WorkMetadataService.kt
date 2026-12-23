@@ -1886,7 +1886,9 @@ class WorkMetadataService(
             manga.getOrNull(i)?.let { interleaved += it }
             anime.getOrNull(i)?.let { interleaved += it }
         }
-        return interleaved.mapNotNull { it.toTrendingWork() }
+        return interleaved
+            .filter { it.status != "NOT_YET_RELEASED" }
+            .mapNotNull { it.toTrendingWork() }
     }
 
     private suspend fun aniListTrendingQuery(): AniListTrendingResponse? {
@@ -2442,6 +2444,7 @@ class WorkMetadataService(
             averageScore
             isAdult
             genres
+            status
         """
 
         private const val TRENDING_QUERY = """

@@ -8,8 +8,8 @@ package tachiyomi.domain.backend.model
  */
 object VerseUpdateLogic {
 
-    /** Fetch the remote config at most once per day. */
-    const val CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000L
+    /** Fetch the remote config at most once per 30 minutes. */
+    const val CHECK_INTERVAL_MS = 30 * 60 * 1000L
 
     /** "Later" on the soft prompt snoozes it for three days. */
     const val SNOOZE_MS = 3 * 24 * 60 * 60 * 1000L
