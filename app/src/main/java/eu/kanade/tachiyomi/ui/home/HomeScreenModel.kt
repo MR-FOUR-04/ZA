@@ -460,24 +460,13 @@ class HomeScreenModel(
         mutableState.update { state ->
             val visibility = currentEntryVisibility()
             val tier = visibility.tier
-            val showAdult = tier == MangaContentTier.ALL
             val warnings = visibility.warnings
             val animeWarnings = visibility.animeWarnings
-            val trending = rawTrending.filter { showAdult || !it.isAdult }
-            // Derive from the retained raw rows, not the
-            // published ones: entries dropped below ALL must
-            // come back when the tier rises again.
+            val trending = emptyList<tachiyomi.domain.work.model.TrendingWork>()
             val popular = rawPopularRows.mapNotNull { row ->
                 visiblePopularRow(row, tier, warnings, animeWarnings)
             }
-            val fetchPopular = trending.isEmpty() &&
-                state.hasLoadedOnce &&
-                refreshJob?.isActive != true
-            // A guarded fetch that will not run must not hold
-            // the skeleton up: when the generation is unchanged
-            // and a fetch already completed, the retained rows
-            // above are the final popular state, so empty rows
-            // publish the error state instead of spinning.
+            val fetchPopular = state.hasLoadedOnce && refreshJob?.isActive != true
             val generation = PopularVisibilityGeneration(tier, warnings, animeWarnings)
             val willFetchPopular = fetchPopular &&
                 (
@@ -488,19 +477,9 @@ class HomeScreenModel(
             val popularPending = willFetchPopular || popularJob?.isActive == true
             state.copy(
                 trending = trending,
-                // Dedupe before the cap so a provider repeating
-                // a work never makes the hero rotate it twice.
-                featured = trending.distinctBy { it.anilistId }.take(FEATURED_COUNT),
+                featured = emptyList(),
                 popularRows = popular,
-                // Both network rows empty after a completed
-                // load is the error/empty state, never an
-                // endless skeleton. While a popular refetch
-                // or a pull-refresh is in flight the skeleton
-                // stays up instead: a tier lowered mid-refresh
-                // must not flash the error state for the
-                // seconds until the refresh publishes.
                 loadFailed = state.hasLoadedOnce &&
-                    trending.isEmpty() &&
                     popular.isEmpty() &&
                     !popularPending &&
                     refreshJob?.isActive != true,
@@ -508,14 +487,8 @@ class HomeScreenModel(
             )
         }
         applyLibraryRows()
-        // Trending empty at the new visibility with no load in
-        // flight: fetch the popular fallback so newly visible
-        // sources are included instead of leaving Home empty.
         val current = state.value
-        if (current.trending.isEmpty() &&
-            current.hasLoadedOnce &&
-            refreshJob?.isActive != true
-        ) {
+        if (current.hasLoadedOnce && refreshJob?.isActive != true) {
             fetchPopularRows(forceRestart = restartPopular)
         }
     }
@@ -1655,43 +1628,19 @@ class HomeScreenModel(
         refreshJob = screenModelScope.launchIO {
             mutableState.update { it.copy(isLoading = true) }
             try {
-                rawTrending = runCatching {
-                    workMetadataService.getTrending(forceRefresh = forceRefresh)
-                }.getOrDefault(emptyList())
-                // Provider discovery follows the content tier: adult
-                // works surface only at the ALL tier. The tier is
-                // read after the fetch, so a tier lowered mid-fetch
-                // wins over the tier at fetch start.
-                val showAdult = sourcePreferences.animeNsfwVisible()
-                val trending = rawTrending.filter { showAdult || !it.isAdult }
-                // Popular source rows are a fallback only: fetch
-                // them lazily when trending is empty or failed, so
-                // the common path never pays their network cost.
+                // Home is powered directly by the user's installed sources.
+                rawTrending = emptyList()
                 val tierAtPopularFetch = sourcePreferences.mangaContentTier()
                 var popularFetchGeneration: PopularVisibilityGeneration? = null
-                val popular = if (trending.isEmpty()) {
-                    val generation = currentPopularGeneration()
-                    val result = runCatching { loadPopularRows() }
-                    if (result.isSuccess) popularFetchGeneration = generation
-                    result.getOrDefault(emptyList())
-                } else {
-                    emptyList()
-                }
-                // Re-read the tier once more before applying: the
-                // popular fetch suspends, and a tier change during
-                // it must win over both filters above. If the tier
-                // moved and trending is still empty, refetch the
-                // fallback so newly visible sources are included.
-                val freshShowAdult = sourcePreferences.animeNsfwVisible()
-                val freshTrending = rawTrending.filter { freshShowAdult || !it.isAdult }
-                val freshPopular = if (
-                    freshTrending.isEmpty() &&
-                    sourcePreferences.mangaContentTier() != tierAtPopularFetch
-                ) {
-                    val generation = currentPopularGeneration()
-                    val result = runCatching { loadPopularRows() }
-                    if (result.isSuccess) popularFetchGeneration = generation
-                    result.getOrDefault(popular)
+                val generation = currentPopularGeneration()
+                val result = runCatching { loadPopularRows() }
+                if (result.isSuccess) popularFetchGeneration = generation
+                val popular = result.getOrDefault(emptyList())
+                val freshPopular = if (sourcePreferences.mangaContentTier() != tierAtPopularFetch) {
+                    val freshGen = currentPopularGeneration()
+                    val freshResult = runCatching { loadPopularRows() }
+                    if (freshResult.isSuccess) popularFetchGeneration = freshGen
+                    freshResult.getOrDefault(popular)
                 } else {
                     popular
                 }
@@ -1700,18 +1649,7 @@ class HomeScreenModel(
                 }
                 rawPopularRows = freshPopular
                 mutableState.update {
-                    // Final re-derive at write time: the tier
-                    // collector may have written filtered rows
-                    // while this refresh was fetching, and the
-                    // last writer must still be tier-current.
                     val writeTier = sourcePreferences.mangaContentTier()
-                    val writeShowAdult = writeTier == MangaContentTier.ALL
-                    val baseTrending = rawTrending.filter { writeShowAdult || !it.isAdult }
-                    val writeTrending = shuffleForCurrentSixHourWindow(baseTrending)
-                    val writeFeatured = shuffleForCurrentSixHourWindow(
-                        baseTrending.distinctBy { work -> work.anilistId },
-                        salt = 31L,
-                    ).take(FEATURED_COUNT)
                     val writePopular = freshPopular.mapNotNull { row ->
                         visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())?.let { visible ->
                             visible.copy(
@@ -1727,14 +1665,10 @@ class HomeScreenModel(
                         }
                     }
                     it.copy(
-                        // Both network-backed rows empty after a load
-                        // means Home could not fetch anything (offline
-                        // or sources unreachable); the UI offers Retry
-                        // when there is no library content to show.
-                        loadFailed = writeTrending.isEmpty() && writePopular.isEmpty(),
+                        loadFailed = writePopular.isEmpty(),
                         hasLoadedOnce = true,
-                        trending = writeTrending,
-                        featured = writeFeatured,
+                        trending = emptyList(),
+                        featured = emptyList(),
                         popularRows = writePopular,
                     )
                 }

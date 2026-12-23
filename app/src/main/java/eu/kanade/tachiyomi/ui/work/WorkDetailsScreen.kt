@@ -2033,6 +2033,50 @@ data class WorkDetailsScreen(
                             )
                         }
                     }
+
+                    if (!adultHidden && trustedMetadata != null) {
+                        item(key = "similar", contentType = "similar") {
+                            val similarWorks by androidx.compose.runtime.produceState<
+                                List<tachiyomi.domain.work.model.TrendingWork>,
+                                >(
+                                initialValue = emptyList(),
+                                key1 = trustedMetadata.anilistId,
+                                key2 = title,
+                            ) {
+                                val service = uy.kohesive.injekt.Injekt.get<
+                                    eu.kanade.tachiyomi.data.metadata.WorkMetadataService,
+                                    >()
+                                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                    runCatching {
+                                        service.getRecommendations(
+                                            title = trustedMetadata.title.ifBlank { title },
+                                            isAnime = type == tachiyomi.domain.work.model.WorkType.ANIME,
+                                            seedAnilistId = trustedMetadata.anilistId,
+                                        ).orEmpty()
+                                    }.getOrDefault(emptyList())
+                                }
+                            }
+                            eu.kanade.presentation.work.WorkSimilarSection(
+                                similarWorks = similarWorks,
+                                onWorkClick = { work ->
+                                    navigator.push(
+                                        WorkDetailsScreen(
+                                            anilistId = work.anilistId,
+                                            title = work.title,
+                                            type = work.type,
+                                            coverUrl = work.coverUrl,
+                                            year = work.year,
+                                            averageScore = work.averageScore,
+                                            titleVariants = work.titleVariants,
+                                            bannerUrl = work.bannerUrl,
+                                            genres = work.genres,
+                                            isAdult = work.isAdult,
+                                        ),
+                                    )
+                                },
+                            )
+                        }
+                    }
                 }
             }
         }

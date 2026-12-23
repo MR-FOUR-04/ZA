@@ -1658,4 +1658,5 @@
     <string name="verse_reader_mode_tip_dismiss">Entendido</string>
     <string name="verse_search_more_sources_title">Más fuentes para instalar</string>
     <string name="verse_search_more_sources_subtitle">¿No lo encontraste? Instala fuentes populares con un toque.</string>
+    <string name="verse_work_similar">Obras similares</string>
 </resources>

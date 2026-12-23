@@ -10,6 +10,7 @@ import eu.kanade.domain.source.service.SourcePreferences
 import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.domain.work.model.RelationKind
 import tachiyomi.domain.work.model.WorkMetadata
+import tachiyomi.i18n.verse_work_similar
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
@@ -28,6 +29,7 @@ private val franchiseChainKinds = setOf(
     RelationKind.SEQUEL,
     RelationKind.SIDE_STORY,
     RelationKind.SPIN_OFF,
+    RelationKind.ADAPTATION,
 )
 
 /**
@@ -50,7 +52,7 @@ private fun RelatedWork.identityKey(): String =
 
 /**
  * Builds the watch/read order across the whole franchise:
- * prequels/parents -> this work -> sequels -> side stories -> spin-offs,
+ * prequels/parents -> this work -> sequels -> side stories -> spin-offs -> adaptations (manhwa/manga/anime),
  * breaking ties by release year so prequels are always ordered before sequels
  * even if released later in real-world chronology.
  */
@@ -82,7 +84,8 @@ fun franchiseChain(
         RelationKind.SEQUEL -> 3
         RelationKind.SIDE_STORY -> 4
         RelationKind.SPIN_OFF -> 5
-        else -> 6
+        RelationKind.ADAPTATION -> 6
+        else -> 7
     }
 
     val useOpenedSelf = metadata.matchConfidence != 3 || (metadata.isAdult && !showAdult)
@@ -193,5 +196,49 @@ fun WorkRelatedSection(
             related = related,
             onClick = onRelatedClick,
         )
+    }
+}
+
+@Composable
+fun WorkSimilarSection(
+    similarWorks: List<tachiyomi.domain.work.model.TrendingWork>,
+    onWorkClick: (tachiyomi.domain.work.model.TrendingWork) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val showAdult = rememberShowAdultContent()
+    val visible = remember(similarWorks, showAdult) {
+        similarWorks
+            .filter { showAdult || !it.isAdult }
+            .distinctBy { it.anilistId }
+    }
+    if (visible.isEmpty()) return
+    Column(modifier = modifier) {
+        WorkSectionHeader(
+            title = tachiyomi.presentation.core.i18n.stringResource(
+                tachiyomi.i18n.MR.strings.verse_work_similar,
+            ),
+        )
+        androidx.compose.foundation.lazy.LazyRow(
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                horizontal = eu.kanade.presentation.theme.VerseSpacing.screen,
+            ),
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(
+                eu.kanade.presentation.theme.VerseSpacing.coverGap,
+            ),
+        ) {
+            items(visible.size) { idx ->
+                val work = visible[idx]
+                eu.kanade.presentation.theme.components.CoverCard(
+                    coverData = work.coverUrl,
+                    title = work.title,
+                    onClick = { onWorkClick(work) },
+                    badge = workTypeLabel(work.type),
+                    subtitle = work.averageScore?.takeIf { it > 0 }?.let { score ->
+                        String.format(java.util.Locale.US, "★ %.1f", score / 10.0)
+                    },
+                    width = eu.kanade.presentation.theme.VerseCover.rowWidth,
+                )
+            }
+        }
     }
 }

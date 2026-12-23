@@ -1628,4 +1628,5 @@
     <string name="verse_reader_mode_tip_dismiss">فهمت</string>
     <string name="verse_search_more_sources_title">مصادر أخرى متاحة للتثبيت</string>
     <string name="verse_search_more_sources_subtitle">لم تجد العمل في مصادرك؟ ثبّت مصادر مشهورة إضافية بضغطة زر واحدة.</string>
+    <string name="verse_work_similar">أعمال مشابهة</string>
 </resources>

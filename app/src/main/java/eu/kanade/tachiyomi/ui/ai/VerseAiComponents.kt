@@ -398,6 +398,32 @@ internal fun VerseAiSearchPickCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val meta by androidx.compose.runtime.produceState<tachiyomi.domain.work.model.WorkMetadata?>(
+        initialValue = null,
+        key1 = title,
+    ) {
+        val service = uy.kohesive.injekt.Injekt.get<eu.kanade.tachiyomi.data.metadata.WorkMetadataService>()
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                service.getMetadata(title, isAnime = true)
+                    ?.takeIf { !it.coverUrl.isNullOrBlank() }
+                    ?: service.getMetadata(title, isAnime = false)
+            }.getOrNull()
+        }
+    }
+    val coverUrl = meta?.coverUrl?.takeIf { it.isNotBlank() }
+    val scoreText = meta?.averageScore?.takeIf { it > 0 }?.let { score ->
+        String.format(java.util.Locale.US, "★ %.1f", score / 10.0)
+    }
+    val metaLine = buildString {
+        if (scoreText != null) append(scoreText)
+        meta?.year?.let { y ->
+            if (isNotEmpty()) append(" · ")
+            append(y)
+        }
+        if (isNotEmpty()) append(" · ")
+        append(subtitle)
+    }
     Surface(
         shape = RoundedCornerShape(VerseRadius.card),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -414,9 +440,10 @@ internal fun VerseAiSearchPickCard(
         ) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .width(48.dp)
+                    .height(66.dp)
                     .clip(RoundedCornerShape(VerseRadius.cover))
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -425,20 +452,28 @@ internal fun VerseAiSearchPickCard(
                     tint = verseAccentTextColor(),
                     modifier = Modifier.size(20.dp),
                 )
+                if (coverUrl != null) {
+                    AsyncImage(
+                        model = coverUrl,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.matchParentSize(),
+                    )
+                }
             }
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    text = title,
+                    text = meta?.title?.takeIf { it.isNotBlank() } ?: title,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = subtitle,
+                    text = metaLine,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

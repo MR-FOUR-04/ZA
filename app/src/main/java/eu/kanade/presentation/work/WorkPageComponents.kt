@@ -1081,20 +1081,29 @@ fun WorkFranchiseStrip(
             itemsIndexed(items) { index, item ->
                 val related = item.related
                 val isSelf = related == null
-                // One tile everywhere: the 104dp CoverCard, numbered by
-                // franchise order. The current work says so instead of
-                // pretending to be a button.
+                val isAdaptation = related?.relation == RelationKind.ADAPTATION
+                val isUpcoming = related?.status == "NOT_YET_RELEASED"
+                val upcomingLabel = if (isUpcoming) stringResource(MR.strings.verse_work_upcoming) else null
+                // One tile everywhere: the 104dp CoverCard. Adaptations (manhwa/manga/anime)
+                // carry their format badge; seasons carry their order number.
                 CoverCard(
                     coverData = item.coverUrl,
                     title = item.title,
                     onClick = related?.let { { onClick(it) } },
-                    badge = (index + 1).toString(),
+                    badge = when {
+                        isAdaptation && related != null -> workTypeLabel(related.type)
+                        else -> (index + 1).toString()
+                    },
                     subtitle = when {
                         isSelf -> stringResource(MR.strings.verse_work_you_are_here)
 
                         related != null -> buildString {
                             append(workRelationLabel(related.relation))
-                            item.year?.let { append(" · $it") }
+                            if (upcomingLabel != null) {
+                                append(" · $upcomingLabel")
+                            } else {
+                                item.year?.let { append(" · $it") }
+                            }
                         }
 
                         else -> null

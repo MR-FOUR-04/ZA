@@ -1647,4 +1647,5 @@
     <string name="verse_reader_mode_tip_dismiss">Compris</string>
     <string name="verse_search_more_sources_title">Autres sources à installer</string>
     <string name="verse_search_more_sources_subtitle">Introuvable dans vos sources ? Installez des sources populaires en un geste.</string>
+    <string name="verse_work_similar">Œuvres similaires</string>
 </resources>

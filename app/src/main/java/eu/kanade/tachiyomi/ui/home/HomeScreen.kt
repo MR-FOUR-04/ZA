@@ -1117,7 +1117,8 @@ object HomeScreen : Screen() {
                                                 },
                                             )
                                         }
-                                        .sumOf { it.unreadCount }
+                                        .count { it.unreadCount > 0 }
+                                        .toLong()
                                     val animeCount = libraryAnime
                                         .filter { entry ->
                                             val warning = when {
@@ -1142,7 +1143,8 @@ object HomeScreen : Screen() {
                                                 },
                                             )
                                         }
-                                        .sumOf { it.unseenCount }
+                                        .count { it.unseenCount > 0 }
+                                        .toLong()
                                     (mangaCount + animeCount)
                                         .coerceAtMost(Int.MAX_VALUE.toLong())
                                         .toInt()

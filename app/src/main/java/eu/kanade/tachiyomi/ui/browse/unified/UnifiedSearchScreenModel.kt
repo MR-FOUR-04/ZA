@@ -945,9 +945,15 @@ class UnifiedSearchScreenModel(
             else -> VerseGenres.textQueryFor(genre, source.lang)
         }
         val filters = genreFilters?.first ?: mangaSource.getFilterList()
+        var rawMangas = mangaSource.getSearchManga(1, searchQuery, filters).mangas
+        if (rawMangas.isEmpty() && genre == null) {
+            val fallback = seasonFallbackQuery(searchQuery)
+            if (fallback != null) {
+                rawMangas = mangaSource.getSearchManga(1, fallback, filters).mangas
+            }
+        }
         val items = coroutineScope {
-            mangaSource.getSearchManga(1, searchQuery, filters)
-                .mangas
+            rawMangas
                 .map {
                     async { networkToLocalManga.await(it.toDomainManga(mangaSource.id)) }
                 }
@@ -987,9 +993,15 @@ class UnifiedSearchScreenModel(
             else -> VerseGenres.textQueryFor(genre, source.lang)
         }
         val filters = genreFilters?.first ?: animeSource.getFilterList()
+        var rawAnimes = animeSource.getSearchAnime(1, searchQuery, filters).animes
+        if (rawAnimes.isEmpty() && genre == null) {
+            val fallback = seasonFallbackQuery(searchQuery)
+            if (fallback != null) {
+                rawAnimes = animeSource.getSearchAnime(1, fallback, filters).animes
+            }
+        }
         val items = coroutineScope {
-            animeSource.getSearchAnime(1, searchQuery, filters)
-                .animes
+            rawAnimes
                 .map {
                     async { networkToLocalAnime.await(it.toDomainAnime(animeSource.id)) }
                 }
@@ -1650,7 +1662,24 @@ class UnifiedSearchScreenModel(
     }
 
     companion object {
-        private const val SOURCE_TIMEOUT_MS = 8_000L
-        private const val MAX_CONCURRENT_SOURCES = 5
+        private const val SOURCE_TIMEOUT_MS = 15_000L
+        private const val MAX_CONCURRENT_SOURCES = 6
+
+        private val SEASON_SUFFIX_REGEX = Regex(
+            pattern = """\s*(?:[:\-–—]\s*)?(?:\b(?:season|part|cour)\s*\d+\b|\b\d+(?:st|nd|rd|th)\s+season\b|\bs\d+\b|第\s*\d+\s*期|\b(?:ii|iii|iv|v)\b)\s*$""",
+            option = RegexOption.IGNORE_CASE,
+        )
+
+        /**
+         * Strips trailing season/part/cour markers (e.g. "Season 2",
+         * "2nd Season", "Part 2", "S2") so sources that only index the
+         * base series title still return matches when the exact query
+         * yields zero results.
+         */
+        private fun seasonFallbackQuery(query: String): String? {
+            val trimmed = query.trim()
+            val stripped = SEASON_SUFFIX_REGEX.replace(trimmed, "").trim()
+            return stripped.takeIf { it.length >= 3 && !it.equals(trimmed, ignoreCase = true) }
+        }
     }
 }
