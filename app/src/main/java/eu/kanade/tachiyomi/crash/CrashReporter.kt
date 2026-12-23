@@ -2,6 +2,7 @@ package eu.kanade.tachiyomi.crash
 
 import android.content.Context
 import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
 import androidx.preference.PreferenceManager
 import org.json.JSONException
 import org.json.JSONObject
@@ -93,7 +94,10 @@ object CrashReporter {
                 .put("reportId", UUID.randomUUID().toString())
                 .put("installId", installId(context))
                 .put("crashedAt", System.currentTimeMillis())
-                .put("appVersionCode", packageInfo?.longVersionCode?.toInt() ?: 0)
+                .put(
+                    "appVersionCode",
+                    packageInfo?.let { PackageInfoCompat.getLongVersionCode(it).toInt() } ?: 0,
+                )
                 .put("appVersionName", packageInfo?.versionName ?: "")
                 .put("androidSdk", Build.VERSION.SDK_INT)
                 .put("deviceManufacturer", Build.MANUFACTURER ?: "")

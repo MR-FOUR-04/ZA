@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.theme.VerseCover
 import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.VerseShimmerProvider
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.theme.verseShimmer
@@ -68,26 +69,28 @@ internal fun SkeletonGrid(
     announce: Boolean = true,
 ) {
     val loadingDescription = stringResource(MR.strings.loading)
-    BoxWithConstraints(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = VerseSpacing.screen)
-            .semantics(mergeDescendants = true) {
-                if (announce) {
-                    contentDescription = loadingDescription
-                    liveRegion = LiveRegionMode.Polite
-                }
-            },
-    ) {
-        val columns = maxOf(3, (maxWidth / 110.dp).toInt())
-        Column(verticalArrangement = Arrangement.spacedBy(VerseSpacing.lg)) {
-            repeat(3) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(VerseSpacing.coverGap),
-                ) {
-                    repeat(columns) {
-                        SkeletonCoverCell(modifier = Modifier.weight(1f))
+    VerseShimmerProvider {
+        BoxWithConstraints(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = VerseSpacing.screen)
+                .semantics(mergeDescendants = true) {
+                    if (announce) {
+                        contentDescription = loadingDescription
+                        liveRegion = LiveRegionMode.Polite
+                    }
+                },
+        ) {
+            val columns = maxOf(3, (maxWidth / 110.dp).toInt())
+            Column(verticalArrangement = Arrangement.spacedBy(VerseSpacing.lg)) {
+                repeat(3) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.coverGap),
+                    ) {
+                        repeat(columns) {
+                            SkeletonCoverCell(modifier = Modifier.weight(1f))
+                        }
                     }
                 }
             }

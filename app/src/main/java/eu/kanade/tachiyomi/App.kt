@@ -104,9 +104,12 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         }
 
         // Avoid potential crashes
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        val isErrorHandlerProcess = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val process = getProcessName()
             if (packageName != process) WebView.setDataDirectorySuffix(process)
+            process.endsWith(":error_handler")
+        } else {
+            false
         }
 
         Injekt.importModule(PreferenceModule(this))
@@ -116,6 +119,11 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         Injekt.importModule(SYDomainModule())
         // SY <--
 
+        if (isErrorHandlerProcess) {
+            setAppCompatDelegateThemeMode(Injekt.get<UiPreferences>().themeMode().get())
+            return
+        }
+
         setupNotificationChannels()
 
         // Warm the signing-certificate self-check off the main thread,
@@ -124,6 +132,7 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         ProcessLifecycleOwner.get().lifecycleScope.launchIO {
             AppSignatureGuard.status(applicationContext)
         }
+        sendDailyAnonymousAnalyticsPing()
 
         // A restore queued before a process death resumes here:
         // the pending record survives, the wait does not.
@@ -191,6 +200,37 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         }
 
         initializeMigrator()
+    }
+
+    /**
+     * Sends at most one anonymous daily visit ping per UTC day so the
+     * owner can see daily active app users and countries even for users
+     * without an account. Never blocks startup and never throws.
+     */
+    private fun sendDailyAnonymousAnalyticsPing() {
+        ProcessLifecycleOwner.get().lifecycleScope.launchIO {
+            runCatching {
+                val prefs = getSharedPreferences("verse_analytics", MODE_PRIVATE)
+                val today = java.time.LocalDate.now(java.time.ZoneOffset.UTC).toString()
+                if (prefs.getString("last_ping_day", null) == today) return@runCatching
+                val endpoint = "https://verse-backend.priyasharma123150.workers.dev/analytics/hit"
+                val conn = (java.net.URL(endpoint).openConnection() as java.net.HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    connectTimeout = 8_000
+                    readTimeout = 8_000
+                    doOutput = true
+                    setRequestProperty("content-type", "application/json")
+                }
+                try {
+                    conn.outputStream.use { it.write("""{"source":"app"}""".toByteArray(Charsets.UTF_8)) }
+                    if (conn.responseCode in 200..299) {
+                        prefs.edit().putString("last_ping_day", today).apply()
+                    }
+                } finally {
+                    conn.disconnect()
+                }
+            }
+        }
     }
 
     private fun onIncognitoModeChanged(enabled: Boolean) {

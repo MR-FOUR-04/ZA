@@ -1,9 +1,5 @@
 package eu.kanade.tachiyomi.ui.browse
 
-import androidx.compose.animation.graphics.ExperimentalAnimationGraphicsApi
-import androidx.compose.animation.graphics.res.animatedVectorResource
-import androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter
-import androidx.compose.animation.graphics.vector.AnimatedImageVector
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -61,7 +57,6 @@ import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseSpacing
@@ -76,7 +71,6 @@ import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import eu.kanade.presentation.theme.components.formatVerseRating
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.Tab
-import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.browse.anime.source.browse.BrowseAnimeSourceScreen
 import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
 import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
@@ -157,16 +151,13 @@ private object DiscoverReselectSignal {
  */
 data object BrowseTab : Tab {
 
-    @OptIn(ExperimentalAnimationGraphicsApi::class)
     override val options: TabOptions
         @Composable
         get() {
-            val isSelected = LocalTabNavigator.current.current is BrowseTab
-            val image = AnimatedImageVector.animatedVectorResource(R.drawable.anim_browse_enter)
             return TabOptions(
                 index = 1u,
                 title = stringResource(MR.strings.verse_discover_title),
-                icon = rememberAnimatedVectorPainter(image, isSelected),
+                icon = null,
             )
         }
 

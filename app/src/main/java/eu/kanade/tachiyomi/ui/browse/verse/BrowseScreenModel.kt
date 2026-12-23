@@ -25,6 +25,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.supervisorScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import logcat.LogPriority
 import tachiyomi.core.common.util.lang.launchIO
@@ -200,6 +202,8 @@ class BrowseScreenModel(
     @Volatile
     private var extensionFingerprint: String = ""
 
+    private val sectionLoadSemaphore = Semaphore(MAX_CONCURRENT_SECTION_LOADS)
+
     init {
         // Tier changes re-filter retained trending immediately.
         // Adult-filtered-to-empty is not an error: only a raw
@@ -221,7 +225,7 @@ class BrowseScreenModel(
                 }
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 logcat(LogPriority.ERROR, e) { "Trending tier collector failed" }
             }
         }
@@ -490,7 +494,7 @@ class BrowseScreenModel(
                 }
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 logcat(LogPriority.ERROR, e) { "Discover source collector failed" }
             }
         }
@@ -884,22 +888,24 @@ class BrowseScreenModel(
     }
 
     private suspend fun loadSection(source: DiscoverSource, genre: String?): SourceSection {
-        val section = withTimeoutOrNull(SECTION_TIMEOUT_MS) {
-            try {
-                if (source.isAnime) {
-                    loadAnimeSection(source, genre)
-                } else {
-                    loadMangaSection(source, genre)
+        val section = sectionLoadSemaphore.withPermit {
+            withTimeoutOrNull(SECTION_TIMEOUT_MS) {
+                try {
+                    if (source.isAnime) {
+                        loadAnimeSection(source, genre)
+                    } else {
+                        loadMangaSection(source, genre)
+                    }
+                } catch (e: CancellationException) {
+                    // A cancelled load is not a failed source: it
+                    // must never land as a transient ERROR section.
+                    throw e
+                } catch (e: Throwable) {
+                    // Source code can throw Errors too: any failure
+                    // settles this section as ERROR, never a crash.
+                    logcat(LogPriority.ERROR, e) { "Discover section load failed for source ${source.id}" }
+                    null
                 }
-            } catch (e: CancellationException) {
-                // A cancelled load is not a failed source: it
-                // must never land as a transient ERROR section.
-                throw e
-            } catch (e: Throwable) {
-                // Source code can throw Errors too: any failure
-                // settles this section as ERROR, never a crash.
-                logcat(LogPriority.ERROR, e) { "Discover section load failed for source ${source.id}" }
-                null
             }
         }
         return section ?: SourceSection(source = source, status = SectionStatus.ERROR)
@@ -1429,6 +1435,7 @@ class BrowseScreenModel(
     }
 
     private companion object {
+        const val MAX_CONCURRENT_SECTION_LOADS = 2
         const val SECTION_BATCH_SIZE = 6
         const val MAX_TRENDING = 30
         const val TRENDING_PREVIEW_COUNT = 9
