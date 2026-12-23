@@ -710,7 +710,6 @@ data object HomeTab : Tab {
         }
     }
 
-
     /** Trending-now row cap: the top works only, never a 40-cover row. */
     private const val TRENDING_ROW_SIZE = 12
 }
