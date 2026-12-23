@@ -2070,7 +2070,7 @@ data class WorkDetailsScreen(
                                             titleVariants = work.titleVariants,
                                             bannerUrl = work.bannerUrl,
                                             genres = work.genres,
-                                            isAdult = work.isAdult,
+                                            navIsAdult = work.isAdult,
                                         ),
                                     )
                                 },

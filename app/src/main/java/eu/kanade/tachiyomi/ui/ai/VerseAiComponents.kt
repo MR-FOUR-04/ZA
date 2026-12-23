@@ -95,6 +95,7 @@ import tachiyomi.i18n.verse_ai_thinking
 import tachiyomi.i18n.verse_delete
 import tachiyomi.i18n.verse_library_done
 import tachiyomi.presentation.core.i18n.stringResource
+import uy.kohesive.injekt.api.get
 
 /**
  * Verse AI thinking indicator:
