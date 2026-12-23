@@ -1645,4 +1645,6 @@
     <string name="verse_reader_mode_tip">Les manhwas s\'ouvrent en défilement vertical automatiquement. Changez le mode de lecture à tout moment depuis les paramètres.</string>
     <string name="verse_reader_mode_tip_settings">Paramètres</string>
     <string name="verse_reader_mode_tip_dismiss">Compris</string>
+    <string name="verse_search_more_sources_title">Autres sources à installer</string>
+    <string name="verse_search_more_sources_subtitle">Introuvable dans vos sources ? Installez des sources populaires en un geste.</string>
 </resources>

@@ -603,6 +603,9 @@ data class UnifiedSearchScreen(
                         }
                     },
                     onClearFilters = screenModel::clearFilters,
+                    uninstalledSourcesFooter = {
+                        SearchUninstalledSourcesSection(typeFilter = state.typeFilter)
+                    },
                 )
             }
         }
@@ -1348,6 +1351,7 @@ private fun ColumnScope.ResultsList(
     onChangeTier: () -> Unit,
     onClearSearch: () -> Unit,
     onClearFilters: () -> Unit,
+    uninstalledSourcesFooter: (@Composable () -> Unit)? = null,
 ) {
     // Scroll position survives rotation; scrolling also cancels
     // any announced auto-open. Hoisted above every early return
@@ -1777,6 +1781,15 @@ private fun ColumnScope.ResultsList(
                         vertical = VerseSpacing.lg,
                     ),
                 )
+            }
+        }
+        if (uninstalledSourcesFooter != null &&
+            !state.isSearching &&
+            !state.isQueryStale &&
+            state.searchedQuery.isNotBlank()
+        ) {
+            item(key = "uninstalled-sources-footer") {
+                uninstalledSourcesFooter()
             }
         }
     }

@@ -1624,4 +1624,6 @@
     <string name="verse_reader_mode_tip">Manhwa opens in vertical scroll automatically. You can switch reading mode or customize layout anytime from Reader Settings.</string>
     <string name="verse_reader_mode_tip_settings">Settings</string>
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
+    <string name="verse_search_more_sources_title">More sources you can install</string>
+    <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
 </resources>

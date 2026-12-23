@@ -1042,156 +1042,6 @@ data class WorkDetailsScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            VerseSecondaryButton(
-                                text = stringResource(MR.strings.action_share),
-                                onClick = shareWork,
-                                icon = Icons.Outlined.Share,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                    }
-
-                    if (displayGenres.isNotEmpty()) {
-                        item(key = "genres", contentType = "genres") {
-                            WorkGenreChips(
-                                genres = displayGenres,
-                                onGenreClick = { genre ->
-                                    navigator.push(UnifiedSearchScreen(initialGenre = genre))
-                                },
-                                modifier = Modifier.padding(top = VerseSpacing.screen),
-                            )
-                        }
-                    }
-
-                    if (!displayDescription.isNullOrBlank()) {
-                        item(key = "synopsis", contentType = "synopsis") {
-                            WorkSynopsis(
-                                description = displayDescription,
-                                onRefresh = null,
-                            )
-                        }
-                    }
-
-                    if (loading && !adultHidden) {
-                        item(key = "skeleton", contentType = "skeleton") {
-                            // Below-fold placeholders only: the hero above is
-                            // already real, so no second hero skeleton.
-                            WorkSectionSkeleton()
-                        }
-                    }
-
-                    // Non-hidden failed load: the error state sits
-                    // under the opened work's own data. Flag-only
-                    // hidden already led with its Retry above, and
-                    // proven-adult shows neither.
-                    if (!adultHidden && !loading && loadFailed) {
-                        item(key = "error", contentType = "error") {
-                            WorkErrorState(
-                                onRetry = { reloadKey++ },
-                                modifier = Modifier.padding(top = VerseSpacing.sectionGap),
-                            )
-                        }
-                    }
-
-                    // No match at all, or only a guarded match whose
-                    // enrichment stays hidden: either way the honest
-                    // state is "no extra info", never a Retry loop.
-                    // The manual picker lets the user resolve it by
-                    // hand; picking a candidate opens that work's page
-                    // with its real id (nothing persists from here).
-                    // Flag-only hidden already led with this prompt
-                    // above: the picker's candidates are
-                    // tier-filtered, and picking one reopens this
-                    // page under that work's own proven flag.
-                    if (!adultHidden && manualRecovery) {
-                        item(key = "no_match", contentType = "no_match") {
-                            WorkManualMatchPrompt(
-                                onFindClick = { showManualMatch = true },
-                                modifier = Modifier.padding(top = VerseSpacing.sectionGap),
-                            )
-                        }
-                    }
-
-                    item(key = "facts", contentType = "facts") {
-                        if (adultHidden) return@item
-                        WorkFactsCard(
-                            facts = buildList {
-                                add(
-                                    WorkFact(
-                                        label = stringResource(MR.strings.title),
-                                        value = displayTitle,
-                                    ),
-                                )
-                                add(
-                                    WorkFact(
-                                        label = stringResource(MR.strings.verse_work_type),
-                                        value = workTypeLabel(displayType),
-                                    ),
-                                )
-                                workFormatLabel(trustedMetadata?.format, displayType)?.let { format ->
-                                    add(
-                                        WorkFact(
-                                            label = stringResource(MR.strings.verse_work_format),
-                                            value = format,
-                                        ),
-                                    )
-                                }
-                                displayStatus?.let { status ->
-                                    add(
-                                        WorkFact(
-                                            label = stringResource(MR.strings.status),
-                                            value = status,
-                                        ),
-                                    )
-                                }
-                                displayYear?.let { workYear ->
-                                    add(
-                                        WorkFact(
-                                            label = stringResource(MR.strings.verse_work_year),
-                                            value = workYear.toString(),
-                                        ),
-                                    )
-                                }
-                                val otherTitles = displayVariants
-                                    .filter { it.isNotBlank() && !it.equals(displayTitle, ignoreCase = true) }
-                                    .take(2)
-                                if (otherTitles.isNotEmpty()) {
-                                    add(
-                                        WorkFact(
-                                            label = stringResource(MR.strings.verse_work_also_known_as),
-                                            value = otherTitles.joinToString(" · "),
-                                        ),
-                                    )
-                                }
-                            },
-                        )
-                    }
-
-                    if (!adultHidden && trustedMetadata?.related.orEmpty().isNotEmpty()) {
-                        item(key = "franchise", contentType = "franchise") {
-                            WorkFranchiseSection(
-                                metadata = trustedMetadata,
-                                // Same destination as Related: that work's
-                                // page. One tap behavior everywhere.
-                                onFranchiseClick = openWorkPage,
-                                selfTitle = title,
-                                selfCoverUrl = coverUrl,
-                            )
-                        }
-                    }
-
-                    if (!adultHidden && trustedMetadata?.characters.orEmpty().isNotEmpty()) {
-                        item(key = "characters", contentType = "characters") {
-                            WorkCharactersSection(metadata = trustedMetadata)
-                        }
-                    }
-
-                    if (!adultHidden && trustedMetadata?.related.orEmpty().isNotEmpty()) {
-                        item(key = "related", contentType = "related") {
-                            WorkRelatedSection(
-                                metadata = trustedMetadata,
-                                onRelatedClick = openWorkPage,
-                            )
                         }
                     }
 
@@ -2024,6 +1874,168 @@ data class WorkDetailsScreen(
                             onSignInClick = { navigator.push(VerseProfileScreen()) },
                         )
                     }
+                    item(key = "share", contentType = "share") {
+                        if (adultHidden) return@item
+                        VerseSecondaryButton(
+                            text = stringResource(MR.strings.action_share),
+                            onClick = shareWork,
+                            icon = Icons.Outlined.Share,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    start = VerseSpacing.screen,
+                                    top = VerseSpacing.sm,
+                                    end = VerseSpacing.screen,
+                                ),
+                        )
+                    }
+
+
+
+                    if (displayGenres.isNotEmpty()) {
+                        item(key = "genres", contentType = "genres") {
+                            WorkGenreChips(
+                                genres = displayGenres,
+                                onGenreClick = { genre ->
+                                    navigator.push(UnifiedSearchScreen(initialGenre = genre))
+                                },
+                                modifier = Modifier.padding(top = VerseSpacing.screen),
+                            )
+                        }
+                    }
+
+                    if (!displayDescription.isNullOrBlank()) {
+                        item(key = "synopsis", contentType = "synopsis") {
+                            WorkSynopsis(
+                                description = displayDescription,
+                                onRefresh = null,
+                            )
+                        }
+                    }
+
+                    if (loading && !adultHidden) {
+                        item(key = "skeleton", contentType = "skeleton") {
+                            // Below-fold placeholders only: the hero above is
+                            // already real, so no second hero skeleton.
+                            WorkSectionSkeleton()
+                        }
+                    }
+
+                    // Non-hidden failed load: the error state sits
+                    // under the opened work's own data. Flag-only
+                    // hidden already led with its Retry above, and
+                    // proven-adult shows neither.
+                    if (!adultHidden && !loading && loadFailed) {
+                        item(key = "error", contentType = "error") {
+                            WorkErrorState(
+                                onRetry = { reloadKey++ },
+                                modifier = Modifier.padding(top = VerseSpacing.sectionGap),
+                            )
+                        }
+                    }
+
+                    // No match at all, or only a guarded match whose
+                    // enrichment stays hidden: either way the honest
+                    // state is "no extra info", never a Retry loop.
+                    // The manual picker lets the user resolve it by
+                    // hand; picking a candidate opens that work's page
+                    // with its real id (nothing persists from here).
+                    // Flag-only hidden already led with this prompt
+                    // above: the picker's candidates are
+                    // tier-filtered, and picking one reopens this
+                    // page under that work's own proven flag.
+                    if (!adultHidden && manualRecovery) {
+                        item(key = "no_match", contentType = "no_match") {
+                            WorkManualMatchPrompt(
+                                onFindClick = { showManualMatch = true },
+                                modifier = Modifier.padding(top = VerseSpacing.sectionGap),
+                            )
+                        }
+                    }
+
+                    item(key = "facts", contentType = "facts") {
+                        if (adultHidden) return@item
+                        WorkFactsCard(
+                            facts = buildList {
+                                add(
+                                    WorkFact(
+                                        label = stringResource(MR.strings.title),
+                                        value = displayTitle,
+                                    ),
+                                )
+                                add(
+                                    WorkFact(
+                                        label = stringResource(MR.strings.verse_work_type),
+                                        value = workTypeLabel(displayType),
+                                    ),
+                                )
+                                workFormatLabel(trustedMetadata?.format, displayType)?.let { format ->
+                                    add(
+                                        WorkFact(
+                                            label = stringResource(MR.strings.verse_work_format),
+                                            value = format,
+                                        ),
+                                    )
+                                }
+                                displayStatus?.let { status ->
+                                    add(
+                                        WorkFact(
+                                            label = stringResource(MR.strings.status),
+                                            value = status,
+                                        ),
+                                    )
+                                }
+                                displayYear?.let { workYear ->
+                                    add(
+                                        WorkFact(
+                                            label = stringResource(MR.strings.verse_work_year),
+                                            value = workYear.toString(),
+                                        ),
+                                    )
+                                }
+                                val otherTitles = displayVariants
+                                    .filter { it.isNotBlank() && !it.equals(displayTitle, ignoreCase = true) }
+                                    .take(2)
+                                if (otherTitles.isNotEmpty()) {
+                                    add(
+                                        WorkFact(
+                                            label = stringResource(MR.strings.verse_work_also_known_as),
+                                            value = otherTitles.joinToString(" · "),
+                                        ),
+                                    )
+                                }
+                            },
+                        )
+                    }
+
+                    if (!adultHidden && trustedMetadata?.related.orEmpty().isNotEmpty()) {
+                        item(key = "franchise", contentType = "franchise") {
+                            WorkFranchiseSection(
+                                metadata = trustedMetadata,
+                                // Same destination as Related: that work's
+                                // page. One tap behavior everywhere.
+                                onFranchiseClick = openWorkPage,
+                                selfTitle = title,
+                                selfCoverUrl = coverUrl,
+                            )
+                        }
+                    }
+
+                    if (!adultHidden && trustedMetadata?.characters.orEmpty().isNotEmpty()) {
+                        item(key = "characters", contentType = "characters") {
+                            WorkCharactersSection(metadata = trustedMetadata)
+                        }
+                    }
+
+                    if (!adultHidden && trustedMetadata?.related.orEmpty().isNotEmpty()) {
+                        item(key = "related", contentType = "related") {
+                            WorkRelatedSection(
+                                metadata = trustedMetadata,
+                                onRelatedClick = openWorkPage,
+                            )
+                        }
+                    }
+
                 }
             }
         }

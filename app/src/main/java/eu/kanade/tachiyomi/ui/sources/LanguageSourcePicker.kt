@@ -78,7 +78,7 @@ import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import java.util.Locale
 
-private fun popularSourceRank(item: LanguageSourceItem): Int {
+internal fun popularSourceRank(item: LanguageSourceItem): Int {
     val key = "${item.name} ${item.pkgName.substringAfterLast('.')}".lowercase(Locale.ROOT)
     val prioritized = listOf(
         // Arabic manga & manhwa favorites

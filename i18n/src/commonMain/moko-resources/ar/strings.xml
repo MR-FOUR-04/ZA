@@ -1626,4 +1626,6 @@
     <string name="verse_reader_mode_tip">تفتح المانهوا تلقائياً بوضع التمرير العمودي المتواصل. يمكنك تغيير نمط القراءة أو الإعدادات في أي وقت من زر الإعدادات.</string>
     <string name="verse_reader_mode_tip_settings">الإعدادات</string>
     <string name="verse_reader_mode_tip_dismiss">فهمت</string>
+    <string name="verse_search_more_sources_title">مصادر أخرى متاحة للتثبيت</string>
+    <string name="verse_search_more_sources_subtitle">لم تجد العمل في مصادرك؟ ثبّت مصادر مشهورة إضافية بضغطة زر واحدة.</string>
 </resources>

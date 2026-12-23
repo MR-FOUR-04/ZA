@@ -1656,4 +1656,6 @@
     <string name="verse_reader_mode_tip">El manhwa se abre en desplazamiento vertical automáticamente. Puedes cambiar el modo de lectura cuando quieras en Ajustes.</string>
     <string name="verse_reader_mode_tip_settings">Ajustes</string>
     <string name="verse_reader_mode_tip_dismiss">Entendido</string>
+    <string name="verse_search_more_sources_title">Más fuentes para instalar</string>
+    <string name="verse_search_more_sources_subtitle">¿No lo encontraste? Instala fuentes populares con un toque.</string>
 </resources>

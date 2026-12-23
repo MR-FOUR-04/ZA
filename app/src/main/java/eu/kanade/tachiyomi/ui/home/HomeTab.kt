@@ -5,6 +5,7 @@ import android.content.Context
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -160,7 +161,6 @@ import tachiyomi.i18n.verse_home_offline_note
 import tachiyomi.i18n.verse_home_progress_chapters
 import tachiyomi.i18n.verse_home_progress_episodes
 import tachiyomi.i18n.verse_home_search_hint
-import tachiyomi.i18n.verse_home_top_ten_trending
 import tachiyomi.i18n.verse_library_tier_hidden_count
 import tachiyomi.i18n.verse_library_tier_hidden_one
 import tachiyomi.presentation.core.components.material.PullRefresh
@@ -669,18 +669,6 @@ data object HomeTab : Tab {
                                 }
                             }
 
-                            if (state.trending.isNotEmpty()) {
-                                item(key = "top-ten") {
-                                    SectionHeader(
-                                        title = stringResource(MR.strings.verse_home_top_ten_trending),
-                                    )
-                                    TopTenRow(
-                                        works = state.trending.take(TOP_TEN_SIZE),
-                                        onOpenWork = openWork,
-                                    )
-                                }
-                            }
-
                             // Fallback only: when trending is unavailable,
                             // per-source popular rows keep Home useful.
                             if (state.trending.isEmpty()) {
@@ -722,7 +710,6 @@ data object HomeTab : Tab {
         }
     }
 
-    private const val TOP_TEN_SIZE = 10
 
     /** Trending-now row cap: the top works only, never a 40-cover row. */
     private const val TRENDING_ROW_SIZE = 12
@@ -1906,6 +1893,28 @@ private fun heroButtonBlockHeight(heroWidth: Dp): Dp {
     val detailsTextWidth = with(density) {
         textMeasurer.measure(detailsLabel, labelStyle).size.width.toDp()
     }
+    // The M3 button's 58dp minimum width flcked = rowWidth < HERO_BUTTON_STACK_ROW_WIDTH || density.fontScale > 1f
+
+    fun buttonHeight(text: String, availableWidth: Dp, floor: Dp): Dp {
+        // Unbounded, matching the Verse buttons' label cap:
+        // the budget must predict every line the button will
+        // render, or the skeleton-to-hero jump reopens.
+        val textHeight = heroMeasuredTextHeight(
+            textMeasurer,
+            density,
+            text,
+            labelStyle,
+            availableWidth,
+            Int.MAX_VALUE,
+        )
+        return maxOf(floor, textHeight + 16.dp)
+    }
+
+    val buttonPadding = 48.dp
+    val primaryIconSpace = 28.dp
+    val detailsTextWidth = with(density) {
+        textMeasurer.measure(detailsLabel, labelStyle).size.width.toDp()
+    }
     // The M3 button's 58dp minimum width floors the
     // secondary beside the primary, so the primary's
     // remainder is budgeted against the floored width.
@@ -2024,64 +2033,6 @@ private fun WorkRow(
                 subtitle = work.year?.toString(),
                 onClick = { onOpenWork(work) },
             )
-        }
-    }
-}
-
-@Composable
-private fun TopTenRow(
-    works: List<TrendingWork>,
-    onOpenWork: (TrendingWork) -> Unit,
-) {
-    // The numeral is artwork, not reading text: cap its
-    // effective size at the 72sp design size so at fontScale
-    // 2.0 a two-digit rank cannot outgrow the item width and
-    // draw over its neighbor.
-    val numeralScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
-    // Same duplicate-key insurance as WorkRow; ranks renumber
-    // over the deduped list so numerals stay sequential.
-    val distinctWorks = works.distinctBy { it.anilistId }
-    LazyRow(
-        contentPadding = PaddingValues(horizontal = VerseSpacing.screen),
-        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.coverGap),
-    ) {
-        itemsIndexed(
-            distinctWorks,
-            key = { _, work -> "top-${work.anilistId}" },
-        ) { index, work ->
-            // Overlap style: the rank numeral tucks behind the
-            // cover's left edge, so each item stays narrow enough
-            // for at least three to show in the viewport.
-            Box(modifier = Modifier.width(TOP_TEN_ITEM_WIDTH)) {
-                // Numeral layer is exactly cover-height so its
-                // baseline lands on the cover's bottom edge.
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .height(TOP_TEN_COVER_WIDTH / VerseCover.ASPECT_RATIO),
-                    contentAlignment = Alignment.BottomStart,
-                ) {
-                    Text(
-                        text = (index + 1).toString(),
-                        fontSize = (72f / numeralScale).sp,
-                        lineHeight = (68f / numeralScale).sp,
-                        fontWeight = FontWeight.Black,
-                        color = verseGoldTextColor().copy(alpha = 0.9f),
-                    )
-                }
-                CoverCard(
-                    coverData = work.coverUrl,
-                    title = work.title,
-                    badge = workTypeLabel(work.type),
-                    rating = formatVerseRating(work.averageScore),
-                    subtitle = work.year?.toString(),
-                    width = TOP_TEN_COVER_WIDTH,
-                    onClick = { onOpenWork(work) },
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(start = TOP_TEN_NUMERAL_OVERLAP),
-                )
-            }
         }
     }
 }
@@ -2219,6 +2170,3 @@ private val HERO_BUTTON_STACK_ROW_WIDTH = 368.dp
 private val HERO_MAX_WIDTH = 720.dp
 
 /** Top 10 overlap geometry: cover + the numeral peeking behind it. */
-private val TOP_TEN_COVER_WIDTH = 100.dp
-private val TOP_TEN_NUMERAL_OVERLAP = 26.dp
-private val TOP_TEN_ITEM_WIDTH = TOP_TEN_COVER_WIDTH + TOP_TEN_NUMERAL_OVERLAP
