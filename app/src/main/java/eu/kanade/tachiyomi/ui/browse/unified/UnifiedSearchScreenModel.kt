@@ -1666,7 +1666,8 @@ class UnifiedSearchScreenModel(
         private const val MAX_CONCURRENT_SOURCES = 6
 
         private val SEASON_SUFFIX_REGEX = Regex(
-            pattern = """\s*(?:[:\-–—]\s*)?(?:\b(?:season|part|cour)\s*\d+\b|\b\d+(?:st|nd|rd|th)\s+season\b|\bs\d+\b|第\s*\d+\s*期|\b(?:ii|iii|iv|v)\b)\s*$""",
+            pattern = """\s*(?:[:\-–—]\s*)?(?:\b(?:season|part|cour)\s*\d+\b|""" +
+                """\b\d+(?:st|nd|rd|th)\s+season\b|\bs\d+\b|第\s*\d+\s*期|\b(?:ii|iii|iv|v)\b)\s*$""",
             option = RegexOption.IGNORE_CASE,
         )
 
