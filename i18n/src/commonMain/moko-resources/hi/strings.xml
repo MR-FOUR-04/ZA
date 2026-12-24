@@ -1528,4 +1528,16 @@
     <string name="verse_work_items_load_failed_episodes">इस स्रोत से एपिसोड लोड नहीं हो सके। अपना कनेक्शन जाँचें और 'पुनः प्रयास करें' दबाएँ, या इस शीर्षक को किसी अन्य स्रोत में खोजें।</string>
     <string name="verse_work_items_empty_chapters">इस स्रोत ने इस शीर्षक के लिए कोई अध्याय नहीं लौटाया। 'पुनः प्रयास करें' दबाएँ, या इसे किसी अन्य स्रोत में खोजें।</string>
     <string name="verse_work_items_empty_episodes">इस स्रोत ने इस शीर्षक के लिए कोई एपिसोड नहीं लौटाया। 'पुनः प्रयास करें' दबाएँ, या इसे किसी अन्य स्रोत में खोजें।</string>
+    <string name="verse_a11y_clear_search">खोज साफ़ करें</string>
+    <string name="verse_a11y_show_password">पासवर्ड दिखाएँ</string>
+    <string name="verse_a11y_hide_password">पासवर्ड छिपाएँ</string>
+    <string name="verse_a11y_set_primary">मुख्य बनाएँ</string>
+    <string name="verse_a11y_remove_primary">मुख्य से हटाएँ</string>
+    <string name="verse_crash_logs_failed">लॉग प्राप्त करने में विफल</string>
+    <string name="verse_ext_failed_broken">लोड नहीं हो सका — हटाएँ या फिर से इंस्टॉल करें</string>
+    <string name="verse_ext_failed_unsigned">हस्ताक्षरित नहीं — लोड नहीं हो सकता</string>
+    <string name="verse_ext_failed_unsupported_lib">ऐप के इस संस्करण के साथ संगत नहीं है</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

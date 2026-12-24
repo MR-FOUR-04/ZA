@@ -1680,4 +1680,16 @@
     <string name="verse_work_items_load_failed_episodes">Impossible de charger les épisodes depuis cette source. Vérifiez votre connexion et touchez Réessayer, ou trouvez ce titre dans une autre source.</string>
     <string name="verse_work_items_empty_chapters">Cette source n'a renvoyé aucun chapitre pour ce titre. Touchez Réessayer, ou trouvez-le dans une autre source.</string>
     <string name="verse_work_items_empty_episodes">Cette source n'a renvoyé aucun épisode pour ce titre. Touchez Réessayer, ou trouvez-le dans une autre source.</string>
+    <string name="verse_a11y_clear_search">Effacer la recherche</string>
+    <string name="verse_a11y_show_password">Afficher le mot de passe</string>
+    <string name="verse_a11y_hide_password">Masquer le mot de passe</string>
+    <string name="verse_a11y_set_primary">Définir comme principal</string>
+    <string name="verse_a11y_remove_primary">Retirer comme principal</string>
+    <string name="verse_crash_logs_failed">Échec de la récupération des journaux</string>
+    <string name="verse_ext_failed_broken">Échec du chargement — supprimez ou réinstallez</string>
+    <string name="verse_ext_failed_unsigned">Non signée — chargement impossible</string>
+    <string name="verse_ext_failed_unsupported_lib">Incompatible avec cette version de l\'app</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

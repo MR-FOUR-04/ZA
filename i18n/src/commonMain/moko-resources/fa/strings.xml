@@ -1511,4 +1511,16 @@
     <string name="verse_work_items_load_failed_episodes">بارگیری قسمت‌ها از این منبع ممکن نشد. اتصال خود را بررسی کنید و «تلاش دوباره» را بزنید، یا این عنوان را در منبعی دیگر پیدا کنید.</string>
     <string name="verse_work_items_empty_chapters">این منبع هیچ فصلی برای این عنوان برنگرداند. «تلاش دوباره» را بزنید، یا آن را در منبعی دیگر پیدا کنید.</string>
     <string name="verse_work_items_empty_episodes">این منبع هیچ قسمتی برای این عنوان برنگرداند. «تلاش دوباره» را بزنید، یا آن را در منبعی دیگر پیدا کنید.</string>
+    <string name="verse_a11y_clear_search">پاک کردن جستجو</string>
+    <string name="verse_a11y_show_password">نمایش رمز عبور</string>
+    <string name="verse_a11y_hide_password">پنهان کردن رمز عبور</string>
+    <string name="verse_a11y_set_primary">تنظیم به‌عنوان اصلی</string>
+    <string name="verse_a11y_remove_primary">حذف از اصلی</string>
+    <string name="verse_crash_logs_failed">دریافت گزارش‌ها ناموفق بود</string>
+    <string name="verse_ext_failed_broken">بارگذاری نشد — حذف یا دوباره نصب کنید</string>
+    <string name="verse_ext_failed_unsigned">بدون امضا — قابل بارگذاری نیست</string>
+    <string name="verse_ext_failed_unsupported_lib">با این نسخه از برنامه سازگار نیست</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

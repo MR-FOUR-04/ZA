@@ -1692,4 +1692,16 @@
     <string name="verse_work_items_load_failed_episodes">Tidak dapat memuat episode dari sumber ini. Periksa koneksi Anda dan ketuk Coba lagi, atau temukan judul ini di sumber lain.</string>
     <string name="verse_work_items_empty_chapters">Sumber ini tidak mengembalikan bab untuk judul ini. Ketuk Coba lagi, atau temukan di sumber lain.</string>
     <string name="verse_work_items_empty_episodes">Sumber ini tidak mengembalikan episode untuk judul ini. Ketuk Coba lagi, atau temukan di sumber lain.</string>
+    <string name="verse_a11y_clear_search">Clear search</string>
+    <string name="verse_a11y_show_password">Show password</string>
+    <string name="verse_a11y_hide_password">Hide password</string>
+    <string name="verse_a11y_set_primary">Set as primary</string>
+    <string name="verse_a11y_remove_primary">Remove as primary</string>
+    <string name="verse_crash_logs_failed">Failed to get logs</string>
+    <string name="verse_ext_failed_broken">Gagal dimuat — hapus atau instal ulang</string>
+    <string name="verse_ext_failed_unsigned">Tidak ditandatangani — tidak dapat dimuat</string>
+    <string name="verse_ext_failed_unsupported_lib">Tidak kompatibel dengan versi aplikasi ini</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>
