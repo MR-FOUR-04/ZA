@@ -968,6 +968,18 @@
     <string name="verse_update_copy_code">کۆدی تەواو کۆپی بکە</string>
     <string name="verse_update_verify_failed_title">نوێکردنەوەکە بۆ سەلامەتیت وەستێنرا</string>
     <string name="verse_update_verify_failed_message">نوێکردنەوە دابەزێنراوەکە لەگەڵ کۆدی سەلامەتی Verse ناگونجێت، بۆیە سڕایەوە و دانامەزرێت. تکایە نوێکردنەوەکە دیسان لە پەڕە فەرمییەکە دابەزێنە.</string>
+    <string name="verse_update_tab_in_app">نوێوکردنەوە لەناو بەرنامە</string>
+    <string name="verse_update_tab_website">لە ماڵپەڕەکەوە</string>
+    <string name="verse_update_in_app_body">پێشنیار کراوە. Verse نوێکردنەوەکە لێرە دائەگرێت و پێش دامەزراندن کۆدی سەلامەتییەکەی دەپشکنێت.</string>
+    <string name="verse_update_website_body">APKەکە لە asgardverse.com دابگرە، بیکەرەوە و دەست بنێ بە «دامەزراندن».</string>
+    <string name="verse_update_unknown_title">لەوانەیە Android داوای مۆڵەت بکات</string>
+    <string name="verse_update_unknown_body">ئەگەر Android «دامەزراندنی بەرنامە نەناسراوەکان» پیشان بدات، بۆ Verse یان وێبگەڕەکەت مۆڵەتی بدە. ئەمە هۆشداری ئاسایی سەلامەتی Androidە بۆ بەرنامەکانی دەرەوەی Google Play دامەزراون. واتای ئەوە نییە Verse مەترسیدارە — تەنها بۆ داگرتنی فەرمی لە asgardverse.com مۆڵەتی بدە.</string>
+    <string name="verse_update_open_settings">مۆڵەتی دامەزراندن بکەرەوە</string>
+    <string name="verse_update_open_website">asgardverse.com بکەرەوە</string>
+    <string name="verse_update_safety_title">پێش دامەزراندن دەپشکنرێت</string>
+    <string name="verse_update_safety_body">واژۆی فەرمی، کۆدی سەلامەتی SHA-256 لە بەرنامەکەدا پشتڕاست کراوەتەوە، و تەلەفۆنەکەت APKەکە دەپشکنێت. فایلێکی نەگونجاو دەسڕدرێتەوە و هەرگیز دانامەزرێت.</string>
+    <string name="verse_update_scan_caption">پشکنینی سەلامەتی تەلەفۆن بۆ APKی Verse — سەرکەوت، هیچ مەترسییەک نەدۆزرایەوە.</string>
+    <string name="verse_update_step_allow">مۆڵەت بدە، پاشان بگەڕێوە و دووبارە دەست بنێ بە «دامەزراندن».</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">بیرگەی هەڵگرتن پڕ بووە</string>

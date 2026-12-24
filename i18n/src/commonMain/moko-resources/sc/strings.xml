@@ -1569,6 +1569,18 @@
     <string name="verse_update_copy_code">Copia su còdighe cumpletu</string>
     <string name="verse_update_verify_failed_title">Atualizatzione firmada pro sa seguridade tua</string>
     <string name="verse_update_verify_failed_message">S’atualizatzione iscarrigada no currispondet a su còdighe de seguridade de Verse, duncas est istada bogada e no at a èssere installada. Iscàrriga s’atualizatzione torra dae sa pàgina ufitziale.</string>
+    <string name="verse_update_tab_in_app">Aggiornamentu in s\'applicatzione</string>
+    <string name="verse_update_tab_website">Dae su situ web</string>
+    <string name="verse_update_in_app_body">Cussigiadu. Verse iscàrrigat s\'aggiornamentu inoghe e controllat su còdighe suo de seguridade in antis de ddu installare.</string>
+    <string name="verse_update_website_body">Iscàrriga s\'APK dae asgardverse.com, àberi-ddu e tocca Installa.</string>
+    <string name="verse_update_unknown_title">Android podet dimandare permissu</string>
+    <string name="verse_update_unknown_body">Si Android mustrat «Installa applicatziones isconnotas», permitti-ddu pro Verse o su navigadore tuo. Est s\'avisu normale de seguridade de Android pro sas applicatziones installadas fora de Google Play. No cheret nàrrere chi Verse siat perigulosu — permitti-ddu solu pro s\'iscarrigamentu ufitziale dae asgardverse.com.</string>
+    <string name="verse_update_open_settings">Àberi su permissu de installatzione</string>
+    <string name="verse_update_open_website">Àberi asgardverse.com</string>
+    <string name="verse_update_safety_title">Controlladu in antis de s\'installare</string>
+    <string name="verse_update_safety_body">Firma ufitziale, còdighe de seguridade SHA-256 verificadu in s\'applicatzione, e su telèfonu tuo iscansat s\'APK. Un file chi no currispondet est cancelladu, mai installadu.</string>
+    <string name="verse_update_scan_caption">Iscansione de seguridade de su telèfonu de s\'APK de Verse — passada, perunu arriscu rilevadu.</string>
+    <string name="verse_update_step_allow">Permitti, posca torra a palas e tocca torra Installa.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">S\'archìviu est prenu</string>

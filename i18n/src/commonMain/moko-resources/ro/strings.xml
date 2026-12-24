@@ -1567,6 +1567,18 @@
     <string name="verse_update_copy_code">Copiați codul complet</string>
     <string name="verse_update_verify_failed_title">Actualizarea a fost oprită pentru siguranța dvs.</string>
     <string name="verse_update_verify_failed_message">Actualizarea descărcată nu corespunde codului de siguranță de la Verse, așa că a fost ștearsă și nu va fi instalată. Descărcați din nou actualizarea de pe pagina oficială.</string>
+    <string name="verse_update_tab_in_app">Actualizare în aplicație</string>
+    <string name="verse_update_tab_website">De pe site</string>
+    <string name="verse_update_in_app_body">Recomandat. Verse descarcă actualizarea aici și îi verifică codul de siguranță înainte de instalare.</string>
+    <string name="verse_update_website_body">Descărcați APK-ul de pe asgardverse.com, deschideți-l și atingeți Instalați.</string>
+    <string name="verse_update_unknown_title">Android poate cere permisiunea</string>
+    <string name="verse_update_unknown_body">Dacă Android afișează „Instalați aplicații necunoscute”, permiteți acest lucru pentru Verse sau pentru browserul dvs. Aceasta este solicitarea obișnuită de siguranță a Android pentru aplicațiile instalate din afara Google Play. Nu înseamnă că Verse nu este sigură — permiteți acest lucru numai pentru descărcarea oficială de pe asgardverse.com.</string>
+    <string name="verse_update_open_settings">Deschideți permisiunea de instalare</string>
+    <string name="verse_update_open_website">Deschideți asgardverse.com</string>
+    <string name="verse_update_safety_title">Verificat înainte de instalare</string>
+    <string name="verse_update_safety_body">Semnătură oficială, cod de siguranță SHA-256 verificat în aplicație, iar telefonul dvs. scanează APK-ul. Un fișier care nu corespunde este șters și nu este niciodată instalat.</string>
+    <string name="verse_update_scan_caption">Scanarea de siguranță a telefonului pentru APK-ul Verse — reușită, nu au fost detectate riscuri.</string>
+    <string name="verse_update_step_allow">Permiteți, apoi reveniți și atingeți din nou Instalați.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Stocarea este plină</string>

@@ -1582,6 +1582,18 @@
     <string name="verse_update_copy_code">Копировать полный код</string>
     <string name="verse_update_verify_failed_title">Обновление остановлено ради вашей безопасности</string>
     <string name="verse_update_verify_failed_message">Скачанное обновление не соответствует коду безопасности Verse, поэтому оно было удалено и не будет установлено. Пожалуйста, скачайте обновление снова с официальной страницы.</string>
+    <string name="verse_update_tab_in_app">Обновление в приложении</string>
+    <string name="verse_update_tab_website">С веб-сайта</string>
+    <string name="verse_update_in_app_body">Рекомендуется. Verse загружает обновление здесь и проверяет его код безопасности перед установкой.</string>
+    <string name="verse_update_website_body">Загрузите APK с asgardverse.com, откройте его и нажмите «Установить».</string>
+    <string name="verse_update_unknown_title">Android может запросить разрешение</string>
+    <string name="verse_update_unknown_body">Если Android покажет «Установка неизвестных приложений», разрешите это для Verse или вашего браузера. Это обычное предупреждение безопасности Android для приложений, устанавливаемых вне Google Play. Это не означает, что Verse небезопасно — разрешайте это только для официальной загрузки с asgardverse.com.</string>
+    <string name="verse_update_open_settings">Открыть разрешение на установку</string>
+    <string name="verse_update_open_website">Открыть asgardverse.com</string>
+    <string name="verse_update_safety_title">Проверяется перед установкой</string>
+    <string name="verse_update_safety_body">Официальная подпись, код безопасности SHA-256 проверен в приложении, а ваш телефон сканирует APK. Несоответствующий файл удаляется и никогда не устанавливается.</string>
+    <string name="verse_update_scan_caption">Проверка безопасности APK Verse на телефоне — пройдена, рисков не обнаружено.</string>
+    <string name="verse_update_step_allow">Разрешите, затем вернитесь и снова нажмите «Установить».</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Хранилище переполнено</string>

@@ -1432,6 +1432,18 @@
     <string name="verse_update_copy_code">Kopjo kodin e plotë</string>
     <string name="verse_update_verify_failed_title">Përditësimi u ndal për sigurinë tuaj</string>
     <string name="verse_update_verify_failed_message">Përditësimi i shkarkuar nuk përputhet me kodin e sigurisë nga Verse, prandaj u fshi dhe nuk do të instalohet. Ju lutemi shkarkoni përsëri përditësimin nga faqja zyrtare.</string>
+    <string name="verse_update_tab_in_app">Përditësim brenda aplikacionit</string>
+    <string name="verse_update_tab_website">Nga faqja e internetit</string>
+    <string name="verse_update_in_app_body">Rekomandohet. Verse e shkarkon përditësimin këtu dhe kontrollon kodin e tij të sigurisë para instalimit.</string>
+    <string name="verse_update_website_body">Shkarkoni APK-në nga asgardverse.com, hapeni dhe prekni Instalo.</string>
+    <string name="verse_update_unknown_title">Android mund të kërkojë leje</string>
+    <string name="verse_update_unknown_body">Nëse Android shfaq «Instalo aplikacione të panjohura», lejojeni për Verse ose shfletuesin tuaj. Kjo është kërkesa normale e sigurisë e Android për aplikacionet e instaluara jashtë Google Play. Nuk do të thotë se Verse është i pasigurt — lejojeni vetëm për shkarkimin zyrtar nga asgardverse.com.</string>
+    <string name="verse_update_open_settings">Hap lejen e instalimit</string>
+    <string name="verse_update_open_website">Hap asgardverse.com</string>
+    <string name="verse_update_safety_title">Kontrollohet para instalimit</string>
+    <string name="verse_update_safety_body">Nënshkrim zyrtar, kodi i sigurisë SHA-256 i verifikuar në aplikacion dhe telefoni juaj skanon APK-në. Një skedar që nuk përputhet fshihet dhe nuk instalohet kurrë.</string>
+    <string name="verse_update_scan_caption">Skanimi i sigurisë në telefon i APK-së së Verse — kaloi, nuk u zbuluan rreziqe.</string>
+    <string name="verse_update_step_allow">Lejojeni, pastaj kthehuni dhe prekni përsëri Instalo.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Ruajtja është plot</string>

@@ -999,6 +999,18 @@
     <string name="verse_update_copy_code">Kopier heile koden</string>
     <string name="verse_update_verify_failed_title">Oppdateringa vart stoppa for tryggleiken din</string>
     <string name="verse_update_verify_failed_message">Den nedlasta oppdateringa samsvarar ikkje med tryggleikskoden frå Verse, så ho vart sletta og vil ikkje bli installert. Last ned oppdateringa på nytt frå den offisielle sida.</string>
+    <string name="verse_update_tab_in_app">Oppdatering i appen</string>
+    <string name="verse_update_tab_website">Frå nettstaden</string>
+    <string name="verse_update_in_app_body">Tilrådd. Verse lastar ned oppdateringa her og kontrollerer tryggleikskoden før installering.</string>
+    <string name="verse_update_website_body">Last ned APK frå asgardverse.com, opne han og trykk på Installer.</string>
+    <string name="verse_update_unknown_title">Android kan be om løyve</string>
+    <string name="verse_update_unknown_body">Viss Android viser «Installer ukjende appar», tillat det for Verse eller nettlesaren din. Dette er det vanlege tryggleiksvarselet frå Android for appar som blir installerte utanfor Google Play. Det tyder ikkje at Verse er utrygg — tillat det berre for den offisielle nedlastinga frå asgardverse.com.</string>
+    <string name="verse_update_open_settings">Opne installasjonsløyve</string>
+    <string name="verse_update_open_website">Opne asgardverse.com</string>
+    <string name="verse_update_safety_title">Kontrollert før han blir installert</string>
+    <string name="verse_update_safety_body">Offisiell signatur, SHA-256-tryggleikskode stadfest i appen, og telefonen din skannar APK-en. Ei fil som ikkje samsvarar, blir sletta og aldri installert.</string>
+    <string name="verse_update_scan_caption">Telefonen si tryggleiksskanning av Verse APK — bestått, ingen risikoar funne.</string>
+    <string name="verse_update_step_allow">Tillat, gå deretter tilbake og trykk på Installer igjen.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Lagringa er full</string>

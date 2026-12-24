@@ -1528,6 +1528,18 @@
     <string name="verse_update_copy_code">Копирај цео код</string>
     <string name="verse_update_verify_failed_title">Ажурирање заустављено ради ваше безбедности</string>
     <string name="verse_update_verify_failed_message">Преузето ажурирање не одговара безбедносном коду Verse-а, па је обрисано и неће бити инсталирано. Преузмите ажурирање поново са званичне странице.</string>
+    <string name="verse_update_tab_in_app">Ажурирање у апликацији</string>
+    <string name="verse_update_tab_website">Са веб-сајта</string>
+    <string name="verse_update_in_app_body">Препоручено. Verse овде преузима ажурирање и пре инсталирања проверава његов безбедносни код.</string>
+    <string name="verse_update_website_body">Преузмите APK са asgardverse.com, отворите га и додирните Инсталирај.</string>
+    <string name="verse_update_unknown_title">Android може да затражи дозволу</string>
+    <string name="verse_update_unknown_body">Ако Android прикаже „Инсталирај непознате апликације“, дозволите то за Verse или свој прегледач. То је уобичајено безбедносно упозорење система Android за апликације инсталиране ван Google Play-а. То не значи да Verse није безбедан — дозволите то само за званично преузимање са asgardverse.com.</string>
+    <string name="verse_update_open_settings">Отвори дозволу за инсталирање</string>
+    <string name="verse_update_open_website">Отвори asgardverse.com</string>
+    <string name="verse_update_safety_title">Проверено пре инсталирања</string>
+    <string name="verse_update_safety_body">Званични потпис, безбедносни код SHA-256 проверен у апликацији, а ваш телефон скенира APK. Датотека која се не подудара се брише и никада се не инсталира.</string>
+    <string name="verse_update_scan_caption">Безбедносно скенирање APK-а апликације Verse на телефону — прошло, нису откривени ризици.</string>
+    <string name="verse_update_step_allow">Дозволите, затим се вратите и поново додирните Инсталирај.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Складиште је пуно</string>

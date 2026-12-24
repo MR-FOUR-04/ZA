@@ -1569,6 +1569,18 @@
     <string name="verse_update_copy_code">Kopiuj cały kod</string>
     <string name="verse_update_verify_failed_title">Aktualizacja zatrzymana dla Twojego bezpieczeństwa</string>
     <string name="verse_update_verify_failed_message">Pobrana aktualizacja nie odpowiada kodowi bezpieczeństwa Verse, więc została usunięta i nie zostanie zainstalowana. Pobierz aktualizację ponownie z oficjalnej strony.</string>
+    <string name="verse_update_tab_in_app">Aktualizacja w aplikacji</string>
+    <string name="verse_update_tab_website">Ze strony internetowej</string>
+    <string name="verse_update_in_app_body">Zalecane. Verse pobiera aktualizację tutaj i sprawdza jej kod bezpieczeństwa przed instalacją.</string>
+    <string name="verse_update_website_body">Pobierz APK z asgardverse.com, otwórz go i dotknij Zainstaluj.</string>
+    <string name="verse_update_unknown_title">Android może poprosić o zgodę</string>
+    <string name="verse_update_unknown_body">Jeśli Android wyświetli „Instalowanie nieznanych aplikacji”, zezwól na to dla Verse lub swojej przeglądarki. To zwykły komunikat bezpieczeństwa Androida dotyczący aplikacji instalowanych spoza Google Play. Nie oznacza to, że Verse jest niebezpieczna — zezwalaj na to tylko w przypadku oficjalnego pobrania z asgardverse.com.</string>
+    <string name="verse_update_open_settings">Otwórz zgodę na instalację</string>
+    <string name="verse_update_open_website">Otwórz asgardverse.com</string>
+    <string name="verse_update_safety_title">Sprawdzane przed instalacją</string>
+    <string name="verse_update_safety_body">Oficjalny podpis, kod bezpieczeństwa SHA-256 zweryfikowany w aplikacji, a telefon skanuje APK. Niezgodny plik jest usuwany i nigdy nie jest instalowany.</string>
+    <string name="verse_update_scan_caption">Skanowanie bezpieczeństwa APK Verse przez telefon — zaliczone, nie wykryto zagrożeń.</string>
+    <string name="verse_update_step_allow">Zezwól, a następnie wróć i ponownie dotknij Zainstaluj.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Pamięć jest pełna</string>

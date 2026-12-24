@@ -1145,6 +1145,18 @@
     <string name="verse_update_copy_code">Толору коду куопуйалаа</string>
     <string name="verse_update_verify_failed_title">Саҥардыы куттала суох буолууҥ туһугар тохтотулунна</string>
     <string name="verse_update_verify_failed_message">Хачайдаммыт саҥардыы Verse куттала суох буолуу кодугар сөп түбэспэт, онон кини сотулунна уонна туруоруллуо суоҕа. Саҥардыыны официалнай сирэйтэн хат хачайдаа.</string>
+    <string name="verse_update_tab_in_app">Сыһыарыы иһигэр саҥардыы</string>
+    <string name="verse_update_tab_website">Сайттан</string>
+    <string name="verse_update_in_app_body">Сүбэлиибит. Verse саҥардыыны манна хачайдыыр уонна туруоруон иннинэ кини куттал суох буолуутун куодун бэрэбиэркэлиир.</string>
+    <string name="verse_update_website_body">APK-ны asgardverse.com сайттан хачайдаа, арый уонна «Туруор» диэни баттаа.</string>
+    <string name="verse_update_unknown_title">Android көҥүлү ыйытыан сөп</string>
+    <string name="verse_update_unknown_body">Android «Биллибэт сыһыарыылары туруоруу» диэн көрдөрөр буоллаҕына, Verse эбэтэр браузергар көҥүллээ. Бу Google Play таһынан туруоруллар сыһыарыыларга Android көннөрү куттал суох буолуутун ыйытыыта. Бу Verse кутталлаах диэн буолбатах — asgardverse.com официальнай хачайдааһыныгар эрэ көҥүллээ.</string>
+    <string name="verse_update_open_settings">Туруоруу көҥүлүн арый</string>
+    <string name="verse_update_open_website">asgardverse.com арый</string>
+    <string name="verse_update_safety_title">Туруоруон иннинэ бэрэбиэркэлэнэр</string>
+    <string name="verse_update_safety_body">Официальнай илии баттааһын, сыһыарыыга бэрэбиэркэлэммит SHA-256 куттал суох буолуутун куода, уонна төлөпүөнүҥ APK-ны сканердыыр. Сөп түбэспэт файл сотуллар, хаһан да туруоруллубат.</string>
+    <string name="verse_update_scan_caption">Verse APK-тын төлөпүөн куттал суох буолуутун бэрэбиэркэтэ — ааста, куттал көстүбэтэ.</string>
+    <string name="verse_update_step_allow">Көҥүллээ, онтон төнүн уонна «Туруор» диэни өссө баттаа.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Хааһыыр туолла</string>

@@ -1574,6 +1574,18 @@
     <string name="verse_update_copy_code">Kopiera hela koden</string>
     <string name="verse_update_verify_failed_title">Uppdateringen stoppades för din säkerhet</string>
     <string name="verse_update_verify_failed_message">Den nedladdade uppdateringen matchar inte säkerhetskoden från Verse, så den togs bort och kommer inte att installeras. Ladda ned uppdateringen igen från den officiella sidan.</string>
+    <string name="verse_update_tab_in_app">Uppdatering i appen</string>
+    <string name="verse_update_tab_website">Från webbplatsen</string>
+    <string name="verse_update_in_app_body">Rekommenderas. Verse laddar ner uppdateringen här och kontrollerar dess säkerhetskod innan den installeras.</string>
+    <string name="verse_update_website_body">Ladda ner APK-filen från asgardverse.com, öppna den och tryck på Installera.</string>
+    <string name="verse_update_unknown_title">Android kan be om behörighet</string>
+    <string name="verse_update_unknown_body">Om Android visar ”Installera okända appar”, tillåt det för Verse eller din webbläsare. Det är Androids normala säkerhetsfråga för appar som installeras utanför Google Play. Det betyder inte att Verse är osäkert — tillåt det bara för den officiella nedladdningen från asgardverse.com.</string>
+    <string name="verse_update_open_settings">Öppna installationsbehörighet</string>
+    <string name="verse_update_open_website">Öppna asgardverse.com</string>
+    <string name="verse_update_safety_title">Kontrolleras innan den installeras</string>
+    <string name="verse_update_safety_body">Officiell signatur, SHA-256-säkerhetskod verifierad i appen, och din telefon skannar APK-filen. En fil som inte stämmer raderas och installeras aldrig.</string>
+    <string name="verse_update_scan_caption">Telefonens säkerhetsskanning av Verse APK — godkänd, inga risker upptäcktes.</string>
+    <string name="verse_update_step_allow">Tillåt, gå sedan tillbaka och tryck på Installera igen.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Lagringen är full</string>

@@ -1392,6 +1392,18 @@
     <string name="verse_update_copy_code">Kopírovať celý kód</string>
     <string name="verse_update_verify_failed_title">Aktualizácia zastavená pre vašu bezpečnosť</string>
     <string name="verse_update_verify_failed_message">Stiahnutá aktualizácia nezodpovedá bezpečnostnému kódu od Verse, takže bola zmazaná a nebude nainštalovaná. Stiahnite si aktualizáciu znova z oficiálnej stránky.</string>
+    <string name="verse_update_tab_in_app">Aktualizácia v aplikácii</string>
+    <string name="verse_update_tab_website">Z webovej stránky</string>
+    <string name="verse_update_in_app_body">Odporúčané. Verse stiahne aktualizáciu sem a pred inštaláciou skontroluje jej bezpečnostný kód.</string>
+    <string name="verse_update_website_body">Stiahnite si APK z asgardverse.com, otvorte ho a klepnite na Inštalovať.</string>
+    <string name="verse_update_unknown_title">Android môže požiadať o povolenie</string>
+    <string name="verse_update_unknown_body">Ak Android zobrazí „Inštalovať neznáme aplikácie“, povoľte to pre Verse alebo svoj prehliadač. Je to bežná bezpečnostná výzva systému Android pre aplikácie inštalované mimo Google Play. Neznamená to, že Verse je nebezpečný — povoľte to len pre oficiálne stiahnutie z asgardverse.com.</string>
+    <string name="verse_update_open_settings">Otvoriť povolenie na inštaláciu</string>
+    <string name="verse_update_open_website">Otvoriť asgardverse.com</string>
+    <string name="verse_update_safety_title">Skontrolované pred inštaláciou</string>
+    <string name="verse_update_safety_body">Oficiálny podpis, bezpečnostný kód SHA-256 overený v aplikácii a váš telefón skenuje APK. Nezhodný súbor sa odstráni a nikdy sa nenainštaluje.</string>
+    <string name="verse_update_scan_caption">Bezpečnostná kontrola APK aplikácie Verse v telefóne — prešla, nezistili sa žiadne riziká.</string>
+    <string name="verse_update_step_allow">Povoľte to, potom sa vráťte a znova klepnite na Inštalovať.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Úložisko je plné</string>

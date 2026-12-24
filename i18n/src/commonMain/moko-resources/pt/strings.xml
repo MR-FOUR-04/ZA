@@ -1561,6 +1561,18 @@
     <string name="verse_update_copy_code">Copiar o código completo</string>
     <string name="verse_update_verify_failed_title">Atualização interrompida para a sua segurança</string>
     <string name="verse_update_verify_failed_message">A atualização transferida não corresponde ao código de segurança do Verse, por isso foi eliminada e não será instalada. Transfira a atualização novamente a partir da página oficial.</string>
+    <string name="verse_update_tab_in_app">Atualização na aplicação</string>
+    <string name="verse_update_tab_website">A partir do site</string>
+    <string name="verse_update_in_app_body">Recomendado. O Verse transfere a atualização aqui e verifica o código de segurança antes de a instalar.</string>
+    <string name="verse_update_website_body">Transfira o APK de asgardverse.com, abra-o e toque em Instalar.</string>
+    <string name="verse_update_unknown_title">O Android pode pedir permissão</string>
+    <string name="verse_update_unknown_body">Se o Android mostrar «Instalar aplicações desconhecidas», permita-o para o Verse ou para o seu navegador. Este é o aviso de segurança normal do Android para aplicações instaladas fora do Google Play. Não significa que o Verse seja inseguro — permita-o apenas para a transferência oficial de asgardverse.com.</string>
+    <string name="verse_update_open_settings">Abrir permissão de instalação</string>
+    <string name="verse_update_open_website">Abrir asgardverse.com</string>
+    <string name="verse_update_safety_title">Verificado antes de ser instalado</string>
+    <string name="verse_update_safety_body">Assinatura oficial, código de segurança SHA-256 verificado na aplicação, e o seu telemóvel analisa o APK. Um ficheiro que não corresponda é eliminado e nunca é instalado.</string>
+    <string name="verse_update_scan_caption">Análise de segurança do telemóvel ao APK do Verse — aprovada, sem riscos detetados.</string>
+    <string name="verse_update_step_allow">Permita, depois volte e toque novamente em Instalar.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">O armazenamento está cheio</string>
