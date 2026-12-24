@@ -34,7 +34,10 @@ object Notifications {
      * Common notification channel and ids used anywhere.
      */
     const val CHANNEL_COMMON = "common_channel"
-    const val ID_DOWNLOAD_IMAGE = 2
+
+    // Was 2, colliding with ID_APP_UPDATE_PROMPT: saving a reader image
+    // replaced the install prompt and vice versa.
+    const val ID_DOWNLOAD_IMAGE = -601
 
     /**
      * Notification channel and ids used by the library updater.
@@ -45,6 +48,13 @@ object Notifications {
     const val ID_LIBRARY_SIZE_WARNING = -103
     const val CHANNEL_LIBRARY_ERROR = "library_errors_channel"
     const val ID_LIBRARY_ERROR = -102
+
+    // Anime library updates run on the same schedule as manga ones;
+    // sharing the manga ids made the two jobs overwrite and cancel
+    // each other's progress/error notifications.
+    const val ID_ANIME_LIBRARY_PROGRESS = -104
+    const val ID_ANIME_LIBRARY_ERROR = -105
+    const val ID_ANIME_LIBRARY_SIZE_WARNING = -106
 
     /**
      * Notification channel and ids used by the downloader.
@@ -65,6 +75,13 @@ object Notifications {
     const val ID_NEW_EPISODES = -1301
     const val GROUP_NEW_CHAPTERS = "eu.kanade.tachiyomi.NEW_CHAPTERS"
     const val GROUP_NEW_EPISODES = "eu.kanade.tachiyomi.NEW_EPISODES"
+
+    // Per-work new-chapter/episode notifications are keyed by work id;
+    // manga and anime ids overlap, so the tag is part of the identity
+    // (untagged, manga 7 and anime 7 replaced each other, and small
+    // ids collided with the fixed app-update ids 1-3).
+    const val TAG_NEW_CHAPTERS = "new_chapters"
+    const val TAG_NEW_EPISODES = "new_episodes"
 
     /**
      * Notification channel and ids used by the backup/restore system.

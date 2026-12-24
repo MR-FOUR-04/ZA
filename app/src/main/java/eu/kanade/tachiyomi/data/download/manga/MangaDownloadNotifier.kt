@@ -60,6 +60,9 @@ internal class MangaDownloadNotifier(private val context: Context) {
      */
     private var isDownloading = false
 
+    /** Work the progress notification's actions currently point at. */
+    private var progressMangaId: Long? = null
+
     /**
      * Shows a notification from this builder.
      *
@@ -84,7 +87,11 @@ internal class MangaDownloadNotifier(private val context: Context) {
      */
     fun onProgressChange(download: MangaDownload) {
         with(progressNotificationBuilder) {
-            if (!isDownloading) {
+            // Rebind when the queue moves to another work: actions
+            // were set once for the first download, so "Show manga"
+            // kept opening that first work for every later chapter.
+            if (!isDownloading || progressMangaId != download.manga.id) {
+                progressMangaId = download.manga.id
                 setSmallIcon(android.R.drawable.stat_sys_download)
                 clearActions()
                 // Open download manager when clicked
@@ -161,6 +168,7 @@ internal class MangaDownloadNotifier(private val context: Context) {
 
         // Reset initial values
         isDownloading = false
+        progressMangaId = null
     }
 
     /**
@@ -171,6 +179,7 @@ internal class MangaDownloadNotifier(private val context: Context) {
 
         // Reset states to default
         isDownloading = false
+        progressMangaId = null
     }
 
     /**
@@ -205,6 +214,7 @@ internal class MangaDownloadNotifier(private val context: Context) {
 
         // Reset download information
         isDownloading = false
+        progressMangaId = null
     }
 
     /**
@@ -241,5 +251,6 @@ internal class MangaDownloadNotifier(private val context: Context) {
 
         // Reset download information
         isDownloading = false
+        progressMangaId = null
     }
 }

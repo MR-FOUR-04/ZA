@@ -76,6 +76,12 @@ class VerseSyncManager(
 
     private var retryJob: Job? = null
     private var syncJob: Job? = null
+
+    // Coalescing: triggers (foreground + manga flow + anime flow)
+    // routinely fire together; without this each queued a full
+    // pull/push behind the mutex. At most one rerun is remembered.
+    @Volatile
+    private var syncPending = false
     private var observersStarted = false
 
     /** Starts library-change observers once; safe to call repeatedly. */
@@ -114,12 +120,22 @@ class VerseSyncManager(
         // applies are idempotent and the snapshot is only saved at
         // the end of a completed sync.
         syncJob?.cancel()
+        syncPending = false
         _state.value = VerseSyncState.Idle
     }
 
     fun syncNow() {
         if (!config.isConfigured || !authManager.isSignedIn) return
-        syncJob = scope.launch { syncWithRetry() }
+        if (syncJob?.isActive == true) {
+            syncPending = true
+            return
+        }
+        syncJob = scope.launch {
+            do {
+                syncPending = false
+                syncWithRetry()
+            } while (syncPending && authManager.isSignedIn)
+        }
     }
 
     private suspend fun syncWithRetry() {

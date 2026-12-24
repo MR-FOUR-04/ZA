@@ -149,6 +149,7 @@ class NotificationReceiver : BroadcastReceiver() {
                         context,
                         notificationId,
                         intent.getIntExtra(EXTRA_GROUP_ID, 0),
+                        intent.getStringExtra(EXTRA_NOTIFICATION_TAG),
                     )
                 }
                 val urls = intent.getStringArrayExtra(EXTRA_CHAPTER_URL) ?: return
@@ -166,6 +167,7 @@ class NotificationReceiver : BroadcastReceiver() {
                         context,
                         notificationId,
                         intent.getIntExtra(EXTRA_GROUP_ID, 0),
+                        intent.getStringExtra(EXTRA_NOTIFICATION_TAG),
                     )
                 }
                 val urls = intent.getStringArrayExtra(EXTRA_CHAPTER_URL) ?: return
@@ -183,6 +185,7 @@ class NotificationReceiver : BroadcastReceiver() {
                         context,
                         notificationId,
                         intent.getIntExtra(EXTRA_GROUP_ID, 0),
+                        intent.getStringExtra(EXTRA_NOTIFICATION_TAG),
                     )
                 }
                 val urls = intent.getStringArrayExtra(EXTRA_CHAPTER_URL) ?: return
@@ -200,6 +203,7 @@ class NotificationReceiver : BroadcastReceiver() {
                         context,
                         notificationId,
                         intent.getIntExtra(EXTRA_GROUP_ID, 0),
+                        intent.getStringExtra(EXTRA_NOTIFICATION_TAG),
                     )
                 }
                 val urls = intent.getStringArrayExtra(EXTRA_CHAPTER_URL) ?: return
@@ -217,8 +221,10 @@ class NotificationReceiver : BroadcastReceiver() {
      * @param notificationId the id of the notification
      */
     private fun dismissNotification(context: Context, notificationId: Int) {
+        // Only this notification: cancelAll() here wiped every other
+        // notification (new chapters, downloads, install prompt)
+        // when the user tapped Cancel on a single update error.
         context.cancelNotification(notificationId)
-        context.notificationManager.cancelAll()
     }
 
     /**
@@ -296,7 +302,11 @@ class NotificationReceiver : BroadcastReceiver() {
      * @param context context of application
      */
     private fun cancelLibraryUpdate(context: Context) {
+        // Manga and anime updates share the schedule and the cancel
+        // action; stopping only manga left the anime job running
+        // after the user cancelled.
         MangaLibraryUpdateJob.stop(context)
+        AnimeLibraryUpdateJob.stop(context)
     }
 
     /**
@@ -488,6 +498,7 @@ class NotificationReceiver : BroadcastReceiver() {
         private const val EXTRA_URI = "$ID.$NAME.URI"
         private const val EXTRA_NOTIFICATION_ID = "$ID.$NAME.NOTIFICATION_ID"
         private const val EXTRA_GROUP_ID = "$ID.$NAME.EXTRA_GROUP_ID"
+        private const val EXTRA_NOTIFICATION_TAG = "$ID.$NAME.NOTIFICATION_TAG"
         private const val EXTRA_MANGA_ID = "$ID.$NAME.EXTRA_MANGA_ID"
         private const val EXTRA_CHAPTER_ID = "$ID.$NAME.EXTRA_CHAPTER_ID"
         private const val EXTRA_CHAPTER_URL = "$ID.$NAME.EXTRA_CHAPTER_URL"
@@ -631,6 +642,7 @@ class NotificationReceiver : BroadcastReceiver() {
             context: Context,
             notificationId: Int,
             groupId: Int? = null,
+            tag: String? = null,
         ) {
             /*
             Group notifications always have at least 2 notifications:
@@ -642,8 +654,11 @@ class NotificationReceiver : BroadcastReceiver() {
 
             When programmatically dismissing this notification, the group notification is not automatically dismissed.
              */
+            // Per-work notifications are tagged (manga/anime ids
+            // overlap); match tag + id so acting on one work never
+            // dismisses the other side's notification or group.
             val groupKey = context.notificationManager.activeNotifications.find {
-                it.id == notificationId
+                it.id == notificationId && it.tag == tag
             }?.groupKey
 
             if (groupId != null && groupId != 0 && !groupKey.isNullOrEmpty()) {
@@ -657,7 +672,7 @@ class NotificationReceiver : BroadcastReceiver() {
                 }
             }
 
-            context.cancelNotification(notificationId)
+            context.cancelNotification(tag, notificationId)
         }
 
         /**
@@ -736,6 +751,7 @@ class NotificationReceiver : BroadcastReceiver() {
                 putExtra(EXTRA_CHAPTER_URL, episodes.map { it.url }.toTypedArray())
                 putExtra(EXTRA_MANGA_ID, anime.id)
                 putExtra(EXTRA_NOTIFICATION_ID, anime.id.hashCode())
+                putExtra(EXTRA_NOTIFICATION_TAG, Notifications.TAG_NEW_EPISODES)
                 putExtra(EXTRA_GROUP_ID, groupId)
             }
             return PendingIntent.getBroadcast(
@@ -801,6 +817,7 @@ class NotificationReceiver : BroadcastReceiver() {
                 putExtra(EXTRA_CHAPTER_URL, chapters.map { it.url }.toTypedArray())
                 putExtra(EXTRA_MANGA_ID, manga.id)
                 putExtra(EXTRA_NOTIFICATION_ID, manga.id.hashCode())
+                putExtra(EXTRA_NOTIFICATION_TAG, Notifications.TAG_NEW_CHAPTERS)
                 putExtra(EXTRA_GROUP_ID, groupId)
             }
             return PendingIntent.getBroadcast(
@@ -828,6 +845,7 @@ class NotificationReceiver : BroadcastReceiver() {
                 putExtra(EXTRA_CHAPTER_URL, chapters.map { it.url }.toTypedArray())
                 putExtra(EXTRA_MANGA_ID, manga.id)
                 putExtra(EXTRA_NOTIFICATION_ID, manga.id.hashCode())
+                putExtra(EXTRA_NOTIFICATION_TAG, Notifications.TAG_NEW_CHAPTERS)
                 putExtra(EXTRA_GROUP_ID, groupId)
             }
             return PendingIntent.getBroadcast(
@@ -855,6 +873,7 @@ class NotificationReceiver : BroadcastReceiver() {
                 putExtra(EXTRA_CHAPTER_URL, episodes.map { it.url }.toTypedArray())
                 putExtra(EXTRA_MANGA_ID, anime.id)
                 putExtra(EXTRA_NOTIFICATION_ID, anime.id.hashCode())
+                putExtra(EXTRA_NOTIFICATION_TAG, Notifications.TAG_NEW_EPISODES)
                 putExtra(EXTRA_GROUP_ID, groupId)
             }
             return PendingIntent.getBroadcast(

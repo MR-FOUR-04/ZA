@@ -79,12 +79,12 @@ class VerseAiChatSync(
         return merged
     }
 
-    /** Pushes the current local snapshot; failures are swallowed. */
+    /** Pushes the current local snapshot; returns false on failure. */
     suspend fun push(
         conversations: List<VerseAiConversation>,
         memories: List<VerseAiMemory>,
         tombstones: VerseAiTombstones? = null,
-    ) {
+    ): Boolean {
         try {
             backendApi.pushAiChats(
                 VerseAiSyncPushRequest(
@@ -100,11 +100,13 @@ class VerseAiChatSync(
                     tombstones = tombstones ?: store.loadTombstones(),
                 ),
             )
+            return true
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             // Best-effort: local copy is already persisted; the next
             // mutation or sign-in retries.
+            return false
         }
     }
 

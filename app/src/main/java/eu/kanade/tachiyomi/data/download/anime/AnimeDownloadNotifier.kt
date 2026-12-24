@@ -61,6 +61,9 @@ internal class AnimeDownloadNotifier(private val context: Context) {
      */
     private var isDownloading = false
 
+    /** Work the progress notification's actions currently point at. */
+    private var progressAnimeId: Long? = null
+
     /**
      * Shows a notification from this builder.
      *
@@ -85,7 +88,11 @@ internal class AnimeDownloadNotifier(private val context: Context) {
      */
     fun onProgressChange(download: AnimeDownload) {
         with(progressNotificationBuilder) {
-            if (!isDownloading) {
+            // Rebind when the queue moves to another work: actions
+            // were set once for the first download, so "Show anime"
+            // kept opening that first work for every later episode.
+            if (!isDownloading || progressAnimeId != download.anime.id) {
+                progressAnimeId = download.anime.id
                 setSmallIcon(android.R.drawable.stat_sys_download)
                 clearActions()
                 // Open download manager when clicked
@@ -167,6 +174,7 @@ internal class AnimeDownloadNotifier(private val context: Context) {
 
         // Reset initial values
         isDownloading = false
+        progressAnimeId = null
     }
 
     /**
@@ -177,6 +185,7 @@ internal class AnimeDownloadNotifier(private val context: Context) {
 
         // Reset states to default
         isDownloading = false
+        progressAnimeId = null
     }
 
     /**
@@ -210,6 +219,7 @@ internal class AnimeDownloadNotifier(private val context: Context) {
 
         // Reset download information
         isDownloading = false
+        progressAnimeId = null
     }
 
     /**
@@ -246,5 +256,6 @@ internal class AnimeDownloadNotifier(private val context: Context) {
 
         // Reset download information
         isDownloading = false
+        progressAnimeId = null
     }
 }

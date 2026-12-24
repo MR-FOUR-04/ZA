@@ -20,7 +20,7 @@ data class VerseUpdateState(
 /**
  * Launch-time force-update check against the Verse backend's `GET /config`.
  *
- * Fetches at most once per day and persists the last known config, so a
+ * Fetches at most once per check interval and persists the last known config, so a
  * build below the minimum supported version stays blocked on every launch
  * (including offline ones) until it updates. When the backend is not
  * configured, or a fetch fails with no stored config, the result is always
@@ -71,6 +71,7 @@ class VerseUpdateChecker(
             config = remoteConfig,
             nowMs = nowMs,
             snoozedUntilMs = prefs.getLong(KEY_SNOOZED_UNTIL, 0L),
+            snoozedVersionCode = prefs.getInt(KEY_SNOOZED_VERSION, 0),
         )
         // A re-signed copy never enters the update path: an official
         // update cannot install over a different signer, and prompting
@@ -151,9 +152,16 @@ class VerseUpdateChecker(
         return prefs.getLong(KEY_VERIFIED_HASH_VERSION, 0L).takeIf { it > 0 }
     }
 
-    /** Snoozes the soft prompt for three days after the user taps "Later". */
-    fun snoozeSoftPrompt(nowMs: Long = System.currentTimeMillis()) {
-        prefs.edit().putLong(KEY_SNOOZED_UNTIL, VerseUpdateLogic.snoozeUntil(nowMs)).apply()
+    /**
+     * Snoozes the soft prompt for three days after the user taps
+     * "Later", bound to [versionCode] so a newer release published
+     * during the window still prompts.
+     */
+    fun snoozeSoftPrompt(versionCode: Int, nowMs: Long = System.currentTimeMillis()) {
+        prefs.edit()
+            .putLong(KEY_SNOOZED_UNTIL, VerseUpdateLogic.snoozeUntil(nowMs))
+            .putInt(KEY_SNOOZED_VERSION, versionCode)
+            .apply()
     }
 
     private fun loadConfig(): VerseRemoteConfig? {
@@ -187,6 +195,7 @@ class VerseUpdateChecker(
         const val PREFS_NAME = "verse_update_check"
         const val KEY_LAST_CHECK = "last_check_ms"
         const val KEY_SNOOZED_UNTIL = "snoozed_until_ms"
+        const val KEY_SNOOZED_VERSION = "snoozed_version_code"
         const val KEY_CONFIG = "remote_config"
         const val KEY_VERIFIED_HASH_VERSION = "verified_hash_version_code"
         const val KEY_VERIFIED_HASH = "verified_hash_sha256"
