@@ -45,10 +45,10 @@ internal class MangaExtensionApi {
         context: Context,
         fromAvailableExtensionList: Boolean = false,
     ): List<MangaExtension.Installed>? {
-        // Limit checks to once a day at most
-        if (fromAvailableExtensionList &&
-            Instant.now().toEpochMilli() < lastExtCheck.get() + 1.days.inWholeMilliseconds
-        ) {
+        // Limit checks to once a day at most. The gate used to apply
+        // only to the available-list path, so the launch check (the
+        // only caller) refreshed every store on every app start.
+        if (Instant.now().toEpochMilli() < lastExtCheck.get() + 1.days.inWholeMilliseconds) {
             return null
         }
 

@@ -138,9 +138,26 @@ class BrowseScreenModel(
             return VerseWorkClassifier.classifyManga(manga.genre, source.lang)
         }
 
-        /** Entries the active type chip lets through, classified by content. */
+        /**
+         * Entries the active type chip lets through, classified
+         * by content. An entry whose format is unproven (no
+         * format tag; the type is only a language proxy) stays
+         * visible under both the Manga and Manhwa chips: an
+         * untagged manhwa in an Arabic/English source must not
+         * vanish from the Manhwa chip just because the source
+         * never tagged it. Proven formats still filter
+         * strictly, and the cover badge only ever names a
+         * proven type.
+         */
         fun visibleMangaItems(typeFilter: TypeFilter): List<Manga> {
-            return mangaItems.filter { typeFilter.matches(mangaTypeOf(it).type) }
+            return mangaItems.filter { manga ->
+                val classified = mangaTypeOf(manga)
+                typeFilter.matches(classified.type) ||
+                    (
+                        !classified.contentDerived &&
+                            (typeFilter == TypeFilter.MANGA || typeFilter == TypeFilter.MANHWA)
+                        )
+            }
         }
 
         fun matchesType(typeFilter: TypeFilter): Boolean {
@@ -646,7 +663,13 @@ class BrowseScreenModel(
             it.copy(
                 shownSourceCount = nextCount,
                 desiredShownCount = nextDesiredCount,
-                sections = it.sections + newSources.map { source -> SourceSection(source = source) },
+                // A rapid double tap or a source-set reconcile
+                // landing mid-tap must never append a section
+                // twice: duplicate source keys would collide
+                // in the grid.
+                sections = it.sections + newSources
+                    .filter { source -> it.sections.none { section -> section.source.key == source.key } }
+                    .map { source -> SourceSection(source = source) },
             )
         }
         val genre = current.selectedGenre
@@ -917,35 +940,45 @@ class BrowseScreenModel(
     private suspend fun loadMangaSection(source: DiscoverSource, genre: String?): SourceSection {
         val catalogue = mangaSourceManager.get(source.id) as? CatalogueSource
             ?: return SourceSection(source = source, status = SectionStatus.ERROR)
-        val entries = if (genre != null &&
+        // Genre matching reads the network entries' own tags,
+        // and conversion to local entries is capped: a source
+        // page can carry a hundred entries, but the row shows
+        // SECTION_ROW_SIZE — converting the whole page wasted
+        // database writes and section-timeout budget on covers
+        // nobody sees. Duplicates die by url before conversion
+        // (the local id derives from it), with headroom above
+        // the row size for entries conversion drops.
+        val networkEntries = if (genre != null &&
             VerseGenres.offersGenre(mangaGenreOptions(source, catalogue), genre)
         ) {
-            catalogue.getSearchManga(1, "", mangaFiltersWithGenre(catalogue, genre))
-                .mangas
-                .toLocalManga(source.id)
+            catalogue.getSearchManga(1, "", mangaFiltersWithGenre(catalogue, genre)).mangas
         } else {
-            val popular = catalogue.getPopularManga(1).mangas.toLocalManga(source.id)
+            val popular = catalogue.getPopularManga(1).mangas
             if (genre == null) {
                 popular
             } else {
                 // No genre filter speaks this genre: keep the popular
                 // titles whose own tags do, checking a second page
                 // before calling the section empty for the genre.
-                val matched = popular.filter { VerseGenres.matchesAny(it.genre, genre) }
+                val matched = popular.filter { VerseGenres.matchesAny(it.genres, genre) }
                 if (matched.isNotEmpty()) {
                     matched
                 } else {
                     val secondPage = try {
-                        catalogue.getPopularManga(2).mangas.toLocalManga(source.id)
+                        catalogue.getPopularManga(2).mangas
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Throwable) {
                         emptyList()
                     }
-                    secondPage.filter { VerseGenres.matchesAny(it.genre, genre) }
+                    secondPage.filter { VerseGenres.matchesAny(it.genres, genre) }
                 }
             }
         }
+        val entries = networkEntries
+            .distinctBy { it.url }
+            .take(SECTION_CONVERT_LIMIT)
+            .toLocalManga(source.id)
         // A source returning the same entry twice must not
         // produce duplicate lazy keys in the cover row: the
         // first occurrence wins, here at derivation.
@@ -963,35 +996,37 @@ class BrowseScreenModel(
     private suspend fun loadAnimeSection(source: DiscoverSource, genre: String?): SourceSection {
         val catalogue = animeSourceManager.get(source.id) as? AnimeCatalogueSource
             ?: return SourceSection(source = source, status = SectionStatus.ERROR)
-        val entries = if (genre != null &&
+        // Same pre-conversion genre filter and conversion cap
+        // as the manga section: only covers the row can show
+        // are written to the local database.
+        val networkEntries = if (genre != null &&
             VerseGenres.offersGenre(animeGenreOptions(source, catalogue), genre)
         ) {
-            catalogue.getSearchAnime(1, "", animeFiltersWithGenre(catalogue, genre))
-                .animes
-                .toLocalAnime(source.id)
+            catalogue.getSearchAnime(1, "", animeFiltersWithGenre(catalogue, genre)).animes
         } else {
-            val popular = catalogue.getPopularAnime(1).animes.toLocalAnime(source.id)
+            val popular = catalogue.getPopularAnime(1).animes
             if (genre == null) {
                 popular
             } else {
-                val matched = popular.filter { VerseGenres.matchesAny(it.genre, genre) }
+                val matched = popular.filter { VerseGenres.matchesAny(it.getGenres(), genre) }
                 if (matched.isNotEmpty()) {
                     matched
                 } else {
                     val secondPage = try {
-                        catalogue.getPopularAnime(2).animes.toLocalAnime(source.id)
+                        catalogue.getPopularAnime(2).animes
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Throwable) {
                         emptyList()
                     }
-                    secondPage.filter { VerseGenres.matchesAny(it.genre, genre) }
+                    secondPage.filter { VerseGenres.matchesAny(it.getGenres(), genre) }
                 }
             }
         }
-        // A source returning the same entry twice must not
-        // produce duplicate lazy keys in the cover row: the
-        // first occurrence wins, here at derivation.
+        val entries = networkEntries
+            .distinctBy { it.url }
+            .take(SECTION_CONVERT_LIMIT)
+            .toLocalAnime(source.id)
         val shown = entries.distinctBy { it.id }.take(SECTION_ROW_SIZE)
         return SourceSection(
             source = source,
@@ -1001,16 +1036,37 @@ class BrowseScreenModel(
         )
     }
 
+    // One malformed entry (or one failed database write) drops
+    // that entry alone: it must not error the whole section
+    // and hide every cover the source did return.
     private suspend fun List<eu.kanade.tachiyomi.source.model.SManga>.toLocalManga(
         sourceId: Long,
     ): List<Manga> = coroutineScope {
-        map { async { networkToLocalManga.await(it.toDomainManga(sourceId)) } }.awaitAll()
+        map { entry ->
+            async {
+                runCatching { networkToLocalManga.await(entry.toDomainManga(sourceId)) }
+                    .getOrElse { e ->
+                        if (e is CancellationException) throw e
+                        logcat(LogPriority.ERROR, e) { "Discover entry conversion failed" }
+                        null
+                    }
+            }
+        }.awaitAll().filterNotNull()
     }
 
     private suspend fun List<eu.kanade.tachiyomi.animesource.model.SAnime>.toLocalAnime(
         sourceId: Long,
     ): List<Anime> = coroutineScope {
-        map { async { networkToLocalAnime.await(it.toDomainAnime(sourceId)) } }.awaitAll()
+        map { entry ->
+            async {
+                runCatching { networkToLocalAnime.await(entry.toDomainAnime(sourceId)) }
+                    .getOrElse { e ->
+                        if (e is CancellationException) throw e
+                        logcat(LogPriority.ERROR, e) { "Discover entry conversion failed" }
+                        null
+                    }
+            }
+        }.awaitAll().filterNotNull()
     }
 
     private fun updateSection(source: DiscoverSource, transform: (SourceSection) -> SourceSection) {
@@ -1438,11 +1494,14 @@ class BrowseScreenModel(
     }
 
     private companion object {
-        const val MAX_CONCURRENT_SECTION_LOADS = 2
+        const val MAX_CONCURRENT_SECTION_LOADS = 4
         const val SECTION_BATCH_SIZE = 6
         const val MAX_TRENDING = 30
         const val TRENDING_PREVIEW_COUNT = 9
         const val SECTION_ROW_SIZE = 15
+
+        /** Network entries converted per section: row size plus drop headroom. */
+        const val SECTION_CONVERT_LIMIT = SECTION_ROW_SIZE * 2
         const val SECTION_TIMEOUT_MS = 10_000L
     }
 }

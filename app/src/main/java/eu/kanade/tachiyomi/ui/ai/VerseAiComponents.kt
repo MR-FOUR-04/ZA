@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
@@ -75,6 +76,7 @@ import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.components.VersePrimaryButton
 import eu.kanade.presentation.theme.verseAccentTextColor
+import eu.kanade.presentation.work.workTypeLabel
 import kotlinx.coroutines.delay
 import tachiyomi.domain.ai.VerseAiCardRef
 import tachiyomi.domain.ai.VerseAiConversation
@@ -84,7 +86,10 @@ import tachiyomi.domain.ai.VerseAiStepStatus
 import tachiyomi.domain.ai.VerseAiThinkingStep
 import tachiyomi.domain.entries.anime.model.AnimeCover
 import tachiyomi.domain.entries.manga.model.MangaCover
+import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_edit
 import tachiyomi.i18n.verse_ai_drawer_history_empty
 import tachiyomi.i18n.verse_ai_drawer_new_chat
 import tachiyomi.i18n.verse_ai_drawer_saved_info
@@ -97,6 +102,10 @@ import tachiyomi.i18n.verse_ai_step_writing
 import tachiyomi.i18n.verse_ai_thinking
 import tachiyomi.i18n.verse_delete
 import tachiyomi.i18n.verse_library_done
+import tachiyomi.i18n.verse_save
+import tachiyomi.i18n.verse_sync_failed
+import tachiyomi.i18n.verse_synced
+import tachiyomi.i18n.verse_syncing
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.api.get
 
@@ -344,8 +353,13 @@ internal fun VerseAiWorkCard(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                val typeLabel = WorkType.entries
+                    .firstOrNull { it.name.equals(card.type.trim(), ignoreCase = true) }
+                    ?.let { workTypeLabel(it) }
+                    ?: card.type.takeIf { it.isNotBlank() }
+                        ?.replaceFirstChar { it.uppercase() }
                 val meta = listOfNotNull(
-                    card.type.takeIf { it.isNotBlank() }?.replaceFirstChar { it.uppercase() },
+                    typeLabel,
                     card.status.takeIf { it.isNotBlank() },
                     card.sourceName.takeIf { it.isNotBlank() },
                 ).joinToString(" · ")
@@ -572,8 +586,13 @@ internal fun VerseAiDrawerContent(
     onNewChat: () -> Unit,
     onSelectConversation: (String) -> Unit,
     onDeleteConversation: (String) -> Unit,
+    onRenameConversation: (String, String) -> Unit,
     onOpenMemories: () -> Unit,
+    syncStatus: VerseAiScreenModel.SyncStatus = VerseAiScreenModel.SyncStatus.IDLE,
 ) {
+    var pendingDelete by remember { mutableStateOf<VerseAiConversation?>(null) }
+    var renaming by remember { mutableStateOf<VerseAiConversation?>(null) }
+    var renameText by remember { mutableStateOf("") }
     ModalDrawerSheet(
         modifier = Modifier.width(300.dp),
     ) {
@@ -653,8 +672,22 @@ internal fun VerseAiDrawerContent(
                             modifier = Modifier.weight(1f),
                         )
                         IconButton(
-                            onClick = { onDeleteConversation(conv.id) },
-                            modifier = Modifier.size(32.dp),
+                            onClick = {
+                                renaming = conv
+                                renameText = conv.title
+                            },
+                            modifier = Modifier.size(40.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Edit,
+                                contentDescription = stringResource(MR.strings.action_edit),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                        IconButton(
+                            onClick = { pendingDelete = conv },
+                            modifier = Modifier.size(40.dp),
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Delete,
@@ -696,6 +729,82 @@ internal fun VerseAiDrawerContent(
                 )
             }
         }
+        val syncText = when (syncStatus) {
+            VerseAiScreenModel.SyncStatus.SYNCING -> stringResource(MR.strings.verse_syncing)
+            VerseAiScreenModel.SyncStatus.SYNCED -> stringResource(MR.strings.verse_synced)
+            VerseAiScreenModel.SyncStatus.FAILED -> stringResource(MR.strings.verse_sync_failed)
+            VerseAiScreenModel.SyncStatus.IDLE -> null
+        }
+        if (syncText != null) {
+            Text(
+                text = syncText,
+                style = MaterialTheme.typography.labelSmall,
+                color = if (syncStatus == VerseAiScreenModel.SyncStatus.FAILED) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                modifier = Modifier.padding(horizontal = VerseSpacing.md, vertical = VerseSpacing.sm),
+            )
+        }
+    }
+
+    pendingDelete?.let { conv ->
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text(conv.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+            text = { Text(stringResource(MR.strings.verse_delete)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onDeleteConversation(conv.id)
+                        pendingDelete = null
+                    },
+                ) {
+                    Text(
+                        stringResource(MR.strings.verse_delete),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDelete = null }) {
+                    Text(stringResource(MR.strings.action_cancel))
+                }
+            },
+        )
+    }
+
+    renaming?.let { conv ->
+        AlertDialog(
+            onDismissRequest = { renaming = null },
+            title = { Text(stringResource(MR.strings.action_edit)) },
+            text = {
+                OutlinedTextField(
+                    value = renameText,
+                    onValueChange = { renameText = it.take(80) },
+                    singleLine = true,
+                    shape = RoundedCornerShape(VerseRadius.card),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onRenameConversation(conv.id, renameText)
+                        renaming = null
+                    },
+                    enabled = renameText.isNotBlank(),
+                ) {
+                    Text(stringResource(MR.strings.verse_save))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { renaming = null }) {
+                    Text(stringResource(MR.strings.action_cancel))
+                }
+            },
+        )
     }
 }
 

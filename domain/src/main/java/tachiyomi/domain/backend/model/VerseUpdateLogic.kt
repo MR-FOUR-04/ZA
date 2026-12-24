@@ -27,7 +27,11 @@ object VerseUpdateLogic {
 
     /** True when a fresh config fetch is due (never checked, or interval elapsed). */
     fun shouldCheck(nowMs: Long, lastCheckMs: Long): Boolean {
-        return lastCheckMs <= 0 || nowMs - lastCheckMs >= CHECK_INTERVAL_MS
+        if (lastCheckMs <= 0) return true
+        val elapsed = nowMs - lastCheckMs
+        // A last-check stamp far in the future (clock moved backwards)
+        // must not suppress checks until real time catches up.
+        return elapsed >= CHECK_INTERVAL_MS || elapsed <= -CHECK_INTERVAL_MS
     }
 
     /**
@@ -41,13 +45,20 @@ object VerseUpdateLogic {
         config: VerseRemoteConfig?,
         nowMs: Long,
         snoozedUntilMs: Long,
+        snoozedVersionCode: Int = 0,
     ): Decision {
         if (config == null) return Decision.NONE
         if (config.minSupportedVersionCode > 0 && currentVersionCode < config.minSupportedVersionCode) {
             return Decision.BLOCKED
         }
         if (config.latestVersionCode > 0 && currentVersionCode < config.latestVersionCode) {
-            return if (nowMs < snoozedUntilMs) Decision.NONE else Decision.SOFT_PROMPT
+            // The snooze is bound to the version the user deferred:
+            // a newer release published during the snooze window
+            // prompts again instead of staying hidden for three days.
+            // A legacy snooze without a version (0) never suppresses.
+            val snoozed = nowMs < snoozedUntilMs &&
+                snoozedVersionCode >= config.latestVersionCode
+            return if (snoozed) Decision.NONE else Decision.SOFT_PROMPT
         }
         return Decision.NONE
     }

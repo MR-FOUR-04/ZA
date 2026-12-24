@@ -54,6 +54,7 @@ class VerseAiScreenModel(
     private val stateMutex = Mutex()
     private val syncMutex = Mutex()
     private var pushJob: Job? = null
+    private var sendJob: Job? = null
 
     init {
         screenModelScope.launchIO {
@@ -94,8 +95,13 @@ class VerseAiScreenModel(
      */
     private suspend fun syncWithAccount() {
         syncMutex.withLock {
+            mutableState.update { it.copy(syncStatus = SyncStatus.SYNCING) }
             val current = state.value
-            val merged = chatSync.sync(current.conversations, current.memories) ?: return
+            val merged = chatSync.sync(current.conversations, current.memories)
+            if (merged == null) {
+                mutableState.update { it.copy(syncStatus = SyncStatus.FAILED) }
+                return
+            }
             stateMutex.withLock {
                 mutableState.update { cur ->
                     // Keep anything created while the sync was in flight.
@@ -115,6 +121,7 @@ class VerseAiScreenModel(
                         activeConversationId = cur.activeConversationId
                             ?.takeIf { id -> conversations.any { it.id == id } }
                             ?: conversations.firstOrNull()?.id,
+                        syncStatus = SyncStatus.SYNCED,
                     )
                 }
             }
@@ -128,13 +135,24 @@ class VerseAiScreenModel(
         pushJob = screenModelScope.launchIO {
             delay(PUSH_DEBOUNCE_MS)
             val current = state.value
-            chatSync.push(current.conversations, current.memories)
+            val ok = chatSync.push(current.conversations, current.memories)
+            mutableState.update {
+                it.copy(syncStatus = if (ok) SyncStatus.SYNCED else SyncStatus.FAILED)
+            }
         }
     }
 
     fun updateDraft(text: String) {
-        mutableState.update { it.copy(draft = text) }
+        val capped = text.take(MAX_DRAFT_CHARS)
+        mutableState.update { cur ->
+            cur.copy(
+                draft = capped,
+                drafts = cur.drafts + (draftKey(cur.activeConversationId) to capped),
+            )
+        }
     }
+
+    private fun draftKey(conversationId: String?): String = conversationId ?: NEW_CHAT_DRAFT_KEY
 
     fun updateHistoryQuery(query: String) {
         mutableState.update { it.copy(historyQuery = query) }
@@ -145,6 +163,7 @@ class VerseAiScreenModel(
             it.copy(
                 activeConversationId = null,
                 attachedImages = emptyList(),
+                draft = it.drafts[NEW_CHAT_DRAFT_KEY].orEmpty(),
             )
         }
     }
@@ -154,11 +173,39 @@ class VerseAiScreenModel(
             it.copy(
                 activeConversationId = id,
                 attachedImages = emptyList(),
+                draft = it.drafts[id].orEmpty(),
             )
         }
     }
 
+    fun renameConversation(id: String, title: String) {
+        val clean = title.replace(Regex("\\s+"), " ").trim().take(80)
+        if (clean.isEmpty()) return
+        screenModelScope.launchIO {
+            stateMutex.withLock {
+                var toSave: List<VerseAiConversation> = emptyList()
+                mutableState.update { cur ->
+                    // Bump updatedAtMs so the rename wins sync merges.
+                    val updated = cur.conversations.map { conv ->
+                        if (conv.id == id) {
+                            conv.copy(title = clean, updatedAtMs = System.currentTimeMillis())
+                        } else {
+                            conv
+                        }
+                    }.sortedByDescending { it.updatedAtMs }
+                    toSave = updated
+                    cur.copy(conversations = updated)
+                }
+                store.saveConversations(toSave)
+            }
+            schedulePush()
+        }
+    }
+
     fun deleteConversation(id: String) {
+        if (state.value.sendingConversationId == id) {
+            sendJob?.cancel()
+        }
         screenModelScope.launchIO {
             stateMutex.withLock {
                 var updatedToSave: List<VerseAiConversation> = emptyList()
@@ -167,6 +214,12 @@ class VerseAiScreenModel(
                     updatedToSave = updated
                     current.copy(
                         conversations = updated,
+                        drafts = current.drafts - id,
+                        draft = if (current.activeConversationId == id) {
+                            current.drafts[updated.firstOrNull()?.id ?: NEW_CHAT_DRAFT_KEY].orEmpty()
+                        } else {
+                            current.draft
+                        },
                         activeConversationId = if (current.activeConversationId == id) {
                             updated.firstOrNull()?.id
                         } else {
@@ -211,13 +264,14 @@ class VerseAiScreenModel(
         val appContext = context.applicationContext
         screenModelScope.launchIO {
             var sawVideo = false
+            var sawUnsupported = false
             val validUris = mutableListOf<String>()
             for (uri in uris) {
                 val mime = appContext.contentResolver.getType(uri).orEmpty().lowercase(Locale.ROOT)
-                if (mime.startsWith("video/")) {
-                    sawVideo = true
-                } else {
-                    validUris.add(uri.toString())
+                when {
+                    mime.startsWith("video/") -> sawVideo = true
+                    mime.isNotEmpty() && !mime.startsWith("image/") -> sawUnsupported = true
+                    else -> validUris.add(uri.toString())
                 }
             }
             if (validUris.isNotEmpty()) {
@@ -234,6 +288,58 @@ class VerseAiScreenModel(
             }
             if (sawVideo) {
                 _events.send(Event.VideoNotSupported)
+            } else if (sawUnsupported) {
+                _events.send(Event.ImagesFailed)
+            }
+        }
+    }
+
+    /**
+     * Re-sends the last user message after a failed reply. The failed
+     * error bubble and the original user bubble are removed first so the
+     * retry does not duplicate the question in history.
+     */
+    fun retryLast(context: Context) {
+        val current = state.value
+        if (current.isSending) return
+        val conv = current.activeConversation ?: return
+        val last = conv.messages.lastOrNull() ?: return
+        if (!last.isError || last.errorKind == ERROR_DAILY_LIMIT) return
+        val lastUser = conv.messages.dropLast(1).lastOrNull { it.role == "user" } ?: return
+        val savedDraft = current.draft
+        val appContext = context.applicationContext
+        screenModelScope.launchIO {
+            stateMutex.withLock {
+                var toSave: List<VerseAiConversation> = emptyList()
+                mutableState.update { cur ->
+                    val updated = cur.conversations.map { c ->
+                        if (c.id == conv.id) {
+                            c.copy(
+                                messages = c.messages.filterNot {
+                                    it.id == last.id || it.id == lastUser.id
+                                },
+                            )
+                        } else {
+                            c
+                        }
+                    }
+                    toSave = updated
+                    cur.copy(
+                        conversations = updated,
+                        draft = lastUser.content,
+                        attachedImages = lastUser.imageUris.map { AttachedImage(it) },
+                    )
+                }
+                store.saveConversations(toSave)
+            }
+            sendMessage(appContext)
+            if (savedDraft.isNotEmpty()) {
+                mutableState.update { cur ->
+                    cur.copy(
+                        draft = savedDraft,
+                        drafts = cur.drafts + (draftKey(cur.activeConversationId) to savedDraft),
+                    )
+                }
             }
         }
     }
@@ -279,13 +385,15 @@ class VerseAiScreenModel(
         mutableState.update {
             it.copy(
                 draft = "",
+                drafts = it.drafts - draftKey(it.activeConversationId),
                 attachedImages = emptyList(),
                 isSending = true,
+                sendingConversationId = convId,
                 thinkingSteps = initialSteps,
             )
         }
 
-        screenModelScope.launchIO {
+        sendJob = screenModelScope.launchIO {
             try {
                 // Persist the user message FIRST, before image encoding or
                 // any network work, so process death mid-reply can never
@@ -297,7 +405,8 @@ class VerseAiScreenModel(
                     mutableState.update { cur ->
                         val existing = cur.conversations.firstOrNull { it.id == convId }
                         val convTitle = existing?.title?.takeIf { it.isNotBlank() }
-                            ?: prompt.take(48).ifBlank { "Verse AI" }
+                            ?: prompt.replace(Regex("\\s+"), " ").trim().take(48)
+                                .ifBlank { "Verse AI" }
                         val next = VerseAiConversation(
                             id = convId,
                             title = convTitle,
@@ -321,15 +430,20 @@ class VerseAiScreenModel(
                 // Encode attached images on-device (rejecting videos if any slipped through)
                 val encodedImages = mutableListOf<String>()
                 var sawVideo = false
+                var sawImageFailure = false
                 for (att in imagesToSend.take(VerseAiParser.MAX_IMAGES_PER_MESSAGE)) {
                     when (val res = VerseAiImageEncoder.encode(appContext, Uri.parse(att.uriString))) {
                         is VerseAiImageEncoder.Result.Encoded -> encodedImages.add(res.dataUrl)
                         VerseAiImageEncoder.Result.VideoNotSupported -> sawVideo = true
-                        VerseAiImageEncoder.Result.Failed -> Unit
+                        VerseAiImageEncoder.Result.Failed -> sawImageFailure = true
                     }
                 }
                 if (sawVideo) {
                     _events.send(Event.VideoNotSupported)
+                } else if (sawImageFailure && (prompt.isNotEmpty() || encodedImages.isNotEmpty())) {
+                    // Some attached images could not be read; the text
+                    // still goes through, but never silently.
+                    _events.send(Event.ImagesFailed)
                 }
                 if (prompt.isEmpty() && encodedImages.isEmpty()) {
                     appendAssistantMessage(
@@ -387,7 +501,7 @@ class VerseAiScreenModel(
                     )
                 }
 
-                val memoriesText = state.value.memories.map { it.text }
+                val memoriesText = state.value.memories.take(50).map { it.text.take(300) }
                 val userLocale = Locale.getDefault().language.ifBlank { "en" }
                 val apiRequest = VerseAiChatRequest(
                     messages = historyForApi,
@@ -404,6 +518,20 @@ class VerseAiScreenModel(
                 val assistantMsg = when (chatResult) {
                     is VerseAiChatResult.Success -> {
                         val resp = chatResult.response
+                        if (resp.reply.isBlank() && resp.recommendedIds.isEmpty()) {
+                            appendAssistantMessage(
+                                convId,
+                                VerseAiMessage(
+                                    id = UUID.randomUUID().toString(),
+                                    role = "assistant",
+                                    content = "",
+                                    timestampMs = System.currentTimeMillis(),
+                                    isError = true,
+                                    errorKind = ERROR_UNAVAILABLE,
+                                ),
+                            )
+                            return@launchIO
+                        }
                         val candidateById = candidates.associateBy { it.id }
                         val cards = resp.recommendedIds.mapNotNull { id ->
                             candidateById[id]?.let { c ->
@@ -476,6 +604,7 @@ class VerseAiScreenModel(
                 mutableState.update {
                     it.copy(
                         isSending = false,
+                        sendingConversationId = null,
                         thinkingSteps = emptyList(),
                     )
                 }
@@ -568,7 +697,10 @@ class VerseAiScreenModel(
         val draft: String = "",
         val historyQuery: String = "",
         val attachedImages: List<AttachedImage> = emptyList(),
+        val drafts: Map<String, String> = emptyMap(),
         val isSending: Boolean = false,
+        val sendingConversationId: String? = null,
+        val syncStatus: SyncStatus = SyncStatus.IDLE,
         val thinkingSteps: List<VerseAiThinkingStep> = emptyList(),
         val isLoaded: Boolean = false,
     ) {
@@ -586,8 +718,11 @@ class VerseAiScreenModel(
             }
     }
 
+    enum class SyncStatus { IDLE, SYNCING, SYNCED, FAILED }
+
     sealed interface Event {
         data object VideoNotSupported : Event
+        data object ImagesFailed : Event
     }
 
     companion object {
@@ -595,5 +730,7 @@ class VerseAiScreenModel(
         const val ERROR_UNAVAILABLE = "unavailable"
         private const val TOTAL_REPLY_TIMEOUT_MS = 52_000L
         private const val PUSH_DEBOUNCE_MS = 1_200L
+        private const val MAX_DRAFT_CHARS = 4_000
+        private const val NEW_CHAT_DRAFT_KEY = "__new_chat__"
     }
 }

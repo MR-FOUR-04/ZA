@@ -93,6 +93,7 @@ import `is`.xyz.mpv.MPVLib
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
@@ -163,6 +164,12 @@ class PlayerActivity : BaseActivity(), PlayerHost {
 
     @Volatile
     private var loadedEpisodeGeneration: Int = Int.MIN_VALUE
+
+    // Incremented on every MPV file-loaded; the load watchdog
+    // compares its capture so a server switch (same episode
+    // generation) is still distinguishable from a dead load.
+    @Volatile
+    private var fileLoadedCount: Int = 0
     private var pipRect: Rect? = null
     val isPipSupportedAndEnabled by lazy {
         packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE) &&
@@ -1437,6 +1444,29 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         val isMidPlaybackStreamSwitch = generation != -1 && loadedEpisodeGeneration == generation
         pendingVideoGeneration = generation
 
+        // Load watchdog: a server that never delivers a file
+        // (dead host, hard 403, hung connection) otherwise
+        // leaves a black screen with a spinner forever — mpv
+        // gives no error callback here. 40s without file-loaded
+        // for THIS load hands over to the view model's
+        // retry-then-next-server recovery, position preserved.
+        val watchdogCount = fileLoadedCount
+        val watchdogExempt = video.videoUrl.startsWith("magnet") ||
+            video.videoUrl.endsWith("torrent") ||
+            video.videoUrl.startsWith("content://") ||
+            video.videoUrl.startsWith("file://")
+        if (!watchdogExempt) {
+            lifecycleScope.launch {
+                delay(40_000)
+                if (!player.isExiting &&
+                    fileLoadedCount == watchdogCount &&
+                    pendingVideoGeneration == generation
+                ) {
+                    viewModel.onPlaybackStreamFailed()
+                }
+            }
+        }
+
         if (isMidPlaybackStreamSwitch) {
             val exactStartSec = player.timePos?.toFloat()
                 ?: viewModel.currentEpisode.value?.let { it.last_second_seen / 1000F }
@@ -1735,6 +1765,7 @@ class PlayerActivity : BaseActivity(), PlayerHost {
     // at void is.xyz.mpv.MPVLib.event(int) (MPVLib.java:86)
     private fun fileLoaded() {
         if (player.isExiting) return
+        fileLoadedCount++
         val generation = pendingVideoGeneration
         if (generation != Int.MIN_VALUE && generation != -1) {
             loadedEpisodeGeneration = generation
@@ -1866,7 +1897,19 @@ class PlayerActivity : BaseActivity(), PlayerHost {
     }
 
     private fun endFile(eofReached: Boolean) {
-        if (eofReached && playerPreferences.autoplayEnabled().get()) {
+        if (!eofReached) return
+        val durationSec = viewModel.duration.value
+        val posSec = viewModel.pos.value
+        // EOF well before the real end means the stream died
+        // (expired link, server cut): recover on this episode
+        // instead of autoplay-skipping to the next one or
+        // sitting on a black frame. Short clips keep the old
+        // behaviour; their duration is too small to judge.
+        if (durationSec > 60f && posSec < durationSec * 0.92f) {
+            viewModel.onPlaybackStreamFailed()
+            return
+        }
+        if (playerPreferences.autoplayEnabled().get()) {
             viewModel.changeEpisode(previous = false, autoPlay = true)
         }
     }

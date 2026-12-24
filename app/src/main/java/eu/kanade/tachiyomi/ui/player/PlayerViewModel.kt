@@ -1281,6 +1281,7 @@ class PlayerViewModel @JvmOverloads constructor(
         _hosterExpandedList.update { _ -> emptyList() }
         _selectedHosterVideoIndex.update { _ -> Pair(-1, -1) }
         selectionClaimOwner.set(0)
+        streamRetriedVideos.clear()
         thumbnailInfo.update { null }
         thumbnailTileCache.clear()
         thumbnailFetchJob?.cancel()
@@ -1427,6 +1428,10 @@ class PlayerViewModel @JvmOverloads constructor(
         }
 
     private var episodeToDownload: AnimeDownload? = null
+
+    private var lastProgressSavedSecond: Int = -5
+    private val completedEpisodeIds: MutableSet<Long> = ConcurrentHashMap.newKeySet()
+    private val downloadAheadEpisodeIds: MutableSet<Long> = ConcurrentHashMap.newKeySet()
 
     private fun filterEpisodeList(episodes: List<Episode>, selectedEpisodeId: Long): List<Episode> {
         val anime = currentAnime.value ?: return episodes
@@ -2139,8 +2144,13 @@ class PlayerViewModel @JvmOverloads constructor(
             .getOrNull(videoIndex)
             ?: return
 
+        // ERROR videos stay tappable: a dead link is often
+        // transient (expired token, server hiccup), and
+        // loadVideo re-resolves non-READY videos, so tapping
+        // again is the user's manual retry. It also resets
+        // the automatic stream-failure retry budget below.
         if (videoState == Video.State.ERROR) {
-            return
+            streamRetriedVideos.remove(Pair(hosterIndex, videoIndex))
         }
 
         viewModelScope.launchIO {
@@ -2163,6 +2173,69 @@ class PlayerViewModel @JvmOverloads constructor(
         }
     }
 
+    // Videos already given one automatic same-server retry after
+    // a stream failure this episode; cleared on episode change.
+    private val streamRetriedVideos: MutableSet<Pair<Int, Int>> =
+        ConcurrentHashMap.newKeySet()
+
+    /**
+     * The playing stream died (premature EOF / load watchdog):
+     * retry the same server once — expired tokens and hiccups
+     * are common — then mark it ERROR and fall back to the next
+     * best ready video, preserving position via the mid-playback
+     * switch path in the activity. With nothing left, say so in
+     * plain localized words and show controls instead of leaving
+     * a silent black screen. Each failure consumes one video,
+     * so the fallback chain always terminates.
+     */
+    fun onPlaybackStreamFailed() {
+        val generation = hosterGeneration.get()
+        val source = currentSource.value
+        val (hosterIndex, videoIndex) = selectedHosterVideoIndex.value
+        val ready = _hosterState.value.getOrNull(hosterIndex) as? HosterState.Ready
+        val video = ready?.videoList?.getOrNull(videoIndex)
+        if (ready == null || video == null) {
+            _isLoadingEpisode.update { _ -> false }
+            showControls()
+            showToast(localizedString(AYMR.strings.no_available_videos))
+            return
+        }
+        viewModelScope.launchIO {
+            if (streamRetriedVideos.add(Pair(hosterIndex, videoIndex))) {
+                // Force re-resolve: a READY entry would replay the
+                // same dead URL; ERROR makes loadVideo resolve a
+                // fresh link from the source first.
+                updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
+                    (current as? HosterState.Ready)
+                        ?.getChangedAt(videoIndex, video, Video.State.ERROR)
+                }
+                if (loadVideo(source, video, hosterIndex, videoIndex, generation)) {
+                    return@launchIO
+                }
+            }
+            if (!isCurrentGeneration(generation)) return@launchIO
+            updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
+                (current as? HosterState.Ready)
+                    ?.getChangedAt(videoIndex, video, Video.State.ERROR)
+            }
+            if (!isCurrentGeneration(generation)) return@launchIO
+            val states = hosterState.value
+            val (nextHoster, nextVideo) = HosterLoader.selectBestVideo(states)
+            val next = (states.getOrNull(nextHoster) as? HosterState.Ready)
+                ?.videoList?.getOrNull(nextVideo)
+            if (next != null &&
+                loadVideo(source, next, nextHoster, nextVideo, generation)
+            ) {
+                return@launchIO
+            }
+            if (!isCurrentGeneration(generation)) return@launchIO
+            _isLoadingEpisode.updateIfCurrent(generation) { _ -> false }
+            isLoading.update { _ -> false }
+            showControls()
+            showToast(localizedString(AYMR.strings.no_available_videos))
+        }
+    }
+
     fun onHosterClicked(index: Int) {
         when (hosterState.value.getOrNull(index)) {
             is HosterState.Ready -> {
@@ -2170,7 +2243,7 @@ class PlayerViewModel @JvmOverloads constructor(
                 _hosterExpandedList.updateAt(index, !expanded)
             }
 
-            is HosterState.Idle -> {
+            is HosterState.Idle, is HosterState.Error -> {
                 // Capture the hoster and source now: reading them by
                 // index inside the coroutine races an episode change
                 // that empties the lists, and the job is tracked so
@@ -2200,7 +2273,7 @@ class PlayerViewModel @JvmOverloads constructor(
                 job.invokeOnCompletion { lazyHosterJobs.remove(job) }
             }
 
-            is HosterState.Loading, is HosterState.Error, null -> {}
+            is HosterState.Loading, null -> {}
         }
     }
 
@@ -2466,16 +2539,31 @@ class PlayerViewModel @JvmOverloads constructor(
 
         val progress = playerPreferences.progressPreference().get()
         val shouldTrack = !incognitoMode || hasTrackers
-        if (seconds >= totalSeconds * progress && shouldTrack) {
+        // Once per episode: this runs every second past the
+        // threshold, and completion does tracker + duplicate
+        // DB work that must not repeat every tick.
+        if (seconds >= totalSeconds * progress && shouldTrack &&
+            completedEpisodeIds.add(currentEp.id ?: -1L)
+        ) {
             viewModelScope.launchNonCancellable {
                 updateEpisodeProgressOnComplete(currentEp)
             }
         }
 
-        saveWatchingProgress(currentEp)
+        // Persist at most every 5s of playback (in-memory
+        // position above updates every tick; pause/exit/episode
+        // change save immediately via their own paths). Two DB
+        // writes per second for a whole episode is pure battery
+        // and flash wear on low-end phones.
+        if (position - lastProgressSavedSecond >= 5 ||
+            position < lastProgressSavedSecond
+        ) {
+            lastProgressSavedSecond = position
+            saveWatchingProgress(currentEp)
+        }
 
         val inDownloadRange = seconds.toDouble() / totalSeconds > 0.35
-        if (inDownloadRange) {
+        if (inDownloadRange && downloadAheadEpisodeIds.add(currentEp.id ?: -1L)) {
             downloadNextEpisodes()
         }
     }

@@ -97,7 +97,7 @@ import eu.kanade.tachiyomi.data.player.service.HttpServerService
 import eu.kanade.tachiyomi.data.updater.AppUpdateChecker
 import eu.kanade.tachiyomi.data.updater.AppUpdateDownloadJob
 import eu.kanade.tachiyomi.data.updater.DownloadedAppUpdate
-import eu.kanade.tachiyomi.data.updater.RELEASE_URL
+import eu.kanade.tachiyomi.data.updater.OFFICIAL_UPDATE_URL
 import eu.kanade.tachiyomi.extension.anime.api.AnimeExtensionApi
 import eu.kanade.tachiyomi.extension.manga.api.MangaExtensionApi
 import eu.kanade.tachiyomi.security.AppSignatureGuard
@@ -619,11 +619,36 @@ class MainActivity : BaseActivity() {
         SideEffect { onSoftPromptVisibleChange(softPromptVisible) }
 
         if (state == null || remoteConfig == null) return
-        val downloadUrl = remoteConfig.downloadUrl.ifBlank { RELEASE_URL }
         val serverMessage = remoteConfig.updateMessage.takeIf { it.isNotBlank() }
+
+        // Both dialogs route to the two-tab update screen (in-app
+        // download / official website) instead of starting a bare
+        // download: the screen carries the install-permission and
+        // safety explanation, and a second tap can no longer restart
+        // an in-flight download (the old blocked dialog stayed up
+        // with a live button that re-enqueued REPLACE work per tap).
+        // With no published download URL the only honest path is the
+        // official site.
+        val openUpdateScreen = {
+            if (remoteConfig.downloadUrl.isBlank()) {
+                context.openInBrowser(OFFICIAL_UPDATE_URL)
+            } else {
+                navigator.push(
+                    NewUpdateScreen(
+                        versionName = remoteConfig.latestVersionCode.toString(),
+                        changelogInfo = serverMessage.orEmpty(),
+                        releaseLink = OFFICIAL_UPDATE_URL,
+                        downloadLink = remoteConfig.downloadUrl,
+                    ),
+                )
+            }
+        }
 
         when (state.decision) {
             VerseUpdateLogic.Decision.BLOCKED -> {
+                // Yield while the update screen is on top; backing out
+                // of it reveals the gate again.
+                if (navigator.lastItem is NewUpdateScreen) return
                 AlertDialog(
                     onDismissRequest = {},
                     properties = DialogProperties(
@@ -645,11 +670,7 @@ class MainActivity : BaseActivity() {
                     confirmButton = {
                         TextButton(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                            onClick = {
-                                if (!AppUpdateDownloadJob.start(context, downloadUrl)) {
-                                    context.openInBrowser(downloadUrl)
-                                }
-                            },
+                            onClick = openUpdateScreen,
                         ) {
                             Text(text = stringResource(MR.strings.verse_update_now))
                         }
@@ -663,7 +684,7 @@ class MainActivity : BaseActivity() {
                     // the prompt, so it stays gone across rotation and
                     // relaunch instead of only after a "Later" tap.
                     val dismissSoftPrompt = {
-                        Injekt.get<VerseUpdateChecker>().snoozeSoftPrompt()
+                        Injekt.get<VerseUpdateChecker>().snoozeSoftPrompt(remoteConfig.latestVersionCode)
                         softDismissed = true
                     }
                     AlertDialog(
@@ -692,11 +713,8 @@ class MainActivity : BaseActivity() {
                             TextButton(
                                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                                 onClick = {
-                                    if (AppUpdateDownloadJob.start(context, downloadUrl)) {
-                                        softDismissed = true
-                                    } else {
-                                        context.openInBrowser(downloadUrl)
-                                    }
+                                    softDismissed = true
+                                    openUpdateScreen()
                                 },
                             ) {
                                 Text(text = stringResource(MR.strings.verse_update_now))

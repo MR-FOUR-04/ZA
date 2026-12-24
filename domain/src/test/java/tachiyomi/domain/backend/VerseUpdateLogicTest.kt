@@ -36,8 +36,9 @@ class VerseUpdateLogicTest {
     @Test
     fun `snooze suppresses the soft prompt until it expires`() {
         val snoozedUntil = VerseUpdateLogic.snoozeUntil(now)
-        VerseUpdateLogic.decide(1009, config(latest = 1010), now + 1, snoozedUntil) shouldBe Decision.NONE
-        VerseUpdateLogic.decide(1009, config(latest = 1010), snoozedUntil, snoozedUntil) shouldBe Decision.SOFT_PROMPT
+        VerseUpdateLogic.decide(1009, config(latest = 1010), now + 1, snoozedUntil, 1010) shouldBe Decision.NONE
+        VerseUpdateLogic.decide(1009, config(latest = 1010), snoozedUntil, snoozedUntil, 1010) shouldBe
+            Decision.SOFT_PROMPT
     }
 
     @Test
@@ -59,6 +60,23 @@ class VerseUpdateLogicTest {
         VerseUpdateLogic.shouldCheck(now, now) shouldBe false
         VerseUpdateLogic.shouldCheck(now, now - VerseUpdateLogic.CHECK_INTERVAL_MS + 1) shouldBe false
         VerseUpdateLogic.shouldCheck(now, now - VerseUpdateLogic.CHECK_INTERVAL_MS) shouldBe true
+    }
+
+    @Test
+    fun `snooze does not hide a newer release than the deferred one`() {
+        val snoozedUntil = VerseUpdateLogic.snoozeUntil(now)
+        // Deferred 1010; 1011 published during the window prompts again.
+        VerseUpdateLogic.decide(1009, config(latest = 1011), now + 1, snoozedUntil, 1010) shouldBe
+            Decision.SOFT_PROMPT
+        // Legacy snooze with no version bound never suppresses.
+        VerseUpdateLogic.decide(1009, config(latest = 1010), now + 1, snoozedUntil, 0) shouldBe
+            Decision.SOFT_PROMPT
+    }
+
+    @Test
+    fun `future last-check stamp does not suppress checks`() {
+        VerseUpdateLogic.shouldCheck(now, now + VerseUpdateLogic.CHECK_INTERVAL_MS) shouldBe true
+        VerseUpdateLogic.shouldCheck(now, now + 60_000) shouldBe false
     }
 
     @Test

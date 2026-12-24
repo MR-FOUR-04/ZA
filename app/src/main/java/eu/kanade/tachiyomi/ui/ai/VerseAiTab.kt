@@ -97,6 +97,7 @@ import tachiyomi.domain.ai.VerseAiMessage
 import tachiyomi.domain.ai.VerseAiParser
 import tachiyomi.domain.ai.VerseAiSegment
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_retry
 import tachiyomi.i18n.verse_ai_attach_image
 import tachiyomi.i18n.verse_ai_drawer_new_chat
 import tachiyomi.i18n.verse_ai_empty_subtitle
@@ -109,6 +110,7 @@ import tachiyomi.i18n.verse_ai_send
 import tachiyomi.i18n.verse_ai_sign_in_body
 import tachiyomi.i18n.verse_ai_title
 import tachiyomi.i18n.verse_ai_video_not_supported
+import tachiyomi.i18n.verse_delete
 import tachiyomi.i18n.verse_generic_error
 import tachiyomi.i18n.verse_nav_ai
 import tachiyomi.i18n.verse_profile_sign_in_unavailable
@@ -289,11 +291,16 @@ private fun VerseAiChatContent(
     var showMemoriesDialog by remember { mutableStateOf(false) }
 
     val videoNotSupportedText = stringResource(MR.strings.verse_ai_video_not_supported)
+    val imagesFailedText = stringResource(MR.strings.verse_generic_error)
     LaunchedEffect(screenModel) {
         screenModel.events.collect { event ->
             when (event) {
                 VerseAiScreenModel.Event.VideoNotSupported -> {
                     snackbarHostState.showSnackbar(videoNotSupportedText)
+                }
+
+                VerseAiScreenModel.Event.ImagesFailed -> {
+                    snackbarHostState.showSnackbar(imagesFailedText)
                 }
             }
         }
@@ -310,10 +317,20 @@ private fun VerseAiChatContent(
     }
 
     val messages = state.activeConversation?.messages.orEmpty()
-    LaunchedEffect(messages.size, state.isSending) {
-        val total = messages.size + if (state.isSending) 1 else 0
+    val sendingHere = state.isSending &&
+        state.sendingConversationId == state.activeConversationId
+    val filteredConversations = remember(state.conversations, state.historyQuery) {
+        state.filteredConversations
+    }
+    LaunchedEffect(messages.size, sendingHere, state.activeConversationId) {
+        val total = messages.size + if (sendingHere) 1 else 0
         if (total > 0) {
-            listState.animateScrollToItem(total - 1)
+            // Only follow new messages when already near the bottom, so
+            // reading older history is never yanked away.
+            val lastVisible = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1
+            if (lastVisible >= total - 4 || sendingHere) {
+                listState.animateScrollToItem(total - 1)
+            }
         }
     }
 
@@ -343,7 +360,7 @@ private fun VerseAiChatContent(
         drawerState = drawerState,
         drawerContent = {
             VerseAiDrawerContent(
-                conversations = state.filteredConversations,
+                conversations = filteredConversations,
                 activeConversationId = state.activeConversationId,
                 historyQuery = state.historyQuery,
                 memoriesCount = state.memories.size,
@@ -357,6 +374,8 @@ private fun VerseAiChatContent(
                     scope.launch { drawerState.close() }
                 },
                 onDeleteConversation = screenModel::deleteConversation,
+                onRenameConversation = screenModel::renameConversation,
+                syncStatus = state.syncStatus,
                 onOpenMemories = {
                     scope.launch { drawerState.close() }
                     showMemoriesDialog = true
@@ -389,7 +408,7 @@ private fun VerseAiChatContent(
                     .padding(paddingValues)
                     .imePadding(),
             ) {
-                if (messages.isEmpty() && !state.isSending) {
+                if (messages.isEmpty() && !sendingHere) {
                     Column(
                         modifier = Modifier
                             .weight(1f)
@@ -441,9 +460,12 @@ private fun VerseAiChatContent(
                                 onSearchInSources = {
                                     scope.launch { HomeScreen.openTab(HomeScreen.Tab.Browse()) }
                                 },
+                                onRetry = { screenModel.retryLast(context) },
+                                canRetry = !state.isSending &&
+                                    msg.id == messages.lastOrNull()?.id,
                             )
                         }
-                        if (state.isSending && state.thinkingSteps.isNotEmpty()) {
+                        if (sendingHere && state.thinkingSteps.isNotEmpty()) {
                             item(key = "thinking_indicator") {
                                 VerseAiThinkingIndicator(steps = state.thinkingSteps)
                             }
@@ -480,7 +502,7 @@ private fun VerseAiChatContent(
                                             onClick = { screenModel.removeAttachedImage(index) },
                                             modifier = Modifier
                                                 .align(Alignment.TopEnd)
-                                                .size(22.dp)
+                                                .size(28.dp)
                                                 .background(
                                                     MaterialTheme.colorScheme.scrim.copy(alpha = 0.7f),
                                                     CircleShape,
@@ -488,9 +510,11 @@ private fun VerseAiChatContent(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Outlined.Close,
-                                                contentDescription = null,
+                                                contentDescription = stringResource(
+                                                    MR.strings.verse_delete,
+                                                ),
                                                 tint = Color.White,
-                                                modifier = Modifier.size(14.dp),
+                                                modifier = Modifier.size(16.dp),
                                             )
                                         }
                                     }
@@ -582,6 +606,8 @@ private fun VerseAiMessageItem(
     onCardClick: (VerseAiCardRef) -> Unit,
     onSearchPickClick: (String) -> Unit,
     onSearchInSources: () -> Unit,
+    onRetry: () -> Unit,
+    canRetry: Boolean,
 ) {
     if (message.role == "user") {
         Box(
@@ -647,6 +673,13 @@ private fun VerseAiMessageItem(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
+                if (canRetry && message.errorKind != VerseAiScreenModel.ERROR_DAILY_LIMIT) {
+                    VersePrimaryButton(
+                        text = stringResource(MR.strings.action_retry),
+                        onClick = onRetry,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 VerseSecondaryButton(
                     text = stringResource(MR.strings.verse_ai_search_in_sources),
                     icon = Icons.Outlined.Explore,

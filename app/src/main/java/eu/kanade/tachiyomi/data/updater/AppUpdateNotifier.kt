@@ -58,7 +58,9 @@ internal class AppUpdateNotifier(private val context: Context) {
             release.version,
         )
 
-        val releaseIntent = Intent(Intent.ACTION_VIEW, release.releaseLink.toUri()).run {
+        // Official site only, never a raw release URL (owner rule:
+        // no external-website leads except asgardverse.com).
+        val releaseIntent = Intent(Intent.ACTION_VIEW, OFFICIAL_UPDATE_URL.toUri()).run {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             PendingIntent.getActivity(
                 context,
