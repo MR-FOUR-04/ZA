@@ -1697,4 +1697,16 @@
     <string name="verse_work_items_load_failed_episodes">Bu kaynaktan bölümler yüklenemedi. Bağlantınızı kontrol edip Yeniden dene'ye dokunun veya bu başlığı başka bir kaynakta bulun.</string>
     <string name="verse_work_items_empty_chapters">Bu kaynak bu başlık için bölüm döndürmedi. Yeniden dene'ye dokunun veya başka bir kaynakta bulun.</string>
     <string name="verse_work_items_empty_episodes">Bu kaynak bu başlık için bölüm döndürmedi. Yeniden dene'ye dokunun veya başka bir kaynakta bulun.</string>
+    <string name="verse_a11y_clear_search">Aramayı temizle</string>
+    <string name="verse_a11y_show_password">Şifreyi göster</string>
+    <string name="verse_a11y_hide_password">Şifreyi gizle</string>
+    <string name="verse_a11y_set_primary">Birincil yap</string>
+    <string name="verse_a11y_remove_primary">Birincil olmaktan çıkar</string>
+    <string name="verse_crash_logs_failed">Günlükler alınamadı</string>
+    <string name="verse_ext_failed_broken">Yüklenemedi — kaldırın veya yeniden yükleyin</string>
+    <string name="verse_ext_failed_unsigned">İmzasız — yüklenemez</string>
+    <string name="verse_ext_failed_unsupported_lib">Bu uygulama sürümüyle uyumlu değil</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

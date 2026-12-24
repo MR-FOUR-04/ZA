@@ -1676,4 +1676,16 @@
     <string name="verse_work_items_load_failed_episodes">โหลดตอนจากแหล่งนี้ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วแตะ ลองอีกครั้ง หรือค้นหาเรื่องนี้ในแหล่งอื่น</string>
     <string name="verse_work_items_empty_chapters">แหล่งนี้ไม่ส่งตอนสำหรับเรื่องนี้ แตะ ลองอีกครั้ง หรือค้นหาในแหล่งอื่น</string>
     <string name="verse_work_items_empty_episodes">แหล่งนี้ไม่ส่งตอนสำหรับเรื่องนี้ แตะ ลองอีกครั้ง หรือค้นหาในแหล่งอื่น</string>
+    <string name="verse_a11y_clear_search">ล้างการค้นหา</string>
+    <string name="verse_a11y_show_password">แสดงรหัสผ่าน</string>
+    <string name="verse_a11y_hide_password">ซ่อนรหัสผ่าน</string>
+    <string name="verse_a11y_set_primary">ตั้งเป็นหลัก</string>
+    <string name="verse_a11y_remove_primary">เลิกเป็นหลัก</string>
+    <string name="verse_crash_logs_failed">ไม่สามารถรับบันทึกได้</string>
+    <string name="verse_ext_failed_broken">โหลดไม่สำเร็จ — ลบหรือติดตั้งใหม่</string>
+    <string name="verse_ext_failed_unsigned">ไม่มีลายเซ็น — โหลดไม่ได้</string>
+    <string name="verse_ext_failed_unsupported_lib">ไม่เข้ากันกับแอปเวอร์ชันนี้</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

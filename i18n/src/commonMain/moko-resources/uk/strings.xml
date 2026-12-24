@@ -1662,4 +1662,16 @@
     <string name="verse_work_items_load_failed_episodes">Не вдалося завантажити серії з цього джерела. Перевірте з'єднання та натисніть «Повторити», або знайдіть цю назву в іншому джерелі.</string>
     <string name="verse_work_items_empty_chapters">Це джерело не повернуло розділів для цієї назви. Натисніть «Повторити» або знайдіть її в іншому джерелі.</string>
     <string name="verse_work_items_empty_episodes">Це джерело не повернуло серій для цієї назви. Натисніть «Повторити» або знайдіть її в іншому джерелі.</string>
+    <string name="verse_a11y_clear_search">Очистити пошук</string>
+    <string name="verse_a11y_show_password">Показати пароль</string>
+    <string name="verse_a11y_hide_password">Сховати пароль</string>
+    <string name="verse_a11y_set_primary">Зробити основним</string>
+    <string name="verse_a11y_remove_primary">Прибрати з основних</string>
+    <string name="verse_crash_logs_failed">Не вдалося отримати журнали</string>
+    <string name="verse_ext_failed_broken">Не вдалося завантажити — видаліть або перевстановіть</string>
+    <string name="verse_ext_failed_unsigned">Без підпису — завантаження неможливе</string>
+    <string name="verse_ext_failed_unsupported_lib">Несумісно з цією версією застосунку</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

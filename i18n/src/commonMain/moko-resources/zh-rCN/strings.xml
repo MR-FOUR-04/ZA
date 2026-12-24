@@ -1693,4 +1693,16 @@
     <string name="verse_work_items_load_failed_episodes">无法从此来源加载剧集。检查连接并点按“重试”，或在其他来源中查找此作品。</string>
     <string name="verse_work_items_empty_chapters">此来源未返回此作品的章节。点按“重试”，或在其他来源中查找。</string>
     <string name="verse_work_items_empty_episodes">此来源未返回此作品的剧集。点按“重试”，或在其他来源中查找。</string>
+    <string name="verse_a11y_clear_search">清除搜索</string>
+    <string name="verse_a11y_show_password">显示密码</string>
+    <string name="verse_a11y_hide_password">隐藏密码</string>
+    <string name="verse_a11y_set_primary">设为主要</string>
+    <string name="verse_a11y_remove_primary">取消主要</string>
+    <string name="verse_crash_logs_failed">获取日志失败</string>
+    <string name="verse_ext_failed_broken">加载失败 — 请删除或重新安装</string>
+    <string name="verse_ext_failed_unsigned">未签名 — 无法加载</string>
+    <string name="verse_ext_failed_unsupported_lib">与此应用版本不兼容</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

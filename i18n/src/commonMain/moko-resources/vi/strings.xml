@@ -1681,4 +1681,16 @@
     <string name="verse_work_items_load_failed_episodes">Không tải được tập từ nguồn này. Kiểm tra kết nối và nhấn Thử lại, hoặc tìm tựa này ở nguồn khác.</string>
     <string name="verse_work_items_empty_chapters">Nguồn này không trả về chương nào cho tựa này. Nhấn Thử lại, hoặc tìm ở nguồn khác.</string>
     <string name="verse_work_items_empty_episodes">Nguồn này không trả về tập nào cho tựa này. Nhấn Thử lại, hoặc tìm ở nguồn khác.</string>
+    <string name="verse_a11y_clear_search">Xóa tìm kiếm</string>
+    <string name="verse_a11y_show_password">Hiện mật khẩu</string>
+    <string name="verse_a11y_hide_password">Ẩn mật khẩu</string>
+    <string name="verse_a11y_set_primary">Đặt làm chính</string>
+    <string name="verse_a11y_remove_primary">Bỏ làm chính</string>
+    <string name="verse_crash_logs_failed">Không lấy được nhật ký</string>
+    <string name="verse_ext_failed_broken">Không tải được — hãy gỡ hoặc cài lại</string>
+    <string name="verse_ext_failed_unsigned">Chưa ký — không thể tải</string>
+    <string name="verse_ext_failed_unsupported_lib">Không tương thích với phiên bản ứng dụng này</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>
