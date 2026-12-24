@@ -1058,6 +1058,10 @@
     <string name="verse_tour_browse">Itt talál animét, mangát és manhwát.</string>
     <string name="verse_tour_library">Minden, amit követ, itt található.</string>
     <string name="verse_tour_done_title">Készen áll!</string>
+    <string name="verse_tour_home_title">A kezdőlapod</string>
+    <string name="verse_tour_browse_title">Fedezd fel</string>
+    <string name="verse_tour_sources_title">Szerezz forrásokat</string>
+    <string name="verse_tour_library_title">A könyvtárad</string>
     <string name="verse_tour_done">Jó szórakozást a Verse-hez. Kezdje a források letöltésével.</string>
     <string name="verse_tour_next">Tovább</string>
     <string name="verse_tour_skip">Bemutató kihagyása</string>
@@ -1266,7 +1270,7 @@
     <string name="verse_source_queued">Sorban áll</string>
     <string name="verse_source_hidden_by_tier">Telepítve — a tartalmi beállításod elrejti</string>
     <string name="verse_language_no_match">Egy nyelv sem felel meg ennek: „%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Telepítsd itt a kívánt forrásokat, egyenként. Később továbbiakat is hozzáadhatsz.</string>
     <string name="verse_store_search_hint">Bővítmények keresése</string>
     <string name="verse_store_no_extension_match">Egy bővítmény sem felel meg ennek: „%1$s”.</string>
 

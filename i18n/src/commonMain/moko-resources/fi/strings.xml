@@ -920,6 +920,10 @@
     <string name="verse_tour_browse">Löydä animea, mangaa ja manhwaa täältä.</string>
     <string name="verse_tour_library">Kaikki seuraamasi on täällä.</string>
     <string name="verse_tour_done_title">Olet valmis!</string>
+    <string name="verse_tour_home_title">Etusivusi</string>
+    <string name="verse_tour_browse_title">Löydä</string>
+    <string name="verse_tour_sources_title">Hanki lähteet</string>
+    <string name="verse_tour_library_title">Kirjastosi</string>
     <string name="verse_tour_done">Nauti Versestä. Aloita lataamalla lähteesi.</string>
     <string name="verse_tour_next">Seuraava</string>
     <string name="verse_tour_skip">Ohita kierros</string>
@@ -1128,7 +1132,7 @@
     <string name="verse_source_queued">Jonossa</string>
     <string name="verse_source_hidden_by_tier">Asennettu — sisältöasetuksesi piilottaa sen</string>
     <string name="verse_language_no_match">Mikään kieli ei vastaa hakua ”%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Asenna haluamasi lähteet täällä yksi kerrallaan. Voit lisätä lisää myöhemmin.</string>
     <string name="verse_store_search_hint">Hae laajennuksia</string>
     <string name="verse_store_no_extension_match">Mikään laajennus ei vastaa hakua ”%1$s”.</string>
 

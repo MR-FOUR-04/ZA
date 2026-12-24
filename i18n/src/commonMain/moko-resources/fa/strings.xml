@@ -914,6 +914,10 @@
     <string name="verse_tour_browse">انیمه، مانگا و مانهوا را اینجا پیدا کنید.</string>
     <string name="verse_tour_library">هر چیزی که دنبال می‌کنید اینجاست.</string>
     <string name="verse_tour_done_title">آماده‌اید!</string>
+    <string name="verse_tour_home_title">خانه شما</string>
+    <string name="verse_tour_browse_title">کشف کنید</string>
+    <string name="verse_tour_sources_title">منابع را بگیرید</string>
+    <string name="verse_tour_library_title">کتابخانه شما</string>
     <string name="verse_tour_done">از Verse لذت ببرید. با دانلود منابع خود شروع کنید.</string>
     <string name="verse_tour_next">بعدی</string>
     <string name="verse_tour_skip">رد کردن تور</string>
@@ -1122,7 +1126,7 @@
     <string name="verse_source_queued">در صف</string>
     <string name="verse_source_hidden_by_tier">نصب شده — با تنظیم محتوای شما پنهان است</string>
     <string name="verse_language_no_match">هیچ زبانی با «%1$s» مطابقت ندارد.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">منابع موردنظرتان را اینجا یکی‌یکی نصب کنید. بعداً می‌توانید موارد بیشتری اضافه کنید.</string>
     <string name="verse_store_search_hint">جستجوی افزونه‌ها</string>
     <string name="verse_store_no_extension_match">هیچ افزونه‌ای با «%1$s» مطابقت ندارد.</string>
 

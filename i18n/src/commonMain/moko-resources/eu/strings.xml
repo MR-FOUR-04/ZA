@@ -850,6 +850,10 @@
     <string name="verse_tour_browse">Aurkitu animea, manga eta manhwa hemen.</string>
     <string name="verse_tour_library">Jarraitzen duzun guztia hemen dago.</string>
     <string name="verse_tour_done_title">Prest zaude!</string>
+    <string name="verse_tour_home_title">Zure hasiera</string>
+    <string name="verse_tour_browse_title">Aurkitu</string>
+    <string name="verse_tour_sources_title">Lortu iturriak</string>
+    <string name="verse_tour_library_title">Zure liburutegia</string>
     <string name="verse_tour_done">Gozatu Verse. Hasi zure iturriak deskargatzen.</string>
     <string name="verse_tour_next">Hurrengoa</string>
     <string name="verse_tour_skip">Saltatu bisita</string>
@@ -1058,7 +1062,7 @@
     <string name="verse_source_queued">Ilaran</string>
     <string name="verse_source_hidden_by_tier">Instalatuta — zure edukiaren ezarpenak ezkutatuta</string>
     <string name="verse_language_no_match">Hizkuntzarik ez dator bat «%1$s»-rekin.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Instalatu hemen nahi dituzun iturriak, banan-banan. Gero gehiago gehi ditzakezu.</string>
     <string name="verse_store_search_hint">Bilatu luzapenak</string>
     <string name="verse_store_no_extension_match">Luzapenik ez dator bat «%1$s»-rekin.</string>
 

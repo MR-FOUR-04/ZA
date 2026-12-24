@@ -965,6 +965,10 @@
     <string name="verse_tour_browse">Trovu animeon, mangaojn kaj manhŭaojn ĉi tie.</string>
     <string name="verse_tour_library">Ĉio, kion vi sekvas, estas ĉi tie.</string>
     <string name="verse_tour_done_title">Vi estas preta!</string>
+    <string name="verse_tour_home_title">Via hejmo</string>
+    <string name="verse_tour_browse_title">Malkovru</string>
+    <string name="verse_tour_sources_title">Akiru fontojn</string>
+    <string name="verse_tour_library_title">Via biblioteko</string>
     <string name="verse_tour_done">Ĝuu Verse. Komencu elŝutante viajn fontojn.</string>
     <string name="verse_tour_next">Sekva</string>
     <string name="verse_tour_skip">Preterlasu la rondiron</string>
@@ -1173,7 +1177,7 @@
     <string name="verse_source_queued">En vico</string>
     <string name="verse_source_hidden_by_tier">Instalita — kaŝita de via enhavagordo</string>
     <string name="verse_language_no_match">Neniu lingvo kongruas kun “%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Instalu ĉi tie la fontojn, kiujn vi volas, unu post alia. Vi povas aldoni pli poste.</string>
     <string name="verse_store_search_hint">Serĉi etendaĵojn</string>
     <string name="verse_store_no_extension_match">Neniuj etendaĵoj kongruas kun “%1$s”.</string>
 

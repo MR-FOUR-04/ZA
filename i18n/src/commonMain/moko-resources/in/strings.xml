@@ -1097,6 +1097,10 @@
     <string name="verse_tour_browse">Temukan anime, manga, dan manhwa di sini.</string>
     <string name="verse_tour_library">Semua yang Anda ikuti ada di sini.</string>
     <string name="verse_tour_done_title">Anda siap!</string>
+    <string name="verse_tour_home_title">Beranda Anda</string>
+    <string name="verse_tour_browse_title">Jelajahi</string>
+    <string name="verse_tour_sources_title">Dapatkan sumber</string>
+    <string name="verse_tour_library_title">Perpustakaan Anda</string>
     <string name="verse_tour_done">Selamat menikmati Verse. Mulailah dengan mengunduh sumber Anda.</string>
     <string name="verse_tour_next">Berikutnya</string>
     <string name="verse_tour_skip">Lewati tur</string>
@@ -1305,7 +1309,7 @@
     <string name="verse_source_queued">Dalam antrean</string>
     <string name="verse_source_hidden_by_tier">Terinstal — disembunyikan oleh pengaturan konten Anda</string>
     <string name="verse_language_no_match">Tidak ada bahasa yang cocok dengan “%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Instal sumber yang Anda inginkan di sini, satu per satu. Anda dapat menambahkan lagi nanti.</string>
     <string name="verse_store_search_hint">Cari ekstensi</string>
     <string name="verse_store_no_extension_match">Tidak ada ekstensi yang cocok dengan “%1$s”.</string>
 

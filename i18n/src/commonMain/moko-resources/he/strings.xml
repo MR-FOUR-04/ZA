@@ -969,6 +969,10 @@
     <string name="verse_tour_browse">מצא כאן אנימה, מנגה ומנהווה.</string>
     <string name="verse_tour_library">כל מה שאתה עוקב אחריו נמצא כאן.</string>
     <string name="verse_tour_done_title">אתה מוכן!</string>
+    <string name="verse_tour_home_title">הבית שלך</string>
+    <string name="verse_tour_browse_title">גלה</string>
+    <string name="verse_tour_sources_title">קבל מקורות</string>
+    <string name="verse_tour_library_title">הספרייה שלך</string>
     <string name="verse_tour_done">תהנה מ־Verse. התחל בהורדת המקורות שלך.</string>
     <string name="verse_tour_next">הבא</string>
     <string name="verse_tour_skip">דלג על הסיור</string>
@@ -1177,7 +1181,7 @@
     <string name="verse_source_queued">בתור</string>
     <string name="verse_source_hidden_by_tier">הותקן — מוסתר על ידי הגדרת התוכן שלך</string>
     <string name="verse_language_no_match">שום שפה אינה תואמת את ”%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">התקן כאן את המקורות שתרצה, אחד אחרי השני. תוכל להוסיף עוד מאוחר יותר.</string>
     <string name="verse_store_search_hint">חיפוש הרחבות</string>
     <string name="verse_store_no_extension_match">שום הרחבה אינה תואמת את ”%1$s”.</string>
 

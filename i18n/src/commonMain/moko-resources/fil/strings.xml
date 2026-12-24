@@ -1097,6 +1097,10 @@
     <string name="verse_tour_browse">Maghanap ng anime, manga at manhwa dito.</string>
     <string name="verse_tour_library">Narito ang lahat ng sinusundan mo.</string>
     <string name="verse_tour_done_title">Handa ka na!</string>
+    <string name="verse_tour_home_title">Ang iyong home</string>
+    <string name="verse_tour_browse_title">Tumuklas</string>
+    <string name="verse_tour_sources_title">Kumuha ng mga source</string>
+    <string name="verse_tour_library_title">Ang iyong library</string>
     <string name="verse_tour_done">Masiyahan sa Verse. Magsimula sa pag-download ng iyong mga source.</string>
     <string name="verse_tour_next">Susunod</string>
     <string name="verse_tour_skip">Laktawan ang tour</string>
@@ -1305,7 +1309,7 @@
     <string name="verse_source_queued">Nasa pila</string>
     <string name="verse_source_hidden_by_tier">Na-install — nakatago ng iyong setting ng nilalaman</string>
     <string name="verse_language_no_match">Walang wikang tumutugma sa “%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">I-install dito ang mga source na gusto mo, isa-isa. Maaari kang magdagdag pa mamaya.</string>
     <string name="verse_store_search_hint">Maghanap ng mga extension</string>
     <string name="verse_store_no_extension_match">Walang extension na tumutugma sa “%1$s”.</string>
 

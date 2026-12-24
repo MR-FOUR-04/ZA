@@ -931,6 +931,10 @@
     <string name="verse_tour_browse">यहाँ anime, manga और manhwa खोजें।</string>
     <string name="verse_tour_library">आप जिनका अनुसरण करते हैं, वह सब यहाँ रहता है।</string>
     <string name="verse_tour_done_title">आप तैयार हैं!</string>
+    <string name="verse_tour_home_title">आपका होम</string>
+    <string name="verse_tour_browse_title">खोजें</string>
+    <string name="verse_tour_sources_title">स्रोत लें</string>
+    <string name="verse_tour_library_title">आपकी लाइब्रेरी</string>
     <string name="verse_tour_done">Verse का आनंद लें। अपने स्रोत डाउनलोड करके शुरुआत करें।</string>
     <string name="verse_tour_next">अगला</string>
     <string name="verse_tour_skip">टूर छोड़ें</string>
@@ -1139,7 +1143,7 @@
     <string name="verse_source_queued">कतार में</string>
     <string name="verse_source_hidden_by_tier">इंस्टॉल हुआ — आपकी सामग्री सेटिंग ने छिपाया है</string>
     <string name="verse_language_no_match">कोई भाषा “%1$s” से मेल नहीं खाती।</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">यहाँ अपने पसंदीदा स्रोत एक-एक करके इंस्टॉल करें। बाद में और जोड़ सकते हैं।</string>
     <string name="verse_store_search_hint">एक्सटेंशन खोजें</string>
     <string name="verse_store_no_extension_match">कोई एक्सटेंशन “%1$s” से मेल नहीं खाता।</string>
 

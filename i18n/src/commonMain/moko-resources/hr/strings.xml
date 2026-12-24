@@ -1084,6 +1084,10 @@
     <string name="verse_tour_browse">Ovdje pronađite anime, manga i manhwa.</string>
     <string name="verse_tour_library">Sve što pratite nalazi se ovdje.</string>
     <string name="verse_tour_done_title">Spremni ste!</string>
+    <string name="verse_tour_home_title">Vaša početna</string>
+    <string name="verse_tour_browse_title">Otkrijte</string>
+    <string name="verse_tour_sources_title">Nabavite izvore</string>
+    <string name="verse_tour_library_title">Vaša knjižnica</string>
     <string name="verse_tour_done">Uživajte u Verse. Počnite preuzimanjem svojih izvora.</string>
     <string name="verse_tour_next">Sljedeće</string>
     <string name="verse_tour_skip">Preskoči vodič</string>
@@ -1292,7 +1296,7 @@
     <string name="verse_source_queued">U redu čekanja</string>
     <string name="verse_source_hidden_by_tier">Instalirano — skriveno vašom postavkom sadržaja</string>
     <string name="verse_language_no_match">Nijedan jezik ne odgovara „%1$s“.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Ovdje instalirajte izvore koje želite, jedan po jedan. Kasnije možete dodati još.</string>
     <string name="verse_store_search_hint">Traži proširenja</string>
     <string name="verse_store_no_extension_match">Nijedno proširenje ne odgovara „%1$s“.</string>
 
