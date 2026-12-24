@@ -1624,4 +1624,10 @@
     <string name="verse_home_tab_top_rated">평점 높은</string>
     <string name="verse_home_tab_picks">Asgard 추천</string>
     <string name="verse_home_picks_empty">아직 추천이 없습니다. 곧 다시 확인하세요.</string>
+    <string name="verse_work_source_blocked">이 소스가 인증 검사로 앱을 차단하고 있습니다. '소스에서 인증'을 눌러 직접 검사를 완료한 뒤 '다시 시도'를 누르거나, 다른 소스에서 이 작품을 찾으세요.</string>
+    <string name="verse_work_verify_in_source">소스에서 인증</string>
+    <string name="verse_work_items_load_failed_chapters">이 소스에서 챕터를 불러오지 못했습니다. 연결을 확인하고 '다시 시도'를 누르거나, 다른 소스에서 이 작품을 찾으세요.</string>
+    <string name="verse_work_items_load_failed_episodes">이 소스에서 에피소드를 불러오지 못했습니다. 연결을 확인하고 '다시 시도'를 누르거나, 다른 소스에서 이 작품을 찾으세요.</string>
+    <string name="verse_work_items_empty_chapters">이 소스가 이 작품의 챕터를 반환하지 않았습니다. '다시 시도'를 누르거나 다른 소스에서 찾으세요.</string>
+    <string name="verse_work_items_empty_episodes">이 소스가 이 작품의 에피소드를 반환하지 않았습니다. '다시 시도'를 누르거나 다른 소스에서 찾으세요.</string>
 </resources>

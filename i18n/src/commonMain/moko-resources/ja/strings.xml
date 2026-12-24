@@ -1671,4 +1671,10 @@
     <string name="verse_home_tab_top_rated">高評価</string>
     <string name="verse_home_tab_picks">Asgardのおすすめ</string>
     <string name="verse_home_picks_empty">まだおすすめがありません。また後で確認してください。</string>
+    <string name="verse_work_source_blocked">このソースは認証チェックでアプリをブロックしています。「ソースで認証」をタップして自分でチェックを完了し、「再試行」をタップしてください。または別のソースでこのタイトルを探してください。</string>
+    <string name="verse_work_verify_in_source">ソースで認証</string>
+    <string name="verse_work_items_load_failed_chapters">このソースからチャプターを読み込めませんでした。接続を確認して「再試行」をタップするか、別のソースでこのタイトルを探してください。</string>
+    <string name="verse_work_items_load_failed_episodes">このソースからエピソードを読み込めませんでした。接続を確認して「再試行」をタップするか、別のソースでこのタイトルを探してください。</string>
+    <string name="verse_work_items_empty_chapters">このソースはこのタイトルのチャプターを返しませんでした。「再試行」をタップするか、別のソースで探してください。</string>
+    <string name="verse_work_items_empty_episodes">このソースはこのタイトルのエピソードを返しませんでした。「再試行」をタップするか、別のソースで探してください。</string>
 </resources>
