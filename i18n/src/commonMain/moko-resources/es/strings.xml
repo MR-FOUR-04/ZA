@@ -1680,6 +1680,6 @@
     <string name="verse_home_tab_most_viewed">Más vistos</string>
     <string name="verse_home_tab_most_popular">Más populares</string>
     <string name="verse_home_tab_top_rated">Mejor valorados</string>
-    <string name="verse_home_tab_picks">Selección de Asgard Verse</string>
+    <string name="verse_home_tab_picks">Selección de Asgard</string>
     <string name="verse_home_picks_empty">Aún no hay selección. Vuelve pronto.</string>
 </resources>

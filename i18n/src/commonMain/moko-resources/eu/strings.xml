@@ -1435,6 +1435,6 @@
     <string name="verse_home_tab_most_viewed">Gehien ikusiak</string>
     <string name="verse_home_tab_most_popular">Ezagunenak</string>
     <string name="verse_home_tab_top_rated">Balorazio onenak</string>
-    <string name="verse_home_tab_picks">Asgard Verse-ren hautaketa</string>
+    <string name="verse_home_tab_picks">Asgard-ren hautaketa</string>
     <string name="verse_home_picks_empty">Oraindik hautaketarik ez. Itzuli laster.</string>
 </resources>

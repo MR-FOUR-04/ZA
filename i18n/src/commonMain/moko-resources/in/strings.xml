@@ -1681,6 +1681,6 @@
     <string name="verse_home_tab_most_viewed">Paling banyak dilihat</string>
     <string name="verse_home_tab_most_popular">Paling populer</string>
     <string name="verse_home_tab_top_rated">Rating tertinggi</string>
-    <string name="verse_home_tab_picks">Pilihan Asgard Verse</string>
+    <string name="verse_home_tab_picks">Pilihan Asgard</string>
     <string name="verse_home_picks_empty">Belum ada pilihan. Cek lagi nanti.</string>
 </resources>

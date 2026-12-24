@@ -1504,6 +1504,6 @@
     <string name="verse_home_tab_most_viewed">Katsotuimmat</string>
     <string name="verse_home_tab_most_popular">Suosituimmat</string>
     <string name="verse_home_tab_top_rated">Parhaiten arvioidut</string>
-    <string name="verse_home_tab_picks">Asgard Verse -valinnat</string>
+    <string name="verse_home_tab_picks">Asgard -valinnat</string>
     <string name="verse_home_picks_empty">Ei vielä valintoja. Tarkista pian uudelleen.</string>
 </resources>

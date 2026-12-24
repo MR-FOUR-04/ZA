@@ -1642,6 +1642,6 @@
     <string name="verse_home_tab_most_viewed">Legnézettebb</string>
     <string name="verse_home_tab_most_popular">Legnépszerűbb</string>
     <string name="verse_home_tab_top_rated">Legjobbra értékelt</string>
-    <string name="verse_home_tab_picks">Asgard Verse ajánlások</string>
+    <string name="verse_home_tab_picks">Asgard ajánlások</string>
     <string name="verse_home_picks_empty">Még nincsenek ajánlások. Nézz vissza hamarosan.</string>
 </resources>
