@@ -854,6 +854,10 @@
     <string name="verse_tour_browse">Кунта аниме, манга тата манхва туп.</string>
     <string name="verse_tour_library">Эсӗ йӗрлекен пурте кунта.</string>
     <string name="verse_tour_done_title">Эсӗ хатӗр!</string>
+    <string name="verse_tour_home_title">Сирӗн тӗп страница</string>
+    <string name="verse_tour_browse_title">Уҫӑр</string>
+    <string name="verse_tour_sources_title">Ҫӑлкуҫсем илӗр</string>
+    <string name="verse_tour_library_title">Сирӗн вулавӑш</string>
     <string name="verse_tour_done">Verse-пӑ килен. Ҫӑлкуҫусене уҫласа пусла.</string>
     <string name="verse_tour_next">Малалла</string>
     <string name="verse_tour_skip">Тура сиктер</string>
@@ -1062,7 +1066,7 @@
     <string name="verse_source_queued">Черетре</string>
     <string name="verse_source_hidden_by_tier">Лартрӗҫ — сирӗн контент настройки пытарса тӑрать</string>
     <string name="verse_language_no_match">Пӗр чӗлхе те «%1$s» тӗл килмест.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Install the sources you want here, one by one. You can add more later.</string>
     <string name="verse_store_search_hint">Анлӑлатусем шырар</string>
     <string name="verse_store_no_extension_match">Пӗр анлӑлату та «%1$s» тӗл килмест.</string>
 

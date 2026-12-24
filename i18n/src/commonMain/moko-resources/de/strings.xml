@@ -1101,6 +1101,10 @@
     <string name="verse_tour_browse">Finde hier Anime, Manga und Manhwa.</string>
     <string name="verse_tour_library">Alles, dem du folgst, ist hier.</string>
     <string name="verse_tour_done_title">Du bist bereit!</string>
+    <string name="verse_tour_home_title">Deine Startseite</string>
+    <string name="verse_tour_browse_title">Entdecken</string>
+    <string name="verse_tour_sources_title">Quellen holen</string>
+    <string name="verse_tour_library_title">Deine Bibliothek</string>
     <string name="verse_tour_done">Viel Spaß mit Verse. Beginne damit, deine Quellen herunterzuladen.</string>
     <string name="verse_tour_next">Weiter</string>
     <string name="verse_tour_skip">Tour überspringen</string>
@@ -1309,7 +1313,7 @@
     <string name="verse_source_queued">In Warteschlange</string>
     <string name="verse_source_hidden_by_tier">Installiert — durch deine Inhaltseinstellung versteckt</string>
     <string name="verse_language_no_match">Keine Sprache passt zu „%1$s“.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Installiere hier die Quellen, die du möchtest, eine nach der anderen. Du kannst später weitere hinzufügen.</string>
     <string name="verse_store_search_hint">Erweiterungen suchen</string>
     <string name="verse_store_no_extension_match">Keine Erweiterungen passen zu „%1$s“.</string>
 

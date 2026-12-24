@@ -691,6 +691,10 @@
     <string name="verse_tour_browse">Pangitaa dinhi ang anime, manga ug manhwa.</string>
     <string name="verse_tour_library">Ang tanan nimong gisundan naa dinhi.</string>
     <string name="verse_tour_done_title">Andam ka na!</string>
+    <string name="verse_tour_home_title">Imong home</string>
+    <string name="verse_tour_browse_title">Diskobreha</string>
+    <string name="verse_tour_sources_title">Pagkuha og mga tinubdan</string>
+    <string name="verse_tour_library_title">Imong librarya</string>
     <string name="verse_tour_done">Lingawa ang Verse. Sugdi pinaagi sa pag-download sa imong mga source.</string>
     <string name="verse_tour_next">Sunod</string>
     <string name="verse_tour_skip">Laktawi ang tour</string>
@@ -899,7 +903,7 @@
     <string name="verse_source_queued">Naa sa linya</string>
     <string name="verse_source_hidden_by_tier">Na-install — gitago sa imong setting sa sulod</string>
     <string name="verse_language_no_match">Walay pinulongan nga motakdo sa “%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">I-install dinhi ang mga tinubdan nga gusto nimo, tagsa-tagsa. Makadugang ka pa unya.</string>
     <string name="verse_store_search_hint">Pangitaa ang mga extension</string>
     <string name="verse_store_no_extension_match">Walay extension nga motakdo sa “%1$s”.</string>
 

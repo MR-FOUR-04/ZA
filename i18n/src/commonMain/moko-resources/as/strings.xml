@@ -1087,6 +1087,10 @@
     <string name="verse_tour_browse">ইয়াত এনিমে, মাংগা আৰু মানহ্বা বিচাৰক।</string>
     <string name="verse_tour_library">আপুনি অনুসৰণ কৰা সকলো ইয়াত থাকে।</string>
     <string name="verse_tour_done_title">আপুনি সাজু!</string>
+    <string name="verse_tour_home_title">আপোনাৰ হোম</string>
+    <string name="verse_tour_browse_title">আৱিষ্কাৰ কৰক</string>
+    <string name="verse_tour_sources_title">উৎসসমূহ লওক</string>
+    <string name="verse_tour_library_title">আপোনাৰ পুথিভঁৰাল</string>
     <string name="verse_tour_done">Verse উপভোগ কৰক। আপোনাৰ উৎস ডাউনলোড কৰি আৰম্ভ কৰক।</string>
     <string name="verse_tour_next">পৰৱৰ্তী</string>
     <string name="verse_tour_skip">ভ্ৰমণ এৰি যাওক</string>
@@ -1295,7 +1299,7 @@
     <string name="verse_source_queued">শাৰীত আছে</string>
     <string name="verse_source_hidden_by_tier">ইনষ্টল হ’ল — আপোনাৰ বিষয়বস্তু ছেটিংএ লুকুৱাই ৰাখিছে</string>
     <string name="verse_language_no_match">কোনো ভাষাই “%1$s”ৰ সৈতে মিল নাখায়।</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">আপুনি বিচৰা উৎসসমূহ ইয়াত এটা এটাকৈ ইনষ্টল কৰক। পিছত আৰু যোগ কৰিব পাৰে।</string>
     <string name="verse_store_search_hint">এক্সটেনচন বিচাৰক</string>
     <string name="verse_store_no_extension_match">কোনো এক্সটেনচনে “%1$s”ৰ সৈতে মিল নাখায়।</string>
 

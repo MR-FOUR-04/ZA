@@ -1084,6 +1084,10 @@
     <string name="verse_tour_browse">Trobeu anime, manga i manhwa aquí.</string>
     <string name="verse_tour_library">Tot el que seguiu és aquí.</string>
     <string name="verse_tour_done_title">Ja esteu a punt!</string>
+    <string name="verse_tour_home_title">El vostre inici</string>
+    <string name="verse_tour_browse_title">Descobriu</string>
+    <string name="verse_tour_sources_title">Obteniu fonts</string>
+    <string name="verse_tour_library_title">La vostra biblioteca</string>
     <string name="verse_tour_done">Gaudiu de Verse. Comenceu descarregant les vostres fonts.</string>
     <string name="verse_tour_next">Següent</string>
     <string name="verse_tour_skip">Omet la visita</string>
@@ -1292,7 +1296,7 @@
     <string name="verse_source_queued">En cua</string>
     <string name="verse_source_hidden_by_tier">Instal·lat — amagat per la teva configuració de contingut</string>
     <string name="verse_language_no_match">Cap idioma coincideix amb «%1$s».</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Instal·leu aquí les fonts que vulgueu, una per una. En podeu afegir més més endavant.</string>
     <string name="verse_store_search_hint">Cerca extensions</string>
     <string name="verse_store_no_extension_match">Cap extensió coincideix amb «%1$s».</string>
 

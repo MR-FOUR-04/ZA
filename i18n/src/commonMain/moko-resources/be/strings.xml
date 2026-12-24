@@ -600,6 +600,10 @@
     <string name="verse_tour_browse">Знайдзіце тут анімэ, мангу і манхву.</string>
     <string name="verse_tour_library">Усё, за чым вы сочыце, знаходзіцца тут.</string>
     <string name="verse_tour_done_title">Вы гатовы!</string>
+    <string name="verse_tour_home_title">Ваша галоўная</string>
+    <string name="verse_tour_browse_title">Адкрыйце</string>
+    <string name="verse_tour_sources_title">Атрымайце крыніцы</string>
+    <string name="verse_tour_library_title">Ваша бібліятэка</string>
     <string name="verse_tour_done">Насолоджвайцеся Verse. Пачніце са спампоўвання крыніц.</string>
     <string name="verse_tour_next">Далей</string>
     <string name="verse_tour_skip">Прапусціць тур</string>
@@ -808,7 +812,7 @@
     <string name="verse_source_queued">У чарзе</string>
     <string name="verse_source_hidden_by_tier">Усталявана — схавана вашай наладай змесціва</string>
     <string name="verse_language_no_match">Ніводная мова не адпавядае «%1$s».</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Усталюйце тут патрэбныя крыніцы адну за адной. Пазней можна дадаць яшчэ.</string>
     <string name="verse_store_search_hint">Шукаць пашырэнні</string>
     <string name="verse_store_no_extension_match">Ніводнае пашырэнне не адпавядае «%1$s».</string>
 

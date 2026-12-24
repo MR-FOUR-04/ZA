@@ -1101,6 +1101,10 @@
     <string name="verse_tour_browse">Βρείτε εδώ anime, manga και manhwa.</string>
     <string name="verse_tour_library">Όλα όσα ακολουθείτε βρίσκονται εδώ.</string>
     <string name="verse_tour_done_title">Είστε έτοιμοι!</string>
+    <string name="verse_tour_home_title">Η αρχική σας</string>
+    <string name="verse_tour_browse_title">Ανακαλύψτε</string>
+    <string name="verse_tour_sources_title">Αποκτήστε πηγές</string>
+    <string name="verse_tour_library_title">Η βιβλιοθήκη σας</string>
     <string name="verse_tour_done">Απολαύστε το Verse. Ξεκινήστε κατεβάζοντας τις πηγές σας.</string>
     <string name="verse_tour_next">Επόμενο</string>
     <string name="verse_tour_skip">Παράλειψη ξενάγησης</string>
@@ -1309,7 +1313,7 @@
     <string name="verse_source_queued">Σε ουρά</string>
     <string name="verse_source_hidden_by_tier">Εγκαταστάθηκε — κρυμμένο από τη ρύθμιση περιεχομένου σας</string>
     <string name="verse_language_no_match">Καμία γλώσσα δεν ταιριάζει με «%1$s».</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Εγκαταστήστε εδώ τις πηγές που θέλετε, μία προς μία. Μπορείτε να προσθέσετε περισσότερες αργότερα.</string>
     <string name="verse_store_search_hint">Αναζήτηση επεκτάσεων</string>
     <string name="verse_store_no_extension_match">Καμία επέκταση δεν ταιριάζει με «%1$s».</string>
 

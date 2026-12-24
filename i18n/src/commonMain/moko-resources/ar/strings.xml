@@ -1065,6 +1065,10 @@
     <string name="verse_tour_browse">اعثر هنا على الأنمي والمانغا والمانهوا.</string>
     <string name="verse_tour_library">كل ما تتابعه موجود هنا.</string>
     <string name="verse_tour_done_title">أنت جاهز!</string>
+    <string name="verse_tour_home_title">صفحتك الرئيسية</string>
+    <string name="verse_tour_browse_title">اكتشف</string>
+    <string name="verse_tour_sources_title">أضف المصادر</string>
+    <string name="verse_tour_library_title">مكتبتك</string>
     <string name="verse_tour_done">استمتع بـ Verse. ابدأ بتنزيل مصادرك.</string>
     <string name="verse_tour_next">التالي</string>
     <string name="verse_tour_skip">تخطي الجولة</string>
@@ -1273,7 +1277,7 @@
     <string name="verse_source_queued">في الانتظار</string>
     <string name="verse_source_hidden_by_tier">مثبّت — مخفي بسبب إعداد المحتوى لديك</string>
     <string name="verse_language_no_match">لا توجد لغة تطابق «%1$s».</string>
-    <string name="verse_tour_sources_hint">اختر لغتك من هنا وثبّت مصادر المانغا والأنمي التي تريدها واحداً تلو الآخر بضغطة زر.</string>
+    <string name="verse_tour_sources_hint">ثبّت المصادر التي تريدها هنا، واحدًا واحدًا. يمكنك إضافة المزيد لاحقًا.</string>
     <string name="verse_store_search_hint">ابحث في الإضافات</string>
     <string name="verse_store_no_extension_match">لا توجد إضافات تطابق «%1$s».</string>
 

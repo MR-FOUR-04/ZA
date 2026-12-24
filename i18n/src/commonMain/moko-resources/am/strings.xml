@@ -523,6 +523,10 @@
     <string name="verse_tour_browse">አኒሜ፣ ማንጋ እና ማንዋ እዚህ ያግኙ።</string>
     <string name="verse_tour_library">የሚከተሏቸው ሁሉ እዚህ ይገኛሉ።</string>
     <string name="verse_tour_done_title">ዝግጁ ነዎት!</string>
+    <string name="verse_tour_home_title">መነሻዎ</string>
+    <string name="verse_tour_browse_title">ያግኙ</string>
+    <string name="verse_tour_sources_title">ምንጮችን ያግኙ</string>
+    <string name="verse_tour_library_title">ቤተ መጻሕፍትዎ</string>
     <string name="verse_tour_done">በVerse ይደሰቱ። ምንጮችዎን በማውረድ ይጀምሩ።</string>
     <string name="verse_tour_next">ቀጣይ</string>
     <string name="verse_tour_skip">ጉብኝቱን ዝለል</string>
@@ -731,7 +735,7 @@
     <string name="verse_source_queued">በተራ ላይ</string>
     <string name="verse_source_hidden_by_tier">ተጭኗል — በይዘት ቅንብርዎ ተደብቋል</string>
     <string name="verse_language_no_match">ምንም ቋንቋ ከ“%1$s” ጋር አይዛመድም።</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">የሚፈልጉትን ምንጮች እዚህ አንዱን በአንዱ ይጫኑ። በኋላ ተጨማሪ ማከል ይችላሉ።</string>
     <string name="verse_store_search_hint">ቅጥያዎችን ይፈልጉ</string>
     <string name="verse_store_no_extension_match">ምንም ቅጥያዎች ከ“%1$s” ጋር አይዛመዱም።</string>
 

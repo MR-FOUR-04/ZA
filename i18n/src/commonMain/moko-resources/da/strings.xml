@@ -561,6 +561,10 @@
     <string name="verse_tour_browse">Find anime, manga og manhwa her.</string>
     <string name="verse_tour_library">Alt, du følger, er her.</string>
     <string name="verse_tour_done_title">Du er klar!</string>
+    <string name="verse_tour_home_title">Din startside</string>
+    <string name="verse_tour_browse_title">Opdag</string>
+    <string name="verse_tour_sources_title">Hent kilder</string>
+    <string name="verse_tour_library_title">Dit bibliotek</string>
     <string name="verse_tour_done">God fornøjelse med Verse. Start med at downloade dine kilder.</string>
     <string name="verse_tour_next">Næste</string>
     <string name="verse_tour_skip">Spring rundvisningen over</string>
@@ -769,7 +773,7 @@
     <string name="verse_source_queued">I kø</string>
     <string name="verse_source_hidden_by_tier">Installeret — skjult af din indholdsindstilling</string>
     <string name="verse_language_no_match">Intet sprog matcher ”%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Installer de kilder, du vil have, her, én ad gangen. Du kan tilføje flere senere.</string>
     <string name="verse_store_search_hint">Søg efter udvidelser</string>
     <string name="verse_store_no_extension_match">Ingen udvidelser matcher ”%1$s”.</string>
 

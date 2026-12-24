@@ -889,6 +889,10 @@
     <string name="verse_tour_browse">Намерете аниме, манга и манхуа тук.</string>
     <string name="verse_tour_library">Всичко, което следвате, е тук.</string>
     <string name="verse_tour_done_title">Готови сте!</string>
+    <string name="verse_tour_home_title">Вашият начален екран</string>
+    <string name="verse_tour_browse_title">Открийте</string>
+    <string name="verse_tour_sources_title">Вземете източници</string>
+    <string name="verse_tour_library_title">Вашата библиотека</string>
     <string name="verse_tour_done">Насладете се на Verse. Започнете, като изтеглите източниците си.</string>
     <string name="verse_tour_next">Напред</string>
     <string name="verse_tour_skip">Пропусни обиколката</string>
@@ -1097,7 +1101,7 @@
     <string name="verse_source_queued">На опашка</string>
     <string name="verse_source_hidden_by_tier">Инсталирано — скрито от настройката ви за съдържание</string>
     <string name="verse_language_no_match">Няма език, който да съвпада с „%1$s“.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Инсталирайте тук източниците, които искате, един по един. По-късно можете да добавите още.</string>
     <string name="verse_store_search_hint">Търсене на разширения</string>
     <string name="verse_store_no_extension_match">Няма разширения, които да съвпадат с „%1$s“.</string>
 
