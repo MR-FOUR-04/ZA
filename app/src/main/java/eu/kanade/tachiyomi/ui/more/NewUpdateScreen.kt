@@ -1,7 +1,10 @@
 package eu.kanade.tachiyomi.ui.more
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -16,11 +19,14 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.more.NewUpdateScreen
 import eu.kanade.presentation.util.Screen
+import eu.kanade.presentation.util.rememberRequestPackageInstallsPermissionState
 import eu.kanade.tachiyomi.data.updater.AppUpdateDownloadJob
 import eu.kanade.tachiyomi.util.system.openInBrowser
 import eu.kanade.tachiyomi.util.system.toast
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.verse_update_blocked_tamper
+
+private const val OFFICIAL_SITE_URL = "https://asgardverse.com/#install"
 
 class NewUpdateScreen(
     private val versionName: String,
@@ -64,10 +70,22 @@ class NewUpdateScreen(
             startDownload()
         }
 
+        val canInstall = rememberRequestPackageInstallsPermissionState()
+
         NewUpdateScreen(
             versionName = versionName,
             changelogInfo = changelogInfoNoChecksum,
-            onOpenInBrowser = { context.openInBrowser(releaseLink) },
+            // Website path always goes to the official site, never a
+            // raw release URL, so users learn one trusted address.
+            onOpenInBrowser = { context.openInBrowser(OFFICIAL_SITE_URL) },
+            canInstall = canInstall,
+            onOpenInstallSettings = {
+                val intent = Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + context.packageName),
+                )
+                runCatching { context.startActivity(intent) }
+            },
             onRejectUpdate = navigator::pop,
             onAcceptUpdate = {
                 if (acceptHandled) return@NewUpdateScreen

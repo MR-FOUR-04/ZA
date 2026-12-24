@@ -1546,6 +1546,18 @@
     <string name="verse_update_copy_code">نسخ الرمز كاملاً</string>
     <string name="verse_update_verify_failed_title">أُوقف التحديث لسلامتك</string>
     <string name="verse_update_verify_failed_message">التحديث الذي تم تنزيله لا يطابق رمز الأمان من Verse، لذا حُذف ولن يُثبَّت. يرجى تنزيل التحديث من جديد من الصفحة الرسمية.</string>
+    <string name="verse_update_tab_in_app">تحديث داخل التطبيق</string>
+    <string name="verse_update_tab_website">من الموقع</string>
+    <string name="verse_update_in_app_body">موصى به. Verse ينزّل التحديث هنا ويتحقق من رمز الأمان قبل التثبيت.</string>
+    <string name="verse_update_website_body">نزّل APK من asgardverse.com، افتحه، واضغط تثبيت.</string>
+    <string name="verse_update_unknown_title">قد يطلب أندرويد إذنًا</string>
+    <string name="verse_update_unknown_body">إذا أظهر أندرويد «تثبيت تطبيقات غير معروفة»، اسمح به لـVerse أو لمتصفحك. هذا تنبيه أمان عادي من أندرويد لأي تطبيق يُثبَّت خارج Google Play، ولا يعني أن Verse غير آمن — اسمح به فقط للتنزيل الرسمي من asgardverse.com.</string>
+    <string name="verse_update_open_settings">فتح إذن التثبيت</string>
+    <string name="verse_update_open_website">فتح asgardverse.com</string>
+    <string name="verse_update_safety_title">يُفحص قبل التثبيت</string>
+    <string name="verse_update_safety_body">توقيع رسمي، ورمز أمان SHA-256 يتحقق منه التطبيق، وهاتفك يفحص APK. أي ملف غير مطابق يُحذف ولا يُثبَّت أبدًا.</string>
+    <string name="verse_update_scan_caption">فحص أمان الهاتف لملف Verse APK — ناجح، لم تُكتشف أي مخاطر.</string>
+    <string name="verse_update_step_allow">اسمح، ثم ارجع واضغط تثبيت من جديد.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">التخزين ممتلئ</string>
