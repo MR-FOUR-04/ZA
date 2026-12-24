@@ -1566,6 +1566,18 @@
     <string name="verse_update_copy_code">Sao chép toàn bộ mã</string>
     <string name="verse_update_verify_failed_title">Bản cập nhật đã dừng vì sự an toàn của bạn</string>
     <string name="verse_update_verify_failed_message">Bản cập nhật đã tải xuống không khớp với mã an toàn từ Verse nên đã bị xóa và sẽ không được cài đặt. Vui lòng tải lại bản cập nhật từ trang chính thức.</string>
+    <string name="verse_update_tab_in_app">Cập nhật trong ứng dụng</string>
+    <string name="verse_update_tab_website">Từ trang web</string>
+    <string name="verse_update_in_app_body">Được khuyến nghị. Verse tải bản cập nhật xuống tại đây và kiểm tra mã an toàn của bản cập nhật trước khi cài đặt.</string>
+    <string name="verse_update_website_body">Tải APK từ asgardverse.com, mở tệp và nhấn Cài đặt.</string>
+    <string name="verse_update_unknown_title">Android có thể yêu cầu quyền</string>
+    <string name="verse_update_unknown_body">Nếu Android hiển thị “Cài đặt ứng dụng không xác định”, hãy cho phép đối với Verse hoặc trình duyệt của bạn. Đây là cảnh báo an toàn thông thường của Android đối với các ứng dụng được cài đặt ngoài Google Play. Điều đó không có nghĩa là Verse không an toàn — chỉ cho phép đối với bản tải xuống chính thức từ asgardverse.com.</string>
+    <string name="verse_update_open_settings">Mở quyền cài đặt</string>
+    <string name="verse_update_open_website">Mở asgardverse.com</string>
+    <string name="verse_update_safety_title">Được kiểm tra trước khi cài đặt</string>
+    <string name="verse_update_safety_body">Chữ ký chính thức, mã an toàn SHA-256 được xác minh trong ứng dụng và điện thoại của bạn quét APK. Tệp không khớp sẽ bị xóa và không bao giờ được cài đặt.</string>
+    <string name="verse_update_scan_caption">Quét an toàn trên điện thoại đối với APK của Verse — đã đạt, không phát hiện rủi ro.</string>
+    <string name="verse_update_step_allow">Cho phép, sau đó quay lại và nhấn Cài đặt lần nữa.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Bộ nhớ đã đầy</string>

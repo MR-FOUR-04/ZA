@@ -1089,6 +1089,18 @@
     <string name="verse_update_copy_code">To‘liq kodni nusxalash</string>
     <string name="verse_update_verify_failed_title">Yangilanish xavfsizligingiz uchun to‘xtatildi</string>
     <string name="verse_update_verify_failed_message">Yuklab olingan yangilanish Verse xavfsizlik kodiga mos kelmadi, shuning uchun u o‘chirildi va o‘rnatilmaydi. Iltimos, yangilanishni rasmiy sahifadan qayta yuklab oling.</string>
+    <string name="verse_update_tab_in_app">Ilova ichida yangilash</string>
+    <string name="verse_update_tab_website">Veb-saytdan</string>
+    <string name="verse_update_in_app_body">Tavsiya etiladi. Verse yangilanishni shu yerga yuklab oladi va o‘rnatishdan oldin uning xavfsizlik kodini tekshiradi.</string>
+    <string name="verse_update_website_body">APKni asgardverse.com dan yuklab oling, uni oching va O‘rnatish tugmasini bosing.</string>
+    <string name="verse_update_unknown_title">Android ruxsat so‘rashi mumkin</string>
+    <string name="verse_update_unknown_body">Agar Android “Noma’lum ilovalarni o‘rnatish” deb ko‘rsatsa, Verse yoki brauzeringiz uchun bunga ruxsat bering. Bu Google Play tashqarisida o‘rnatiladigan ilovalar uchun Androidning odatiy xavfsizlik ogohlantirishidir. Bu Verse xavfli degani emas — faqat asgardverse.com dan rasmiy yuklab olish uchun ruxsat bering.</string>
+    <string name="verse_update_open_settings">O‘rnatish ruxsatini ochish</string>
+    <string name="verse_update_open_website">asgardverse.com ni ochish</string>
+    <string name="verse_update_safety_title">O‘rnatishdan oldin tekshiriladi</string>
+    <string name="verse_update_safety_body">Rasmiy imzo, ilovada tekshirilgan SHA-256 xavfsizlik kodi va telefoningiz APKni skanerlaydi. Mos kelmaydigan fayl o‘chiriladi va hech qachon o‘rnatilmaydi.</string>
+    <string name="verse_update_scan_caption">Verse APKsining telefon xavfsizlik skaneri — o‘tdi, xavflar aniqlanmadi.</string>
+    <string name="verse_update_step_allow">Ruxsat bering, so‘ng orqaga qaytib, yana O‘rnatish tugmasini bosing.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Xotira toʻldi</string>

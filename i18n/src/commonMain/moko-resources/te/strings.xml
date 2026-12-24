@@ -925,6 +925,18 @@
     <string name="verse_update_copy_code">పూర్తి కోడ్‌ను కాపీ చేయండి</string>
     <string name="verse_update_verify_failed_title">మీ భద్రత కోసం నవీకరణ నిలిపివేయబడింది</string>
     <string name="verse_update_verify_failed_message">డౌన్‌లోడ్ చేసిన నవీకరణ Verse యొక్క భద్రతా కోడ్‌తో సరిపోలలేదు, కాబట్టి అది తొలగించబడింది మరియు ఇన్‌స్టాల్ చేయబడదు. దయచేసి అధికారిక పేజీ నుండి నవీకరణను మళ్ళీ డౌన్‌లోడ్ చేయండి.</string>
+    <string name="verse_update_tab_in_app">యాప్‌లోనే అప్‌డేట్</string>
+    <string name="verse_update_tab_website">వెబ్‌సైట్ నుండి</string>
+    <string name="verse_update_in_app_body">సిఫార్సు చేయబడింది. Verse అప్‌డేట్‌ను ఇక్కడ డౌన్‌లోడ్ చేసి, ఇన్‌స్టాల్ చేయడానికి ముందు దాని భద్రతా కోడ్‌ను తనిఖీ చేస్తుంది.</string>
+    <string name="verse_update_website_body">asgardverse.com నుండి APKని డౌన్‌లోడ్ చేసి, దానిని తెరిచి, ఇన్‌స్టాల్ నొక్కండి.</string>
+    <string name="verse_update_unknown_title">Android అనుమతి అడగవచ్చు</string>
+    <string name="verse_update_unknown_body">Android “తెలియని యాప్‌లను ఇన్‌స్టాల్ చేయండి” అని చూపిస్తే, Verse లేదా మీ బ్రౌజర్ కోసం దానిని అనుమతించండి. Google Play వెలుపల ఇన్‌స్టాల్ చేసే యాప్‌ల కోసం ఇది Android యొక్క సాధారణ భద్రతా హెచ్చరిక. Verse సురక్షితం కాదని దీని అర్థం కాదు — asgardverse.com నుండి అధికారిక డౌన్‌లోడ్ కోసం మాత్రమే అనుమతించండి.</string>
+    <string name="verse_update_open_settings">ఇన్‌స్టాల్ అనుమతిని తెరవండి</string>
+    <string name="verse_update_open_website">asgardverse.com తెరవండి</string>
+    <string name="verse_update_safety_title">ఇన్‌స్టాల్ చేయడానికి ముందు తనిఖీ చేయబడుతుంది</string>
+    <string name="verse_update_safety_body">అధికారిక సంతకం, యాప్‌లో ధృవీకరించబడిన SHA-256 భద్రతా కోడ్, మరియు మీ ఫోన్ APKని స్కాన్ చేస్తుంది. సరిపోలని ఫైల్ తొలగించబడుతుంది, ఎప్పుడూ ఇన్‌స్టాల్ చేయబడదు.</string>
+    <string name="verse_update_scan_caption">Verse APK యొక్క ఫోన్ భద్రతా స్కాన్ — ఉత్తీర్ణమైంది, ప్రమాదాలేవీ కనుగొనబడలేదు.</string>
+    <string name="verse_update_step_allow">అనుమతించండి, తర్వాత వెనక్కి వెళ్లి మళ్లీ ఇన్‌స్టాల్ నొక్కండి.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">నిల్వ నిండిపోయింది</string>

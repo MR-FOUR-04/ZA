@@ -1582,6 +1582,18 @@
     <string name="verse_update_copy_code">Kodun tamamını kopyala</string>
     <string name="verse_update_verify_failed_title">Güncelleme güvenliğiniz için durduruldu</string>
     <string name="verse_update_verify_failed_message">İndirilen güncelleme, Verse\'in güvenlik koduyla eşleşmiyor; bu yüzden silindi ve kurulmayacak. Lütfen güncellemeyi resmi sayfadan tekrar indirin.</string>
+    <string name="verse_update_tab_in_app">Uygulama içi güncelleme</string>
+    <string name="verse_update_tab_website">Web sitesinden</string>
+    <string name="verse_update_in_app_body">Önerilir. Verse güncellemeyi buraya indirir ve kurmadan önce güvenlik kodunu kontrol eder.</string>
+    <string name="verse_update_website_body">APK\'yı asgardverse.com adresinden indirin, açın ve Yükle\'ye dokunun.</string>
+    <string name="verse_update_unknown_title">Android izin isteyebilir</string>
+    <string name="verse_update_unknown_body">Android “Bilinmeyen uygulamaları yükle” ifadesini gösterirse Verse veya tarayıcınız için buna izin verin. Bu, Google Play dışından yüklenen uygulamalar için Android\'in normal güvenlik uyarısıdır. Verse\'in güvenli olmadığı anlamına gelmez — yalnızca asgardverse.com adresinden resmi indirme için izin verin.</string>
+    <string name="verse_update_open_settings">Yükleme iznini aç</string>
+    <string name="verse_update_open_website">asgardverse.com adresini aç</string>
+    <string name="verse_update_safety_title">Kurulmadan önce kontrol edilir</string>
+    <string name="verse_update_safety_body">Resmi imza, uygulamada doğrulanan SHA-256 güvenlik kodu ve telefonunuz APK\'yı tarar. Eşleşmeyen bir dosya silinir, asla kurulmaz.</string>
+    <string name="verse_update_scan_caption">Verse APK\'sının telefon güvenlik taraması — geçti, risk tespit edilmedi.</string>
+    <string name="verse_update_step_allow">İzin verin, ardından geri dönüp tekrar Yükle\'ye dokunun.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Depolama dolu</string>

@@ -1561,6 +1561,18 @@
     <string name="verse_update_copy_code">คัดลอกรหัสทั้งหมด</string>
     <string name="verse_update_verify_failed_title">หยุดการอัปเดตเพื่อความปลอดภัยของคุณ</string>
     <string name="verse_update_verify_failed_message">การอัปเดตที่ดาวน์โหลดมาไม่ตรงกับรหัสความปลอดภัยจาก Verse จึงถูกลบและจะไม่ถูกติดตั้ง โปรดดาวน์โหลดการอัปเดตอีกครั้งจากหน้าอย่างเป็นทางการ</string>
+    <string name="verse_update_tab_in_app">อัปเดตในแอป</string>
+    <string name="verse_update_tab_website">จากเว็บไซต์</string>
+    <string name="verse_update_in_app_body">แนะนำ Verse จะดาวน์โหลดการอัปเดตที่นี่และตรวจสอบรหัสความปลอดภัยก่อนติดตั้ง</string>
+    <string name="verse_update_website_body">ดาวน์โหลด APK จาก asgardverse.com เปิดไฟล์นั้น แล้วแตะ ติดตั้ง</string>
+    <string name="verse_update_unknown_title">Android อาจขออนุญาต</string>
+    <string name="verse_update_unknown_body">หาก Android แสดง “ติดตั้งแอปที่ไม่รู้จัก” โปรดอนุญาตสำหรับ Verse หรือเบราว์เซอร์ของคุณ นี่คือข้อความเตือนความปลอดภัยตามปกติของ Android สำหรับแอปที่ติดตั้งนอก Google Play ไม่ได้หมายความว่า Verse ไม่ปลอดภัย — อนุญาตเฉพาะสำหรับการดาวน์โหลดอย่างเป็นทางการจาก asgardverse.com เท่านั้น</string>
+    <string name="verse_update_open_settings">เปิดสิทธิ์การติดตั้ง</string>
+    <string name="verse_update_open_website">เปิด asgardverse.com</string>
+    <string name="verse_update_safety_title">ตรวจสอบก่อนติดตั้ง</string>
+    <string name="verse_update_safety_body">ลายเซ็นอย่างเป็นทางการ รหัสความปลอดภัย SHA-256 ที่ตรวจสอบในแอป และโทรศัพท์ของคุณสแกน APK ไฟล์ที่ไม่ตรงกันจะถูกลบและจะไม่ถูกติดตั้ง</string>
+    <string name="verse_update_scan_caption">การสแกนความปลอดภัยของโทรศัพท์สำหรับ APK ของ Verse — ผ่าน ไม่พบความเสี่ยง</string>
+    <string name="verse_update_step_allow">อนุญาต แล้วกลับไปแตะ ติดตั้ง อีกครั้ง</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">พื้นที่เก็บข้อมูลเต็ม</string>

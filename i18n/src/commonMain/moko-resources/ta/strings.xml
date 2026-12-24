@@ -1555,6 +1555,18 @@
     <string name="verse_update_copy_code">முழுக் குறியீட்டையும் நகலெடு</string>
     <string name="verse_update_verify_failed_title">உங்கள் பாதுகாப்பிற்காக புதுப்பிப்பு நிறுத்தப்பட்டது</string>
     <string name="verse_update_verify_failed_message">பதிவிறக்கம் செய்யப்பட்ட புதுப்பிப்பு Verse இன் பாதுகாப்புக் குறியீட்டுடன் பொருந்தவில்லை, எனவே அது நீக்கப்பட்டது மற்றும் நிறுவப்படாது. அதிகாரப்பூர்வ பக்கத்திலிருந்து புதுப்பிப்பை மீண்டும் பதிவிறக்கவும்.</string>
+    <string name="verse_update_tab_in_app">செயலியிலேயே புதுப்பிப்பு</string>
+    <string name="verse_update_tab_website">இணையதளத்திலிருந்து</string>
+    <string name="verse_update_in_app_body">பரிந்துரைக்கப்படுகிறது. Verse புதுப்பிப்பை இங்கே பதிவிறக்கி, நிறுவுவதற்கு முன் அதன் பாதுகாப்புக் குறியீட்டைச் சரிபார்க்கிறது.</string>
+    <string name="verse_update_website_body">asgardverse.com இலிருந்து APK ஐப் பதிவிறக்கி, அதைத் திறந்து, நிறுவு என்பதைத் தட்டவும்.</string>
+    <string name="verse_update_unknown_title">Android அனுமதி கேட்கலாம்</string>
+    <string name="verse_update_unknown_body">Android “தெரியாத செயலிகளை நிறுவு” என்று காட்டினால், Verse அல்லது உங்கள் உலாவிக்கு அதை அனுமதிக்கவும். Google Play க்கு வெளியே நிறுவப்படும் செயலிகளுக்கான Android இன் வழக்கமான பாதுகாப்பு எச்சரிக்கை இது. Verse பாதுகாப்பற்றது என்று இதற்கு அர்த்தமில்லை — asgardverse.com இலிருந்து அதிகாரப்பூர்வமாகப் பதிவிறக்குவதற்கு மட்டுமே அனுமதிக்கவும்.</string>
+    <string name="verse_update_open_settings">நிறுவல் அனுமதியைத் திற</string>
+    <string name="verse_update_open_website">asgardverse.com ஐத் திற</string>
+    <string name="verse_update_safety_title">நிறுவுவதற்கு முன் சரிபார்க்கப்படுகிறது</string>
+    <string name="verse_update_safety_body">அதிகாரப்பூர்வ கையொப்பம், செயலியில் சரிபார்க்கப்பட்ட SHA-256 பாதுகாப்புக் குறியீடு, மற்றும் உங்கள் தொலைபேசி APK ஐ ஸ்கேன் செய்கிறது. பொருந்தாத கோப்பு நீக்கப்படும், ஒருபோதும் நிறுவப்படாது.</string>
+    <string name="verse_update_scan_caption">Verse APK இன் தொலைபேசி பாதுகாப்பு ஸ்கேன் — வெற்றி, எந்த ஆபத்தும் கண்டறியப்படவில்லை.</string>
+    <string name="verse_update_step_allow">அனுமதிக்கவும், பின்னர் திரும்பிச் சென்று மீண்டும் நிறுவு என்பதைத் தட்டவும்.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">சேமிப்பகம் நிரம்பியுள்ளது</string>

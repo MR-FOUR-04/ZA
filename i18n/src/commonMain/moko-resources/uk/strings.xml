@@ -1547,6 +1547,18 @@
     <string name="verse_update_copy_code">Копіювати повний код</string>
     <string name="verse_update_verify_failed_title">Оновлення зупинено заради вашої безпеки</string>
     <string name="verse_update_verify_failed_message">Завантажене оновлення не відповідає коду безпеки Verse, тому його було видалено й не буде встановлено. Завантажте оновлення знову з офіційної сторінки.</string>
+    <string name="verse_update_tab_in_app">Оновлення в застосунку</string>
+    <string name="verse_update_tab_website">З вебсайту</string>
+    <string name="verse_update_in_app_body">Рекомендовано. Verse завантажує оновлення тут і перевіряє його код безпеки перед встановленням.</string>
+    <string name="verse_update_website_body">Завантажте APK з asgardverse.com, відкрийте його та натисніть «Встановити».</string>
+    <string name="verse_update_unknown_title">Android може попросити дозвіл</string>
+    <string name="verse_update_unknown_body">Якщо Android покаже «Встановлювати невідомі застосунки», дозвольте це для Verse або вашого браузера. Це звичайне попередження безпеки Android для застосунків, які встановлюються поза Google Play. Це не означає, що Verse небезпечний, — дозволяйте це лише для офіційного завантаження з asgardverse.com.</string>
+    <string name="verse_update_open_settings">Відкрити дозвіл на встановлення</string>
+    <string name="verse_update_open_website">Відкрити asgardverse.com</string>
+    <string name="verse_update_safety_title">Перевіряється перед встановленням</string>
+    <string name="verse_update_safety_body">Офіційний підпис, код безпеки SHA-256, перевірений у застосунку, а ваш телефон сканує APK. Файл, який не відповідає, видаляється і ніколи не встановлюється.</string>
+    <string name="verse_update_scan_caption">Сканування безпеки телефону для APK Verse — пройдено, ризиків не виявлено.</string>
+    <string name="verse_update_step_allow">Дозвольте, потім поверніться та знову натисніть «Встановити».</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Сховище переповнене</string>

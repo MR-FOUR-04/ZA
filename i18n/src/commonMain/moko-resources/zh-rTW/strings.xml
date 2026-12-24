@@ -1567,6 +1567,18 @@
     <string name="verse_update_copy_code">複製完整代碼</string>
     <string name="verse_update_verify_failed_title">已為您的安全停止更新</string>
     <string name="verse_update_verify_failed_message">下載的更新與 Verse 的安全代碼不符，因此已被刪除且不會安裝。請從官方頁面重新下載更新。</string>
+    <string name="verse_update_tab_in_app">應用程式內更新</string>
+    <string name="verse_update_tab_website">從網站更新</string>
+    <string name="verse_update_in_app_body">建議使用。Verse 會在此處下載更新，並在安裝前檢查其安全碼。</string>
+    <string name="verse_update_website_body">從 asgardverse.com 下載 APK，開啟它，然後點按「安裝」。</string>
+    <string name="verse_update_unknown_title">Android 可能會要求權限</string>
+    <string name="verse_update_unknown_body">如果 Android 顯示「安裝不明應用程式」，請為 Verse 或您的瀏覽器允許此操作。這是 Android 對於從 Google Play 以外安裝的應用程式的正常安全提示。這並不表示 Verse 不安全——僅為從 asgardverse.com 官方下載的檔案允許此操作。</string>
+    <string name="verse_update_open_settings">開啟安裝權限</string>
+    <string name="verse_update_open_website">開啟 asgardverse.com</string>
+    <string name="verse_update_safety_title">安裝前會進行檢查</string>
+    <string name="verse_update_safety_body">官方簽章、在應用程式中驗證的 SHA-256 安全碼，且您的手機會掃描 APK。不相符的檔案會被刪除，絕不會安裝。</string>
+    <string name="verse_update_scan_caption">手機對 Verse APK 的安全掃描——已通過，未偵測到風險。</string>
+    <string name="verse_update_step_allow">允許後，返回並再次點按「安裝」。</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">儲存空間已滿</string>
