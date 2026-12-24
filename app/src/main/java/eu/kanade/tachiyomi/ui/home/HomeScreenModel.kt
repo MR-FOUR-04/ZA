@@ -16,6 +16,7 @@ import eu.kanade.tachiyomi.source.CatalogueSource
 import eu.kanade.tachiyomi.util.chapter.getNextUnread
 import eu.kanade.tachiyomi.util.episode.getNextUnseen
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
@@ -27,6 +28,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
@@ -108,6 +110,27 @@ class HomeScreenModel(
             animeStores,
             mangaStores,
         ).isEmpty()
+    }.stateIn(screenModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /**
+     * True once at least one enabled source can feed the Home
+     * catalog (English or Arabic, the catalog languages); false
+     * when the user has no such source installed/enabled; null
+     * while unknown. Home uses this — not store enablement — to
+     * choose between the "add sources" empty state and the
+     * network error state: having a store enabled but no source
+     * installed is not a connection failure.
+     */
+    val hasCatalogSources: StateFlow<Boolean?> = combine(
+        getEnabledMangaSources.subscribe(),
+        getEnabledAnimeSources.subscribe(),
+    ) { mangaSources, animeSources ->
+        fun isCatalogLanguage(lang: String): Boolean {
+            val base = lang.trim().lowercase().substringBefore('-').substringBefore('_')
+            return base == "en" || base == "ar"
+        }
+        mangaSources.any { isCatalogLanguage(it.lang) } ||
+            animeSources.any { isCatalogLanguage(it.lang) }
     }.stateIn(screenModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     suspend fun getNextUnreadChapter(
@@ -1560,7 +1583,7 @@ class HomeScreenModel(
             val fetchGeneration = currentPopularGeneration()
             var fetchSucceeded = false
             val popular = try {
-                loadPopularRows().also { fetchSucceeded = true }
+                loadPopularRows(onRow = ::publishPopularRow).also { fetchSucceeded = true }
             } catch (e: CancellationException) {
                 // A force-restart cancelled this fetch: publish
                 // nothing instead of wiping the retained rows
@@ -1633,12 +1656,12 @@ class HomeScreenModel(
                 val tierAtPopularFetch = sourcePreferences.mangaContentTier()
                 var popularFetchGeneration: PopularVisibilityGeneration? = null
                 val generation = currentPopularGeneration()
-                val result = runCatching { loadPopularRows() }
+                val result = runCatching { loadPopularRows(onRow = ::publishPopularRow) }
                 if (result.isSuccess) popularFetchGeneration = generation
                 val popular = result.getOrDefault(emptyList())
                 val freshPopular = if (sourcePreferences.mangaContentTier() != tierAtPopularFetch) {
                     val freshGen = currentPopularGeneration()
-                    val freshResult = runCatching { loadPopularRows() }
+                    val freshResult = runCatching { loadPopularRows(onRow = ::publishPopularRow) }
                     if (freshResult.isSuccess) popularFetchGeneration = freshGen
                     freshResult.getOrDefault(popular)
                 } else {
@@ -2040,7 +2063,49 @@ class HomeScreenModel(
         return url.substring(0, trimmedEnd) + url.substring(pathEnd)
     }
 
-    private suspend fun loadPopularRows(): List<PopularRow> {
+    private val popularPublishLock = Any()
+
+    /**
+     * Merges one freshly landed popular row into the retained set
+     * and publishes immediately, so Home shows the first source's
+     * works while slower sources are still fetching. Visibility
+     * is re-derived at write time exactly like the final publish.
+     */
+    private fun publishPopularRow(row: PopularRow) {
+        synchronized(popularPublishLock) {
+            rawPopularRows = rawPopularRows.filterNot {
+                it.sourceId == row.sourceId && it.isAnime == row.isAnime
+            } + row
+            val snapshot = rawPopularRows
+            mutableState.update { state ->
+                val writeTier = sourcePreferences.mangaContentTier()
+                val visible = snapshot.mapNotNull { candidate ->
+                    visiblePopularRow(candidate, writeTier, mangaWarnings(), animeWarnings())
+                        ?.let { visibleRow ->
+                            visibleRow.copy(
+                                mangaEntries = shuffleForCurrentSixHourWindow(
+                                    visibleRow.mangaEntries,
+                                    salt = visibleRow.sourceId,
+                                ),
+                                animeEntries = shuffleForCurrentSixHourWindow(
+                                    visibleRow.animeEntries,
+                                    salt = visibleRow.sourceId,
+                                ),
+                            )
+                        }
+                }
+                state.copy(
+                    popularRows = visible,
+                    hasLoadedOnce = true,
+                    loadFailed = false,
+                )
+            }
+        }
+    }
+
+    private suspend fun loadPopularRows(
+        onRow: ((PopularRow) -> Unit)? = null,
+    ): List<PopularRow> {
         // Popular rows follow the content tier like every other
         // discovery surface: only tier-visible sources are asked,
         // so adult covers never reach Home below ALL.
@@ -2092,8 +2157,8 @@ class HomeScreenModel(
                     // fetch, never a paging loop. A failed page
                     // 2 keeps the deduped first page.
                     var fetched = firstPage.mangas.distinctBy { popularUrlDedupeKey(it.url) }
-                    if (fetched.size < POPULAR_ROW_SIZE && firstPage.hasNextPage) {
-                        val secondPage = withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
+                    if (fetched.size < 8 && firstPage.hasNextPage) {
+                        val secondPage = withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
                             runCatching { catalogue.getPopularManga(2) }.getOrNull()
                         }
                         if (secondPage != null) {
@@ -2134,8 +2199,8 @@ class HomeScreenModel(
                     // never shrink the row while unique works
                     // sit further down the page or on page 2.
                     var fetched = firstPage.animes.distinctBy { popularUrlDedupeKey(it.url) }
-                    if (fetched.size < POPULAR_ROW_SIZE && firstPage.hasNextPage) {
-                        val secondPage = withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
+                    if (fetched.size < 8 && firstPage.hasNextPage) {
+                        val secondPage = withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
                             runCatching { catalogue.getPopularAnime(2) }.getOrNull()
                         }
                         if (secondPage != null) {
@@ -2163,7 +2228,34 @@ class HomeScreenModel(
                     }
                 }
             }
-            (mangaJobs + animeJobs).awaitAll().filterNotNull()
+            // Progressive publish: rows are handed to [onRow] as
+            // each source lands (after that row's own adult
+            // verdicts), so the slowest source or language never
+            // gates the whole catalog. Verdict jobs run beside
+            // the remaining fetches under one shared semaphore.
+            val verdictSemaphore = Semaphore(POPULAR_ADULT_PARALLELISM)
+            val pending = (mangaJobs + animeJobs).toMutableList()
+            val finishJobs = mutableListOf<Deferred<PopularRow?>>()
+            while (pending.isNotEmpty()) {
+                val (done, row) = select {
+                    pending.forEach { deferred ->
+                        deferred.onAwait { deferred to it }
+                    }
+                }
+                pending.remove(done)
+                if (row != null) {
+                    finishJobs += async {
+                        val resolved = if (tier == MangaContentTier.ALL) {
+                            row
+                        } else {
+                            resolvePopularRowVerdicts(row, verdictSemaphore)
+                        }
+                        onRow?.invoke(resolved)
+                        resolved
+                    }
+                }
+            }
+            finishJobs.awaitAll().filterNotNull()
         }
         // Per-entry conf-3 adult resolution, the same exact
         // pass library entries get: source-level gating alone
@@ -2177,7 +2269,7 @@ class HomeScreenModel(
         // at most ten rows of [POPULAR_ROW_SIZE] entries,
         // four lookups at a time, and it runs only on this
         // trending-empty fallback path.
-        val resolvedRows = resolvePopularAdultVerdicts(rows)
+        val resolvedRows = rows
         // Re-check after the fetch: a tier lowered mid-fetch
         // drops rows from sources that are no longer visible.
         // Derivation (source + entry verdicts) is repeated at
@@ -2611,7 +2703,8 @@ class HomeScreenModel(
 
     private companion object {
         const val SIX_HOUR_MS = 6L * 60L * 60L * 1000L
-        const val POPULAR_TIMEOUT_MS = 10_000L
+        const val POPULAR_TIMEOUT_MS = 6_000L
+        const val POPULAR_PAGE2_TIMEOUT_MS = 4_000L
         const val POPULAR_ROW_SIZE = 15
         const val FEATURED_COUNT = 5
 

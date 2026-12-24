@@ -1,6 +1,19 @@
 package eu.kanade.tachiyomi.ui.firstrun
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.RectVectorConverter
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -21,9 +34,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,7 +63,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
@@ -54,6 +73,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
@@ -91,14 +112,18 @@ import eu.kanade.tachiyomi.ui.sources.SourcesScreen
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.verse_tour_browse
+import tachiyomi.i18n.verse_tour_browse_title
 import tachiyomi.i18n.verse_tour_done
 import tachiyomi.i18n.verse_tour_done_title
 import tachiyomi.i18n.verse_tour_finish
 import tachiyomi.i18n.verse_tour_home
+import tachiyomi.i18n.verse_tour_home_title
 import tachiyomi.i18n.verse_tour_library
+import tachiyomi.i18n.verse_tour_library_title
 import tachiyomi.i18n.verse_tour_next
 import tachiyomi.i18n.verse_tour_skip
 import tachiyomi.i18n.verse_tour_sources_hint
+import tachiyomi.i18n.verse_tour_sources_title
 import tachiyomi.i18n.verse_tour_start_reading
 import tachiyomi.i18n.verse_tour_step_progress
 import tachiyomi.presentation.core.components.material.padding
@@ -223,16 +248,42 @@ private data class TourStep(
     val targetId: String?,
     val textRes: StringResource,
     val titleRes: StringResource? = null,
+    val icon: ImageVector,
 )
 
 private val tourSteps = listOf(
-    TourStep(VerseTourController.TARGET_HOME, MR.strings.verse_tour_home),
-    TourStep(VerseTourController.TARGET_DISCOVER, MR.strings.verse_tour_browse),
+    TourStep(
+        VerseTourController.TARGET_HOME,
+        MR.strings.verse_tour_home,
+        MR.strings.verse_tour_home_title,
+        Icons.Filled.Home,
+    ),
+    TourStep(
+        VerseTourController.TARGET_DISCOVER,
+        MR.strings.verse_tour_browse,
+        MR.strings.verse_tour_browse_title,
+        Icons.Filled.Explore,
+    ),
     // Honest copy: the spotlight tap advances the tour; the real
     // download happens from the button after the tour ends.
-    TourStep(VerseTourController.TARGET_DOWNLOAD_ALL, MR.strings.verse_tour_sources_hint),
-    TourStep(VerseTourController.TARGET_LIBRARY, MR.strings.verse_tour_library),
-    TourStep(null, MR.strings.verse_tour_done, MR.strings.verse_tour_done_title),
+    TourStep(
+        VerseTourController.TARGET_DOWNLOAD_ALL,
+        MR.strings.verse_tour_sources_hint,
+        MR.strings.verse_tour_sources_title,
+        Icons.Filled.Download,
+    ),
+    TourStep(
+        VerseTourController.TARGET_LIBRARY,
+        MR.strings.verse_tour_library,
+        MR.strings.verse_tour_library_title,
+        Icons.Filled.LibraryBooks,
+    ),
+    TourStep(
+        null,
+        MR.strings.verse_tour_done,
+        MR.strings.verse_tour_done_title,
+        Icons.Filled.CheckCircle,
+    ),
 )
 
 @Composable
@@ -392,8 +443,9 @@ fun VerseTourOverlay(
                 // the popup window.
                 .semantics { isTraversalGroup = true }
                 .onGloballyPositioned {
-                    overlayOrigin = it.positionOnScreen()
-                    overlayMeasured = true
+                    val origin = it.positionOnScreen()
+                    if (overlayOrigin != origin) overlayOrigin = origin
+                    if (!overlayMeasured) overlayMeasured = true
                 },
         ) {
             val tourMaxWidth = maxWidth
@@ -415,6 +467,28 @@ fun VerseTourOverlay(
                     bottom = (it.bottom + holePadding).coerceAtMost(maxHeightPx),
                 )
             }
+            // The spotlight glides between targets instead of
+            // teleporting: the animated rect is read inside the
+            // Canvas draw block, so animation frames redraw the
+            // scrim only and never recompose the overlay. The
+            // first hole snaps (no glide from a stale position);
+            // a null hole (target not rendered yet) keeps the
+            // last rect parked while the scrim shows no hole.
+            val holeAnimatable = remember { Animatable(Rect.Zero, RectVectorConverter) }
+            var holeSnapped by remember { mutableStateOf(false) }
+            LaunchedEffect(hole) {
+                if (hole != null) {
+                    if (!holeSnapped) {
+                        holeAnimatable.snapTo(hole)
+                        holeSnapped = true
+                    } else {
+                        holeAnimatable.animateTo(
+                            hole,
+                            spring(stiffness = Spring.StiffnessMediumLow),
+                        )
+                    }
+                }
+            }
             val ringColor = MaterialTheme.colorScheme.primary
             val scrimPath = remember { Path() }
 
@@ -429,7 +503,7 @@ fun VerseTourOverlay(
                 if (hole != null) {
                     scrimPath.addRoundRect(
                         RoundRect(
-                            rect = hole,
+                            rect = holeAnimatable.value,
                             cornerRadius = CornerRadius(VerseRadius.card.toPx()),
                         ),
                     )
@@ -438,8 +512,8 @@ fun VerseTourOverlay(
                 if (hole != null) {
                     drawRoundRect(
                         color = ringColor,
-                        topLeft = hole.topLeft,
-                        size = hole.size,
+                        topLeft = holeAnimatable.value.topLeft,
+                        size = holeAnimatable.value.size,
                         cornerRadius = CornerRadius(VerseRadius.card.toPx()),
                         style = Stroke(width = 2.dp.toPx()),
                     )
@@ -488,6 +562,12 @@ fun VerseTourOverlay(
                 )
             }
 
+            val cardVisible = overlayMeasured && (hole == null || cardHeightPx > 0)
+            val cardAlpha by animateFloatAsState(
+                targetValue = if (cardVisible) 1f else 0f,
+                animationSpec = tween(durationMillis = 220),
+                label = "tourCardAlpha",
+            )
             val marginPx = with(density) { MaterialTheme.padding.medium.toPx() }
             val gapPx = with(density) { MaterialTheme.padding.medium.toPx() }
             val cardModifier = if (hole == null) {
@@ -545,13 +625,10 @@ fun VerseTourOverlay(
                     // moves to the spotlight. TalkBack is
                     // unaffected: alpha never removed the
                     // card from the semantics tree.
-                    .alpha(
-                        if (overlayMeasured && (hole == null || cardHeightPx > 0)) {
-                            1f
-                        } else {
-                            0f
-                        },
-                    )
+                    .graphicsLayer {
+                        alpha = cardAlpha
+                        translationY = (1f - cardAlpha) * 24.dp.toPx()
+                    }
                     .onSizeChanged { cardHeightPx = it.height },
                 shape = RoundedCornerShape(VerseRadius.card),
                 colors = CardDefaults.cardColors(
@@ -559,13 +636,15 @@ fun VerseTourOverlay(
                 ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
             ) {
-                // Keyed by step so each step starts unscrolled:
-                // a scroll position earned on a tall step must
-                // not hide the next step's first line.
-                key(stepIndex) {
+                // Each step starts unscrolled: a scroll position
+                // earned on a tall step must not hide the next
+                // step's first line.
+                val cardScrollState = rememberScrollState()
+                LaunchedEffect(stepIndex) { cardScrollState.scrollTo(0) }
+                run {
                     Column(
                         modifier = Modifier
-                            .verticalScroll(rememberScrollState())
+                            .verticalScroll(cardScrollState)
                             .padding(MaterialTheme.padding.large),
                         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
                     ) {
@@ -573,41 +652,87 @@ fun VerseTourOverlay(
                         // announced as it appears, so a screen-reader
                         // user hears the step change without hunting
                         // for the card.
-                        Column(
-                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
-                        ) {
-                            Text(
-                                text = stringResource(
-                                    MR.strings.verse_tour_step_progress,
-                                    stepIndex + 1,
-                                    tourSteps.size,
+                        AnimatedContent(
+                            targetState = stepIndex,
+                            transitionSpec = {
+                                (fadeIn(tween(180)) + slideInVertically { it / 6 })
+                                    .togetherWith(fadeOut(tween(120)))
+                            },
+                            label = "tourStepContent",
+                        ) { index ->
+                            val animatedStep = tourSteps[index]
+                            Column(
+                                modifier = Modifier.semantics {
+                                    liveRegion = LiveRegionMode.Polite
+                                },
+                                verticalArrangement = Arrangement.spacedBy(
+                                    MaterialTheme.padding.small,
                                 ),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            step.titleRes?.let { titleRes ->
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(
+                                        MaterialTheme.padding.small,
+                                    ),
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(40.dp)
+                                            .background(
+                                                MaterialTheme.colorScheme.primaryContainer,
+                                                CircleShape,
+                                            ),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(
+                                            imageVector = animatedStep.icon,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            modifier = Modifier.size(22.dp),
+                                        )
+                                    }
+                                    Column {
+                                        Text(
+                                            text = stringResource(
+                                                MR.strings.verse_tour_step_progress,
+                                                index + 1,
+                                                tourSteps.size,
+                                            ),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                        animatedStep.titleRes?.let { titleRes ->
+                                            Text(
+                                                text = stringResource(titleRes),
+                                                style = MaterialTheme.typography.titleLarge,
+                                                fontWeight = FontWeight.Bold,
+                                            )
+                                        }
+                                    }
+                                }
                                 Text(
-                                    text = stringResource(titleRes),
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold,
+                                    text = stringResource(animatedStep.textRes),
+                                    style = MaterialTheme.typography.bodyLarge,
                                 )
                             }
-                            Text(
-                                text = stringResource(step.textRes),
-                                style = MaterialTheme.typography.bodyLarge,
-                            )
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             tourSteps.indices.forEach { index ->
+                                val dotWidth by animateDpAsState(
+                                    targetValue = if (index == stepIndex) 24.dp else 8.dp,
+                                    animationSpec = spring(
+                                        stiffness = Spring.StiffnessMediumLow,
+                                    ),
+                                    label = "tourDot",
+                                )
                                 Surface(
-                                    shape = CircleShape,
+                                    shape = RoundedCornerShape(4.dp),
                                     color = if (index == stepIndex) {
                                         MaterialTheme.colorScheme.primary
                                     } else {
                                         MaterialTheme.colorScheme.surfaceVariant
                                     },
-                                    modifier = Modifier.size(8.dp),
+                                    modifier = Modifier.size(width = dotWidth, height = 8.dp),
                                 ) {}
                             }
                         }

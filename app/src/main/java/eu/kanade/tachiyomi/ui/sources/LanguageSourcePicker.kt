@@ -208,8 +208,7 @@ internal fun LanguageSourcePickerCard(
             .padding(
                 horizontal = MaterialTheme.padding.medium,
                 vertical = MaterialTheme.padding.small,
-            )
-            .tourTarget(VerseTourController.TARGET_DOWNLOAD_ALL),
+            ),
         shape = RoundedCornerShape(VerseRadius.card),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),

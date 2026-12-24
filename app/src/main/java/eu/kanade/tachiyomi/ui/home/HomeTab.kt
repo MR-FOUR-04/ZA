@@ -220,6 +220,7 @@ data object HomeTab : Tab {
         val screenModel = rememberScreenModel { HomeScreenModel() }
         val state by screenModel.state.collectAsState()
         val noStoresEnabled by screenModel.noStoresEnabled.collectAsState()
+        val hasCatalogSources by screenModel.hasCatalogSources.collectAsState()
         // The hidden-titles note opens the shared content
         // tier dialog (the same one Library's notice opens,
         // biometric gate on raises included) instead of
@@ -506,7 +507,7 @@ data object HomeTab : Tab {
                                             modifier = Modifier.fillMaxWidth(),
                                             contentAlignment = Alignment.Center,
                                         ) {
-                                            if (state.loadFailed && noStoresEnabled == false) {
+                                            if (state.loadFailed && hasCatalogSources == true) {
                                                 ErrorState(
                                                     message = stringResource(
                                                         MR.strings.verse_home_error_message,
@@ -516,7 +517,7 @@ data object HomeTab : Tab {
                                                         HomeScreen.requestBadgeAdultRetry()
                                                     },
                                                 )
-                                            } else if (noStoresEnabled == true) {
+                                            } else if (hasCatalogSources == false || noStoresEnabled == true) {
                                                 EmptyState(
                                                     title = stringResource(
                                                         MR.strings.home_empty_title,
