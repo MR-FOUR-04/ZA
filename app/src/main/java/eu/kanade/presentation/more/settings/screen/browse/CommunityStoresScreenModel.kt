@@ -363,15 +363,16 @@ class CommunityStoresScreenModel(
     }
 
     private fun buildCatalogSources(): List<LanguageSourceItem> {
-        val allowedWarnings = sourcePreferences.mangaContentTier().enabledWarnings()
         val seenPkgs = mutableSetOf<String>()
         val items = mutableListOf<LanguageSourceItem>()
         val publicStores = CommunityStoreCatalog.entries.filter { !it.selfHosted }
 
-        // Manga / Manhwa / Manhua sources
-        for (extension in mangaAvailable) {
+        // Manga / Manhwa / Manhua sources (strictly safe, curated AR 10 / EN 20)
+        val filteredManga = eu.kanade.tachiyomi.extension.util.SafeExtensionFilter.filterMangaList(
+            mangaAvailable.filter { !it.isNsfw },
+        )
+        for (extension in filteredManga) {
             val installed = extension.pkgName in mangaInstalledPkgs
-            if (!installed && extension.contentWarning !in allowedWarnings) continue
             val store = publicStores.firstOrNull {
                 it.side == CommunityStore.Side.MANGA && belongsTo(extension, it)
             } ?: continue
@@ -389,13 +390,12 @@ class CommunityStoresScreenModel(
             )
         }
 
-        // Anime sources (excluding live-action short-drama & Hollywood movie junk)
-        for (extension in animeAvailable) {
-            if (mihon.domain.extension.NonAnimeExtensionFilter.isNonAnimeJunk(extension.name, extension.pkgName)) {
-                continue
-            }
+        // Anime sources (strictly safe, curated AR 10 / EN 20, no AniList tracker or junk)
+        val filteredAnime = eu.kanade.tachiyomi.extension.util.SafeExtensionFilter.filterAnimeList(
+            animeAvailable.filter { !it.isNsfw },
+        )
+        for (extension in filteredAnime) {
             val installed = extension.pkgName in animeInstalledPkgs
-            if (!installed && extension.contentWarning !in allowedWarnings) continue
             val store = publicStores.firstOrNull {
                 it.side == CommunityStore.Side.ANIME && belongsTo(extension, it)
             } ?: continue

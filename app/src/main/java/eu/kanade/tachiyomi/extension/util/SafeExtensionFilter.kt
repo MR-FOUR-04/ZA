@@ -62,28 +62,50 @@ object SafeExtensionFilter {
         setOf("tapas"),
     )
 
-    // 3. Top 20 English anime sources (ordered by priority)
+    // 3. Top 10 Arabic anime sources (ordered by priority; only real anime streaming sites)
+    private val ALLOWED_AR_ANIME_GROUPS: List<Set<String>> = listOf(
+        setOf("anime4up"),
+        setOf("witanime"),
+        setOf("okanime"),
+        setOf("animelek"),
+        setOf("animeblkom"),
+        setOf("animerco"),
+        setOf("arabanime"),
+        setOf("xsanime"),
+        setOf("animeiat"),
+        setOf("arabseed", "faselhd", "egydead"),
+    )
+
+    // 4. Top 20 English anime sources (verified live in Kholbi Revived & Yuzono; excludes AniList tracker)
     private val ALLOWED_EN_ANIME_GROUPS: List<Set<String>> = listOf(
         setOf("hianime", "zoro", "aniwatch"),
         setOf("animepahe"),
         setOf("gogoanime", "anitaku"),
         setOf("allanime"),
-        setOf("miruro"),
-        setOf("aniplay"),
         setOf("kickassanime"),
         setOf("nineanime", "aniwave"),
         setOf("animeheaven"),
-        setOf("yugenanime"),
+        setOf("animegg"),
         setOf("animeowl"),
-        setOf("animekai"),
-        setOf("sudatchi"),
         setOf("animeonsen"),
-        setOf("fouranime"),
+        setOf("sudatchi"),
         setOf("kaido"),
         setOf("animesuge"),
-        setOf("anilist"),
-        setOf("crunchyroll"),
-        setOf("animegg"),
+        setOf("animeparadise"),
+        setOf("animetake"),
+        setOf("animex"),
+        setOf("animekhor"),
+        setOf("anizone"),
+        setOf("hikari"),
+        setOf("kayoanime"),
+        setOf("animension"),
+        setOf("animeflix"),
+        setOf("anigato"),
+        setOf("anichan"),
+        setOf("bestdubbedanime"),
+        setOf("donghuastream"),
+        setOf("kissanime"),
+        setOf("subsplease"),
     )
 
     private fun matchesToken(lowerPkg: String, token: String): Boolean {
@@ -160,7 +182,12 @@ object SafeExtensionFilter {
 
         val arList = safe
             .filter { baseLang(it.lang) == "ar" }
-            .sortedBy { it.name.lowercase(Locale.ROOT) }
+            .sortedWith(
+                compareBy<AnimeExtension.Available> {
+                    val rank = rankInGroups(it.pkgName, ALLOWED_AR_ANIME_GROUPS)
+                    if (rank >= 0) rank else Int.MAX_VALUE
+                }.thenBy { it.name.lowercase(Locale.ROOT) },
+            )
             .take(MAX_AR_ANIME)
 
         val enList = safe

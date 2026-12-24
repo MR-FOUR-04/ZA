@@ -291,26 +291,6 @@ data class SourcesScreen(
                     }
                 }
 
-                item(key = "tier") {
-                    NavigationRow(
-                        title = stringResource(MR.strings.pref_manga_content_tier),
-                        subtitle = stringResource(
-                            when (contentTier) {
-                                MangaContentTier.SAFE_ONLY ->
-                                    MR.strings.pref_manga_content_tier_safe_only
-
-                                MangaContentTier.SAFE_AND_MIXED ->
-                                    MR.strings.pref_manga_content_tier_safe_only
-
-                                MangaContentTier.ALL ->
-                                    MR.strings.pref_manga_content_tier_all
-                            },
-                        ),
-                        icon = { Icon(Icons.Outlined.Shield, contentDescription = null) },
-                        onClick = { showTierDialog = true },
-                    )
-                }
-
                 item(key = "my-sources-header") {
                     SectionHeader(title = stringResource(MR.strings.verse_your_sources))
                 }
@@ -585,40 +565,7 @@ data class SourcesScreen(
                     }
                 }
 
-                item(key = "advanced-stores-toggle") {
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(MR.strings.verse_sources_advanced_stores),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        },
-                        leadingContent = {
-                            Icon(
-                                imageVector = Icons.Outlined.Extension,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        },
-                        trailingContent = {
-                            Icon(
-                                imageVector = if (showAdvancedStores) {
-                                    Icons.Outlined.ExpandLess
-                                } else {
-                                    Icons.Outlined.ExpandMore
-                                },
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        },
-                        modifier = Modifier.clickable {
-                            showAdvancedStores = !showAdvancedStores
-                        },
-                    )
-                }
-
-                if (showAdvancedStores) {
+                if (false && showAdvancedStores) {
                     if (storesSuccess == null && storesState !is CommunityStoresState.Error) {
                         item(key = "stores-loading-header") {
                             SectionHeader(

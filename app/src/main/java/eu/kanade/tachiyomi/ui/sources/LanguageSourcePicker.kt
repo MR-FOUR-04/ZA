@@ -174,11 +174,15 @@ internal fun LanguageSourcePickerCard(
                 }
                 if (!sideOk) return@filter false
 
-                val langOk = if (selectedLang == PICKER_ALL_LANG) {
-                    true
-                } else {
-                    val base = item.lang.substringBefore('-')
-                    base == selectedLang || item.lang == "all"
+                val langOk = when (selectedLang) {
+                    PICKER_ALL_LANG -> true
+
+                    "en" -> {
+                        val base = item.lang.substringBefore('-')
+                        base == "en" || item.lang == "all"
+                    }
+
+                    else -> item.lang.substringBefore('-') == selectedLang
                 }
                 if (!langOk) return@filter false
 
