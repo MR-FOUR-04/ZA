@@ -37,6 +37,29 @@ object EpisodeRecognition {
      */
     private val unwantedWhiteSpace = Regex("""\s(?=extra|special|omake)""")
 
+    /**
+     * Explicit episode markers, incl. Arabic filenames
+     * ("الحلقة ١٢", "حلقة-12"): these must win over the
+     * first-number fallback, so a year or season number
+     * earlier in the name is not taken as the episode.
+     */
+    private val explicitEpisode = Regex(
+        """(?:(?<![a-z])(?:episode|ep)|الحلقة|حلقة)\s*[.\-_:/#]*\s*$NUMBER_PATTERN""",
+    )
+
+    private fun normalizeDigits(value: String): String = buildString(value.length) {
+        for (char in value) {
+            append(
+                when (char) {
+                    in '٠'..'٩' -> '0' + (char - '٠')
+                    in '۰'..'۹' -> '0' + (char - '۰')
+                    '٫' -> '.'
+                    else -> char
+                },
+            )
+        }
+    }
+
     fun parseEpisodeNumber(animeTitle: String, episodeName: String, episodeNumber: Double? = null): Double {
         // If episode number is known return.
         if (episodeNumber != null && (episodeNumber == -2.0 || episodeNumber > -1.0)) {
@@ -44,9 +67,9 @@ object EpisodeRecognition {
         }
 
         // Get episode title with lower case
-        var cleanEpisodeName = episodeName.lowercase()
+        var cleanEpisodeName = normalizeDigits(episodeName).lowercase()
             // Remove anime title from episode title.
-            .replace(animeTitle.lowercase(), "").trim()
+            .replace(normalizeDigits(animeTitle).lowercase(), "").trim()
             // Remove comma's or hyphens.
             .replace(',', '.')
             .replace('-', '.')
@@ -56,6 +79,23 @@ object EpisodeRecognition {
         // Remove all tags while they exist
         while (tagRegex.containsMatchIn(cleanEpisodeName)) {
             cleanEpisodeName = tagRegex.replace(cleanEpisodeName, "")
+        }
+
+        // An explicit marker ("Episode 12", "الحلقة ١٢") wins
+        // unless a real episode number already precedes it;
+        // volume/season tags and a bare year before the marker
+        // do not count as a preceding episode number.
+        explicitEpisode.find(cleanEpisodeName)?.let { match ->
+            val prefix = unwanted.replace(
+                cleanEpisodeName.substring(0, match.range.first),
+                "",
+            )
+            val prefixNumbers = number.findAll(prefix).map {
+                it.groups[1]?.value?.toIntOrNull()
+            }.toList()
+            if (prefixNumbers.all { it != null && it in 1900..2099 }) {
+                return getEpisodeNumberFromMatch(match)
+            }
         }
 
         val numberMatch = number.findAll(cleanEpisodeName)

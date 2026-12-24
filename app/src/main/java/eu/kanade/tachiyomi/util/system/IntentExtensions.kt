@@ -14,24 +14,26 @@ import java.io.Serializable
 fun Uri.toShareIntent(context: Context, type: String = "image/*", message: String? = null): Intent {
     val uri = this
 
+    val isWebUrl = uri.scheme == "http" || uri.scheme == "https"
     val shareIntent = Intent(Intent.ACTION_SEND).apply {
-        when (uri.scheme) {
-            "http", "https" -> {
-                putExtra(Intent.EXTRA_TEXT, uri.toString())
-            }
-
-            "content" -> {
-                message?.let { putExtra(Intent.EXTRA_TEXT, it) }
-                putExtra(Intent.EXTRA_STREAM, uri)
-            }
+        if (isWebUrl) {
+            putExtra(Intent.EXTRA_TEXT, message ?: uri.toString())
+        } else {
+            // content:// and file:// both share as a stream;
+            // file:// previously fell through with no payload
+            // at all, producing an empty share sheet.
+            message?.let { putExtra(Intent.EXTRA_TEXT, it) }
+            putExtra(Intent.EXTRA_STREAM, uri)
         }
         clipData = ClipData.newRawUri(null, uri)
-        setType(type)
+        // A web URL is text whatever the caller defaulted to;
+        // typing it image/* hid every text-capable target.
+        setType(if (isWebUrl) "text/plain" else type)
         flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
     }
 
     return Intent.createChooser(shareIntent, context.stringResource(MR.strings.action_share)).apply {
-        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION
     }
 }
 

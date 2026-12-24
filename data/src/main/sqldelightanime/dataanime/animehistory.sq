@@ -9,6 +9,7 @@ CREATE TABLE animehistory(
 );
 
 CREATE INDEX animehistory_history_episode_id_index ON animehistory(episode_id);
+CREATE INDEX animehistory_last_seen_index ON animehistory(last_seen);
 
 getHistoryByAnimeId:
 SELECT

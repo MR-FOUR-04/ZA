@@ -1,0 +1,10 @@
+-- Verse batch 5: indexes for hot queries that were full table scans:
+-- category joins (libraryView), chapter-by-url lookups, history ordered
+-- by last_read, updates ordered by date_fetch, entry lookup by
+-- (source, url). Index creation only; no data change.
+CREATE INDEX mangas_categories_manga_id_index ON mangas_categories(manga_id);
+CREATE INDEX mangas_categories_category_id_index ON mangas_categories(category_id);
+CREATE INDEX chapters_url_index ON chapters(url);
+CREATE INDEX chapters_date_fetch_index ON chapters(date_fetch);
+CREATE INDEX history_last_read_index ON history(last_read);
+CREATE INDEX mangas_source_url_index ON mangas(source, url);

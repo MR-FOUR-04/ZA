@@ -22,11 +22,17 @@ class NetworkHelper(
             .cookieJar(cookieJar)
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
+            // Default write timeout is 10s, which kills sync/backup
+            // uploads on slow mobile uplinks mid-body.
+            .writeTimeout(30, TimeUnit.SECONDS)
+            // Home/search fan out to every installed source at once;
+            // OkHttp's default 5 idle connections churns TLS handshakes.
+            .connectionPool(okhttp3.ConnectionPool(10, 5, TimeUnit.MINUTES))
             .callTimeout(2, TimeUnit.MINUTES)
             .cache(
                 Cache(
                     directory = File(context.cacheDir, "network_cache"),
-                    maxSize = 5L * 1024 * 1024, // 5 MiB
+                    maxSize = 25L * 1024 * 1024, // 25 MiB: 5 MiB evicted catalog/metadata responses constantly
                 ),
             )
             .addInterceptor(UncaughtExceptionInterceptor())
@@ -41,6 +47,14 @@ class NetworkHelper(
         if (preferences.verboseLogging().get()) {
             val httpLoggingInterceptor = HttpLoggingInterceptor().apply {
                 level = HttpLoggingInterceptor.Level.HEADERS
+                // Verbose logs get shared for bug reports; never put
+                // credentials or session cookies in logcat.
+                redactHeader("Authorization")
+                redactHeader("Cookie")
+                redactHeader("Set-Cookie")
+                redactHeader("X-Api-Key")
+                redactHeader("Api-Key")
+                redactHeader("Proxy-Authorization")
             }
             builder.addNetworkInterceptor(httpLoggingInterceptor)
         }

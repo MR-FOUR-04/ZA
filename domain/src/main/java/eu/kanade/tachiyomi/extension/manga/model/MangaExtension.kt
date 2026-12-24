@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.extension.manga.model
 
 import android.graphics.drawable.Drawable
+import eu.kanade.tachiyomi.extension.ExtensionLoadFailure
 import eu.kanade.tachiyomi.source.MangaSource
 import mihon.domain.extension.manga.model.MangaContentWarning
 import mihon.domain.extension.manga.model.MangaExtensionStore
@@ -90,6 +91,24 @@ sealed class MangaExtension {
         override val versionCode: Long,
         override val libVersion: Double,
         val signatureHash: String,
+        override val lang: String? = null,
+        override val contentWarning: MangaContentWarning = MangaContentWarning.SAFE,
+    ) : MangaExtension()
+
+    /**
+     * Installed on the device but failed to load (unsupported
+     * library version, unsigned, or broken source classes).
+     * Kept visible so the user can see why its sources are
+     * missing and uninstall it; never provides sources.
+     */
+    data class Failed(
+        override val name: String,
+        override val pkgName: String,
+        override val versionName: String,
+        override val versionCode: Long,
+        override val libVersion: Double,
+        val failure: ExtensionLoadFailure,
+        val isShared: Boolean,
         override val lang: String? = null,
         override val contentWarning: MangaContentWarning = MangaContentWarning.SAFE,
     ) : MangaExtension()

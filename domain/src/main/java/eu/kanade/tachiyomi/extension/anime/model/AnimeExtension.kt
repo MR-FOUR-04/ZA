@@ -2,6 +2,7 @@ package eu.kanade.tachiyomi.extension.anime.model
 
 import android.graphics.drawable.Drawable
 import eu.kanade.tachiyomi.animesource.AnimeSource
+import eu.kanade.tachiyomi.extension.ExtensionLoadFailure
 import mihon.domain.extension.anime.model.AnimeExtensionStore
 import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.domain.source.anime.model.StubAnimeSource
@@ -91,6 +92,25 @@ sealed class AnimeExtension {
         override val versionCode: Long,
         override val libVersion: Double,
         val signatureHash: String,
+        override val lang: String? = null,
+        override val contentWarning: MangaContentWarning = MangaContentWarning.SAFE,
+        override val isTorrent: Boolean = false,
+    ) : AnimeExtension()
+
+    /**
+     * Installed on the device but failed to load (unsupported
+     * library version, unsigned, or broken source classes).
+     * Kept visible so the user can see why its sources are
+     * missing and uninstall it; never provides sources.
+     */
+    data class Failed(
+        override val name: String,
+        override val pkgName: String,
+        override val versionName: String,
+        override val versionCode: Long,
+        override val libVersion: Double,
+        val failure: ExtensionLoadFailure,
+        val isShared: Boolean,
         override val lang: String? = null,
         override val contentWarning: MangaContentWarning = MangaContentWarning.SAFE,
         override val isTorrent: Boolean = false,

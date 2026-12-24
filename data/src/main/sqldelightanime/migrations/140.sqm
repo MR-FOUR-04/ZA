@@ -1,0 +1,10 @@
+-- Verse batch 5: indexes for hot queries that were full table scans:
+-- category joins (animelibView), episode-by-url lookups, history ordered
+-- by last_seen, updates ordered by date_fetch, entry lookup by
+-- (source, url). Index creation only; no data change.
+CREATE INDEX animes_categories_anime_id_index ON animes_categories(anime_id);
+CREATE INDEX animes_categories_category_id_index ON animes_categories(category_id);
+CREATE INDEX episodes_url_index ON episodes(url);
+CREATE INDEX episodes_date_fetch_index ON episodes(date_fetch);
+CREATE INDEX animehistory_last_seen_index ON animehistory(last_seen);
+CREATE INDEX animes_source_url_index ON animes(source, url);

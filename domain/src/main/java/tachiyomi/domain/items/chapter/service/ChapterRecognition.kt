@@ -83,7 +83,7 @@ object ChapterRecognition {
         // and Eastern Arabic digits (١٣٧ / ۱۳۷) to ASCII first.
         val cleanChapterName = normalizeDigits(chapterName).lowercase()
             // Remove manga title from chapter title.
-            .replace(mangaTitle.lowercase(), "").trim()
+            .replace(normalizeDigits(mangaTitle).lowercase(), "").trim()
             // Remove comma's or hyphens.
             .replace(',', '.')
             .replace('-', '.')
