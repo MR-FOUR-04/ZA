@@ -713,6 +713,8 @@
     <string name="verse_synced">সিঙ্ক হয়েছে</string>
     <string name="verse_sync_failed">সিঙ্ক ব্যর্থ, আবার চেষ্টা হবে</string>
     <string name="verse_generic_error">কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">কমিউনিটি স্টোর</string>
     <string name="communityStores.sectionAnime">অ্যানিমে</string>
     <string name="communityStores.sectionManga">মাঙ্গা, মানহোয়া ও মানহুয়া</string>
@@ -1051,6 +1053,7 @@
     <string name="verse_library_action_move">সরান</string>
     <string name="verse_library_action_read">পড়া</string>
     <string name="verse_library_action_unread">অপঠিত</string>
+    <string name="verse_library_download_next">পরবর্তী %1$d</string>
     <string name="verse_library_continue">চালিয়ে যান</string>
     <string name="verse_library_error_sentence">আপনার লাইব্রেরি লোড করতে সমস্যা হয়েছে।</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

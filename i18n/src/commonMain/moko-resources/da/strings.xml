@@ -381,6 +381,8 @@
     <string name="verse_synced">Synkroniseret</string>
     <string name="verse_sync_failed">Synkroniseringen mislykkedes, prøver igen</string>
     <string name="verse_generic_error">Noget gik galt. Prøv igen.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Community-butikker</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
@@ -719,6 +721,7 @@
     <string name="verse_library_action_move">Flyt</string>
     <string name="verse_library_action_read">Læst</string>
     <string name="verse_library_action_unread">Ulæst</string>
+    <string name="verse_library_download_next">Næste %1$d</string>
     <string name="verse_library_continue">Fortsæt</string>
     <string name="verse_library_error_sentence">Noget gik galt under indlæsning af dit bibliotek.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

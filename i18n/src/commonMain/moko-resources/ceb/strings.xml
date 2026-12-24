@@ -511,6 +511,8 @@
     <string name="verse_synced">Na-sync na</string>
     <string name="verse_sync_failed">Napakyas ang pag-sync, sulayan pag-usab</string>
     <string name="verse_generic_error">Adunay nasayop. Palihug sulayi pag-usab.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Mga community store</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
@@ -849,6 +851,7 @@
     <string name="verse_library_action_move">Ibalhin</string>
     <string name="verse_library_action_read">Nabasa</string>
     <string name="verse_library_action_unread">Wala pa nabasa</string>
+    <string name="verse_library_download_next">Sunod %1$d</string>
     <string name="verse_library_continue">Padayon</string>
     <string name="verse_library_error_sentence">Adunay nasayop sa pagkarga sa imong librarya.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

@@ -921,6 +921,8 @@
     <string name="verse_synced">Synchronisiert</string>
     <string name="verse_sync_failed">Synchronisierung fehlgeschlagen, neuer Versuch folgt</string>
     <string name="verse_generic_error">Etwas ist schiefgelaufen. Bitte versuche es erneut.</string>
+    <string name="verse_profile_error_username_unavailable">Dieser Nutzername ist vergeben oder nicht erlaubt. Wähle einen anderen.</string>
+    <string name="verse_profile_error_no_google_account">Kein Google-Konto auf diesem Gerät gefunden. Füge eines in den Telefoneinstellungen hinzu und versuche es erneut.</string>
     <string name="communityStores.title">Community-Stores</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, Manhwa &amp; Manhua</string>
@@ -1259,6 +1261,7 @@
     <string name="verse_library_action_move">Verschieben</string>
     <string name="verse_library_action_read">Gelesen</string>
     <string name="verse_library_action_unread">Ungelesen</string>
+    <string name="verse_library_download_next">Nächste %1$d</string>
     <string name="verse_library_continue">Weiter</string>
     <string name="verse_library_error_sentence">Beim Laden deiner Bibliothek ist etwas schiefgelaufen.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

@@ -674,6 +674,8 @@
     <string name="verse_synced">Синхронланӑ</string>
     <string name="verse_sync_failed">Синхронлани пулмарӗ, тепӗр хут тӑрӑшӗ</string>
     <string name="verse_generic_error">Мӗн те пулин йӑнӑш пулчӗ. Тархасшӑн тепӗр хут тӑрӑш.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Пӗрлӗх лавккисем</string>
     <string name="communityStores.sectionAnime">Аниме</string>
     <string name="communityStores.sectionManga">Манга, манхва тата маньхуа</string>
@@ -1012,6 +1014,7 @@
     <string name="verse_library_action_move">Куҫар</string>
     <string name="verse_library_action_read">Вуланӑ</string>
     <string name="verse_library_action_unread">Вуланман</string>
+    <string name="verse_library_download_next">Next %1$d</string>
     <string name="verse_library_continue">Малалла</string>
     <string name="verse_library_error_sentence">Сирӗн вулавӑша тиене чухне темӗн йӑнӑш пулчӗ.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

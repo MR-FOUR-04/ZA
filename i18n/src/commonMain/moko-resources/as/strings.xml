@@ -907,6 +907,8 @@
     <string name="verse_synced">চিংক হ’ল</string>
     <string name="verse_sync_failed">চিংক বিফল, আকৌ চেষ্টা হ’ব</string>
     <string name="verse_generic_error">কিবা ভুল হ’ল। অনুগ্ৰহ কৰি আকৌ চেষ্টা কৰক।</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">কমিউনিটি ষ্ট’ৰ</string>
     <string name="communityStores.sectionAnime">এনিমে</string>
     <string name="communityStores.sectionManga">মাংগা, মানহোৱা আৰু মানহুৱা</string>
@@ -1245,6 +1247,7 @@
     <string name="verse_library_action_move">স্থানান্তৰ কৰক</string>
     <string name="verse_library_action_read">পঢ়া</string>
     <string name="verse_library_action_unread">অপঢ়া</string>
+    <string name="verse_library_download_next">পৰৱৰ্তী %1$d</string>
     <string name="verse_library_continue">অব্যাহত ৰাখক</string>
     <string name="verse_library_error_sentence">আপোনাৰ পুথিভঁৰাল ল\'ড কৰোঁতে কিবা ভুল হ\'ল।</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

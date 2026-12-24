@@ -497,6 +497,8 @@
     <string name="verse_synced">تمت المزامنة</string>
     <string name="verse_sync_failed">فشلت المزامنة، ستُعاد المحاولة</string>
     <string name="verse_generic_error">حدث خطأ ما. حاول مرة أخرى.</string>
+    <string name="verse_profile_error_username_unavailable">اسم المستخدم هذا مستعمل أو غير مسموح. اختر اسمًا آخر.</string>
+    <string name="verse_profile_error_no_google_account">ما لقينا حتى حساب Google في هذا الجهاز. زيد حساب من إعدادات الهاتف وحاول مرة أخرى.</string>
     <string name="myanimelist_relogin">رجاء سجل دخولك في MAL مجدداً</string>
     <string name="file_picker_error">لم يتم العثور على تطبيق منتقي الملفات</string>
     <string name="pref_viewer_nav">مناطق اللمس</string>
@@ -1223,6 +1225,7 @@
     <string name="verse_library_action_move">نقل</string>
     <string name="verse_library_action_read">مقروء</string>
     <string name="verse_library_action_unread">غير مقروء</string>
+    <string name="verse_library_download_next">التالي %1$d</string>
     <string name="verse_library_continue">متابعة</string>
     <string name="verse_library_error_sentence">حدث خطأ أثناء تحميل مكتبتك.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

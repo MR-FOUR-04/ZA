@@ -328,6 +328,8 @@
     <string name="verse_synced">Synced</string>
     <string name="verse_sync_failed">Sync failed, will retry</string>
     <string name="verse_generic_error">Something went wrong. Please try again.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="parental_controls_info">This does not prevent unofficial or potentially incorrectly flagged extensions from surfacing NSFW (18+) content within the app.</string>
 
     <string name="relative_time_today">Today</string>
@@ -1409,6 +1411,7 @@
     <string name="verse_library_action_move">Move</string>
     <string name="verse_library_action_read">Read</string>
     <string name="verse_library_action_unread">Unread</string>
+    <string name="verse_library_download_next">Next %1$d</string>
     <string name="verse_library_continue">Continue</string>
     <string name="verse_library_error_sentence">Something went wrong loading your library.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>
