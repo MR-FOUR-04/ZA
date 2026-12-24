@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.InternalCoroutinesApi
 import tachiyomi.presentation.core.theme.active
 import tachiyomi.presentation.core.util.animateElevation
+import androidx.compose.material3.ButtonColors as M3ButtonColors
 import androidx.compose.material3.ButtonDefaults as M3ButtonDefaults
 
 /**
@@ -58,10 +59,11 @@ fun TextButton(
     elevation: ButtonElevation? = null,
     shape: Shape = M3ButtonDefaults.textShape,
     border: BorderStroke? = null,
-    colors: ButtonColors = ButtonColors(
+    // M3 colors type so call sites can pass ButtonDefaults.textButtonColors(...)
+    // directly; default content is the text-safe accent (Verse primary fill
+    // as text on dark surfaces is 3.22:1-4.01:1, under the 4.5:1 floor).
+    colors: M3ButtonColors = M3ButtonDefaults.textButtonColors(
         containerColor = Color.Transparent,
-        // Text-safe accent: the Verse primary fill token as text on
-        // dark surfaces is 3.22:1-4.01:1, under the 4.5:1 floor.
         contentColor = MaterialTheme.colorScheme.active,
         disabledContainerColor = Color.Transparent,
         disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA),
@@ -98,12 +100,12 @@ fun Button(
     elevation: ButtonElevation? = ButtonDefaults.buttonElevation(),
     shape: Shape = M3ButtonDefaults.textShape,
     border: BorderStroke? = null,
-    colors: ButtonColors = ButtonDefaults.buttonColors(),
+    colors: M3ButtonColors = M3ButtonDefaults.buttonColors(),
     contentPadding: PaddingValues = M3ButtonDefaults.ContentPadding,
     content: @Composable RowScope.() -> Unit,
 ) {
-    val containerColor = colors.containerColor(enabled).value
-    val contentColor = colors.contentColor(enabled).value
+    val containerColor = if (enabled) colors.containerColor else colors.disabledContainerColor
+    val contentColor = if (enabled) colors.contentColor else colors.disabledContentColor
     val shadowElevation = elevation?.shadowElevation(enabled, interactionSource)?.value ?: 0.dp
 
     Surface(

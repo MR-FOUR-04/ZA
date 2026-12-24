@@ -52,7 +52,7 @@ import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import kotlin.time.Duration.Companion.seconds
-import tachiyomi.presentation.core.components.material.ButtonDefaults as VerseButtonDefaults
+import androidx.compose.material3.ButtonDefaults as VerseButtonDefaults
 
 @Composable
 fun CategoryCreateDialog(
