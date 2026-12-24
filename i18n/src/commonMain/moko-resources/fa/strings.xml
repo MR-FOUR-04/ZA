@@ -1502,4 +1502,10 @@
     <string name="verse_home_tab_top_rated">بالاترین امتیاز</string>
     <string name="verse_home_tab_picks">پیشنهادهای Asgard</string>
     <string name="verse_home_picks_empty">هنوز پیشنهادی نیست. به‌زودی سر بزنید.</string>
+    <string name="verse_work_source_blocked">این منبع با بررسی تأیید، برنامه را مسدود کرده است. روی «تأیید در منبع» بزنید، بررسی را خودتان کامل کنید، سپس «تلاش دوباره» را بزنید — یا این عنوان را در منبعی دیگر پیدا کنید.</string>
+    <string name="verse_work_verify_in_source">تأیید در منبع</string>
+    <string name="verse_work_items_load_failed_chapters">بارگیری فصل‌ها از این منبع ممکن نشد. اتصال خود را بررسی کنید و «تلاش دوباره» را بزنید، یا این عنوان را در منبعی دیگر پیدا کنید.</string>
+    <string name="verse_work_items_load_failed_episodes">بارگیری قسمت‌ها از این منبع ممکن نشد. اتصال خود را بررسی کنید و «تلاش دوباره» را بزنید، یا این عنوان را در منبعی دیگر پیدا کنید.</string>
+    <string name="verse_work_items_empty_chapters">این منبع هیچ فصلی برای این عنوان برنگرداند. «تلاش دوباره» را بزنید، یا آن را در منبعی دیگر پیدا کنید.</string>
+    <string name="verse_work_items_empty_episodes">این منبع هیچ قسمتی برای این عنوان برنگرداند. «تلاش دوباره» را بزنید، یا آن را در منبعی دیگر پیدا کنید.</string>
 </resources>

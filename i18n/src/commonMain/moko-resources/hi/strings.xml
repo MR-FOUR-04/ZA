@@ -1519,4 +1519,10 @@
     <string name="verse_home_tab_top_rated">शीर्ष रेटिंग</string>
     <string name="verse_home_tab_picks">Asgard की पसंद</string>
     <string name="verse_home_picks_empty">अभी कोई पसंद नहीं है। जल्द ही फिर देखें।</string>
+    <string name="verse_work_source_blocked">यह स्रोत सत्यापन जाँच से ऐप को रोक रहा है। 'स्रोत में सत्यापित करें' दबाएँ, जाँच स्वयं पूरी करें, फिर 'पुनः प्रयास करें' दबाएँ — या इस शीर्षक को किसी अन्य स्रोत में खोजें।</string>
+    <string name="verse_work_verify_in_source">स्रोत में सत्यापित करें</string>
+    <string name="verse_work_items_load_failed_chapters">इस स्रोत से अध्याय लोड नहीं हो सके। अपना कनेक्शन जाँचें और 'पुनः प्रयास करें' दबाएँ, या इस शीर्षक को किसी अन्य स्रोत में खोजें।</string>
+    <string name="verse_work_items_load_failed_episodes">इस स्रोत से एपिसोड लोड नहीं हो सके। अपना कनेक्शन जाँचें और 'पुनः प्रयास करें' दबाएँ, या इस शीर्षक को किसी अन्य स्रोत में खोजें।</string>
+    <string name="verse_work_items_empty_chapters">इस स्रोत ने इस शीर्षक के लिए कोई अध्याय नहीं लौटाया। 'पुनः प्रयास करें' दबाएँ, या इसे किसी अन्य स्रोत में खोजें।</string>
+    <string name="verse_work_items_empty_episodes">इस स्रोत ने इस शीर्षक के लिए कोई एपिसोड नहीं लौटाया। 'पुनः प्रयास करें' दबाएँ, या इसे किसी अन्य स्रोत में खोजें।</string>
 </resources>

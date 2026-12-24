@@ -1671,4 +1671,10 @@
     <string name="verse_home_tab_top_rated">Mieux notés</string>
     <string name="verse_home_tab_picks">Sélection Asgard</string>
     <string name="verse_home_picks_empty">Aucune sélection pour le moment. Revenez bientôt.</string>
+    <string name="verse_work_source_blocked">Cette source bloque l'application avec une vérification. Touchez Vérifier dans la source, terminez la vérification vous-même, puis revenez et touchez Réessayer — ou trouvez ce titre dans une autre source.</string>
+    <string name="verse_work_verify_in_source">Vérifier dans la source</string>
+    <string name="verse_work_items_load_failed_chapters">Impossible de charger les chapitres depuis cette source. Vérifiez votre connexion et touchez Réessayer, ou trouvez ce titre dans une autre source.</string>
+    <string name="verse_work_items_load_failed_episodes">Impossible de charger les épisodes depuis cette source. Vérifiez votre connexion et touchez Réessayer, ou trouvez ce titre dans une autre source.</string>
+    <string name="verse_work_items_empty_chapters">Cette source n'a renvoyé aucun chapitre pour ce titre. Touchez Réessayer, ou trouvez-le dans une autre source.</string>
+    <string name="verse_work_items_empty_episodes">Cette source n'a renvoyé aucun épisode pour ce titre. Touchez Réessayer, ou trouvez-le dans une autre source.</string>
 </resources>

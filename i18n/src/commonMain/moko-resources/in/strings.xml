@@ -1683,4 +1683,10 @@
     <string name="verse_home_tab_top_rated">Rating tertinggi</string>
     <string name="verse_home_tab_picks">Pilihan Asgard</string>
     <string name="verse_home_picks_empty">Belum ada pilihan. Cek lagi nanti.</string>
+    <string name="verse_work_source_blocked">Sumber ini memblokir aplikasi dengan pemeriksaan verifikasi. Ketuk Verifikasi di sumber, selesaikan pemeriksaan sendiri, lalu ketuk Coba lagi — atau temukan judul ini di sumber lain.</string>
+    <string name="verse_work_verify_in_source">Verifikasi di sumber</string>
+    <string name="verse_work_items_load_failed_chapters">Tidak dapat memuat bab dari sumber ini. Periksa koneksi Anda dan ketuk Coba lagi, atau temukan judul ini di sumber lain.</string>
+    <string name="verse_work_items_load_failed_episodes">Tidak dapat memuat episode dari sumber ini. Periksa koneksi Anda dan ketuk Coba lagi, atau temukan judul ini di sumber lain.</string>
+    <string name="verse_work_items_empty_chapters">Sumber ini tidak mengembalikan bab untuk judul ini. Ketuk Coba lagi, atau temukan di sumber lain.</string>
+    <string name="verse_work_items_empty_episodes">Sumber ini tidak mengembalikan episode untuk judul ini. Ketuk Coba lagi, atau temukan di sumber lain.</string>
 </resources>

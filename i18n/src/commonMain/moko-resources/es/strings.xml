@@ -1682,4 +1682,10 @@
     <string name="verse_home_tab_top_rated">Mejor valorados</string>
     <string name="verse_home_tab_picks">Selección de Asgard</string>
     <string name="verse_home_picks_empty">Aún no hay selección. Vuelve pronto.</string>
+    <string name="verse_work_source_blocked">Esta fuente bloquea la aplicación con una verificación. Toca Verificar en la fuente, completa la verificación tú mismo y luego toca Reintentar, o busca este título en otra fuente.</string>
+    <string name="verse_work_verify_in_source">Verificar en la fuente</string>
+    <string name="verse_work_items_load_failed_chapters">No se pudieron cargar los capítulos de esta fuente. Comprueba tu conexión y toca Reintentar, o busca este título en otra fuente.</string>
+    <string name="verse_work_items_load_failed_episodes">No se pudieron cargar los episodios de esta fuente. Comprueba tu conexión y toca Reintentar, o busca este título en otra fuente.</string>
+    <string name="verse_work_items_empty_chapters">Esta fuente no devolvió capítulos para este título. Toca Reintentar o búscalo en otra fuente.</string>
+    <string name="verse_work_items_empty_episodes">Esta fuente no devolvió episodios para este título. Toca Reintentar o búscalo en otra fuente.</string>
 </resources>

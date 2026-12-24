@@ -1506,4 +1506,10 @@
     <string name="verse_home_tab_top_rated">Parhaiten arvioidut</string>
     <string name="verse_home_tab_picks">Asgard -valinnat</string>
     <string name="verse_home_picks_empty">Ei vielä valintoja. Tarkista pian uudelleen.</string>
+    <string name="verse_work_source_blocked">This source is blocking the app with a verification check. Tap Verify in source, complete the check yourself, then come back and tap Retry — or find this title in another source.</string>
+    <string name="verse_work_verify_in_source">Verify in source</string>
+    <string name="verse_work_items_load_failed_chapters">Couldn\'t load chapters from this source. Check your connection and tap Retry, or find this title in another source.</string>
+    <string name="verse_work_items_load_failed_episodes">Couldn\'t load episodes from this source. Check your connection and tap Retry, or find this title in another source.</string>
+    <string name="verse_work_items_empty_chapters">This source returned no chapters for this title. Tap Retry, or find it in another source.</string>
+    <string name="verse_work_items_empty_episodes">This source returned no episodes for this title. Tap Retry, or find it in another source.</string>
 </resources>

@@ -1675,4 +1675,10 @@
     <string name="verse_home_tab_top_rated">Più votati</string>
     <string name="verse_home_tab_picks">Scelte di Asgard</string>
     <string name="verse_home_picks_empty">Nessuna scelta per ora. Torna presto.</string>
+    <string name="verse_work_source_blocked">Questa fonte blocca l'app con una verifica. Tocca Verifica nella fonte, completa tu stesso la verifica, poi tocca Riprova — oppure trova questo titolo in un'altra fonte.</string>
+    <string name="verse_work_verify_in_source">Verifica nella fonte</string>
+    <string name="verse_work_items_load_failed_chapters">Impossibile caricare i capitoli da questa fonte. Controlla la connessione e tocca Riprova, oppure trova questo titolo in un'altra fonte.</string>
+    <string name="verse_work_items_load_failed_episodes">Impossibile caricare gli episodi da questa fonte. Controlla la connessione e tocca Riprova, oppure trova questo titolo in un'altra fonte.</string>
+    <string name="verse_work_items_empty_chapters">Questa fonte non ha restituito capitoli per questo titolo. Tocca Riprova oppure trovalo in un'altra fonte.</string>
+    <string name="verse_work_items_empty_episodes">Questa fonte non ha restituito episodi per questo titolo. Tocca Riprova oppure trovalo in un'altra fonte.</string>
 </resources>
