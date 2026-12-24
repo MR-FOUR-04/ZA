@@ -1688,4 +1688,10 @@
     <string name="verse_home_tab_top_rated">Top bewertet</string>
     <string name="verse_home_tab_picks">Asgard Empfehlungen</string>
     <string name="verse_home_picks_empty">Noch keine Empfehlungen. Schau bald wieder vorbei.</string>
+    <string name="verse_work_source_blocked">Diese Quelle blockiert die App mit einer Verifizierung. Tippe auf In Quelle verifizieren, schließe die Prüfung selbst ab und tippe dann auf Erneut versuchen — oder finde diesen Titel in einer anderen Quelle.</string>
+    <string name="verse_work_verify_in_source">In Quelle verifizieren</string>
+    <string name="verse_work_items_load_failed_chapters">Kapitel konnten von dieser Quelle nicht geladen werden. Prüfe deine Verbindung und tippe auf Erneut versuchen, oder finde diesen Titel in einer anderen Quelle.</string>
+    <string name="verse_work_items_load_failed_episodes">Folgen konnten von dieser Quelle nicht geladen werden. Prüfe deine Verbindung und tippe auf Erneut versuchen, oder finde diesen Titel in einer anderen Quelle.</string>
+    <string name="verse_work_items_empty_chapters">Diese Quelle hat keine Kapitel für diesen Titel zurückgegeben. Tippe auf Erneut versuchen, oder finde ihn in einer anderen Quelle.</string>
+    <string name="verse_work_items_empty_episodes">Diese Quelle hat keine Folgen für diesen Titel zurückgegeben. Tippe auf Erneut versuchen, oder finde ihn in einer anderen Quelle.</string>
 </resources>

@@ -1652,4 +1652,10 @@
     <string name="verse_home_tab_top_rated">الأعلى تقييمًا</string>
     <string name="verse_home_tab_picks">توصيات Asgard</string>
     <string name="verse_home_picks_empty">لا توصيات بعد. عد قريبًا.</string>
+    <string name="verse_work_source_blocked">هذا المصدر يحجب التطبيق بفحص تحقق. اضغط «التحقق في المصدر»، أكمل الفحص بنفسك، ثم ارجع واضغط «إعادة المحاولة» — أو ابحث عن هذا العمل في مصدر آخر.</string>
+    <string name="verse_work_verify_in_source">التحقق في المصدر</string>
+    <string name="verse_work_items_load_failed_chapters">تعذّر تحميل الفصول من هذا المصدر. تحقق من اتصالك واضغط «إعادة المحاولة»، أو ابحث عن هذا العمل في مصدر آخر.</string>
+    <string name="verse_work_items_load_failed_episodes">تعذّر تحميل الحلقات من هذا المصدر. تحقق من اتصالك واضغط «إعادة المحاولة»، أو ابحث عن هذا العمل في مصدر آخر.</string>
+    <string name="verse_work_items_empty_chapters">هذا المصدر لم يُرجع أي فصول لهذا العمل. اضغط «إعادة المحاولة»، أو ابحث عنه في مصدر آخر.</string>
+    <string name="verse_work_items_empty_episodes">هذا المصدر لم يُرجع أي حلقات لهذا العمل. اضغط «إعادة المحاولة»، أو ابحث عنه في مصدر آخر.</string>
 </resources>
