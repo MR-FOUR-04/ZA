@@ -100,7 +100,7 @@ class CommunityStoreMatcherTest {
     fun `enable all plan skips enabled entries and dedupes`() {
         val entries = CommunityStoreCatalog.bySide(CommunityStore.Side.ANIME) + secozzi
         val plan = CommunityStoreMatcher.planEnableAll(entries, setOf(secozzi.id, yuzono.id))
-        plan.map { it.id } shouldBe listOf("salmanbappi-anime", "project-nox-anime", "amrkmn-x-anime")
+        plan.map { it.id } shouldBe listOf("kholbi-anime", "salmanbappi-anime", "project-nox-anime", "amrkmn-x-anime")
     }
 
     @Test
