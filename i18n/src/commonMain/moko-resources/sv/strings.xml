@@ -1677,6 +1677,6 @@
     <string name="verse_home_tab_most_viewed">Mest sedda</string>
     <string name="verse_home_tab_most_popular">Populärast</string>
     <string name="verse_home_tab_top_rated">Högst betyg</string>
-    <string name="verse_home_tab_picks">Asgard Verse-val</string>
+    <string name="verse_home_tab_picks">Asgard-val</string>
     <string name="verse_home_picks_empty">Inga val ännu. Kom tillbaka snart.</string>
 </resources>

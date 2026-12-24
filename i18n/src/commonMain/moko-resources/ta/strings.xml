@@ -1658,6 +1658,6 @@
     <string name="verse_home_tab_most_viewed">அதிகம் பார்க்கப்பட்டவை</string>
     <string name="verse_home_tab_most_popular">மிகவும் பிரபலமானவை</string>
     <string name="verse_home_tab_top_rated">சிறந்த மதிப்பீடு</string>
-    <string name="verse_home_tab_picks">Asgard Verse தேர்வுகள்</string>
+    <string name="verse_home_tab_picks">Asgard தேர்வுகள்</string>
     <string name="verse_home_picks_empty">இன்னும் தேர்வுகள் இல்லை. விரைவில் மீண்டும் பாருங்கள்.</string>
 </resources>

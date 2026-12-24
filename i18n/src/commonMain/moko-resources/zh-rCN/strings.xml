@@ -1682,6 +1682,6 @@
     <string name="verse_home_tab_most_viewed">观看最多</string>
     <string name="verse_home_tab_most_popular">最受欢迎</string>
     <string name="verse_home_tab_top_rated">评分最高</string>
-    <string name="verse_home_tab_picks">Asgard Verse 精选</string>
+    <string name="verse_home_tab_picks">Asgard 精选</string>
     <string name="verse_home_picks_empty">暂无精选，敬请期待。</string>
 </resources>

@@ -1686,6 +1686,6 @@
     <string name="verse_home_tab_most_viewed">En çok izlenen</string>
     <string name="verse_home_tab_most_popular">En popüler</string>
     <string name="verse_home_tab_top_rated">En yüksek puanlı</string>
-    <string name="verse_home_tab_picks">Asgard Verse seçimleri</string>
+    <string name="verse_home_tab_picks">Asgard seçimleri</string>
     <string name="verse_home_picks_empty">Henüz seçim yok. Yakında tekrar bakın.</string>
 </resources>

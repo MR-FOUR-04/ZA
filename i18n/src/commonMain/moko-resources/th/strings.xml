@@ -1665,6 +1665,6 @@
     <string name="verse_home_tab_most_viewed">ดูมากที่สุด</string>
     <string name="verse_home_tab_most_popular">ยอดนิยมที่สุด</string>
     <string name="verse_home_tab_top_rated">คะแนนสูงสุด</string>
-    <string name="verse_home_tab_picks">ตัวเลือกของ Asgard Verse</string>
+    <string name="verse_home_tab_picks">ตัวเลือกของ Asgard</string>
     <string name="verse_home_picks_empty">ยังไม่มีตัวเลือก กลับมาดูเร็ว ๆ นี้</string>
 </resources>
