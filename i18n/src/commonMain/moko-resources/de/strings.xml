@@ -1697,4 +1697,16 @@
     <string name="verse_work_items_load_failed_episodes">Folgen konnten von dieser Quelle nicht geladen werden. Prüfe deine Verbindung und tippe auf Erneut versuchen, oder finde diesen Titel in einer anderen Quelle.</string>
     <string name="verse_work_items_empty_chapters">Diese Quelle hat keine Kapitel für diesen Titel zurückgegeben. Tippe auf Erneut versuchen, oder finde ihn in einer anderen Quelle.</string>
     <string name="verse_work_items_empty_episodes">Diese Quelle hat keine Folgen für diesen Titel zurückgegeben. Tippe auf Erneut versuchen, oder finde ihn in einer anderen Quelle.</string>
+    <string name="verse_a11y_clear_search">Suche löschen</string>
+    <string name="verse_a11y_show_password">Passwort anzeigen</string>
+    <string name="verse_a11y_hide_password">Passwort ausblenden</string>
+    <string name="verse_a11y_set_primary">Als primär festlegen</string>
+    <string name="verse_a11y_remove_primary">Als primär entfernen</string>
+    <string name="verse_crash_logs_failed">Protokolle konnten nicht abgerufen werden</string>
+    <string name="verse_ext_failed_broken">Konnte nicht geladen werden — entfernen oder neu installieren</string>
+    <string name="verse_ext_failed_unsigned">Nicht signiert — kann nicht geladen werden</string>
+    <string name="verse_ext_failed_unsupported_lib">Nicht mit dieser App-Version kompatibel</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

@@ -1661,4 +1661,16 @@
     <string name="verse_work_items_load_failed_episodes">تعذّر تحميل الحلقات من هذا المصدر. تحقق من اتصالك واضغط «إعادة المحاولة»، أو ابحث عن هذا العمل في مصدر آخر.</string>
     <string name="verse_work_items_empty_chapters">هذا المصدر لم يُرجع أي فصول لهذا العمل. اضغط «إعادة المحاولة»، أو ابحث عنه في مصدر آخر.</string>
     <string name="verse_work_items_empty_episodes">هذا المصدر لم يُرجع أي حلقات لهذا العمل. اضغط «إعادة المحاولة»، أو ابحث عنه في مصدر آخر.</string>
+    <string name="verse_a11y_clear_search">مسح البحث</string>
+    <string name="verse_a11y_show_password">إظهار كلمة المرور</string>
+    <string name="verse_a11y_hide_password">إخفاء كلمة المرور</string>
+    <string name="verse_a11y_set_primary">تعيين كأساسي</string>
+    <string name="verse_a11y_remove_primary">إزالة كأساسي</string>
+    <string name="verse_crash_logs_failed">فشل الحصول على السجلات</string>
+    <string name="verse_ext_failed_broken">تعذر تحميلها — احذفها أو أعد تثبيتها</string>
+    <string name="verse_ext_failed_unsigned">غير موقعة — لا يمكن تحميلها</string>
+    <string name="verse_ext_failed_unsupported_lib">غير متوافقة مع إصدار التطبيق هذا</string>
+    <string name="verse_local_importing">جارٍ استيراد الملف إلى مكتبتك المحلية…</string>
+    <string name="verse_local_imported">أُضيف إلى مكتبتك المحلية</string>
+    <string name="verse_local_import_failed">تعذّر استيراد هذا الملف. تحقق من إذن التخزين وحاول مرة أخرى.</string>
 </resources>
