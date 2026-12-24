@@ -634,31 +634,6 @@ data object HomeTab : Tab {
                                 }
                             }
                         } else {
-                            item(key = "hero", span = { GridItemSpan(maxLineSpan) }) {
-                                // Hero space is reserved by the skeleton
-                                // until the first load resolves, so the
-                                // hero source never swaps with a jump.
-                                // animateItem smooths the one collapse
-                                // edge (no featured work, no continue
-                                // entry) instead of snapping content up.
-                                Box(modifier = Modifier.animateItem()) {
-                                    if (!state.hasLoadedOnce) {
-                                        HeroSkeleton()
-                                    } else {
-                                        HomeHeroCarousel(
-                                            featured = state.featured,
-                                            continueEntry = state.continueEntries.firstOrNull(),
-                                            popularRows = popularFeedRows,
-                                            onOpenWork = openWork,
-                                            onContinue = continueEntry,
-                                            onOpenEntry = openEntry,
-                                            onOpenManga = { id -> navigator.push(MangaScreen(id)) },
-                                            onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
-                                        )
-                                    }
-                                }
-                            }
-
                             if (state.popularRows.isNotEmpty()) {
                                 item(key = "catalog-tabs", span = { GridItemSpan(maxLineSpan) }) {
                                     HomeCatalogTabs(
@@ -2462,8 +2437,8 @@ private fun HomeCatalogTabs(
                         label,
                         maxLines = 2,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 12.sp,
-                            lineHeight = 14.sp,
+                            fontSize = 14.sp,
+                            lineHeight = 17.sp,
                         ),
                     )
                 },
