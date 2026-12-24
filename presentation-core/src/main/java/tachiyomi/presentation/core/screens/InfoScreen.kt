@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
+import tachiyomi.presentation.core.theme.active
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 
 @Composable
@@ -107,7 +108,7 @@ fun InfoScreen(
                 modifier = Modifier
                     .padding(bottom = MaterialTheme.padding.small)
                     .size(48.dp),
-                tint = MaterialTheme.colorScheme.primary,
+                tint = MaterialTheme.colorScheme.active,
             )
             Text(
                 text = headingText,
@@ -115,10 +116,11 @@ fun InfoScreen(
             )
             Text(
                 text = subtitleText,
-                modifier = Modifier
-                    .secondaryItemAlpha()
-                    .padding(vertical = MaterialTheme.padding.small),
+                modifier = Modifier.padding(vertical = MaterialTheme.padding.small),
                 style = MaterialTheme.typography.titleSmall,
+                // Full-strength secondary tone instead of 78% alpha
+                // over the canvas, which washed the subtitle out.
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             content()

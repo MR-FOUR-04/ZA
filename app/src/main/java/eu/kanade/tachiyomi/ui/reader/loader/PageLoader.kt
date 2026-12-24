@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.ui.reader.loader
 
 import androidx.annotation.CallSuper
+import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 
 /**
@@ -33,7 +34,14 @@ abstract class PageLoader {
      * Retries the given [page] in case it failed to load. This method only makes sense when an
      * online source is used.
      */
-    open fun retryPage(page: ReaderPage) {}
+    open fun retryPage(page: ReaderPage) {
+        // Local/downloaded pages: re-emit Ready so the holder re-reads the
+        // stream (transient storage/SAF failures recover). Previously the
+        // retry button was a no-op for every non-HTTP loader.
+        if (page.status is Page.State.Error && page.stream != null) {
+            page.status = Page.State.Ready
+        }
+    }
 
     /**
      * Recycles this loader. Implementations must override this method to clean up any active

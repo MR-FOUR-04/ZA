@@ -39,6 +39,7 @@ import eu.kanade.presentation.util.isTabletUi
 import eu.kanade.presentation.work.ManualMatchDialog
 import eu.kanade.presentation.work.WorkLoadingScreen
 import eu.kanade.tachiyomi.animesource.model.FetchType
+import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
 import eu.kanade.tachiyomi.data.torrent.service.TorrentServerService
 import eu.kanade.tachiyomi.source.anime.isLocalOrStub
 import eu.kanade.tachiyomi.source.anime.isSourceForTorrents
@@ -52,6 +53,7 @@ import eu.kanade.tachiyomi.ui.entries.anime.track.AnimeTrackInfoDialogHomeScreen
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.profile.VerseProfileScreen
 import eu.kanade.tachiyomi.ui.setting.SettingsScreen
+import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import eu.kanade.tachiyomi.ui.work.WorkDetailsScreen
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -234,6 +236,22 @@ class AnimeScreen(
                         autoOpenSingleExact = true,
                     ),
                 )
+            },
+            // User-completed verification: opens the work page
+            // in the in-app WebView (same UA + cookie jar as
+            // OkHttp) so the user can pass the source's check
+            // themselves, then Retry reuses the clearance.
+            onVerifyInSource = (successState.source as? AnimeHttpSource)?.let { httpSource ->
+                {
+                    val url = successState.anime.url
+                    navigator.push(
+                        WebViewScreen(
+                            url = if (url.startsWith("http")) url else httpSource.baseUrl + url,
+                            initialTitle = successState.anime.title,
+                            sourceId = httpSource.id,
+                        ),
+                    )
+                }
             },
             onVerseRate = screenModel::rateWork,
             onVerseRetryRatings = screenModel::reloadVerseSocial,

@@ -7,6 +7,8 @@ import eu.kanade.tachiyomi.source.MangaSource
 import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
+import kotlinx.coroutines.CancellationException
+import logcat.LogPriority
 import mihon.core.archive.archiveReader
 import mihon.core.archive.epubReader
 import tachiyomi.core.common.i18n.stringResource
@@ -48,11 +50,34 @@ class ChapterLoader(
         withIOContext {
             logcat { "Loading pages for ${chapter.chapter.name}" }
             try {
-                val loader = getPageLoader(chapter)
+                var loader = getPageLoader(chapter)
                 chapter.pageLoader = loader
 
-                val pages = loader.getPages()
-                    .onEach { it.chapter = chapter }
+                val pages = try {
+                    loader.getPages()
+                } catch (e: Throwable) {
+                    if (e is CancellationException) throw e
+                    // A corrupt/partial download must not dead-end the chapter
+                    // when the online source can still serve it.
+                    if (loader is DownloadPageLoader && source is HttpSource) {
+                        logcat(LogPriority.WARN, e) { "Downloaded chapter unreadable, falling back to online source" }
+                        loader.recycle()
+                        loader = HttpPageLoader(chapter, source)
+                        chapter.pageLoader = loader
+                        loader.getPages()
+                    } else {
+                        throw e
+                    }
+                }.let { loaded ->
+                    if (loaded.isEmpty() && loader is DownloadPageLoader && source is HttpSource) {
+                        loader.recycle()
+                        loader = HttpPageLoader(chapter, source)
+                        chapter.pageLoader = loader
+                        loader.getPages()
+                    } else {
+                        loaded
+                    }
+                }.onEach { it.chapter = chapter }
                 if (pages.isEmpty()) {
                     throw Exception(context.stringResource(MR.strings.page_list_empty_error))
                 }
@@ -62,6 +87,9 @@ class ChapterLoader(
                 if (!chapter.chapter.read || readerPreferences.preserveReadingPosition().get()) {
                     chapter.requestedPage = chapter.chapter.last_page_read
                 }
+                // Saved position can outlive a re-uploaded chapter with fewer
+                // pages; never hand the viewer an out-of-range target.
+                chapter.requestedPage = chapter.requestedPage.coerceIn(0, pages.lastIndex)
 
                 chapter.state = ReaderChapter.State.Loaded(pages)
             } catch (e: Throwable) {

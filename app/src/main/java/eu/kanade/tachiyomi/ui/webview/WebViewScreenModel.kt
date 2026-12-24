@@ -42,6 +42,12 @@ class WebViewScreenModel(
                 logcat(LogPriority.ERROR, e) { "Failed to build headers" }
             }
         }
+        // The verification WebView must present the exact
+        // User-Agent OkHttp will retry with, or the earned
+        // cf_clearance is rejected on the next request.
+        if (headers.keys.none { it.equals("User-Agent", ignoreCase = true) }) {
+            headers = headers + ("User-Agent" to network.defaultUserAgentProvider())
+        }
     }
 
     fun shareWebpage(context: Context, url: String) {

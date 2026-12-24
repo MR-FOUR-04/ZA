@@ -30,6 +30,8 @@ import eu.kanade.domain.track.service.TrackPreferences
 import eu.kanade.presentation.entries.DownloadAction
 import eu.kanade.presentation.entries.anime.components.EpisodeDownloadAction
 import eu.kanade.presentation.util.formattedMessage
+import eu.kanade.presentation.work.WorkItemsFetchError
+import eu.kanade.presentation.work.classifyWorkItemsFetchError
 import eu.kanade.tachiyomi.animesource.AnimeSource
 import eu.kanade.tachiyomi.animesource.UnmeteredSource
 import eu.kanade.tachiyomi.animesource.model.FetchType
@@ -121,8 +123,6 @@ import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.confirm_tracker_update_anime
 import tachiyomi.i18n.aniyomi.delete_downloads_for_anime
 import tachiyomi.i18n.aniyomi.episode_settings_updated
-import tachiyomi.i18n.aniyomi.no_episodes_error
-import tachiyomi.i18n.aniyomi.no_seasons_error
 import tachiyomi.i18n.aniyomi.season_settings_updated
 import tachiyomi.i18n.aniyomi.snack_add_to_anime_library
 import tachiyomi.i18n.aniyomi.trackers_updated_summary_anime
@@ -432,6 +432,14 @@ class AnimeScreenModel(
             val needRefreshInfo = !anime.initialized
             val needRefreshEpisode = episodes.isEmpty() && anime.fetchType == FetchType.Episodes
             val needRefreshSeason = seasons.isEmpty() && anime.fetchType == FetchType.Seasons
+            // A cached list was never refreshed on re-entry, so a
+            // newly released episode simply never appeared.
+            // Refresh in the background (list stays visible),
+            // throttled per work so reopening does not hammer
+            // the source.
+            val staleRefresh = !needRefreshEpisode && !needRefreshSeason && claimAutoRefresh(animeId)
+            val staleRefreshEpisode = staleRefresh && anime.fetchType == FetchType.Episodes
+            val staleRefreshSeason = staleRefresh && anime.fetchType == FetchType.Seasons
 
             // Show what we have earlier
             mutableState.update {
@@ -441,7 +449,7 @@ class AnimeScreenModel(
                     isFromSource = isFromSource,
                     episodes = episodes,
                     seasons = seasons,
-                    isRefreshingData = needRefreshInfo || needRefreshEpisode || needRefreshSeason,
+                    isRefreshingData = needRefreshInfo || needRefreshEpisode || needRefreshSeason || staleRefresh,
                     dialog = null,
                 )
             }
@@ -452,12 +460,14 @@ class AnimeScreenModel(
             syncRelatedAnime()
 
             // Fetch info-episodes when needed
-            if ((needRefreshInfo || needRefreshEpisode || needRefreshSeason) && screenModelScope.isActive) {
+            if ((needRefreshInfo || needRefreshEpisode || needRefreshSeason || staleRefresh) &&
+                screenModelScope.isActive
+            ) {
                 fetchAllFromSource(
                     manualFetch = false,
                     fetchDetails = needRefreshInfo,
-                    fetchEpisodes = needRefreshEpisode,
-                    fetchSeasons = needRefreshSeason,
+                    fetchEpisodes = needRefreshEpisode || staleRefreshEpisode,
+                    fetchSeasons = needRefreshSeason || staleRefreshSeason,
                 )
             }
 
@@ -533,6 +543,7 @@ class AnimeScreenModel(
                     }
                 }
             }
+            updateSuccessState { it.copy(itemsFetchError = null) }
             if (fetchDetails) {
                 // The details write may have renamed the entry:
                 // re-resolve identity against the written title
@@ -546,27 +557,24 @@ class AnimeScreenModel(
         } catch (_: CancellationException) {
             // ignore
         } catch (e: Exception) {
-            val message = when (e) {
-                is NoEpisodesException -> {
-                    context.stringResource(AYMR.strings.no_episodes_error)
-                }
-
-                is NoSeasonsException -> {
-                    context.stringResource(AYMR.strings.no_seasons_error)
-                }
-
-                else -> {
-                    logcat(LogPriority.ERROR, e)
-                    with(context) { e.formattedMessage }
-                }
+            if (e !is NoEpisodesException && e !is NoSeasonsException) {
+                logcat(LogPriority.ERROR, e)
             }
-
-            screenModelScope.launch {
-                snackbarHostState.showSnackbar(message = message)
+            // The in-list failure state is the feedback (plain
+            // words + retry/verify/other sources); a raw toast
+            // over an empty page told the user nothing
+            // actionable. A background stale-refresh failure
+            // stays silent while a cached list is on screen.
+            val listEmpty = successState?.let {
+                it.episodes.isEmpty() && it.seasons.isEmpty()
+            } ?: true
+            if (manualFetch || listEmpty) {
+                updateSuccessState {
+                    it.copy(itemsFetchError = classifyWorkItemsFetchError(e))
+                }
             }
         }
     }
-
     // Anime info - start
 
     fun toggleFavorite() {
@@ -3649,6 +3657,21 @@ class AnimeScreenModel(
         updateSuccessState { it.copy(dialog = Dialog.ShowQualities(episode, it.anime, it.source)) }
     }
 
+    companion object {
+        // Per-work background-refresh throttle (process-wide):
+        // reopening a detail page refreshes its episode list at
+        // most once per 30 minutes.
+        private val lastAutoRefresh = java.util.concurrent.ConcurrentHashMap<Long, Long>()
+
+        fun claimAutoRefresh(animeId: Long): Boolean {
+            val now = System.currentTimeMillis()
+            val last = lastAutoRefresh[animeId] ?: 0L
+            if (now - last < 30 * 60 * 1000L) return false
+            lastAutoRefresh[animeId] = now
+            return true
+        }
+    }
+
     sealed interface State {
         @Immutable
         data object Loading : State
@@ -3665,6 +3688,13 @@ class AnimeScreenModel(
             val relatedAnime: List<AnimeRelationGroup> = emptyList(),
             val isLoadingRelatedAnime: Boolean = false,
             val isRefreshingData: Boolean = false,
+            /**
+             * Last episode/season fetch failure, shown as an
+             * in-list state with retry/verify/other-sources
+             * actions instead of a transient toast. Null after
+             * a successful fetch.
+             */
+            val itemsFetchError: WorkItemsFetchError? = null,
             val dialog: Dialog? = null,
             val hasPromptedToAddBefore: Boolean = false,
             val metadata: tachiyomi.domain.work.model.WorkMetadata? = null,

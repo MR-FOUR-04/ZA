@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.InternalCoroutinesApi
+import tachiyomi.presentation.core.theme.active
 import tachiyomi.presentation.core.util.animateElevation
 import androidx.compose.material3.ButtonDefaults as M3ButtonDefaults
 
@@ -59,7 +60,9 @@ fun TextButton(
     border: BorderStroke? = null,
     colors: ButtonColors = ButtonColors(
         containerColor = Color.Transparent,
-        contentColor = MaterialTheme.colorScheme.primary,
+        // Text-safe accent: the Verse primary fill token as text on
+        // dark surfaces is 3.22:1-4.01:1, under the 4.5:1 floor.
+        contentColor = MaterialTheme.colorScheme.active,
         disabledContainerColor = Color.Transparent,
         disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA),
     ),
@@ -120,7 +123,9 @@ fun Button(
                 Row(
                     Modifier.defaultMinSize(
                         minWidth = M3ButtonDefaults.MinWidth,
-                        minHeight = M3ButtonDefaults.MinHeight,
+                        // 48dp touch-target floor (M3's 40dp MinHeight
+                        // left every legacy button under it).
+                        minHeight = 48.dp,
                     )
                         .padding(contentPadding),
                     horizontalArrangement = Arrangement.Center,
@@ -162,7 +167,7 @@ object ButtonDefaults {
     @Composable
     fun textButtonColors(
         containerColor: Color = Color.Transparent,
-        contentColor: Color = MaterialTheme.colorScheme.primary,
+        contentColor: Color = MaterialTheme.colorScheme.active,
         disabledContainerColor: Color = Color.Transparent,
         disabledContentColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA),
     ): ButtonColors = ButtonColors(

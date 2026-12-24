@@ -36,6 +36,7 @@ import eu.kanade.presentation.util.isTabletUi
 import eu.kanade.presentation.work.ManualMatchDialog
 import eu.kanade.presentation.work.WorkLoadingScreen
 import eu.kanade.tachiyomi.source.manga.isLocalOrStub
+import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.browse.manga.migration.search.MigrateMangaDialog
 import eu.kanade.tachiyomi.ui.browse.manga.migration.search.MigrateMangaDialogScreenModel
 import eu.kanade.tachiyomi.ui.browse.manga.migration.search.MigrateMangaSearchScreen
@@ -45,6 +46,7 @@ import eu.kanade.tachiyomi.ui.entries.manga.track.MangaTrackInfoDialogHomeScreen
 import eu.kanade.tachiyomi.ui.profile.VerseProfileScreen
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.setting.SettingsScreen
+import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import eu.kanade.tachiyomi.ui.work.WorkDetailsScreen
 import kotlinx.coroutines.launch
 import tachiyomi.domain.items.chapter.model.Chapter
@@ -191,6 +193,22 @@ class MangaScreen(
                         autoOpenSingleExact = true,
                     ),
                 )
+            },
+            // User-completed verification: opens the work page
+            // in the in-app WebView (same UA + cookie jar as
+            // OkHttp) so the user can pass the source's check
+            // themselves, then Retry reuses the clearance.
+            onVerifyInSource = (successState.source as? HttpSource)?.let { httpSource ->
+                {
+                    val url = successState.manga.url
+                    navigator.push(
+                        WebViewScreen(
+                            url = if (url.startsWith("http")) url else httpSource.baseUrl + url,
+                            initialTitle = successState.manga.title,
+                            sourceId = httpSource.id,
+                        ),
+                    )
+                }
             },
             onVerseRate = screenModel::rateWork,
             onVerseRetryRatings = screenModel::reloadVerseSocial,

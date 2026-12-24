@@ -44,7 +44,9 @@ import eu.kanade.tachiyomi.util.storage.DiskUtil
 import eu.kanade.tachiyomi.util.storage.cacheImageDir
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -55,6 +57,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import logcat.LogPriority
 import tachiyomi.core.common.preference.toggle
@@ -229,6 +232,11 @@ class ReaderViewModel @JvmOverloads constructor(
     val isIncognitoMode: Boolean
         get() = incognitoMode
     private val downloadAheadAmount = downloadPreferences.autoDownloadWhileReading().get()
+
+    // Latest progress awaiting its coalesced DB write (see updateChapterProgress).
+    private var pendingProgress: Pair<ReaderChapter, Page>? = null
+    private var progressSaveJob: Job? = null
+    private var progressPersistAttempts = 0
 
     init {
         // To save state
@@ -446,10 +454,10 @@ class ReaderViewModel @JvmOverloads constructor(
         val selectedChapter = page.chapter
         val pages = selectedChapter.pages ?: return
 
-        // Save last page read and mark as read if needed
-        viewModelScope.launchNonCancellable {
-            updateChapterProgress(selectedChapter, page)
-        }
+        // Save last page read and mark as read if needed. In-memory state is
+        // updated immediately; the DB write is coalesced so fast webtoon
+        // scrolling does not fire one write per page crossed.
+        updateChapterProgress(selectedChapter, page)
 
         if (selectedChapter != getCurrentChapter()) {
             logcat { "Setting ${selectedChapter.chapter.url} as active" }
@@ -530,7 +538,7 @@ class ReaderViewModel @JvmOverloads constructor(
      * Saves the chapter progress (last read page and whether it's read)
      * if incognito mode isn't on.
      */
-    private suspend fun updateChapterProgress(readerChapter: ReaderChapter, page: Page) {
+    private fun updateChapterProgress(readerChapter: ReaderChapter, page: Page) {
         val pageIndex = page.index
 
         mutableState.update {
@@ -539,20 +547,67 @@ class ReaderViewModel @JvmOverloads constructor(
         readerChapter.requestedPage = pageIndex
         chapterPageIndex = pageIndex
 
-        if (!incognitoMode && page.status !is Page.State.Error) {
-            readerChapter.chapter.last_page_read = pageIndex
+        if (incognitoMode) return
+        readerChapter.chapter.last_page_read = pageIndex
+        pendingProgress = readerChapter to page
+        progressPersistAttempts = 0
+        progressSaveJob?.cancel()
+        progressSaveJob = viewModelScope.launch {
+            delay(600) // coalesce bursts of page changes into one DB write
+            persistPendingProgress()
+        }
+    }
 
-            if (readerChapter.pages?.lastIndex == pageIndex) {
-                updateChapterProgressOnComplete(readerChapter)
+    /**
+     * Writes the coalesced progress. Chapter completion (read flag, tracker,
+     * delete-after-read) only counts when the last page actually loaded:
+     * landing on a still-loading or failed last page used to mark the chapter
+     * read and could delete its download before it was ever seen. Status is
+     * re-checked at write time, and [flushReadTimer] (onPause) forces a final
+     * write, so a page that finishes loading while shown still completes.
+     */
+    private suspend fun persistPendingProgress() {
+        val pending = pendingProgress ?: return
+        val (readerChapter, page) = pending
+        if (page.status is Page.State.Error) {
+            if (pendingProgress === pending) pendingProgress = null
+            return
+        }
+
+        val isLastPage = readerChapter.pages?.lastIndex == page.index
+        if (isLastPage && page.status is Page.State.Ready) {
+            updateChapterProgressOnComplete(readerChapter)
+        }
+
+        updateChapter.await(
+            ChapterUpdate(
+                id = readerChapter.chapter.id!!,
+                read = readerChapter.chapter.read,
+                lastPageRead = readerChapter.chapter.last_page_read.toLong(),
+            ),
+        )
+
+        if (pendingProgress !== pending) return
+        if (isLastPage && page.status !is Page.State.Ready && progressPersistAttempts < 4) {
+            // Last page still loading: re-check shortly so completion is not
+            // lost when it finishes while shown (no new page-selected event).
+            progressPersistAttempts++
+            progressSaveJob = viewModelScope.launch {
+                delay(1500)
+                persistPendingProgress()
             }
+        } else {
+            pendingProgress = null
+        }
+    }
 
-            updateChapter.await(
-                ChapterUpdate(
-                    id = readerChapter.chapter.id!!,
-                    read = readerChapter.chapter.read,
-                    lastPageRead = readerChapter.chapter.last_page_read.toLong(),
-                ),
-            )
+    private fun flushPendingProgress() {
+        progressSaveJob?.cancel()
+        progressSaveJob = null
+        if (pendingProgress != null) {
+            viewModelScope.launchNonCancellable {
+                persistPendingProgress()
+            }
         }
     }
 
@@ -586,6 +641,7 @@ class ReaderViewModel @JvmOverloads constructor(
     }
 
     fun flushReadTimer() {
+        flushPendingProgress()
         getCurrentChapter()?.let {
             viewModelScope.launchNonCancellable {
                 updateHistory(it)

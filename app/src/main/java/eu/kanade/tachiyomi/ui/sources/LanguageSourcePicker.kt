@@ -136,36 +136,45 @@ internal fun LanguageSourcePickerCard(
             .ifBlank { "en" }
     }
 
-    var selectedLang by rememberSaveable { mutableStateOf(appLangBase) }
+    // Source policy is English/Arabic: a French (or any
+    // other) UI language must not open the picker on a
+    // language no source can browse in, which showed an
+    // empty list. English is the default then.
+    val defaultLang = if (appLangBase in listOf("en", "ar")) appLangBase else "en"
+    var selectedLang by rememberSaveable { mutableStateOf(defaultLang) }
     var selectedSide by rememberSaveable { mutableStateOf(PICKER_SIDE_ALL) }
     var query by rememberSaveable { mutableStateOf("") }
     var expandedAll by rememberSaveable { mutableStateOf(false) }
 
-    val availableLangs = remember(sources, appLangBase) {
-        val counts = mutableMapOf<String, Int>()
-        for (item in sources) {
-            val code = item.lang.substringBefore('-').ifBlank { "all" }
-            if (code != "all") {
-                counts[code] = (counts[code] ?: 0) + 1
-            }
-        }
-        val priority = listOf(appLangBase, "ar", "en", "fr", "es", "pt", "id", "tr", "de", "ru", "ja", "ko", "zh")
+    val availableLangs = remember(sources, defaultLang) {
+        // Only the policy languages get pills, English
+        // first and Arabic beside it (the app language
+        // first when it is one of them): offering another
+        // language here installed sources the catalog then
+        // hid. Multilingual sources appear under both.
+        val present = sources
+            .map { it.lang.trim().lowercase(Locale.ROOT).substringBefore('-') }
+            .toSet()
+        val ordered = listOf(defaultLang, "en", "ar")
             .distinct()
-        val ordered = mutableListOf<String>()
-        for (p in priority) {
-            if (counts.containsKey(p) || p == appLangBase) {
-                ordered.add(p)
-            }
-        }
-        counts.keys
-            .filter { it !in ordered }
-            .sortedByDescending { counts[it] ?: 0 }
-            .forEach { ordered.add(it) }
+            .filter { it in present || "all" in present }
+            .toMutableList()
+        if (ordered.isEmpty()) ordered.add(defaultLang)
         ordered.add(PICKER_ALL_LANG)
         ordered
     }
 
-    val filtered = remember(sources, selectedLang, selectedSide, query) {
+    // If the remembered/default language has no sources
+    // (e.g. only Arabic sources loaded for an English UI),
+    // fall back to the first pill that does instead of
+    // showing an empty picker.
+    val effectiveLang = if (selectedLang in availableLangs || sources.isEmpty()) {
+        selectedLang
+    } else {
+        availableLangs.first()
+    }
+
+    val filtered = remember(sources, effectiveLang, selectedSide, query) {
         val q = query.trim().lowercase(Locale.ROOT)
         sources
             .filter { item ->
@@ -176,15 +185,15 @@ internal fun LanguageSourcePickerCard(
                 }
                 if (!sideOk) return@filter false
 
-                val langOk = when (selectedLang) {
-                    PICKER_ALL_LANG -> true
+                val base = item.lang.trim().lowercase(Locale.ROOT).substringBefore('-')
+                val langOk = when (effectiveLang) {
+                    // "All languages" still means every source
+                    // the catalog can actually browse.
+                    PICKER_ALL_LANG -> base in listOf("en", "ar", "all", "")
 
-                    "en" -> {
-                        val base = item.lang.substringBefore('-')
-                        base == "en" || item.lang == "all"
-                    }
-
-                    else -> item.lang.substringBefore('-') == selectedLang
+                    // Multilingual sources serve Arabic too;
+                    // they used to vanish under the Arabic pill.
+                    else -> base == effectiveLang || base == "all" || base.isEmpty()
                 }
                 if (!langOk) return@filter false
 
@@ -192,7 +201,9 @@ internal fun LanguageSourcePickerCard(
             }
             .sortedWith(
                 compareByDescending<LanguageSourceItem> { item ->
-                    selectedLang != PICKER_ALL_LANG && item.lang.substringBefore('-') == selectedLang
+                    effectiveLang != PICKER_ALL_LANG &&
+                        item.lang.trim().lowercase(Locale.ROOT)
+                            .substringBefore('-') == effectiveLang
                 }
                     .thenBy { popularSourceRank(it) }
                     .thenByDescending { it.installed }
@@ -247,7 +258,7 @@ internal fun LanguageSourcePickerCard(
                         LocaleHelper.getSourceDisplayName(code, context)
                     }
                     FilterChip(
-                        selected = selectedLang == code,
+                        selected = effectiveLang == code,
                         onClick = {
                             selectedLang = code
                             expandedAll = false

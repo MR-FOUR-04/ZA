@@ -15,6 +15,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import tachiyomi.presentation.core.theme.active
 
 @Composable
 fun AlertDialogContent(
@@ -55,8 +56,10 @@ fun AlertDialogContent(
                         )
                         .align(Alignment.End),
                 ) {
+                    // Text-safe accent, not the primary fill token:
+                    // brick red on the dark dialog surface is 3.22:1.
                     CompositionLocalProvider(
-                        LocalContentColor provides MaterialTheme.colorScheme.primary,
+                        LocalContentColor provides MaterialTheme.colorScheme.active,
                     ) {
                         val textStyle = MaterialTheme.typography.labelLarge
                         ProvideTextStyle(value = textStyle, content = buttons)
@@ -90,7 +93,7 @@ fun AlertDialogContent(
             ) {
                 icon?.let {
                     CompositionLocalProvider(
-                        LocalContentColor provides MaterialTheme.colorScheme.secondary,
+                        LocalContentColor provides MaterialTheme.colorScheme.active,
                     ) {
                         Box(
                             Modifier

@@ -32,6 +32,8 @@ import eu.kanade.domain.track.service.TrackPreferences
 import eu.kanade.presentation.entries.DownloadAction
 import eu.kanade.presentation.entries.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.util.formattedMessage
+import eu.kanade.presentation.work.WorkItemsFetchError
+import eu.kanade.presentation.work.classifyWorkItemsFetchError
 import eu.kanade.tachiyomi.data.backend.VerseAuthManager
 import eu.kanade.tachiyomi.data.backend.VerseRateResult
 import eu.kanade.tachiyomi.data.backend.VerseSocialRepository
@@ -423,6 +425,12 @@ class MangaScreenModel(
             // Chapters hidden by the scanlator filter are not missing:
             // refetching the source cannot unhide them.
             val needRefreshChapter = rawChapterCount == 0
+            // A cached list was never refreshed on re-entry, so a
+            // newly released chapter simply never appeared.
+            // Refresh in the background (list stays visible),
+            // throttled per work so reopening does not hammer
+            // the source.
+            val staleRefreshChapter = rawChapterCount > 0 && claimAutoRefresh(mangaId)
 
             // Show what we have earlier
             mutableState.update {
@@ -434,7 +442,7 @@ class MangaScreenModel(
                     availableScanlators = getAvailableScanlators.await(mangaId),
                     excludedScanlators = getExcludedScanlators.await(mangaId),
                     rawChapterCount = rawChapterCount,
-                    isRefreshingData = needRefreshInfo || needRefreshChapter,
+                    isRefreshingData = needRefreshInfo || needRefreshChapter || staleRefreshChapter,
                     dialog = null,
                 )
             }
@@ -443,10 +451,12 @@ class MangaScreenModel(
             observeTrackers()
 
             // Fetch info-chapters when needed
-            if (screenModelScope.isActive && (needRefreshInfo || needRefreshChapter)) {
+            if (screenModelScope.isActive &&
+                (needRefreshInfo || needRefreshChapter || staleRefreshChapter)
+            ) {
                 fetchFromSource(
                     fetchDetails = needRefreshInfo,
-                    fetchChapters = needRefreshChapter,
+                    fetchChapters = needRefreshChapter || staleRefreshChapter,
                 )
             }
 
@@ -2237,7 +2247,7 @@ class MangaScreenModel(
             }
         } catch (e: Throwable) {
             if (fetchChapters) {
-                onFetchChaptersError(e)
+                onFetchChaptersError(e, manualFetch)
             } else {
                 onFetchMangaError(e)
             }
@@ -2280,8 +2290,9 @@ class MangaScreenModel(
                         downloadNewChapters(newChapters)
                     }
                 }
+                updateSuccessState { it.copy(itemsFetchError = null) }
             } catch (e: Throwable) {
-                onFetchChaptersError(e)
+                onFetchChaptersError(e, manualFetch)
             }
         }
     }
@@ -2296,21 +2307,25 @@ class MangaScreenModel(
         }
     }
 
-    private suspend fun onFetchChaptersError(e: Throwable) {
-        val message = if (e is NoChaptersException) {
-            context.stringResource(MR.strings.no_chapters_error)
-        } else {
+    private suspend fun onFetchChaptersError(e: Throwable, manualFetch: Boolean = false) {
+        if (e !is NoChaptersException) {
             logcat(LogPriority.ERROR, e)
-            with(context) { e.formattedMessage }
-        }
-
-        screenModelScope.launch {
-            snackbarHostState.showSnackbar(message = message)
         }
         val newManga = mangaRepository.getMangaById(mangaId)
-        updateSuccessState { it.copy(manga = newManga, isRefreshingData = false) }
+        // The in-list failure state is the feedback (plain words
+        // + retry/verify/other sources); a raw toast over an
+        // empty page told the user nothing actionable. A
+        // background stale-refresh failure stays silent while a
+        // cached list is on screen — it is still usable.
+        val showError = manualFetch || (successState?.rawChapterCount ?: 0) == 0
+        updateSuccessState {
+            it.copy(
+                manga = newManga,
+                isRefreshingData = false,
+                itemsFetchError = if (showError) classifyWorkItemsFetchError(e) else it.itemsFetchError,
+            )
+        }
     }
-
     fun toggleFavorite() {
         toggleFavorite(
             onRemoved = {
@@ -3171,6 +3186,21 @@ class MangaScreenModel(
         }
     }
 
+    companion object {
+        // Per-work background-refresh throttle (process-wide):
+        // reopening a detail page refreshes its chapter list at
+        // most once per 30 minutes.
+        private val lastAutoRefresh = java.util.concurrent.ConcurrentHashMap<Long, Long>()
+
+        fun claimAutoRefresh(mangaId: Long): Boolean {
+            val now = System.currentTimeMillis()
+            val last = lastAutoRefresh[mangaId] ?: 0L
+            if (now - last < 30 * 60 * 1000L) return false
+            lastAutoRefresh[mangaId] = now
+            return true
+        }
+    }
+
     sealed interface State {
         @Immutable
         data object Loading : State
@@ -3194,6 +3224,13 @@ class MangaScreenModel(
             val verseSignedIn: Boolean = false,
             /** Chapter total before the scanlator filter hides any of them. */
             val rawChapterCount: Int = 0,
+            /**
+             * Last chapter-fetch failure, shown as an in-list
+             * state with retry/verify/other-sources actions
+             * instead of a transient toast. Null after a
+             * successful fetch.
+             */
+            val itemsFetchError: WorkItemsFetchError? = null,
             /**
              * The one AniList id ratings may use: set only for an exact
              * (confidence 3) identity match. Null means ratings are

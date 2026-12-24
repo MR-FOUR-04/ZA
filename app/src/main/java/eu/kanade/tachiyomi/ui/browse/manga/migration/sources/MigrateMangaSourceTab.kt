@@ -34,7 +34,7 @@ fun Screen.migrateMangaSourceTab(): TabContent {
                 title = stringResource(MR.strings.migration_help_guide),
                 icon = Icons.AutoMirrored.Outlined.HelpOutline,
                 onClick = {
-                    uriHandler.openUri("https://aniyomi.org/help/guides/source-migration/")
+                    uriHandler.openUri("https://asgardverse.com")
                 },
             ),
         ),

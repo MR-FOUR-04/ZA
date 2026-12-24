@@ -16,6 +16,7 @@ import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderPageImageView
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderProgressIndicator
 import eu.kanade.tachiyomi.util.system.dpToPx
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.collectLatest
@@ -80,7 +81,13 @@ class WebtoonPageHolder(
         refreshLayoutParams()
 
         frame.onImageLoaded = { onImageDecoded() }
-        frame.onImageLoadError = { setError() }
+        frame.onImageLoadError = {
+            // Record the decode failure on the page itself: status stayed
+            // Ready before, so progress marked it read and retry was dropped.
+            page?.takeIf { it.status is Page.State.Ready }?.status =
+                Page.State.Error(IllegalStateException("Failed to decode page image"))
+            setError()
+        }
         frame.onScaleChanged = { viewer.activity.hideMenu() }
     }
 
@@ -187,7 +194,8 @@ class WebtoonPageHolder(
     private suspend fun setImage() {
         progressIndicator.setProgress(0)
 
-        val streamFn = page?.stream ?: return
+        val boundPage = page ?: return
+        val streamFn = boundPage.stream ?: return
 
         try {
             val (source, isAnimated) = withIOContext {
@@ -195,7 +203,11 @@ class WebtoonPageHolder(
                 val isAnimated = ImageUtil.isAnimatedAndSupported(source)
                 Pair(source, isAnimated)
             }
+            // Holder may have been recycled/rebound to another page while
+            // decoding; never paint the previous page into the new binding.
+            if (page !== boundPage) return
             withUIContext {
+                if (page !== boundPage) return@withUIContext
                 frame.setImage(
                     source,
                     isAnimated,
@@ -207,10 +219,15 @@ class WebtoonPageHolder(
                 )
                 removeErrorLayout()
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Throwable) {
             logcat(LogPriority.ERROR, e)
-            withUIContext {
-                setError()
+            if (page === boundPage) {
+                boundPage.status = Page.State.Error(e)
+                withUIContext {
+                    if (page === boundPage) setError()
+                }
             }
         }
     }

@@ -11,6 +11,7 @@ import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderPageImageView
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderProgressIndicator
 import eu.kanade.tachiyomi.widget.ViewPagerAdapter
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.collectLatest
@@ -177,8 +178,11 @@ class PagerPageHolder(
                 }
                 removeErrorLayout()
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Throwable) {
             logcat(LogPriority.ERROR, e)
+            page.status = Page.State.Error(e)
             withUIContext {
                 setError()
             }
@@ -260,6 +264,9 @@ class PagerPageHolder(
      */
     override fun onImageLoadError() {
         super.onImageLoadError()
+        if (page.status is Page.State.Ready) {
+            page.status = Page.State.Error(IllegalStateException("Failed to decode page image"))
+        }
         setError()
     }
 
