@@ -1582,6 +1582,18 @@
     <string name="verse_update_copy_code">Αντιγραφή ολόκληρου του κωδικού</string>
     <string name="verse_update_verify_failed_title">Η ενημέρωση σταμάτησε για την ασφάλειά σας</string>
     <string name="verse_update_verify_failed_message">Η ληφθείσα ενημέρωση δεν ταιριάζει με τον κωδικό ασφαλείας από το Verse, οπότε διαγράφηκε και δεν θα εγκατασταθεί. Κατεβάστε ξανά την ενημέρωση από την επίσημη σελίδα.</string>
+    <string name="verse_update_tab_in_app">Ενημέρωση μέσα στην εφαρμογή</string>
+    <string name="verse_update_tab_website">Από τον ιστότοπο</string>
+    <string name="verse_update_in_app_body">Συνιστάται. Το Verse κατεβάζει την ενημέρωση εδώ και ελέγχει τον κωδικό ασφαλείας της πριν από την εγκατάσταση.</string>
+    <string name="verse_update_website_body">Κατεβάστε το APK από το asgardverse.com, ανοίξτε το και πατήστε Εγκατάσταση.</string>
+    <string name="verse_update_unknown_title">Το Android μπορεί να ζητήσει άδεια</string>
+    <string name="verse_update_unknown_body">Αν το Android εμφανίσει «Εγκατάσταση άγνωστων εφαρμογών», επιτρέψτε το για το Verse ή το πρόγραμμα περιήγησής σας. Είναι η κανονική ειδοποίηση ασφαλείας του Android για εφαρμογές που εγκαθίστανται εκτός Google Play. Δεν σημαίνει ότι το Verse δεν είναι ασφαλές — επιτρέψτε το μόνο για την επίσημη λήψη από το asgardverse.com.</string>
+    <string name="verse_update_open_settings">Άνοιγμα άδειας εγκατάστασης</string>
+    <string name="verse_update_open_website">Άνοιγμα asgardverse.com</string>
+    <string name="verse_update_safety_title">Ελέγχεται πριν από την εγκατάσταση</string>
+    <string name="verse_update_safety_body">Επίσημη υπογραφή, κωδικός ασφαλείας SHA-256 επαληθευμένος στην εφαρμογή, και το τηλέφωνό σας σαρώνει το APK. Ένα αρχείο που δεν ταιριάζει διαγράφεται και δεν εγκαθίσταται ποτέ.</string>
+    <string name="verse_update_scan_caption">Έλεγχος ασφαλείας του APK του Verse από το τηλέφωνο — πέρασε, δεν εντοπίστηκαν κίνδυνοι.</string>
+    <string name="verse_update_step_allow">Επιτρέψτε το, επιστρέψτε και πατήστε ξανά Εγκατάσταση.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Ο χώρος αποθήκευσης είναι γεμάτος</string>

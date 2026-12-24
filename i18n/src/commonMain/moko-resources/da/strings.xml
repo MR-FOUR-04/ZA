@@ -1046,6 +1046,18 @@
     <string name="verse_update_copy_code">Kopiér hele koden</string>
     <string name="verse_update_verify_failed_title">Opdateringen blev stoppet for din sikkerhed</string>
     <string name="verse_update_verify_failed_message">Den downloadede opdatering stemmer ikke overens med sikkerhedskoden fra Verse, så den blev slettet og vil ikke blive installeret. Download venligst opdateringen igen fra den officielle side.</string>
+    <string name="verse_update_tab_in_app">Opdatering i appen</string>
+    <string name="verse_update_tab_website">Fra hjemmesiden</string>
+    <string name="verse_update_in_app_body">Anbefalet. Verse downloader opdateringen her og kontrollerer dens sikkerhedskode, før den installeres.</string>
+    <string name="verse_update_website_body">Download APK\'en fra asgardverse.com, åbn den, og tryk på Installer.</string>
+    <string name="verse_update_unknown_title">Android kan bede om tilladelse</string>
+    <string name="verse_update_unknown_body">Hvis Android viser “Installer ukendte apps”, skal du tillade det for Verse eller din browser. Det er Androids normale sikkerhedsadvarsel for apps, der installeres uden for Google Play. Det betyder ikke, at Verse er usikker — tillad det kun for den officielle download fra asgardverse.com.</string>
+    <string name="verse_update_open_settings">Åbn installationstilladelse</string>
+    <string name="verse_update_open_website">Åbn asgardverse.com</string>
+    <string name="verse_update_safety_title">Kontrolleres, før den installeres</string>
+    <string name="verse_update_safety_body">Officiel signatur, SHA-256-sikkerhedskoden er verificeret i appen, og din telefon scanner APK\'en. En fil, der ikke stemmer overens, slettes og installeres aldrig.</string>
+    <string name="verse_update_scan_caption">Telefonens sikkerhedsscanning af Verse-APK\'en — bestået, ingen risici fundet.</string>
+    <string name="verse_update_step_allow">Tillad det, gå tilbage, og tryk på Installer igen.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Lageret er fuldt</string>

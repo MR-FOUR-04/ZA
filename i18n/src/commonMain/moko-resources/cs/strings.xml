@@ -1577,6 +1577,18 @@
     <string name="verse_update_copy_code">Kopírovat celý kód</string>
     <string name="verse_update_verify_failed_title">Aktualizace zastavena pro vaši bezpečnost</string>
     <string name="verse_update_verify_failed_message">Stažená aktualizace neodpovídá bezpečnostnímu kódu od Verse, takže byla smazána a nebude nainstalována. Stáhněte si prosím aktualizaci znovu z oficiální stránky.</string>
+    <string name="verse_update_tab_in_app">Aktualizace v aplikaci</string>
+    <string name="verse_update_tab_website">Z webu</string>
+    <string name="verse_update_in_app_body">Doporučeno. Verse zde aktualizaci stáhne a před instalací zkontroluje její bezpečnostní kód.</string>
+    <string name="verse_update_website_body">Stáhněte APK z asgardverse.com, otevřete ho a klepněte na Instalovat.</string>
+    <string name="verse_update_unknown_title">Android může požádat o oprávnění</string>
+    <string name="verse_update_unknown_body">Pokud Android zobrazí „Instalovat neznámé aplikace“, povolte to pro Verse nebo svůj prohlížeč. Jde o běžnou bezpečnostní výzvu Androidu u aplikací instalovaných mimo Google Play. Neznamená to, že Verse není bezpečný — povolujte to pouze pro oficiální stažení z asgardverse.com.</string>
+    <string name="verse_update_open_settings">Otevřít oprávnění k instalaci</string>
+    <string name="verse_update_open_website">Otevřít asgardverse.com</string>
+    <string name="verse_update_safety_title">Zkontrolováno před instalací</string>
+    <string name="verse_update_safety_body">Oficiální podpis, bezpečnostní kód SHA-256 ověřený v aplikaci a váš telefon naskenuje APK. Soubor, který neodpovídá, se smaže a nikdy se nenainstaluje.</string>
+    <string name="verse_update_scan_caption">Bezpečnostní kontrola APK Verse telefonem — prošla, nebyla zjištěna žádná rizika.</string>
+    <string name="verse_update_step_allow">Povolte to, vraťte se zpět a znovu klepněte na Instalovat.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Úložiště je plné</string>

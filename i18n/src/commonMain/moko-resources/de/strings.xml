@@ -1582,6 +1582,18 @@
     <string name="verse_update_copy_code">Gesamten Code kopieren</string>
     <string name="verse_update_verify_failed_title">Update zu Ihrer Sicherheit gestoppt</string>
     <string name="verse_update_verify_failed_message">Das heruntergeladene Update stimmt nicht mit dem Sicherheitscode von Verse überein, daher wurde es gelöscht und wird nicht installiert. Bitte laden Sie das Update erneut von der offiziellen Seite herunter.</string>
+    <string name="verse_update_tab_in_app">Update in der App</string>
+    <string name="verse_update_tab_website">Von der Website</string>
+    <string name="verse_update_in_app_body">Empfohlen. Verse lädt das Update hier herunter und prüft vor der Installation seinen Sicherheitscode.</string>
+    <string name="verse_update_website_body">Laden Sie die APK von asgardverse.com herunter, öffnen Sie sie und tippen Sie auf Installieren.</string>
+    <string name="verse_update_unknown_title">Android kann nach einer Berechtigung fragen</string>
+    <string name="verse_update_unknown_body">Wenn Android „Unbekannte Apps installieren“ anzeigt, erlauben Sie dies für Verse oder Ihren Browser. Dies ist der normale Sicherheitshinweis von Android für Apps, die außerhalb von Google Play installiert werden. Er bedeutet nicht, dass Verse unsicher ist — erlauben Sie dies nur für den offiziellen Download von asgardverse.com.</string>
+    <string name="verse_update_open_settings">Installationsberechtigung öffnen</string>
+    <string name="verse_update_open_website">asgardverse.com öffnen</string>
+    <string name="verse_update_safety_title">Wird vor der Installation geprüft</string>
+    <string name="verse_update_safety_body">Offizielle Signatur, der SHA-256-Sicherheitscode wird in der App verifiziert, und Ihr Telefon scannt die APK. Eine nicht übereinstimmende Datei wird gelöscht und niemals installiert.</string>
+    <string name="verse_update_scan_caption">Sicherheitsprüfung der Verse-APK durch das Telefon — bestanden, keine Risiken erkannt.</string>
+    <string name="verse_update_step_allow">Erlauben Sie es, gehen Sie dann zurück und tippen Sie erneut auf Installieren.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Speicher ist voll</string>

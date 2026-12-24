@@ -1576,6 +1576,18 @@
     <string name="verse_update_copy_code">Copiar el código completo</string>
     <string name="verse_update_verify_failed_title">Actualización detenida por tu seguridad</string>
     <string name="verse_update_verify_failed_message">La actualización descargada no coincide con el código de seguridad de Verse, así que se eliminó y no se instalará. Vuelve a descargar la actualización desde la página oficial.</string>
+    <string name="verse_update_tab_in_app">Actualización dentro de la app</string>
+    <string name="verse_update_tab_website">Desde el sitio web</string>
+    <string name="verse_update_in_app_body">Recomendado. Verse descarga la actualización aquí y comprueba su código de seguridad antes de instalarla.</string>
+    <string name="verse_update_website_body">Descarga el APK desde asgardverse.com, ábrelo y toca Instalar.</string>
+    <string name="verse_update_unknown_title">Android puede pedir permiso</string>
+    <string name="verse_update_unknown_body">Si Android muestra «Instalar aplicaciones desconocidas», permítelo para Verse o tu navegador. Es el aviso de seguridad habitual de Android para aplicaciones instaladas fuera de Google Play. No significa que Verse no sea seguro: permítelo solo para la descarga oficial de asgardverse.com.</string>
+    <string name="verse_update_open_settings">Abrir permiso de instalación</string>
+    <string name="verse_update_open_website">Abrir asgardverse.com</string>
+    <string name="verse_update_safety_title">Se comprueba antes de instalarse</string>
+    <string name="verse_update_safety_body">Firma oficial, código de seguridad SHA-256 verificado en la app, y tu teléfono escanea el APK. Un archivo que no coincida se elimina y nunca se instala.</string>
+    <string name="verse_update_scan_caption">Análisis de seguridad del teléfono del APK de Verse: superado, no se detectaron riesgos.</string>
+    <string name="verse_update_step_allow">Permítelo, vuelve atrás y toca Instalar de nuevo.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">El almacenamiento está lleno</string>

@@ -1374,6 +1374,18 @@
     <string name="verse_update_copy_code">Копиране на целия код</string>
     <string name="verse_update_verify_failed_title">Актуализацията е спряна за ваша безопасност</string>
     <string name="verse_update_verify_failed_message">Изтеглената актуализация не съответства на кода за безопасност от Verse, затова беше изтрита и няма да бъде инсталирана. Моля, изтеглете актуализацията отново от официалната страница.</string>
+    <string name="verse_update_tab_in_app">Актуализация в приложението</string>
+    <string name="verse_update_tab_website">От уебсайта</string>
+    <string name="verse_update_in_app_body">Препоръчва се. Verse изтегля актуализацията тук и проверява кода ѝ за безопасност преди инсталиране.</string>
+    <string name="verse_update_website_body">Изтеглете APK от asgardverse.com, отворете го и докоснете „Инсталиране“.</string>
+    <string name="verse_update_unknown_title">Android може да поиска разрешение</string>
+    <string name="verse_update_unknown_body">Ако Android покаже „Инсталиране на неизвестни приложения“, разрешете го за Verse или браузъра си. Това е обичайното предупреждение за безопасност на Android за приложения, инсталирани извън Google Play. Това не означава, че Verse е небезопасен — разрешавайте само за официалното изтегляне от asgardverse.com.</string>
+    <string name="verse_update_open_settings">Отваряне на разрешението за инсталиране</string>
+    <string name="verse_update_open_website">Отваряне на asgardverse.com</string>
+    <string name="verse_update_safety_title">Проверява се преди инсталиране</string>
+    <string name="verse_update_safety_body">Официален подпис, кодът за безопасност SHA-256 е проверен в приложението, а телефонът ви сканира APK. Несъответстващ файл се изтрива и никога не се инсталира.</string>
+    <string name="verse_update_scan_caption">Проверка за безопасност на Verse APK от телефона — премината, не са открити рискове.</string>
+    <string name="verse_update_step_allow">Разрешете, след което се върнете и докоснете отново „Инсталиране“.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Паметта е пълна</string>

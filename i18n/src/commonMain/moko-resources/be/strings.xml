@@ -1081,6 +1081,18 @@
     <string name="verse_update_copy_code">Капіраваць поўны код</string>
     <string name="verse_update_verify_failed_title">Абнаўленне спынена дзеля вашай бяспекі</string>
     <string name="verse_update_verify_failed_message">Спампаванае абнаўленне не адпавядае коду бяспекі Verse, таму яно было выдалена і не будзе ўстаноўлена. Калі ласка, спампуйце абнаўленне зноў з афіцыйнай старонкі.</string>
+    <string name="verse_update_tab_in_app">Абнаўленне ў праграме</string>
+    <string name="verse_update_tab_website">З сайта</string>
+    <string name="verse_update_in_app_body">Рэкамендуецца. Verse спампоўвае абнаўленне тут і правярае яго код бяспекі перад устаноўкай.</string>
+    <string name="verse_update_website_body">Спампуйце APK з asgardverse.com, адкрыйце яго і націсніце «Усталяваць».</string>
+    <string name="verse_update_unknown_title">Android можа папрасіць дазвол</string>
+    <string name="verse_update_unknown_body">Калі Android пакажа «Усталёўваць невядомыя праграмы», дазвольце гэта для Verse або вашага браўзера. Гэта звычайнае папярэджанне бяспекі Android для праграм, усталяваных па-за Google Play. Гэта не азначае, што Verse небяспечны — дазваляйце толькі для афіцыйнай спампоўкі з asgardverse.com.</string>
+    <string name="verse_update_open_settings">Адкрыць дазвол на ўстаноўку</string>
+    <string name="verse_update_open_website">Адкрыць asgardverse.com</string>
+    <string name="verse_update_safety_title">Правяраецца перад устаноўкай</string>
+    <string name="verse_update_safety_body">Афіцыйны подпіс, код бяспекі SHA-256 правераны ў праграме, а ваш тэлефон скануе APK. Файл, які не супадае, выдаляецца і ніколі не ўсталёўваецца.</string>
+    <string name="verse_update_scan_caption">Сканіраванне бяспекі Verse APK тэлефонам — пройдзена, рызык не выяўлена.</string>
+    <string name="verse_update_step_allow">Дазвольце, затым вярніцеся і зноў націсніце «Усталяваць».</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Сховішча перапоўнена</string>

@@ -1176,6 +1176,18 @@
     <string name="verse_update_copy_code">Kopyaha ang tibuok code</string>
     <string name="verse_update_verify_failed_title">Gihunong ang update alang sa imong kaluwasan</string>
     <string name="verse_update_verify_failed_message">Ang na-download nga update dili motakdo sa safety code gikan sa Verse, busa kini gitangtang ug dili i-install. Palihug i-download pag-usab ang update gikan sa opisyal nga panid.</string>
+    <string name="verse_update_tab_in_app">Pag-update sulod sa app</string>
+    <string name="verse_update_tab_website">Gikan sa website</string>
+    <string name="verse_update_in_app_body">Girekomenda. I-download sa Verse ang update dinhi ug susihon ang safety code niini sa dili pa i-install.</string>
+    <string name="verse_update_website_body">I-download ang APK gikan sa asgardverse.com, ablihi kini, ug i-tap ang Install.</string>
+    <string name="verse_update_unknown_title">Mahimong mangayo og permiso ang Android</string>
+    <string name="verse_update_unknown_body">Kon ipakita sa Android ang “Install unknown apps”, tugoti kini alang sa Verse o sa imong browser. Kini ang normal nga pahimangno sa seguridad sa Android alang sa mga app nga gi-install gawas sa Google Play. Dili kini magpasabot nga dili luwas ang Verse — tugoti lang kini alang sa opisyal nga pag-download gikan sa asgardverse.com.</string>
+    <string name="verse_update_open_settings">Ablihi ang permiso sa pag-install</string>
+    <string name="verse_update_open_website">Ablihi ang asgardverse.com</string>
+    <string name="verse_update_safety_title">Gisusi sa dili pa i-install</string>
+    <string name="verse_update_safety_body">Opisyal nga pirma, gipamatud-an sa app ang SHA-256 safety code, ug i-scan sa imong telepono ang APK. Ang file nga dili motakdo papason ug dili gyud i-install.</string>
+    <string name="verse_update_scan_caption">Security scan sa telepono sa Verse APK — nakapasar, walay risgo nga nakita.</string>
+    <string name="verse_update_step_allow">Tugoti, dayon balik ug i-tap pag-usab ang Install.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Puno na ang storage</string>

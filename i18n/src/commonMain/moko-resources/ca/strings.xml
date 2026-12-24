@@ -1565,6 +1565,18 @@
     <string name="verse_update_copy_code">Copia el codi complet</string>
     <string name="verse_update_verify_failed_title">Actualització aturada per la teva seguretat</string>
     <string name="verse_update_verify_failed_message">L’actualització descarregada no coincideix amb el codi de seguretat de Verse, així que s’ha esborrat i no s’instal·larà. Torna a descarregar l’actualització des de la pàgina oficial.</string>
+    <string name="verse_update_tab_in_app">Actualització dins l\'aplicació</string>
+    <string name="verse_update_tab_website">Des del lloc web</string>
+    <string name="verse_update_in_app_body">Recomanat. Verse baixa l\'actualització aquí i en comprova el codi de seguretat abans d\'instal·lar-la.</string>
+    <string name="verse_update_website_body">Baixeu l\'APK des d\'asgardverse.com, obriu-lo i toqueu Instal·la.</string>
+    <string name="verse_update_unknown_title">Android pot demanar permís</string>
+    <string name="verse_update_unknown_body">Si Android mostra «Instal·la aplicacions desconegudes», permeteu-ho per a Verse o el vostre navegador. És l\'avís de seguretat habitual d\'Android per a aplicacions instal·lades fora de Google Play. No vol dir que Verse no sigui segur: permeteu-ho només per a la baixada oficial des d\'asgardverse.com.</string>
+    <string name="verse_update_open_settings">Obre el permís d\'instal·lació</string>
+    <string name="verse_update_open_website">Obre asgardverse.com</string>
+    <string name="verse_update_safety_title">Es comprova abans d\'instal·lar-se</string>
+    <string name="verse_update_safety_body">Signatura oficial, codi de seguretat SHA-256 verificat a l\'aplicació, i el vostre telèfon escaneja l\'APK. Un fitxer que no coincideixi s\'elimina i no s\'instal·la mai.</string>
+    <string name="verse_update_scan_caption">Anàlisi de seguretat del telèfon de l\'APK de Verse: superada, no s\'han detectat riscos.</string>
+    <string name="verse_update_step_allow">Permeteu-ho, torneu enrere i toqueu Instal·la de nou.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">L\'emmagatzematge és ple</string>

@@ -1374,6 +1374,18 @@
     <string name="verse_update_copy_code">সম্পূর্ণ কোড কপি করুন</string>
     <string name="verse_update_verify_failed_title">আপনার নিরাপত্তার জন্য আপডেট বন্ধ করা হয়েছে</string>
     <string name="verse_update_verify_failed_message">ডাউনলোড করা আপডেটটি Verse-এর নিরাপত্তা কোডের সাথে মেলে না, তাই এটি মুছে ফেলা হয়েছে এবং ইনস্টল করা হবে না। অনুগ্রহ করে অফিসিয়াল পেজ থেকে আবার আপডেটটি ডাউনলোড করুন।</string>
+    <string name="verse_update_tab_in_app">অ্যাপের ভিতরে আপডেট</string>
+    <string name="verse_update_tab_website">ওয়েবসাইট থেকে</string>
+    <string name="verse_update_in_app_body">সুপারিশ করা হয়। Verse এখানে আপডেটটি ডাউনলোড করে এবং ইনস্টল করার আগে এর নিরাপত্তা কোড যাচাই করে।</string>
+    <string name="verse_update_website_body">asgardverse.com থেকে APK ডাউনলোড করুন, খুলুন এবং ইনস্টল-এ ট্যাপ করুন।</string>
+    <string name="verse_update_unknown_title">Android অনুমতি চাইতে পারে</string>
+    <string name="verse_update_unknown_body">Android যদি “অজানা অ্যাপ ইনস্টল করুন” দেখায়, Verse বা আপনার ব্রাউজারের জন্য তা অনুমোদন করুন। Google Play-এর বাইরে ইনস্টল করা অ্যাপের জন্য এটি Android-এর স্বাভাবিক নিরাপত্তা সতর্কতা। এর মানে Verse অনিরাপদ নয় — শুধুমাত্র asgardverse.com থেকে অফিসিয়াল ডাউনলোডের জন্যই অনুমোদন করুন।</string>
+    <string name="verse_update_open_settings">ইনস্টলের অনুমতি খুলুন</string>
+    <string name="verse_update_open_website">asgardverse.com খুলুন</string>
+    <string name="verse_update_safety_title">ইনস্টল হওয়ার আগে যাচাই করা হয়</string>
+    <string name="verse_update_safety_body">অফিসিয়াল স্বাক্ষর, অ্যাপে SHA-256 নিরাপত্তা কোড যাচাই করা হয়েছে, এবং আপনার ফোন APK স্ক্যান করে। অমিল ফাইল মুছে ফেলা হয়, কখনোই ইনস্টল করা হয় না।</string>
+    <string name="verse_update_scan_caption">Verse APK-এর ফোন নিরাপত্তা স্ক্যান — উত্তীর্ণ, কোনো ঝুঁকি পাওয়া যায়নি।</string>
+    <string name="verse_update_step_allow">অনুমোদন করুন, তারপর ফিরে গিয়ে আবার ইনস্টল-এ ট্যাপ করুন।</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">স্টোরেজ পূর্ণ</string>

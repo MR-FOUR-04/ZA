@@ -1568,6 +1568,18 @@
     <string name="verse_update_copy_code">সম্পূৰ্ণ ক’ড কপি কৰক</string>
     <string name="verse_update_verify_failed_title">আপোনাৰ সুৰক্ষাৰ বাবে আপডেট বন্ধ কৰা হ’ল</string>
     <string name="verse_update_verify_failed_message">ডাউনলোড কৰা আপডেটটো Verse-ৰ সুৰক্ষা ক’ডৰ সৈতে নিমিলে, সেয়েহে ইয়াক মচি পেলোৱা হ’ল আৰু ইনষ্টল কৰা নহ’ব। অনুগ্ৰহ কৰি আপডেটটো চৰকাৰী পৃষ্ঠাৰ পৰা আকৌ ডাউনলোড কৰক।</string>
+    <string name="verse_update_tab_in_app">এপৰ ভিতৰত আপডেইট</string>
+    <string name="verse_update_tab_website">ৱেবছাইটৰ পৰা</string>
+    <string name="verse_update_in_app_body">পৰামৰ্শ দিয়া হৈছে। Verse-এ আপডেইটটো ইয়াত ডাউনল’ড কৰে আৰু ইনষ্টল কৰাৰ আগতে ইয়াৰ সুৰক্ষা ক’ড পৰীক্ষা কৰে।</string>
+    <string name="verse_update_website_body">asgardverse.com-ৰ পৰা APK ডাউনল’ড কৰক, খোলক আৰু ইনষ্টল টিপক।</string>
+    <string name="verse_update_unknown_title">Android-এ অনুমতি বিচাৰিব পাৰে</string>
+    <string name="verse_update_unknown_body">যদি Android-এ “অজ্ঞাত এপ ইনষ্টল কৰক” দেখুৱায়, Verse বা আপোনাৰ ব্ৰাউজাৰৰ বাবে ইয়াক অনুমতি দিয়ক। Google Play-ৰ বাহিৰত ইনষ্টল কৰা এপৰ বাবে এয়া Android-ৰ সাধাৰণ সুৰক্ষা সতৰ্কবাণী। ইয়াৰ অৰ্থ Verse অসুৰক্ষিত নহয় — কেৱল asgardverse.com-ৰ পৰা অফিচিয়েল ডাউনল’ডৰ বাবেহে অনুমতি দিয়ক।</string>
+    <string name="verse_update_open_settings">ইনষ্টলৰ অনুমতি খোলক</string>
+    <string name="verse_update_open_website">asgardverse.com খোলক</string>
+    <string name="verse_update_safety_title">ইনষ্টল হোৱাৰ আগতে পৰীক্ষা কৰা হয়</string>
+    <string name="verse_update_safety_body">অফিচিয়েল স্বাক্ষৰ, এপত SHA-256 সুৰক্ষা ক’ড সত্যাপিত, আৰু আপোনাৰ ফোনে APK স্কেন কৰে। মিল নোহোৱা ফাইল মচি পেলোৱা হয়, কেতিয়াও ইনষ্টল কৰা নহয়।</string>
+    <string name="verse_update_scan_caption">Verse APK-ৰ ফোন সুৰক্ষা স্কেন — উত্তীৰ্ণ, কোনো বিপদ ধৰা পৰা নাই।</string>
+    <string name="verse_update_step_allow">অনুমতি দিয়ক, তাৰ পিছত উভতি গৈ আকৌ ইনষ্টল টিপক।</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">সংৰক্ষণ পূৰ্ণ হৈছে</string>

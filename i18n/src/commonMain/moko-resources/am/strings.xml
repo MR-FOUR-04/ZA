@@ -1008,6 +1008,18 @@
     <string name="verse_update_copy_code">ሙሉ ኮዱን ቅዳ</string>
     <string name="verse_update_verify_failed_title">ዝማኔው ለደህንነትዎ ቆሟል</string>
     <string name="verse_update_verify_failed_message">የወረደው ዝማኔ ከ Verse የደህንነት ኮድ ጋር ስለማይዛመድ ተሰርዟል እና አይጫንም። እባክዎ ዝማኔውን እንደገና ከኦፊሴላዊ ገጹ ያውርዱ።</string>
+    <string name="verse_update_tab_in_app">በመተግበሪያ ውስጥ ዝማኔ</string>
+    <string name="verse_update_tab_website">ከድረ-ገጽ</string>
+    <string name="verse_update_in_app_body">ይመከራል። Verse ዝማኔውን እዚህ ያወርዳል እና ከመጫኑ በፊት የደህንነት ኮዱን ይፈትሻል።</string>
+    <string name="verse_update_website_body">APK ን ከ asgardverse.com ያውርዱ፣ ይክፈቱት እና ጫን የሚለውን ይንኩ።</string>
+    <string name="verse_update_unknown_title">Android ፈቃድ ሊጠይቅ ይችላል</string>
+    <string name="verse_update_unknown_body">Android “ያልታወቁ መተግበሪያዎችን ጫን” ካሳየ፣ ለ Verse ወይም ለአሳሽዎ ይፍቀዱለት። ይህ ከ Google Play ውጭ ለሚጫኑ መተግበሪያዎች የ Android መደበኛ የደህንነት ማስታወቂያ ነው። Verse ደህንነቱ ያልተጠበቀ ነው ማለት አይደለም — ለኦፊሴላዊው ከ asgardverse.com ማውረድ ብቻ ይፍቀዱ።</string>
+    <string name="verse_update_open_settings">የመጫን ፈቃድን ክፈት</string>
+    <string name="verse_update_open_website">asgardverse.com ክፈት</string>
+    <string name="verse_update_safety_title">ከመጫኑ በፊት ይፈተሻል</string>
+    <string name="verse_update_safety_body">ኦፊሴላዊ ፊርማ፣ SHA-256 የደህንነት ኮድ በመተግበሪያው ውስጥ ተረጋግጧል፣ እና ስልክዎ APK ን ይቃኛል። የማይዛመድ ፋይል ይሰረዛል፣ በፍጹም አይጫንም።</string>
+    <string name="verse_update_scan_caption">የ Verse APK የስልክ ደህንነት ቅኝት — አልፏል፣ ምንም አደጋ አልተገኘም።</string>
+    <string name="verse_update_step_allow">ይፍቀዱ፣ ከዚያ ተመልሰው ጫን የሚለውን እንደገና ይንኩ።</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">ማከማቻው ሞልቷል</string>

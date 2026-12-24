@@ -1335,6 +1335,18 @@
     <string name="verse_update_copy_code">Тулли кода копиле</string>
     <string name="verse_update_verify_failed_title">Ҫӗнетӗве сирӗн хӑрушсӑрлӑхшӑн чарнӑ</string>
     <string name="verse_update_verify_failed_message">Скачат тунӑ ҫӗнетӳ Verse хӑрушсӑрлӑх кочӗпе килӗшмест, ҫавӑнпа ӑна кӑларса пӑрахнӑ та вырнаҫтармӗҫ. Тархасшӑн, ҫӗнетӗве официаллӑ страницӑран тепӗр хут скачат тӑвӑр.</string>
+    <string name="verse_update_tab_in_app">In-app update</string>
+    <string name="verse_update_tab_website">From website</string>
+    <string name="verse_update_in_app_body">Recommended. Verse downloads the update here and checks its safety code before installing.</string>
+    <string name="verse_update_website_body">Download the APK from asgardverse.com, open it, and tap Install.</string>
+    <string name="verse_update_unknown_title">Android may ask for permission</string>
+    <string name="verse_update_unknown_body">If Android shows “Install unknown apps”, allow it for Verse or your browser. This is Android’s normal safety prompt for apps installed outside Google Play. It does not mean Verse is unsafe — only allow it for the official download from asgardverse.com.</string>
+    <string name="verse_update_open_settings">Open install permission</string>
+    <string name="verse_update_open_website">Open asgardverse.com</string>
+    <string name="verse_update_safety_title">Checked before it installs</string>
+    <string name="verse_update_safety_body">Official signature, SHA-256 safety code verified in the app, and your phone scans the APK. A mismatched file is deleted, never installed.</string>
+    <string name="verse_update_scan_caption">Phone security scan of the Verse APK — passed, no risks detected.</string>
+    <string name="verse_update_step_allow">Allow, then go back and tap Install again.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Хранилище тулли</string>

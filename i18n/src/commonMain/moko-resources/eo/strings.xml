@@ -1446,6 +1446,18 @@
     <string name="verse_update_copy_code">Kopii la tutan kodon</string>
     <string name="verse_update_verify_failed_title">Ĝisdatigo haltigita por via sekureco</string>
     <string name="verse_update_verify_failed_message">La elŝutita ĝisdatigo ne kongruas kun la sekureckodo de Verse, do ĝi estis forigita kaj ne estos instalita. Bonvolu elŝuti la ĝisdatigon denove de la oficiala paĝo.</string>
+    <string name="verse_update_tab_in_app">Ĝisdatigo en la apo</string>
+    <string name="verse_update_tab_website">De la retejo</string>
+    <string name="verse_update_in_app_body">Rekomendita. Verse elŝutas la ĝisdatigon ĉi tie kaj kontrolas ĝian sekureckodon antaŭ instalado.</string>
+    <string name="verse_update_website_body">Elŝutu la APK de asgardverse.com, malfermu ĝin kaj frapu Instali.</string>
+    <string name="verse_update_unknown_title">Android povas peti permeson</string>
+    <string name="verse_update_unknown_body">Se Android montras “Instali nekonatajn apojn”, permesu tion por Verse aŭ via retumilo. Tio estas la normala sekureca averto de Android por apoj instalitaj ekster Google Play. Tio ne signifas, ke Verse estas nesekura — permesu tion nur por la oficiala elŝuto de asgardverse.com.</string>
+    <string name="verse_update_open_settings">Malfermi instalpermeson</string>
+    <string name="verse_update_open_website">Malfermi asgardverse.com</string>
+    <string name="verse_update_safety_title">Kontrolita antaŭ instalado</string>
+    <string name="verse_update_safety_body">Oficiala subskribo, sekureckodo SHA-256 konfirmita en la apo, kaj via telefono skanas la APK. Malkongrua dosiero estas forigita kaj neniam instalita.</string>
+    <string name="verse_update_scan_caption">Telefona sekureckontrolo de la Verse APK — sukcesis, neniuj riskoj trovitaj.</string>
+    <string name="verse_update_step_allow">Permesu, poste reiru kaj frapu Instali denove.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">La memoro estas plena</string>
