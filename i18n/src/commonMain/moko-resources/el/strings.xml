@@ -1135,6 +1135,8 @@
     <string name="verse_sources_all_installed">Όλες οι πηγές έχουν εγκατασταθεί.</string>
     <string name="verse_store_install_failed">Δεν ήταν δυνατή η εγκατάσταση. Πατήστε για νέα προσπάθεια.</string>
     <string name="verse_sources_title">Πηγές</string>
+    <string name="verse_sources_uninstall_title">Απεγκατάσταση του %1$s;</string>
+    <string name="verse_sources_uninstall_message">Αυτό αφαιρεί την επέκτασή του από τη συσκευή σας, συμπεριλαμβανομένων άλλων πηγών που παρέχει. Μπορείτε να το εγκαταστήσετε ξανά αργότερα από αυτήν τη λίστα.</string>
     <string name="verse_sources_preparing">Προετοιμασία…</string>
     <string name="verse_sources_choose_extensions">Επιλέξτε επεκτάσεις</string>
     <string name="verse_sources_installed_count">Εγκαταστάθηκαν %1$d από %2$d</string>
@@ -1680,4 +1682,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Περισσότερες προβολές</string>
+    <string name="verse_home_tab_most_popular">Δημοφιλέστερα</string>
+    <string name="verse_home_tab_top_rated">Κορυφαία βαθμολογία</string>
+    <string name="verse_home_tab_picks">Επιλογές Asgard Verse</string>
+    <string name="verse_home_picks_empty">Δεν υπάρχουν ακόμη επιλογές. Επιστρέψτε σύντομα.</string>
 </resources>

@@ -1289,6 +1289,8 @@
     <string name="verse_sources_all_installed">All sources are installed.</string>
     <string name="verse_store_install_failed">Could not install. Tap to try again.</string>
     <string name="verse_sources_title">Sources</string>
+    <string name="verse_sources_uninstall_title">Uninstall %1$s?</string>
+    <string name="verse_sources_uninstall_message">This removes its extension from your device, including any other sources it provides. You can install it again later from this list.</string>
     <string name="verse_sources_preparing">Preparing…</string>
     <string name="verse_sources_choose_extensions">Choose extensions</string>
     <string name="verse_sources_installed_count">%1$d of %2$d installed</string>
@@ -1735,4 +1737,9 @@
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
     <string name="verse_work_similar">Similar works</string>
+    <string name="verse_home_tab_most_viewed">Most viewed</string>
+    <string name="verse_home_tab_most_popular">Most popular</string>
+    <string name="verse_home_tab_top_rated">Top rated</string>
+    <string name="verse_home_tab_picks">Asgard Verse picks</string>
+    <string name="verse_home_picks_empty">No picks yet. Check back soon.</string>
 </resources>

@@ -888,6 +888,8 @@
     <string name="verse_sources_all_installed">Пур ҫӑлкуҫсем те лартнӑ.</string>
     <string name="verse_store_install_failed">Лартма пулмарӗ. Тепӗр хут тӑрӑшма пус.</string>
     <string name="verse_sources_title">Ҫӑлкуҫсем</string>
+    <string name="verse_sources_uninstall_title">Uninstall %1$s?</string>
+    <string name="verse_sources_uninstall_message">This removes its extension from your device, including any other sources it provides. You can install it again later from this list.</string>
     <string name="verse_sources_preparing">Хатӗрленет…</string>
     <string name="verse_sources_choose_extensions">Хушӑмсем суйласа илӗр</string>
     <string name="verse_sources_installed_count">%2$d-ран %1$d лартнӑ</string>
@@ -1434,4 +1436,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Most viewed</string>
+    <string name="verse_home_tab_most_popular">Most popular</string>
+    <string name="verse_home_tab_top_rated">Top rated</string>
+    <string name="verse_home_tab_picks">Asgard Verse picks</string>
+    <string name="verse_home_picks_empty">No picks yet. Check back soon.</string>
 </resources>

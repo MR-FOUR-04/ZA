@@ -634,6 +634,8 @@
     <string name="verse_sources_all_installed">Усе крыніцы ўсталяваны.</string>
     <string name="verse_store_install_failed">Не ўдалося ўсталяваць. Націсніце, каб паўтарыць.</string>
     <string name="verse_sources_title">Крыніцы</string>
+    <string name="verse_sources_uninstall_title">Выдаліць %1$s?</string>
+    <string name="verse_sources_uninstall_message">Гэта выдаліць яго пашырэнне з вашай прылады, уключаючы ўсе іншыя крыніцы, якія яно дае. Вы зможаце ўсталяваць яго зноў пазней з гэтага спісу.</string>
     <string name="verse_sources_preparing">Падрыхтоўка…</string>
     <string name="verse_sources_choose_extensions">Выберыце пашырэнні</string>
     <string name="verse_sources_installed_count">Устаноўлена %1$d з %2$d</string>
@@ -1180,4 +1182,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Самыя прагляданыя</string>
+    <string name="verse_home_tab_most_popular">Самыя папулярныя</string>
+    <string name="verse_home_tab_top_rated">З найвышэйшым рэйтынгам</string>
+    <string name="verse_home_tab_picks">Выбар Asgard Verse</string>
+    <string name="verse_home_picks_empty">Пакуль няма выбару. Загляніце пазней.</string>
 </resources>

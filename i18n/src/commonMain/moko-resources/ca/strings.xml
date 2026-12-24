@@ -1118,6 +1118,8 @@
     <string name="verse_sources_all_installed">Totes les fonts estan instal·lades.</string>
     <string name="verse_store_install_failed">No s\'ha pogut instal·lar. Toqueu per tornar-ho a provar.</string>
     <string name="verse_sources_title">Fonts</string>
+    <string name="verse_sources_uninstall_title">Vols desinstal·lar %1$s?</string>
+    <string name="verse_sources_uninstall_message">Això elimina la seva extensió del dispositiu, incloses les altres fonts que proporciona. Pots tornar-la a instal·lar més tard des d\'aquesta llista.</string>
     <string name="verse_sources_preparing">S\'està preparant…</string>
     <string name="verse_sources_choose_extensions">Tria extensions</string>
     <string name="verse_sources_installed_count">%1$d de %2$d instal·lades</string>
@@ -1663,4 +1665,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Més vistos</string>
+    <string name="verse_home_tab_most_popular">Més populars</string>
+    <string name="verse_home_tab_top_rated">Millor valorats</string>
+    <string name="verse_home_tab_picks">Selecció d'Asgard Verse</string>
+    <string name="verse_home_picks_empty">Encara no hi ha selecció. Torna aviat.</string>
 </resources>

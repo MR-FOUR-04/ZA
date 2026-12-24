@@ -1121,6 +1121,8 @@
     <string name="verse_sources_all_installed">সকলো উৎস ইনষ্টল হৈছে।</string>
     <string name="verse_store_install_failed">ইনষ্টল কৰিব পৰা নগ’ল। পুনৰ চেষ্টা কৰিবলৈ টেপ কৰক।</string>
     <string name="verse_sources_title">উৎসসমূহ</string>
+    <string name="verse_sources_uninstall_title">%1$s আনইনষ্টল কৰিবনে?</string>
+    <string name="verse_sources_uninstall_message">ই আপোনাৰ ডিভাইচৰ পৰা ইয়াৰ এক্সটেনচন আঁতৰাব, ই প্ৰদান কৰা আন উৎসসমূহো সাঙুৰি। আপুনি পিছত এই তালিকাৰ পৰা ইয়াক পুনৰ ইনষ্টল কৰিব পাৰে।</string>
     <string name="verse_sources_preparing">প্ৰস্তুত কৰি আছে…</string>
     <string name="verse_sources_choose_extensions">এক্সটেনচন বাছক</string>
     <string name="verse_sources_installed_count">%2$d ৰ ভিতৰত %1$d ইনষ্টল হৈছে</string>
@@ -1666,4 +1668,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">সৰ্বাধিক চোৱা</string>
+    <string name="verse_home_tab_most_popular">সৰ্বাধিক জনপ্ৰিয়</string>
+    <string name="verse_home_tab_top_rated">শীৰ্ষ ৰেটিং</string>
+    <string name="verse_home_tab_picks">Asgard Verse-ৰ বাছনি</string>
+    <string name="verse_home_picks_empty">এতিয়ালৈকে কোনো বাছনি নাই। সোনকালে আকৌ চাওক।</string>
 </resources>

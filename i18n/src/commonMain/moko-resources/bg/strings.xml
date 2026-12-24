@@ -923,6 +923,8 @@
     <string name="verse_sources_all_installed">Всички източници са инсталирани.</string>
     <string name="verse_store_install_failed">Не можа да се инсталира. Докоснете, за да опитате отново.</string>
     <string name="verse_sources_title">Източници</string>
+    <string name="verse_sources_uninstall_title">Деинсталиране на %1$s?</string>
+    <string name="verse_sources_uninstall_message">Това премахва разширението му от устройството ви, включително всички други източници, които предоставя. Можете да го инсталирате отново по-късно от този списък.</string>
     <string name="verse_sources_preparing">Подготовка…</string>
     <string name="verse_sources_choose_extensions">Изберете разширения</string>
     <string name="verse_sources_installed_count">Инсталирани %1$d от %2$d</string>
@@ -1472,4 +1474,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Най-гледани</string>
+    <string name="verse_home_tab_most_popular">Най-популярни</string>
+    <string name="verse_home_tab_top_rated">С най-висок рейтинг</string>
+    <string name="verse_home_tab_picks">Избор на Asgard Verse</string>
+    <string name="verse_home_picks_empty">Все още няма избор. Проверете скоро.</string>
 </resources>
