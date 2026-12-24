@@ -1114,4 +1114,16 @@
     <string name="verse_work_items_load_failed_episodes">Couldn\'t load episodes from this source. Check your connection and tap Retry, or find this title in another source.</string>
     <string name="verse_work_items_empty_chapters">This source returned no chapters for this title. Tap Retry, or find it in another source.</string>
     <string name="verse_work_items_empty_episodes">This source returned no episodes for this title. Tap Retry, or find it in another source.</string>
+    <string name="verse_a11y_clear_search">Clear search</string>
+    <string name="verse_a11y_show_password">Show password</string>
+    <string name="verse_a11y_hide_password">Hide password</string>
+    <string name="verse_a11y_set_primary">Set as primary</string>
+    <string name="verse_a11y_remove_primary">Remove as primary</string>
+    <string name="verse_crash_logs_failed">Failed to get logs</string>
+    <string name="verse_ext_failed_broken">Couldn\'t load — remove it or reinstall</string>
+    <string name="verse_ext_failed_unsigned">Not signed — can\'t be loaded</string>
+    <string name="verse_ext_failed_unsupported_lib">Not compatible with this app version</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

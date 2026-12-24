@@ -1670,4 +1670,16 @@
     <string name="verse_work_items_load_failed_episodes">Não foi possível carregar os episódios desta fonte. Verifique sua conexão e toque em Tentar novamente, ou encontre este título em outra fonte.</string>
     <string name="verse_work_items_empty_chapters">Esta fonte não retornou capítulos para este título. Toque em Tentar novamente ou encontre-o em outra fonte.</string>
     <string name="verse_work_items_empty_episodes">Esta fonte não retornou episódios para este título. Toque em Tentar novamente ou encontre-o em outra fonte.</string>
+    <string name="verse_a11y_clear_search">Limpar pesquisa</string>
+    <string name="verse_a11y_show_password">Mostrar senha</string>
+    <string name="verse_a11y_hide_password">Ocultar senha</string>
+    <string name="verse_a11y_set_primary">Definir como principal</string>
+    <string name="verse_a11y_remove_primary">Remover como principal</string>
+    <string name="verse_crash_logs_failed">Falha ao obter registros</string>
+    <string name="verse_ext_failed_broken">Não foi possível carregar — remova ou reinstale</string>
+    <string name="verse_ext_failed_unsigned">Sem assinatura — não pode ser carregada</string>
+    <string name="verse_ext_failed_unsupported_lib">Incompatível com esta versão do app</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

@@ -1659,4 +1659,16 @@
     <string name="verse_work_items_load_failed_episodes">Afleveringen konden niet worden geladen uit deze bron. Controleer je verbinding en tik op Opnieuw proberen, of zoek deze titel in een andere bron.</string>
     <string name="verse_work_items_empty_chapters">Deze bron gaf geen hoofdstukken terug voor deze titel. Tik op Opnieuw proberen, of zoek in een andere bron.</string>
     <string name="verse_work_items_empty_episodes">Deze bron gaf geen afleveringen terug voor deze titel. Tik op Opnieuw proberen, of zoek in een andere bron.</string>
+    <string name="verse_a11y_clear_search">Zoekopdracht wissen</string>
+    <string name="verse_a11y_show_password">Wachtwoord tonen</string>
+    <string name="verse_a11y_hide_password">Wachtwoord verbergen</string>
+    <string name="verse_a11y_set_primary">Als primair instellen</string>
+    <string name="verse_a11y_remove_primary">Als primair verwijderen</string>
+    <string name="verse_crash_logs_failed">Logboeken ophalen mislukt</string>
+    <string name="verse_ext_failed_broken">Laden mislukt — verwijder of installeer opnieuw</string>
+    <string name="verse_ext_failed_unsigned">Niet ondertekend — kan niet worden geladen</string>
+    <string name="verse_ext_failed_unsupported_lib">Niet compatibel met deze appversie</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>

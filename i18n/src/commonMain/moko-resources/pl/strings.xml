@@ -1684,4 +1684,16 @@
     <string name="verse_work_items_load_failed_episodes">Nie udało się wczytać odcinków z tego źródła. Sprawdź połączenie i dotknij Spróbuj ponownie, albo znajdź ten tytuł w innym źródle.</string>
     <string name="verse_work_items_empty_chapters">To źródło nie zwróciło rozdziałów dla tego tytułu. Dotknij Spróbuj ponownie albo znajdź go w innym źródle.</string>
     <string name="verse_work_items_empty_episodes">To źródło nie zwróciło odcinków dla tego tytułu. Dotknij Spróbuj ponownie albo znajdź go w innym źródle.</string>
+    <string name="verse_a11y_clear_search">Wyczyść wyszukiwanie</string>
+    <string name="verse_a11y_show_password">Pokaż hasło</string>
+    <string name="verse_a11y_hide_password">Ukryj hasło</string>
+    <string name="verse_a11y_set_primary">Ustaw jako główny</string>
+    <string name="verse_a11y_remove_primary">Usuń jako główny</string>
+    <string name="verse_crash_logs_failed">Nie udało się pobrać dzienników</string>
+    <string name="verse_ext_failed_broken">Nie udało się wczytać — usuń lub zainstaluj ponownie</string>
+    <string name="verse_ext_failed_unsigned">Bez podpisu — nie można wczytać</string>
+    <string name="verse_ext_failed_unsupported_lib">Niezgodne z tą wersją aplikacji</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>
