@@ -1086,6 +1086,10 @@
     <string name="verse_tour_browse">Găsiți aici anime, manga și manhwa.</string>
     <string name="verse_tour_library">Tot ce urmăriți se află aici.</string>
     <string name="verse_tour_done_title">Sunteți gata!</string>
+    <string name="verse_tour_home_title">Pagina dvs. principală</string>
+    <string name="verse_tour_browse_title">Descoperiți</string>
+    <string name="verse_tour_sources_title">Obțineți surse</string>
+    <string name="verse_tour_library_title">Biblioteca dvs.</string>
     <string name="verse_tour_done">Bucurați-vă de Verse. Începeți prin descărcarea surselor.</string>
     <string name="verse_tour_next">Următorul</string>
     <string name="verse_tour_skip">Omite turul</string>
@@ -1294,7 +1298,7 @@
     <string name="verse_source_queued">În coadă</string>
     <string name="verse_source_hidden_by_tier">Instalat — ascuns de setarea ta de conținut</string>
     <string name="verse_language_no_match">Nicio limbă nu corespunde cu „%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Instalați aici sursele dorite, una câte una. Puteți adăuga mai multe mai târziu.</string>
     <string name="verse_store_search_hint">Caută extensii</string>
     <string name="verse_store_no_extension_match">Nicio extensie nu corespunde cu „%1$s”.</string>
 

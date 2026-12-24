@@ -660,6 +660,10 @@
     <string name="verse_tour_browse">Манна anime, manga уонна manhwa бул.</string>
     <string name="verse_tour_library">Эн сурута сылдьар барыта манна баар.</string>
     <string name="verse_tour_done_title">Эн бэлэмҥин!</string>
+    <string name="verse_tour_home_title">Эн дьиэҥ</string>
+    <string name="verse_tour_browse_title">Бул</string>
+    <string name="verse_tour_sources_title">Төрүттэри ыл</string>
+    <string name="verse_tour_library_title">Эн библиотекаҥ</string>
     <string name="verse_tour_done">Verse туттан үөр. Источниктары хачайдаан саҕалаа.</string>
     <string name="verse_tour_next">Салҕыы</string>
     <string name="verse_tour_skip">Турну аһар</string>
@@ -868,7 +872,7 @@
     <string name="verse_source_queued">Кэккэлэҕэ</string>
     <string name="verse_source_hidden_by_tier">Туруоруллубут — ис хоһооҥҥут настройката кистиир</string>
     <string name="verse_language_no_match">Биир да тыл «%1$s» сөп түбэспэт.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Баҕарар төрүттэргин манна биир-биир туруор. Кэлин өссө эбиэххин сөп.</string>
     <string name="verse_store_search_hint">Кэҥэтиилэри көрдөөҥ</string>
     <string name="verse_store_no_extension_match">Биир да кэҥэтии «%1$s» сөп түбэспэт.</string>
 

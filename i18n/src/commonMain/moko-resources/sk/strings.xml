@@ -911,6 +911,10 @@
     <string name="verse_tour_browse">Nájdete tu anime, mangu a manhwu.</string>
     <string name="verse_tour_library">Všetko, čo sledujete, je tu.</string>
     <string name="verse_tour_done_title">Ste pripravení!</string>
+    <string name="verse_tour_home_title">Vaša domovská stránka</string>
+    <string name="verse_tour_browse_title">Objavujte</string>
+    <string name="verse_tour_sources_title">Získajte zdroje</string>
+    <string name="verse_tour_library_title">Vaša knižnica</string>
     <string name="verse_tour_done">Užite si Verse. Začnite stiahnutím zdrojov.</string>
     <string name="verse_tour_next">Ďalej</string>
     <string name="verse_tour_skip">Preskočiť prehliadku</string>
@@ -1119,7 +1123,7 @@
     <string name="verse_source_queued">Vo fronte</string>
     <string name="verse_source_hidden_by_tier">Nainštalované — skryté vaším nastavením obsahu</string>
     <string name="verse_language_no_match">Žiadny jazyk nezodpovedá „%1$s“.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Nainštalujte si tu zdroje, ktoré chcete, jeden po druhom. Neskôr môžete pridať ďalšie.</string>
     <string name="verse_store_search_hint">Hľadať rozšírenia</string>
     <string name="verse_store_no_extension_match">Žiadne rozšírenie nezodpovedá „%1$s“.</string>
 

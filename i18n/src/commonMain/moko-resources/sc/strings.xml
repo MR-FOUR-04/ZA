@@ -1088,6 +1088,10 @@
     <string name="verse_tour_browse">Inoghe agatas anime, manga e manhwa.</string>
     <string name="verse_tour_library">Totu su chi sighis est inoghe.</string>
     <string name="verse_tour_done_title">Ses prontu!</string>
+    <string name="verse_tour_home_title">Sa domo tua</string>
+    <string name="verse_tour_browse_title">Iscoberi</string>
+    <string name="verse_tour_sources_title">Pigia fontes</string>
+    <string name="verse_tour_library_title">Sa biblioteca tua</string>
     <string name="verse_tour_done">Gode de Verse. Cumintza iscarrighende sas fontes tuas.</string>
     <string name="verse_tour_next">A pustis</string>
     <string name="verse_tour_skip">Iscurta su giru</string>
@@ -1296,7 +1300,7 @@
     <string name="verse_source_queued">In coa</string>
     <string name="verse_source_hidden_by_tier">Installadu — cuadu dae sa tua imposta de cuntènnidu</string>
     <string name="verse_language_no_match">Peruna limba currespondet a «%1$s».</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Installa inoghe sas fontes chi cheres, una a una. Podes nde agiùnghere àteras a pustis.</string>
     <string name="verse_store_search_hint">Chirca estensiones</string>
     <string name="verse_store_no_extension_match">Peruna estensione currespondet a «%1$s».</string>
 

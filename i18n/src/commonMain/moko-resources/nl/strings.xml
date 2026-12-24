@@ -1063,6 +1063,10 @@
     <string name="verse_tour_browse">Vind hier anime, manga en manhwa.</string>
     <string name="verse_tour_library">Alles wat je volgt staat hier.</string>
     <string name="verse_tour_done_title">Je bent klaar!</string>
+    <string name="verse_tour_home_title">Je startpagina</string>
+    <string name="verse_tour_browse_title">Ontdek</string>
+    <string name="verse_tour_sources_title">Bronnen ophalen</string>
+    <string name="verse_tour_library_title">Je bibliotheek</string>
     <string name="verse_tour_done">Veel plezier met Verse. Begin met het downloaden van je bronnen.</string>
     <string name="verse_tour_next">Volgende</string>
     <string name="verse_tour_skip">Rondleiding overslaan</string>
@@ -1271,7 +1275,7 @@
     <string name="verse_source_queued">In wachtrij</string>
     <string name="verse_source_hidden_by_tier">Geïnstalleerd — verborgen door je inhoudsinstelling</string>
     <string name="verse_language_no_match">Geen taal komt overeen met „%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Installeer hier de bronnen die je wilt, één voor één. Je kunt er later meer toevoegen.</string>
     <string name="verse_store_search_hint">Zoek extensies</string>
     <string name="verse_store_no_extension_match">Geen extensies komen overeen met „%1$s”.</string>
 

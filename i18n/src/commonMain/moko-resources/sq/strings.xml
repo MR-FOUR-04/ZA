@@ -947,6 +947,10 @@
     <string name="verse_tour_browse">Gjej këtu anime, manga dhe manhwa.</string>
     <string name="verse_tour_library">Gjithçka që ndjek ndodhet këtu.</string>
     <string name="verse_tour_done_title">Je gati!</string>
+    <string name="verse_tour_home_title">Faqja juaj kryesore</string>
+    <string name="verse_tour_browse_title">Zbulo</string>
+    <string name="verse_tour_sources_title">Merr burime</string>
+    <string name="verse_tour_library_title">Biblioteka juaj</string>
     <string name="verse_tour_done">Shijo Verse. Fillo duke shkarkuar burimet e tua.</string>
     <string name="verse_tour_next">Tjetra</string>
     <string name="verse_tour_skip">Kalo turin</string>
@@ -1155,7 +1159,7 @@
     <string name="verse_source_queued">Në radhë</string>
     <string name="verse_source_hidden_by_tier">Instaluar — fshehur nga cilësimi juaj i përmbajtjes</string>
     <string name="verse_language_no_match">Asnjë gjuhë nuk përputhet me „%1$s“.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Instalo këtu burimet që dëshiron, një nga një. Mund të shtosh më shumë më vonë.</string>
     <string name="verse_store_search_hint">Kërko zgjerime</string>
     <string name="verse_store_no_extension_match">Asnjë zgjerim nuk përputhet me „%1$s“.</string>
 

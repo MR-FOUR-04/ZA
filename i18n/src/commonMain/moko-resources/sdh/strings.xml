@@ -483,6 +483,10 @@
     <string name="verse_tour_browse">لێرە anime و manga و manhwa بدۆزەرەوە.</string>
     <string name="verse_tour_library">هەموو ئەوەی شوێنی دەکەویت لێرەیە.</string>
     <string name="verse_tour_done_title">ئامادەیت!</string>
+    <string name="verse_tour_home_title">ماڵەکەت</string>
+    <string name="verse_tour_browse_title">بدۆزەرەوە</string>
+    <string name="verse_tour_sources_title">سەرچاوەکان وەربگرە</string>
+    <string name="verse_tour_library_title">کتێبخانەکەت</string>
     <string name="verse_tour_done">چێژ لە Verse وەربگرە. بە داگرتنی سەرچاوەکانت دەستپێبکە.</string>
     <string name="verse_tour_next">داهاتوو</string>
     <string name="verse_tour_skip">گەشتەکە تێپەڕێنە</string>
@@ -691,7 +695,7 @@
     <string name="verse_source_queued">لە ڕیزە</string>
     <string name="verse_source_hidden_by_tier">دامەزراوە — بە ڕێکخستنی ناوەڕۆکەکەت شاردراوەتەوە</string>
     <string name="verse_language_no_match">هیچ زمانێک لەگەڵ «%1$s» ناگونجێت.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">ئەو سەرچاوانەی دەتەوێت لێرە یەک بە یەک دابمەزرێنە. دەتوانیت دواتر زیاتر زیاد بکەیت.</string>
     <string name="verse_store_search_hint">پێوەکراوەکان بگەڕێ</string>
     <string name="verse_store_no_extension_match">هیچ پێوەکراوێک لەگەڵ «%1$s» ناگونجێت.</string>
 

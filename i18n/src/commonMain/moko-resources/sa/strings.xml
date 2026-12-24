@@ -817,6 +817,10 @@
     <string name="verse_tour_browse">अत्र anime, manga तथा manhwa लभ्यन्ते।</string>
     <string name="verse_tour_library">यत् सर्वं भवान् अनुसरति तत् अत्र अस्ति।</string>
     <string name="verse_tour_done_title">भवान् सिद्धः अस्ति!</string>
+    <string name="verse_tour_home_title">भवतः गृहम्</string>
+    <string name="verse_tour_browse_title">अन्विष्यतु</string>
+    <string name="verse_tour_sources_title">स्रोतांसि प्राप्नुत</string>
+    <string name="verse_tour_library_title">भवतः पुस्तकालयः</string>
     <string name="verse_tour_done">Verse इत्यस्य आनन्दं लभताम्। स्वस्रोतांसि अवतारयितुं आरभताम्।</string>
     <string name="verse_tour_next">अग्रिमम्</string>
     <string name="verse_tour_skip">मार्गदर्शनं त्यजतु</string>
@@ -1025,7 +1029,7 @@
     <string name="verse_source_queued">पङ्क्तौ</string>
     <string name="verse_source_hidden_by_tier">स्थापितम् — तव सामग्री-सेटिंग् गोपितम्</string>
     <string name="verse_language_no_match">कापि भाषा “%1$s” इत्यनेन न सङ्गच्छते।</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Install the sources you want here, one by one. You can add more later.</string>
     <string name="verse_store_search_hint">विस्तारान् अन्विष्य</string>
     <string name="verse_store_no_extension_match">कश्चन विस्तारः “%1$s” इत्यनेन न सङ्गच्छते।</string>
 
