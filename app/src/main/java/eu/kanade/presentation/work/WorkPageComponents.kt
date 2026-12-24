@@ -222,6 +222,12 @@ fun WorkHeroHeader(
     type: WorkType?,
     coverModel: Any?,
     bannerModel: Any?,
+    /**
+     * Metadata (AniList/Jikan) cover used when the source cover
+     * is missing or fails to load, so the hero never shows an
+     * empty box. Callers gate it by match confidence/tier.
+     */
+    fallbackCoverModel: Any? = null,
     rating: Double?,
     year: Int?,
     statusText: String?,
@@ -274,7 +280,13 @@ fun WorkHeroHeader(
     // Same cover, large: the portrait cover fills this frame; the
     // wide banner would crop into a thin strip, so it is only the
     // fallback when the work has no cover at all.
-    val backdropModel = coverModel ?: bannerModel
+    val primaryBackdropModel = coverModel ?: bannerModel
+    // If the source artwork fails (dead CDN, hotlink block),
+    // fall back to the metadata cover instead of a blank hero.
+    var backdropFailed by remember(primaryBackdropModel, fallbackCoverModel) {
+        mutableStateOf(false)
+    }
+    val backdropModel = if (backdropFailed) fallbackCoverModel else primaryBackdropModel
     // Light enhancement: ask CDNs for their highest-resolution
     // variant of a string URL, decode large with high filter
     // quality and full color (the app-wide RGB565 default bands
@@ -321,6 +333,11 @@ fun WorkHeroHeader(
             onError = {
                 if (upgradedBackdrop != null && effectiveBackdrop == upgradedBackdrop) {
                     upgradeFailed = true
+                } else if (!backdropFailed && fallbackCoverModel != null &&
+                    fallbackCoverModel != primaryBackdropModel
+                ) {
+                    backdropFailed = true
+                    upgradeFailed = false
                 }
             },
             modifier = Modifier.fillMaxSize(),
@@ -390,19 +407,72 @@ fun WorkHeroHeader(
                     Modifier
                 },
             ) {
-                ItemCover.Book(
-                    data = coverModel,
-                    contentDescription = "",
-                    shape = RoundedCornerShape(VerseRadius.cover),
-                    onClick = onCoverClick,
+                // Source cover first, metadata cover on failure,
+                // then a titled placeholder — never the empty
+                // navy box users reported when a source cover
+                // URL was dead or blocked.
+                var coverFailed by remember(coverModel, fallbackCoverModel) {
+                    mutableStateOf(false)
+                }
+                val smallCoverModel = when {
+                    coverModel != null && !coverFailed -> coverModel
+
+                    fallbackCoverModel != null && !coverFailed -> fallbackCoverModel
+
+                    coverModel != null && fallbackCoverModel != null &&
+                        coverModel != fallbackCoverModel -> fallbackCoverModel
+
+                    else -> null
+                }
+                var fallbackFailed by remember(coverModel, fallbackCoverModel) {
+                    mutableStateOf(false)
+                }
+                val effectiveSmallCover = if (fallbackFailed) null else smallCoverModel
+                Box(
                     modifier = Modifier
                         .width(104.dp)
+                        .aspectRatio(2f / 3f)
+                        .clip(RoundedCornerShape(VerseRadius.cover))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .border(
                             width = 1.dp,
                             color = MaterialTheme.colorScheme.outlineVariant,
                             shape = RoundedCornerShape(VerseRadius.cover),
+                        )
+                        .then(
+                            if (onCoverClick != null) {
+                                Modifier.clickable(role = Role.Button, onClick = onCoverClick)
+                            } else {
+                                Modifier
+                            },
                         ),
-                )
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (effectiveSmallCover != null) {
+                        AsyncImage(
+                            model = effectiveSmallCover,
+                            contentDescription = "",
+                            contentScale = ContentScale.Crop,
+                            onError = {
+                                if (!coverFailed && coverModel != null &&
+                                    fallbackCoverModel != null &&
+                                    coverModel != fallbackCoverModel
+                                ) {
+                                    coverFailed = true
+                                } else {
+                                    fallbackFailed = true
+                                }
+                            },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    } else {
+                        Text(
+                            text = title.trim().firstOrNull()?.uppercase() ?: "?",
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 if (onCoverClick != null) {
                     // Visible cue that the cover opens full-screen. The
                     // dark scrim chip matches the on-artwork rating chips.
@@ -654,6 +724,12 @@ fun SourcePill(
     sourceLang: String,
     onFindInOtherSources: () -> Unit,
     modifier: Modifier = Modifier,
+    /**
+     * False when the primary button already says "Find in other
+     * sources" (no chapters/episodes): the pill then only names
+     * the source, instead of duplicating the same CTA twice.
+     */
+    showFindAction: Boolean = true,
 ) {
     val findLabel = stringResource(MR.strings.verse_work_find_other_sources)
     // Pseudo-languages ("all" / "other", e.g. the local source)
@@ -677,8 +753,16 @@ fun SourcePill(
             .fillMaxWidth()
             .padding(horizontal = VerseSpacing.screen)
             .heightIn(min = 48.dp)
-            .clickable(role = Role.Button, onClick = onFindInOtherSources)
-            .semantics { contentDescription = "$sourceText. $findLabel" },
+            .then(
+                if (showFindAction) {
+                    Modifier.clickable(role = Role.Button, onClick = onFindInOtherSources)
+                } else {
+                    Modifier
+                },
+            )
+            .semantics {
+                contentDescription = if (showFindAction) "$sourceText. $findLabel" else sourceText
+            },
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -702,20 +786,22 @@ fun SourcePill(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            Text(
-                text = findLabel,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.primary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Icon(
-                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(20.dp),
-            )
+            if (showFindAction) {
+                Text(
+                    text = findLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
         }
     }
 }

@@ -55,6 +55,9 @@ object VerseRadius {
     val card = 12.dp
     val hero = 12.dp
     val pill = 50.dp
+
+    /** Dialogs and bottom sheets (Material extraLarge slot). */
+    val dialog = 28.dp
 }
 
 object VerseCover {
@@ -153,7 +156,7 @@ val VerseShapes = Shapes(
     small = RoundedCornerShape(VerseRadius.cover),
     medium = RoundedCornerShape(VerseRadius.card),
     large = RoundedCornerShape(VerseRadius.hero),
-    extraLarge = RoundedCornerShape(28.dp),
+    extraLarge = RoundedCornerShape(VerseRadius.dialog),
 )
 
 /** Base color for skeleton placeholders in the current color scheme. */

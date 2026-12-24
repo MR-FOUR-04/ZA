@@ -551,8 +551,17 @@ class MangaDownloader(
         tmpDir: UniFile,
         dataSaver: DataSaver,
     ) {
-        // If the image URL is empty, do nothing
-        if (page.imageUrl == null) {
+        // An empty image URL can never become a downloaded page.
+        // Surface it as a page error (retryable, notified) instead
+        // of leaving the page neither Ready nor Error, which failed
+        // the whole chapter with no message at all.
+        if (page.imageUrl.isNullOrEmpty()) {
+            val error = IOException(
+                context.stringResource(MR.strings.download_notifier_unknown_error),
+            )
+            page.progress = 0
+            page.status = Page.State.Error(error)
+            notifier.onError(error.message, download.chapter.name, download.manga.title, download.manga.id)
             return
         }
 
@@ -565,7 +574,11 @@ class MangaDownloader(
         // handled by downloadImage instead.
         val imageFile = tmpDir.listFiles()?.firstOrNull {
             val name = it.name.orEmpty()
-            !name.endsWith(".tmp") &&
+            // A zero-byte leftover (killed mid-write, storage full)
+            // is not a downloaded page; counting it made the chapter
+            // "complete" with a blank page offline.
+            it.length() > 0 &&
+                !name.endsWith(".tmp") &&
                 (
                     name.startsWith("$filename.") ||
                         name.startsWith("${filename}__001")
@@ -690,6 +703,24 @@ class MangaDownloader(
                     speedTracker.recordBytes(writtenBytes, now)
                     _downloadSpeedBytesPerSec.value = speedTracker.bytesPerSecond(now)
                 }
+                if (file.length() == 0L) {
+                    // Empty body (truncated transfer, dead CDN):
+                    // fail so the retry runs instead of finalizing a
+                    // blank page as downloaded.
+                    file.delete()
+                    throw IOException()
+                }
+                val contentType = response.body.contentType()
+                if (contentType != null && contentType.type != "image" &&
+                    ImageUtil.findImageType { file.openInputStream() } == null
+                ) {
+                    // A 200 HTML/JSON error or challenge page saved
+                    // as ".jpg" is a corrupt page, not a download.
+                    // Real images served with a wrong content type
+                    // still pass via the magic-byte check.
+                    file.delete()
+                    throw IOException()
+                }
                 recordSourceSuccess(source.id)
                 val extension = getImageExtension(response, file)
                 if (!file.renameTo("$filename.$extension")) {
@@ -759,10 +790,17 @@ class MangaDownloader(
                 input.copyTo(output)
             }
         }
-        val extension = ImageUtil.findImageType(cacheFile.inputStream()) ?: return tmpFile
-        if (tmpFile.renameTo("$filename.${extension.extension}")) {
-            cacheFile.delete()
+        // Unknown magic bytes still finalize under a fallback
+        // extension: returning the ".tmp" file marked the page
+        // Ready while isDownloadSuccessful excluded it, so the
+        // chapter failed every attempt forever. A failed rename is
+        // a real error and must surface as one.
+        val extension = ImageUtil.findImageType(cacheFile.inputStream())?.extension ?: "jpg"
+        if (!tmpFile.renameTo("$filename.$extension")) {
+            tmpFile.delete()
+            throw IOException()
         }
+        cacheFile.delete()
         return tmpFile
     }
 
@@ -813,6 +851,7 @@ class MangaDownloader(
         }
         // Ensure that the chapter folder has all the pages
         val downloadedImagesCount = tmpDir.listFiles().orEmpty().count {
+            if (it.length() == 0L) return@count false
             val fileName = it.name.orEmpty()
             when {
                 fileName in listOf(COMIC_INFO_FILE, NOMEDIA_FILE) -> false

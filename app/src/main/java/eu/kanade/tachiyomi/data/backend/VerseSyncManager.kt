@@ -75,6 +75,7 @@ class VerseSyncManager(
     val state: StateFlow<VerseSyncState> = _state.asStateFlow()
 
     private var retryJob: Job? = null
+    private var syncJob: Job? = null
     private var observersStarted = false
 
     /** Starts library-change observers once; safe to call repeatedly. */
@@ -106,12 +107,19 @@ class VerseSyncManager(
 
     fun onSignedOut() {
         retryJob?.cancel()
+        // An in-flight sync belongs to the account that started it.
+        // Letting it run past sign-out risks pushing that account's
+        // diff (including tombstones) under the next account's token
+        // if a different user signs in quickly. Cancellation is safe:
+        // applies are idempotent and the snapshot is only saved at
+        // the end of a completed sync.
+        syncJob?.cancel()
         _state.value = VerseSyncState.Idle
     }
 
     fun syncNow() {
         if (!config.isConfigured || !authManager.isSignedIn) return
-        scope.launch { syncWithRetry() }
+        syncJob = scope.launch { syncWithRetry() }
     }
 
     private suspend fun syncWithRetry() {
@@ -154,6 +162,17 @@ class VerseSyncManager(
     }
 
     private suspend fun syncOnce() {
+        // Bind all state below to the account that started this sync.
+        // If the signed-in account changes mid-sync (sign-out racing
+        // a new sign-in), abort instead of pushing/saving one
+        // account's diff under another account.
+        val ownerId = authManager.currentUser?.id ?: return
+        localStore.bindSyncOwner(ownerId)
+        fun requireSameOwner() {
+            if (authManager.currentUser?.id != ownerId) {
+                throw CancellationException("Sync owner changed")
+            }
+        }
         val snapshot = localStore.loadSnapshot()
         val known = snapshot.entries.associateBy { it.key }.toMutableMap()
         // Pull cursor is the server-assigned sequence, not a client
@@ -301,6 +320,7 @@ class VerseSyncManager(
         // until wall-clock caught up (Wave 0b fix2, critic P2).
         val appliedEntries = mutableListOf<SyncLibraryEntry>()
         for (chunk in VerseSyncLogic.chunkForPush(toPush)) {
+            requireSameOwner()
             val response = api.pushLibrary(SyncPushRequest(entries = chunk))
             adoptServerTime(response.serverTime)
             appliedEntries += VerseSyncLogic.appliedWithEffectiveStamps(
@@ -311,6 +331,7 @@ class VerseSyncManager(
             )
         }
 
+        requireSameOwner()
         val merged = VerseSyncLogic.mergeApplied(known, appliedEntries)
         localStore.saveSnapshot(
             VerseSyncSnapshot(entries = merged.values.toList()),

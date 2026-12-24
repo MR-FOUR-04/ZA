@@ -412,15 +412,30 @@ class AnimeDownloadCache(
                                                         AnimeDownloader.TMP_DIR_SUFFIX,
                                                     ) == true -> null
 
-                                                    // Folder of videos
-                                                    it.isDirectory -> it.name
+                                                    // Folder of videos. An empty folder
+                                                    // (video deleted outside the app, or
+                                                    // the external-downloader placeholder
+                                                    // finalize) is not a downloaded
+                                                    // episode.
+                                                    it.isDirectory ->
+                                                        it.name.takeIf { _ ->
+                                                            it.listFiles().orEmpty().any { video ->
+                                                                video.isFile && video.length() > 0 &&
+                                                                    video.extension in
+                                                                    setOf("mkv", "mp4", "webm") &&
+                                                                    !video.name.orEmpty()
+                                                                        .endsWith("_tmp.mkv")
+                                                            }
+                                                        }
 
-                                                    // MP4 files
-                                                    it.isFile && it.extension == "mp4" ->
+                                                    // MP4 files (zero-byte = interrupted)
+                                                    it.isFile && it.extension == "mp4" &&
+                                                        it.length() > 0 ->
                                                         it.nameWithoutExtension
 
-                                                    // MKV files
-                                                    it.isFile && it.extension == "mkv" ->
+                                                    // MKV files (zero-byte = interrupted)
+                                                    it.isFile && it.extension == "mkv" &&
+                                                        it.length() > 0 ->
                                                         it.nameWithoutExtension
 
                                                     // Anything else is irrelevant

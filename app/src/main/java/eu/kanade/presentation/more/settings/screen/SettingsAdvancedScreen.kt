@@ -21,7 +21,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.core.net.toUri
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
@@ -234,7 +233,6 @@ object SettingsAdvancedScreen : SearchableSettings {
     @Composable
     private fun getBackgroundActivityGroup(): Preference.PreferenceGroup {
         val context = LocalContext.current
-        val uriHandler = LocalUriHandler.current
 
         return Preference.PreferenceGroup(
             title = stringResource(MR.strings.label_background_activity),
@@ -260,11 +258,6 @@ object SettingsAdvancedScreen : SearchableSettings {
                             context.toast(MR.strings.battery_optimization_disabled)
                         }
                     },
-                ),
-                Preference.PreferenceItem.TextPreference(
-                    title = "Don't kill my app!",
-                    subtitle = stringResource(MR.strings.about_dont_kill_my_app),
-                    onClick = { uriHandler.openUri("https://dontkillmyapp.com/") },
                 ),
             ),
         )
@@ -497,7 +490,6 @@ object SettingsAdvancedScreen : SearchableSettings {
         basePreferences: BasePreferences,
     ): Preference.PreferenceGroup {
         val context = LocalContext.current
-        val uriHandler = LocalUriHandler.current
         val extensionInstallerPref = basePreferences.extensionInstaller()
         var shizukuMissing by rememberSaveable { mutableStateOf(false) }
         val trustAnimeExtension = remember { Injekt.get<TrustAnimeExtension>() }
@@ -524,10 +516,10 @@ object SettingsAdvancedScreen : SearchableSettings {
                 confirmButton = {
                     TextButton(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
-                        onClick = {
-                            dismiss()
-                            uriHandler.openUri("https://shizuku.rikka.app/download")
-                        },
+                        // No external download lead (owner rule):
+                        // the text already says to install and
+                        // start Shizuku; OK simply dismisses.
+                        onClick = dismiss,
                     ) {
                         Text(text = stringResource(MR.strings.action_ok))
                     }

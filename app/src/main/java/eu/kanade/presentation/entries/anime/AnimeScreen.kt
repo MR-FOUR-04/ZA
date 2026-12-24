@@ -101,6 +101,8 @@ import eu.kanade.presentation.work.WorkFactsCard
 import eu.kanade.presentation.work.WorkFranchiseSection
 import eu.kanade.presentation.work.WorkGenreChips
 import eu.kanade.presentation.work.WorkHeroHeader
+import eu.kanade.presentation.work.WorkItemsFailureState
+import eu.kanade.presentation.work.WorkItemsFetchError
 import eu.kanade.presentation.work.WorkManualMatchPrompt
 import eu.kanade.presentation.work.WorkMenuItem
 import eu.kanade.presentation.work.WorkPrimaryActions
@@ -222,6 +224,7 @@ fun AnimeScreen(
     onSortToggle: () -> Unit = {},
     onClearFilters: () -> Unit = {},
     onFindInOtherSources: () -> Unit = {},
+    onVerifyInSource: (() -> Unit)? = null,
     onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
     onVerseRetryRatings: () -> Unit = {},
     onVerseAddToList: (listId: String) -> Unit = {},
@@ -288,6 +291,7 @@ fun AnimeScreen(
             onSortToggle = onSortToggle,
             onClearFilters = onClearFilters,
             onFindInOtherSources = onFindInOtherSources,
+            onVerifyInSource = onVerifyInSource,
             onVerseRate = onVerseRate,
             onVerseRetryRatings = onVerseRetryRatings,
             onVerseAddToList = onVerseAddToList,
@@ -341,6 +345,7 @@ fun AnimeScreen(
             onSortToggle = onSortToggle,
             onClearFilters = onClearFilters,
             onFindInOtherSources = onFindInOtherSources,
+            onVerifyInSource = onVerifyInSource,
             onVerseRate = onVerseRate,
             onVerseRetryRatings = onVerseRetryRatings,
             onVerseAddToList = onVerseAddToList,
@@ -451,6 +456,7 @@ private fun AnimeWorkHeader(
             title = anime.title,
             type = identityMetadata?.type ?: WorkType.ANIME,
             coverModel = anime,
+            fallbackCoverModel = identityProviderMetadata?.coverUrl,
             // Provider artwork for an adult work never surfaces below
             // the ALL tier; the source background (or cover) stays.
             bannerModel = anime.backgroundUrl?.takeIf { it.isNotBlank() }
@@ -487,6 +493,10 @@ private fun AnimeWorkHeader(
             sourceName = state.source.name,
             sourceLang = state.source.lang,
             onFindInOtherSources = onFindInOtherSources,
+            // With no episodes/seasons the big primary button
+            // already says "Find in other sources"; the pill
+            // stays informational instead of duplicating it.
+            showFindAction = totalCount > 0,
         )
         Spacer(modifier = Modifier.height(VerseSpacing.md))
         val downloadedEpisodes = remember(state.episodes) { state.episodes.count { it.isDownloaded } }
@@ -770,17 +780,32 @@ private fun AnimeEpisodesEmptyState(
     onRefresh: () -> Unit,
     onClearFilters: () -> Unit,
     modifier: Modifier = Modifier,
+    onFindInOtherSources: () -> Unit = {},
+    onVerifyInSource: (() -> Unit)? = null,
 ) {
     if (state.episodes.isEmpty()) {
-        // The one Refresh on this page; the primary button above points to
-        // other sources instead of stacking more refresh buttons.
-        WorkEmptyState(
-            message = stringResource(MR.strings.verse_work_no_episodes),
-            actionLabel = stringResource(MR.strings.action_webview_refresh),
-            onAction = onRefresh,
-            modifier = modifier,
-            actionEnabled = !state.isRefreshingData,
-        )
+        // Failure/empty explained in-list with retry, verify
+        // (when blocked), and other-sources actions; quiet
+        // placeholder only while the first fetch still runs.
+        if (state.itemsFetchError != null || !state.isRefreshingData) {
+            WorkItemsFailureState(
+                error = state.itemsFetchError ?: WorkItemsFetchError.EMPTY,
+                isManga = false,
+                isRefreshing = state.isRefreshingData,
+                onRetry = onRefresh,
+                onFindInOtherSources = onFindInOtherSources,
+                onVerifyInSource = onVerifyInSource,
+                modifier = modifier,
+            )
+        } else {
+            WorkEmptyState(
+                message = stringResource(MR.strings.verse_work_no_episodes),
+                actionLabel = stringResource(MR.strings.action_webview_refresh),
+                onAction = onRefresh,
+                modifier = modifier,
+                actionEnabled = !state.isRefreshingData,
+            )
+        }
     } else {
         WorkEmptyState(
             message = stringResource(MR.strings.verse_work_filtered_empty_episodes),
@@ -798,15 +823,29 @@ private fun AnimeSeasonsEmptyState(
     onRefresh: () -> Unit,
     onClearFilters: () -> Unit,
     modifier: Modifier = Modifier,
+    onFindInOtherSources: () -> Unit = {},
+    onVerifyInSource: (() -> Unit)? = null,
 ) {
     if (state.seasons.isEmpty()) {
-        WorkEmptyState(
-            message = stringResource(MR.strings.verse_work_no_seasons),
-            actionLabel = stringResource(MR.strings.action_webview_refresh),
-            onAction = onRefresh,
-            modifier = modifier,
-            actionEnabled = !state.isRefreshingData,
-        )
+        if (state.itemsFetchError != null || !state.isRefreshingData) {
+            WorkItemsFailureState(
+                error = state.itemsFetchError ?: WorkItemsFetchError.EMPTY,
+                isManga = false,
+                isRefreshing = state.isRefreshingData,
+                onRetry = onRefresh,
+                onFindInOtherSources = onFindInOtherSources,
+                onVerifyInSource = onVerifyInSource,
+                modifier = modifier,
+            )
+        } else {
+            WorkEmptyState(
+                message = stringResource(MR.strings.verse_work_no_seasons),
+                actionLabel = stringResource(MR.strings.action_webview_refresh),
+                onAction = onRefresh,
+                modifier = modifier,
+                actionEnabled = !state.isRefreshingData,
+            )
+        }
     } else {
         WorkEmptyState(
             message = stringResource(MR.strings.verse_work_filtered_empty_seasons),
@@ -859,6 +898,7 @@ private fun AnimeScreenSmallImpl(
     onSortToggle: () -> Unit = {},
     onClearFilters: () -> Unit = {},
     onFindInOtherSources: () -> Unit = {},
+    onVerifyInSource: (() -> Unit)? = null,
     onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
     onVerseRetryRatings: () -> Unit = {},
     onVerseAddToList: (listId: String) -> Unit = {},
@@ -1132,6 +1172,26 @@ private fun AnimeScreenSmallImpl(
                         )
                     }
 
+                    if (state.itemsFetchError != null &&
+                        (state.episodes.isNotEmpty() || state.seasons.isNotEmpty())
+                    ) {
+                        item(
+                            key = "items_fetch_error",
+                            contentType = "items_fetch_error",
+                            span = { GridItemSpan(maxLineSpan) },
+                        ) {
+                            WorkItemsFailureState(
+                                error = state.itemsFetchError!!,
+                                isManga = false,
+                                isRefreshing = state.isRefreshingData,
+                                onRetry = onRefresh,
+                                onFindInOtherSources = onFindInOtherSources,
+                                onVerifyInSource = onVerifyInSource,
+                                modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                            )
+                        }
+                    }
+
                     when (state.anime.fetchType) {
                         FetchType.Seasons -> {
                             if (seasons.isEmpty()) {
@@ -1145,6 +1205,8 @@ private fun AnimeScreenSmallImpl(
                                         onRefresh = onRefresh,
                                         onClearFilters = onClearFilters,
                                         modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                                        onFindInOtherSources = onFindInOtherSources,
+                                        onVerifyInSource = onVerifyInSource,
                                     )
                                 }
                             } else {
@@ -1209,6 +1271,8 @@ private fun AnimeScreenSmallImpl(
                                         onRefresh = onRefresh,
                                         onClearFilters = onClearFilters,
                                         modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                                        onFindInOtherSources = onFindInOtherSources,
+                                        onVerifyInSource = onVerifyInSource,
                                     )
                                 }
                             } else {
@@ -1393,6 +1457,7 @@ fun AnimeScreenLargeImpl(
     onSortToggle: () -> Unit = {},
     onClearFilters: () -> Unit = {},
     onFindInOtherSources: () -> Unit = {},
+    onVerifyInSource: (() -> Unit)? = null,
     onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
     onVerseRetryRatings: () -> Unit = {},
     onVerseAddToList: (listId: String) -> Unit = {},
@@ -1675,6 +1740,26 @@ fun AnimeScreenLargeImpl(
                                 )
                             }
 
+                            if (state.itemsFetchError != null &&
+                                (state.episodes.isNotEmpty() || state.seasons.isNotEmpty())
+                            ) {
+                                item(
+                                    key = "items_fetch_error",
+                                    contentType = "items_fetch_error",
+                                    span = { GridItemSpan(maxLineSpan) },
+                                ) {
+                                    WorkItemsFailureState(
+                                        error = state.itemsFetchError!!,
+                                        isManga = false,
+                                        isRefreshing = state.isRefreshingData,
+                                        onRetry = onRefresh,
+                                        onFindInOtherSources = onFindInOtherSources,
+                                        onVerifyInSource = onVerifyInSource,
+                                        modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                                    )
+                                }
+                            }
+
                             when (state.anime.fetchType) {
                                 FetchType.Seasons -> {
                                     if (seasons.isEmpty()) {
@@ -1688,6 +1773,8 @@ fun AnimeScreenLargeImpl(
                                                 onRefresh = onRefresh,
                                                 onClearFilters = onClearFilters,
                                                 modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                                                onFindInOtherSources = onFindInOtherSources,
+                                                onVerifyInSource = onVerifyInSource,
                                             )
                                         }
                                     } else {
@@ -1751,6 +1838,8 @@ fun AnimeScreenLargeImpl(
                                                 onRefresh = onRefresh,
                                                 onClearFilters = onClearFilters,
                                                 modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                                                onFindInOtherSources = onFindInOtherSources,
+                                                onVerifyInSource = onVerifyInSource,
                                             )
                                         }
                                     } else {

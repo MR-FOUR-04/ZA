@@ -5,6 +5,7 @@ import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import eu.kanade.domain.extension.anime.interactor.GetAnimeExtensionLanguages
 import eu.kanade.domain.source.interactor.ToggleLanguage
+import eu.kanade.domain.source.service.SourceLanguagePolicy
 import eu.kanade.domain.source.service.SourcePreferences
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
@@ -54,7 +55,7 @@ class AnimeExtensionFilterScreenModel(
                             // it unchecked while ToggleLanguage
                             // reads it as enabled.
                             enabledLanguages = enabledLanguages.mapTo(mutableSetOf()) {
-                                it.trim().lowercase()
+                                SourceLanguagePolicy.normalize(it)
                             }.toImmutableSet(),
                         )
                     }

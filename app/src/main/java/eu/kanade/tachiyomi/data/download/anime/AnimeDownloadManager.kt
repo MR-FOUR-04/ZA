@@ -323,8 +323,12 @@ class AnimeDownloadManager(
                 anime,
                 source,
             )
-            episodeDirs.forEach { it.delete() }
-            cache.removeEpisodes(filteredEpisodes, anime)
+            // Only drop the cache entries when the files are really
+            // gone (see MangaDownloadManager.deleteChapters).
+            val allDeleted = episodeDirs.all { it.delete() }
+            if (allDeleted) {
+                cache.removeEpisodes(filteredEpisodes, anime)
+            }
 
             // Delete anime directory if empty
             if (animeDir?.listFiles()?.isEmpty() == true) {
@@ -348,8 +352,10 @@ class AnimeDownloadManager(
             // The anime can have directories in several known
             // locations; delete every copy or the survivors
             // reappear at the next cache renew.
-            provider.findAnimeDirs(anime.title, source).forEach { it.delete() }
-            cache.removeAnime(anime)
+            val allDeleted = provider.findAnimeDirs(anime.title, source).all { it.delete() }
+            if (allDeleted) {
+                cache.removeAnime(anime)
+            }
             // Delete source directories left empty, in every
             // known location
             val sourceDirs = provider.findSourceDirs(source)

@@ -30,6 +30,20 @@ object SourceLanguagePolicy {
         return if (index >= 0) index else allowedLanguages.size
     }
 
+    /**
+     * Whether a source in [language] may browse given the
+     * already-intersected [enabledKeys]. A multilingual
+     * (`all`) source serves English and Arabic too, so it is
+     * enabled whenever either allowed language is; before
+     * this it showed in the picker and search yet never in
+     * the enabled catalog.
+     */
+    fun isEnabledFor(language: String?, enabledKeys: Set<String>): Boolean {
+        val normalized = normalize(language)
+        return normalized in enabledKeys ||
+            (normalized == "all" && enabledKeys.isNotEmpty())
+    }
+
     fun intersectEnabled(enabledLanguages: Set<String>): Set<String> {
         return enabledLanguages
             .map(::normalize)

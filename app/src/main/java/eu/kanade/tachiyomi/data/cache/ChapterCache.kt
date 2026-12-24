@@ -151,6 +151,19 @@ class ChapterCache(
     }
 
     /**
+     * Removes a cached image, e.g. when its bytes turned out corrupt or not an
+     * image at all, so the next load downloads it again instead of serving
+     * the same broken bytes forever.
+     */
+    fun removeImage(imageUrl: String) {
+        try {
+            diskCache.remove(DiskUtil.hashKeyForDisk(imageUrl))
+        } catch (e: Exception) {
+            logcat(LogPriority.WARN, e) { "Failed to remove cached image" }
+        }
+    }
+
+    /**
      * Add image to cache.
      *
      * @param imageUrl url of image.
@@ -159,6 +172,21 @@ class ChapterCache(
      */
     @Throws(IOException::class)
     fun putImageToCache(imageUrl: String, response: Response) {
+        // Never cache a non-image body (HTML challenge/error page, empty
+        // reply): it would decode-fail on every open and the cached copy
+        // would suppress any re-download. Content-Type alone is not trusted
+        // either way; known image signatures also pass, since some CDNs
+        // serve images as application/octet-stream.
+        val contentType = response.header("Content-Type")?.substringBefore(';')?.trim()?.lowercase()
+        val head = try {
+            response.peekBody(16).bytes()
+        } catch (e: Exception) {
+            ByteArray(0)
+        }
+        if (head.isEmpty() || (contentType?.startsWith("image/") != true && !hasImageSignature(head))) {
+            response.body.close()
+            throw IOException("Response is not an image (Content-Type: ${contentType ?: "none"})")
+        }
         // Initialize editor (edits the values for an entry).
         var editor: DiskCache.Editor? = null
         var committed = false
@@ -198,6 +226,24 @@ class ChapterCache(
         val deletedFiles = cacheDir.listFiles()?.count { it.name.endsWith(".1") } ?: 0
         diskCache.clear()
         return deletedFiles
+    }
+
+    private fun hasImageSignature(head: ByteArray): Boolean {
+        fun startsWith(vararg bytes: Int): Boolean =
+            head.size >= bytes.size && bytes.indices.all { head[it] == bytes[it].toByte() }
+        fun asciiAt(offset: Int, text: String): Boolean =
+            head.size >= offset + text.length &&
+                text.indices.all { head[offset + it] == text[it].code.toByte() }
+
+        return startsWith(0xFF, 0xD8, 0xFF) || // JPEG
+            startsWith(0x89, 0x50, 0x4E, 0x47) || // PNG
+            asciiAt(0, "GIF8") || // GIF
+            (asciiAt(0, "RIFF") && asciiAt(8, "WEBP")) || // WebP
+            asciiAt(0, "BM") || // BMP
+            asciiAt(4, "ftyp") || // AVIF / HEIF / MP4-family stills
+            startsWith(0xFF, 0x0A) || // JPEG XL codestream
+            startsWith(0x49, 0x49, 0x2A, 0x00) || // TIFF little-endian
+            startsWith(0x4D, 0x4D, 0x00, 0x2A) // TIFF big-endian
     }
 
     private fun getKey(chapter: Chapter): String {

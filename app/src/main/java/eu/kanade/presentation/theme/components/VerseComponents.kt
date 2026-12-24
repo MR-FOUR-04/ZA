@@ -554,16 +554,33 @@ private fun CoverMetadataLine(
             layoutDirection,
             style,
         ) {
-            coverMetadataPlan(
-                measurer = measurer,
-                density = density,
-                layoutDirection = layoutDirection,
-                style = style,
-                rating = rating,
-                type = type,
-                detail = detail,
-                rowWidth = maxWidth,
-            )
+            // Fast path: zero or one short segment always fits a
+            // cover card whole, so skip the text measurement that
+            // otherwise runs for every card composed while scrolling
+            // a grid. Multi-segment lines (the overflow case the
+            // plan exists for) still measure exactly as before.
+            val segmentCount = listOf(rating, type, detail).count { it != null }
+            val longestSegment = listOfNotNull(rating, type, detail).maxOfOrNull { it.length } ?: 0
+            if (segmentCount <= 1 && longestSegment <= 14) {
+                CoverMetadataPlan(
+                    showRating = rating != null,
+                    showType = type != null,
+                    showDetail = detail != null,
+                    wrapType = false,
+                    wrapDetail = false,
+                )
+            } else {
+                coverMetadataPlan(
+                    measurer = measurer,
+                    density = density,
+                    layoutDirection = layoutDirection,
+                    style = style,
+                    rating = rating,
+                    type = type,
+                    detail = detail,
+                    rowWidth = maxWidth,
+                )
+            }
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -891,6 +908,9 @@ fun ErrorState(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
+            // Errors replace content in place; announce the message
+            // instead of leaving TalkBack on a vanished screen.
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
         Spacer(modifier = Modifier.height(VerseSpacing.xl))
         VersePrimaryButton(

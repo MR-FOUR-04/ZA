@@ -414,11 +414,24 @@ class MangaDownloadCache(
                                                         MangaDownloader.TMP_DIR_SUFFIX,
                                                     ) == true -> null
 
-                                                    // Folder of images
-                                                    it.isDirectory -> it.name
+                                                    // Folder of images. An empty folder
+                                                    // (pages deleted outside the app, or
+                                                    // an interrupted finalize) is not a
+                                                    // downloaded chapter: reporting it as
+                                                    // downloaded breaks offline reading
+                                                    // with no way to re-download.
+                                                    it.isDirectory ->
+                                                        it.name.takeIf { _ ->
+                                                            it.listFiles().orEmpty().any { page ->
+                                                                page.isFile && page.length() > 0 &&
+                                                                    !page.name.orEmpty()
+                                                                        .endsWith(".tmp")
+                                                            }
+                                                        }
 
-                                                    // CBZ files
-                                                    it.isFile && it.extension == "cbz" ->
+                                                    // CBZ files (zero-byte = interrupted write)
+                                                    it.isFile && it.extension == "cbz" &&
+                                                        it.length() > 0 ->
                                                         it.nameWithoutExtension
 
                                                     // Anything else is irrelevant

@@ -42,7 +42,7 @@ class GetEnabledMangaSources(
                     // enabled-sources flow. The local source
                     // is always exempt from the language gate.
                     runCatching {
-                        SourceLanguagePolicy.normalize(it.lang) in enabledLanguageKeys
+                        SourceLanguagePolicy.isEnabledFor(it.lang, enabledLanguageKeys)
                     }.getOrDefault(false) ||
                         it.id == LocalMangaSource.ID
                 }

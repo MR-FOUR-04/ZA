@@ -73,6 +73,28 @@ class VerseLocalSocialStore(
         prefs.edit().remove(KEY_SNAPSHOT).remove(KEY_SEQ_CURSOR).apply()
     }
 
+    /**
+     * Binds the stored sync snapshot/cursor to [userId]. The snapshot
+     * is per-account state: if a different account signs in without a
+     * clean sign-out (process death, token restore, raced clear), the
+     * previous account's snapshot must never diff against the new
+     * account — entries known only to the old account would be pushed
+     * as tombstones into the new account's library. Returns true when
+     * the stored state belongs to [userId] (or was just claimed by
+     * it); on mismatch the snapshot/cursor are cleared first and
+     * false is returned so the caller can restart from a full pull.
+     */
+    fun bindSyncOwner(userId: String): Boolean {
+        val owner = prefs.getString(KEY_SYNC_OWNER, null)
+        if (owner == userId) return true
+        val editor = prefs.edit().putString(KEY_SYNC_OWNER, userId)
+        if (owner != null) {
+            editor.remove(KEY_SNAPSHOT).remove(KEY_SEQ_CURSOR)
+        }
+        editor.commit()
+        return owner == null
+    }
+
     fun knownListIds(): List<String> {
         return prefs.getStringSet(KEY_LIST_IDS, emptySet())?.toList().orEmpty()
     }
@@ -130,6 +152,7 @@ class VerseLocalSocialStore(
         val editor = prefs.edit()
         editor.remove(KEY_SNAPSHOT)
         editor.remove(KEY_SEQ_CURSOR)
+        editor.remove(KEY_SYNC_OWNER)
         editor.remove(KEY_LIST_IDS)
         prefs.all.keys
             .filter { it.startsWith(KEY_RATING_PREFIX) }
@@ -141,6 +164,7 @@ class VerseLocalSocialStore(
         const val PREFS_NAME = "verse_social_local"
         const val KEY_SNAPSHOT = "sync_snapshot_v1"
         const val KEY_SEQ_CURSOR = "sync_seq_cursor_v1"
+        const val KEY_SYNC_OWNER = "sync_owner_v1"
         const val KEY_LIST_IDS = "known_list_ids"
         const val KEY_RATING_PREFIX = "my_rating_"
     }

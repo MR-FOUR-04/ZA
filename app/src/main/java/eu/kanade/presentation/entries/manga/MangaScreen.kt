@@ -88,6 +88,8 @@ import eu.kanade.presentation.work.WorkFactsCard
 import eu.kanade.presentation.work.WorkFranchiseSection
 import eu.kanade.presentation.work.WorkGenreChips
 import eu.kanade.presentation.work.WorkHeroHeader
+import eu.kanade.presentation.work.WorkItemsFailureState
+import eu.kanade.presentation.work.WorkItemsFetchError
 import eu.kanade.presentation.work.WorkManualMatchPrompt
 import eu.kanade.presentation.work.WorkMenuItem
 import eu.kanade.presentation.work.WorkPrimaryActions
@@ -190,6 +192,7 @@ fun MangaScreen(
     onSortToggle: () -> Unit = {},
     onClearFilters: () -> Unit = {},
     onFindInOtherSources: () -> Unit = {},
+    onVerifyInSource: (() -> Unit)? = null,
     onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
     onVerseRetryRatings: () -> Unit = {},
     onVerseAddToList: (listId: String) -> Unit = {},
@@ -244,6 +247,7 @@ fun MangaScreen(
             onSortToggle = onSortToggle,
             onClearFilters = onClearFilters,
             onFindInOtherSources = onFindInOtherSources,
+            onVerifyInSource = onVerifyInSource,
             onVerseRate = onVerseRate,
             onVerseRetryRatings = onVerseRetryRatings,
             onVerseAddToList = onVerseAddToList,
@@ -288,6 +292,7 @@ fun MangaScreen(
             onSortToggle = onSortToggle,
             onClearFilters = onClearFilters,
             onFindInOtherSources = onFindInOtherSources,
+            onVerifyInSource = onVerifyInSource,
             onVerseRate = onVerseRate,
             onVerseRetryRatings = onVerseRetryRatings,
             onVerseAddToList = onVerseAddToList,
@@ -391,6 +396,7 @@ private fun MangaWorkHeader(
             title = manga.title,
             type = identityMetadata?.type,
             coverModel = manga,
+            fallbackCoverModel = identityProviderMetadata?.coverUrl,
             // Provider artwork for an adult work never surfaces below
             // the ALL tier; the hero falls back to the source cover.
             bannerModel = identityProviderMetadata?.bannerUrl,
@@ -414,6 +420,10 @@ private fun MangaWorkHeader(
             sourceName = state.source.name,
             sourceLang = state.source.lang,
             onFindInOtherSources = onFindInOtherSources,
+            // With no chapters the big primary button already
+            // says "Find in other sources"; the pill stays
+            // informational instead of duplicating the CTA.
+            showFindAction = state.rawChapterCount > 0,
         )
         Spacer(modifier = Modifier.height(VerseSpacing.md))
         val downloadedChapters = remember(state.chapters) { state.chapters.count { it.isDownloaded } }
@@ -605,16 +615,31 @@ private fun MangaChaptersEmptyState(
     state: MangaScreenModel.State.Success,
     onRefresh: () -> Unit,
     onClearFilters: () -> Unit,
+    onFindInOtherSources: () -> Unit = {},
+    onVerifyInSource: (() -> Unit)? = null,
 ) {
     if (state.rawChapterCount == 0) {
-        // The one Refresh on this page; the primary button above points to
-        // other sources instead of stacking more refresh buttons.
-        WorkEmptyState(
-            message = stringResource(MR.strings.verse_work_no_chapters),
-            actionLabel = stringResource(MR.strings.action_webview_refresh),
-            onAction = onRefresh,
-            actionEnabled = !state.isRefreshingData,
-        )
+        // Failure/empty is explained in the list with retry,
+        // verify (when blocked), and other-sources actions —
+        // never a toast over a blank void. While the first
+        // fetch is still running, keep the quiet placeholder.
+        if (state.itemsFetchError != null || !state.isRefreshingData) {
+            WorkItemsFailureState(
+                error = state.itemsFetchError ?: WorkItemsFetchError.EMPTY,
+                isManga = true,
+                isRefreshing = state.isRefreshingData,
+                onRetry = onRefresh,
+                onFindInOtherSources = onFindInOtherSources,
+                onVerifyInSource = onVerifyInSource,
+            )
+        } else {
+            WorkEmptyState(
+                message = stringResource(MR.strings.verse_work_no_chapters),
+                actionLabel = stringResource(MR.strings.action_webview_refresh),
+                onAction = onRefresh,
+                actionEnabled = !state.isRefreshingData,
+            )
+        }
     } else if (state.chapters.isEmpty()) {
         WorkEmptyState(
             message = stringResource(MR.strings.verse_work_scanlator_hidden_chapters),
@@ -668,6 +693,7 @@ private fun MangaScreenSmallImpl(
     onSortToggle: () -> Unit = {},
     onClearFilters: () -> Unit = {},
     onFindInOtherSources: () -> Unit = {},
+    onVerifyInSource: (() -> Unit)? = null,
     onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
     onVerseRetryRatings: () -> Unit = {},
     onVerseAddToList: (listId: String) -> Unit = {},
@@ -887,9 +913,24 @@ private fun MangaScreenSmallImpl(
                                 state = state,
                                 onRefresh = onRefresh,
                                 onClearFilters = onClearFilters,
+                                onFindInOtherSources = onFindInOtherSources,
+                                onVerifyInSource = onVerifyInSource,
                             )
                         }
-                    } else {
+                    }
+                    if (chapters.isNotEmpty() && state.itemsFetchError != null) {
+                        item(key = "chapters_fetch_error", contentType = "chapters_fetch_error") {
+                            WorkItemsFailureState(
+                                error = state.itemsFetchError!!,
+                                isManga = true,
+                                isRefreshing = state.isRefreshingData,
+                                onRetry = onRefresh,
+                                onFindInOtherSources = onFindInOtherSources,
+                                onVerifyInSource = onVerifyInSource,
+                            )
+                        }
+                    }
+                    if (chapters.isNotEmpty()) {
                         sharedChapterItems(
                             manga = state.manga,
                             chapters = listItem,
@@ -1025,6 +1066,7 @@ fun MangaScreenLargeImpl(
     onSortToggle: () -> Unit = {},
     onClearFilters: () -> Unit = {},
     onFindInOtherSources: () -> Unit = {},
+    onVerifyInSource: (() -> Unit)? = null,
     onVerseRate: (score: Int?, reaction: String?) -> Unit = { _, _ -> },
     onVerseRetryRatings: () -> Unit = {},
     onVerseAddToList: (listId: String) -> Unit = {},
@@ -1253,9 +1295,24 @@ fun MangaScreenLargeImpl(
                                         state = state,
                                         onRefresh = onRefresh,
                                         onClearFilters = onClearFilters,
+                                        onFindInOtherSources = onFindInOtherSources,
+                                        onVerifyInSource = onVerifyInSource,
                                     )
                                 }
-                            } else {
+                            }
+                            if (chapters.isNotEmpty() && state.itemsFetchError != null) {
+                                item(key = "chapters_fetch_error", contentType = "chapters_fetch_error") {
+                                    WorkItemsFailureState(
+                                        error = state.itemsFetchError!!,
+                                        isManga = true,
+                                        isRefreshing = state.isRefreshingData,
+                                        onRetry = onRefresh,
+                                        onFindInOtherSources = onFindInOtherSources,
+                                        onVerifyInSource = onVerifyInSource,
+                                    )
+                                }
+                            }
+                            if (chapters.isNotEmpty()) {
                                 sharedChapterItems(
                                     manga = state.manga,
                                     chapters = listItem,

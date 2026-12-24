@@ -1,5 +1,6 @@
 package eu.kanade.domain.extension.anime.interactor
 
+import eu.kanade.domain.source.service.SourceLanguagePolicy
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
 import eu.kanade.tachiyomi.util.system.LocaleHelper
@@ -15,7 +16,9 @@ class GetAnimeExtensionLanguages(
             preferences.enabledLanguages().changes(),
             extensionManager.availableExtensionsFlow,
         ) { enabledLanguage, availableExtensions ->
-            val enabled = enabledLanguage.mapTo(mutableSetOf()) { it.trim().lowercase() }
+            val enabled = enabledLanguage.mapTo(mutableSetOf()) {
+                SourceLanguagePolicy.normalize(it)
+            }
             availableExtensions
                 .flatMap { ext ->
                     ext.sources.map { it.lang }
@@ -26,7 +29,16 @@ class GetAnimeExtensionLanguages(
                 // normalized code the enabled set compares
                 // against — never two English rows, one of
                 // them unchecked.
-                .map { it.trim().lowercase() }
+                // Base language only, and only the policy
+                // languages: a French or en-US row here was a
+                // dead toggle, since the enabled catalog
+                // intersects to English/Arabic base codes.
+                .map {
+                    SourceLanguagePolicy.normalize(it)
+                }
+                .filter {
+                    SourceLanguagePolicy.isAllowed(it)
+                }
                 .distinct()
                 .sortedWith(
                     compareBy<String> { it !in enabled }.then(LocaleHelper.comparator),

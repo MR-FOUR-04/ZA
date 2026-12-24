@@ -2,6 +2,7 @@ package eu.kanade.presentation.webview
 
 import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
+import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import androidx.compose.foundation.clickable
@@ -18,6 +19,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,6 +65,12 @@ fun WebViewScreenContent(
     headers: Map<String, String> = emptyMap(),
     onUrlChange: (String) -> Unit = {},
 ) {
+    // Persist any clearance/session cookies the user earned
+    // here before leaving, so the next OkHttp request reuses
+    // them even if the process dies right after.
+    DisposableEffect(Unit) {
+        onDispose { CookieManager.getInstance().flush() }
+    }
     val state = rememberWebViewState(url = url, additionalHttpHeaders = headers)
     val navigator = rememberWebViewNavigator()
     val uriHandler = LocalUriHandler.current
@@ -187,7 +195,7 @@ fun WebViewScreenContent(
                                     .clip(MaterialTheme.shapes.small)
                                     .clickable {
                                         uriHandler.openUri(
-                                            "https://aniyomi.org/docs/guides/troubleshooting/#cloudflare",
+                                            "https://asgardverse.com",
                                         )
                                     },
                             )
@@ -229,9 +237,17 @@ fun WebViewScreenContent(
                     WebView.setWebContentsDebuggingEnabled(true)
                 }
 
-                headers["user-agent"]?.let {
-                    webView.settings.userAgentString = it
-                }
+                // Case-insensitive: sources add "User-Agent", and
+                // a clearance cookie is bound to the exact UA that
+                // earned it. Missing this lookup left the WebView
+                // on its default Android UA while OkHttp retried
+                // with the desktop UA, so Cloudflare rejected the
+                // clearance the user had just earned.
+                headers.entries
+                    .firstOrNull { it.key.equals("User-Agent", ignoreCase = true) }
+                    ?.value
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { webView.settings.userAgentString = it }
             },
             client = webClient,
         )

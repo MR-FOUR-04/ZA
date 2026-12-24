@@ -24,7 +24,6 @@ import androidx.compose.material.icons.outlined.BusinessCenter
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Email
-import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material3.AlertDialog
@@ -67,7 +66,6 @@ import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.updater.AppUpdateChecker
 import eu.kanade.tachiyomi.data.updater.AppUpdateDownloadJob
 import eu.kanade.tachiyomi.data.updater.DownloadedAppUpdate
-import eu.kanade.tachiyomi.data.updater.RELEASE_URL
 import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
 import eu.kanade.tachiyomi.util.CrashLogUtil
 import eu.kanade.tachiyomi.util.lang.toDateTimestampString
@@ -95,16 +93,13 @@ import tachiyomi.i18n.verse_about_support
 import tachiyomi.i18n.verse_copied
 import tachiyomi.i18n.verse_profile_about_anilist_credit
 import tachiyomi.i18n.verse_profile_copy_debug
-import tachiyomi.i18n.verse_profile_github
 import tachiyomi.i18n.verse_update_available_title
 import tachiyomi.i18n.verse_update_blocked_tamper
 import tachiyomi.i18n.verse_update_verify_failed_message
 import tachiyomi.i18n.verse_update_verify_failed_title
 import tachiyomi.i18n.website
-import tachiyomi.i18n.whats_new
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
-import tachiyomi.presentation.core.icons.CustomIcons
 import tachiyomi.presentation.core.icons.Github
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -288,13 +283,6 @@ object AboutScreen : Screen() {
                                     },
                                 )
                             }
-                            if (!BuildConfig.DEBUG) {
-                                AboutRow(
-                                    icon = Icons.Outlined.NewReleases,
-                                    label = stringResource(MR.strings.whats_new),
-                                    onClick = { uriHandler.openUri(RELEASE_URL) },
-                                )
-                            }
                             AboutRow(
                                 icon = Icons.Outlined.Public,
                                 label = stringResource(MR.strings.website),
@@ -312,14 +300,6 @@ object AboutScreen : Screen() {
                                 label = stringResource(MR.strings.verse_about_partnerships),
                                 value = BUSINESS_EMAIL,
                                 onClick = { openEmail(context, uriHandler, BUSINESS_EMAIL) },
-                            )
-                            AboutRow(
-                                icon = CustomIcons.Github,
-                                label = stringResource(MR.strings.verse_profile_github),
-                                value = "github.com/MR-FOUR-04/ZA",
-                                onClick = {
-                                    uriHandler.openUri("https://github.com/MR-FOUR-04/ZA")
-                                },
                             )
                             AboutRow(
                                 icon = Icons.Outlined.Code,

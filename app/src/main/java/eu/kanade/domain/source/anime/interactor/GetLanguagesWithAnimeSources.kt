@@ -1,5 +1,6 @@
 package eu.kanade.domain.source.anime.interactor
 
+import eu.kanade.domain.source.service.SourceLanguagePolicy
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import kotlinx.coroutines.flow.Flow
@@ -27,9 +28,19 @@ class GetLanguagesWithAnimeSources(
             // Group by normalized language code so a source reporting a padded
             // or differently-cased lang ("en ", " EN") merges into the same row
             // as "en" instead of showing a duplicate identically-labeled entry.
-            val enabledKeys = enabledLanguage.mapTo(mutableSetOf()) { it.trim().lowercase() }
+            val enabledKeys = enabledLanguage.mapTo(mutableSetOf()) {
+                SourceLanguagePolicy.normalize(it)
+            }
+            // Only policy languages get a toggle row: enabling
+            // any other language changed nothing (the enabled
+            // catalog intersects to English/Arabic), and
+            // regional variants (en-US) merge into their base
+            // row instead of duplicating it. Multilingual
+            // sources follow the English/Arabic toggles and
+            // are managed per source in the Sources room.
             sortedSources
-                .groupBy { it.lang.trim().lowercase() }
+                .filter { SourceLanguagePolicy.isAllowed(it.lang) }
+                .groupBy { SourceLanguagePolicy.normalize(it.lang) }
                 .toSortedMap(
                     compareBy<String> { it !in enabledKeys }.then(LocaleHelper.comparator),
                 )

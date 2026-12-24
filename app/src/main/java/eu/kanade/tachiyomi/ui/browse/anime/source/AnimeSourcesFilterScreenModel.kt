@@ -6,6 +6,7 @@ import cafe.adriel.voyager.core.model.screenModelScope
 import eu.kanade.domain.source.anime.interactor.GetLanguagesWithAnimeSources
 import eu.kanade.domain.source.anime.interactor.ToggleAnimeSource
 import eu.kanade.domain.source.interactor.ToggleLanguage
+import eu.kanade.domain.source.service.SourceLanguagePolicy
 import eu.kanade.domain.source.service.SourcePreferences
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
@@ -44,7 +45,7 @@ class AnimeSourcesFilterScreenModel(
                             items = languagesWithSources,
                             // Normalized to match the normalized group keys.
                             enabledLanguages = enabledLanguages.mapTo(mutableSetOf()) {
-                                it.trim().lowercase()
+                                SourceLanguagePolicy.normalize(it)
                             },
                             disabledSources = disabledSources,
                         )

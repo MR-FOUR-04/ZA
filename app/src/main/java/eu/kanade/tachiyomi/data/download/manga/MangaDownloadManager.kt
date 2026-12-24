@@ -312,8 +312,14 @@ class MangaDownloadManager(
             removeFromDownloadQueue(filteredChapters)
 
             val (mangaDir, chapterDirs) = provider.findChapterDirs(filteredChapters, manga, source)
-            chapterDirs.forEach { it.delete() }
-            cache.removeChapters(filteredChapters, manga)
+            // Only drop the cache entries when the files are really
+            // gone. A failed SAF delete that still cleared the cache
+            // showed chapters as not-downloaded while they remained
+            // on disk (and reappeared at the next cache renew).
+            val allDeleted = chapterDirs.all { it.delete() }
+            if (allDeleted) {
+                cache.removeChapters(filteredChapters, manga)
+            }
 
             // Delete manga directory if empty
             if (mangaDir?.listFiles()?.isEmpty() == true) {
@@ -337,8 +343,10 @@ class MangaDownloadManager(
             // The manga can have directories in several known
             // locations; delete every copy or the survivors
             // reappear at the next cache renew.
-            provider.findMangaDirs(manga.title, source).forEach { it.delete() }
-            cache.removeManga(manga)
+            val allDeleted = provider.findMangaDirs(manga.title, source).all { it.delete() }
+            if (allDeleted) {
+                cache.removeManga(manga)
+            }
 
             // Delete source directories left empty, in every
             // known location

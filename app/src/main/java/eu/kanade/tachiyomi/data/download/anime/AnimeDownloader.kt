@@ -535,8 +535,17 @@ class AnimeDownloader(
         // Delete temp file if it exists
         tmpDir.findFile("$filename.tmp")?.delete()
 
-        // Try to find the video file
-        val videoFile = tmpDir.listFiles()?.firstOrNull { it.name!!.startsWith("$filename.mkv") }
+        // Try to find the video file. A zero-byte leftover (killed
+        // mid-write) is not a downloaded episode; delete it so the
+        // download below actually runs.
+        val videoFile = tmpDir.listFiles()
+            ?.firstOrNull { it.name!!.startsWith("$filename.mkv") }
+            ?.takeIf { it.length() > 0 }
+        if (videoFile == null) {
+            tmpDir.listFiles()
+                ?.filter { it.name!!.startsWith("$filename.mkv") && it.length() == 0L }
+                ?.forEach { it.delete() }
+        }
 
         try {
             // If the video is already downloaded, do nothing. Otherwise download from network
@@ -937,8 +946,16 @@ class AnimeDownloader(
         tmpDir: UniFile,
     ): Boolean {
         // UniFile.extension has no leading dot; a partial ".tmp" file must
-        // never count as a downloaded video.
-        val downloadedVideo = tmpDir.listFiles().orEmpty().filterNot { it.extension == "tmp" }
+        // never count as a downloaded video. Neither may the empty
+        // "<name>_tmp.mkv" placeholder the external-downloader path
+        // creates before handing off: counting it marked episodes
+        // DOWNLOADED (and renamed an empty folder into place) while
+        // the external app had not downloaded anything yet.
+        val downloadedVideo = tmpDir.listFiles().orEmpty().filter {
+            it.isFile && it.length() > 0 &&
+                it.extension in VIDEO_EXTENSIONS &&
+                !it.name.orEmpty().endsWith("_tmp.mkv")
+        }
         return downloadedVideo.size == 1
     }
 
@@ -956,8 +973,14 @@ class AnimeDownloader(
         tmpDir: UniFile,
         dirname: String,
     ) {
-        // Ensure that the episode folder has the full video
-        val downloadedVideo = tmpDir.listFiles().orEmpty().filterNot { it.extension == "tmp" }
+        // Ensure that the episode folder has the full video: one
+        // real non-empty video file, not a partial or the external
+        // downloader's empty placeholder (see isDownloadSuccessful).
+        val downloadedVideo = tmpDir.listFiles().orEmpty().filter {
+            it.isFile && it.length() > 0 &&
+                it.extension in VIDEO_EXTENSIONS &&
+                !it.name.orEmpty().endsWith("_tmp.mkv")
+        }
 
         download.status = if (downloadedVideo.size == 1) {
             // Only rename the directory if it's downloaded
@@ -1071,6 +1094,8 @@ class AnimeDownloader(
     }
 
     companion object {
+        private val VIDEO_EXTENSIONS = setOf("mkv", "mp4", "webm", "avi", "mov", "m4v", "ts")
+
         const val TMP_DIR_SUFFIX = "_tmp"
         const val WARNING_NOTIF_TIMEOUT_MS = 30_000L
         const val EPISODES_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 10
