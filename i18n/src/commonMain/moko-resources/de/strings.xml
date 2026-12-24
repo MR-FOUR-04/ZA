@@ -1686,6 +1686,6 @@
     <string name="verse_home_tab_most_viewed">Meistgesehen</string>
     <string name="verse_home_tab_most_popular">Beliebteste</string>
     <string name="verse_home_tab_top_rated">Top bewertet</string>
-    <string name="verse_home_tab_picks">Asgard Verse Empfehlungen</string>
+    <string name="verse_home_tab_picks">Asgard Empfehlungen</string>
     <string name="verse_home_picks_empty">Noch keine Empfehlungen. Schau bald wieder vorbei.</string>
 </resources>

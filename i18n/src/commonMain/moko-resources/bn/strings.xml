@@ -1478,6 +1478,6 @@
     <string name="verse_home_tab_most_viewed">সবচেয়ে বেশি দেখা</string>
     <string name="verse_home_tab_most_popular">সবচেয়ে জনপ্রিয়</string>
     <string name="verse_home_tab_top_rated">শীর্ষ রেটিং</string>
-    <string name="verse_home_tab_picks">Asgard Verse-এর বাছাই</string>
+    <string name="verse_home_tab_picks">Asgard-এর বাছাই</string>
     <string name="verse_home_picks_empty">এখনও কোনো বাছাই নেই। শীঘ্রই আবার দেখুন।</string>
 </resources>

@@ -1112,6 +1112,6 @@
     <string name="verse_home_tab_most_viewed">በጣም የታዩ</string>
     <string name="verse_home_tab_most_popular">በጣም ተወዳጅ</string>
     <string name="verse_home_tab_top_rated">ከፍተኛ ደረጃ</string>
-    <string name="verse_home_tab_picks">የAsgard Verse ምርጫዎች</string>
+    <string name="verse_home_tab_picks">የAsgard ምርጫዎች</string>
     <string name="verse_home_picks_empty">እስካሁን ምርጫዎች የሉም። በቅርቡ ይመልከቱ።</string>
 </resources>

@@ -1150,6 +1150,6 @@
     <string name="verse_home_tab_most_viewed">Mest sete</string>
     <string name="verse_home_tab_most_popular">Mest populære</string>
     <string name="verse_home_tab_top_rated">Højest bedømte</string>
-    <string name="verse_home_tab_picks">Asgard Verse-udvalg</string>
+    <string name="verse_home_tab_picks">Asgard-udvalg</string>
     <string name="verse_home_picks_empty">Ingen udvalg endnu. Kig forbi snart.</string>
 </resources>

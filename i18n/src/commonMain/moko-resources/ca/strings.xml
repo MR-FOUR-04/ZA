@@ -1668,6 +1668,6 @@
     <string name="verse_home_tab_most_viewed">Més vistos</string>
     <string name="verse_home_tab_most_popular">Més populars</string>
     <string name="verse_home_tab_top_rated">Millor valorats</string>
-    <string name="verse_home_tab_picks">Selecció d'Asgard Verse</string>
+    <string name="verse_home_tab_picks">Selecció d'Asgard</string>
     <string name="verse_home_picks_empty">Encara no hi ha selecció. Torna aviat.</string>
 </resources>

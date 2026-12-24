@@ -1650,6 +1650,6 @@
     <string name="verse_home_tab_most_viewed">الأكثر مشاهدة</string>
     <string name="verse_home_tab_most_popular">الأكثر شعبية</string>
     <string name="verse_home_tab_top_rated">الأعلى تقييمًا</string>
-    <string name="verse_home_tab_picks">توصيات Asgard Verse</string>
+    <string name="verse_home_tab_picks">توصيات Asgard</string>
     <string name="verse_home_picks_empty">لا توصيات بعد. عد قريبًا.</string>
 </resources>
