@@ -924,6 +924,18 @@
     <string name="verse_update_copy_code">മുഴുവൻ കോഡും പകർത്തുക</string>
     <string name="verse_update_verify_failed_title">നിങ്ങളുടെ സുരക്ഷയ്ക്കായി അപ്‌ഡേറ്റ് നിർത്തി</string>
     <string name="verse_update_verify_failed_message">ഡൗൺലോഡ് ചെയ്ത അപ്‌ഡേറ്റ് Verse-ന്റെ സുരക്ഷാ കോഡുമായി പൊരുത്തപ്പെടുന്നില്ല, അതിനാൽ അത് ഇല്ലാതാക്കി, ഇൻസ്റ്റാൾ ചെയ്യില്ല. ഔദ്യോഗിക പേജിൽ നിന്ന് അപ്‌ഡേറ്റ് വീണ്ടും ഡൗൺലോഡ് ചെയ്യുക.</string>
+    <string name="verse_update_tab_in_app">ആപ്പിനുള്ളിലെ അപ്‌ഡേറ്റ്</string>
+    <string name="verse_update_tab_website">വെബ്‌സൈറ്റിൽ നിന്ന്</string>
+    <string name="verse_update_in_app_body">ശുപാർശ ചെയ്യുന്നു. Verse ഇവിടെ അപ്‌ഡേറ്റ് ഡൗൺലോഡ് ചെയ്ത്, ഇൻസ്റ്റാൾ ചെയ്യുന്നതിന് മുമ്പ് അതിന്റെ സുരക്ഷാ കോഡ് പരിശോധിക്കുന്നു.</string>
+    <string name="verse_update_website_body">asgardverse.com-ൽ നിന്ന് APK ഡൗൺലോഡ് ചെയ്യുക, അത് തുറന്ന് ഇൻസ്റ്റാൾ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="verse_update_unknown_title">Android അനുമതി ചോദിച്ചേക്കാം</string>
+    <string name="verse_update_unknown_body">Android “അജ്ഞാത ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക” എന്ന് കാണിക്കുകയാണെങ്കിൽ, Verse-നോ നിങ്ങളുടെ ബ്രൗസറിനോ അത് അനുവദിക്കുക. Google Play-ക്ക് പുറത്ത് നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുന്ന ആപ്പുകൾക്കുള്ള Android-ന്റെ സാധാരണ സുരക്ഷാ അറിയിപ്പാണിത്. Verse സുരക്ഷിതമല്ലെന്ന് ഇതിനർത്ഥമില്ല — asgardverse.com-ൽ നിന്നുള്ള ഔദ്യോഗിക ഡൗൺലോഡിന് മാത്രം ഇത് അനുവദിക്കുക.</string>
+    <string name="verse_update_open_settings">ഇൻസ്റ്റാൾ അനുമതി തുറക്കുക</string>
+    <string name="verse_update_open_website">asgardverse.com തുറക്കുക</string>
+    <string name="verse_update_safety_title">ഇൻസ്റ്റാൾ ചെയ്യുന്നതിന് മുമ്പ് പരിശോധിക്കുന്നു</string>
+    <string name="verse_update_safety_body">ഔദ്യോഗിക സിഗ്നേച്ചർ, ആപ്പിൽ സ്ഥിരീകരിച്ച SHA-256 സുരക്ഷാ കോഡ്, നിങ്ങളുടെ ഫോൺ APK സ്കാൻ ചെയ്യുന്നു. പൊരുത്തപ്പെടാത്ത ഫയൽ ഇല്ലാതാക്കപ്പെടും, ഒരിക്കലും ഇൻസ്റ്റാൾ ചെയ്യില്ല.</string>
+    <string name="verse_update_scan_caption">Verse APK-യുടെ ഫോൺ സുരക്ഷാ സ്കാൻ — വിജയിച്ചു, അപകടസാധ്യതകളൊന്നും കണ്ടെത്തിയില്ല.</string>
+    <string name="verse_update_step_allow">അനുവദിക്കുക, തുടർന്ന് തിരികെ പോയി വീണ്ടും ഇൻസ്റ്റാൾ ടാപ്പ് ചെയ്യുക.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">സംഭരണം നിറഞ്ഞിരിക്കുന്നു</string>

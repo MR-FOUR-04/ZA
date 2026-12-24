@@ -1235,6 +1235,18 @@
     <string name="verse_update_copy_code">ಪೂರ್ಣ ಕೋಡ್ ನಕಲಿಸಿ</string>
     <string name="verse_update_verify_failed_title">ನಿಮ್ಮ ಸುರಕ್ಷತೆಗಾಗಿ ನವೀಕರಣವನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ</string>
     <string name="verse_update_verify_failed_message">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ನವೀಕರಣವು Verse ನ ಸುರಕ್ಷತಾ ಕೋಡ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದನ್ನು ಅಳಿಸಲಾಗಿದೆ ಮತ್ತು ಸ್ಥಾಪಿಸಲಾಗುವುದಿಲ್ಲ. ದಯವಿಟ್ಟು ಅಧಿಕೃತ ಪುಟದಿಂದ ನವೀಕರಣವನ್ನು ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
+    <string name="verse_update_tab_in_app">ಆ್ಯಪ್‌ನೊಳಗಿನ ಅಪ್‌ಡೇಟ್</string>
+    <string name="verse_update_tab_website">ವೆಬ್‌ಸೈಟ್‌ನಿಂದ</string>
+    <string name="verse_update_in_app_body">ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ. Verse ಅಪ್‌ಡೇಟ್ ಅನ್ನು ಇಲ್ಲಿಯೇ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವ ಮೊದಲು ಅದರ ಸುರಕ್ಷತಾ ಕೋಡ್ ಅನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.</string>
+    <string name="verse_update_website_body">asgardverse.com ನಿಂದ APK ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ಅದನ್ನು ತೆರೆಯಿರಿ ಮತ್ತು ಇನ್‌ಸ್ಟಾಲ್ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="verse_update_unknown_title">Android ಅನುಮತಿ ಕೇಳಬಹುದು</string>
+    <string name="verse_update_unknown_body">Android “Install unknown apps” ಎಂದು ತೋರಿಸಿದರೆ, Verse ಅಥವಾ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ಗಾಗಿ ಅದನ್ನು ಅನುಮತಿಸಿ. ಇದು Google Play ಹೊರಗೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಆ್ಯಪ್‌ಗಳಿಗೆ Android ನ ಸಾಮಾನ್ಯ ಸುರಕ್ಷತಾ ಸೂಚನೆಯಾಗಿದೆ. Verse ಅಸುರಕ್ಷಿತವಾಗಿದೆ ಎಂದು ಇದರರ್ಥವಲ್ಲ — asgardverse.com ನಿಂದ ಅಧಿಕೃತ ಡೌನ್‌ಲೋಡ್‌ಗಾಗಿ ಮಾತ್ರ ಅನುಮತಿಸಿ.</string>
+    <string name="verse_update_open_settings">ಇನ್‌ಸ್ಟಾಲ್ ಅನುಮತಿ ತೆರೆಯಿರಿ</string>
+    <string name="verse_update_open_website">asgardverse.com ತೆರೆಯಿರಿ</string>
+    <string name="verse_update_safety_title">ಇನ್‌ಸ್ಟಾಲ್ ಆಗುವ ಮೊದಲು ಪರಿಶೀಲಿಸಲಾಗಿದೆ</string>
+    <string name="verse_update_safety_body">ಅಧಿಕೃತ ಸಹಿ, ಆ್ಯಪ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿದ SHA-256 ಸುರಕ್ಷತಾ ಕೋಡ್ ಮತ್ತು ನಿಮ್ಮ ಫೋನ್ APK ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುತ್ತದೆ. ಹೊಂದಿಕೆಯಾಗದ ಫೈಲ್ ಅನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ, ಎಂದಿಗೂ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="verse_update_scan_caption">Verse APK ಯ ಫೋನ್ ಸುರಕ್ಷತಾ ಸ್ಕ್ಯಾನ್ — ಯಶಸ್ವಿ, ಯಾವುದೇ ಅಪಾಯ ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="verse_update_step_allow">ಅನುಮತಿಸಿ, ನಂತರ ಹಿಂತಿರುಗಿ ಮತ್ತೆ ಇನ್‌ಸ್ಟಾಲ್ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">ಶೇಖರಣೆ ತುಂಬಿದೆ</string>

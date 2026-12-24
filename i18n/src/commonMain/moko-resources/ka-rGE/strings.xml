@@ -1155,6 +1155,18 @@
     <string name="verse_update_copy_code">სრული კოდის კოპირება</string>
     <string name="verse_update_verify_failed_title">განახლება შეჩერდა თქვენი უსაფრთხოებისთვის</string>
     <string name="verse_update_verify_failed_message">ჩამოტვირთული განახლება არ ემთხვევა Verse-ის უსაფრთხოების კოდს, ამიტომ იგი წაიშალა და არ დაინსტალირდება. გთხოვთ, ჩამოტვირთოთ განახლება ხელახლა ოფიციალური გვერდიდან.</string>
+    <string name="verse_update_tab_in_app">განახლება აპში</string>
+    <string name="verse_update_tab_website">ვებსაიტიდან</string>
+    <string name="verse_update_in_app_body">რეკომენდებულია. Verse განახლებას აქ ჩამოტვირთავს და ინსტალაციამდე ამოწმებს მის უსაფრთხოების კოდს.</string>
+    <string name="verse_update_website_body">ჩამოტვირთეთ APK asgardverse.com-დან, გახსენით და შეეხეთ „ინსტალაციას“.</string>
+    <string name="verse_update_unknown_title">Android-მა შეიძლება ნებართვა მოითხოვოს</string>
+    <string name="verse_update_unknown_body">თუ Android აჩვენებს „Install unknown apps“, დაუშვით Verse-სთვის ან თქვენი ბრაუზერისთვის. ეს Android-ის ჩვეულებრივი უსაფრთხოების შეტყობინებაა Google Play-ს გარეთ დაინსტალირებული აპებისთვის. ეს არ ნიშნავს, რომ Verse არ არის უსაფრთხო — დაუშვით მხოლოდ asgardverse.com-დან ოფიციალური ჩამოტვირთვისთვის.</string>
+    <string name="verse_update_open_settings">ინსტალაციის ნებართვის გახსნა</string>
+    <string name="verse_update_open_website">asgardverse.com-ის გახსნა</string>
+    <string name="verse_update_safety_title">შემოწმებულია ინსტალაციამდე</string>
+    <string name="verse_update_safety_body">ოფიციალური ხელმოწერა, აპში დადასტურებული SHA-256 უსაფრთხოების კოდი და თქვენი ტელეფონი ასკანერებს APK-ს. შეუსაბამო ფაილი იშლება და არასოდეს ინსტალირდება.</string>
+    <string name="verse_update_scan_caption">ტელეფონის უსაფრთხოების სკანირება Verse APK-ზე — გაიარა, რისკები არ გამოვლინდა.</string>
+    <string name="verse_update_step_allow">დაუშვით, შემდეგ დაბრუნდით და ისევ შეეხეთ „ინსტალაციას“.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">მეხსიერება სავსეა</string>

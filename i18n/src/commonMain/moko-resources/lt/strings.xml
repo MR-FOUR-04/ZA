@@ -1418,6 +1418,18 @@
     <string name="verse_update_copy_code">Kopijuoti visą kodą</string>
     <string name="verse_update_verify_failed_title">Naujinimas sustabdytas dėl jūsų saugumo</string>
     <string name="verse_update_verify_failed_message">Atsisiųstas naujinimas neatitinka „Verse“ saugos kodo, todėl buvo ištrintas ir nebus įdiegtas. Atsisiųskite naujinimą iš naujo iš oficialaus puslapio.</string>
+    <string name="verse_update_tab_in_app">Atnaujinimas programėlėje</string>
+    <string name="verse_update_tab_website">Iš svetainės</string>
+    <string name="verse_update_in_app_body">Rekomenduojama. Verse atsisiunčia atnaujinimą čia ir prieš diegdama patikrina jo saugos kodą.</string>
+    <string name="verse_update_website_body">Atsisiųskite APK iš asgardverse.com, atidarykite jį ir bakstelėkite „Įdiegti“.</string>
+    <string name="verse_update_unknown_title">Android gali paprašyti leidimo</string>
+    <string name="verse_update_unknown_body">Jei Android rodo „Įdiegti nežinomas programėles“, leiskite tai Verse arba savo naršyklei. Tai įprastas Android saugos raginimas programėlėms, diegiamoms ne iš Google Play. Tai nereiškia, kad Verse nesaugi — leiskite tai tik oficialiam atsisiuntimui iš asgardverse.com.</string>
+    <string name="verse_update_open_settings">Atidaryti diegimo leidimą</string>
+    <string name="verse_update_open_website">Atidaryti asgardverse.com</string>
+    <string name="verse_update_safety_title">Patikrinama prieš įdiegiant</string>
+    <string name="verse_update_safety_body">Oficialus parašas, programėlėje patikrintas SHA-256 saugos kodas, o jūsų telefonas nuskaito APK. Neatitinkantis failas ištrinamas ir niekada neįdiegiamas.</string>
+    <string name="verse_update_scan_caption">Telefono Verse APK saugos patikra — sėkminga, rizikų neaptikta.</string>
+    <string name="verse_update_step_allow">Leiskite, tada grįžkite ir vėl bakstelėkite „Įdiegti“.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Saugykla pilna</string>

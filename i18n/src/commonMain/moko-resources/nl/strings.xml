@@ -1544,6 +1544,18 @@
     <string name="verse_update_copy_code">Volledige code kopiëren</string>
     <string name="verse_update_verify_failed_title">Update gestopt voor uw veiligheid</string>
     <string name="verse_update_verify_failed_message">De gedownloade update komt niet overeen met de veiligheidscode van Verse, dus deze is verwijderd en wordt niet geïnstalleerd. Download de update opnieuw vanaf de officiële pagina.</string>
+    <string name="verse_update_tab_in_app">Update in de app</string>
+    <string name="verse_update_tab_website">Van website</string>
+    <string name="verse_update_in_app_body">Aanbevolen. Verse downloadt de update hier en controleert de veiligheidscode voordat deze wordt geïnstalleerd.</string>
+    <string name="verse_update_website_body">Download de APK van asgardverse.com, open deze en tik op Installeren.</string>
+    <string name="verse_update_unknown_title">Android kan om toestemming vragen</string>
+    <string name="verse_update_unknown_body">Als Android ‘Onbekende apps installeren’ toont, sta dit dan toe voor Verse of je browser. Dit is de normale veiligheidsmelding van Android voor apps die buiten Google Play worden geïnstalleerd. Het betekent niet dat Verse onveilig is — sta het alleen toe voor de officiële download van asgardverse.com.</string>
+    <string name="verse_update_open_settings">Installatietoestemming openen</string>
+    <string name="verse_update_open_website">asgardverse.com openen</string>
+    <string name="verse_update_safety_title">Gecontroleerd voordat het wordt geïnstalleerd</string>
+    <string name="verse_update_safety_body">Officiële handtekening, SHA-256-veiligheidscode geverifieerd in de app, en je telefoon scant de APK. Een bestand dat niet overeenkomt, wordt verwijderd en nooit geïnstalleerd.</string>
+    <string name="verse_update_scan_caption">Beveiligingsscan van de telefoon van de Verse APK — geslaagd, geen risico\'s gedetecteerd.</string>
+    <string name="verse_update_step_allow">Sta toe, ga daarna terug en tik opnieuw op Installeren.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Opslag is vol</string>

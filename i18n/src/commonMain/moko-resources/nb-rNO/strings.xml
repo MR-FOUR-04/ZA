@@ -1522,6 +1522,18 @@
     <string name="verse_update_copy_code">Kopier hele koden</string>
     <string name="verse_update_verify_failed_title">Oppdateringen ble stoppet for din sikkerhet</string>
     <string name="verse_update_verify_failed_message">Den nedlastede oppdateringen samsvarer ikke med sikkerhetskoden fra Verse, så den ble slettet og vil ikke bli installert. Last ned oppdateringen på nytt fra den offisielle siden.</string>
+    <string name="verse_update_tab_in_app">Oppdatering i appen</string>
+    <string name="verse_update_tab_website">Fra nettstedet</string>
+    <string name="verse_update_in_app_body">Anbefalt. Verse laster ned oppdateringen her og kontrollerer sikkerhetskoden før installering.</string>
+    <string name="verse_update_website_body">Last ned APK fra asgardverse.com, åpne den og trykk på Installer.</string>
+    <string name="verse_update_unknown_title">Android kan be om tillatelse</string>
+    <string name="verse_update_unknown_body">Hvis Android viser «Installer ukjente apper», tillat det for Verse eller nettleseren din. Dette er Androids vanlige sikkerhetsvarsel for apper som installeres utenfor Google Play. Det betyr ikke at Verse er utrygg — tillat det bare for den offisielle nedlastingen fra asgardverse.com.</string>
+    <string name="verse_update_open_settings">Åpne installeringstillatelse</string>
+    <string name="verse_update_open_website">Åpne asgardverse.com</string>
+    <string name="verse_update_safety_title">Kontrollert før den installeres</string>
+    <string name="verse_update_safety_body">Offisiell signatur, SHA-256-sikkerhetskode bekreftet i appen, og telefonen din skanner APK-en. En fil som ikke samsvarer, slettes og installeres aldri.</string>
+    <string name="verse_update_scan_caption">Telefonens sikkerhetsskanning av Verse APK — bestått, ingen risikoer funnet.</string>
+    <string name="verse_update_step_allow">Tillat, gå deretter tilbake og trykk på Installer igjen.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Lagringen er full</string>

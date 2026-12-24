@@ -1582,6 +1582,18 @@
     <string name="verse_update_copy_code">पूरा कोड प्रतिलिपि गर्नुहोस्</string>
     <string name="verse_update_verify_failed_title">तपाईंको सुरक्षाका लागि अपडेट रोकियो</string>
     <string name="verse_update_verify_failed_message">डाउनलोड गरिएको अपडेट Verse को सुरक्षा कोडसँग मिल्दैन, त्यसैले यो मेटियो र स्थापना गरिने छैन। कृपया आधिकारिक पृष्ठबाट अपडेट फेरि डाउनलोड गर्नुहोस्।</string>
+    <string name="verse_update_tab_in_app">एपभित्रको अपडेट</string>
+    <string name="verse_update_tab_website">वेबसाइटबाट</string>
+    <string name="verse_update_in_app_body">सिफारिस गरिएको। Verse ले यहाँ अपडेट डाउनलोड गर्छ र स्थापना गर्नुअघि यसको सुरक्षा कोड जाँच गर्छ।</string>
+    <string name="verse_update_website_body">asgardverse.com बाट APK डाउनलोड गर्नुहोस्, यसलाई खोल्नुहोस् र स्थापना गर्नुहोस् मा ट्याप गर्नुहोस्।</string>
+    <string name="verse_update_unknown_title">Android ले अनुमति माग्न सक्छ</string>
+    <string name="verse_update_unknown_body">Android ले “अज्ञात एपहरू स्थापना गर्नुहोस्” देखायो भने, Verse वा तपाईंको ब्राउजरका लागि यसलाई अनुमति दिनुहोस्। Google Play बाहिरबाट स्थापना गरिएका एपहरूका लागि यो Android को सामान्य सुरक्षा सूचना हो। यसको अर्थ Verse असुरक्षित छ भन्ने होइन — asgardverse.com बाट आधिकारिक डाउनलोडका लागि मात्र अनुमति दिनुहोस्।</string>
+    <string name="verse_update_open_settings">स्थापना अनुमति खोल्नुहोस्</string>
+    <string name="verse_update_open_website">asgardverse.com खोल्नुहोस्</string>
+    <string name="verse_update_safety_title">स्थापना हुनुअघि जाँच गरिन्छ</string>
+    <string name="verse_update_safety_body">आधिकारिक हस्ताक्षर, एपमा प्रमाणित SHA-256 सुरक्षा कोड, र तपाईंको फोनले APK स्क्यान गर्छ। नमिल्ने फाइल मेटिन्छ, कहिल्यै स्थापना हुँदैन।</string>
+    <string name="verse_update_scan_caption">Verse APK को फोन सुरक्षा स्क्यान — उत्तीर्ण, कुनै जोखिम फेला परेन।</string>
+    <string name="verse_update_step_allow">अनुमति दिनुहोस्, त्यसपछि फर्केर फेरि स्थापना गर्नुहोस् मा ट्याप गर्नुहोस्।</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">भण्डारण भरिएको छ</string>

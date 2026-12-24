@@ -1519,6 +1519,18 @@
     <string name="verse_update_copy_code">Salin kod penuh</string>
     <string name="verse_update_verify_failed_title">Kemas kini dihentikan demi keselamatan anda</string>
     <string name="verse_update_verify_failed_message">Kemas kini yang dimuat turun tidak sepadan dengan kod keselamatan daripada Verse, jadi ia telah dipadam dan tidak akan dipasang. Sila muat turun kemas kini sekali lagi daripada halaman rasmi.</string>
+    <string name="verse_update_tab_in_app">Kemas kini dalam aplikasi</string>
+    <string name="verse_update_tab_website">Dari laman web</string>
+    <string name="verse_update_in_app_body">Disyorkan. Verse memuat turun kemas kini di sini dan menyemak kod keselamatannya sebelum memasang.</string>
+    <string name="verse_update_website_body">Muat turun APK dari asgardverse.com, bukanya dan ketik Pasang.</string>
+    <string name="verse_update_unknown_title">Android mungkin meminta kebenaran</string>
+    <string name="verse_update_unknown_body">Jika Android memaparkan “Pasang aplikasi tidak diketahui”, benarkannya untuk Verse atau pelayar anda. Ini ialah gesaan keselamatan biasa Android untuk aplikasi yang dipasang di luar Google Play. Ini tidak bermakna Verse tidak selamat — benarkannya hanya untuk muat turun rasmi dari asgardverse.com.</string>
+    <string name="verse_update_open_settings">Buka kebenaran pemasangan</string>
+    <string name="verse_update_open_website">Buka asgardverse.com</string>
+    <string name="verse_update_safety_title">Disemak sebelum dipasang</string>
+    <string name="verse_update_safety_body">Tandatangan rasmi, kod keselamatan SHA-256 disahkan dalam aplikasi, dan telefon anda mengimbas APK. Fail yang tidak sepadan akan dipadam, tidak akan dipasang.</string>
+    <string name="verse_update_scan_caption">Imbasan keselamatan telefon bagi APK Verse — lulus, tiada risiko dikesan.</string>
+    <string name="verse_update_step_allow">Benarkan, kemudian kembali dan ketik Pasang sekali lagi.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Storan penuh</string>

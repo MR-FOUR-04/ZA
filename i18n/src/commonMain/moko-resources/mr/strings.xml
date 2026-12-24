@@ -946,6 +946,18 @@
     <string name="verse_update_copy_code">संपूर्ण कोड कॉपी करा</string>
     <string name="verse_update_verify_failed_title">तुमच्या सुरक्षिततेसाठी अपडेट थांबवले</string>
     <string name="verse_update_verify_failed_message">डाउनलोड केलेले अपडेट Verse च्या सुरक्षा कोडशी जुळत नाही, म्हणून ते हटवले गेले आणि इंस्टॉल केले जाणार नाही. कृपया अधिकृत पेजवरून अपडेट पुन्हा डाउनलोड करा.</string>
+    <string name="verse_update_tab_in_app">अ‍ॅपमधील अपडेट</string>
+    <string name="verse_update_tab_website">वेबसाइटवरून</string>
+    <string name="verse_update_in_app_body">शिफारस केलेले. Verse येथे अपडेट डाउनलोड करते आणि इंस्टॉल करण्यापूर्वी त्याचा सुरक्षा कोड तपासते.</string>
+    <string name="verse_update_website_body">asgardverse.com वरून APK डाउनलोड करा, ते उघडा आणि इंस्टॉल वर टॅप करा.</string>
+    <string name="verse_update_unknown_title">Android परवानगी मागू शकते</string>
+    <string name="verse_update_unknown_body">Android ने “अज्ञात अ‍ॅप्स इंस्टॉल करा” दाखवले, तर Verse किंवा तुमच्या ब्राउझरसाठी ते अनुमत करा. Google Play च्या बाहेरून इंस्टॉल केलेल्या अ‍ॅप्ससाठी ही Android ची नेहमीची सुरक्षा सूचना आहे. याचा अर्थ Verse असुरक्षित आहे असा नाही — फक्त asgardverse.com वरील अधिकृत डाउनलोडसाठीच ते अनुमत करा.</string>
+    <string name="verse_update_open_settings">इंस्टॉल परवानगी उघडा</string>
+    <string name="verse_update_open_website">asgardverse.com उघडा</string>
+    <string name="verse_update_safety_title">इंस्टॉल होण्यापूर्वी तपासले जाते</string>
+    <string name="verse_update_safety_body">अधिकृत स्वाक्षरी, अ‍ॅपमध्ये पडताळलेला SHA-256 सुरक्षा कोड, आणि तुमचा फोन APK स्कॅन करतो. न जुळणारी फाइल हटवली जाते, कधीही इंस्टॉल केली जात नाही.</string>
+    <string name="verse_update_scan_caption">Verse APK ची फोन सुरक्षा तपासणी — उत्तीर्ण, कोणताही धोका आढळला नाही.</string>
+    <string name="verse_update_step_allow">अनुमत करा, मग मागे जा आणि पुन्हा इंस्टॉल वर टॅप करा.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">स्टोरेज भरले आहे</string>

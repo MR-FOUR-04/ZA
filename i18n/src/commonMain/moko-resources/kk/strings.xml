@@ -1435,6 +1435,18 @@
     <string name="verse_update_copy_code">Толық кодты көшіру</string>
     <string name="verse_update_verify_failed_title">Жаңарту қауіпсіздігіңіз үшін тоқтатылды</string>
     <string name="verse_update_verify_failed_message">Жүктелген жаңарту Verse-тің қауіпсіздік кодына сәйкес келмейді, сондықтан ол жойылды және орнатылмайды. Жаңартуды ресми беттен қайта жүктеп алыңыз.</string>
+    <string name="verse_update_tab_in_app">Қолданба ішіндегі жаңарту</string>
+    <string name="verse_update_tab_website">Вебсайттан</string>
+    <string name="verse_update_in_app_body">Ұсынылады. Verse жаңартуды осы жерде жүктейді және орнатпас бұрын оның қауіпсіздік кодын тексереді.</string>
+    <string name="verse_update_website_body">APK файлын asgardverse.com сайтынан жүктеп, ашып, «Орнату» түймесін түртіңіз.</string>
+    <string name="verse_update_unknown_title">Android рұқсат сұрауы мүмкін</string>
+    <string name="verse_update_unknown_body">Android «Install unknown apps» деп көрсетсе, Verse немесе браузеріңіз үшін рұқсат беріңіз. Бұл Google Play сыртында орнатылатын қолданбаларға арналған Android-тың қалыпты қауіпсіздік ескертуі. Бұл Verse қауіпсіз емес дегенді білдірмейді — тек asgardverse.com сайтынан ресми жүктеу үшін ғана рұқсат беріңіз.</string>
+    <string name="verse_update_open_settings">Орнату рұқсатын ашу</string>
+    <string name="verse_update_open_website">asgardverse.com сайтын ашу</string>
+    <string name="verse_update_safety_title">Орнатпас бұрын тексеріледі</string>
+    <string name="verse_update_safety_body">Ресми қолтаңба, қолданбада тексерілген SHA-256 қауіпсіздік коды және телефоныңыз APK файлын сканерлейді. Сәйкес келмейтін файл жойылады, ешқашан орнатылмайды.</string>
+    <string name="verse_update_scan_caption">Телефонның Verse APK файлын қауіпсіздік сканерлеуі — өтті, қауіп анықталмады.</string>
+    <string name="verse_update_step_allow">Рұқсат беріңіз, содан кейін қайтып оралып, «Орнату» түймесін қайта түртіңіз.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Жад толы</string>

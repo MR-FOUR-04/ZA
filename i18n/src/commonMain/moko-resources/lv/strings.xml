@@ -1477,6 +1477,18 @@
     <string name="verse_update_copy_code">Kopēt pilno kodu</string>
     <string name="verse_update_verify_failed_title">Atjauninājums apturēts jūsu drošībai</string>
     <string name="verse_update_verify_failed_message">Lejupielādētais atjauninājums neatbilst Verse drošības kodam, tāpēc tas tika izdzēsts un netiks instalēts. Lūdzu, lejupielādējiet atjauninājumu vēlreiz no oficiālās lapas.</string>
+    <string name="verse_update_tab_in_app">Atjauninājums lietotnē</string>
+    <string name="verse_update_tab_website">No tīmekļa vietnes</string>
+    <string name="verse_update_in_app_body">Ieteicams. Verse šeit lejupielādē atjauninājumu un pirms instalēšanas pārbauda tā drošības kodu.</string>
+    <string name="verse_update_website_body">Lejupielādējiet APK no asgardverse.com, atveriet to un pieskarieties „Instalēt“.</string>
+    <string name="verse_update_unknown_title">Android var lūgt atļauju</string>
+    <string name="verse_update_unknown_body">Ja Android parāda „Instalēt nezināmas lietotnes“, atļaujiet to Verse vai savai pārlūkprogrammai. Tas ir parasts Android drošības brīdinājums lietotnēm, kas instalētas ārpus Google Play. Tas nenozīmē, ka Verse nav droša — atļaujiet to tikai oficiālajai lejupielādei no asgardverse.com.</string>
+    <string name="verse_update_open_settings">Atvērt instalēšanas atļauju</string>
+    <string name="verse_update_open_website">Atvērt asgardverse.com</string>
+    <string name="verse_update_safety_title">Pārbaudīts pirms instalēšanas</string>
+    <string name="verse_update_safety_body">Oficiālais paraksts, lietotnē verificēts SHA-256 drošības kods, un jūsu tālrunis skenē APK. Neatbilstošs fails tiek dzēsts un nekad netiek instalēts.</string>
+    <string name="verse_update_scan_caption">Tālruņa drošības pārbaude Verse APK — izturēta, riski nav konstatēti.</string>
+    <string name="verse_update_step_allow">Atļaujiet, pēc tam atgriezieties un vēlreiz pieskarieties „Instalēt“.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Krātuve ir pilna</string>

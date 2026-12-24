@@ -998,6 +998,18 @@
     <string name="verse_update_copy_code">ကုဒ်အပြည့်အစုံကို ကူးယူပါ</string>
     <string name="verse_update_verify_failed_title">သင်၏လုံခြုံရေးအတွက် အပ်ဒိတ်ကို ရပ်တန့်ထားသည်</string>
     <string name="verse_update_verify_failed_message">ဒေါင်းလုဒ်လုပ်ထားသော အပ်ဒိတ်သည် Verse မှ လုံခြုံရေးကုဒ်နှင့် မကိုက်ညီသောကြောင့် ၎င်းကို ဖျက်လိုက်ပြီး ထည့်သွင်းမည်မဟုတ်ပါ။ တရားဝင်စာမျက်နှာမှ အပ်ဒိတ်ကို ထပ်မံ ဒေါင်းလုဒ်လုပ်ပါ။</string>
+    <string name="verse_update_tab_in_app">အက်ပ်အတွင်း အပ်ဒိတ်</string>
+    <string name="verse_update_tab_website">ဝဘ်ဆိုက်မှ</string>
+    <string name="verse_update_in_app_body">အကြံပြုပါသည်။ Verse သည် အပ်ဒိတ်ကို ဤနေရာတွင် ဒေါင်းလုဒ်လုပ်ပြီး မတပ်ဆင်မီ ၎င်း၏ လုံခြုံရေးကုဒ်ကို စစ်ဆေးပါသည်။</string>
+    <string name="verse_update_website_body">asgardverse.com မှ APK ကို ဒေါင်းလုဒ်လုပ်ပါ၊ ၎င်းကိုဖွင့်ပြီး တပ်ဆင်ရန် ကို နှိပ်ပါ။</string>
+    <string name="verse_update_unknown_title">Android က ခွင့်ပြုချက် တောင်းနိုင်ပါသည်</string>
+    <string name="verse_update_unknown_body">Android က “မသိသော အက်ပ်များကို တပ်ဆင်ရန်” ဟု ပြသပါက Verse သို့မဟုတ် သင့်ဘရောက်ဆာအတွက် ခွင့်ပြုပါ။ ၎င်းသည် Google Play ပြင်ပမှ တပ်ဆင်သော အက်ပ်များအတွက် Android ၏ ပုံမှန် လုံခြုံရေး သတိပေးချက်ဖြစ်သည်။ Verse မလုံခြုံဟု မဆိုလိုပါ — asgardverse.com မှ တရားဝင် ဒေါင်းလုဒ်အတွက်သာ ခွင့်ပြုပါ။</string>
+    <string name="verse_update_open_settings">တပ်ဆင်ခွင့်ပြုချက် ဖွင့်ရန်</string>
+    <string name="verse_update_open_website">asgardverse.com ကို ဖွင့်ရန်</string>
+    <string name="verse_update_safety_title">မတပ်ဆင်မီ စစ်ဆေးထားသည်</string>
+    <string name="verse_update_safety_body">တရားဝင် လက်မှတ်၊ အက်ပ်အတွင်း အတည်ပြုထားသော SHA-256 လုံခြုံရေးကုဒ်၊ နှင့် သင့်ဖုန်းက APK ကို စကင်ဖတ်ပါသည်။ မကိုက်ညီသော ဖိုင်ကို ဖျက်ပစ်ပြီး ဘယ်တော့မှ မတပ်ဆင်ပါ။</string>
+    <string name="verse_update_scan_caption">Verse APK အတွက် ဖုန်းလုံခြုံရေး စကင် — အောင်မြင်ပြီး အန္တရာယ် မတွေ့ရှိပါ။</string>
+    <string name="verse_update_step_allow">ခွင့်ပြုပါ၊ ထို့နောက် ပြန်သွားပြီး တပ်ဆင်ရန် ကို ထပ်နှိပ်ပါ။</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">သိုလှောင်မှု ပြည့်နေသည်</string>

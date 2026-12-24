@@ -936,6 +936,18 @@
     <string name="verse_update_copy_code">ចម្លងកូដពេញលេញ</string>
     <string name="verse_update_verify_failed_title">ការអាប់ដេតត្រូវបានបញ្ឈប់ដើម្បីសុវត្ថិភាពរបស់អ្នក</string>
     <string name="verse_update_verify_failed_message">ការអាប់ដេតដែលបានទាញយកមិនត្រូវគ្នានឹងកូដសុវត្ថិភាពពី Verse ទេ ដូច្នេះវាត្រូវបានលុប ហើយនឹងមិនត្រូវបានដំឡើងទេ។ សូមទាញយកការអាប់ដេតម្តងទៀតពីទំព័រផ្លូវការ។</string>
+    <string name="verse_update_tab_in_app">ការអាប់ដេតក្នុងកម្មវិធី</string>
+    <string name="verse_update_tab_website">ពីគេហទំព័រ</string>
+    <string name="verse_update_in_app_body">ណែនាំ។ Verse ទាញយកការអាប់ដេតនៅទីនេះ ហើយពិនិត្យលេខកូដសុវត្ថិភាពរបស់វាមុនពេលដំឡើង។</string>
+    <string name="verse_update_website_body">ទាញយក APK ពី asgardverse.com បើកវា ហើយចុច ដំឡើង។</string>
+    <string name="verse_update_unknown_title">Android អាចសុំការអនុញ្ញាត</string>
+    <string name="verse_update_unknown_body">ប្រសិនបើ Android បង្ហាញ “Install unknown apps” សូមអនុញ្ញាតសម្រាប់ Verse ឬកម្មវិធីរុករករបស់អ្នក។ នេះជាសារសុវត្ថិភាពធម្មតារបស់ Android សម្រាប់កម្មវិធីដែលដំឡើងនៅក្រៅ Google Play។ វាមិនមានន័យថា Verse មិនមានសុវត្ថិភាពទេ — អនុញ្ញាតតែសម្រាប់ការទាញយកផ្លូវការពី asgardverse.com ប៉ុណ្ណោះ។</string>
+    <string name="verse_update_open_settings">បើកការអនុញ្ញាតដំឡើង</string>
+    <string name="verse_update_open_website">បើក asgardverse.com</string>
+    <string name="verse_update_safety_title">បានពិនិត្យមុនពេលដំឡើង</string>
+    <string name="verse_update_safety_body">ហត្ថលេខាផ្លូវការ លេខកូដសុវត្ថិភាព SHA-256 បានផ្ទៀងផ្ទាត់ក្នុងកម្មវិធី ហើយទូរស័ព្ទរបស់អ្នកស្កេន APK។ ឯកសារដែលមិនត្រូវគ្នាត្រូវបានលុប មិនដែលដំឡើងឡើយ។</string>
+    <string name="verse_update_scan_caption">ការស្កេនសុវត្ថិភាពទូរស័ព្ទលើ APK របស់ Verse — បានជាប់ គ្មានហានិភ័យត្រូវបានរកឃើញ។</string>
+    <string name="verse_update_step_allow">អនុញ្ញាត រួចត្រឡប់មកវិញ ហើយចុច ដំឡើង ម្តងទៀត។</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">ទំហំផ្ទុកពេញ</string>
