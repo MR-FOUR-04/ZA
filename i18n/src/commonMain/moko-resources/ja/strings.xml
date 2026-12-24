@@ -1680,4 +1680,16 @@
     <string name="verse_work_items_load_failed_episodes">このソースからエピソードを読み込めませんでした。接続を確認して「再試行」をタップするか、別のソースでこのタイトルを探してください。</string>
     <string name="verse_work_items_empty_chapters">このソースはこのタイトルのチャプターを返しませんでした。「再試行」をタップするか、別のソースで探してください。</string>
     <string name="verse_work_items_empty_episodes">このソースはこのタイトルのエピソードを返しませんでした。「再試行」をタップするか、別のソースで探してください。</string>
+    <string name="verse_a11y_clear_search">検索をクリア</string>
+    <string name="verse_a11y_show_password">パスワードを表示</string>
+    <string name="verse_a11y_hide_password">パスワードを非表示</string>
+    <string name="verse_a11y_set_primary">プライマリに設定</string>
+    <string name="verse_a11y_remove_primary">プライマリを解除</string>
+    <string name="verse_crash_logs_failed">ログの取得に失敗しました</string>
+    <string name="verse_ext_failed_broken">読み込めませんでした — 削除するか再インストールしてください</string>
+    <string name="verse_ext_failed_unsigned">署名がないため読み込めません</string>
+    <string name="verse_ext_failed_unsupported_lib">このアプリのバージョンとは互換性がありません</string>
+    <string name="verse_local_importing">Importing file into your local library…</string>
+    <string name="verse_local_imported">Added to your local library</string>
+    <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
 </resources>
