@@ -104,7 +104,7 @@ object LocaleHelper {
      * Return the default languages enabled for the sources.
      */
     fun getDefaultEnabledLanguages(): Set<String> {
-        return setOf("en", "ar")
+        return setOf("all", "en", Locale.getDefault().language)
     }
 
     /**
