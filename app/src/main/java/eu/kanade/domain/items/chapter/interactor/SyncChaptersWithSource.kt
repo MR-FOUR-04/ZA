@@ -98,6 +98,7 @@ class SyncChaptersWithSource(
                 manga.title,
                 chapter.name,
                 chapter.chapterNumber,
+                chapter.url,
             )
             chapter = chapter.copy(chapterNumber = chapterNumber)
 

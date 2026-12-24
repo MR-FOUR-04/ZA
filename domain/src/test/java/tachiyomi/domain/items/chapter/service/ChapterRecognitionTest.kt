@@ -271,6 +271,40 @@ class ChapterRecognitionTest {
         assertChapter(mangaTitle, "The 4th Night", 4.0)
     }
 
+    @Test
+    fun `Arabic chapter marker and Arabic-Indic digits`() {
+        assertChapter("Solo Leveling", "Solo Leveling الفصل ١٣٧", 137.0)
+        assertChapter("Solo Leveling", "الفصل 137", 137.0)
+        assertChapter("Solo Leveling", "Solo Leveling 2021 - الفصل 137", 137.0)
+    }
+
+    @Test
+    fun `Suspicious zero repaired from chapter URL`() {
+        ChapterRecognition.parseChapterNumber(
+            "Solo Leveling",
+            "Chapter 0",
+            chapterNumber = 0.0,
+            chapterUrl = "/solo-leveling/chapter-137",
+        ) shouldBe 137.0
+        ChapterRecognition.parseChapterNumber(
+            "Solo Leveling",
+            "Chapter 0",
+            chapterNumber = 0.0,
+            chapterUrl = "/solo-leveling/الفصل-١٣٧",
+        ) shouldBe 137.0
+    }
+
+    @Test
+    fun `Genuine chapter zero stays zero`() {
+        assertChapter("Solo Leveling", "Chapter 0", 0.0)
+        ChapterRecognition.parseChapterNumber(
+            "Solo Leveling",
+            "Chapter 0",
+            chapterNumber = 0.0,
+            chapterUrl = "/solo-leveling/chapter-0",
+        ) shouldBe 0.0
+    }
+
     private fun assertChapter(mangaTitle: String, name: String, expected: Double) {
         ChapterRecognition.parseChapterNumber(mangaTitle, name) shouldBe expected
     }

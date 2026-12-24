@@ -5,11 +5,13 @@ import eu.kanade.tachiyomi.animesource.AnimeSource
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
 import eu.kanade.tachiyomi.animesource.model.AnimesPage
 import eu.kanade.tachiyomi.animesource.model.SAnime
+import eu.kanade.tachiyomi.network.HttpException
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import tachiyomi.core.common.util.lang.withIOContext
-import tachiyomi.domain.items.episode.model.NoEpisodesException
 import tachiyomi.domain.source.anime.repository.AnimeSourcePagingSourceType
 
 class AnimeSourceSearchPagingSource(
@@ -76,11 +78,12 @@ abstract class AnimeSourcePagingSource(
 
         while (true) {
             val animesPage = try {
-                withIOContext {
-                    requestNextPage(page.toInt())
-                        .takeIf { it.animes.isNotEmpty() }
-                        ?: throw NoEpisodesException()
-                }
+                // Bounded automatic retry for transient failures
+                // (network drops, 408/429/5xx) honoring a short
+                // Retry-After. An empty successful page is an
+                // empty state, not an error: the catalogue UI
+                // already owns that presentation.
+                requestPageWithRetry(page.toInt())
             } catch (e: CancellationException) {
                 // Only this load's own cancellation propagates:
                 // ensureActive rethrows when the load's job is
@@ -148,6 +151,49 @@ abstract class AnimeSourcePagingSource(
         }
     }
 
+
+    private suspend fun requestPageWithRetry(page: Int): AnimesPage {
+        var attempt = 0
+        while (true) {
+            try {
+                return withIOContext { requestNextPage(page) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                val waitMs = transientRetryWaitMs(e, attempt) ?: throw e
+                attempt++
+                delay(waitMs)
+            }
+        }
+    }
+
+    /**
+     * Wait before the next automatic retry, or null when the
+     * failure is not transient or the retry budget is spent.
+     * A long Retry-After is respected by not retrying inline:
+     * the error surfaces and the user retries when ready.
+     */
+    private fun transientRetryWaitMs(error: Exception, attempt: Int): Long? {
+        if (attempt >= MAX_TRANSIENT_RETRIES) return null
+        return when {
+            error is HttpException && error.code == 429 -> {
+                val retryAfterMs = error.retryAfterSeconds?.times(1000)
+                when {
+                    retryAfterMs == null -> RETRY_WAITS_MS[attempt]
+                    retryAfterMs <= MAX_INLINE_RETRY_AFTER_MS -> retryAfterMs
+                    else -> null
+                }
+            }
+
+            error is HttpException && error.code in TRANSIENT_HTTP_CODES ->
+                RETRY_WAITS_MS[attempt]
+
+            error is IOException -> RETRY_WAITS_MS[attempt]
+
+            else -> null
+        }
+    }
+
     override fun getRefreshKey(state: PagingState<Long, SAnime>): Long? {
         // Refresh always restarts at page 1. Pages are keyed
         // forward-only (prevKey is always null), so resuming
@@ -162,5 +208,12 @@ abstract class AnimeSourcePagingSource(
 
         /** Consecutive all-duplicate loads that end pagination. */
         const val MAX_CONSECUTIVE_ALL_DUPLICATE_LOADS = 3
+
+        /** Automatic retries for one transient page failure. */
+        const val MAX_TRANSIENT_RETRIES = 2
+
+        val RETRY_WAITS_MS = longArrayOf(600L, 1_400L)
+        val TRANSIENT_HTTP_CODES = setOf(408, 500, 502, 503, 504)
+        const val MAX_INLINE_RETRY_AFTER_MS = 3_000L
     }
 }

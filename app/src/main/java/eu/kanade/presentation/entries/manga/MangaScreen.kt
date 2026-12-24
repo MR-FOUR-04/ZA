@@ -1391,8 +1391,14 @@ private fun LazyListScope.sharedChapterItems(
             }
 
             is ChapterList.Item -> {
-                MangaChapterListItem(
-                    title = item.chapter.name.ifBlank {
+                // A generic source name whose number disagrees
+                // with the recognized number is broken source
+                // data ("Chapter 0" for chapter 137): show the
+                // localized real number instead of repeating
+                // the lie. Real chapter titles are untouched.
+                val genericNameNumber = genericChapterNameNumber(item.chapter.name)
+                val title = when {
+                    item.chapter.name.isBlank() -> {
                         // Never render "Chapter -1" for unrecognized numbers.
                         if (item.chapter.isRecognizedNumber) {
                             stringResource(
@@ -1402,7 +1408,19 @@ private fun LazyListScope.sharedChapterItems(
                         } else {
                             stringResource(MR.strings.verse_work_chapter_fallback)
                         }
-                    },
+                    }
+
+                    genericNameNumber != null &&
+                        item.chapter.isRecognizedNumber &&
+                        genericNameNumber != item.chapter.chapterNumber -> stringResource(
+                        MR.strings.display_mode_chapter,
+                        formatChapterNumber(item.chapter.chapterNumber),
+                    )
+
+                    else -> item.chapter.name
+                }
+                MangaChapterListItem(
+                    title = title,
                     date = relativeDateTimeText(item.chapter.dateUpload),
                     readProgress = item.chapter.lastPageRead
                         .takeIf { !item.chapter.read && it > 0L }
@@ -1451,6 +1469,29 @@ private fun LazyListScope.sharedChapterItems(
             }
         }
     }
+}
+
+private val GENERIC_CHAPTER_NAME = Regex(
+    """^(?:chapter|chap\.?|ch\.?|episode|ep\.?|الفصل|فصل|الحلقة|حلقة)\s*[-_:/\#]?\s*([0-9٠-٩۰-۹]+(?:\.[0-9]+)?)$""",
+    RegexOption.IGNORE_CASE,
+)
+
+/** Number from a bare generic name ("Chapter 0", "الفصل ١٣٧"), else null. */
+private fun genericChapterNameNumber(name: String): Double? {
+    val raw = GENERIC_CHAPTER_NAME.matchEntire(name.trim())?.groupValues?.get(1)
+        ?: return null
+    val normalized = buildString(raw.length) {
+        for (char in raw) {
+            append(
+                when (char) {
+                    in '٠'..'٩' -> '0' + (char - '٠')
+                    in '۰'..'۹' -> '0' + (char - '۰')
+                    else -> char
+                },
+            )
+        }
+    }
+    return normalized.toDoubleOrNull()
 }
 
 private fun onChapterItemClick(

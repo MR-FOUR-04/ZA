@@ -1849,10 +1849,16 @@ class WorkMetadataService(
     /**
      * Trending anime + manga from AniList for the Home screen. Metadata
      * only: Verse hosts nothing, so opening a trending work searches the
-     * user's own sources. Cached for six hours; returns the stale cache
-     * (or empty) when AniList is unreachable so Home hides the row.
+     * user's own sources. Cached for six hours in memory and on
+     * disk; when AniList is unreachable, rate-limited, or in
+     * cooldown, the last successful list is served stale at any
+     * age instead of an empty error section. Only a device that
+     * has never fetched trending successfully gets an empty list.
      */
     suspend fun getTrending(forceRefresh: Boolean = false): List<TrendingWork> {
+        if (trendingCache == null) {
+            trendingCache = withIOContext { readTrendingCacheFile() }
+        }
         if (!forceRefresh) {
             trendingCache?.let { (fetchedAt, works) ->
                 if (System.currentTimeMillis() - fetchedAt < TRENDING_TTL_MS) return works
@@ -1868,12 +1874,32 @@ class WorkMetadataService(
         }
         if (!works.isNullOrEmpty()) {
             trendingCache = System.currentTimeMillis() to works
+            withIOContext { writeTrendingCacheFile(works) }
             return works
         }
         return trendingCache?.second ?: emptyList()
     }
 
     private var trendingCache: Pair<Long, List<TrendingWork>>? = null
+
+    private fun readTrendingCacheFile(): Pair<Long, List<TrendingWork>>? {
+        val file = cacheFile(TRENDING_CACHE_KEY)
+        if (!file.exists()) return null
+        val works = runCatching {
+            json.decodeFromString<List<TrendingWorkDto>>(file.readText())
+                .map { it.toTrendingWork() }
+        }.getOrNull()?.takeIf { it.isNotEmpty() } ?: return null
+        return file.lastModified() to works
+    }
+
+    private fun writeTrendingCacheFile(works: List<TrendingWork>) {
+        runCatching {
+            cacheDir.mkdirs()
+            cacheFile(TRENDING_CACHE_KEY).writeText(
+                json.encodeToString(works.map { TrendingWorkDto.from(it) }),
+            )
+        }
+    }
 
     private suspend fun fetchTrending(): List<TrendingWork> {
         val response = aniListTrendingQuery() ?: return emptyList()
@@ -2431,6 +2457,7 @@ class WorkMetadataService(
         """
 
         private const val TRENDING_TTL_MS = 6L * 60 * 60 * 1000
+        private const val TRENDING_CACHE_KEY = "anilist-trending-v1"
 
         private const val TRENDING_FIELDS = """
             id
@@ -2954,6 +2981,51 @@ private data class AniListCandidateResponse(
 private data class AniListCandidateData(
     @SerialName("Page") val page: AniListPage? = null,
 )
+
+@Serializable
+private data class TrendingWorkDto(
+    val anilistId: Long,
+    val title: String,
+    val titleVariants: List<String> = emptyList(),
+    val type: String,
+    val format: String? = null,
+    val year: Int? = null,
+    val coverUrl: String? = null,
+    val bannerUrl: String? = null,
+    val averageScore: Int? = null,
+    val genres: List<String> = emptyList(),
+    val isAdult: Boolean = true,
+) {
+    fun toTrendingWork(): TrendingWork = TrendingWork(
+        anilistId = anilistId,
+        title = title,
+        titleVariants = titleVariants,
+        type = runCatching { WorkType.valueOf(type) }.getOrDefault(WorkType.OTHER),
+        format = format,
+        year = year,
+        coverUrl = coverUrl,
+        bannerUrl = bannerUrl,
+        averageScore = averageScore,
+        genres = genres,
+        isAdult = isAdult,
+    )
+
+    companion object {
+        fun from(work: TrendingWork): TrendingWorkDto = TrendingWorkDto(
+            anilistId = work.anilistId,
+            title = work.title,
+            titleVariants = work.titleVariants,
+            type = work.type.name,
+            format = work.format,
+            year = work.year,
+            coverUrl = work.coverUrl,
+            bannerUrl = work.bannerUrl,
+            averageScore = work.averageScore,
+            genres = work.genres,
+            isAdult = work.isAdult,
+        )
+    }
+}
 
 @Serializable
 private data class AniListTrendingResponse(

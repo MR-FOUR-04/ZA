@@ -1,13 +1,16 @@
 package eu.kanade.presentation.entries.manga.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -41,7 +44,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.entries.components.DotSeparatorText
-import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import me.saket.swipe.SwipeableActionsBox
@@ -105,7 +107,11 @@ fun MangaChapterListItem(
     )
 
     SwipeableActionsBox(
-        modifier = Modifier.clipToBounds(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .clipToBounds(),
         startActions = listOfNotNull(start),
         endActions = listOfNotNull(end),
         swipeThreshold = swipeActionThreshold,
@@ -113,35 +119,46 @@ fun MangaChapterListItem(
     ) {
         Row(
             modifier = modifier
-                .selectedBackground(selected)
+                .fillMaxWidth()
+                .heightIn(min = 76.dp)
+                .background(
+                    when {
+                        selected -> MaterialTheme.colorScheme.surfaceContainerHighest
+                        isNextUnread -> MaterialTheme.colorScheme.surfaceContainerHigh
+                        else -> MaterialTheme.colorScheme.surfaceContainerLow
+                    },
+                )
                 .then(
                     if (isNextUnread && !selected) {
-                        Modifier.background(
-                            MaterialTheme.colorScheme.surfaceContainerHigh,
+                        Modifier.border(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
+                            shape = RoundedCornerShape(16.dp),
                         )
                     } else {
                         Modifier
                     },
                 )
+                .selectedBackground(selected)
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = onLongClick,
                 )
-                .padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 12.dp),
+                .padding(start = 12.dp, top = 10.dp, end = 4.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // The badge slot is always reserved so titles never shift; it
-            // grows past 46dp for long numbers like 1000.5.
+            // grows past 52dp for long numbers like 1000.5.
             Box(
                 modifier = Modifier
-                    .widthIn(min = 46.dp)
-                    .height(46.dp)
-                    .clip(RoundedCornerShape(VerseRadius.cover))
+                    .widthIn(min = 52.dp)
+                    .height(52.dp)
+                    .clip(RoundedCornerShape(14.dp))
                     .background(
                         if (isNextUnread) {
                             MaterialTheme.colorScheme.primary
                         } else {
-                            MaterialTheme.colorScheme.surfaceContainerHigh
+                            MaterialTheme.colorScheme.surfaceContainerHighest
                         },
                     ),
                 contentAlignment = Alignment.Center,
@@ -150,9 +167,9 @@ fun MangaChapterListItem(
                 Text(
                     text = badgeLabel,
                     style = if (badgeLabel.length >= 4) {
-                        MaterialTheme.typography.labelMedium
-                    } else {
                         MaterialTheme.typography.labelLarge
+                    } else {
+                        MaterialTheme.typography.titleMedium
                     },
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -160,12 +177,12 @@ fun MangaChapterListItem(
                     color = if (isNextUnread) {
                         MaterialTheme.colorScheme.onPrimary
                     } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
+                        MaterialTheme.colorScheme.onSurface
                     },
                     modifier = Modifier.padding(horizontal = 6.dp),
                 )
             }
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(14.dp))
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -192,8 +209,8 @@ fun MangaChapterListItem(
                     }
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = if (read) FontWeight.Normal else FontWeight.Medium,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = if (read) FontWeight.Normal else FontWeight.SemiBold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         color = if (read) {

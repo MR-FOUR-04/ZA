@@ -30,14 +30,58 @@ object ChapterRecognition {
      */
     private val unwantedWhiteSpace = Regex("""\s(?=extra|special|omake)""")
 
-    fun parseChapterNumber(mangaTitle: String, chapterName: String, chapterNumber: Double? = null): Double {
-        // If chapter number is known return.
-        if (chapterNumber != null && (chapterNumber == -2.0 || chapterNumber > -1.0)) {
+    /**
+     * Explicit chapter markers in the languages sources actually
+     * use. This must win over the first-number fallback: a name
+     * like "Solo Leveling 2021 - الفصل 137" is chapter 137, not
+     * chapter 2021.
+     */
+    private val explicitChapter = Regex(
+        """(?:chapter|chap|ch|episode|ep|الفصل|فصل|الحلقة|حلقة)\s*[.\-_:/#]*\s*$NUMBER_PATTERN""",
+    )
+
+    /**
+     * Chapter number embedded in a source URL slug, e.g.
+     * "/solo-leveling/chapter-137", "/read/ch-137.5" or
+     * "/الفصل-137". Used only to repair a missing or suspicious
+     * zero number from the name/extension.
+     */
+    private val urlChapter = Regex(
+        """(?:chapter|chap|ch|episode|ep|الفصل|فصل|الحلقة|حلقة)[\-_/+.]*$NUMBER_PATTERN""",
+    )
+
+    private fun normalizeDigits(value: String): String = buildString(value.length) {
+        for (char in value) {
+            append(
+                when (char) {
+                    in '٠'..'٩' -> '0' + (char - '٠')
+                    in '۰'..'۹' -> '0' + (char - '۰')
+                    '٫' -> '.'
+                    else -> char
+                },
+            )
+        }
+    }
+
+    fun parseChapterNumber(
+        mangaTitle: String,
+        chapterName: String,
+        chapterNumber: Double? = null,
+        chapterUrl: String? = null,
+    ): Double {
+        // A positive source-provided number is authoritative. Zero
+        // is not: broken extensions stamp 0 on ordinary chapters
+        // (the Azora "Chapter 0" that is really chapter 137), so a
+        // zero must be repaired from the name or URL when either
+        // carries the real number. A genuine prologue named
+        // "Chapter 0" with no other number still stays 0.
+        if (chapterNumber != null && (chapterNumber == -2.0 || chapterNumber > 0.0)) {
             return chapterNumber
         }
 
-        // Get chapter title with lower case
-        val cleanChapterName = chapterName.lowercase()
+        // Get chapter title with lower case, folding Arabic-Indic
+        // and Eastern Arabic digits (١٣٧ / ۱۳۷) to ASCII first.
+        val cleanChapterName = normalizeDigits(chapterName).lowercase()
             // Remove manga title from chapter title.
             .replace(mangaTitle.lowercase(), "").trim()
             // Remove comma's or hyphens.
@@ -46,11 +90,20 @@ object ChapterRecognition {
             // Remove unwanted white spaces.
             .replace(unwantedWhiteSpace, "")
 
+        // An explicit marker ("Chapter 137", "الفصل ١٣٧") beats
+        // every other number in the name.
+        explicitChapter.find(cleanChapterName)?.let { match ->
+            val explicit = getChapterNumberFromMatch(match)
+            if (explicit > 0.0 || chapterNumber == null) return explicit
+        }
+
         val numberMatch = number.findAll(cleanChapterName)
 
         when {
             numberMatch.none() -> {
-                return chapterNumber ?: -1.0
+                return parseChapterNumberFromUrl(chapterUrl)
+                    ?: chapterNumber
+                    ?: -1.0
             }
 
             numberMatch.count() > 1 -> {
@@ -65,8 +118,21 @@ object ChapterRecognition {
             }
         }
 
-        // return the first number encountered
-        return getChapterNumberFromMatch(numberMatch.first())
+        // Return the first number encountered. A lone zero is
+        // suspicious when the URL carries a real chapter number,
+        // so repair it instead of persisting a false chapter 0.
+        val parsed = getChapterNumberFromMatch(numberMatch.first())
+        if (parsed == 0.0) {
+            parseChapterNumberFromUrl(chapterUrl)?.takeIf { it > 0.0 }?.let { return it }
+        }
+        return parsed
+    }
+
+    private fun parseChapterNumberFromUrl(chapterUrl: String?): Double? {
+        if (chapterUrl.isNullOrBlank()) return null
+        val cleanUrl = normalizeDigits(chapterUrl).lowercase()
+        val match = urlChapter.find(cleanUrl) ?: return null
+        return getChapterNumberFromMatch(match)
     }
 
     /**

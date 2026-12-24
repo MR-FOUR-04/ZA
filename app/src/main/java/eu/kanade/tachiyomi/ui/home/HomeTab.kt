@@ -114,6 +114,8 @@ import eu.kanade.tachiyomi.ui.browse.BrowseTab
 import eu.kanade.tachiyomi.ui.browse.anime.source.browse.BrowseAnimeSourceScreen
 import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
 import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
+import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
+import eu.kanade.tachiyomi.ui.browse.verse.VerseWorkClassifier
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import eu.kanade.tachiyomi.ui.library.unified.UnifiedLibraryTab
@@ -543,9 +545,12 @@ data object HomeTab : Tab {
                                         HomeHeroCarousel(
                                             featured = state.featured,
                                             continueEntry = state.continueEntries.firstOrNull(),
+                                            popularRows = state.popularRows,
                                             onOpenWork = openWork,
                                             onContinue = continueEntry,
                                             onOpenEntry = openEntry,
+                                            onOpenManga = { id -> navigator.push(MangaScreen(id)) },
+                                            onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
                                         )
                                     }
                                 }
@@ -677,11 +682,30 @@ data object HomeTab : Tab {
                                     // source ids share the hash scheme
                                     // and can collide across sides.
                                     item(key = "popular-${row.isAnime}-${row.sourceId}") {
+                                        val dominantType = if (row.isAnime) {
+                                            WorkType.ANIME
+                                        } else {
+                                            VerseWorkClassifier.dominantContentType(
+                                                row.mangaEntries.map {
+                                                    VerseWorkClassifier.classifyManga(
+                                                        it.genre,
+                                                        row.sourceLang,
+                                                    )
+                                                },
+                                            )
+                                        }
                                         SectionHeader(
                                             title = stringResource(
                                                 MR.strings.home_popular_on_source,
                                                 row.sourceName,
                                             ),
+                                            subtitle = dominantType?.let { type ->
+                                                listOf(
+                                                    workTypeLabel(type),
+                                                    row.sourceLang.uppercase()
+                                                        .takeIf { it.isNotBlank() },
+                                                ).filterNotNull().joinToString(" · ")
+                                            },
                                             onAction = {
                                                 if (row.isAnime) {
                                                     navigator.push(
@@ -853,16 +877,27 @@ private fun searchHintStyle(hint: String, availableWidth: Dp): TextStyle {
 private fun HomeHeroCarousel(
     featured: List<TrendingWork>,
     continueEntry: UnifiedLibraryLogic.Entry?,
+    popularRows: List<HomeScreenModel.PopularRow>,
     onOpenWork: (TrendingWork) -> Unit,
     onContinue: (UnifiedLibraryLogic.Entry) -> Unit,
     onOpenEntry: (UnifiedLibraryLogic.Entry) -> Unit,
+    onOpenManga: (Long) -> Unit,
+    onOpenAnime: (Long) -> Unit,
 ) {
     if (featured.isEmpty()) {
-        if (continueEntry != null) {
-            ContinueHero(
+        when {
+            continueEntry != null -> ContinueHero(
                 entry = continueEntry,
                 onContinue = { onContinue(continueEntry) },
                 onDetails = { onOpenEntry(continueEntry) },
+            )
+            // Cinematic fallback: AniList being down must not
+            // flatten Home into bare rows. The top work from the
+            // user's own sources takes the hero slot instead.
+            else -> PopularHero(
+                rows = popularRows,
+                onOpenManga = onOpenManga,
+                onOpenAnime = onOpenAnime,
             )
         }
         return
@@ -1331,6 +1366,59 @@ private fun ContinueHero(
             secondaryLabel = stringResource(MR.strings.home_hero_details),
             onSecondary = onDetails,
         )
+    }
+}
+
+/**
+ * Hero built from the first popular source work when neither
+ * AniList featured nor a continue entry exists. Same scaffold,
+ * same localized strings; the type chip only shows a
+ * content-derived type, never a language guess.
+ */
+@Composable
+private fun PopularHero(
+    rows: List<HomeScreenModel.PopularRow>,
+    onOpenManga: (Long) -> Unit,
+    onOpenAnime: (Long) -> Unit,
+) {
+    val row = rows.firstOrNull {
+        if (it.isAnime) it.animeEntries.isNotEmpty() else it.mangaEntries.isNotEmpty()
+    } ?: return
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = VerseSpacing.screen)
+            .padding(top = VerseSpacing.md),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (row.isAnime) {
+            val anime = row.animeEntries.first()
+            HeroScaffold(
+                coverData = anime.asAnimeCover(),
+                title = anime.title,
+                type = WorkType.ANIME,
+                metaText = stringResource(MR.strings.home_popular_on_source, row.sourceName),
+                showStar = false,
+                progress = 0f,
+                primaryLabel = stringResource(MR.strings.verse_home_hero_view),
+                primaryIcon = Icons.Filled.Info,
+                onPrimary = { onOpenAnime(anime.id) },
+            )
+        } else {
+            val manga = row.mangaEntries.first()
+            val classified = VerseWorkClassifier.classifyManga(manga.genre, row.sourceLang)
+            HeroScaffold(
+                coverData = manga.asMangaCover(),
+                title = manga.title,
+                type = classified.type.takeIf { classified.contentDerived },
+                metaText = stringResource(MR.strings.home_popular_on_source, row.sourceName),
+                showStar = false,
+                progress = 0f,
+                primaryLabel = stringResource(MR.strings.verse_home_hero_view),
+                primaryIcon = Icons.Filled.Info,
+                onPrimary = { onOpenManga(manga.id) },
+            )
+        }
     }
 }
 
@@ -2014,6 +2102,14 @@ private fun WorkRow(
     }
 }
 
+/** Known genres label through shared strings in every app language. */
+@Composable
+private fun localizedGenreLabel(rawGenre: String?): String? {
+    if (rawGenre.isNullOrBlank()) return null
+    val labelRes = VerseGenres.labelResForRaw(rawGenre)
+    return if (labelRes != null) stringResource(labelRes) else rawGenre
+}
+
 @Composable
 private fun PopularRow(
     row: HomeScreenModel.PopularRow,
@@ -2034,16 +2130,35 @@ private fun PopularRow(
                 CoverCard(
                     coverData = anime.asAnimeCover(),
                     title = anime.title,
-                    badge = workTypeLabel(row.type),
+                    badge = workTypeLabel(WorkType.ANIME),
+                    subtitle = localizedGenreLabel(
+                        VerseGenres.subtitleGenre(anime.genre),
+                    ),
                     onClick = { onOpenAnime(anime.id) },
                 )
             }
         } else {
             items(distinctManga, key = { "m-${it.id}" }) { manga ->
+                // Classify the work itself, never the row: an
+                // Arabic source serving manhwa must not stamp
+                // "Manga" on every cover. Only a content-derived
+                // type badges the card; otherwise the localized
+                // genre carries the subtitle.
+                val classified = VerseWorkClassifier.classifyManga(
+                    manga.genre,
+                    row.sourceLang,
+                )
                 CoverCard(
                     coverData = manga.asMangaCover(),
                     title = manga.title,
-                    badge = workTypeLabel(row.type),
+                    badge = if (classified.contentDerived) {
+                        workTypeLabel(classified.type)
+                    } else {
+                        null
+                    },
+                    subtitle = localizedGenreLabel(
+                        VerseGenres.subtitleGenre(manga.genre),
+                    ),
                     onClick = { onOpenManga(manga.id) },
                 )
             }

@@ -2101,6 +2101,7 @@ class HomeScreenModel(
                             sourceName = source.name,
                             isAnime = false,
                             type = WorkType.fromSourceLanguage(source.lang),
+                            sourceLang = source.lang,
                             mangaEntries = entries,
                             animeEntries = emptyList(),
                         )
@@ -2141,6 +2142,7 @@ class HomeScreenModel(
                             sourceName = source.name,
                             isAnime = true,
                             type = WorkType.ANIME,
+                            sourceLang = source.lang,
                             mangaEntries = emptyList(),
                             animeEntries = entries,
                         )
@@ -2473,6 +2475,7 @@ class HomeScreenModel(
         val sourceName: String,
         val isAnime: Boolean,
         val type: WorkType,
+        val sourceLang: String = "",
         val mangaEntries: List<Manga>,
         val animeEntries: List<Anime>,
         /**

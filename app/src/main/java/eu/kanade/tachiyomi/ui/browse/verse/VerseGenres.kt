@@ -1135,6 +1135,7 @@ object VerseGenres {
     /** Option names that mark a filter as a format filter, not a genre filter. */
     private val formatOptionNames: Set<String> = setOf(
         "manga", "manhwa", "manhua", "novel", "light novel", "web novel", "anime",
+        "مانغا", "مانجا", "مانهوا", "مانها", "مانهوا صينية", "رواية", "ويبتون",
         "movie", "tv", "ova", "ona", "special", "series", "comic", "webtoon",
         "doujinshi", "one shot", "oneshot", "4 koma", "yonkoma",
     ).map { normalize(it) }.toSet()
@@ -1393,14 +1394,28 @@ object VerseWorkClassifier {
     fun classifyManga(genres: List<String>?, sourceLanguage: String): ClassifiedType {
         val tags = genres.orEmpty().map { VerseGenres.normalize(it) }
         val contentType = when {
-            tags.any { it.contains("manhwa") || it.contains("webtoon") || it == "korean" } ->
-                WorkType.MANHWA
+            // Arabic manhua ("مانهوا صينية", normalized to
+            // "مانهوا صينيه") contains the manhwa word, so it
+            // must be decided before the manhwa branch.
+            tags.any {
+                it.contains("manhua") || it == "chinese" ||
+                    it.contains("مانهوا صين") || it.contains("مانها صين") ||
+                    it == "صيني" || it == "صينيه"
+            } -> WorkType.MANHUA
 
-            tags.any { it.contains("manhua") || it == "chinese" } -> WorkType.MANHUA
+            tags.any {
+                it.contains("manhwa") || it.contains("webtoon") || it == "korean" ||
+                    it.contains("مانهوا") || it.contains("مانها") ||
+                    it.contains("ويبتون") || it == "كوري" || it == "كوريه"
+            } -> WorkType.MANHWA
 
-            tags.any { it.contains("novel") } -> WorkType.NOVEL
+            tags.any { it.contains("novel") || it.contains("روايه") } -> WorkType.NOVEL
 
-            tags.any { it.contains("manga") || it == "japanese" } -> WorkType.MANGA
+            tags.any {
+                it.contains("manga") || it == "japanese" ||
+                    it.contains("مانغا") || it.contains("مانجا") ||
+                    it == "ياباني" || it == "يابانيه"
+            } -> WorkType.MANGA
 
             else -> null
         }
