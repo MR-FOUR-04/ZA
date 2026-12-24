@@ -954,6 +954,8 @@
     <string name="verse_sources_all_installed">Kaikki lähteet on asennettu.</string>
     <string name="verse_store_install_failed">Asennus epäonnistui. Napauta yrittääksesi uudelleen.</string>
     <string name="verse_sources_title">Lähteet</string>
+    <string name="verse_sources_uninstall_title">Poistetaanko %1$s?</string>
+    <string name="verse_sources_uninstall_message">Tämä poistaa sen laajennuksen laitteeltasi, mukaan lukien muut sen tarjoamat lähteet. Voit asentaa sen myöhemmin uudelleen tästä luettelosta.</string>
     <string name="verse_sources_preparing">Valmistellaan…</string>
     <string name="verse_sources_choose_extensions">Valitse laajennukset</string>
     <string name="verse_sources_installed_count">%1$d/%2$d asennettu</string>
@@ -1499,4 +1501,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Katsotuimmat</string>
+    <string name="verse_home_tab_most_popular">Suosituimmat</string>
+    <string name="verse_home_tab_top_rated">Parhaiten arvioidut</string>
+    <string name="verse_home_tab_picks">Asgard Verse -valinnat</string>
+    <string name="verse_home_picks_empty">Ei vielä valintoja. Tarkista pian uudelleen.</string>
 </resources>

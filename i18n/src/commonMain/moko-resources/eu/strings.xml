@@ -884,6 +884,8 @@
     <string name="verse_sources_all_installed">Iturri guztiak instalatuta daude.</string>
     <string name="verse_store_install_failed">Ezin izan da instalatu. Sakatu berriro saiatzeko.</string>
     <string name="verse_sources_title">Iturriak</string>
+    <string name="verse_sources_uninstall_title">%1$s desinstalatu?</string>
+    <string name="verse_sources_uninstall_message">Honek bere luzapena kentzen du zure gailutik, eskaintzen dituen beste iturri guztiak barne. Geroago berriro instalatu dezakezu zerrenda honetatik.</string>
     <string name="verse_sources_preparing">Prestatzen…</string>
     <string name="verse_sources_choose_extensions">Hautatu luzapenak</string>
     <string name="verse_sources_installed_count">%2$d-tik %1$d instalatuta</string>
@@ -1430,4 +1432,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Gehien ikusiak</string>
+    <string name="verse_home_tab_most_popular">Ezagunenak</string>
+    <string name="verse_home_tab_top_rated">Balorazio onenak</string>
+    <string name="verse_home_tab_picks">Asgard Verse-ren hautaketa</string>
+    <string name="verse_home_picks_empty">Oraindik hautaketarik ez. Itzuli laster.</string>
 </resources>

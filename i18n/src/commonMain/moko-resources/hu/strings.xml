@@ -1092,6 +1092,8 @@
     <string name="verse_sources_all_installed">Minden forrás telepítve van.</string>
     <string name="verse_store_install_failed">A telepítés nem sikerült. Koppintson az újrapróbáláshoz.</string>
     <string name="verse_sources_title">Források</string>
+    <string name="verse_sources_uninstall_title">%1$s eltávolítása?</string>
+    <string name="verse_sources_uninstall_message">Ez eltávolítja a bővítményét az eszközéről, beleértve az általa biztosított összes többi forrást is. Később újra telepítheti erről a listáról.</string>
     <string name="verse_sources_preparing">Előkészítés…</string>
     <string name="verse_sources_choose_extensions">Bővítmények kiválasztása</string>
     <string name="verse_sources_installed_count">%1$d/%2$d telepítve</string>
@@ -1637,4 +1639,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Legnézettebb</string>
+    <string name="verse_home_tab_most_popular">Legnépszerűbb</string>
+    <string name="verse_home_tab_top_rated">Legjobbra értékelt</string>
+    <string name="verse_home_tab_picks">Asgard Verse ajánlások</string>
+    <string name="verse_home_picks_empty">Még nincsenek ajánlások. Nézz vissza hamarosan.</string>
 </resources>

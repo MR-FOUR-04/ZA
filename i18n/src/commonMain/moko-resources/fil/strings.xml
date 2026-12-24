@@ -1131,6 +1131,8 @@
     <string name="verse_sources_all_installed">Na-install na ang lahat ng source.</string>
     <string name="verse_store_install_failed">Hindi ma-install. I-tap para subukang muli.</string>
     <string name="verse_sources_title">Mga source</string>
+    <string name="verse_sources_uninstall_title">I-uninstall ang %1$s?</string>
+    <string name="verse_sources_uninstall_message">Aalisin nito ang extension nito sa iyong device, kasama ang iba pang sources na ibinibigay nito. Maaari mo itong i-install muli mamaya mula sa listahang ito.</string>
     <string name="verse_sources_preparing">Naghahanda…</string>
     <string name="verse_sources_choose_extensions">Pumili ng mga extension</string>
     <string name="verse_sources_installed_count">%1$d sa %2$d ang na-install</string>
@@ -1676,4 +1678,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Pinakapinanood</string>
+    <string name="verse_home_tab_most_popular">Pinakasikat</string>
+    <string name="verse_home_tab_top_rated">Pinakamataas ang rating</string>
+    <string name="verse_home_tab_picks">Mga pili ng Asgard Verse</string>
+    <string name="verse_home_picks_empty">Wala pang pili. Bumalik mamaya.</string>
 </resources>

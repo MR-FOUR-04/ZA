@@ -1003,6 +1003,8 @@
     <string name="verse_sources_all_installed">כל המקורות הותקנו.</string>
     <string name="verse_store_install_failed">לא ניתן להתקין. הקש כדי לנסות שוב.</string>
     <string name="verse_sources_title">מקורות</string>
+    <string name="verse_sources_uninstall_title">להסיר את %1$s?</string>
+    <string name="verse_sources_uninstall_message">פעולה זו מסירה את התוסף שלו מהמכשיר, כולל מקורות אחרים שהוא מספק. אפשר להתקין אותו שוב מאוחר יותר מהרשימה הזו.</string>
     <string name="verse_sources_preparing">מכין…</string>
     <string name="verse_sources_choose_extensions">בחרו תוספים</string>
     <string name="verse_sources_installed_count">%1$d מתוך %2$d הותקנו</string>
@@ -1552,4 +1554,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">הנצפים ביותר</string>
+    <string name="verse_home_tab_most_popular">הפופולריים ביותר</string>
+    <string name="verse_home_tab_top_rated">המדורגים ביותר</string>
+    <string name="verse_home_tab_picks">הבחירות של Asgard Verse</string>
+    <string name="verse_home_picks_empty">אין עדיין בחירות. חזרו בקרוב.</string>
 </resources>

@@ -999,6 +999,8 @@
     <string name="verse_sources_all_installed">Ĉiuj fontoj estas instalitaj.</string>
     <string name="verse_store_install_failed">Ne povis instali. Frapetu por reprovi.</string>
     <string name="verse_sources_title">Fontoj</string>
+    <string name="verse_sources_uninstall_title">Malinstali %1$s?</string>
+    <string name="verse_sources_uninstall_message">Ĉi tio forigas ĝian kromprogramon de via aparato, inkluzive de aliaj fontoj, kiujn ĝi provizas. Vi povas reinstali ĝin poste el ĉi tiu listo.</string>
     <string name="verse_sources_preparing">Preparado…</string>
     <string name="verse_sources_choose_extensions">Elektu etendaĵojn</string>
     <string name="verse_sources_installed_count">%1$d el %2$d instalitaj</string>
@@ -1545,4 +1547,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Plej rigardataj</string>
+    <string name="verse_home_tab_most_popular">Plej popularaj</string>
+    <string name="verse_home_tab_top_rated">Plej alte taksitaj</string>
+    <string name="verse_home_tab_picks">Elektoj de Asgard Verse</string>
+    <string name="verse_home_picks_empty">Ankoraŭ neniuj elektoj. Revenu baldaŭ.</string>
 </resources>

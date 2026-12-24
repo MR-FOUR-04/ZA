@@ -1129,6 +1129,8 @@
     <string name="verse_sources_all_installed">Todas las fuentes están instaladas.</string>
     <string name="verse_store_install_failed">No se pudo instalar. Toca para intentarlo de nuevo.</string>
     <string name="verse_sources_title">Fuentes</string>
+    <string name="verse_sources_uninstall_title">¿Desinstalar %1$s?</string>
+    <string name="verse_sources_uninstall_message">Esto elimina su extensión de tu dispositivo, incluidas las demás fuentes que proporciona. Puedes volver a instalarla más tarde desde esta lista.</string>
     <string name="verse_sources_preparing">Preparando…</string>
     <string name="verse_sources_choose_extensions">Elegir extensiones</string>
     <string name="verse_sources_installed_count">%1$d de %2$d instaladas</string>
@@ -1675,4 +1677,9 @@
     <string name="verse_search_more_sources_title">Más fuentes para instalar</string>
     <string name="verse_search_more_sources_subtitle">¿No lo encontraste? Instala fuentes populares con un toque.</string>
     <string name="verse_work_similar">Obras similares</string>
+    <string name="verse_home_tab_most_viewed">Más vistos</string>
+    <string name="verse_home_tab_most_popular">Más populares</string>
+    <string name="verse_home_tab_top_rated">Mejor valorados</string>
+    <string name="verse_home_tab_picks">Selección de Asgard Verse</string>
+    <string name="verse_home_picks_empty">Aún no hay selección. Vuelve pronto.</string>
 </resources>

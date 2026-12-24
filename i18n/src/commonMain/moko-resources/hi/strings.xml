@@ -965,6 +965,8 @@
     <string name="verse_sources_all_installed">सभी स्रोत इंस्टॉल हैं।</string>
     <string name="verse_store_install_failed">इंस्टॉल नहीं हो सका। फिर से कोशिश करने के लिए टैप करें।</string>
     <string name="verse_sources_title">स्रोत</string>
+    <string name="verse_sources_uninstall_title">%1$s अनइंस्टॉल करें?</string>
+    <string name="verse_sources_uninstall_message">यह आपके डिवाइस से इसका एक्सटेंशन हटा देगा, जिसमें इसके द्वारा दिए गए अन्य स्रोत भी शामिल हैं। आप इसे बाद में इस सूची से फिर से इंस्टॉल कर सकते हैं।</string>
     <string name="verse_sources_preparing">तैयार हो रहा है…</string>
     <string name="verse_sources_choose_extensions">एक्सटेंशन चुनें</string>
     <string name="verse_sources_installed_count">%2$d में से %1$d इंस्टॉल हुए</string>
@@ -1512,4 +1514,9 @@
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
     <string name="verse_work_similar">मिलते-जुलते कार्य</string>
+    <string name="verse_home_tab_most_viewed">सबसे अधिक देखे गए</string>
+    <string name="verse_home_tab_most_popular">सबसे लोकप्रिय</string>
+    <string name="verse_home_tab_top_rated">शीर्ष रेटिंग</string>
+    <string name="verse_home_tab_picks">Asgard Verse की पसंद</string>
+    <string name="verse_home_picks_empty">अभी कोई पसंद नहीं है। जल्द ही फिर देखें।</string>
 </resources>
