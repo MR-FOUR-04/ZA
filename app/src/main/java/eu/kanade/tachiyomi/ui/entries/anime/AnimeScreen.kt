@@ -1,10 +1,12 @@
 package eu.kanade.tachiyomi.ui.entries.anime
 
 import android.content.Context
+import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -13,14 +15,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.core.util.ifAnimeSourcesLoaded
 import eu.kanade.domain.entries.anime.model.hasCustomBackground
 import eu.kanade.domain.entries.anime.model.hasCustomCover
+import eu.kanade.domain.entries.anime.model.toSAnime
 import eu.kanade.presentation.category.components.ChangeCategoryDialog
 import eu.kanade.presentation.components.NavigatorAdaptiveSheet
 import eu.kanade.presentation.entries.EditCoverAction
@@ -33,12 +38,15 @@ import eu.kanade.presentation.entries.anime.components.AnimeImagesDialog
 import eu.kanade.presentation.entries.components.DeleteItemsDialog
 import eu.kanade.presentation.entries.components.SetIntervalDialog
 import eu.kanade.presentation.more.settings.screen.player.PlayerSettingsGesturesScreen.SkipIntroLengthDialog
+import eu.kanade.presentation.util.AssistContentScreen
 import eu.kanade.presentation.util.Screen
 import eu.kanade.presentation.util.formatEpisodeNumber
 import eu.kanade.presentation.util.isTabletUi
 import eu.kanade.presentation.work.ManualMatchDialog
 import eu.kanade.presentation.work.WorkLoadingScreen
+import eu.kanade.tachiyomi.animesource.AnimeSource
 import eu.kanade.tachiyomi.animesource.model.FetchType
+import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
 import eu.kanade.tachiyomi.data.torrent.service.TorrentServerService
 import eu.kanade.tachiyomi.source.anime.isLocalOrStub
 import eu.kanade.tachiyomi.source.anime.isSourceForTorrents
@@ -52,12 +60,22 @@ import eu.kanade.tachiyomi.ui.entries.anime.track.AnimeTrackInfoDialogHomeScreen
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.profile.VerseProfileScreen
 import eu.kanade.tachiyomi.ui.setting.SettingsScreen
+import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import eu.kanade.tachiyomi.ui.work.WorkDetailsScreen
+import eu.kanade.tachiyomi.util.system.copyToClipboard
+import eu.kanade.tachiyomi.util.system.toShareIntent
+import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import logcat.LogPriority
+import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.lang.withIOContext
+import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.items.episode.model.Episode
+import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_share
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.display_mode_episode
 import tachiyomi.presentation.core.i18n.stringResource
@@ -66,7 +84,11 @@ import tachiyomi.presentation.core.screens.LoadingScreen
 class AnimeScreen(
     private val animeId: Long,
     val fromSource: Boolean = false,
-) : Screen() {
+) : Screen(), AssistContentScreen {
+
+    private var assistUrl: String? = null
+
+    override fun onProvideAssistUrl() = assistUrl
 
     @Composable
     override fun Content() {
@@ -91,6 +113,19 @@ class AnimeScreen(
         }
 
         val successState = state as AnimeScreenModel.State.Success
+        val isAnimeHttpSource = remember { successState.source is AnimeHttpSource }
+
+        LaunchedEffect(successState.anime, screenModel.source) {
+            if (isAnimeHttpSource) {
+                try {
+                    withIOContext {
+                        assistUrl = getAnimeUrl(screenModel.anime, screenModel.source)
+                    }
+                } catch (e: Exception) {
+                    logcat(LogPriority.ERROR, e) { "Failed to get anime URL" }
+                }
+            }
+        }
 
         AnimeScreen(
             state = successState,
@@ -118,6 +153,20 @@ class AnimeScreen(
                 screenModel.toggleFavorite()
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
             },
+            onWebViewClicked = {
+                openAnimeInWebView(
+                    navigator,
+                    screenModel.anime,
+                    screenModel.source,
+                )
+            }.takeIf { isAnimeHttpSource },
+            onWebViewLongClicked = {
+                copyAnimeUrl(
+                    context,
+                    screenModel.anime,
+                    screenModel.source,
+                )
+            }.takeIf { isAnimeHttpSource },
             // Tracking works for season-type anime too, not just episodes.
             onTrackingClicked = {
                 if (!successState.hasLoggedInTrackers) {
@@ -137,6 +186,13 @@ class AnimeScreen(
             },
             onSearch = { query, _ -> navigator.push(UnifiedSearchScreen(initialQuery = query)) },
             onCoverClicked = screenModel::showImagesDialog,
+            onShareClicked = {
+                shareAnime(
+                    context,
+                    screenModel.anime,
+                    screenModel.source,
+                )
+            }.takeIf { isAnimeHttpSource },
             onDownloadActionClicked = screenModel::runDownloadAction.takeIf {
                 !successState.source.isLocalOrStub() && successState.anime.fetchType == FetchType.Episodes
             },
@@ -490,5 +546,54 @@ class AnimeScreen(
                 useExternalPlayer,
             )
         }
+    }
+
+    private fun getAnimeUrl(anime_: Anime?, source_: AnimeSource?): String? {
+        val anime = anime_ ?: return null
+        val source = source_ as? AnimeHttpSource ?: return null
+
+        return try {
+            source.getAnimeUrl(anime.toSAnime())
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun openAnimeInWebView(navigator: Navigator, anime_: Anime?, source_: AnimeSource?) {
+        getAnimeUrl(anime_, source_)?.let { url ->
+            navigator.push(
+                WebViewScreen(
+                    url = url,
+                    initialTitle = anime_?.title,
+                    sourceId = source_?.id,
+                ),
+            )
+        }
+    }
+
+    private fun shareAnime(context: Context, anime_: Anime?, source_: AnimeSource?) {
+        try {
+            getAnimeUrl(anime_, source_)?.let { url ->
+                val intent = url.toUri().toShareIntent(context, type = "text/plain")
+                context.startActivity(
+                    Intent.createChooser(
+                        intent,
+                        context.stringResource(MR.strings.action_share),
+                    ),
+                )
+            }
+        } catch (e: Exception) {
+            context.toast(e.message)
+        }
+    }
+
+    /**
+     * Copy Anime URL to Clipboard
+     */
+    private fun copyAnimeUrl(context: Context, anime_: Anime?, source_: AnimeSource?) {
+        val anime = anime_ ?: return
+        val source = source_ as? AnimeHttpSource ?: return
+        val url = source.getAnimeUrl(anime.toSAnime())
+        context.copyToClipboard(url, url)
     }
 }

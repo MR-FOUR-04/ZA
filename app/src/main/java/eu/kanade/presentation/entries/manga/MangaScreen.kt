@@ -33,9 +33,12 @@ import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.TrackChanges
 import androidx.compose.material3.Icon
@@ -79,7 +82,6 @@ import eu.kanade.presentation.entries.manga.components.MangaChapterListItem
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.util.formatChapterNumber
-import eu.kanade.presentation.work.SourcePill
 import eu.kanade.presentation.work.VerseSocialSection
 import eu.kanade.presentation.work.WorkCharactersSection
 import eu.kanade.presentation.work.WorkEmptyState
@@ -100,6 +102,7 @@ import eu.kanade.presentation.work.workProviderStatusLabel
 import eu.kanade.presentation.work.workStatusLabel
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import eu.kanade.tachiyomi.source.ConfigurableSource
+import eu.kanade.tachiyomi.source.manga.getNameForMangaInfo
 import eu.kanade.tachiyomi.ui.browse.manga.extension.details.MangaSourcePreferencesScreen
 import eu.kanade.tachiyomi.ui.entries.manga.ChapterList
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreenModel
@@ -111,6 +114,7 @@ import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_edit_categories
 import tachiyomi.i18n.action_resume
+import tachiyomi.i18n.action_share
 import tachiyomi.i18n.action_start
 import tachiyomi.i18n.action_webview_refresh
 import tachiyomi.i18n.artist
@@ -124,13 +128,16 @@ import tachiyomi.i18n.verse_work_chapter_fallback
 import tachiyomi.i18n.verse_work_clear_filters
 import tachiyomi.i18n.verse_work_continue_reading
 import tachiyomi.i18n.verse_work_continue_reading_plain
+import tachiyomi.i18n.verse_work_copy_link
 import tachiyomi.i18n.verse_work_filtered_empty_chapters
 import tachiyomi.i18n.verse_work_find_other_sources
 import tachiyomi.i18n.verse_work_migrate_plain
 import tachiyomi.i18n.verse_work_next_update
 import tachiyomi.i18n.verse_work_no_chapters
+import tachiyomi.i18n.verse_work_open_source_page
 import tachiyomi.i18n.verse_work_read_from_start
 import tachiyomi.i18n.verse_work_scanlator_hidden_chapters
+import tachiyomi.i18n.verse_work_source
 import tachiyomi.i18n.verse_work_source_settings
 import tachiyomi.i18n.verse_work_start_reading
 import tachiyomi.i18n.verse_work_tracking
@@ -166,6 +173,8 @@ fun MangaScreen(
     onChapterClicked: (Chapter) -> Unit,
     onDownloadChapter: ((List<ChapterList.Item>, ChapterDownloadAction) -> Unit)?,
     onAddToLibraryClicked: () -> Unit,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: () -> Unit,
     onTagSearch: (String) -> Unit,
     onFilterButtonClicked: () -> Unit,
@@ -173,6 +182,7 @@ fun MangaScreen(
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
     onCoverClicked: () -> Unit,
+    onShareClicked: (() -> Unit)?,
     onDownloadActionClicked: ((DownloadAction) -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditFetchIntervalClicked: (() -> Unit)?,
@@ -219,6 +229,8 @@ fun MangaScreen(
             onChapterClicked = onChapterClicked,
             onDownloadChapter = onDownloadChapter,
             onAddToLibraryClicked = onAddToLibraryClicked,
+            onWebViewClicked = onWebViewClicked,
+            onWebViewLongClicked = onWebViewLongClicked,
             onTrackingClicked = onTrackingClicked,
             onTagSearch = onTagSearch,
             onFilterClicked = onFilterButtonClicked,
@@ -226,6 +238,7 @@ fun MangaScreen(
             onContinueReading = onContinueReading,
             onSearch = onSearch,
             onCoverClicked = onCoverClicked,
+            onShareClicked = onShareClicked,
             onDownloadActionClicked = onDownloadActionClicked,
             onEditCategoryClicked = onEditCategoryClicked,
             onEditIntervalClicked = onEditFetchIntervalClicked,
@@ -263,6 +276,8 @@ fun MangaScreen(
             onChapterClicked = onChapterClicked,
             onDownloadChapter = onDownloadChapter,
             onAddToLibraryClicked = onAddToLibraryClicked,
+            onWebViewClicked = onWebViewClicked,
+            onWebViewLongClicked = onWebViewLongClicked,
             onTrackingClicked = onTrackingClicked,
             onTagSearch = onTagSearch,
             onFilterButtonClicked = onFilterButtonClicked,
@@ -270,6 +285,7 @@ fun MangaScreen(
             onContinueReading = onContinueReading,
             onSearch = onSearch,
             onCoverClicked = onCoverClicked,
+            onShareClicked = onShareClicked,
             onDownloadActionClicked = onDownloadActionClicked,
             onEditCategoryClicked = onEditCategoryClicked,
             onEditIntervalClicked = onEditFetchIntervalClicked,
@@ -322,10 +338,10 @@ private fun MangaWorkHeader(
     onRefresh: (() -> Unit)?,
     appBarPadding: Dp,
     onOpenDownloadSheet: (() -> Unit)? = null,
-    onFindInOtherSources: () -> Unit = {},
 ) {
     val manga = state.manga
     val metadata = state.metadata
+    val sourceName = remember(state.source) { state.source.getNameForMangaInfo() }
     val nextUpdateText = nextUpdate?.let { relativeDateTimeText(it.toEpochMilli()) }
     // The opened work's own fields are primary. Metadata fills only
     // what the source left empty, so a guarded (confidence 2) match
@@ -407,15 +423,9 @@ private fun MangaWorkHeader(
             onCoverClick = onCoverClicked,
             appBarPadding = appBarPadding,
         )
-        // Source pill directly under the hero: the source name lives
-        // here only, never on Home cards. Then the primary action.
-        Spacer(modifier = Modifier.height(VerseSpacing.md))
-        SourcePill(
-            sourceName = state.source.name,
-            sourceLang = state.source.lang,
-            onFindInOtherSources = onFindInOtherSources,
-        )
-        Spacer(modifier = Modifier.height(VerseSpacing.md))
+        // DESIGN.md §5 order: primary action first, then genres, then the
+        // short synopsis. Sections carry their own 24dp top gap.
+        Spacer(modifier = Modifier.height(VerseSpacing.screen))
         val downloadedChapters = remember(state.chapters) { state.chapters.count { it.isDownloaded } }
         WorkPrimaryActions(
             primaryLabel = primaryLabel,
@@ -473,6 +483,12 @@ private fun MangaWorkHeader(
                         ),
                     )
                 }
+                add(
+                    WorkFact(
+                        label = stringResource(MR.strings.verse_work_source),
+                        value = sourceName,
+                    ),
+                )
                 if (state.trackingCount > 0) {
                     add(
                         WorkFact(
@@ -562,6 +578,9 @@ private fun rememberMangaPrimary(
 
 @Composable
 private fun rememberMangaMoreItems(
+    onShareClicked: (() -> Unit)?,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: () -> Unit,
     onEditCategoryClicked: (() -> Unit)?,
     onEditIntervalClicked: (() -> Unit)?,
@@ -569,6 +588,9 @@ private fun rememberMangaMoreItems(
     onMigrateClicked: (() -> Unit)?,
     onSettingsClicked: (() -> Unit)?,
 ): List<WorkMenuItem> {
+    val shareLabel = stringResource(MR.strings.action_share)
+    val browserLabel = stringResource(MR.strings.verse_work_open_source_page)
+    val copyLinkLabel = stringResource(MR.strings.verse_work_copy_link)
     val trackingLabel = stringResource(MR.strings.verse_work_tracking)
     val categoriesLabel = stringResource(MR.strings.action_edit_categories)
     val intervalLabel = stringResource(MR.strings.verse_work_update_interval_plain)
@@ -576,12 +598,18 @@ private fun rememberMangaMoreItems(
     val migrateLabel = stringResource(MR.strings.verse_work_migrate_plain)
     val settingsLabel = stringResource(MR.strings.verse_work_source_settings)
     return remember(
+        onShareClicked,
+        onWebViewClicked,
+        onWebViewLongClicked,
         onTrackingClicked,
         onEditCategoryClicked,
         onEditIntervalClicked,
         onRefresh,
         onMigrateClicked,
         onSettingsClicked,
+        shareLabel,
+        browserLabel,
+        copyLinkLabel,
         trackingLabel,
         categoriesLabel,
         intervalLabel,
@@ -590,6 +618,9 @@ private fun rememberMangaMoreItems(
         settingsLabel,
     ) {
         buildList {
+            onShareClicked?.let { add(WorkMenuItem(shareLabel, Icons.Outlined.Share, it)) }
+            onWebViewClicked?.let { add(WorkMenuItem(browserLabel, Icons.Outlined.Public, it)) }
+            onWebViewLongClicked?.let { add(WorkMenuItem(copyLinkLabel, Icons.Outlined.ContentCopy, it)) }
             add(WorkMenuItem(trackingLabel, Icons.Outlined.TrackChanges, onTrackingClicked))
             onEditCategoryClicked?.let { add(WorkMenuItem(categoriesLabel, Icons.Outlined.Folder, it)) }
             onEditIntervalClicked?.let { add(WorkMenuItem(intervalLabel, Icons.Outlined.Schedule, it)) }
@@ -643,6 +674,8 @@ private fun MangaScreenSmallImpl(
     onChapterClicked: (Chapter) -> Unit,
     onDownloadChapter: ((List<ChapterList.Item>, ChapterDownloadAction) -> Unit)?,
     onAddToLibraryClicked: () -> Unit,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: () -> Unit,
     onTagSearch: (String) -> Unit,
     onFilterClicked: () -> Unit,
@@ -650,6 +683,7 @@ private fun MangaScreenSmallImpl(
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
     onCoverClicked: () -> Unit,
+    onShareClicked: (() -> Unit)?,
     onDownloadActionClicked: ((DownloadAction) -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditIntervalClicked: (() -> Unit)?,
@@ -707,6 +741,9 @@ private fun MangaScreenSmallImpl(
         onFindInOtherSources = onFindInOtherSources,
     )
     val moreItems = rememberMangaMoreItems(
+        onShareClicked = onShareClicked,
+        onWebViewClicked = onWebViewClicked,
+        onWebViewLongClicked = onWebViewLongClicked,
         onTrackingClicked = onTrackingClicked,
         onEditCategoryClicked = onEditCategoryClicked,
         onEditIntervalClicked = onEditIntervalClicked,
@@ -848,7 +885,6 @@ private fun MangaScreenSmallImpl(
                             onRefresh = onRefresh.takeIf { state.chapters.isNotEmpty() },
                             appBarPadding = topPadding,
                             onOpenDownloadSheet = onOpenDownloadSheet,
-                            onFindInOtherSources = onFindInOtherSources,
                         )
                     }
 
@@ -1000,6 +1036,8 @@ fun MangaScreenLargeImpl(
     onChapterClicked: (Chapter) -> Unit,
     onDownloadChapter: ((List<ChapterList.Item>, ChapterDownloadAction) -> Unit)?,
     onAddToLibraryClicked: () -> Unit,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: () -> Unit,
     onTagSearch: (String) -> Unit,
     onFilterButtonClicked: () -> Unit,
@@ -1007,6 +1045,7 @@ fun MangaScreenLargeImpl(
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
     onCoverClicked: () -> Unit,
+    onShareClicked: (() -> Unit)?,
     onDownloadActionClicked: ((DownloadAction) -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditIntervalClicked: (() -> Unit)?,
@@ -1052,6 +1091,9 @@ fun MangaScreenLargeImpl(
         onFindInOtherSources = onFindInOtherSources,
     )
     val moreItems = rememberMangaMoreItems(
+        onShareClicked = onShareClicked,
+        onWebViewClicked = onWebViewClicked,
+        onWebViewLongClicked = onWebViewLongClicked,
         onTrackingClicked = onTrackingClicked,
         onEditCategoryClicked = onEditCategoryClicked,
         onEditIntervalClicked = onEditIntervalClicked,
@@ -1159,7 +1201,6 @@ fun MangaScreenLargeImpl(
                             onRefresh = onRefresh.takeIf { state.chapters.isNotEmpty() },
                             appBarPadding = contentPadding.calculateTopPadding(),
                             onOpenDownloadSheet = onOpenDownloadSheet,
-                            onFindInOtherSources = onFindInOtherSources,
                         )
                         // Same section order as the phone layout:
                         // franchise, characters, related, ratings.

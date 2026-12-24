@@ -34,10 +34,13 @@ import androidx.compose.material.icons.filled.FilterListOff
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.FastForward
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.TrackChanges
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -92,7 +95,6 @@ import eu.kanade.presentation.entries.components.entrySortLabel
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.util.formatEpisodeNumber
-import eu.kanade.presentation.work.SourcePill
 import eu.kanade.presentation.work.VerseSocialSection
 import eu.kanade.presentation.work.WorkCharactersSection
 import eu.kanade.presentation.work.WorkEmptyState
@@ -116,6 +118,7 @@ import eu.kanade.tachiyomi.animesource.ConfigurableAnimeSource
 import eu.kanade.tachiyomi.animesource.model.FetchType
 import eu.kanade.tachiyomi.animesource.model.SAnime
 import eu.kanade.tachiyomi.data.download.anime.model.AnimeDownload
+import eu.kanade.tachiyomi.source.anime.getNameForAnimeInfo
 import eu.kanade.tachiyomi.ui.browse.anime.extension.details.AnimeSourcePreferencesScreen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreenModel
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeSeasonItem
@@ -132,6 +135,7 @@ import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_edit_categories
 import tachiyomi.i18n.action_resume
+import tachiyomi.i18n.action_share
 import tachiyomi.i18n.action_start
 import tachiyomi.i18n.action_webview_refresh
 import tachiyomi.i18n.aniyomi.AYMR
@@ -149,6 +153,7 @@ import tachiyomi.i18n.verse_work_clear_filters
 import tachiyomi.i18n.verse_work_continue_season
 import tachiyomi.i18n.verse_work_continue_watching
 import tachiyomi.i18n.verse_work_continue_watching_plain
+import tachiyomi.i18n.verse_work_copy_link
 import tachiyomi.i18n.verse_work_episode_fallback
 import tachiyomi.i18n.verse_work_filtered_empty_episodes
 import tachiyomi.i18n.verse_work_filtered_empty_seasons
@@ -158,7 +163,9 @@ import tachiyomi.i18n.verse_work_next_update
 import tachiyomi.i18n.verse_work_no_episodes
 import tachiyomi.i18n.verse_work_no_seasons
 import tachiyomi.i18n.verse_work_open_season
+import tachiyomi.i18n.verse_work_open_source_page
 import tachiyomi.i18n.verse_work_related_on_source
+import tachiyomi.i18n.verse_work_source
 import tachiyomi.i18n.verse_work_source_settings
 import tachiyomi.i18n.verse_work_start_watching
 import tachiyomi.i18n.verse_work_tracking
@@ -196,6 +203,8 @@ fun AnimeScreen(
     onEpisodeClicked: (episode: Episode, alt: Boolean) -> Unit,
     onDownloadEpisode: ((List<EpisodeList.Item>, EpisodeDownloadAction) -> Unit)?,
     onAddToLibraryClicked: () -> Unit,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: (() -> Unit)?,
     onTagSearch: (String) -> Unit,
     onFilterButtonClicked: () -> Unit,
@@ -203,6 +212,7 @@ fun AnimeScreen(
     onContinueWatching: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
     onCoverClicked: () -> Unit,
+    onShareClicked: (() -> Unit)?,
     onDownloadActionClicked: ((DownloadAction) -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditFetchIntervalClicked: (() -> Unit)?,
@@ -262,6 +272,8 @@ fun AnimeScreen(
             onEpisodeClicked = onEpisodeClicked,
             onDownloadEpisode = onDownloadEpisode,
             onAddToLibraryClicked = onAddToLibraryClicked,
+            onWebViewClicked = onWebViewClicked,
+            onWebViewLongClicked = onWebViewLongClicked,
             onTrackingClicked = onTrackingClicked,
             onTagSearch = onTagSearch,
             onFilterClicked = onFilterButtonClicked,
@@ -269,6 +281,7 @@ fun AnimeScreen(
             onContinueWatching = onContinueWatching,
             onSearch = onSearch,
             onCoverClicked = onCoverClicked,
+            onShareClicked = onShareClicked,
             onDownloadActionClicked = onDownloadActionClicked,
             onEditCategoryClicked = onEditCategoryClicked,
             onEditIntervalClicked = onEditFetchIntervalClicked,
@@ -315,6 +328,8 @@ fun AnimeScreen(
             onEpisodeClicked = onEpisodeClicked,
             onDownloadEpisode = onDownloadEpisode,
             onAddToLibraryClicked = onAddToLibraryClicked,
+            onWebViewClicked = onWebViewClicked,
+            onWebViewLongClicked = onWebViewLongClicked,
             onTrackingClicked = onTrackingClicked,
             onTagSearch = onTagSearch,
             onFilterButtonClicked = onFilterButtonClicked,
@@ -322,6 +337,7 @@ fun AnimeScreen(
             onContinueWatching = onContinueWatching,
             onSearch = onSearch,
             onCoverClicked = onCoverClicked,
+            onShareClicked = onShareClicked,
             onDownloadActionClicked = onDownloadActionClicked,
             onEditCategoryClicked = onEditCategoryClicked,
             onEditIntervalClicked = onEditFetchIntervalClicked,
@@ -382,10 +398,10 @@ private fun AnimeWorkHeader(
     appBarPadding: Dp,
     modifier: Modifier = Modifier,
     onOpenDownloadSheet: (() -> Unit)? = null,
-    onFindInOtherSources: () -> Unit = {},
 ) {
     val anime = state.anime
     val metadata = state.metadata
+    val sourceName = remember(state.source) { state.source.getNameForAnimeInfo() }
     val nextUpdateText = nextUpdate?.let { relativeDateTimeText(it.toEpochMilli()) }
     // The opened work's own fields are primary. Metadata fills only
     // what the source left empty, so a guarded (confidence 2) match
@@ -480,15 +496,9 @@ private fun AnimeWorkHeader(
             onCoverClick = onCoverClicked,
             appBarPadding = appBarPadding,
         )
-        // Source pill directly under the hero: the source name lives
-        // here only, never on Home cards. Then the primary action.
-        Spacer(modifier = Modifier.height(VerseSpacing.md))
-        SourcePill(
-            sourceName = state.source.name,
-            sourceLang = state.source.lang,
-            onFindInOtherSources = onFindInOtherSources,
-        )
-        Spacer(modifier = Modifier.height(VerseSpacing.md))
+        // DESIGN.md §5 order: primary action first, then genres, then the
+        // short synopsis. Sections carry their own 24dp top gap.
+        Spacer(modifier = Modifier.height(VerseSpacing.screen))
         val downloadedEpisodes = remember(state.episodes) { state.episodes.count { it.isDownloaded } }
         WorkPrimaryActions(
             primaryLabel = primaryLabel,
@@ -546,6 +556,12 @@ private fun AnimeWorkHeader(
                         ),
                     )
                 }
+                add(
+                    WorkFact(
+                        label = stringResource(MR.strings.verse_work_source),
+                        value = sourceName,
+                    ),
+                )
                 if (state.trackingCount > 0) {
                     add(
                         WorkFact(
@@ -721,6 +737,9 @@ private fun rememberAnimePrimary(
 
 @Composable
 private fun rememberAnimeMoreItems(
+    onShareClicked: (() -> Unit)?,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: (() -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditIntervalClicked: (() -> Unit)?,
@@ -729,6 +748,9 @@ private fun rememberAnimeMoreItems(
     onSettingsClicked: (() -> Unit)?,
     changeAnimeSkipIntro: (() -> Unit)?,
 ): List<WorkMenuItem> {
+    val shareLabel = stringResource(MR.strings.action_share)
+    val browserLabel = stringResource(MR.strings.verse_work_open_source_page)
+    val copyLinkLabel = stringResource(MR.strings.verse_work_copy_link)
     val trackingLabel = stringResource(MR.strings.verse_work_tracking)
     val categoriesLabel = stringResource(MR.strings.action_edit_categories)
     val intervalLabel = stringResource(MR.strings.verse_work_update_interval_plain)
@@ -737,6 +759,9 @@ private fun rememberAnimeMoreItems(
     val settingsLabel = stringResource(MR.strings.verse_work_source_settings)
     val skipIntroLabel = stringResource(AYMR.strings.pref_category_intro_skip)
     return remember(
+        onShareClicked,
+        onWebViewClicked,
+        onWebViewLongClicked,
         onTrackingClicked,
         onEditCategoryClicked,
         onEditIntervalClicked,
@@ -744,6 +769,9 @@ private fun rememberAnimeMoreItems(
         onMigrateClicked,
         onSettingsClicked,
         changeAnimeSkipIntro,
+        shareLabel,
+        browserLabel,
+        copyLinkLabel,
         trackingLabel,
         categoriesLabel,
         intervalLabel,
@@ -753,6 +781,9 @@ private fun rememberAnimeMoreItems(
         skipIntroLabel,
     ) {
         buildList {
+            onShareClicked?.let { add(WorkMenuItem(shareLabel, Icons.Outlined.Share, it)) }
+            onWebViewClicked?.let { add(WorkMenuItem(browserLabel, Icons.Outlined.Public, it)) }
+            onWebViewLongClicked?.let { add(WorkMenuItem(copyLinkLabel, Icons.Outlined.ContentCopy, it)) }
             onTrackingClicked?.let { add(WorkMenuItem(trackingLabel, Icons.Outlined.TrackChanges, it)) }
             onEditCategoryClicked?.let { add(WorkMenuItem(categoriesLabel, Icons.Outlined.Folder, it)) }
             onEditIntervalClicked?.let { add(WorkMenuItem(intervalLabel, Icons.Outlined.Schedule, it)) }
@@ -832,6 +863,8 @@ private fun AnimeScreenSmallImpl(
     onEpisodeClicked: (episode: Episode, alt: Boolean) -> Unit,
     onDownloadEpisode: ((List<EpisodeList.Item>, EpisodeDownloadAction) -> Unit)?,
     onAddToLibraryClicked: () -> Unit,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: (() -> Unit)?,
     onTagSearch: (String) -> Unit,
     onFilterClicked: () -> Unit,
@@ -839,6 +872,7 @@ private fun AnimeScreenSmallImpl(
     onContinueWatching: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
     onCoverClicked: () -> Unit,
+    onShareClicked: (() -> Unit)?,
     onDownloadActionClicked: ((DownloadAction) -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditIntervalClicked: (() -> Unit)?,
@@ -906,6 +940,9 @@ private fun AnimeScreenSmallImpl(
         onFindInOtherSources = onFindInOtherSources,
     )
     val moreItems = rememberAnimeMoreItems(
+        onShareClicked = onShareClicked,
+        onWebViewClicked = onWebViewClicked,
+        onWebViewLongClicked = onWebViewLongClicked,
         onTrackingClicked = onTrackingClicked,
         onEditCategoryClicked = onEditCategoryClicked,
         onEditIntervalClicked = onEditIntervalClicked,
@@ -1071,7 +1108,6 @@ private fun AnimeScreenSmallImpl(
                             appBarPadding = topPadding,
                             modifier = Modifier.ignorePadding(offsetGridPaddingPx),
                             onOpenDownloadSheet = onOpenDownloadSheet,
-                            onFindInOtherSources = onFindInOtherSources,
                         )
                     }
 
@@ -1366,6 +1402,8 @@ fun AnimeScreenLargeImpl(
     onEpisodeClicked: (Episode, Boolean) -> Unit,
     onDownloadEpisode: ((List<EpisodeList.Item>, EpisodeDownloadAction) -> Unit)?,
     onAddToLibraryClicked: () -> Unit,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
     onTrackingClicked: (() -> Unit)?,
     onTagSearch: (String) -> Unit,
     onFilterButtonClicked: () -> Unit,
@@ -1373,6 +1411,7 @@ fun AnimeScreenLargeImpl(
     onContinueWatching: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
     onCoverClicked: () -> Unit,
+    onShareClicked: (() -> Unit)?,
     onDownloadActionClicked: ((DownloadAction) -> Unit)?,
     onEditCategoryClicked: (() -> Unit)?,
     onEditIntervalClicked: (() -> Unit)?,
@@ -1424,6 +1463,9 @@ fun AnimeScreenLargeImpl(
         onFindInOtherSources = onFindInOtherSources,
     )
     val moreItems = rememberAnimeMoreItems(
+        onShareClicked = onShareClicked,
+        onWebViewClicked = onWebViewClicked,
+        onWebViewLongClicked = onWebViewLongClicked,
         onTrackingClicked = onTrackingClicked,
         onEditCategoryClicked = onEditCategoryClicked,
         onEditIntervalClicked = onEditIntervalClicked,
@@ -1549,7 +1591,6 @@ fun AnimeScreenLargeImpl(
                                 },
                                 appBarPadding = contentPadding.calculateTopPadding(),
                                 onOpenDownloadSheet = onOpenDownloadSheet,
-                                onFindInOtherSources = onFindInOtherSources,
                             )
                             // Same section order as the phone layout:
                             // franchise, related on source, characters,
