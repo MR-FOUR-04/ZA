@@ -119,6 +119,13 @@ fun MangaExtensionIcon(
             }
         }
 
+        is MangaExtension.Failed -> Image(
+            imageVector = Icons.Filled.Dangerous,
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.error),
+            modifier = modifier.then(defaultModifier),
+        )
+
         is MangaExtension.Untrusted -> Image(
             imageVector = Icons.Filled.Dangerous,
             contentDescription = null,

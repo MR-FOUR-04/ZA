@@ -326,7 +326,13 @@ object SettingsTrackingScreen : SearchableSettings {
                                     } else {
                                         Icons.Filled.VisibilityOff
                                     },
-                                    contentDescription = null,
+                                    contentDescription = stringResource(
+                                        if (hidePassword) {
+                                            MR.strings.verse_a11y_show_password
+                                        } else {
+                                            MR.strings.verse_a11y_hide_password
+                                        },
+                                    ),
                                 )
                             }
                         },

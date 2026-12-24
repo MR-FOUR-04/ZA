@@ -504,7 +504,7 @@ fun EpisodeOptionsDialog(
 
         val onError: () -> Unit = {
             logcat(LogPriority.ERROR) { "Error getting links" }
-            scope.launchUI { context.toast("No available videos") }
+            scope.launchUI { context.toast(AYMR.strings.no_available_videos) }
             EpisodeOptionsDialogScreen.onDismissDialog()
         }
         if (resultList?.isFailure == true) {

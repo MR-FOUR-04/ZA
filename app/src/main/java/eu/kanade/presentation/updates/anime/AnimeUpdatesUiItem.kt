@@ -288,6 +288,7 @@ private fun AnimeUpdatesUiItem(
 private fun formatProgress(milliseconds: Long): String {
     return if (milliseconds > 3600000L) {
         String.format(
+            java.util.Locale.US,
             "%d:%02d:%02d",
             TimeUnit.MILLISECONDS.toHours(milliseconds),
             TimeUnit.MILLISECONDS.toMinutes(milliseconds) -
@@ -297,6 +298,7 @@ private fun formatProgress(milliseconds: Long): String {
         )
     } else {
         String.format(
+            java.util.Locale.US,
             "%d:%02d",
             TimeUnit.MILLISECONDS.toMinutes(milliseconds),
             TimeUnit.MILLISECONDS.toSeconds(milliseconds) -

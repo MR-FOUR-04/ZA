@@ -148,7 +148,7 @@ class SettingsSearchScreen(
                                 IconButton(onClick = { textFieldState.clearText() }) {
                                     Icon(
                                         imageVector = Icons.Outlined.Close,
-                                        contentDescription = null,
+                                        contentDescription = stringResource(MR.strings.verse_a11y_clear_search),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }

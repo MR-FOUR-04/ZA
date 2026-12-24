@@ -11,4 +11,6 @@ data class AnimeExtensions(
     val hiddenByContentFilter: Int = 0,
     /** Catalog entries hidden because their language is not enabled. */
     val hiddenByLanguage: Int = 0,
+    /** Installed but failed to load; shown with reason + uninstall. */
+    val failed: List<AnimeExtension.Failed> = emptyList(),
 )

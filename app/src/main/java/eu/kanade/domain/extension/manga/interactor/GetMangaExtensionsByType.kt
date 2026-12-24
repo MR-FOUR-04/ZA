@@ -95,6 +95,21 @@ class GetMangaExtensionsByType(
                 .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
 
             MangaExtensions(updates, installed, available, untrusted, hiddenByContentFilter, hiddenByLanguage)
+        }.combine(extensionManager.failedExtensionsFlow) { extensions, failed ->
+            // A failed package also listed as available would show
+            // twice (broken row + install row); the failed row is
+            // the one with the reason and the uninstall action.
+            // Available pkgNames are exploded per source as
+            // "<pkg>-<sourceId>", hence the prefix check.
+            val failedPkgs = failed.map { it.pkgName }
+            extensions.copy(
+                available = extensions.available.filterNot { available ->
+                    failedPkgs.any { pkg ->
+                        available.pkgName == pkg || available.pkgName.startsWith("$pkg-")
+                    }
+                },
+                failed = failed.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name }),
+            )
         }
     }
 }

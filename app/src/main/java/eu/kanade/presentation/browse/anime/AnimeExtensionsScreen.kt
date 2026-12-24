@@ -17,6 +17,7 @@ import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.GetApp
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Refresh
@@ -59,6 +60,7 @@ import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresSc
 import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresScreen
 import eu.kanade.presentation.util.animateItemFastScroll
 import eu.kanade.presentation.util.rememberRequestPackageInstallsPermissionState
+import eu.kanade.tachiyomi.extension.ExtensionLoadFailure
 import eu.kanade.tachiyomi.extension.InstallStep
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import eu.kanade.tachiyomi.ui.browse.anime.extension.AnimeExtensionUiModel
@@ -79,6 +81,7 @@ import tachiyomi.i18n.ext_nsfw_short
 import tachiyomi.i18n.ext_obsolete
 import tachiyomi.i18n.ext_pending
 import tachiyomi.i18n.ext_permission_install_apps_warning
+import tachiyomi.i18n.ext_remove
 import tachiyomi.i18n.ext_trust
 import tachiyomi.i18n.ext_untrusted
 import tachiyomi.i18n.ext_update
@@ -87,6 +90,9 @@ import tachiyomi.i18n.ext_updates_pending
 import tachiyomi.i18n.extensionStores
 import tachiyomi.i18n.no_results_found
 import tachiyomi.i18n.store_fetch_failed_title
+import tachiyomi.i18n.verse_ext_failed_broken
+import tachiyomi.i18n.verse_ext_failed_unsigned
+import tachiyomi.i18n.verse_ext_failed_unsupported_lib
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.padding
@@ -317,6 +323,7 @@ private fun AnimeExtensionContent(
                         is AnimeExtension.Untrusted -> "extension-untrusted-${item.extension.pkgName}"
                         is AnimeExtension.Installed -> "extension-installed-${item.extension.pkgName}"
                         is AnimeExtension.Available -> "extension-available-${item.extension.pkgName}"
+                        is AnimeExtension.Failed -> "extension-failed-${item.extension.pkgName}"
                     }
                 },
             ) { item ->
@@ -357,6 +364,8 @@ private fun AnimeExtensionContent(
                             is AnimeExtension.Untrusted -> {
                                 trustState = it
                             }
+
+                            is AnimeExtension.Failed -> onUninstallExtension(it)
                         }
                     },
                 )
@@ -509,9 +518,21 @@ private fun AnimeExtensionItemContent(
                 }
 
                 val warning = when {
+                    extension is AnimeExtension.Failed -> when (extension.failure) {
+                        ExtensionLoadFailure.UNSUPPORTED_LIB ->
+                            MR.strings.verse_ext_failed_unsupported_lib
+
+                        ExtensionLoadFailure.UNSIGNED -> MR.strings.verse_ext_failed_unsigned
+
+                        ExtensionLoadFailure.BROKEN -> MR.strings.verse_ext_failed_broken
+                    }
+
                     extension is AnimeExtension.Untrusted -> MR.strings.ext_untrusted
+
                     extension is AnimeExtension.Installed && extension.isObsolete -> MR.strings.ext_obsolete
+
                     extension.isNsfw -> MR.strings.ext_nsfw_short
+
                     else -> null
                 }
                 if (warning != null) {
@@ -603,6 +624,15 @@ private fun AnimeExtensionItemActions(
                             Text(
                                 text = stringResource(MR.strings.ext_trust),
                                 modifier = Modifier.padding(start = MaterialTheme.padding.extraSmall),
+                            )
+                        }
+                    }
+
+                    is AnimeExtension.Failed -> {
+                        IconButton(onClick = { onClickItemAction(extension) }) {
+                            Icon(
+                                imageVector = Icons.Outlined.Delete,
+                                contentDescription = stringResource(MR.strings.ext_remove),
                             )
                         }
                     }

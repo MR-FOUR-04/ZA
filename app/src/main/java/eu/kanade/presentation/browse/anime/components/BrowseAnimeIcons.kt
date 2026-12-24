@@ -119,6 +119,13 @@ fun AnimeExtensionIcon(
             }
         }
 
+        is AnimeExtension.Failed -> Image(
+            imageVector = Icons.Filled.Dangerous,
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.error),
+            modifier = modifier.then(defaultModifier),
+        )
+
         is AnimeExtension.Untrusted -> Image(
             imageVector = Icons.Filled.Dangerous,
             contentDescription = null,

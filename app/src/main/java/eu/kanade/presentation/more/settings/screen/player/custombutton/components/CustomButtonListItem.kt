@@ -69,7 +69,13 @@ fun ReorderableCollectionItemScope.CustomButtonListItem(
                 Icon(
                     imageVector = starImage,
                     tint = starColor,
-                    contentDescription = null,
+                    contentDescription = stringResource(
+                        if (isFavorite) {
+                            MR.strings.verse_a11y_remove_primary
+                        } else {
+                            MR.strings.verse_a11y_set_primary
+                        },
+                    ),
                 )
             }
             IconButton(onClick = onEdit) {

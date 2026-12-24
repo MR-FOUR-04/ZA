@@ -2073,6 +2073,7 @@ private fun onEpisodeItemClick(
 private fun formatTime(milliseconds: Long, useDayFormat: Boolean = false): String {
     return if (useDayFormat) {
         String.format(
+            java.util.Locale.US,
             "%02dd %02dh %02dm %02ds",
             TimeUnit.MILLISECONDS.toDays(milliseconds),
             TimeUnit.MILLISECONDS.toHours(milliseconds) -
@@ -2084,6 +2085,7 @@ private fun formatTime(milliseconds: Long, useDayFormat: Boolean = false): Strin
         )
     } else if (milliseconds > 3600000L) {
         String.format(
+            java.util.Locale.US,
             "%d:%02d:%02d",
             TimeUnit.MILLISECONDS.toHours(milliseconds),
             TimeUnit.MILLISECONDS.toMinutes(milliseconds) -
@@ -2093,6 +2095,7 @@ private fun formatTime(milliseconds: Long, useDayFormat: Boolean = false): Strin
         )
     } else {
         String.format(
+            java.util.Locale.US,
             "%d:%02d",
             TimeUnit.MILLISECONDS.toMinutes(milliseconds),
             TimeUnit.MILLISECONDS.toSeconds(milliseconds) -
