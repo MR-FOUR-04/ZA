@@ -20,7 +20,9 @@ actual class LocalEpisodeThumbnailManager(
     actual fun find(animeUrl: String, fileName: String): UniFile? {
         return fileSystem.getFilesInAnimeDirectory(animeUrl)
             // Get all file whose names contain the episode name and the word 'thumbnail'
-            .filter { it.isFile && it.nameWithoutExtension.equals(fileName, ignoreCase = true) }
+            .filter {
+                it.isFile && it.nameWithoutExtension.equals(fileName.substringBeforeLast('.'), ignoreCase = true)
+            }
             // Get the first actual image
             .firstOrNull { ImageUtil.isImage(it.name) { it.openInputStream() } }
     }
@@ -33,7 +35,11 @@ actual class LocalEpisodeThumbnailManager(
         }
 
         val fileName = "${episode.name}-$DEFAULT_THUMBNAIL_NAME"
-        val targetFile = find(anime.url, fileName) ?: directory.createFile(fileName)!!
+        val targetFile =
+            find(anime.url, fileName) ?: directory.createFile(fileName) ?: run {
+                inputStream.close()
+                return null
+            }
 
         inputStream.use { input ->
             targetFile.openOutputStream().use { output ->

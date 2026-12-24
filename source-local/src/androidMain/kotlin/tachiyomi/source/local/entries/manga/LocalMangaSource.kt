@@ -95,13 +95,12 @@ actual class LocalMangaSource(
             .filter { it.isDirectory && !it.name.orEmpty().startsWith('.') }
             .distinctBy { it.name }
             .filter {
-                if (lastModifiedLimit == 0L && query.isBlank()) {
-                    true
-                } else if (lastModifiedLimit == 0L) {
-                    it.name.orEmpty().contains(query, ignoreCase = true)
-                } else {
+                val matchesQuery = query.isBlank() ||
+                    normalizeLocalSearch(it.name.orEmpty())
+                        .contains(normalizeLocalSearch(query))
+                val matchesLatest = lastModifiedLimit == 0L ||
                     it.lastModified() >= lastModifiedLimit
-                }
+                matchesQuery && matchesLatest
             }
 
         filters.forEach { filter ->
@@ -275,11 +274,17 @@ actual class LocalMangaSource(
                         .toFloat()
                     chapter_number = chapterNumber
 
-                    val format = Format.valueOf(chapterFile)
-                    if (format is Format.Epub) {
-                        format.file.epubReader(context).use { epub ->
-                            epub.fillMetadata(manga, this)
+                    // One corrupt epub must not fail the whole
+                    // chapter list; it still lists by filename.
+                    runCatching {
+                        val format = Format.valueOf(chapterFile)
+                        if (format is Format.Epub) {
+                            format.file.epubReader(context).use { epub ->
+                                epub.fillMetadata(manga, this)
+                            }
                         }
+                    }.onFailure {
+                        logcat(LogPriority.ERROR, it) { "Error reading epub metadata for $name" }
                     }
 
                     // Overwrite data from chapters.json file
@@ -308,7 +313,9 @@ actual class LocalMangaSource(
     }
 
     private fun parseDate(isoDate: String): Long {
-        return SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault()).parse(isoDate)?.time ?: 0L
+        return runCatching {
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).parse(isoDate)?.time
+        }.getOrNull() ?: 0L
     }
 
     private fun Float.equalsTo(other: Float): Boolean {
@@ -383,7 +390,7 @@ actual class LocalMangaSource(
 
     companion object {
         const val ID = 0L
-        const val HELP_URL = "https://aniyomi.org/help/guides/local-manga/"
+        const val HELP_URL = "https://asgardverse.com"
 
         private val LATEST_THRESHOLD = TimeUnit.MILLISECONDS.convert(7, TimeUnit.DAYS)
     }
@@ -392,3 +399,23 @@ actual class LocalMangaSource(
 fun Manga.isLocal(): Boolean = source == LocalMangaSource.ID
 
 fun MangaSource.isLocal(): Boolean = id == LocalMangaSource.ID
+
+/**
+ * Local folder search must match how people actually name
+ * folders: Arabic-Indic digits typed as Western (and vice
+ * versa), Arabic diacritics/tatweel present or not, and
+ * "_"/"-"/"." separators typed as spaces.
+ */
+private fun normalizeLocalSearch(value: String): String = buildString(value.length) {
+    for (char in value.lowercase()) {
+        append(
+            when (char) {
+                in '٠'..'٩' -> '0' + (char - '٠')
+                in '۰'..'۹' -> '0' + (char - '۰')
+                in '\u064B'..'\u0652', '\u0640', '\u0670' -> continue
+                '_', '-', '.' -> ' '
+                else -> char
+            },
+        )
+    }
+}.replace(Regex("\\s+"), " ").trim()

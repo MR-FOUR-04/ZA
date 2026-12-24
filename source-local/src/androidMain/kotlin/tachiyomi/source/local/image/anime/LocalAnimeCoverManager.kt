@@ -19,8 +19,12 @@ actual class LocalAnimeCoverManager(
     actual fun find(animeUrl: String): UniFile? {
         return fileSystem.getFilesInAnimeDirectory(animeUrl)
             // Get all file whose names start with 'cover'
-            .filter { it.isFile && it.nameWithoutExtension.equals("cover", ignoreCase = true) }
+            .filter {
+                it.isFile &&
+                    it.nameWithoutExtension?.lowercase() in listOf("cover", "folder", "poster", "thumbnail")
+            }
             // Get the first actual image
+            .sortedBy { listOf("cover", "folder", "poster", "thumbnail").indexOf(it.nameWithoutExtension?.lowercase()) }
             .firstOrNull { ImageUtil.isImage(it.name) { it.openInputStream() } }
     }
 
@@ -31,7 +35,11 @@ actual class LocalAnimeCoverManager(
             return null
         }
 
-        val targetFile = find(anime.url) ?: directory.createFile(DEFAULT_COVER_NAME)!!
+        val targetFile =
+            find(anime.url) ?: directory.createFile(DEFAULT_COVER_NAME) ?: run {
+                inputStream.close()
+                return null
+            }
 
         inputStream.use { input ->
             targetFile.openOutputStream().use { output ->

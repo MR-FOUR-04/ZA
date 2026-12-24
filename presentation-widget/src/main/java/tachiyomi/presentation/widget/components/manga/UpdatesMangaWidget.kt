@@ -43,10 +43,26 @@ fun UpdatesMangaWidget(
         if (data == null) {
             CircularProgressIndicator(color = contentColor)
         } else if (data.isEmpty()) {
-            Text(
-                text = stringResource(MR.strings.information_no_recent),
-                style = TextStyle(color = contentColor),
-            )
+            // Empty state still opens the app on tap instead
+            // of being a dead label.
+            val intent = Intent(
+                LocalContext.current,
+                Class.forName(Constants.MAIN_ACTIVITY),
+            ).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            Box(
+                modifier = GlanceModifier
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+                    .clickable(actionStartActivity(intent)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = stringResource(MR.strings.information_no_recent),
+                    style = TextStyle(color = contentColor),
+                )
+            }
         } else {
             val (rowCount, columnCount) = LocalSize.current.calculateRowAndColumnCount(topPadding, bottomPadding)
             Column(

@@ -35,6 +35,7 @@ import eu.kanade.tachiyomi.core.security.SecurityPreferences
 import eu.kanade.tachiyomi.util.system.dpToPx
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.domain.entries.manga.model.MangaCover
@@ -76,10 +77,13 @@ abstract class BaseMangaUpdatesGridGlanceWidget(
 
         val manager = GlanceAppWidgetManager(context)
         val ids = manager.getGlanceIds(javaClass)
+        // maxByOrNull: no placed widget / no reported size
+        // used to crash provideGlance with NoSuchElement.
         val (rowCount, columnCount) = ids
             .flatMap { manager.getAppWidgetSizes(it) }
-            .maxBy { it.height.value * it.width.value }
-            .calculateRowAndColumnCount(topPadding, bottomPadding)
+            .maxByOrNull { it.height.value * it.width.value }
+            ?.calculateRowAndColumnCount(topPadding, bottomPadding)
+            ?: (2 to 3)
 
         provideContent {
             // If app lock enabled, don't do anything
@@ -97,6 +101,7 @@ abstract class BaseMangaUpdatesGridGlanceWidget(
                     .map { rawData ->
                         rawData.prepareData(rowCount, columnCount)
                     }
+                    .catch { emit(kotlinx.collections.immutable.persistentListOf()) }
             }
             val data by flow.collectAsState(initial = null)
             UpdatesMangaWidget(

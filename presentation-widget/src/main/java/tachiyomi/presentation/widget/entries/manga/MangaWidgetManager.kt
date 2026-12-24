@@ -31,7 +31,8 @@ class MangaWidgetManager(
         )
             .distinctUntilChanged { old, new ->
                 old.second == new.second &&
-                    old.first.map { it.chapterId }.toSet() == new.first.map { it.chapterId }.toSet()
+                    old.first.map { it.chapterId to it.coverData.url }.toSet() ==
+                    new.first.map { it.chapterId to it.coverData.url }.toSet()
             }
             .onEach {
                 try {

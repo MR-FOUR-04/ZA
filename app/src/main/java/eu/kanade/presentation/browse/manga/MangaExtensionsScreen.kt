@@ -351,6 +351,8 @@ private fun ExtensionContent(
                             is MangaExtension.Untrusted -> {
                                 trustState = it
                             }
+
+                            is MangaExtension.Failed -> {}
                         }
                     },
                     onLongClickItem = onLongClickItem,

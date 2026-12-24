@@ -19,8 +19,9 @@ actual class LocalAnimeBackgroundManager(
     actual fun find(animeUrl: String): UniFile? {
         return fileSystem.getFilesInAnimeDirectory(animeUrl)
             // Get all file whose names start with 'background'
-            .filter { it.isFile && it.nameWithoutExtension.equals("background", ignoreCase = true) }
+            .filter { it.isFile && it.nameWithoutExtension?.lowercase() in listOf("background", "backdrop", "fanart") }
             // Get the first actual image
+            .sortedBy { listOf("background", "backdrop", "fanart").indexOf(it.nameWithoutExtension?.lowercase()) }
             .firstOrNull { ImageUtil.isImage(it.name) { it.openInputStream() } }
     }
 
@@ -31,7 +32,11 @@ actual class LocalAnimeBackgroundManager(
             return null
         }
 
-        val targetFile = find(anime.url) ?: directory.createFile(DEFAULT_BACKGROUND_NAME)!!
+        val targetFile =
+            find(anime.url) ?: directory.createFile(DEFAULT_BACKGROUND_NAME) ?: run {
+                inputStream.close()
+                return null
+            }
 
         inputStream.use { input ->
             targetFile.openOutputStream().use { output ->

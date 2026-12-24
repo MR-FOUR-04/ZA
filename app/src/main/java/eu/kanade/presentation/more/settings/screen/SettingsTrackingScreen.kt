@@ -86,6 +86,8 @@ import tachiyomi.i18n.services
 import tachiyomi.i18n.tracking_guide
 import tachiyomi.i18n.tracking_info
 import tachiyomi.i18n.username
+import tachiyomi.i18n.verse_a11y_hide_password
+import tachiyomi.i18n.verse_a11y_show_password
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt

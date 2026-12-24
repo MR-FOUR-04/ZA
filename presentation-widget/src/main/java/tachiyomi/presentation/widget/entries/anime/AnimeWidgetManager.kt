@@ -28,7 +28,8 @@ class AnimeWidgetManager(
         )
             .distinctUntilChanged { old, new ->
                 old.second == new.second &&
-                    old.first.map { it.episodeId }.toSet() == new.first.map { it.episodeId }.toSet()
+                    old.first.map { it.episodeId to it.coverData.url }.toSet() ==
+                    new.first.map { it.episodeId to it.coverData.url }.toSet()
             }
             .onEach {
                 try {

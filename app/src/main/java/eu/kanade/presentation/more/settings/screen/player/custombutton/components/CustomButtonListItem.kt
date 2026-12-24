@@ -25,6 +25,8 @@ import tachiyomi.domain.custombuttons.model.CustomButton
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_delete
 import tachiyomi.i18n.action_edit
+import tachiyomi.i18n.verse_a11y_remove_primary
+import tachiyomi.i18n.verse_a11y_set_primary
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 

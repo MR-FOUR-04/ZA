@@ -339,6 +339,8 @@ private fun AnimeExtensionContent(
                             is AnimeExtension.Untrusted -> {
                                 trustState = it
                             }
+
+                            is AnimeExtension.Failed -> {}
                         }
                     },
                     onLongClickItem = onLongClickItem,

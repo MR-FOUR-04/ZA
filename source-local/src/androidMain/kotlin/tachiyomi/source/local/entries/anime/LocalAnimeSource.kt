@@ -93,13 +93,12 @@ actual class LocalAnimeSource(
             .filter { it.isDirectory && !it.name.orEmpty().startsWith('.') }
             .distinctBy { it.name }
             .filter {
-                if (lastModifiedLimit == 0L && query.isBlank()) {
-                    true
-                } else if (lastModifiedLimit == 0L) {
-                    it.name.orEmpty().contains(query, ignoreCase = true)
-                } else {
+                val matchesQuery = query.isBlank() ||
+                    normalizeLocalSearch(it.name.orEmpty())
+                        .contains(normalizeLocalSearch(query))
+                val matchesLatest = lastModifiedLimit == 0L ||
                     it.lastModified() >= lastModifiedLimit
-                }
+                matchesQuery && matchesLatest
             }
 
         filters.forEach { filter ->
@@ -199,7 +198,9 @@ actual class LocalAnimeSource(
         animeDirFiles
             .firstOrNull { it.extension == "json" && it.nameWithoutExtension == "details" }
             ?.let { file ->
-                json.decodeFromStream<AnimeDetails>(file.openInputStream()).run {
+                runCatching {
+                    json.decodeFromStream<AnimeDetails>(file.openInputStream())
+                }.getOrNull()?.run {
                     title?.let { anime.title = it }
                     author?.let { anime.author = it }
                     artist?.let { anime.artist = it }
@@ -242,8 +243,17 @@ actual class LocalAnimeSource(
             .firstOrNull {
                 it.extension == "json" && it.nameWithoutExtension == "episodes"
             }?.let { file ->
-                json.decodeFromStream<List<EpisodeDetails>>(file.openInputStream())
+                runCatching {
+                    json.decodeFromStream<List<EpisodeDetails>>(file.openInputStream())
+                }.getOrNull()
             }
+
+        // Extracting a thumbnail runs ffmpeg synchronously;
+        // doing it for every episode made opening a local
+        // anime with many episodes crawl. Reuse thumbnails
+        // already on disk and extract at most a few missing
+        // ones per list load (later loads fill in the rest).
+        var thumbnailsToExtract = MAX_THUMBNAIL_EXTRACTIONS
 
         val episodes = fileSystem.getFilesInAnimeDirectory(anime.url)
             // Only keep supported formats
@@ -272,12 +282,17 @@ actual class LocalAnimeSource(
                         }
                     }
 
-                    // Generate the preview from the episode if not available
-                    if (this.preview_url == null) {
+                    // Reuse a thumbnail already extracted on a
+                    // previous load instead of re-running ffmpeg.
+                    thumbnailManager.find(anime.url, "$name-thumbnail")?.let {
+                        preview_url = it.uri.toString()
+                    }
+
+                    if (preview_url == null && thumbnailsToExtract > 0) {
+                        thumbnailsToExtract--
                         try {
-                            val tempFileSuffix = anime.title + this.name + DEFAULT_THUMBNAIL_NAME
                             val updateThumbnail: (InputStream) -> Unit = { thumbnailManager.update(anime, this, it) }
-                            updateImageFromVideo(this, anime, tempFileSuffix, updateThumbnail)
+                            updateImageFromVideo(this, anime, updateThumbnail)
                         } catch (e: Exception) {
                             logcat(LogPriority.ERROR) { "Couldn't extract thumbnail from video: $e" }
                         }
@@ -293,9 +308,8 @@ actual class LocalAnimeSource(
         if (anime.thumbnail_url == null || coverManager.find(anime.url) == null) {
             try {
                 episodes.lastOrNull()?.let { episode ->
-                    val tempFileSuffix = anime.title + DEFAULT_COVER_NAME
                     val updateCover: (InputStream) -> Unit = { coverManager.update(anime, it) }
-                    updateImageFromVideo(episode, anime, tempFileSuffix, updateCover)
+                    updateImageFromVideo(episode, anime, updateCover)
                 }
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR) { "Couldn't extract cover from video: $e" }
@@ -306,9 +320,8 @@ actual class LocalAnimeSource(
         if (anime.background_url == null || backgroundManager.find(anime.url) == null) {
             try {
                 episodes.lastOrNull()?.let { episode ->
-                    val tempFileSuffix = anime.title + DEFAULT_BACKGROUND_NAME
                     val updateBackground: (InputStream) -> Unit = { backgroundManager.update(anime, it) }
-                    updateImageFromVideo(episode, anime, tempFileSuffix, updateBackground)
+                    updateImageFromVideo(episode, anime, updateBackground)
                 }
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR) { "Couldn't extract background from video: $e" }
@@ -319,7 +332,9 @@ actual class LocalAnimeSource(
     }
 
     private fun parseDate(isoDate: String): Long {
-        return SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault()).parse(isoDate)?.time ?: 0L
+        return runCatching {
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).parse(isoDate)?.time
+        }.getOrNull() ?: 0L
     }
 
     private fun Float.equalsTo(other: Float): Boolean {
@@ -335,42 +350,44 @@ actual class LocalAnimeSource(
     private fun updateImageFromVideo(
         episode: SEpisode,
         anime: SAnime,
-        tempFileSuffix: String,
         updateImage: (InputStream) -> Unit,
     ) {
-        val tempFile = File.createTempFile(
-            "tmp_",
-            tempFileSuffix,
-        )
-        val outFile = tempFile.path
+        // Fixed suffix: titles/names can contain '/' or be
+        // very long, which made createTempFile throw. The
+        // temp file is always deleted and the stream closed;
+        // previously both leaked on every extraction.
+        val tempFile = File.createTempFile("tmp_", ".jpg")
+        try {
+            val episodeName = episode.url.substringAfterLast('/')
+            val animeDir = fileSystem.getAnimeDirectory(anime.url) ?: return
+            val episodeFile = animeDir.findFile(episodeName) ?: return
+            val episodeFilename = episodeFile.toFFmpegString(context)
 
-        val episodeName = episode.url.split('/', limit = 2).last()
-        val animeDir = fileSystem.getAnimeDirectory(anime.url)!!
-        val episodeFile = animeDir.findFile(episodeName)!!
-        val episodeFilename = { episodeFile.toFFmpegString(context) }
+            val ffProbe = com.arthenica.ffmpegkit.FFprobeKit.execute(
+                "-v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 \"$episodeFilename\"",
+            )
+            val duration = ffProbe.allLogsAsString.trim().toFloatOrNull() ?: 0f
+            val second = (duration.toInt() / 2).coerceAtLeast(0)
 
-        val ffProbe = com.arthenica.ffmpegkit.FFprobeKit.execute(
-            "-v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 \"${episodeFilename()}\"",
-        )
-        val duration = ffProbe.allLogsAsString.trim().toFloat()
-        val second = duration.toInt() / 2
+            com.arthenica.ffmpegkit.FFmpegKit.execute(
+                "-ss $second -i \"$episodeFilename\" -frames:v 1 -update true \"${tempFile.path}\" -y",
+            )
 
-        com.arthenica.ffmpegkit.FFmpegKit.execute(
-            "-ss $second -i \"${episodeFilename()}\" -frames:v 1 -update true \"$outFile\" -y",
-        )
-
-        if (tempFile.length() > 0L) {
-            updateImage(tempFile.inputStream())
+            if (tempFile.length() > 0L) {
+                tempFile.inputStream().use(updateImage)
+            }
+        } finally {
+            tempFile.delete()
         }
     }
 
     companion object {
         const val ID = 0L
-        const val HELP_URL = "https://aniyomi.org/help/guides/local-anime/"
+        const val HELP_URL = "https://asgardverse.com"
 
         private const val DEFAULT_COVER_NAME = "cover.jpg"
         private const val DEFAULT_BACKGROUND_NAME = "background.jpg"
-        private const val DEFAULT_THUMBNAIL_NAME = "thumbnail.jpg"
+        private const val MAX_THUMBNAIL_EXTRACTIONS = 3
         private val LATEST_THRESHOLD = TimeUnit.MILLISECONDS.convert(7, TimeUnit.DAYS)
     }
 }
@@ -378,3 +395,23 @@ actual class LocalAnimeSource(
 fun Anime.isLocal(): Boolean = source == LocalAnimeSource.ID
 
 fun AnimeSource.isLocal(): Boolean = id == LocalAnimeSource.ID
+
+/**
+ * Local folder search must match how people actually name
+ * folders: Arabic-Indic digits typed as Western (and vice
+ * versa), Arabic diacritics/tatweel present or not, and
+ * "_"/"-"/"." separators typed as spaces.
+ */
+private fun normalizeLocalSearch(value: String): String = buildString(value.length) {
+    for (char in value.lowercase()) {
+        append(
+            when (char) {
+                in '٠'..'٩' -> '0' + (char - '٠')
+                in '۰'..'۹' -> '0' + (char - '۰')
+                in '\u064B'..'\u0652', '\u0640', '\u0670' -> continue
+                '_', '-', '.' -> ' '
+                else -> char
+            },
+        )
+    }
+}.replace(Regex("\\s+"), " ").trim()
