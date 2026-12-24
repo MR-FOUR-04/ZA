@@ -29,11 +29,14 @@ class DelayedMangaTrackingStore(context: Context) {
     }
 
     fun getMangaItems(): List<DelayedTrackingItem> {
-        return preferences.all.mapNotNull {
-            DelayedTrackingItem(
-                trackId = it.key.toLong(),
-                lastChapterRead = it.value.toString().toFloat(),
-            )
+        return preferences.all.mapNotNull { (key, value) ->
+            // A foreign/corrupt entry must not crash the
+            // delayed-sync job and strand every queued item.
+            val trackId = key.toLongOrNull() ?: return@mapNotNull null
+            val progress = (value as? Number)?.toFloat()
+                ?: value?.toString()?.toFloatOrNull()
+                ?: return@mapNotNull null
+            DelayedTrackingItem(trackId = trackId, lastChapterRead = progress)
         }
     }
 

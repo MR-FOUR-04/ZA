@@ -3,6 +3,8 @@ package eu.kanade.presentation.history.manga
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -14,14 +16,17 @@ import eu.kanade.presentation.history.manga.components.MangaHistoryItem
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import eu.kanade.presentation.util.animateItemFastScroll
 import eu.kanade.tachiyomi.ui.history.manga.MangaHistoryScreenModel
+import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.domain.history.manga.model.MangaHistoryWithRelations
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.information_no_recent_manga
 import tachiyomi.i18n.no_results_found
+import tachiyomi.i18n.verse_library_clear_search
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
 import tachiyomi.presentation.core.components.ListGroupHeader
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.screens.EmptyScreen
+import tachiyomi.presentation.core.screens.EmptyScreenAction
 import tachiyomi.presentation.core.screens.LoadingScreen
 import java.time.LocalDate
 
@@ -34,6 +39,7 @@ fun MangaHistoryScreen(
     onClickFavorite: (mangaId: Long) -> Unit,
     onDialogChange: (MangaHistoryScreenModel.Dialog?) -> Unit,
     searchQuery: String? = null,
+    onClearSearch: () -> Unit = {},
 ) {
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
@@ -50,6 +56,20 @@ fun MangaHistoryScreen(
                 EmptyScreen(
                     stringRes = msg,
                     modifier = Modifier.padding(contentPadding),
+                    // A search with no matches needs its way
+                    // back on the empty state itself, not only
+                    // in the search bar the user may have left.
+                    actions = if (!searchQuery.isNullOrEmpty()) {
+                        persistentListOf(
+                            EmptyScreenAction(
+                                stringRes = MR.strings.verse_library_clear_search,
+                                icon = Icons.Outlined.SearchOff,
+                                onClick = onClearSearch,
+                            ),
+                        )
+                    } else {
+                        null
+                    },
                 )
             } else {
                 MangaHistoryScreenContent(
@@ -79,7 +99,14 @@ private fun MangaHistoryScreenContent(
     ) {
         items(
             items = history,
-            key = { "history-${it.hashCode()}" },
+            key = {
+                when (it) {
+                    is MangaHistoryUiModel.Header -> "history-header-${it.date}"
+
+                    is MangaHistoryUiModel.Item ->
+                        "history-${it.item.id}"
+                }
+            },
             contentType = {
                 when (it) {
                     is MangaHistoryUiModel.Header -> "header"

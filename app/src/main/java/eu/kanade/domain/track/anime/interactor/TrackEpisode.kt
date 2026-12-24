@@ -29,7 +29,16 @@ class TrackEpisode(
 
             tracks.mapNotNull { track ->
                 val service = trackerManager.get(track.trackerId)
-                if (service == null || !service.isLoggedIn || episodeNumber <= track.lastEpisodeSeen) {
+                if (service == null || episodeNumber <= track.lastEpisodeSeen) {
+                    return@mapNotNull null
+                }
+                if (!service.isLoggedIn) {
+                    // Login expired: queue instead of dropping
+                    // the progress, so it syncs after re-login.
+                    delayedTrackingStore.addAnime(track.id, episodeNumber)
+                    if (setupJobOnFailure) {
+                        DelayedAnimeTrackingUpdateJob.setupTask(context)
+                    }
                     return@mapNotNull null
                 }
 
@@ -47,6 +56,15 @@ class TrackEpisode(
                             if (setupJobOnFailure) {
                                 DelayedAnimeTrackingUpdateJob.setupTask(context)
                             }
+                        }
+                    }.onFailure {
+                        // Online attempt failed (5xx, expired
+                        // token, parse): queue for the delayed
+                        // job like the manga path does, instead
+                        // of silently losing the progress.
+                        delayedTrackingStore.addAnime(track.id, episodeNumber)
+                        if (setupJobOnFailure) {
+                            DelayedAnimeTrackingUpdateJob.setupTask(context)
                         }
                     }
                 }

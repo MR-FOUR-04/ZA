@@ -18,7 +18,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -40,6 +39,7 @@ import tachiyomi.i18n.verse_work_scanlator_hide_all
 import tachiyomi.i18n.verse_work_scanlator_show_all
 import tachiyomi.i18n.verse_work_scanlator_shown
 import tachiyomi.i18n.verse_work_scanlators_title
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable

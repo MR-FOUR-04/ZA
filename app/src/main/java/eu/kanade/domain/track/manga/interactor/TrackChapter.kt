@@ -28,10 +28,17 @@ class TrackChapter(
 
             tracks.mapNotNull { track ->
                 val service = trackerManager.get(track.trackerId)
-                if (service == null || !service.isLoggedIn || chapterNumber <= track.lastChapterRead) {
-                    if (service == null || !service.isLoggedIn || chapterNumber <= track.lastChapterRead) {
-                        return@mapNotNull null
+                if (service == null || chapterNumber <= track.lastChapterRead) {
+                    return@mapNotNull null
+                }
+                if (!service.isLoggedIn) {
+                    // Login expired: queue instead of dropping
+                    // the progress, so it syncs after re-login.
+                    delayedTrackingStore.addManga(track.id, chapterNumber)
+                    if (setupJobOnFailure) {
+                        DelayedMangaTrackingUpdateJob.setupTask(context)
                     }
+                    return@mapNotNull null
                 }
 
                 async {
