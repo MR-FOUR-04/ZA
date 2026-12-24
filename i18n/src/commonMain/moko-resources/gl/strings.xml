@@ -905,6 +905,8 @@
     <string name="verse_synced">Sincronizado</string>
     <string name="verse_sync_failed">A sincronización fallou, volverase intentar</string>
     <string name="verse_generic_error">Algo saíu mal. Téntao de novo.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Tendas da comunidade</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa e manhua</string>
@@ -1243,6 +1245,7 @@
     <string name="verse_library_action_move">Mover</string>
     <string name="verse_library_action_read">Lido</string>
     <string name="verse_library_action_unread">Non lido</string>
+    <string name="verse_library_download_next">Seguintes %1$d</string>
     <string name="verse_library_continue">Continuar</string>
     <string name="verse_library_error_sentence">Algo saíu mal ao cargar a túa biblioteca.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

@@ -917,6 +917,8 @@
     <string name="verse_synced">Na-sync na</string>
     <string name="verse_sync_failed">Nabigo ang pag-sync, susubukan ulit</string>
     <string name="verse_generic_error">May nangyaring mali. Pakisubukan ulit.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Mga community store</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
@@ -1255,6 +1257,7 @@
     <string name="verse_library_action_move">Ilipat</string>
     <string name="verse_library_action_read">Nabasa</string>
     <string name="verse_library_action_unread">Hindi pa nabasa</string>
+    <string name="verse_library_download_next">Susunod %1$d</string>
     <string name="verse_library_continue">Magpatuloy</string>
     <string name="verse_library_error_sentence">May nangyaring mali sa pag-load ng iyong library.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

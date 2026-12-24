@@ -904,6 +904,8 @@
     <string name="verse_synced">Synchronisé</string>
     <string name="verse_sync_failed">Échec de la synchronisation, nouvel essai prévu</string>
     <string name="verse_generic_error">Une erreur est survenue. Veuillez réessayer.</string>
+    <string name="verse_profile_error_username_unavailable">Ce nom d\'utilisateur est déjà pris ou non autorisé. Choisissez-en un autre.</string>
+    <string name="verse_profile_error_no_google_account">Aucun compte Google trouvé sur cet appareil. Ajoutez-en un dans les réglages du téléphone, puis réessayez.</string>
     <string name="communityStores.title">Boutiques communautaires</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa et manhua</string>
@@ -1242,6 +1244,7 @@
     <string name="verse_library_action_move">Déplacer</string>
     <string name="verse_library_action_read">Lu</string>
     <string name="verse_library_action_unread">Non lu</string>
+    <string name="verse_library_download_next">Suivants : %1$d</string>
     <string name="verse_library_continue">Continuer</string>
     <string name="verse_library_error_sentence">Un problème est survenu lors du chargement de votre bibliothèque.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

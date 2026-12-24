@@ -789,6 +789,8 @@
     <string name="verse_synced">סונכרן</string>
     <string name="verse_sync_failed">הסנכרון נכשל, ינסה שוב</string>
     <string name="verse_generic_error">משהו השתבש. נסה שוב.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">חנויות קהילה</string>
     <string name="communityStores.sectionAnime">אנימה</string>
     <string name="communityStores.sectionManga">מנגה, מנהווה ומנהואה</string>
@@ -1127,6 +1129,7 @@
     <string name="verse_library_action_move">העבר</string>
     <string name="verse_library_action_read">נקרא</string>
     <string name="verse_library_action_unread">לא נקרא</string>
+    <string name="verse_library_download_next">%1$d הבאים</string>
     <string name="verse_library_continue">המשך</string>
     <string name="verse_library_error_sentence">משהו השתבש בטעינת הספרייה שלך.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

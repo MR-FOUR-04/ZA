@@ -785,6 +785,8 @@
     <string name="verse_synced">Sinkronigita</string>
     <string name="verse_sync_failed">Sinkronigo malsukcesis, reprovas</string>
     <string name="verse_generic_error">Io misiris. Bonvolu reprovi.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Komunumaj vendejoj</string>
     <string name="communityStores.sectionAnime">Animeo</string>
     <string name="communityStores.sectionManga">Mangao, manŭao kaj manhuao</string>
@@ -1123,6 +1125,7 @@
     <string name="verse_library_action_move">Movi</string>
     <string name="verse_library_action_read">Legita</string>
     <string name="verse_library_action_unread">Nelegita</string>
+    <string name="verse_library_download_next">Sekvaj %1$d</string>
     <string name="verse_library_continue">Daŭrigi</string>
     <string name="verse_library_error_sentence">Io misiris dum ŝargado de via biblioteko.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

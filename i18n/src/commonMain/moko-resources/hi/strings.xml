@@ -751,6 +751,8 @@
     <string name="verse_synced">सिंक हो गया</string>
     <string name="verse_sync_failed">सिंक विफल रहा, पुनः प्रयास होगा</string>
     <string name="verse_generic_error">कुछ गलत हो गया। कृपया पुनः प्रयास करें।</string>
+    <string name="verse_profile_error_username_unavailable">यह उपयोगकर्ता नाम लिया जा चुका है या अनुमत नहीं है। दूसरा चुनें।</string>
+    <string name="verse_profile_error_no_google_account">इस डिवाइस पर कोई Google खाता नहीं मिला। फ़ोन सेटिंग में एक खाता जोड़कर फिर प्रयास करें।</string>
     <string name="communityStores.title">कम्युनिटी स्टोर</string>
     <string name="communityStores.sectionAnime">एनीमे</string>
     <string name="communityStores.sectionManga">मांगा, मैनह्वा और मैनहुआ</string>
@@ -1089,6 +1091,7 @@
     <string name="verse_library_action_move">ले जाएँ</string>
     <string name="verse_library_action_read">पढ़ा गया</string>
     <string name="verse_library_action_unread">अपठित</string>
+    <string name="verse_library_download_next">अगले %1$d</string>
     <string name="verse_library_continue">जारी रखें</string>
     <string name="verse_library_error_sentence">आपकी लाइब्रेरी लोड करने में कुछ गड़बड़ हुई।</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>
