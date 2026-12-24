@@ -261,7 +261,7 @@ class CommunityStoresScreenModel(
     fun ensureCoreCatalogsSynced() {
         if (coreCatalogsSynced) return
         coreCatalogsSynced = true
-        val coreIds = setOf("keiyoushi", "bilalmesk", "yuzono-anime", "project-nox-anime")
+        val coreIds = setOf("keiyoushi", "bilalmesk", "kholbi-anime", "yuzono-anime", "project-nox-anime")
         screenModelScope.launchIO {
             try {
                 CommunityStoreCatalog.entries

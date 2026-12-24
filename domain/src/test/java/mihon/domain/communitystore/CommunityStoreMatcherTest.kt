@@ -17,10 +17,10 @@ class CommunityStoreMatcherTest {
     private val bilalmesk = CommunityStoreCatalog.entries.first { it.id == "bilalmesk" }
 
     @Test
-    fun `catalog has five stores per side with unique ids`() {
-        CommunityStoreCatalog.bySide(CommunityStore.Side.ANIME).size shouldBe 5
+    fun `catalog has curated stores per side with unique ids`() {
+        CommunityStoreCatalog.bySide(CommunityStore.Side.ANIME).size shouldBe 6
         CommunityStoreCatalog.bySide(CommunityStore.Side.MANGA).size shouldBe 5
-        CommunityStoreCatalog.entries.map { it.id }.distinct().size shouldBe 10
+        CommunityStoreCatalog.entries.map { it.id }.distinct().size shouldBe 11
     }
 
     @Test

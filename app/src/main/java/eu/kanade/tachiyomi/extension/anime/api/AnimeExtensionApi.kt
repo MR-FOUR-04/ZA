@@ -6,6 +6,7 @@ import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import eu.kanade.tachiyomi.extension.anime.model.AnimeLoadResult
 import eu.kanade.tachiyomi.extension.anime.util.AnimeExtensionLoader
+import eu.kanade.tachiyomi.extension.util.SafeExtensionFilter
 import mihon.domain.extension.StoreFetchReport
 import mihon.domain.extension.anime.interactor.UpdateAnimeExtensionStores
 import mihon.domain.extension.anime.repository.AnimeExtensionStoreRepository
@@ -33,7 +34,12 @@ internal class AnimeExtensionApi {
     }
 
     suspend fun findExtensionsWithReport(): StoreFetchReport<AnimeExtension.Available> {
-        return withIOContext { repository.fetchExtensionsWithReport() }
+        return withIOContext {
+            val report = repository.fetchExtensionsWithReport()
+            report.copy(
+                extensions = SafeExtensionFilter.filterAnimeList(report.extensions),
+            )
+        }
     }
 
     suspend fun checkForUpdates(

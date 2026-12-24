@@ -45,6 +45,17 @@ object CommunityStoreCatalog {
             hasVerifiedArabic = true,
             contentTier = ContentTier.MIXED_18PLUS,
         ),
+        CommunityStore(
+            id = "kholbi-anime",
+            side = Side.ANIME,
+            name = "Kholbi Revived Anime",
+            storeUrl = "https://raw.githubusercontent.com/Kholbi/aniyomi-extensions-revived/repo/index.min.json",
+            // Verified live 2026-12-24 (HTTP 200); repo.json is absent so fingerprint stays null.
+            signingKeyFingerprint = null,
+            languages = listOf("ar", "en"),
+            hasVerifiedArabic = true,
+            contentTier = ContentTier.MIXED_18PLUS,
+        ),
         secozzi,
         CommunityStore(
             id = "salmanbappi-anime",

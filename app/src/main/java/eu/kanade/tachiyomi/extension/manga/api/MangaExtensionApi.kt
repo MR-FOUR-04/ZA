@@ -6,6 +6,7 @@ import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.extension.manga.model.MangaExtension
 import eu.kanade.tachiyomi.extension.manga.model.MangaLoadResult
 import eu.kanade.tachiyomi.extension.manga.util.MangaExtensionLoader
+import eu.kanade.tachiyomi.extension.util.SafeExtensionFilter
 import mihon.domain.extension.StoreFetchReport
 import mihon.domain.extension.manga.repository.MangaExtensionStoreRepository
 import tachiyomi.core.common.preference.Preference
@@ -32,9 +33,10 @@ internal class MangaExtensionApi {
     suspend fun findExtensionsWithReport(): StoreFetchReport<MangaExtension.Available> {
         return withIOContext {
             val report = storeRepository.fetchExtensionsWithReport()
+            val supported = report.extensions
+                .filter { it.libVersion in MangaExtensionLoader.SUPPORTED_LIB_VERSIONS }
             report.copy(
-                extensions = report.extensions
-                    .filter { it.libVersion in MangaExtensionLoader.SUPPORTED_LIB_VERSIONS },
+                extensions = SafeExtensionFilter.filterMangaList(supported),
             )
         }
     }
