@@ -1101,6 +1101,10 @@
     <string name="verse_tour_browse">Burada anime, manga ve manhwa bulun.</string>
     <string name="verse_tour_library">Takip ettiğiniz her şey burada bulunur.</string>
     <string name="verse_tour_done_title">Hazırsınız!</string>
+    <string name="verse_tour_home_title">Ana sayfanız</string>
+    <string name="verse_tour_browse_title">Keşfedin</string>
+    <string name="verse_tour_sources_title">Kaynakları alın</string>
+    <string name="verse_tour_library_title">Kitaplığınız</string>
     <string name="verse_tour_done">Verse\'ün keyfini çıkarın. Kaynaklarınızı indirerek başlayın.</string>
     <string name="verse_tour_next">İleri</string>
     <string name="verse_tour_skip">Turu atla</string>
@@ -1309,7 +1313,7 @@
     <string name="verse_source_queued">Sırada</string>
     <string name="verse_source_hidden_by_tier">Kuruldu — içerik ayarınız tarafından gizleniyor</string>
     <string name="verse_language_no_match">Hiçbir dil “%1$s” ile eşleşmiyor.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">İstediğiniz kaynakları burada tek tek yükleyin. Daha sonra daha fazlasını ekleyebilirsiniz.</string>
     <string name="verse_store_search_hint">Uzantıları ara</string>
     <string name="verse_store_no_extension_match">Hiçbir uzantı “%1$s” ile eşleşmiyor.</string>
 

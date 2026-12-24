@@ -604,6 +604,10 @@
     <string name="verse_tour_browse">Bu yerda anime, manga va manhwa toping.</string>
     <string name="verse_tour_library">Siz kuzatadigan hamma narsa shu yerda.</string>
     <string name="verse_tour_done_title">Siz tayyorsiz!</string>
+    <string name="verse_tour_home_title">Bosh sahifangiz</string>
+    <string name="verse_tour_browse_title">Kashf eting</string>
+    <string name="verse_tour_sources_title">Manbalarni oling</string>
+    <string name="verse_tour_library_title">Kutubxonangiz</string>
     <string name="verse_tour_done">Verse dan bahramand bo‘ling. Manbalaringizni yuklab olishdan boshlang.</string>
     <string name="verse_tour_next">Keyingi</string>
     <string name="verse_tour_skip">Turni o‘tkazib yuborish</string>
@@ -812,7 +816,7 @@
     <string name="verse_source_queued">Navbatda</string>
     <string name="verse_source_hidden_by_tier">O‘rnatilgan — kontent sozlamangiz yashirgan</string>
     <string name="verse_language_no_match">Hech qanday til “%1$s” ga mos kelmaydi.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Kerakli manbalarni bu yerda birma-bir o\'rnating. Keyinroq yana qo\'shishingiz mumkin.</string>
     <string name="verse_store_search_hint">Kengaytmalarni qidiring</string>
     <string name="verse_store_no_extension_match">Hech qanday kengaytma “%1$s” ga mos kelmaydi.</string>
 

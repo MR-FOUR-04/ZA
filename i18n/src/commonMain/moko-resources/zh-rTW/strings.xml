@@ -1086,6 +1086,10 @@
     <string name="verse_tour_browse">在這裡尋找動漫、漫畫和韓漫。</string>
     <string name="verse_tour_library">你追蹤的所有內容都在這裡。</string>
     <string name="verse_tour_done_title">你已準備就緒！</string>
+    <string name="verse_tour_home_title">你的首頁</string>
+    <string name="verse_tour_browse_title">探索</string>
+    <string name="verse_tour_sources_title">取得來源</string>
+    <string name="verse_tour_library_title">你的書庫</string>
     <string name="verse_tour_done">盡情使用 Verse。從下載你的來源開始。</string>
     <string name="verse_tour_next">下一步</string>
     <string name="verse_tour_skip">跳過導覽</string>
@@ -1294,7 +1298,7 @@
     <string name="verse_source_queued">排隊中</string>
     <string name="verse_source_hidden_by_tier">已安裝 — 被你的內容設定隱藏</string>
     <string name="verse_language_no_match">沒有語言與“%1$s”相符。</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">在這裡逐一安裝你想要的來源。之後還可以新增更多。</string>
     <string name="verse_store_search_hint">搜尋擴充功能</string>
     <string name="verse_store_no_extension_match">沒有擴充功能與“%1$s”相符。</string>
 

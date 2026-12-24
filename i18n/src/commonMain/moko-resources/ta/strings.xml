@@ -1074,6 +1074,10 @@
     <string name="verse_tour_browse">இங்கே anime, manga மற்றும் manhwa ஆகியவற்றைக் கண்டறியவும்.</string>
     <string name="verse_tour_library">நீங்கள் பின்தொடரும் அனைத்தும் இங்கே உள்ளன.</string>
     <string name="verse_tour_done_title">நீங்கள் தயார்!</string>
+    <string name="verse_tour_home_title">உங்கள் முகப்பு</string>
+    <string name="verse_tour_browse_title">கண்டறியவும்</string>
+    <string name="verse_tour_sources_title">மூலங்களைப் பெறவும்</string>
+    <string name="verse_tour_library_title">உங்கள் நூலகம்</string>
     <string name="verse_tour_done">Verse ஐ அனுபவிக்கவும். உங்கள் ஆதாரங்களைப் பதிவிறக்குவதன் மூலம் தொடங்கவும்.</string>
     <string name="verse_tour_next">அடுத்து</string>
     <string name="verse_tour_skip">சுற்றுப்பயணத்தைத் தவிர்க்கவும்</string>
@@ -1282,7 +1286,7 @@
     <string name="verse_source_queued">வரிசையில்</string>
     <string name="verse_source_hidden_by_tier">நிறுவப்பட்டது — உங்கள் உள்ளடக்க அமைப்பால் மறைக்கப்பட்டது</string>
     <string name="verse_language_no_match">எந்த மொழியும் “%1$s” உடன் பொருந்தவில்லை.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">நீங்கள் விரும்பும் மூலங்களை இங்கே ஒவ்வொன்றாக நிறுவவும். பின்னர் மேலும் சேர்க்கலாம்.</string>
     <string name="verse_store_search_hint">நீட்டிப்புகளைத் தேடவும்</string>
     <string name="verse_store_no_extension_match">எந்த நீட்டிப்பும் “%1$s” உடன் பொருந்தவில்லை.</string>
 

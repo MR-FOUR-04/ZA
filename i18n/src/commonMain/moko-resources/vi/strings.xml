@@ -1085,6 +1085,10 @@
     <string name="verse_tour_browse">Tìm anime, manga và manhwa tại đây.</string>
     <string name="verse_tour_library">Mọi thứ bạn theo dõi đều ở đây.</string>
     <string name="verse_tour_done_title">Bạn đã sẵn sàng!</string>
+    <string name="verse_tour_home_title">Trang chủ của bạn</string>
+    <string name="verse_tour_browse_title">Khám phá</string>
+    <string name="verse_tour_sources_title">Lấy nguồn</string>
+    <string name="verse_tour_library_title">Thư viện của bạn</string>
     <string name="verse_tour_done">Tận hưởng Verse. Bắt đầu bằng cách tải xuống các nguồn của bạn.</string>
     <string name="verse_tour_next">Tiếp theo</string>
     <string name="verse_tour_skip">Bỏ qua chuyến tham quan</string>
@@ -1293,7 +1297,7 @@
     <string name="verse_source_queued">Đang chờ</string>
     <string name="verse_source_hidden_by_tier">Đã cài đặt — bị cài đặt nội dung của bạn ẩn</string>
     <string name="verse_language_no_match">Không có ngôn ngữ nào khớp với “%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Cài đặt các nguồn bạn muốn tại đây, từng nguồn một. Bạn có thể thêm sau.</string>
     <string name="verse_store_search_hint">Tìm tiện ích mở rộng</string>
     <string name="verse_store_no_extension_match">Không có tiện ích mở rộng nào khớp với “%1$s”.</string>
 

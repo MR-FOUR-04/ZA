@@ -1080,6 +1080,10 @@
     <string name="verse_tour_browse">ค้นหาอนิเมะ มังงะ และมันฮวาได้ที่นี่</string>
     <string name="verse_tour_library">ทุกสิ่งที่คุณติดตามอยู่ที่นี่</string>
     <string name="verse_tour_done_title">คุณพร้อมแล้ว!</string>
+    <string name="verse_tour_home_title">หน้าแรกของคุณ</string>
+    <string name="verse_tour_browse_title">ค้นพบ</string>
+    <string name="verse_tour_sources_title">รับแหล่งที่มา</string>
+    <string name="verse_tour_library_title">คลังของคุณ</string>
     <string name="verse_tour_done">เพลิดเพลินกับ Verse เริ่มด้วยการดาวน์โหลดแหล่งที่มาของคุณ</string>
     <string name="verse_tour_next">ถัดไป</string>
     <string name="verse_tour_skip">ข้ามทัวร์</string>
@@ -1288,7 +1292,7 @@
     <string name="verse_source_queued">อยู่ในคิว</string>
     <string name="verse_source_hidden_by_tier">ติดตั้งแล้ว — ถูกซ่อนโดยการตั้งค่าเนื้อหาของคุณ</string>
     <string name="verse_language_no_match">ไม่มีภาษาใดตรงกับ “%1$s”</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">ติดตั้งแหล่งที่มาที่คุณต้องการที่นี่ ทีละรายการ คุณสามารถเพิ่มเพิ่มเติมได้ในภายหลัง</string>
     <string name="verse_store_search_hint">ค้นหาส่วนขยาย</string>
     <string name="verse_store_no_extension_match">ไม่มีส่วนขยายใดตรงกับ “%1$s”</string>
 
