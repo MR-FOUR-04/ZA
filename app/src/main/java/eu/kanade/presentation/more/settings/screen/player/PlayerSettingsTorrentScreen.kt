@@ -7,7 +7,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
@@ -46,6 +45,7 @@ import tachiyomi.i18n.aniyomi.pref_player_torrents_proxy_url_invalid_protocol
 import tachiyomi.i18n.aniyomi.pref_player_torrents_proxy_url_invalid_uri
 import tachiyomi.i18n.aniyomi.pref_player_torrents_trackers
 import tachiyomi.i18n.aniyomi.pref_player_torrents_trackers_reset
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState

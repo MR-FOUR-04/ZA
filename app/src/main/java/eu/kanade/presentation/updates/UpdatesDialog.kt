@@ -3,7 +3,6 @@ package eu.kanade.presentation.updates
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import eu.kanade.presentation.theme.verseGoldTextColor
 import tachiyomi.i18n.MR
@@ -12,6 +11,7 @@ import tachiyomi.i18n.action_ok
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.confirm_delete_episodes
 import tachiyomi.i18n.confirm_delete_chapters
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable

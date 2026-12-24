@@ -63,9 +63,7 @@ internal class MangaTrackInfoDialogHomePreviewProvider :
             onStartDateEdit = {},
             onEndDateEdit = {},
             onNewSearch = {},
-            onOpenInBrowser = {},
             onRemoved = {},
-            onCopyLink = {},
             onTogglePrivate = {},
         )
     }
@@ -80,9 +78,7 @@ internal class MangaTrackInfoDialogHomePreviewProvider :
             onStartDateEdit = {},
             onEndDateEdit = {},
             onNewSearch = {},
-            onOpenInBrowser = {},
             onRemoved = {},
-            onCopyLink = {},
             onTogglePrivate = {},
         )
     }
@@ -97,9 +93,7 @@ internal class MangaTrackInfoDialogHomePreviewProvider :
             onStartDateEdit = {},
             onEndDateEdit = {},
             onNewSearch = {},
-            onOpenInBrowser = {},
             onRemoved = {},
-            onCopyLink = {},
             onTogglePrivate = {},
         )
     }

@@ -34,7 +34,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -62,8 +61,6 @@ import eu.kanade.tachiyomi.ui.entries.manga.track.MangaTrackItem
 import eu.kanade.tachiyomi.util.lang.toLocalDate
 import eu.kanade.tachiyomi.util.system.copyToClipboard
 import tachiyomi.i18n.MR
-import tachiyomi.i18n.action_copy_link
-import tachiyomi.i18n.action_open_in_browser
 import tachiyomi.i18n.action_remove
 import tachiyomi.i18n.action_toggle_private_off
 import tachiyomi.i18n.action_toggle_private_on
@@ -73,6 +70,7 @@ import tachiyomi.i18n.score
 import tachiyomi.i18n.track_finished_reading_date
 import tachiyomi.i18n.track_started_reading_date
 import tachiyomi.i18n.tracked_privately
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 import java.time.format.DateTimeFormatter
 
@@ -86,9 +84,7 @@ fun MangaTrackInfoDialogHome(
     onStartDateEdit: (MangaTrackItem) -> Unit,
     onEndDateEdit: (MangaTrackItem) -> Unit,
     onNewSearch: (MangaTrackItem) -> Unit,
-    onOpenInBrowser: (MangaTrackItem) -> Unit,
     onRemoved: (MangaTrackItem) -> Unit,
-    onCopyLink: (MangaTrackItem) -> Unit,
     onTogglePrivate: (MangaTrackItem) -> Unit,
 ) {
     Column(
@@ -137,9 +133,7 @@ fun MangaTrackInfoDialogHome(
                     onEndDateClick = { onEndDateEdit(item) }
                         .takeIf { supportsReadingDates },
                     onNewSearch = { onNewSearch(item) },
-                    onOpenInBrowser = { onOpenInBrowser(item) },
                     onRemoved = { onRemoved(item) },
-                    onCopyLink = { onCopyLink(item) },
                     private = item.track.private,
                     onTogglePrivate = { onTogglePrivate(item) }
                         .takeIf { supportsPrivate },
@@ -169,9 +163,7 @@ private fun TrackInfoItem(
     endDate: String?,
     onEndDateClick: (() -> Unit)?,
     onNewSearch: () -> Unit,
-    onOpenInBrowser: () -> Unit,
     onRemoved: () -> Unit,
-    onCopyLink: () -> Unit,
     private: Boolean,
     onTogglePrivate: (() -> Unit)?,
 ) {
@@ -197,11 +189,9 @@ private fun TrackInfoItem(
                     }
                 },
             ) {
-                TrackLogoIcon(
-                    tracker = tracker,
-                    onClick = onOpenInBrowser,
-                    onLongClick = onCopyLink,
-                )
+                // Owner rule: no external-website leads;
+                // the tracker logo is informational only.
+                TrackLogoIcon(tracker = tracker)
             }
             Box(
                 modifier = Modifier
@@ -226,9 +216,7 @@ private fun TrackInfoItem(
             }
             VerticalDivider()
             TrackInfoItemMenu(
-                onOpenInBrowser = onOpenInBrowser,
                 onRemoved = onRemoved,
-                onCopyLink = onCopyLink,
                 private = private,
                 onTogglePrivate = onTogglePrivate,
             )
@@ -339,9 +327,7 @@ private fun TrackInfoItemEmpty(
 
 @Composable
 fun TrackInfoItemMenu(
-    onOpenInBrowser: () -> Unit,
     onRemoved: () -> Unit,
-    onCopyLink: () -> Unit,
     private: Boolean,
     onTogglePrivate: (() -> Unit)?,
 ) {
@@ -357,20 +343,6 @@ fun TrackInfoItemMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
-            DropdownMenuItem(
-                text = { Text(stringResource(MR.strings.action_open_in_browser)) },
-                onClick = {
-                    onOpenInBrowser()
-                    expanded = false
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(MR.strings.action_copy_link)) },
-                onClick = {
-                    onCopyLink()
-                    expanded = false
-                },
-            )
             if (onTogglePrivate != null) {
                 DropdownMenuItem(
                     text = {

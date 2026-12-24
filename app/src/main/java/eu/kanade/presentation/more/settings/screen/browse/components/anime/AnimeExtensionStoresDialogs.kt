@@ -10,7 +10,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -35,6 +34,7 @@ import tachiyomi.i18n.extensionStoresScreen_addStore_title
 import tachiyomi.i18n.extensionStoresScreen_deleteStore_body
 import tachiyomi.i18n.extensionStoresScreen_deleteStore_title
 import tachiyomi.i18n.information_required_plain
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 import kotlin.time.Duration.Companion.seconds
 

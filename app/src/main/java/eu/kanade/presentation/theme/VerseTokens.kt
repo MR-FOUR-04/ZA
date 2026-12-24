@@ -12,8 +12,8 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -212,8 +212,13 @@ fun verseSkeletonHighlightColor(): Color {
     }
 }
 
-/** Shared shimmer sweep fraction, provided by [VerseShimmerProvider]. */
-val LocalVerseShimmerFraction = compositionLocalOf<Float?> { null }
+/**
+ * Shared shimmer sweep fraction state, provided by
+ * [VerseShimmerProvider]. The [State] itself is provided (not its
+ * value) and read inside the draw phase, so the 60fps sweep only
+ * invalidates drawing -- it never recomposes the skeleton tree.
+ */
+val LocalVerseShimmerFraction = compositionLocalOf<State<Float>?> { null }
 
 /**
  * Runs ONE shimmer transition for a whole skeleton (hero + rows), so
@@ -223,7 +228,7 @@ val LocalVerseShimmerFraction = compositionLocalOf<Float?> { null }
 @Composable
 fun VerseShimmerProvider(content: @Composable () -> Unit) {
     val transition = rememberInfiniteTransition(label = "verseShimmer")
-    val fraction by transition.animateFloat(
+    val fraction = transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -244,6 +249,7 @@ fun VerseShimmerProvider(content: @Composable () -> Unit) {
  * range) and mirrors in RTL so it always travels start-to-end.
  * Inside a [VerseShimmerProvider] the sweep shares the provider's
  * single transition; standalone elements animate on their own.
+ * Either way the fraction is read in the draw phase only.
  */
 @Composable
 fun Modifier.verseShimmer(): Modifier {
@@ -258,7 +264,7 @@ fun Modifier.verseShimmer(): Modifier {
 @Composable
 private fun Modifier.verseShimmerAnimated(): Modifier {
     val transition = rememberInfiniteTransition(label = "verseShimmer")
-    val fraction by transition.animateFloat(
+    val fraction = transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -271,11 +277,14 @@ private fun Modifier.verseShimmerAnimated(): Modifier {
 }
 
 @Composable
-private fun Modifier.verseShimmerBand(fraction: Float): Modifier {
+private fun Modifier.verseShimmerBand(fractionState: State<Float>): Modifier {
     val base = verseSkeletonColor()
     val highlight = verseSkeletonHighlightColor()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     return drawBehind {
+        // Draw-phase read: animating this state redraws the band
+        // without recomposing or relayouting the placeholder.
+        val fraction = fractionState.value
         val band = size.width * 0.6f
         val travel = size.width + band
         val startX = if (rtl) {

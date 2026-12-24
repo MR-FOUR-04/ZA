@@ -28,7 +28,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -57,6 +56,7 @@ import tachiyomi.i18n.score
 import tachiyomi.i18n.track_finished_reading_date
 import tachiyomi.i18n.track_started_reading_date
 import tachiyomi.i18n.tracked_privately
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 import java.time.format.DateTimeFormatter
 
@@ -70,9 +70,7 @@ fun AnimeTrackInfoDialogHome(
     onStartDateEdit: (AnimeTrackItem) -> Unit,
     onEndDateEdit: (AnimeTrackItem) -> Unit,
     onNewSearch: (AnimeTrackItem) -> Unit,
-    onOpenInBrowser: (AnimeTrackItem) -> Unit,
     onRemoved: (AnimeTrackItem) -> Unit,
-    onCopyLink: (AnimeTrackItem) -> Unit,
     onTogglePrivate: (AnimeTrackItem) -> Unit,
 ) {
     Column(
@@ -121,9 +119,7 @@ fun AnimeTrackInfoDialogHome(
                     onEndDateClick = { onEndDateEdit(item) }
                         .takeIf { supportsReadingDates },
                     onNewSearch = { onNewSearch(item) },
-                    onOpenInBrowser = { onOpenInBrowser(item) },
                     onRemoved = { onRemoved(item) },
-                    onCopyLink = { onCopyLink(item) },
                     private = item.track.private,
                     onTogglePrivate = { onTogglePrivate(item) }
                         .takeIf { supportsPrivate },
@@ -153,9 +149,7 @@ private fun TrackInfoItem(
     endDate: String?,
     onEndDateClick: (() -> Unit)?,
     onNewSearch: () -> Unit,
-    onOpenInBrowser: () -> Unit,
     onRemoved: () -> Unit,
-    onCopyLink: () -> Unit,
     private: Boolean,
     onTogglePrivate: (() -> Unit)?,
 ) {
@@ -181,11 +175,9 @@ private fun TrackInfoItem(
                     }
                 },
             ) {
-                TrackLogoIcon(
-                    tracker = tracker,
-                    onClick = onOpenInBrowser,
-                    onLongClick = onCopyLink,
-                )
+                // Owner rule: no external-website leads;
+                // the tracker logo is informational only.
+                TrackLogoIcon(tracker = tracker)
             }
             Box(
                 modifier = Modifier
@@ -210,9 +202,7 @@ private fun TrackInfoItem(
             }
             VerticalDivider()
             TrackInfoItemMenu(
-                onOpenInBrowser = onOpenInBrowser,
                 onRemoved = onRemoved,
-                onCopyLink = onCopyLink,
                 private = private,
                 onTogglePrivate = onTogglePrivate,
             )

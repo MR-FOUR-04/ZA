@@ -58,7 +58,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.ClipboardManager
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.capitalize
@@ -74,10 +73,8 @@ import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.data.track.model.MangaTrackSearch
-import eu.kanade.tachiyomi.util.system.openInBrowser
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_copy_to_clipboard
-import tachiyomi.i18n.action_open_in_browser
 import tachiyomi.i18n.action_search_hint
 import tachiyomi.i18n.action_toggle_private_on
 import tachiyomi.i18n.action_track
@@ -252,7 +249,6 @@ private fun SearchResultItem(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    val context = LocalContext.current
     val clipboardManager: ClipboardManager = LocalClipboardManager.current
     val focusManager = LocalFocusManager.current
     val type = trackSearch.publishing_type.toLowerCase(Locale.current).capitalize(Locale.current)
@@ -310,12 +306,6 @@ private fun SearchResultItem(
                         onCopyName = {
                             clipboardManager.setText(AnnotatedString(trackSearch.title))
                         },
-                        onOpenInBrowser = {
-                            val url = trackSearch.tracking_url
-                            if (url.isNotBlank()) {
-                                context.openInBrowser(url)
-                            }
-                        },
                     )
                     if (trackSearch.authors.isNotEmpty() || trackSearch.artists.isNotEmpty()) {
                         Text(
@@ -372,7 +362,6 @@ private fun SearchResultItemDropDownMenu(
     expanded: Boolean,
     onCollapseMenu: () -> Unit,
     onCopyName: () -> Unit,
-    onOpenInBrowser: () -> Unit,
 ) {
     DropdownMenu(
         expanded = expanded,
@@ -383,12 +372,6 @@ private fun SearchResultItemDropDownMenu(
             onClick = {
                 onCopyName()
                 onCollapseMenu()
-            },
-        )
-        DropdownMenuItem(
-            text = { Text(stringResource(MR.strings.action_open_in_browser)) },
-            onClick = {
-                onOpenInBrowser()
             },
         )
     }

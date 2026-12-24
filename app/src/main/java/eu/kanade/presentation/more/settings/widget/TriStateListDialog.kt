@@ -23,7 +23,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.toMutableStateList
@@ -43,6 +42,7 @@ import tachiyomi.i18n.action_ok
 import tachiyomi.i18n.not_selected
 import tachiyomi.i18n.verse_work_filter_exclude
 import tachiyomi.i18n.verse_work_filter_include
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 
 private enum class State {
