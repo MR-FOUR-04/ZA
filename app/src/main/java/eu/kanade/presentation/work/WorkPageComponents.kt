@@ -122,6 +122,7 @@ import tachiyomi.i18n.publishing_finished
 import tachiyomi.i18n.verse_work_about
 import tachiyomi.i18n.verse_work_average_rating
 import tachiyomi.i18n.verse_work_details
+import tachiyomi.i18n.verse_work_find_other_sources
 import tachiyomi.i18n.verse_work_format_doujinshi
 import tachiyomi.i18n.verse_work_format_light_novel
 import tachiyomi.i18n.verse_work_format_manga
@@ -148,6 +149,7 @@ import tachiyomi.i18n.verse_work_role_background
 import tachiyomi.i18n.verse_work_role_main
 import tachiyomi.i18n.verse_work_role_supporting
 import tachiyomi.i18n.verse_work_show_original
+import tachiyomi.i18n.verse_work_source
 import tachiyomi.i18n.verse_work_translate
 import tachiyomi.i18n.verse_work_translate_error
 import tachiyomi.i18n.verse_work_translating
@@ -486,6 +488,84 @@ data class WorkMenuItem(
     val icon: ImageVector,
     val onClick: () -> Unit,
 )
+
+/**
+ * Small source pill for a work page: the one place the source name
+ * shows on the detail screen ("Source: Azora \u2022 AR"), with the
+ * find-in-other-sources affordance on the same 48dp tap target.
+ * Home and Discover stay source-free; changing source starts here.
+ */
+@Composable
+fun SourcePill(
+    sourceName: String,
+    sourceLang: String,
+    onFindInOtherSources: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val findLabel = stringResource(MR.strings.verse_work_find_other_sources)
+    // Pseudo-languages ("all" / "other", e.g. the local source)
+    // are not a language to print beside the name.
+    val langCode = sourceLang.trim().uppercase()
+        .takeIf { it.isNotBlank() && it != "ALL" && it != "OTHER" }
+    val sourceText = buildString {
+        append(stringResource(MR.strings.verse_work_source))
+        append(": ")
+        append(sourceName)
+        if (langCode != null) {
+            append(" \u2022 ")
+            append(langCode)
+        }
+    }
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shape = RoundedCornerShape(VerseRadius.pill),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = VerseSpacing.screen)
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button, onClick = onFindInOtherSources)
+            .semantics { contentDescription = "$sourceText. $findLabel" },
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
+            modifier = Modifier.padding(
+                horizontal = VerseSpacing.lg,
+                vertical = VerseSpacing.sm,
+            ),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Explore,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp),
+            )
+            Text(
+                text = sourceText,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = findLabel,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
 
 /**
  * One gold primary action (DESIGN.md §4), then the library toggle and a

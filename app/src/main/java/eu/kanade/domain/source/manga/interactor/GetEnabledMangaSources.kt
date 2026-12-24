@@ -1,5 +1,6 @@
 package eu.kanade.domain.source.manga.interactor
 
+import eu.kanade.domain.source.service.SourceLanguagePolicy
 import eu.kanade.domain.source.service.SourcePreferences
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -28,23 +29,28 @@ class GetEnabledMangaSources(
             ) { a, b, c -> Triple(a, b, c) },
             repository.getMangaSources(),
         ) { pinnedSourceIds, enabledLanguages, (disabledSources, lastUsedSource, excludedFromDataSaver), sources ->
-            val enabledLanguageKeys = enabledLanguages
-                .map { it.trim().lowercase() }
-                .toSet()
+            // Source discovery is English first, Arabic
+            // second. Intersecting here also neutralizes
+            // stored or restored preferences containing
+            // other languages; regional variants count as
+            // their base language (en-US, ar-EG).
+            val enabledLanguageKeys = SourceLanguagePolicy.intersectEnabled(enabledLanguages)
             sources
                 .filter {
-                    // Language codes compare trimmed and
-                    // case-insensitively: a source reporting
-                    // "en " or " EN" is an English source,
-                    // not a hidden one. An unreadable code
-                    // excludes the source instead of failing
-                    // the whole enabled-sources flow.
-                    runCatching { it.lang.trim().lowercase() in enabledLanguageKeys }
-                        .getOrDefault(false) ||
+                    // An unreadable code excludes the source
+                    // instead of failing the whole
+                    // enabled-sources flow. The local source
+                    // is always exempt from the language gate.
+                    runCatching {
+                        SourceLanguagePolicy.normalize(it.lang) in enabledLanguageKeys
+                    }.getOrDefault(false) ||
                         it.id == LocalMangaSource.ID
                 }
                 .filterNot { it.id.toString() in disabledSources }
-                .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
+                .sortedWith(
+                    compareBy<Source> { SourceLanguagePolicy.rank(it.lang) }
+                        .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name },
+                )
                 .flatMap {
                     val flag = if ("${it.id}" in pinnedSourceIds) Pins.pinned else Pins.unpinned
                     val source = it.copy(

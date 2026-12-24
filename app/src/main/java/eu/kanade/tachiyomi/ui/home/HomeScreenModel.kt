@@ -2059,8 +2059,22 @@ class HomeScreenModel(
             .getOrDefault(emptyList())
             .distinctBy { it.id }
             .filter { isAnimeSourceVisible(it.id, tier, animeWarnings) }
+
+        // Unified catalog fetch: English sources first, Arabic
+        // beside them, bounded per language so Home mixes works
+        // from several sources without fanning out unbounded.
+        // Base-language match only (en-US -> en, ar-EG -> ar);
+        // "all" and every other language stay out of the catalog.
+        fun baseLanguage(lang: String): String =
+            lang.trim().lowercase().substringBefore('-').substringBefore('_')
+        val selectedMangaSources =
+            mangaSources.filter { baseLanguage(it.lang) == "en" }.take(3) +
+                mangaSources.filter { baseLanguage(it.lang) == "ar" }.take(3)
+        val selectedAnimeSources =
+            animeSources.filter { baseLanguage(it.lang) == "en" }.take(2) +
+                animeSources.filter { baseLanguage(it.lang) == "ar" }.take(2)
         val rows = supervisorScope {
-            val mangaJobs = mangaSources.take(2).map { source ->
+            val mangaJobs = selectedMangaSources.map { source ->
                 async {
                     val catalogue = mangaSourceManager.get(source.id) as? CatalogueSource
                         ?: return@async null
@@ -2108,7 +2122,7 @@ class HomeScreenModel(
                     }
                 }
             }
-            val animeJobs = animeSources.take(1).map { source ->
+            val animeJobs = selectedAnimeSources.map { source ->
                 async {
                     val catalogue = animeSourceManager.get(source.id) as? AnimeCatalogueSource
                         ?: return@async null
@@ -2160,7 +2174,7 @@ class HomeScreenModel(
         // restores entries without a refetch. Unknown entries
         // (Failure, sub-conf-3) stay, the same documented
         // exception library entries get. The pass is bounded:
-        // at most three rows of [POPULAR_ROW_SIZE] entries,
+        // at most ten rows of [POPULAR_ROW_SIZE] entries,
         // four lookups at a time, and it runs only on this
         // trending-empty fallback path.
         val resolvedRows = resolvePopularAdultVerdicts(rows)
