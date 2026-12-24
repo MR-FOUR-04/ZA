@@ -108,11 +108,14 @@ object SafeExtensionFilter {
         if (isNsfw) return false
         return when (baseLang(lang)) {
             "ar" -> rankInGroups(pkgName, ALLOWED_AR_MANGA_GROUPS) >= 0
+
             "en" -> rankInGroups(pkgName, ALLOWED_EN_MANGA_GROUPS) >= 0
+
             "all" -> {
                 rankInGroups(pkgName, ALLOWED_EN_MANGA_GROUPS) >= 0 ||
                     rankInGroups(pkgName, ALLOWED_AR_MANGA_GROUPS) >= 0
             }
+
             else -> false
         }
     }
