@@ -275,6 +275,8 @@
     <string name="verse_synced">បានធ្វើសមកាលកម្ម</string>
     <string name="verse_sync_failed">ការធ្វើសមកាលកម្មបរាជ័យ នឹងព្យាយាមម្តងទៀត</string>
     <string name="verse_generic_error">មានអ្វីមួយខុសប្រក្រតី។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">ហាងសហគមន៍</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
@@ -613,6 +615,7 @@
     <string name="verse_library_action_move">ផ្លាស់ទី</string>
     <string name="verse_library_action_read">បានអាន</string>
     <string name="verse_library_action_unread">មិនទាន់អាន</string>
+    <string name="verse_library_download_next">បន្ទាប់ %1$d</string>
     <string name="verse_library_continue">បន្ត</string>
     <string name="verse_library_error_sentence">មានបញ្ហាក្នុងការផ្ទុកបណ្ណាល័យរបស់អ្នក។</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

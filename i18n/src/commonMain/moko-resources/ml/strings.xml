@@ -263,6 +263,8 @@
     <string name="verse_synced">സിങ്ക് ചെയ്തു</string>
     <string name="verse_sync_failed">സിങ്ക് പരാജയപ്പെട്ടു, വീണ്ടും ശ്രമിക്കും</string>
     <string name="verse_generic_error">എന്തോ തെറ്റായി. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">കമ്മ്യൂണിറ്റി സ്റ്റോറുകൾ</string>
     <string name="communityStores.sectionAnime">അനിമെ</string>
     <string name="communityStores.sectionManga">മാങ്ക, മാൻഹ്വ &amp; മാൻഹുവ</string>
@@ -601,6 +603,7 @@
     <string name="verse_library_action_move">നീക്കുക</string>
     <string name="verse_library_action_read">വായിച്ചു</string>
     <string name="verse_library_action_unread">വായിച്ചിട്ടില്ല</string>
+    <string name="verse_library_download_next">അടുത്ത %1$d</string>
     <string name="verse_library_continue">തുടരുക</string>
     <string name="verse_library_error_sentence">നിങ്ങളുടെ ലൈബ്രറി ലോഡ് ചെയ്യുന്നതിൽ എന്തോ തകരാർ സംഭവിച്ചു.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

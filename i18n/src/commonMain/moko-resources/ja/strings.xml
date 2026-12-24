@@ -904,6 +904,8 @@
     <string name="verse_synced">同期済み</string>
     <string name="verse_sync_failed">同期に失敗しました。再試行します</string>
     <string name="verse_generic_error">問題が発生しました。もう一度お試しください。</string>
+    <string name="verse_profile_error_username_unavailable">そのユーザー名は使用中か許可されていません。別の名前を選んでください。</string>
+    <string name="verse_profile_error_no_google_account">このデバイスに Google アカウントが見つかりません。端末の設定で追加してから再試行してください。</string>
     <string name="communityStores.title">コミュニティストア</string>
     <string name="communityStores.sectionAnime">アニメ</string>
     <string name="communityStores.sectionManga">マンガ・マンホワ・マンファ</string>
@@ -1242,6 +1244,7 @@
     <string name="verse_library_action_move">移動</string>
     <string name="verse_library_action_read">既読</string>
     <string name="verse_library_action_unread">未読</string>
+    <string name="verse_library_download_next">次の%1$d件</string>
     <string name="verse_library_continue">続ける</string>
     <string name="verse_library_error_sentence">ライブラリの読み込み中に問題が発生しました。</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

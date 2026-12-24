@@ -570,6 +570,8 @@
     <string name="verse_synced">ಸಿಂಕ್ ಆಗಿದೆ</string>
     <string name="verse_sync_failed">ಸಿಂಕ್ ವಿಫಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುತ್ತದೆ</string>
     <string name="verse_generic_error">ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">ಸಮುದಾಯ ಅಂಗಡಿಗಳು</string>
     <string name="communityStores.sectionAnime">ಅನಿಮೆ</string>
     <string name="communityStores.sectionManga">ಮಾಂಗಾ, ಮನ್ಹ್ವಾ ಮತ್ತು ಮನ್ಹುವಾ</string>
@@ -908,6 +910,7 @@
     <string name="verse_library_action_move">ಸರಿಸಿ</string>
     <string name="verse_library_action_read">ಓದಲಾಗಿದೆ</string>
     <string name="verse_library_action_unread">ಓದಿಲ್ಲ</string>
+    <string name="verse_library_download_next">ಮುಂದಿನ %1$d</string>
     <string name="verse_library_continue">ಮುಂದುವರಿಸಿ</string>
     <string name="verse_library_error_sentence">ನಿಮ್ಮ ಗ್ರಂಥಾಲಯವನ್ನು ಲೋಡ್ ಮಾಡುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

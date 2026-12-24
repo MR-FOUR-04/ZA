@@ -753,6 +753,8 @@
     <string name="verse_synced">Sinchronizuota</string>
     <string name="verse_sync_failed">Sinchronizavimas nepavyko, bus bandoma dar kartą</string>
     <string name="verse_generic_error">Kažkas nutiko. Bandykite dar kartą.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Bendruomenės parduotuvės</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa ir manhua</string>
@@ -1091,6 +1093,7 @@
     <string name="verse_library_action_move">Perkelti</string>
     <string name="verse_library_action_read">Perskaityta</string>
     <string name="verse_library_action_unread">Neperskaityta</string>
+    <string name="verse_library_download_next">Kiti %1$d</string>
     <string name="verse_library_continue">Tęsti</string>
     <string name="verse_library_error_sentence">Kažkas nutiko įkeliant jūsų biblioteką.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

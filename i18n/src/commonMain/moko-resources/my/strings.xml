@@ -337,6 +337,8 @@
     <string name="verse_synced">ထပ်တူပြုပြီး</string>
     <string name="verse_sync_failed">ထပ်တူပြုမှု မအောင်မြင်ပါ၊ ပြန်ကြိုးစားမည်</string>
     <string name="verse_generic_error">တစ်ခုခု မှားယွင်းသွားသည်။ ထပ်မံ ကြိုးစားပါ။</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">အသိုင်းအဝိုင်း စတိုးများ</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
@@ -675,6 +677,7 @@
     <string name="verse_library_action_move">ရွှေ့ရန်</string>
     <string name="verse_library_action_read">ဖတ်ပြီး</string>
     <string name="verse_library_action_unread">မဖတ်ရသေး</string>
+    <string name="verse_library_download_next">နောက် %1$d</string>
     <string name="verse_library_continue">ဆက်လုပ်ရန်</string>
     <string name="verse_library_error_sentence">သင့်စာကြည့်တိုက်ကို ဖွင့်ရာတွင် တစ်ခုခု မှားယွင်းသွားသည်။</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

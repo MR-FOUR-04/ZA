@@ -774,6 +774,8 @@
     <string name="verse_synced">Синхрондалды</string>
     <string name="verse_sync_failed">Синхрондау сәтсіз, қайта әрекет етіледі</string>
     <string name="verse_generic_error">Бірдеңе дұрыс болмады. Қайталап көріңіз.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Қауымдастық дүкендері</string>
     <string name="communityStores.sectionAnime">Аниме</string>
     <string name="communityStores.sectionManga">Манга, манхва және маньхуа</string>
@@ -1112,6 +1114,7 @@
     <string name="verse_library_action_move">Жылжыту</string>
     <string name="verse_library_action_read">Оқылған</string>
     <string name="verse_library_action_unread">Оқылмаған</string>
+    <string name="verse_library_download_next">Келесі %1$d</string>
     <string name="verse_library_continue">Жалғастыру</string>
     <string name="verse_library_error_sentence">Кітапханаңызды жүктеу кезінде қате пайда болды.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>
