@@ -1455,14 +1455,17 @@ private fun PopularHero(
         } else {
             val manga = row.mangaEntries.first()
             val classified = VerseWorkClassifier.classifyManga(manga.genre, row.sourceLang)
+            val heroType = classified.type.takeIf { classified.contentDerived }
+            // Hoisted: workTypeLabel is @Composable and cannot run
+            // inside a let lambda.
+            val heroTypeLabel = if (heroType != null) workTypeLabel(heroType) else null
             HeroScaffold(
                 coverData = manga.asMangaCover(),
                 title = manga.title,
-                type = classified.type.takeIf { classified.contentDerived },
+                type = heroType,
                 // Genre/type only: source names never show on Home.
                 metaText = localizedGenreLabel(VerseGenres.subtitleGenre(manga.genre))
-                    ?: classified.type.takeIf { classified.contentDerived }
-                        ?.let { workTypeLabel(it) }
+                    ?: heroTypeLabel
                     ?: stringResource(MR.strings.popular),
                 showStar = false,
                 progress = 0f,
