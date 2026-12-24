@@ -6,13 +6,13 @@ import eu.kanade.tachiyomi.source.CatalogueSource
 import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.source.model.MangasPage
 import eu.kanade.tachiyomi.source.model.SManga
-import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.domain.source.manga.repository.SourcePagingSourceType
+import java.io.IOException
 
 class SourceSearchPagingSource(
     source: CatalogueSource,
@@ -153,7 +153,6 @@ abstract class SourcePagingSource(
             page++
         }
     }
-
 
     private suspend fun requestPageWithRetry(page: Int): MangasPage {
         var attempt = 0

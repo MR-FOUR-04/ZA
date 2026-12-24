@@ -6,13 +6,13 @@ import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
 import eu.kanade.tachiyomi.animesource.model.AnimesPage
 import eu.kanade.tachiyomi.animesource.model.SAnime
 import eu.kanade.tachiyomi.network.HttpException
-import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.domain.source.anime.repository.AnimeSourcePagingSourceType
+import java.io.IOException
 
 class AnimeSourceSearchPagingSource(
     source: AnimeSource,
@@ -150,7 +150,6 @@ abstract class AnimeSourcePagingSource(
             page++
         }
     }
-
 
     private suspend fun requestPageWithRetry(page: Int): AnimesPage {
         var attempt = 0

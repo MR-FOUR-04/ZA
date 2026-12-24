@@ -891,6 +891,7 @@ private fun HomeHeroCarousel(
                 onContinue = { onContinue(continueEntry) },
                 onDetails = { onOpenEntry(continueEntry) },
             )
+
             // Cinematic fallback: AniList being down must not
             // flatten Home into bare rows. The top work from the
             // user's own sources takes the hero slot instead.
