@@ -591,10 +591,10 @@ private fun upgradeCoverUrl(url: String): String {
 }
 
 private val ANILIST_COVER_SIZE_REGEX = Regex("/cover/(?:small|medium|large)/")
-private val MAL_RESIZE_REGEX = Regex("/r/\d+x\d+/")
-private val MAL_LARGE_REGEX = Regex("(/images/(?:anime|manga)/\d+/\d+)(?<!l)\.(jpe?g|webp)$")
-private val GOOGLE_SIZE_REGEX = Regex("=[swh]\d+(?:-h\d+)?(?:-[a-z]+)*$")
-private val WP_THUMB_REGEX = Regex("-\d+x\d+\.(jpe?g|png|webp)$", RegexOption.IGNORE_CASE)
+private val MAL_RESIZE_REGEX = Regex("""/r/\d+x\d+/""")
+private val MAL_LARGE_REGEX = Regex("""(/images/(?:anime|manga)/\d+/\d+)(?<!l)\.(jpe?g|webp)$""")
+private val GOOGLE_SIZE_REGEX = Regex("""=[swh]\d+(?:-h\d+)?(?:-[a-z]+)*$""")
+private val WP_THUMB_REGEX = Regex("""-\d+x\d+\.(jpe?g|png|webp)$""", RegexOption.IGNORE_CASE)
 
 /**
  * Mild saturation + contrast lift for the enlarged backdrop
