@@ -917,6 +917,8 @@
     <string name="verse_synced">已同步</string>
     <string name="verse_sync_failed">同步失败，将重试</string>
     <string name="verse_generic_error">出了点问题，请重试。</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">社区商店</string>
     <string name="communityStores.sectionAnime">动画</string>
     <string name="communityStores.sectionManga">漫画、韩漫与国漫</string>
@@ -1255,6 +1257,7 @@
     <string name="verse_library_action_move">移动</string>
     <string name="verse_library_action_read">已读</string>
     <string name="verse_library_action_unread">未读</string>
+    <string name="verse_library_download_next">接下来 %1$d 个</string>
     <string name="verse_library_continue">继续</string>
     <string name="verse_library_error_sentence">加载你的书库时出错。</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

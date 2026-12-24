@@ -867,6 +867,8 @@
     <string name="verse_synced">Синхронизовано</string>
     <string name="verse_sync_failed">Синхронизација није успела, покушаће се поново</string>
     <string name="verse_generic_error">Нешто није у реду. Покушајте поново.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Продавнице заједнице</string>
     <string name="communityStores.sectionAnime">Аниме</string>
     <string name="communityStores.sectionManga">Манга, манхва и манхуа</string>
@@ -1205,6 +1207,7 @@
     <string name="verse_library_action_move">Премести</string>
     <string name="verse_library_action_read">Прочитано</string>
     <string name="verse_library_action_unread">Непрочитано</string>
+    <string name="verse_library_download_next">Следећих %1$d</string>
     <string name="verse_library_continue">Настави</string>
     <string name="verse_library_error_sentence">Нешто није у реду при учитавању ваше библиотеке.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

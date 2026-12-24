@@ -886,6 +886,8 @@
     <string name="verse_synced">Синхронізовано</string>
     <string name="verse_sync_failed">Не вдалося синхронізувати, буде повторна спроба</string>
     <string name="verse_generic_error">Щось пішло не так. Спробуйте ще раз.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Магазини спільноти</string>
     <string name="communityStores.sectionAnime">Аніме</string>
     <string name="communityStores.sectionManga">Манга, манхва та маньхуа</string>
@@ -1224,6 +1226,7 @@
     <string name="verse_library_action_move">Перемістити</string>
     <string name="verse_library_action_read">Прочитано</string>
     <string name="verse_library_action_unread">Не прочитано</string>
+    <string name="verse_library_download_next">Наступні %1$d</string>
     <string name="verse_library_continue">Продовжити</string>
     <string name="verse_library_error_sentence">Щось пішло не так під час завантаження вашої бібліотеки.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

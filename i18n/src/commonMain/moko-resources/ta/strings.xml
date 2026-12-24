@@ -894,6 +894,8 @@
     <string name="verse_synced">ஒத்திசைக்கப்பட்டது</string>
     <string name="verse_sync_failed">ஒத்திசைவு தோல்வி, மீண்டும் முயற்சிக்கும்</string>
     <string name="verse_generic_error">ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">சமூகக் கடைகள்</string>
     <string name="communityStores.sectionAnime">அனிமே</string>
     <string name="communityStores.sectionManga">மங்கா, மன்ஹ்வா மற்றும் மன்ஹுவா</string>
@@ -1232,6 +1234,7 @@
     <string name="verse_library_action_move">நகர்த்தவும்</string>
     <string name="verse_library_action_read">படிக்கப்பட்டது</string>
     <string name="verse_library_action_unread">படிக்கப்படவில்லை</string>
+    <string name="verse_library_download_next">அடுத்த %1$d</string>
     <string name="verse_library_continue">தொடரவும்</string>
     <string name="verse_library_error_sentence">உங்கள் நூலகத்தை ஏற்றுவதில் ஏதோ தவறு ஏற்பட்டது.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

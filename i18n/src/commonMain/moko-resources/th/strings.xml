@@ -900,6 +900,8 @@
     <string name="verse_synced">ซิงก์แล้ว</string>
     <string name="verse_sync_failed">ซิงก์ไม่สำเร็จ จะลองอีกครั้ง</string>
     <string name="verse_generic_error">เกิดข้อผิดพลาด โปรดลองอีกครั้ง</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">ร้านค้าชุมชน</string>
     <string name="communityStores.sectionAnime">อนิเมะ</string>
     <string name="communityStores.sectionManga">มังงะ มันฮวา และมันฮัว</string>
@@ -1238,6 +1240,7 @@
     <string name="verse_library_action_move">ย้าย</string>
     <string name="verse_library_action_read">อ่านแล้ว</string>
     <string name="verse_library_action_unread">ยังไม่อ่าน</string>
+    <string name="verse_library_download_next">ถัดไป %1$d</string>
     <string name="verse_library_continue">ดำเนินการต่อ</string>
     <string name="verse_library_error_sentence">เกิดข้อผิดพลาดขณะโหลดไลบรารีของคุณ</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

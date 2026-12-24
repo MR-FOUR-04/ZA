@@ -921,6 +921,8 @@
     <string name="verse_synced">Eşitlendi</string>
     <string name="verse_sync_failed">Eşitleme başarısız, tekrar denenecek</string>
     <string name="verse_generic_error">Bir şeyler ters gitti. Lütfen tekrar dene.</string>
+    <string name="verse_profile_error_username_unavailable">Bu kullanıcı adı alınmış veya izin verilmiyor. Başka bir tane seçin.</string>
+    <string name="verse_profile_error_no_google_account">Bu cihazda Google hesabı bulunamadı. Telefon ayarlarından bir hesap ekleyip tekrar deneyin.</string>
     <string name="communityStores.title">Topluluk mağazaları</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa ve manhua</string>
@@ -1259,6 +1261,7 @@
     <string name="verse_library_action_move">Taşı</string>
     <string name="verse_library_action_read">Okundu</string>
     <string name="verse_library_action_unread">Okunmadı</string>
+    <string name="verse_library_download_next">Sonraki %1$d</string>
     <string name="verse_library_continue">Devam et</string>
     <string name="verse_library_error_sentence">Kitaplığın yüklenirken bir şeyler ters gitti.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

@@ -424,6 +424,8 @@
     <string name="verse_synced">Sinxronlandi</string>
     <string name="verse_sync_failed">Sinxronlash muvaffaqiyatsiz, qayta uriniladi</string>
     <string name="verse_generic_error">Nimadir xato ketdi. Iltimos, qayta urining.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Hamjamiyat do‘konlari</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa va manhua</string>
@@ -762,6 +764,7 @@
     <string name="verse_library_action_move">Ko‘chirish</string>
     <string name="verse_library_action_read">O‘qilgan</string>
     <string name="verse_library_action_unread">O‘qilmagan</string>
+    <string name="verse_library_download_next">Keyingi %1$d</string>
     <string name="verse_library_continue">Davom etish</string>
     <string name="verse_library_error_sentence">Kutubxonangizni yuklashda xatolik yuz berdi.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>
