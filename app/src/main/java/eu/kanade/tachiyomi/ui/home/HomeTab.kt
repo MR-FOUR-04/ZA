@@ -46,7 +46,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -2378,9 +2378,10 @@ private fun HomeCatalogTabs(
         stringResource(MR.strings.verse_home_tab_top_rated),
         stringResource(MR.strings.verse_home_tab_picks),
     )
-    ScrollableTabRow(
+    // Fixed tab row: all five tabs always visible on screen,
+    // never hidden behind horizontal scrolling.
+    PrimaryTabRow(
         selectedTabIndex = selectedIndex,
-        edgePadding = 0.dp,
         containerColor = Color.Transparent,
         divider = {},
     ) {
@@ -2388,7 +2389,16 @@ private fun HomeCatalogTabs(
             Tab(
                 selected = selectedIndex == index,
                 onClick = { onSelect(index) },
-                text = { Text(label, maxLines = 1) },
+                text = {
+                    Text(
+                        label,
+                        maxLines = 2,
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontSize = 12.sp,
+                            lineHeight = 14.sp,
+                        ),
+                    )
+                },
                 unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
