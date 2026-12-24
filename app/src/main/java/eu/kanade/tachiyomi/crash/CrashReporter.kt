@@ -178,13 +178,16 @@ object CrashReporter {
             val traceLines = buildList {
                 add("Reason: $reasonName status=${info.status} importance=${info.importance}")
                 add("Process: ${info.processName}")
-                info.description?.takeIf { it.isNotBlank() }?.let { add("Description: ${it.take(300)}") }
+                // info.description is free-form OS text and the raw ANR
+                // trace carries thread names and file paths; neither is
+                // uploaded. Keep only stack-frame-shaped lines, matching
+                // the sanitized-by-construction rule for Java crashes.
                 runCatching {
                     info.traceInputStream?.bufferedReader()?.use { reader ->
                         var count = 0
                         while (count < 120) {
-                            val line = reader.readLine() ?: break
-                            if (line.isNotBlank()) {
+                            val line = reader.readLine()?.trim() ?: break
+                            if (line.startsWith("at ") || line.startsWith("#")) {
                                 add(line.take(300))
                                 count++
                             }

@@ -13,6 +13,7 @@ class TrackLoginActivity : BaseOAuthLoginActivity() {
             "myanimelist-auth" -> handleMyAnimeList(data)
             "shikimori-auth" -> handleShikimori(data)
             "simkl-auth" -> handleSimkl(data)
+            else -> returnToSettings()
         }
     }
 
@@ -25,59 +26,74 @@ class TrackLoginActivity : BaseOAuthLoginActivity() {
                 returnToSettings()
             }
         } else {
-            trackerManager.aniList.logout()
+            // Missing/invalid callback params: not a logout
+            // request. Anyone can fire this deep link, so
+            // treating it as logout let any app or web page
+            // sign the user out of their tracker.
             returnToSettings()
         }
     }
 
     private fun handleBangumi(data: Uri) {
         val code = data.getQueryParameter("code")
-        if (code != null) {
+        if (!code.isNullOrBlank()) {
             lifecycleScope.launchIO {
                 trackerManager.bangumi.login(code)
                 returnToSettings()
             }
         } else {
-            trackerManager.bangumi.logout()
+            // Missing/invalid callback params: not a logout
+            // request. Anyone can fire this deep link, so
+            // treating it as logout let any app or web page
+            // sign the user out of their tracker.
             returnToSettings()
         }
     }
 
     private fun handleMyAnimeList(data: Uri) {
         val code = data.getQueryParameter("code")
-        if (code != null) {
+        if (!code.isNullOrBlank()) {
             lifecycleScope.launchIO {
                 trackerManager.myAnimeList.login(code)
                 returnToSettings()
             }
         } else {
-            trackerManager.myAnimeList.logout()
+            // Missing/invalid callback params: not a logout
+            // request. Anyone can fire this deep link, so
+            // treating it as logout let any app or web page
+            // sign the user out of their tracker.
             returnToSettings()
         }
     }
 
     private fun handleShikimori(data: Uri) {
         val code = data.getQueryParameter("code")
-        if (code != null) {
+        if (!code.isNullOrBlank()) {
             lifecycleScope.launchIO {
                 trackerManager.shikimori.login(code)
                 returnToSettings()
             }
         } else {
-            trackerManager.shikimori.logout()
+            // Missing/invalid callback params: not a logout
+            // request. Anyone can fire this deep link, so
+            // treating it as logout let any app or web page
+            // sign the user out of their tracker.
             returnToSettings()
         }
     }
 
     private fun handleSimkl(data: Uri?) {
         val code = data?.getQueryParameter("code")
-        if (code != null) {
+        if (!code.isNullOrBlank()) {
             lifecycleScope.launchIO {
                 trackerManager.simkl.login(code)
                 returnToSettings()
             }
         } else {
-            trackerManager.simkl.logout()
+            // Missing/invalid callback params: not a logout
+            // request. Anyone can fire this deep link, so
+            // treating it as logout let any app or web page
+            // sign the user out of their tracker.
             returnToSettings()
         }
     }

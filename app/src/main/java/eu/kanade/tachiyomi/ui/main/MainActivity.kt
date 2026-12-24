@@ -159,6 +159,9 @@ import tachiyomi.i18n.aniyomi.http_server_start_failure
 import tachiyomi.i18n.unknown_error
 import tachiyomi.i18n.update_check_notification_download_complete
 import tachiyomi.i18n.verse_copied
+import tachiyomi.i18n.verse_local_import_failed
+import tachiyomi.i18n.verse_local_imported
+import tachiyomi.i18n.verse_local_importing
 import tachiyomi.i18n.verse_storage_full_body
 import tachiyomi.i18n.verse_storage_full_open_settings
 import tachiyomi.i18n.verse_storage_full_title
@@ -1152,22 +1155,52 @@ class MainActivity : BaseActivity() {
                 }
 
                 Intent.ACTION_VIEW -> {
-                    // Handling opening of backup files
-                    if (intent.data.toString().endsWith(".tachibk")) {
+                    val data = intent.data
+                    // Handling opening of backup files. Match on
+                    // the path, case-insensitively: the raw URI
+                    // string missed ".TACHIBK" and any URI with a
+                    // query/fragment appended by the sender.
+                    if (data?.path?.endsWith(".tachibk", ignoreCase = true) == true) {
                         navigator.popUntilRoot()
-                        navigator.push(VerseRestoreScreen(intent.data.toString()))
+                        navigator.push(VerseRestoreScreen(data.toString()))
                     }
-                    // Deep link to add anime extension repo
+                    // Deep link to add anime extension repo.
+                    // Only https repo URLs: a plain-http (or
+                    // file/javascript) repo index would let a
+                    // network attacker or another app feed
+                    // extension code into the confirm flow.
                     else if (intent.isAddAnimeExtensionStoreIntent()) {
-                        intent.data?.getQueryParameter("url")?.let { repoUrl ->
-                            navigator.popUntilRoot()
-                            navigator.push(AnimeExtensionStoresScreen(repoUrl))
-                        }
+                        intent.data?.getQueryParameter("url")
+                            ?.takeIf { it.startsWith("https://", ignoreCase = true) }
+                            ?.let { repoUrl ->
+                                navigator.popUntilRoot()
+                                navigator.push(AnimeExtensionStoresScreen(repoUrl))
+                            }
                     } // Deep link to add extension repo
                     else if (intent.scheme == "tachiyomi" && intent.data?.host == "add-repo") {
-                        intent.data?.getQueryParameter("url")?.let { repoUrl ->
-                            navigator.popUntilRoot()
-                            navigator.push(MangaExtensionStoresScreen(repoUrl))
+                        intent.data?.getQueryParameter("url")
+                            ?.takeIf { it.startsWith("https://", ignoreCase = true) }
+                            ?.let { repoUrl ->
+                                navigator.popUntilRoot()
+                                navigator.push(MangaExtensionStoresScreen(repoUrl))
+                            }
+                    }
+                    // A cbz/epub/video file opened from another
+                    // app: copy it into the local source, then
+                    // open search for its title.
+                    else if (data != null && LocalFileImport.isImportable(data, intent.type)) {
+                        navigator.popUntilRoot()
+                        toast(MR.strings.verse_local_importing)
+                        lifecycleScope.launchIO {
+                            val title = LocalFileImport.import(applicationContext, data, intent.type)
+                            withUIContext {
+                                if (title != null) {
+                                    toast(MR.strings.verse_local_imported)
+                                    navigator.push(UnifiedSearchScreen(initialQuery = title))
+                                } else {
+                                    toast(MR.strings.verse_local_import_failed)
+                                }
+                            }
                         }
                     }
                     null

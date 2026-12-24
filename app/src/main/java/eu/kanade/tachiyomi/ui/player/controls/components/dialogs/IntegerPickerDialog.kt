@@ -21,7 +21,7 @@ fun IntegerPickerDialog(
 ) {
     var newValue = defaultValue
     val values = (minValue..maxValue step step).toList()
-    val items = values.map { String.format(nameFormat, it) }.toImmutableList()
+    val items = values.map { String.format(java.util.Locale.US, nameFormat, it) }.toImmutableList()
 
     PlayerDialog(
         title = title,

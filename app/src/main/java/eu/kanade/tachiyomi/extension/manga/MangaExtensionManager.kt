@@ -78,6 +78,14 @@ class MangaExtensionManager(
     private val untrustedExtensionsMapFlow = MutableStateFlow(emptyMap<String, MangaExtension.Untrusted>())
     val untrustedExtensionsFlow = untrustedExtensionsMapFlow.mapExtensions(scope)
 
+    /**
+     * Installed extensions that failed to load, with the plain
+     * reason. Visible in the extensions list (with uninstall)
+     * instead of silently missing.
+     */
+    private val failedExtensionsMapFlow = MutableStateFlow(emptyMap<String, MangaExtension.Failed>())
+    val failedExtensionsFlow = failedExtensionsMapFlow.mapExtensions(scope)
+
     init {
         initExtensions()
         MangaExtensionInstallReceiver(InstallationListener()).register(context)
@@ -155,10 +163,16 @@ class MangaExtensionManager(
             untrustedExtensionsMapFlow.value = extensions
                 .filterIsInstance<MangaLoadResult.Untrusted>()
                 .associate { it.extension.pkgName to it.extension }
+
+            failedExtensionsMapFlow.value = extensions
+                .filterIsInstance<MangaLoadResult.Error>()
+                .mapNotNull { it.extension }
+                .associateBy { it.pkgName }
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e) { "Failed to load extensions" }
             installedExtensionsMapFlow.value = emptyMap()
             untrustedExtensionsMapFlow.value = emptyMap()
+            failedExtensionsMapFlow.value = emptyMap()
         }
 
         _isInitialized.value = true
@@ -249,17 +263,18 @@ class MangaExtensionManager(
                 changed = true
             } else if (availableExt != null) {
                 val hasUpdate = extension.updateExists(availableExt)
-                if (extension.hasUpdate != hasUpdate) {
-                    installedExtensionsMap[pkgName] = extension.copy(
-                        hasUpdate = hasUpdate,
-                        store = availableExt.store,
-                    )
-                } else {
-                    installedExtensionsMap[pkgName] = extension.copy(
-                        store = availableExt.store,
-                    )
+                // isObsolete clears again: a store that was
+                // temporarily unreachable (or re-added) must not
+                // leave the extension labelled orphaned forever.
+                val updated = extension.copy(
+                    hasUpdate = hasUpdate,
+                    isObsolete = false,
+                    store = availableExt.store,
+                )
+                if (updated != extension) {
+                    installedExtensionsMap[pkgName] = updated
+                    changed = true
                 }
-                changed = true
             }
         }
         if (changed) {
@@ -346,9 +361,18 @@ class MangaExtensionManager(
 
         untrustedExtensionsMapFlow.value -= extension.pkgName
 
-        MangaExtensionLoader.loadMangaExtensionFromPkgName(context, extension.pkgName)
-            .let { it as? MangaLoadResult.Success }
-            ?.let { registerNewExtension(it.extension) }
+        when (val result = MangaExtensionLoader.loadMangaExtensionFromPkgName(context, extension.pkgName)) {
+            is MangaLoadResult.Success -> registerNewExtension(result.extension)
+
+            // Trusted but still unloadable (broken classes,
+            // unsupported lib): stay visible as Failed with
+            // the reason instead of vanishing from every list.
+            is MangaLoadResult.Error -> result.extension?.let {
+                failedExtensionsMapFlow.value += it
+            }
+
+            is MangaLoadResult.Untrusted -> untrustedExtensionsMapFlow.value += result.extension
+        }
     }
 
     /**
@@ -357,6 +381,8 @@ class MangaExtensionManager(
      * @param extension The extension to be registered.
      */
     private fun registerNewExtension(extension: MangaExtension.Installed) {
+        failedExtensionsMapFlow.value -= extension.pkgName
+        iconMap.remove(extension.pkgName)
         installedExtensionsMapFlow.value += extension
     }
 
@@ -367,6 +393,8 @@ class MangaExtensionManager(
      * @param extension The extension to be registered.
      */
     private fun registerUpdatedExtension(extension: MangaExtension.Installed) {
+        failedExtensionsMapFlow.value -= extension.pkgName
+        iconMap.remove(extension.pkgName)
         installedExtensionsMapFlow.value += extension
     }
 
@@ -379,6 +407,8 @@ class MangaExtensionManager(
     private fun unregisterExtension(pkgName: String) {
         installedExtensionsMapFlow.value -= pkgName
         untrustedExtensionsMapFlow.value -= pkgName
+        failedExtensionsMapFlow.value -= pkgName
+        iconMap.remove(pkgName)
     }
 
     /**
@@ -398,7 +428,18 @@ class MangaExtensionManager(
 
         override fun onExtensionUntrusted(extension: MangaExtension.Untrusted) {
             installedExtensionsMapFlow.value -= extension.pkgName
+            failedExtensionsMapFlow.value -= extension.pkgName
             untrustedExtensionsMapFlow.value += extension
+            updatePendingUpdatesCount()
+        }
+
+        override fun onExtensionFailed(extension: MangaExtension.Failed) {
+            // An update that broke loading replaces the working
+            // entry: sources stop, but the extension stays
+            // visible with the reason and an uninstall action.
+            installedExtensionsMapFlow.value -= extension.pkgName
+            untrustedExtensionsMapFlow.value -= extension.pkgName
+            failedExtensionsMapFlow.value += extension
             updatePendingUpdatesCount()
         }
 

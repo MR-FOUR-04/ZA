@@ -54,7 +54,7 @@ internal class AnimeExtensionInstallReceiver(private val listener: Listener) : B
                     when (val result = getExtensionFromIntent(context, intent)) {
                         is AnimeLoadResult.Success -> listener.onExtensionInstalled(result.extension)
                         is AnimeLoadResult.Untrusted -> listener.onExtensionUntrusted(result.extension)
-                        else -> {}
+                        is AnimeLoadResult.Error -> result.extension?.let { listener.onExtensionFailed(it) }
                     }
                 }
             }
@@ -64,7 +64,7 @@ internal class AnimeExtensionInstallReceiver(private val listener: Listener) : B
                     when (val result = getExtensionFromIntent(context, intent)) {
                         is AnimeLoadResult.Success -> listener.onExtensionUpdated(result.extension)
                         is AnimeLoadResult.Untrusted -> listener.onExtensionUntrusted(result.extension)
-                        else -> {}
+                        is AnimeLoadResult.Error -> result.extension?.let { listener.onExtensionFailed(it) }
                     }
                 }
             }
@@ -99,7 +99,7 @@ internal class AnimeExtensionInstallReceiver(private val listener: Listener) : B
         val pkgName = getPackageNameFromIntent(intent)
         if (pkgName == null) {
             logcat(LogPriority.WARN) { "Package name not found" }
-            return AnimeLoadResult.Error
+            return AnimeLoadResult.Error()
         }
         return AnimeExtensionLoader.loadExtensionFromPkgName(context, pkgName)
     }
@@ -118,6 +118,7 @@ internal class AnimeExtensionInstallReceiver(private val listener: Listener) : B
         fun onExtensionInstalled(extension: AnimeExtension.Installed)
         fun onExtensionUpdated(extension: AnimeExtension.Installed)
         fun onExtensionUntrusted(extension: AnimeExtension.Untrusted)
+        fun onExtensionFailed(extension: AnimeExtension.Failed)
         fun onPackageUninstalled(pkgName: String)
     }
 

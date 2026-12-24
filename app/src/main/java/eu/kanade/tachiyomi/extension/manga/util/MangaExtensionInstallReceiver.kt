@@ -54,7 +54,7 @@ internal class MangaExtensionInstallReceiver(private val listener: Listener) : B
                     when (val result = getExtensionFromIntent(context, intent)) {
                         is MangaLoadResult.Success -> listener.onExtensionInstalled(result.extension)
                         is MangaLoadResult.Untrusted -> listener.onExtensionUntrusted(result.extension)
-                        else -> {}
+                        is MangaLoadResult.Error -> result.extension?.let { listener.onExtensionFailed(it) }
                     }
                 }
             }
@@ -64,7 +64,7 @@ internal class MangaExtensionInstallReceiver(private val listener: Listener) : B
                     when (val result = getExtensionFromIntent(context, intent)) {
                         is MangaLoadResult.Success -> listener.onExtensionUpdated(result.extension)
                         is MangaLoadResult.Untrusted -> listener.onExtensionUntrusted(result.extension)
-                        else -> {}
+                        is MangaLoadResult.Error -> result.extension?.let { listener.onExtensionFailed(it) }
                     }
                 }
             }
@@ -99,7 +99,7 @@ internal class MangaExtensionInstallReceiver(private val listener: Listener) : B
         val pkgName = getPackageNameFromIntent(intent)
         if (pkgName == null) {
             logcat(LogPriority.WARN) { "Package name not found" }
-            return MangaLoadResult.Error
+            return MangaLoadResult.Error()
         }
         return MangaExtensionLoader.loadMangaExtensionFromPkgName(context, pkgName)
     }
@@ -118,6 +118,7 @@ internal class MangaExtensionInstallReceiver(private val listener: Listener) : B
         fun onExtensionInstalled(extension: MangaExtension.Installed)
         fun onExtensionUpdated(extension: MangaExtension.Installed)
         fun onExtensionUntrusted(extension: MangaExtension.Untrusted)
+        fun onExtensionFailed(extension: MangaExtension.Failed)
         fun onPackageUninstalled(pkgName: String)
     }
 

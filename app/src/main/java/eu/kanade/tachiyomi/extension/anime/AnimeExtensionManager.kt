@@ -81,6 +81,14 @@ class AnimeExtensionManager(
     private val untrustedExtensionsMapFlow = MutableStateFlow(emptyMap<String, AnimeExtension.Untrusted>())
     val untrustedExtensionsFlow = untrustedExtensionsMapFlow.mapExtensions(scope)
 
+    /**
+     * Installed extensions that failed to load, with the plain
+     * reason. Visible in the extensions list (with uninstall)
+     * instead of silently missing.
+     */
+    private val failedExtensionsMapFlow = MutableStateFlow(emptyMap<String, AnimeExtension.Failed>())
+    val failedExtensionsFlow = failedExtensionsMapFlow.mapExtensions(scope)
+
     init {
         initAnimeExtensions()
         AnimeExtensionInstallReceiver(AnimeInstallationListener()).register(context)
@@ -160,10 +168,16 @@ class AnimeExtensionManager(
             untrustedExtensionsMapFlow.value = animeextensions
                 .filterIsInstance<AnimeLoadResult.Untrusted>()
                 .associate { it.extension.pkgName to it.extension }
+
+            failedExtensionsMapFlow.value = animeextensions
+                .filterIsInstance<AnimeLoadResult.Error>()
+                .mapNotNull { it.extension }
+                .associateBy { it.pkgName }
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e) { "Failed to load extensions" }
             installedExtensionsMapFlow.value = emptyMap()
             untrustedExtensionsMapFlow.value = emptyMap()
+            failedExtensionsMapFlow.value = emptyMap()
         }
 
         _isInitialized.value = true
@@ -254,17 +268,18 @@ class AnimeExtensionManager(
                 changed = true
             } else if (availableExt != null) {
                 val hasUpdate = extension.updateExists(availableExt)
-                if (extension.hasUpdate != hasUpdate) {
-                    installedExtensionsMap[pkgName] = extension.copy(
-                        hasUpdate = hasUpdate,
-                        store = availableExt.store,
-                    )
-                } else {
-                    installedExtensionsMap[pkgName] = extension.copy(
-                        store = availableExt.store,
-                    )
+                // isObsolete clears again: a store that was
+                // temporarily unreachable (or re-added) must not
+                // leave the extension labelled orphaned forever.
+                val updated = extension.copy(
+                    hasUpdate = hasUpdate,
+                    isObsolete = false,
+                    store = availableExt.store,
+                )
+                if (updated != extension) {
+                    installedExtensionsMap[pkgName] = updated
+                    changed = true
                 }
-                changed = true
             }
         }
         if (changed) {
@@ -351,9 +366,18 @@ class AnimeExtensionManager(
 
         untrustedExtensionsMapFlow.value -= extension.pkgName
 
-        AnimeExtensionLoader.loadExtensionFromPkgName(context, extension.pkgName)
-            .let { it as? AnimeLoadResult.Success }
-            ?.let { registerNewExtension(it.extension) }
+        when (val result = AnimeExtensionLoader.loadExtensionFromPkgName(context, extension.pkgName)) {
+            is AnimeLoadResult.Success -> registerNewExtension(result.extension)
+
+            // Trusted but still unloadable (broken classes,
+            // unsupported lib): stay visible as Failed with
+            // the reason instead of vanishing from every list.
+            is AnimeLoadResult.Error -> result.extension?.let {
+                failedExtensionsMapFlow.value += it
+            }
+
+            is AnimeLoadResult.Untrusted -> untrustedExtensionsMapFlow.value += result.extension
+        }
     }
 
     /**
@@ -362,6 +386,8 @@ class AnimeExtensionManager(
      * @param extension The anime extension to be registered.
      */
     private fun registerNewExtension(extension: AnimeExtension.Installed) {
+        failedExtensionsMapFlow.value -= extension.pkgName
+        iconMap.remove(extension.pkgName)
         installedExtensionsMapFlow.value += extension
     }
 
@@ -372,6 +398,8 @@ class AnimeExtensionManager(
      * @param extension The anime extension to be registered.
      */
     private fun registerUpdatedExtension(extension: AnimeExtension.Installed) {
+        failedExtensionsMapFlow.value -= extension.pkgName
+        iconMap.remove(extension.pkgName)
         installedExtensionsMapFlow.value += extension
     }
 
@@ -384,6 +412,8 @@ class AnimeExtensionManager(
     private fun unregisterAnimeExtension(pkgName: String) {
         installedExtensionsMapFlow.value -= pkgName
         untrustedExtensionsMapFlow.value -= pkgName
+        failedExtensionsMapFlow.value -= pkgName
+        iconMap.remove(pkgName)
     }
 
     /**
@@ -403,7 +433,18 @@ class AnimeExtensionManager(
 
         override fun onExtensionUntrusted(extension: AnimeExtension.Untrusted) {
             installedExtensionsMapFlow.value -= extension.pkgName
+            failedExtensionsMapFlow.value -= extension.pkgName
             untrustedExtensionsMapFlow.value += extension
+            updatePendingUpdatesCount()
+        }
+
+        override fun onExtensionFailed(extension: AnimeExtension.Failed) {
+            // An update that broke loading replaces the working
+            // entry: sources stop, but the extension stays
+            // visible with the reason and an uninstall action.
+            installedExtensionsMapFlow.value -= extension.pkgName
+            untrustedExtensionsMapFlow.value -= extension.pkgName
+            failedExtensionsMapFlow.value += extension
             updatePendingUpdatesCount()
         }
 

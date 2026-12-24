@@ -120,6 +120,11 @@ class AnimeExtensionsScreenModel(
                                 extension.name.contains(input, ignoreCase = true)
                         }
 
+                        is AnimeExtension.Failed -> extension.name.contains(
+                            input,
+                            ignoreCase = true,
+                        )
+
                         is AnimeExtension.Untrusted -> extension.name.contains(
                             input,
                             ignoreCase = true,
@@ -155,10 +160,15 @@ class AnimeExtensionsScreenModel(
                     val untrusted = _untrusted.filter(queryFilter(searchQuery)).map(
                         extensionMapper(downloads),
                     )
-                    if (installed.isNotEmpty() || untrusted.isNotEmpty()) {
+                    // Failed-to-load extensions sit with the installed
+                    // ones: visible with their reason, never missing.
+                    val failed = extensions.failed.filter(queryFilter(searchQuery)).map(
+                        extensionMapper(downloads),
+                    )
+                    if (installed.isNotEmpty() || untrusted.isNotEmpty() || failed.isNotEmpty()) {
                         val installedHeader =
                             AnimeExtensionUiModel.Header.Resource(MR.strings.ext_installed)
-                        itemsGroups[installedHeader] = installed + untrusted
+                        itemsGroups[installedHeader] = installed + untrusted + failed
                     }
 
                     val languagesWithExtensions = _available
