@@ -637,6 +637,8 @@
     <string name="verse_synced">समकालितम्</string>
     <string name="verse_sync_failed">समकालनं विफलम्, पुनः प्रयतिष्यते</string>
     <string name="verse_generic_error">किञ्चित् त्रुटं जातम्। कृपया पुनः प्रयतताम्।</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">समुदाय-आपणाः</string>
     <string name="communityStores.sectionAnime">अनिमे</string>
     <string name="communityStores.sectionManga">माङ्गा, म्यान्ह्वा, म्यान्हुआ च</string>
@@ -975,6 +977,7 @@
     <string name="verse_library_action_move">स्थानान्तरयतु</string>
     <string name="verse_library_action_read">पठितम्</string>
     <string name="verse_library_action_unread">अपठितम्</string>
+    <string name="verse_library_download_next">Next %1$d</string>
     <string name="verse_library_continue">अग्रे गच्छतु</string>
     <string name="verse_library_error_sentence">भवतः पुस्तकालयं भारयितुं किञ्चित् दोषः अभवत्।</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

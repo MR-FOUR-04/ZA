@@ -900,6 +900,8 @@
     <string name="verse_synced">Sincronizado</string>
     <string name="verse_sync_failed">A sincronização falhou, será repetida</string>
     <string name="verse_generic_error">Algo correu mal. Tente novamente.</string>
+    <string name="verse_profile_error_username_unavailable">Esse nome de usuário já está em uso ou não é permitido. Escolha outro.</string>
+    <string name="verse_profile_error_no_google_account">Nenhuma conta Google encontrada neste dispositivo. Adicione uma nas configurações do telefone e tente novamente.</string>
     <string name="communityStores.title">Lojas da comunidade</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa e manhua</string>
@@ -1238,6 +1240,7 @@
     <string name="verse_library_action_move">Mover</string>
     <string name="verse_library_action_read">Lido</string>
     <string name="verse_library_action_unread">Não lido</string>
+    <string name="verse_library_download_next">Seguintes %1$d</string>
     <string name="verse_library_continue">Continuar</string>
     <string name="verse_library_error_sentence">Algo correu mal ao carregar a sua biblioteca.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

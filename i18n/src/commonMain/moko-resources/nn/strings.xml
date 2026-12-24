@@ -334,6 +334,8 @@
     <string name="verse_synced">Synkronisert</string>
     <string name="verse_sync_failed">Synkroniseringa mislukkast, prøver på nytt</string>
     <string name="verse_generic_error">Noko gjekk gale. Prøv på nytt.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Fellesskapsbutikkar</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa &amp; manhua</string>
@@ -672,6 +674,7 @@
     <string name="verse_library_action_move">Flytt</string>
     <string name="verse_library_action_read">Lese</string>
     <string name="verse_library_action_unread">Ulesen</string>
+    <string name="verse_library_download_next">Neste %1$d</string>
     <string name="verse_library_continue">Hald fram</string>
     <string name="verse_library_error_sentence">Noko gjekk gale under innlasting av biblioteket ditt.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

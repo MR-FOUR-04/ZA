@@ -731,6 +731,8 @@
     <string name="verse_synced">Synchronizované</string>
     <string name="verse_sync_failed">Synchronizácia sa nepodarila, bude zopakovaná</string>
     <string name="verse_generic_error">Niečo sa pokazilo. Skúste to prosím znova.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Obchody komunity</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa a manhua</string>
@@ -1069,6 +1071,7 @@
     <string name="verse_library_action_move">Presunúť</string>
     <string name="verse_library_action_read">Prečítané</string>
     <string name="verse_library_action_unread">Neprečítané</string>
+    <string name="verse_library_download_next">Ďalších %1$d</string>
     <string name="verse_library_continue">Pokračovať</string>
     <string name="verse_library_error_sentence">Pri načítaní vašej knižnice sa niečo pokazilo.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

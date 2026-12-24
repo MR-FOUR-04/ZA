@@ -921,6 +921,8 @@
     <string name="verse_synced">Синхронизировано</string>
     <string name="verse_sync_failed">Не удалось синхронизировать, будет повторная попытка</string>
     <string name="verse_generic_error">Что-то пошло не так. Попробуйте ещё раз.</string>
+    <string name="verse_profile_error_username_unavailable">Это имя пользователя занято или запрещено. Выберите другое.</string>
+    <string name="verse_profile_error_no_google_account">На этом устройстве не найден аккаунт Google. Добавьте его в настройках телефона и попробуйте снова.</string>
     <string name="communityStores.title">Магазины сообщества</string>
     <string name="communityStores.sectionAnime">Аниме</string>
     <string name="communityStores.sectionManga">Манга, манхва и маньхуа</string>
@@ -1259,6 +1261,7 @@
     <string name="verse_library_action_move">Переместить</string>
     <string name="verse_library_action_read">Прочитано</string>
     <string name="verse_library_action_unread">Не прочитано</string>
+    <string name="verse_library_download_next">Следующие %1$d</string>
     <string name="verse_library_continue">Продолжить</string>
     <string name="verse_library_error_sentence">Что-то пошло не так при загрузке вашей библиотеки.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

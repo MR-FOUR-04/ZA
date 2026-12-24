@@ -906,6 +906,8 @@
     <string name="verse_synced">Sincronizat</string>
     <string name="verse_sync_failed">Sincronizarea a eșuat, se va reîncerca</string>
     <string name="verse_generic_error">Ceva nu a mers bine. Te rugăm să încerci din nou.</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">Magazine comunitare</string>
     <string name="communityStores.sectionAnime">Anime</string>
     <string name="communityStores.sectionManga">Manga, manhwa și manhua</string>
@@ -1244,6 +1246,7 @@
     <string name="verse_library_action_move">Mută</string>
     <string name="verse_library_action_read">Citit</string>
     <string name="verse_library_action_unread">Necitit</string>
+    <string name="verse_library_download_next">Următoarele %1$d</string>
     <string name="verse_library_continue">Continuă</string>
     <string name="verse_library_error_sentence">Ceva nu a mers bine la încărcarea bibliotecii tale.</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>

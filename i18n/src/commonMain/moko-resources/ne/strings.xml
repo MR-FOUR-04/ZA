@@ -921,6 +921,8 @@
     <string name="verse_synced">सिङ्क भयो</string>
     <string name="verse_sync_failed">सिङ्क असफल, फेरि प्रयास हुनेछ</string>
     <string name="verse_generic_error">केही गलत भयो। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="verse_profile_error_username_unavailable">That username is taken or not allowed. Choose a different one.</string>
+    <string name="verse_profile_error_no_google_account">No Google account was found on this device. Add one in your phone settings, then try again.</string>
     <string name="communityStores.title">समुदाय स्टोरहरू</string>
     <string name="communityStores.sectionAnime">एनिमे</string>
     <string name="communityStores.sectionManga">मांगा, म्यान्ह्वा र म्यान्हुआ</string>
@@ -1259,6 +1261,7 @@
     <string name="verse_library_action_move">सार्नुहोस्</string>
     <string name="verse_library_action_read">पढिएको</string>
     <string name="verse_library_action_unread">नपढिएको</string>
+    <string name="verse_library_download_next">अर्को %1$d</string>
     <string name="verse_library_continue">जारी राख्नुहोस्</string>
     <string name="verse_library_error_sentence">तपाईंको पुस्तकालय लोड गर्दा केही गडबड भयो।</string>
     <string name="verse_library_progress_short">%1$s/%2$s</string>
