@@ -73,14 +73,20 @@ class AppLanguageScreen : Screen() {
             }
         }
         var currentLanguage by remember {
-            mutableStateOf(AppCompatDelegate.getApplicationLocales().get(0)?.toLanguageTag() ?: "")
+            mutableStateOf(
+                LocaleHelper.withoutLatinDigitsExtension(
+                    AppCompatDelegate.getApplicationLocales().get(0)?.toLanguageTag() ?: "",
+                ),
+            )
         }
 
         LaunchedEffect(currentLanguage) {
             val locale = if (currentLanguage.isEmpty()) {
                 LocaleListCompat.getEmptyLocaleList()
             } else {
-                LocaleListCompat.forLanguageTags(currentLanguage)
+                LocaleListCompat.forLanguageTags(
+                    LocaleHelper.withLatinDigitsForArabic(currentLanguage),
+                )
             }
             AppCompatDelegate.setApplicationLocales(locale)
         }

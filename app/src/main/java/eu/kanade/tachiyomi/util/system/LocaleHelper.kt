@@ -16,6 +16,29 @@ import java.util.Locale
 object LocaleHelper {
 
     /**
+     * Verse always renders Western digits (0-9), including in
+     * Arabic: the Arabic app locale carries the Unicode
+     * numbering-system extension `nu-latn` (ar-u-nu-latn), so
+     * counts, dates, percentages and formatted strings use
+     * 123 instead of ١٢٣. Other languages keep their digits.
+     */
+    fun withLatinDigitsForArabic(tag: String): String {
+        if (tag.isBlank()) return tag
+        val locale = Locale.forLanguageTag(tag)
+        if (locale.language != "ar") return tag
+        return Locale.Builder()
+            .setLocale(locale)
+            .setUnicodeLocaleKeyword("nu", "latn")
+            .build()
+            .toLanguageTag()
+    }
+
+    /** Inverse of [withLatinDigitsForArabic] for language-picker comparisons. */
+    fun withoutLatinDigitsExtension(tag: String): String {
+        return tag.replace("-u-nu-latn", "", ignoreCase = true)
+    }
+
+    /**
      * Sorts by display name, except keeps the "all" (displayed as "Multi") locale at the top.
      */
     val comparator = { a: String, b: String ->

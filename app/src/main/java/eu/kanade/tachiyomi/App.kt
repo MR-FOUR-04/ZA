@@ -51,6 +51,7 @@ import eu.kanade.tachiyomi.network.NetworkPreferences
 import eu.kanade.tachiyomi.security.AppSignatureGuard
 import eu.kanade.tachiyomi.ui.base.delegate.SecureActivityDelegate
 import eu.kanade.tachiyomi.util.system.GLUtil
+import eu.kanade.tachiyomi.util.system.LocaleHelper
 import eu.kanade.tachiyomi.util.system.WebViewUtil
 import eu.kanade.tachiyomi.util.system.cancelNotification
 import eu.kanade.tachiyomi.util.system.notify
@@ -183,6 +184,21 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en"))
             }
             verseDefaults.edit().putBoolean("language_initialized", true).apply()
+        }
+
+        // Existing Arabic selections gain Western digits
+        // (ar -> ar-u-nu-latn) once; see LocaleHelper.
+        val currentLocales = AppCompatDelegate.getApplicationLocales()
+        if (!currentLocales.isEmpty) {
+            val tags = (0 until currentLocales.size()).mapNotNull {
+                currentLocales.get(it)?.toLanguageTag()
+            }
+            val normalized = tags.map { LocaleHelper.withLatinDigitsForArabic(it) }
+            if (normalized != tags) {
+                AppCompatDelegate.setApplicationLocales(
+                    LocaleListCompat.forLanguageTags(normalized.joinToString(",")),
+                )
+            }
         }
 
         // Updates widget update

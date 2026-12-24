@@ -364,7 +364,9 @@ class LanguagePickerScreen : Screen() {
                             // Apply right away: the whole picker
                             // re-renders in the tapped language.
                             AppCompatDelegate.setApplicationLocales(
-                                LocaleListCompat.forLanguageTags(language.tag),
+                                LocaleListCompat.forLanguageTags(
+                                    LocaleHelper.withLatinDigitsForArabic(language.tag),
+                                ),
                             )
                         },
                     )
