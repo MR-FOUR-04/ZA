@@ -71,6 +71,15 @@ class VerseBackendApi(
     private val client = networkHelper.client
     private val refreshMutex = Mutex()
 
+    /**
+     * Invoked when the backend definitively rejects the stored
+     * refresh token (401/403) and the local session is cleared, so
+     * the auth layer can drop its signed-in state instead of
+     * leaving a zombie session every call fails under. Wired by
+     * VerseAuthManager; transient refresh failures never fire it.
+     */
+    var onSessionInvalidated: (suspend () -> Unit)? = null
+
     // region Auth
 
     suspend fun signInWithGoogle(idToken: String, consentEmail: Boolean, nonce: String? = null): GoogleAuthResponse {
@@ -419,7 +428,8 @@ class VerseBackendApi(
         force: Boolean = false,
         failedAccessToken: String? = null,
     ): Boolean {
-        return refreshMutex.withLock {
+        var invalidated = false
+        val result = refreshMutex.withLock {
             val session = tokenStore.load() ?: return@withLock false
             if (failedAccessToken != null && session.accessToken != failedAccessToken) {
                 return@withLock true
@@ -441,8 +451,18 @@ class VerseBackendApi(
                     accessToken = null,
                 )
                 if (!body.isSuccessful) {
+                    val status = body.code
                     body.close()
-                    tokenStore.clear()
+                    // Only a definitive auth rejection (401/403:
+                    // refresh token revoked/expired/rotated away)
+                    // destroys the local session. A transient
+                    // 429/5xx keeps the tokens so the next call
+                    // can refresh again instead of forcing a
+                    // full Google sign-in after a server hiccup.
+                    if (status == 401 || status == 403) {
+                        tokenStore.clear()
+                        invalidated = true
+                    }
                     return@withLock false
                 }
                 val refreshed = json.decodeFromString<VerseSession>(body.body?.string().orEmpty())
@@ -458,6 +478,19 @@ class VerseBackendApi(
                 false
             }
         }
+        // Outside the mutex: the callback stops sync and clears
+        // per-account data, which must not run (or cancel the
+        // calling sync) while the refresh lock is held.
+        if (invalidated) {
+            try {
+                onSessionInvalidated?.invoke()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Cleanup failure must not mask the auth result.
+            }
+        }
+        return result
     }
 
     private suspend fun rawCall(

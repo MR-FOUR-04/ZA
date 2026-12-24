@@ -61,10 +61,19 @@ class BackupFileValidator(
             .flatMap { it.tracking }
             .map { it.syncId }
         val trackers = (animeTrackers + mangaTrackers).distinct()
+        // Unknown tracker ids (removed service, backup
+        // from another app) are reported too: silently
+        // dropping them promised a clean restore while
+        // that tracking data would not come back.
         val missingTrackers = trackers
-            .mapNotNull { trackerManager.get(it.toLong()) }
-            .filter { !it.isLoggedIn }
-            .map { it.name }
+            .mapNotNull { syncId ->
+                val tracker = trackerManager.get(syncId.toLong())
+                when {
+                    tracker == null -> "Tracker $syncId"
+                    !tracker.isLoggedIn -> tracker.name
+                    else -> null
+                }
+            }
             .sorted()
 
         return Results(missingSources, missingTrackers)

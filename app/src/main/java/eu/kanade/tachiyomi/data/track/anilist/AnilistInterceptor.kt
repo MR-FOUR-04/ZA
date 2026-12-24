@@ -29,24 +29,29 @@ class AnilistInterceptor(val anilist: Anilist, private var token: String?) : Int
         if (oauth == null) {
             oauth = anilist.loadOAuth()
         }
-        // Refresh access token if null or expired.
-        if (oauth!!.isExpired()) {
+        // Throw on null auth (checked before dereferencing:
+        // a cleared/corrupt stored OAuth must read as
+        // "not authenticated", not crash with an NPE).
+        val auth = oauth ?: throw IOException("No authentication token")
+        if (auth.isExpired()) {
             anilist.logout()
             throw IOException("Token expired")
         }
 
-        // Throw on null auth.
-        if (oauth == null) {
-            throw IOException("No authentication token")
-        }
-
         // Add the authorization header to the original request.
         val authRequest = originalRequest.newBuilder()
-            .addHeader("Authorization", "Bearer ${oauth!!.accessToken}")
+            .addHeader("Authorization", "Bearer ${auth.accessToken}")
             .header("User-Agent", "Aniyomi v${BuildConfig.VERSION_NAME} (${BuildConfig.APPLICATION_ID})")
             .build()
 
-        return chain.proceed(authRequest)
+        val response = chain.proceed(authRequest)
+        if (response.code == 401) {
+            // Token revoked server-side: drop the stale
+            // login so the UI asks to sign in again
+            // instead of failing every sync silently.
+            anilist.logout()
+        }
+        return response
     }
 
     /**

@@ -16,7 +16,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.collectAsState
@@ -66,7 +65,9 @@ import tachiyomi.i18n.aniyomi.label_show_seasons
 import tachiyomi.i18n.copy
 import tachiyomi.i18n.migrate
 import tachiyomi.i18n.migration_dialog_what_to_include
+import tachiyomi.i18n.unknown_error
 import tachiyomi.presentation.core.components.LabeledCheckbox
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
@@ -112,6 +113,12 @@ internal fun MigrateAnimeDialog(
                                 label = stringResource(flag.titleId),
                                 checked = selectedFlags[index],
                                 onCheckedChange = { selectedFlags[index] = it },
+                            )
+                        }
+                        if (state.hasError) {
+                            Text(
+                                text = stringResource(MR.strings.unknown_error),
+                                color = MaterialTheme.colorScheme.error,
                             )
                         }
                     } else {
@@ -173,13 +180,16 @@ internal fun MigrateAnimeDialog(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                             onClick = {
                                 scope.launchIO {
-                                    screenModel.migrateAnime(
+                                    val migrated = screenModel.migrateAnime(
                                         oldAnime,
                                         newAnime,
                                         false,
                                         AnimeMigrationFlags.getSelectedFlagsBitMap(selectedFlags, flags),
                                     )
-                                    withUIContext { onPopScreen() }
+                                    // Failure stays in the dialog with
+                                    // an error instead of popping as
+                                    // if migration had succeeded.
+                                    if (migrated) withUIContext { onPopScreen() }
                                 }
                             },
                         ) {
@@ -189,14 +199,13 @@ internal fun MigrateAnimeDialog(
                             colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                             onClick = {
                                 scope.launchIO {
-                                    screenModel.migrateAnime(
+                                    val migrated = screenModel.migrateAnime(
                                         oldAnime,
                                         newAnime,
                                         true,
                                         AnimeMigrationFlags.getSelectedFlagsBitMap(selectedFlags, flags),
                                     )
-
-                                    withUIContext { onPopScreen() }
+                                    if (migrated) withUIContext { onPopScreen() }
                                 }
                             },
                         ) {
@@ -238,14 +247,17 @@ internal class MigrateAnimeDialogScreenModel(
         newAnime: Anime,
         replace: Boolean,
         flags: Int,
-    ) {
+    ): Boolean {
         migrateFlags.set(flags)
-        val source = sourceManager.get(newAnime.source) ?: return
+        val source = sourceManager.get(newAnime.source) ?: run {
+            mutableState.update { it.copy(hasError = true) }
+            return false
+        }
         val prevSource = sourceManager.get(oldAnime.source)
 
-        mutableState.update { it.copy(isMigrating = true) }
+        mutableState.update { it.copy(isMigrating = true, hasError = false) }
 
-        try {
+        return try {
             migrateAnimeInternal(
                 oldSource = prevSource,
                 newSource = source,
@@ -254,10 +266,11 @@ internal class MigrateAnimeDialogScreenModel(
                 replace = replace,
                 flags = flags,
             )
-        } catch (_: Throwable) {
-            // Explicitly stop if an error occurred; the dialog normally gets popped at the end
-            // anyway
             mutableState.update { it.copy(isMigrating = false) }
+            true
+        } catch (_: Throwable) {
+            mutableState.update { it.copy(isMigrating = false, hasError = true) }
+            false
         }
     }
 
@@ -281,6 +294,13 @@ internal class MigrateAnimeDialogScreenModel(
             fetchEpisodes = true,
         ).getOrThrow()
 
+        // A target with no episodes (wrong match, dead
+        // source, challenge page) must not replace the
+        // old entry: abort before anything destructive.
+        check(getEpisodesByAnimeId.await(newAnime.id).isNotEmpty()) {
+            "Migration target has no episodes"
+        }
+
         // Update chapters read, bookmark and dateFetch
         if (migrateEpisodes) {
             val prevAnimeEpisodes = getEpisodesByAnimeId.await(oldAnime.id)
@@ -300,6 +320,8 @@ internal class MigrateAnimeDialogScreenModel(
                         updatedEpisode = updatedEpisode.copy(
                             dateFetch = prevEpisode.dateFetch,
                             bookmark = prevEpisode.bookmark,
+                            lastSecondSeen = prevEpisode.lastSecondSeen,
+                            totalSeconds = prevEpisode.totalSeconds,
                         )
                     }
 
@@ -337,17 +359,6 @@ internal class MigrateAnimeDialogScreenModel(
             .takeIf { it.isNotEmpty() }
             ?.let { insertTrack.awaitAll(it) }
 
-        // Delete downloaded
-        if (deleteDownloaded) {
-            if (oldSource != null) {
-                downloadManager.deleteAnime(oldAnime, oldSource)
-            }
-        }
-
-        if (replace) {
-            updateAnime.awaitUpdateFavorite(oldAnime.id, favorite = false)
-        }
-
         // Update custom cover (recheck if custom cover exists)
         if (migrateCustomCover && oldAnime.hasCustomCover()) {
             coverCache.setCustomCoverToCache(
@@ -364,6 +375,9 @@ internal class MigrateAnimeDialogScreenModel(
             )
         }
 
+        // Favorite the new entry BEFORE any destructive
+        // step: if anything above throws, the old entry
+        // stays in the library with downloads intact.
         updateAnime.await(
             AnimeUpdate(
                 id = newAnime.id,
@@ -373,10 +387,20 @@ internal class MigrateAnimeDialogScreenModel(
                 dateAdded = if (replace) oldAnime.dateAdded else Instant.now().toEpochMilli(),
             ),
         )
+
+        if (replace) {
+            updateAnime.awaitUpdateFavorite(oldAnime.id, favorite = false)
+        }
+
+        // Delete downloaded last: irreversible.
+        if (deleteDownloaded && oldSource != null) {
+            downloadManager.deleteAnime(oldAnime, oldSource)
+        }
     }
 
     @Immutable
     data class State(
         val isMigrating: Boolean = false,
+        val hasError: Boolean = false,
     )
 }

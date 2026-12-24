@@ -22,7 +22,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.collectAsState
@@ -64,8 +63,6 @@ import eu.kanade.tachiyomi.data.track.Tracker
 import eu.kanade.tachiyomi.data.track.TrackerManager
 import eu.kanade.tachiyomi.data.track.model.AnimeTrackSearch
 import eu.kanade.tachiyomi.util.lang.convertEpochMillisZone
-import eu.kanade.tachiyomi.util.system.copyToClipboard
-import eu.kanade.tachiyomi.util.system.openInBrowser
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.catch
@@ -101,6 +98,7 @@ import tachiyomi.i18n.track_remove_start_date_conf_text
 import tachiyomi.i18n.track_started_reading_date
 import tachiyomi.presentation.core.components.LabeledCheckbox
 import tachiyomi.presentation.core.components.material.AlertDialogContent
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -187,7 +185,6 @@ data class AnimeTrackInfoDialogHomeScreen(
                     )
                 }
             },
-            onOpenInBrowser = { openTrackerInBrowser(context, it) },
             onRemoved = {
                 navigator.push(
                     TrackerAnimeRemoveScreen(
@@ -197,26 +194,8 @@ data class AnimeTrackInfoDialogHomeScreen(
                     ),
                 )
             },
-            onCopyLink = { context.copyTrackerLink(it) },
             onTogglePrivate = screenModel::togglePrivate,
         )
-    }
-
-    /**
-     * Opens registered tracker url in browser
-     */
-    private fun openTrackerInBrowser(context: Context, trackItem: AnimeTrackItem) {
-        val url = trackItem.track?.remoteUrl ?: return
-        if (url.isNotBlank()) {
-            context.openInBrowser(url)
-        }
-    }
-
-    private fun Context.copyTrackerLink(trackItem: AnimeTrackItem) {
-        val url = trackItem.track?.remoteUrl ?: return
-        if (url.isNotBlank()) {
-            copyToClipboard(url, url)
-        }
     }
 
     private class Model(

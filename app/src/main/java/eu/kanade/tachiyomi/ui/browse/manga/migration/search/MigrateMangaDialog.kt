@@ -11,7 +11,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.collectAsState
@@ -54,7 +53,9 @@ import tachiyomi.i18n.aniyomi.action_show_manga
 import tachiyomi.i18n.copy
 import tachiyomi.i18n.migrate
 import tachiyomi.i18n.migration_dialog_what_to_include
+import tachiyomi.i18n.unknown_error
 import tachiyomi.presentation.core.components.LabeledCheckbox
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
@@ -99,6 +100,12 @@ internal fun MigrateMangaDialog(
                             onCheckedChange = { selectedFlags[index] = it },
                         )
                     }
+                    if (state.hasError) {
+                        Text(
+                            text = stringResource(MR.strings.unknown_error),
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
                 }
             },
             confirmButton = {
@@ -121,13 +128,16 @@ internal fun MigrateMangaDialog(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                         onClick = {
                             scope.launchIO {
-                                screenModel.migrateManga(
+                                val migrated = screenModel.migrateManga(
                                     oldManga,
                                     newManga,
                                     false,
                                     MangaMigrationFlags.getSelectedFlagsBitMap(selectedFlags, flags),
                                 )
-                                withUIContext { onPopScreen() }
+                                // Failure stays in the dialog with an
+                                // error instead of popping as if the
+                                // migration had succeeded.
+                                if (migrated) withUIContext { onPopScreen() }
                             }
                         },
                     ) {
@@ -137,14 +147,13 @@ internal fun MigrateMangaDialog(
                         colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                         onClick = {
                             scope.launchIO {
-                                screenModel.migrateManga(
+                                val migrated = screenModel.migrateManga(
                                     oldManga,
                                     newManga,
                                     true,
                                     MangaMigrationFlags.getSelectedFlagsBitMap(selectedFlags, flags),
                                 )
-
-                                withUIContext { onPopScreen() }
+                                if (migrated) withUIContext { onPopScreen() }
                             }
                         },
                     ) {
@@ -184,20 +193,28 @@ internal class MigrateMangaDialogScreenModel(
         newManga: Manga,
         replace: Boolean,
         flags: Int,
-    ) {
+    ): Boolean {
         migrateFlags.set(flags)
-        val source = sourceManager.get(newManga.source) ?: return
+        val source = sourceManager.get(newManga.source) ?: run {
+            mutableState.update { it.copy(hasError = true) }
+            return false
+        }
         val prevSource = sourceManager.get(oldManga.source)
 
-        mutableState.update { it.copy(isMigrating = true) }
+        mutableState.update { it.copy(isMigrating = true, hasError = false) }
 
-        try {
+        return try {
             val chapters = source.getMangaUpdate(
                 newManga.toSManga(),
                 emptyList(),
                 fetchDetails = false,
                 fetchChapters = true,
             ).chapters()
+
+            // A target with no chapters (wrong match, dead
+            // source, challenge page) must not replace the
+            // old entry: abort before anything destructive.
+            check(chapters.isNotEmpty()) { "Migration target has no chapters" }
 
             migrateMangaInternal(
                 oldSource = prevSource,
@@ -208,10 +225,11 @@ internal class MigrateMangaDialogScreenModel(
                 replace = replace,
                 flags = flags,
             )
-        } catch (_: Throwable) {
-            // Explicitly stop if an error occurred; the dialog normally gets popped at the end
-            // anyway
             mutableState.update { it.copy(isMigrating = false) }
+            true
+        } catch (_: Throwable) {
+            mutableState.update { it.copy(isMigrating = false, hasError = true) }
+            false
         }
     }
 
@@ -229,11 +247,10 @@ internal class MigrateMangaDialogScreenModel(
         val migrateCustomCover = MangaMigrationFlags.hasCustomCover(flags)
         val deleteDownloaded = MangaMigrationFlags.hasDeleteDownloaded(flags)
 
-        try {
-            syncChaptersWithSource.await(sourceChapters, newManga, newSource)
-        } catch (_: Exception) {
-            // Worst case, chapters won't be synced
-        }
+        // Not swallowed: proceeding on a failed sync would
+        // apply progress to a stale/empty list and still
+        // unfavorite + delete downloads of the old entry.
+        syncChaptersWithSource.await(sourceChapters, newManga, newSource)
 
         // Update chapters read, bookmark and dateFetch
         if (migrateChapters) {
@@ -254,6 +271,7 @@ internal class MigrateMangaDialogScreenModel(
                         updatedChapter = updatedChapter.copy(
                             dateFetch = prevChapter.dateFetch,
                             bookmark = prevChapter.bookmark,
+                            lastPageRead = prevChapter.lastPageRead,
                         )
                     }
 
@@ -291,17 +309,6 @@ internal class MigrateMangaDialogScreenModel(
             .takeIf { it.isNotEmpty() }
             ?.let { insertTrack.awaitAll(it) }
 
-        // Delete downloaded
-        if (deleteDownloaded) {
-            if (oldSource != null) {
-                downloadManager.deleteManga(oldManga, oldSource)
-            }
-        }
-
-        if (replace) {
-            updateManga.awaitUpdateFavorite(oldManga.id, favorite = false)
-        }
-
         // Update custom cover (recheck if custom cover exists)
         if (migrateCustomCover && oldManga.hasCustomCover()) {
             coverCache.setCustomCoverToCache(
@@ -310,6 +317,9 @@ internal class MigrateMangaDialogScreenModel(
             )
         }
 
+        // Favorite the new entry BEFORE any destructive step:
+        // if anything above throws, the old entry is still
+        // in the library with its downloads intact.
         updateManga.await(
             MangaUpdate(
                 id = newManga.id,
@@ -319,10 +329,20 @@ internal class MigrateMangaDialogScreenModel(
                 dateAdded = if (replace) oldManga.dateAdded else Instant.now().toEpochMilli(),
             ),
         )
+
+        if (replace) {
+            updateManga.awaitUpdateFavorite(oldManga.id, favorite = false)
+        }
+
+        // Delete downloaded last: irreversible.
+        if (deleteDownloaded && oldSource != null) {
+            downloadManager.deleteManga(oldManga, oldSource)
+        }
     }
 
     @Immutable
     data class State(
         val isMigrating: Boolean = false,
+        val hasError: Boolean = false,
     )
 }

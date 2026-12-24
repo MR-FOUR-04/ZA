@@ -48,7 +48,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -97,6 +96,7 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.theme.VerseCover
 import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.VerseShimmerProvider
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.components.CoverCard
 import eu.kanade.presentation.theme.components.SectionHeader
@@ -181,6 +181,7 @@ import tachiyomi.i18n.work_relation_side_story
 import tachiyomi.i18n.work_relation_spin_off
 import tachiyomi.i18n.work_relation_summary
 import tachiyomi.presentation.core.components.material.Scaffold
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**
@@ -1613,6 +1614,11 @@ fun WorkAdaptationBanner(
 /** Skeleton placeholder: hero, primary action, and cover rows while loading. */
 @Composable
 fun WorkSkeleton(modifier: Modifier = Modifier) {
+    VerseShimmerProvider { WorkSkeletonContent(modifier) }
+}
+
+@Composable
+private fun WorkSkeletonContent(modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth()) {
         Box(
             modifier = Modifier

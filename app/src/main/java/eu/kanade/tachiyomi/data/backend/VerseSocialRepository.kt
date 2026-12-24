@@ -507,7 +507,13 @@ class VerseSocialRepository(
             try {
                 lists += api.getList(listId)
             } catch (e: VerseBackendException) {
-                if (e.statusCode != 404) return Result.failure(e)
+                // 404 (deleted) and 403 (not ours / made private
+                // by another account on this device) skip just
+                // that list; failing the whole load would wedge
+                // My lists behind one stale id forever.
+                if (e.statusCode != 404 && e.statusCode != 403) {
+                    return Result.failure(e)
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

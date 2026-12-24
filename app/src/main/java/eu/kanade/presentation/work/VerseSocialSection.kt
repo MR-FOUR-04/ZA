@@ -30,7 +30,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -75,6 +74,7 @@ import tachiyomi.i18n.verse_work_list_visibility
 import tachiyomi.i18n.verse_work_rating_mal
 import tachiyomi.i18n.verse_work_ratings_load_failed
 import tachiyomi.i18n.verse_work_ratings_unavailable
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**

@@ -57,7 +57,12 @@ class MyAnimeListInterceptor(private val myanimelist: MyAnimeList) : Interceptor
             throw MALTokenRefreshFailed()
         }
 
-        if (response.code == 401) {
+        if (response.code == 400 || response.code == 401) {
+            // 400 invalid_grant: refresh token revoked or
+            // already rotated. Retrying can never succeed,
+            // so surface login expiry for re-auth instead
+            // of a generic refresh failure forever.
+            response.close()
             myanimelist.setAuthExpired()
             throw MALTokenExpired()
         }

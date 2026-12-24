@@ -163,6 +163,7 @@ fun Screen.animeHistoryTab(
                         AnimeHistoryScreen(
                             state = state,
                             searchQuery = searchQuery,
+                            onClearSearch = { screenModel.search(null) },
                             snackbarHostState = snackbarHostState,
                             onClickCover = { navigator.push(AnimeScreen(it)) },
                             onClickResume = screenModel::getNextEpisodeForAnime,

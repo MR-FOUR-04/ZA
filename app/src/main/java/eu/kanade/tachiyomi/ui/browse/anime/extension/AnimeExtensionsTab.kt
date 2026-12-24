@@ -3,7 +3,6 @@ package eu.kanade.tachiyomi.ui.browse.anime.extension
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -31,6 +30,7 @@ import tachiyomi.i18n.ext_confirm_remove
 import tachiyomi.i18n.ext_remove
 import tachiyomi.i18n.extensionStores
 import tachiyomi.i18n.remove_private_extension_message
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable

@@ -80,17 +80,18 @@ class BackupCreator(
 
     suspend fun backup(uri: Uri, options: BackupOptions): String {
         var file: UniFile? = null
+        // Only a file we actually opened/truncated may be
+        // deleted on failure. A manual backup target the
+        // user picked (often their previous backup) must
+        // survive a failure that happens while gathering
+        // data, before anything was written to it.
+        var openedForWrite = false
         try {
             file = if (isAutoBackup) {
-                // Get dir of file and create
                 val dir = UniFile.fromUri(context, uri)
-                // Delete older backups
-                dir?.listFiles { _, filename -> FILENAME_REGEX.matches(filename) }
-                    .orEmpty()
-                    .sortedByDescending { it.name }
-                    .drop(MAX_AUTO_BACKUPS - 1)
-                    .forEach { it.delete() }
-                // Create new file to place backup
+                // Older auto-backups are pruned only after
+                // the new one is written and validated
+                // (below), never before it exists.
                 dir?.createFile(getFilename())
             } else {
                 UniFile.fromUri(context, uri)
@@ -130,6 +131,24 @@ class BackupCreator(
                 backupCustomButton = backupCustomButtons(options),
             )
 
+            // Nothing selected / nothing to back up: fail
+            // before truncating the target file, instead
+            // of overwriting a good backup with an empty
+            // shell that passes validation.
+            val hasContent = backup.backupManga.isNotEmpty() ||
+                backup.backupAnime.isNotEmpty() ||
+                backup.backupCategories.isNotEmpty() ||
+                backup.backupAnimeCategories.isNotEmpty() ||
+                backup.backupPreferences.isNotEmpty() ||
+                backup.backupSourcePreferences.isNotEmpty() ||
+                backup.backupExtensions.isNotEmpty() ||
+                backup.backupCustomButton.isNotEmpty() ||
+                backup.backupMangaExtensionStores.isNotEmpty() ||
+                backup.backupAnimeExtensionStores.isNotEmpty()
+            if (!hasContent) {
+                throw IllegalStateException(context.stringResource(MR.strings.empty_backup_error))
+            }
+
             // Stream the backup into the gzip file sink entry by entry
             // instead of materializing the whole backup as one ByteArray
             // next to the full object graph (OOM on low-RAM devices with
@@ -140,6 +159,7 @@ class BackupCreator(
             // one whole-message encode. Peak extra memory is one
             // entry's bytes instead of the whole decompressed backup.
             var writtenBytes = 0L
+            openedForWrite = true
             file.openOutputStream()
                 .also {
                     // Force overwrite old file
@@ -189,6 +209,17 @@ class BackupCreator(
             BackupFileValidator(context).validate(fileUri)
 
             if (isAutoBackup) {
+                // New backup is valid: now prune older ones
+                // down to the retention limit.
+                UniFile.fromUri(context, uri)
+                    ?.listFiles { _, filename -> FILENAME_REGEX.matches(filename) }
+                    .orEmpty()
+                    .sortedByDescending { it.name }
+                    .drop(MAX_AUTO_BACKUPS)
+                    .forEach { it.delete() }
+            }
+
+            if (isAutoBackup) {
                 backupPreferences.lastAutoBackupTimestamp().set(Instant.now().toEpochMilli())
             } else {
                 backupPreferences.lastManualBackupTimestamp().set(Instant.now().toEpochMilli())
@@ -197,7 +228,9 @@ class BackupCreator(
             return fileUri.toString()
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
-            file?.delete()
+            if (openedForWrite || isAutoBackup) {
+                file?.delete()
+            }
             throw e
         }
     }

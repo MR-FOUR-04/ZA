@@ -23,6 +23,7 @@ import eu.kanade.tachiyomi.data.backup.restore.restorers.MangaExtensionStoreRest
 import eu.kanade.tachiyomi.data.backup.restore.restorers.MangaRestorer
 import eu.kanade.tachiyomi.data.backup.restore.restorers.PreferenceRestorer
 import eu.kanade.tachiyomi.util.system.createFileInCacheDir
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
@@ -105,7 +106,11 @@ class BackupRestorer(
     }
 
     private suspend fun restoreFromFile(uri: Uri, options: RestoreOptions) {
-        val backup = BackupDecoder(context).decode(uri)
+        // Same decompressed bound as validation: the file
+        // can change between validate and restore (or
+        // arrive via sync), and a gzip bomb must fail as
+        // an invalid backup, not OOM the restore worker.
+        val backup = BackupDecoder(context).decode(uri, MAX_BACKUP_BYTES)
 
         // Store source mapping for error messages
         val backupAnimeMaps = backup.backupAnimeSources
@@ -117,7 +122,7 @@ class BackupRestorer(
             restoreAmount += backup.backupManga.size + backup.backupAnime.size
         }
         if (options.categories) {
-            restoreAmount += 2 // +2 for anime and manga categories
+            restoreAmount += 1 // one progress tick for both category sets
         }
         if (options.appSettings) {
             restoreAmount += 1
@@ -172,13 +177,34 @@ class BackupRestorer(
         }
     }
 
+    /**
+     * Runs one restore section in isolation: a failure
+     * (corrupt prefs, full storage, bad store entry) is
+     * recorded in the error log and the remaining
+     * sections still restore, instead of cancelling the
+     * whole coroutineScope mid-restore and leaving a
+     * silently half-restored library. Cancellation
+     * still propagates.
+     */
+    private suspend fun restoreSection(name: String, block: suspend () -> Unit) {
+        try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            errors.add(Date() to "$name: ${e.message}")
+        }
+    }
+
     private fun CoroutineScope.restoreCategories(
         backupAnimeCategories: List<BackupCategory>,
         backupMangaCategories: List<BackupCategory>,
     ) = launch {
         ensureActive()
-        animeCategoriesRestorer(backupAnimeCategories)
-        mangaCategoriesRestorer(backupMangaCategories)
+        restoreSection("Categories") {
+            animeCategoriesRestorer(backupAnimeCategories)
+            mangaCategoriesRestorer(backupMangaCategories)
+        }
 
         val progress = restoreProgress.incrementAndGet()
         notifier.showRestoreProgress(
@@ -235,8 +261,10 @@ class BackupRestorer(
         categories: List<BackupCategory>?,
     ) = launch {
         ensureActive()
-        if (preferenceRestorer.restoreApp(preferences, categories)) {
-            tierWriteFailed = true
+        restoreSection("App settings") {
+            if (preferenceRestorer.restoreApp(preferences, categories)) {
+                tierWriteFailed = true
+            }
         }
 
         val progress = restoreProgress.incrementAndGet()
@@ -250,7 +278,9 @@ class BackupRestorer(
 
     private fun CoroutineScope.restoreSourcePreferences(preferences: List<BackupSourcePreferences>) = launch {
         ensureActive()
-        preferenceRestorer.restoreSource(preferences)
+        restoreSection("Source settings") {
+            preferenceRestorer.restoreSource(preferences)
+        }
 
         val progress = restoreProgress.incrementAndGet()
         notifier.showRestoreProgress(
@@ -327,7 +357,9 @@ class BackupRestorer(
 
     private fun CoroutineScope.restoreCustomButtons(customButtons: List<BackupCustomButtons>) = launch {
         ensureActive()
-        customButtonRestorer(customButtons)
+        restoreSection("Custom buttons") {
+            customButtonRestorer(customButtons)
+        }
 
         val progress = restoreProgress.incrementAndGet()
         notifier.showRestoreProgress(
@@ -340,7 +372,9 @@ class BackupRestorer(
 
     private fun CoroutineScope.restoreExtensions(extensions: List<BackupExtension>) = launch {
         ensureActive()
-        extensionsRestorer.restoreExtensions(extensions)
+        restoreSection("Extensions") {
+            extensionsRestorer.restoreExtensions(extensions)
+        }
 
         val progress = restoreProgress.incrementAndGet()
         notifier.showRestoreProgress(
@@ -368,5 +402,9 @@ class BackupRestorer(
             // Empty
         }
         return File("")
+    }
+
+    private companion object {
+        const val MAX_BACKUP_BYTES = 128L * 1024 * 1024
     }
 }

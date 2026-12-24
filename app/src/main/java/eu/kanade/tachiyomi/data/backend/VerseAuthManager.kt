@@ -62,6 +62,20 @@ class VerseAuthManager(
     )
     val state: StateFlow<VerseAuthState> = _state.asStateFlow()
 
+    init {
+        // The API clears stored tokens when the backend rejects
+        // the refresh token; mirror that here so the UI stops
+        // presenting a signed-in profile whose every call fails,
+        // and per-account cleanup (sync stop, local social data)
+        // runs exactly as on a manual sign-out.
+        api.onSessionInvalidated = {
+            if (_state.value is VerseAuthState.SignedIn) {
+                _state.value = VerseAuthState.SignedOut
+                onSignedOut()
+            }
+        }
+    }
+
     val currentUser: VerseUser?
         get() = (_state.value as? VerseAuthState.SignedIn)?.user
 
@@ -270,7 +284,11 @@ class VerseAuthManager(
     }
 
     private fun updateStoredUser(user: VerseUser) {
-        tokenStore.load()?.let { tokenStore.save(it.copy(user = user)) }
+        // No stored session means sign-out (or expiry) landed
+        // while this update was in flight: never resurrect a
+        // signed-in state that has no tokens behind it.
+        val session = tokenStore.load() ?: return
+        tokenStore.save(session.copy(user = user))
         _state.value = VerseAuthState.SignedIn(user, needsUsername = user.username == null)
     }
 
