@@ -1249,6 +1249,6 @@
     <string name="verse_home_tab_most_viewed">Элбэх көрүллүбүт</string>
     <string name="verse_home_tab_most_popular">Саамай биллэр</string>
     <string name="verse_home_tab_top_rated">Үрдүк сыанабыллаах</string>
-    <string name="verse_home_tab_picks">Asgard Verse таланнара</string>
+    <string name="verse_home_tab_picks">Asgard таланнара</string>
     <string name="verse_home_picks_empty">Талан өссө суох. Сотору көрөөрүҥ.</string>
 </resources>

@@ -1648,6 +1648,6 @@
     <string name="verse_home_tab_most_viewed">Meest bekeken</string>
     <string name="verse_home_tab_most_popular">Populairst</string>
     <string name="verse_home_tab_top_rated">Hoogst beoordeeld</string>
-    <string name="verse_home_tab_picks">Asgard Verse-selectie</string>
+    <string name="verse_home_tab_picks">Asgard-selectie</string>
     <string name="verse_home_picks_empty">Nog geen selectie. Kom snel terug.</string>
 </resources>

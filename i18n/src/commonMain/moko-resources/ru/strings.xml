@@ -1686,6 +1686,6 @@
     <string name="verse_home_tab_most_viewed">Самые просматриваемые</string>
     <string name="verse_home_tab_most_popular">Самые популярные</string>
     <string name="verse_home_tab_top_rated">С высоким рейтингом</string>
-    <string name="verse_home_tab_picks">Выбор Asgard Verse</string>
+    <string name="verse_home_tab_picks">Выбор Asgard</string>
     <string name="verse_home_picks_empty">Пока нет выбора. Загляните позже.</string>
 </resources>

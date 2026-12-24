@@ -1406,6 +1406,6 @@
     <string name="verse_home_tab_most_viewed">Most viewed</string>
     <string name="verse_home_tab_most_popular">Most popular</string>
     <string name="verse_home_tab_top_rated">Top rated</string>
-    <string name="verse_home_tab_picks">Asgard Verse picks</string>
+    <string name="verse_home_tab_picks">Asgard picks</string>
     <string name="verse_home_picks_empty">No picks yet. Check back soon.</string>
 </resources>

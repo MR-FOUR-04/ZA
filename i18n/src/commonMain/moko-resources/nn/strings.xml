@@ -1103,6 +1103,6 @@
     <string name="verse_home_tab_most_viewed">Mest sett</string>
     <string name="verse_home_tab_most_popular">Mest populære</string>
     <string name="verse_home_tab_top_rated">Høgast vurdert</string>
-    <string name="verse_home_tab_picks">Asgard Verse-utval</string>
+    <string name="verse_home_tab_picks">Asgard-utval</string>
     <string name="verse_home_picks_empty">Ingen utval enno. Kom snart attende.</string>
 </resources>

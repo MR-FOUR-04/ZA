@@ -1535,6 +1535,6 @@
     <string name="verse_home_tab_most_viewed">Më të shikuarat</string>
     <string name="verse_home_tab_most_popular">Më të njohurat</string>
     <string name="verse_home_tab_top_rated">Më të vlerësuarat</string>
-    <string name="verse_home_tab_picks">Zgjedhjet e Asgard Verse</string>
+    <string name="verse_home_tab_picks">Zgjedhjet e Asgard</string>
     <string name="verse_home_picks_empty">Ende nuk ka zgjedhje. Kthehuni së shpejti.</string>
 </resources>

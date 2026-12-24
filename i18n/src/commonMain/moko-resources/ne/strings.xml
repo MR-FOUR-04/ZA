@@ -1685,6 +1685,6 @@
     <string name="verse_home_tab_most_viewed">सबैभन्दा धेरै हेरिएको</string>
     <string name="verse_home_tab_most_popular">सबैभन्दा लोकप्रिय</string>
     <string name="verse_home_tab_top_rated">शीर्ष मूल्याङ्कन</string>
-    <string name="verse_home_tab_picks">Asgard Verse का छनोटहरू</string>
+    <string name="verse_home_tab_picks">Asgard का छनोटहरू</string>
     <string name="verse_home_picks_empty">अहिलेसम्म कुनै छनोट छैन। चाँडै फेरि हेर्नुहोस्।</string>
 </resources>
