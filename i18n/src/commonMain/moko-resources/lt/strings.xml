@@ -1521,6 +1521,6 @@
     <string name="verse_home_tab_most_viewed">Labiausiai žiūrimi</string>
     <string name="verse_home_tab_most_popular">Populiariausi</string>
     <string name="verse_home_tab_top_rated">Geriausiai įvertinti</string>
-    <string name="verse_home_tab_picks">Asgard Verse pasirinkimai</string>
+    <string name="verse_home_tab_picks">Asgard pasirinkimai</string>
     <string name="verse_home_picks_empty">Dar nėra pasirinkimų. Užsukite vėliau.</string>
 </resources>

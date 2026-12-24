@@ -1102,6 +1102,6 @@
     <string name="verse_home_tab_most_viewed">အကြည့်အများဆုံး</string>
     <string name="verse_home_tab_most_popular">လူကြိုက်အများဆုံး</string>
     <string name="verse_home_tab_top_rated">အဆင့်အမြင့်ဆုံး</string>
-    <string name="verse_home_tab_picks">Asgard Verse ရွေးချယ်မှုများ</string>
+    <string name="verse_home_tab_picks">Asgard ရွေးချယ်မှုများ</string>
     <string name="verse_home_picks_empty">ရွေးချယ်မှုများ မရှိသေးပါ။ မကြာမီ ပြန်ကြည့်ပါ။</string>
 </resources>

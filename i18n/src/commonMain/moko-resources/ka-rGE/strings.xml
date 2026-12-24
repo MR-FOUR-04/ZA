@@ -1259,6 +1259,6 @@
     <string name="verse_home_tab_most_viewed">ყველაზე ნანახი</string>
     <string name="verse_home_tab_most_popular">ყველაზე პოპულარული</string>
     <string name="verse_home_tab_top_rated">უმაღლესი რეიტინგი</string>
-    <string name="verse_home_tab_picks">Asgard Verse-ის არჩევანი</string>
+    <string name="verse_home_tab_picks">Asgard-ის არჩევანი</string>
     <string name="verse_home_picks_empty">ჯერ არჩევანი არ არის. მალე შეამოწმეთ.</string>
 </resources>

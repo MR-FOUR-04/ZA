@@ -1580,6 +1580,6 @@
     <string name="verse_home_tab_most_viewed">Visvairāk skatītie</string>
     <string name="verse_home_tab_most_popular">Populārākie</string>
     <string name="verse_home_tab_top_rated">Augstāk novērtētie</string>
-    <string name="verse_home_tab_picks">Asgard Verse izvēles</string>
+    <string name="verse_home_tab_picks">Asgard izvēles</string>
     <string name="verse_home_picks_empty">Vēl nav izvēļu. Ieskatieties drīz.</string>
 </resources>

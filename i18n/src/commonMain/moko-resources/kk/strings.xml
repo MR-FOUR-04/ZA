@@ -1538,6 +1538,6 @@
     <string name="verse_home_tab_most_viewed">Ең көп қаралған</string>
     <string name="verse_home_tab_most_popular">Ең танымал</string>
     <string name="verse_home_tab_top_rated">Ең жоғары бағаланған</string>
-    <string name="verse_home_tab_picks">Asgard Verse таңдауы</string>
+    <string name="verse_home_tab_picks">Asgard таңдауы</string>
     <string name="verse_home_picks_empty">Әзірге таңдау жоқ. Жақында қайта қараңыз.</string>
 </resources>

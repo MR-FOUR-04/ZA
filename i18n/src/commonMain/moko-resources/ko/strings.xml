@@ -1622,6 +1622,6 @@
     <string name="verse_home_tab_most_viewed">가장 많이 본</string>
     <string name="verse_home_tab_most_popular">인기</string>
     <string name="verse_home_tab_top_rated">평점 높은</string>
-    <string name="verse_home_tab_picks">Asgard Verse 추천</string>
+    <string name="verse_home_tab_picks">Asgard 추천</string>
     <string name="verse_home_picks_empty">아직 추천이 없습니다. 곧 다시 확인하세요.</string>
 </resources>

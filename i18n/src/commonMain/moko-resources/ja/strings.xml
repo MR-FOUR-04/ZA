@@ -1669,6 +1669,6 @@
     <string name="verse_home_tab_most_viewed">最も見られている</string>
     <string name="verse_home_tab_most_popular">人気</string>
     <string name="verse_home_tab_top_rated">高評価</string>
-    <string name="verse_home_tab_picks">Asgard Verseのおすすめ</string>
+    <string name="verse_home_tab_picks">Asgardのおすすめ</string>
     <string name="verse_home_picks_empty">まだおすすめがありません。また後で確認してください。</string>
 </resources>
