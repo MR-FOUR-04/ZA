@@ -2277,7 +2277,7 @@ class WorkMetadataService(
         // judges identity. First variant with a confident
         // candidate wins; a transport failure throws at once
         // (cooldown discipline lives in jikanGet).
-        var best: Pair<JikanMedia, Int>? = null
+        var bestPair: Pair<JikanMedia, Int>? = null
         for (variant in searchTitleVariants(title)) {
             val query = URLEncoder.encode(variant, "UTF-8")
             val search = jikanGet<JikanSearchResponse>(
@@ -2286,7 +2286,7 @@ class WorkMetadataService(
             // Same confidence gate as AniList: fuzzy containment
             // is not identity. Ties break toward a scored,
             // newer entry instead of provider order.
-            best = search.data.orEmpty()
+            bestPair = search.data.orEmpty()
                 .mapNotNull { candidate ->
                     TitleNormalizer.confidentScore(title, candidate.titleVariants())
                         ?.let { confidence -> candidate to confidence }
@@ -2296,9 +2296,9 @@ class WorkMetadataService(
                         .thenBy { it.first.score != null }
                         .thenBy { it.first.year ?: 0 },
                 )
-            if (best != null) break
+            if (bestPair != null) break
         }
-        val best = best ?: return null
+        val best = bestPair ?: return null
         val (bestMedia, confidence) = best
 
         val malId = bestMedia.malId ?: return null

@@ -217,7 +217,7 @@ class ExternalIntents {
             addExtrasAndFlags(true, this)
 
             val headers = Bundle()
-            HeaderSanitizer.sanitizePairs(video.headers.orEmpty()).forEach {
+            HeaderSanitizer.sanitizePairs(video.headers?.toList().orEmpty()).forEach {
                 headers.putString(it.first, it.second)
             }
 

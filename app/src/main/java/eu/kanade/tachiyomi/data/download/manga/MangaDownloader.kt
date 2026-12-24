@@ -67,6 +67,7 @@ import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.download_insufficient_space
 import tachiyomi.i18n.aniyomi.download_queue_size_warning
 import tachiyomi.i18n.download_notifier_split_page_not_found
+import tachiyomi.i18n.download_notifier_unknown_error
 import tachiyomi.i18n.page_list_empty_error
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
