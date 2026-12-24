@@ -32,7 +32,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,6 +55,7 @@ import tachiyomi.i18n.aniyomi.player_sheets_sub_misc_title
 import tachiyomi.i18n.aniyomi.player_sheets_sub_override_ass
 import tachiyomi.i18n.aniyomi.player_sheets_sub_position
 import tachiyomi.i18n.aniyomi.player_sheets_sub_scale
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt

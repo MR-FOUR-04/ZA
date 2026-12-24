@@ -39,7 +39,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -127,6 +126,7 @@ import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.system.updaterEnabled
 import eu.kanade.tachiyomi.util.view.setComposeContent
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
@@ -178,6 +178,7 @@ import tachiyomi.i18n.verse_update_verify_failed_message
 import tachiyomi.i18n.verse_update_verify_failed_title
 import tachiyomi.mi.data.AnimeDatabase
 import tachiyomi.presentation.core.components.material.Scaffold
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.util.collectAsState
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -394,8 +395,12 @@ class MainActivity : BaseActivity() {
 
         val startTime = System.currentTimeMillis()
         splashScreen?.setKeepOnScreenCondition {
+            // No artificial minimum: the splash leaves as soon as
+            // the first frame is ready (handleIntentAction sets
+            // ready on every path); the cap only guards a path
+            // that never signals readiness.
             val elapsed = System.currentTimeMillis() - startTime
-            elapsed <= SPLASH_MIN_DURATION || (!ready && elapsed <= SPLASH_MAX_DURATION)
+            !ready && elapsed <= SPLASH_MAX_DURATION
         }
         setSplashScreenExitAnimation(splashScreen)
 
@@ -456,6 +461,10 @@ class MainActivity : BaseActivity() {
         // App updates wait until first-run is over.
         LaunchedEffect(firstRunDone) {
             if (!firstRunDone || updatePromptShown) return@LaunchedEffect
+            // Let Home's first catalog load win the network and
+            // main thread; the prompt loses nothing by arriving
+            // a couple of seconds after the first frame.
+            delay(UPDATE_CHECK_DELAY_MS)
             if (updaterEnabled) {
                 try {
                     // A downloaded update is offered for install by
@@ -594,6 +603,7 @@ class MainActivity : BaseActivity() {
 
         LaunchedEffect(Unit) {
             try {
+                delay(UPDATE_CHECK_DELAY_MS)
                 updateState = Injekt.get<VerseUpdateChecker>().checkOnLaunch()
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e)
@@ -1282,6 +1292,6 @@ class MainActivity : BaseActivity() {
 private const val OFFICIAL_DOWNLOAD_URL = "https://asgardverse.com"
 
 // Splash screen
-private const val SPLASH_MIN_DURATION = 500 // ms
 private const val SPLASH_MAX_DURATION = 5000 // ms
+private const val UPDATE_CHECK_DELAY_MS = 2500L
 private const val SPLASH_EXIT_ANIM_DURATION = 400L // ms

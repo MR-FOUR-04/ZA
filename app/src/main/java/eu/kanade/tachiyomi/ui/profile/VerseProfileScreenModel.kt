@@ -10,6 +10,7 @@ import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.data.backend.VerseAuthManager
 import eu.kanade.tachiyomi.data.backend.VerseAuthState
 import eu.kanade.tachiyomi.data.backend.VerseBackendConfig
+import eu.kanade.tachiyomi.data.backend.VerseBackendException
 import eu.kanade.tachiyomi.data.backend.VerseSignInResult
 import eu.kanade.tachiyomi.data.backend.VerseSocialRepository
 import eu.kanade.tachiyomi.data.backend.VerseSyncManager
@@ -1202,12 +1203,20 @@ class VerseProfileScreenModel(
                 if (published) refreshSignedInData()
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                // A username conflict/invalid name is the one
+                // profile failure the user can fix by typing:
+                // name it instead of the generic error.
+                val code = (e as? VerseBackendException)?.errorCode.orEmpty()
                 publishWorking(generation) {
                     it.copy(
                         isWorking = false,
                         workingOp = null,
-                        error = "profile_update_failed",
+                        error = if (code.contains("username")) {
+                            "username_unavailable"
+                        } else {
+                            "profile_update_failed"
+                        },
                     )
                 }
             }

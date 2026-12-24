@@ -48,7 +48,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -82,6 +81,7 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import coil3.compose.AsyncImage
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.VerseShimmerProvider
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.components.EmptyState
 import eu.kanade.presentation.theme.components.VersePrimaryButton
@@ -115,6 +115,7 @@ import tachiyomi.i18n.verse_create_list
 import tachiyomi.i18n.verse_delete
 import tachiyomi.i18n.verse_delete_account
 import tachiyomi.i18n.verse_delete_account_confirm
+import tachiyomi.i18n.verse_discover_offline_banner
 import tachiyomi.i18n.verse_display_name
 import tachiyomi.i18n.verse_downloads_see_titles
 import tachiyomi.i18n.verse_edit_profile
@@ -132,6 +133,8 @@ import tachiyomi.i18n.verse_profile_account
 import tachiyomi.i18n.verse_profile_avatar_too_large
 import tachiyomi.i18n.verse_profile_creating_list
 import tachiyomi.i18n.verse_profile_deleting_account
+import tachiyomi.i18n.verse_profile_error_no_google_account
+import tachiyomi.i18n.verse_profile_error_username_unavailable
 import tachiyomi.i18n.verse_profile_following_empty
 import tachiyomi.i18n.verse_profile_following_title
 import tachiyomi.i18n.verse_profile_last_synced
@@ -167,6 +170,7 @@ import tachiyomi.i18n.verse_syncing
 import tachiyomi.i18n.verse_username_hint
 import tachiyomi.i18n.verse_username_label
 import tachiyomi.presentation.core.components.material.Scaffold
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 import java.text.DateFormat
 import java.util.Date
@@ -602,7 +606,7 @@ internal fun VerseProfileContent(
 
     state.error?.let { errorCode ->
         val retryAction: (() -> Unit)? = when (errorCode) {
-            "profile_update_failed" -> {
+            "profile_update_failed", "username_unavailable" -> {
                 {
                     screenModel.dismissError()
                     openEditProfileDialog()
@@ -675,10 +679,23 @@ internal fun VerseProfileContent(
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     Text(
                         stringResource(
-                            if (errorCode == "avatar_too_large") {
-                                MR.strings.verse_profile_avatar_too_large
-                            } else {
-                                MR.strings.verse_generic_error
+                            when (errorCode) {
+                                "avatar_too_large" ->
+                                    MR.strings.verse_profile_avatar_too_large
+
+                                "no_google_account" ->
+                                    MR.strings.verse_profile_error_no_google_account
+
+                                "network_error" ->
+                                    MR.strings.verse_discover_offline_banner
+
+                                "sign_in_not_configured" ->
+                                    MR.strings.verse_profile_sign_in_unavailable
+
+                                "username_unavailable" ->
+                                    MR.strings.verse_profile_error_username_unavailable
+
+                                else -> MR.strings.verse_generic_error
                             },
                         ),
                     )
@@ -813,6 +830,11 @@ internal fun VerseProfileContent(
 /** Shimmering placeholder mirroring the profile layout while auth loads. */
 @Composable
 private fun ProfileSkeleton(modifier: Modifier = Modifier) {
+    VerseShimmerProvider { ProfileSkeletonContent(modifier) }
+}
+
+@Composable
+private fun ProfileSkeletonContent(modifier: Modifier = Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(VerseSpacing.md),
@@ -1586,7 +1608,7 @@ private fun ChooseUsernameContent(onSave: (String) -> Unit) {
             )
             VerseTextField(
                 value = username,
-                onValueChange = { username = it.trimStart().removePrefix("@") },
+                onValueChange = { username = it.trimStart().removePrefix("@").take(30) },
                 label = stringResource(MR.strings.verse_username_label),
                 supportingText = stringResource(MR.strings.verse_username_hint),
                 singleLine = true,
@@ -1736,7 +1758,7 @@ private fun EditProfileDialog(
                 )
                 VerseTextField(
                     value = username,
-                    onValueChange = { username = it.trimStart().removePrefix("@") },
+                    onValueChange = { username = it.trimStart().removePrefix("@").take(30) },
                     label = stringResource(MR.strings.verse_username_label),
                     supportingText = stringResource(MR.strings.verse_username_hint),
                     singleLine = true,
@@ -1744,14 +1766,14 @@ private fun EditProfileDialog(
                 )
                 VerseTextField(
                     value = displayName,
-                    onValueChange = { displayName = it },
+                    onValueChange = { displayName = it.take(50) },
                     label = stringResource(MR.strings.verse_display_name),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 VerseTextField(
                     value = bio,
-                    onValueChange = { bio = it },
+                    onValueChange = { bio = it.take(300) },
                     label = stringResource(MR.strings.verse_bio),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -1788,7 +1810,7 @@ private fun CreateListDialog(
     onCreate: (title: String, isPublic: Boolean) -> Unit,
 ) {
     var title by rememberSaveable { mutableStateOf("") }
-    var isPublic by rememberSaveable { mutableStateOf(true) }
+    var isPublic by rememberSaveable { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
         text = {

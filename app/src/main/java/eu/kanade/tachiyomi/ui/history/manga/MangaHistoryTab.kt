@@ -160,6 +160,7 @@ fun Screen.mangaHistoryTab(
                         MangaHistoryScreen(
                             state = state,
                             searchQuery = searchQuery,
+                            onClearSearch = { screenModel.search(null) },
                             snackbarHostState = snackbarHostState,
                             onClickCover = { navigator.push(MangaScreen(it)) },
                             onClickResume = screenModel::getNextChapterForManga,

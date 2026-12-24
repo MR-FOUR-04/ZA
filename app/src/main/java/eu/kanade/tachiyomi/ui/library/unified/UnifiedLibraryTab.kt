@@ -82,7 +82,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
@@ -138,6 +137,7 @@ import cafe.adriel.voyager.navigator.tab.TabOptions
 import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.theme.VerseCover
 import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.VerseShimmerProvider
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.components.EmptyState
 import eu.kanade.presentation.theme.components.ErrorState
@@ -169,6 +169,7 @@ import tachiyomi.domain.library.manga.model.MangaLibrarySort
 import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_download
 import tachiyomi.i18n.action_move_category
 import tachiyomi.i18n.action_select_all
 import tachiyomi.i18n.action_sort
@@ -183,6 +184,7 @@ import tachiyomi.i18n.action_sort_unread_count
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.no_next_episode
 import tachiyomi.i18n.check_for_updates
+import tachiyomi.i18n.download_unread
 import tachiyomi.i18n.home_hero_continue
 import tachiyomi.i18n.information_no_entries_found
 import tachiyomi.i18n.label_library
@@ -209,6 +211,7 @@ import tachiyomi.i18n.verse_library_continue
 import tachiyomi.i18n.verse_library_create_list
 import tachiyomi.i18n.verse_library_discover_titles
 import tachiyomi.i18n.verse_library_done
+import tachiyomi.i18n.verse_library_download_next
 import tachiyomi.i18n.verse_library_empty_sentence
 import tachiyomi.i18n.verse_library_error_sentence
 import tachiyomi.i18n.verse_library_filter
@@ -262,6 +265,7 @@ import tachiyomi.i18n.work_type_anime
 import tachiyomi.i18n.work_type_manga
 import tachiyomi.i18n.work_type_manhwa
 import tachiyomi.presentation.core.components.material.Scaffold
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**
@@ -312,6 +316,7 @@ data object UnifiedLibraryTab : Tab {
         var filterSheetSession by rememberSaveable { mutableStateOf(0) }
         var showOverflowMenu by remember { mutableStateOf(false) }
         var showTierDialog by rememberSaveable { mutableStateOf(false) }
+        var showDownloadDialog by rememberSaveable { mutableStateOf(false) }
         var selectedCategoryKey by rememberSaveable { mutableStateOf<String?>(null) }
 
         // -1 when the picked list is hidden by the current
@@ -769,6 +774,7 @@ data object UnifiedLibraryTab : Tab {
                             maxHeight = chromePlan?.bottomCap,
                             onHeightChanged = { bottomBarHeightPx = it },
                             onCategories = screenModel::openChangeCategoryDialog,
+                            onDownload = { showDownloadDialog = true },
                             onMarkRead = { screenModel.markSelectionRead(true) },
                             onMarkUnread = { screenModel.markSelectionRead(false) },
                             onRemove = screenModel::openDeleteDialog,
@@ -1484,6 +1490,54 @@ data object UnifiedLibraryTab : Tab {
             )
         }
 
+        if (showDownloadDialog) {
+            AlertDialog(
+                onDismissRequest = { showDownloadDialog = false },
+                title = {
+                    Text(text = stringResource(MR.strings.action_download))
+                },
+                text = {
+                    Column {
+                        listOf(1, 5, 10, 25).forEach { amount ->
+                            TextButton(
+                                onClick = {
+                                    showDownloadDialog = false
+                                    screenModel.downloadSelection(amount)
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(
+                                    text = stringResource(
+                                        MR.strings.verse_library_download_next,
+                                        amount,
+                                    ),
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
+                        TextButton(
+                            onClick = {
+                                showDownloadDialog = false
+                                screenModel.downloadSelection(null)
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(
+                                text = stringResource(MR.strings.download_unread),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                },
+                confirmButton = {},
+                dismissButton = {
+                    TextButton(onClick = { showDownloadDialog = false }) {
+                        Text(text = stringResource(MR.strings.action_cancel))
+                    }
+                },
+            )
+        }
+
         if (showTierDialog) {
             ContentTierDialog(onDismiss = { showTierDialog = false })
         }
@@ -1914,6 +1968,7 @@ private fun selectionChromePlan(
     val doneText = stringResource(MR.strings.verse_library_done)
     val bottomLabels = listOf(
         stringResource(MR.strings.verse_library_action_move),
+        stringResource(MR.strings.action_download),
         stringResource(MR.strings.verse_library_action_read),
         stringResource(MR.strings.verse_library_action_unread),
         stringResource(MR.strings.verse_library_remove),
@@ -2002,7 +2057,7 @@ private fun selectionChromePlan(
         val topMinPx = minOf(topMinRowPx, topMinStackedPx)
         val topFixedPx = statusTopPx + with(density) { 64.dp.roundToPx() }
         val bottomMinPx = minOf(bottomRowPx, bottomGridPx)
-        // The 2x2 grid is the fallback where the row shape
+        // The two-column grid is the fallback where the row shape
         // cannot keep the content reserve: it is used where
         // it measures shorter, and in the capped cells
         // below, where its wider label columns keep two
@@ -2165,9 +2220,10 @@ private fun selectionCountLinePx(
 
 /**
  * The bottom bar's two shape heights in pixels, surface
- * padding included: four actions across (each label wraps
- * at a quarter of the bar width) and the 2x2 grid (each
- * label wraps at half width, two rows). An action's height
+ * padding included: all actions across (each label wraps
+ * at its share of the bar width) and the two-column grid
+ * (each label wraps at half width; a trailing odd action
+ * spans full width). An action's height
  * is its 56dp floor or its vertical padding, 24dp icon, 4dp
  * spacing and wrapped label, whichever is taller.
  */
@@ -2194,14 +2250,19 @@ private fun selectionBottomHeightsPx(
     }
     val barPx = with(density) { barWidth.roundToPx() }
     val padPx = with(density) { VerseSpacing.sm.roundToPx() }
-    val rowColPx = (barPx - padPx * 2) / 4
+    val rowColPx = (barPx - padPx * 2) / labels.size
     val rowPx = padPx * 2 + labels.maxOf { actionHeightPx(it, rowColPx) }
     val gridColPx = (barPx - padPx * 2 - padPx) / 2
-    val gridPx = padPx *
-        2 +
-        maxOf(actionHeightPx(labels[0], gridColPx), actionHeightPx(labels[1], gridColPx)) +
-        padPx +
-        maxOf(actionHeightPx(labels[2], gridColPx), actionHeightPx(labels[3], gridColPx))
+    // Grid rows of two; a trailing odd action spans the full
+    // width, so its label wraps at the wider column.
+    val gridRowsPx = labels.chunked(2).sumOf { row ->
+        if (row.size == 2) {
+            maxOf(actionHeightPx(row[0], gridColPx), actionHeightPx(row[1], gridColPx))
+        } else {
+            actionHeightPx(row[0], barPx - padPx * 2)
+        }
+    }
+    val gridPx = padPx * 2 + gridRowsPx + padPx * (labels.chunked(2).size - 1)
     return rowPx to gridPx
 }
 
@@ -2269,13 +2330,14 @@ private fun SelectionBottomBar(
     maxHeight: Dp?,
     onHeightChanged: (Int) -> Unit,
     onCategories: () -> Unit,
+    onDownload: () -> Unit,
     onMarkRead: () -> Unit,
     onMarkUnread: () -> Unit,
     onRemove: () -> Unit,
 ) {
     // The bar reports its laid-out height so the chrome plan
     // can budget the top bar against the Scaffold height
-    // minus this bar. The 2x2 shape (two rows of two) is the
+    // minus this bar. The grid shape (rows of two) is the
     // plan's fallback where it measures shorter than the
     // four-across row; the height cap applies only where
     // even the minimum chrome cannot fit the Scaffold
@@ -2326,14 +2388,21 @@ private fun SelectionBottomBar(
                             modifier = Modifier.weight(1f),
                         )
                         SelectionAction(
+                            icon = Icons.Outlined.Download,
+                            label = stringResource(MR.strings.action_download),
+                            onClick = onDownload,
+                            enabled = enabled,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm)) {
+                        SelectionAction(
                             icon = Icons.Outlined.DoneAll,
                             label = stringResource(MR.strings.verse_library_action_read),
                             onClick = onMarkRead,
                             enabled = enabled,
                             modifier = Modifier.weight(1f),
                         )
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm)) {
                         SelectionAction(
                             icon = Icons.Outlined.RemoveDone,
                             label = stringResource(MR.strings.verse_library_action_unread),
@@ -2341,15 +2410,15 @@ private fun SelectionBottomBar(
                             enabled = enabled,
                             modifier = Modifier.weight(1f),
                         )
-                        SelectionAction(
-                            icon = Icons.Outlined.Delete,
-                            label = stringResource(MR.strings.verse_library_remove),
-                            onClick = onRemove,
-                            enabled = enabled,
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.weight(1f),
-                        )
                     }
+                    SelectionAction(
+                        icon = Icons.Outlined.Delete,
+                        label = stringResource(MR.strings.verse_library_remove),
+                        onClick = onRemove,
+                        enabled = enabled,
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
             } else {
                 Row(
@@ -2361,6 +2430,13 @@ private fun SelectionBottomBar(
                         icon = Icons.AutoMirrored.Outlined.Label,
                         label = stringResource(MR.strings.verse_library_action_move),
                         onClick = onCategories,
+                        enabled = enabled,
+                        modifier = Modifier.weight(1f),
+                    )
+                    SelectionAction(
+                        icon = Icons.Outlined.Download,
+                        label = stringResource(MR.strings.action_download),
+                        onClick = onDownload,
                         enabled = enabled,
                         modifier = Modifier.weight(1f),
                     )
@@ -3134,6 +3210,11 @@ private fun IdentifySoftFailedRow(onRetry: () -> Unit) {
 
 @Composable
 private fun LibrarySkeleton() {
+    VerseShimmerProvider { LibrarySkeletonContent() }
+}
+
+@Composable
+private fun LibrarySkeletonContent() {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(110.dp),
         contentPadding = PaddingValues(VerseSpacing.screen),

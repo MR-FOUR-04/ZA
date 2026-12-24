@@ -94,45 +94,85 @@ object UnifiedLibraryLogic {
      * Merges manga and anime categories into unified pages. Categories with
      * the same name (case-insensitive) become one page holding both kinds;
      * the system category of each side merges into a single first page.
-     * Manga order wins; anime-only categories keep their relative order
-     * after the manga ones.
+     * The user's own list order is preserved (manga order first,
+     * anime-only lists appended in their relative order); a second
+     * same-name list on one side keeps its own page instead of
+     * overwriting the first list's page.
      */
     fun mergeCategories(
         mangaCategories: List<Category>,
         animeCategories: List<Category>,
     ): List<UnifiedCategory> {
+        // Linked map: pages keep the order the user arranged
+        // their lists in (manga order first, anime-only lists
+        // appended in their own order), with the shared system
+        // list pinned first. Alphabetical re-sorting here used
+        // to silently discard the user's category order.
         val merged = linkedMapOf<String, UnifiedCategory>()
 
-        mangaCategories.forEach { category ->
-            val key = normalizedName(category)
-            merged[key] = UnifiedCategory(
-                key = key,
-                displayName = category.name,
-                mangaCategoryId = category.id,
-                animeCategoryId = null,
-                isSystem = category.isSystemCategory,
-            )
-        }
-        animeCategories.forEach { category ->
+        fun putManga(category: Category) {
             val key = normalizedName(category)
             val existing = merged[key]
-            merged[key] = if (existing == null) {
-                UnifiedCategory(
+            when {
+                existing == null -> merged[key] = UnifiedCategory(
+                    key = key,
+                    displayName = category.name,
+                    mangaCategoryId = category.id,
+                    animeCategoryId = null,
+                    isSystem = category.isSystemCategory,
+                )
+
+                // A second manga list with the same name must
+                // not overwrite the first: its titles would
+                // vanish from every page. It gets its own page
+                // under a distinct key instead.
+                existing.mangaCategoryId != null && existing.mangaCategoryId != category.id -> {
+                    val dupKey = "$key#manga-${category.id}"
+                    merged[dupKey] = UnifiedCategory(
+                        key = dupKey,
+                        displayName = category.name,
+                        mangaCategoryId = category.id,
+                        animeCategoryId = null,
+                        isSystem = category.isSystemCategory,
+                    )
+                }
+
+                else -> merged[key] = existing.copy(mangaCategoryId = category.id)
+            }
+        }
+
+        fun putAnime(category: Category) {
+            val key = normalizedName(category)
+            val existing = merged[key]
+            when {
+                existing == null -> merged[key] = UnifiedCategory(
                     key = key,
                     displayName = category.name,
                     mangaCategoryId = null,
                     animeCategoryId = category.id,
                     isSystem = category.isSystemCategory,
                 )
-            } else {
-                existing.copy(animeCategoryId = category.id)
+
+                existing.animeCategoryId != null && existing.animeCategoryId != category.id -> {
+                    val dupKey = "$key#anime-${category.id}"
+                    merged[dupKey] = UnifiedCategory(
+                        key = dupKey,
+                        displayName = category.name,
+                        mangaCategoryId = null,
+                        animeCategoryId = category.id,
+                        isSystem = category.isSystemCategory,
+                    )
+                }
+
+                else -> merged[key] = existing.copy(animeCategoryId = category.id)
             }
         }
 
-        return merged.values.sortedWith(
-            compareByDescending<UnifiedCategory> { it.isSystem }
-                .thenBy { it.displayName.lowercase() },
-        )
+        mangaCategories.forEach(::putManga)
+        animeCategories.forEach(::putAnime)
+
+        // Stable sort: only the system list moves, to the front.
+        return merged.values.sortedByDescending { it.isSystem }
     }
 
     /**
@@ -305,15 +345,58 @@ object UnifiedLibraryLogic {
 
             MangaLibrarySort.Type.Random -> return entries.shuffled(kotlin.random.Random(randomSeed))
         }
-        val sorted = entries.sortedWith(comparator.thenBy(String.CASE_INSENSITIVE_ORDER) { it.title })
-        return if (sort.isAscending) sorted else sorted.reversed()
+        // Descending reverses only the primary key: reversing the
+        // whole list also flipped the title tiebreak, so equal
+        // entries (same unread count, same date) read Z-A.
+        val primary = if (sort.isAscending) comparator else comparator.reversed()
+        return entries.sortedWith(
+            primary.thenBy(String.CASE_INSENSITIVE_ORDER) { it.title },
+        )
     }
 
-    /** Title search across both sides (case-insensitive substring). */
+    /**
+     * Library search across both sides: title and author,
+     * token-AND (word order does not matter), normalized so
+     * Arabic diacritics/tatweel, hamza and ta-marbuta variants,
+     * apostrophes and punctuation do not hide a title the user
+     * plainly typed ("readers viewpoint" finds "Omniscient
+     * Reader's Viewpoint", an unvocalized Arabic query finds a
+     * vocalized title).
+     */
     fun searchEntries(entries: List<Entry>, query: String): List<Entry> {
-        val trimmed = query.trim()
-        if (trimmed.isEmpty()) return entries
-        return entries.filter { it.title.contains(trimmed, ignoreCase = true) }
+        val tokens = normalizeForSearch(query).split(' ').filter { it.isNotEmpty() }
+        if (tokens.isEmpty()) return entries
+        return entries.filter { entry ->
+            val haystack = normalizeForSearch(
+                entry.title + " " + (entry.manga?.manga?.author ?: entry.anime?.anime?.author ?: ""),
+            )
+            tokens.all { it in haystack }
+        }
+    }
+
+    private fun normalizeForSearch(text: String): String {
+        val builder = StringBuilder(text.length)
+        for (char in text.lowercase()) {
+            when {
+                // Arabic vowel marks, superscript alef, tatweel.
+                char in '\u064B'..'\u0652' || char == '\u0670' || char == '\u0640' -> Unit
+
+                char == 'إ' || char == 'أ' || char == 'آ' -> builder.append('ا')
+
+                char == 'ة' -> builder.append('ه')
+
+                char == 'ى' -> builder.append('ي')
+
+                char == 'ؤ' -> builder.append('و')
+
+                char == 'ئ' -> builder.append('ي')
+
+                char.isLetterOrDigit() -> builder.append(char)
+
+                else -> builder.append(' ')
+            }
+        }
+        return builder.toString()
     }
 
     /**

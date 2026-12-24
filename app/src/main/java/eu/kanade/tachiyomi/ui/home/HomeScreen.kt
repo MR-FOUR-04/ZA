@@ -41,7 +41,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -330,7 +329,10 @@ object HomeScreen : Screen() {
             colors = NavigationBarItemDefaults.colors(
                 selectedIconColor = verseAccentTextColor(),
                 selectedTextColor = verseAccentTextColor(),
-                indicatorColor = Color.Transparent,
+                // Subtle pill behind the selected icon so selection
+                // is not color-only (accent at 16% over the bar;
+                // icon stays >=4.7:1 on the blended pill in dark).
+                indicatorColor = verseAccentTextColor().copy(alpha = 0.16f),
                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
@@ -375,7 +377,10 @@ object HomeScreen : Screen() {
             colors = NavigationRailItemDefaults.colors(
                 selectedIconColor = verseAccentTextColor(),
                 selectedTextColor = verseAccentTextColor(),
-                indicatorColor = Color.Transparent,
+                // Subtle pill behind the selected icon so selection
+                // is not color-only (accent at 16% over the bar;
+                // icon stays >=4.7:1 on the blended pill in dark).
+                indicatorColor = verseAccentTextColor().copy(alpha = 0.16f),
                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
             ),

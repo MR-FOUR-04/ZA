@@ -48,7 +48,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
@@ -91,6 +90,7 @@ import tachiyomi.i18n.aniyomi.timer_picker_enter_timer
 import tachiyomi.i18n.aniyomi.timer_picker_pick_time
 import tachiyomi.i18n.aniyomi.timer_remaining
 import tachiyomi.i18n.aniyomi.timer_title
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState

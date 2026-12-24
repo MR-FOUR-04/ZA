@@ -32,7 +32,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -114,6 +113,7 @@ import tachiyomi.i18n.share_page_info
 import tachiyomi.i18n.verse_reader_mode_tip
 import tachiyomi.i18n.verse_reader_mode_tip_dismiss
 import tachiyomi.i18n.verse_reader_mode_tip_settings
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.util.collectAsState
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get

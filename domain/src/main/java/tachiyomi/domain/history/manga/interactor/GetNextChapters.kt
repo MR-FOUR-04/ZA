@@ -43,7 +43,15 @@ class GetNextChapters(
         // - The current chapter if it isn't completely read
         // - The chapters after the current chapter if the current one is completely read
         val fromChapter = chapters.getOrNull(currChapterIndex)
-        return if (fromChapter != null && !fromChapter.read) {
+        // The history chapter is gone (source removed it, or it
+        // was deleted): resume from the first unread chapter
+        // instead of dropping the first chapter of the list,
+        // which silently skipped it.
+        if (fromChapter == null) {
+            val unread = chapters.filterNot { it.read }
+            return unread.ifEmpty { chapters }
+        }
+        return if (!fromChapter.read) {
             nextChapters
         } else {
             nextChapters.drop(1)

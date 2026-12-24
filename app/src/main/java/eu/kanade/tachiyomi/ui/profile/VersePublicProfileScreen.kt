@@ -51,6 +51,7 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.VerseShimmerProvider
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.components.EmptyState
 import eu.kanade.presentation.theme.components.ErrorState
@@ -59,6 +60,7 @@ import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import eu.kanade.presentation.theme.verseShimmer
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.data.backend.VerseAuthManager
+import eu.kanade.tachiyomi.data.backend.VerseAuthState
 import eu.kanade.tachiyomi.data.backend.VerseBackendApi
 import eu.kanade.tachiyomi.data.backend.VerseBackendConfig
 import eu.kanade.tachiyomi.data.backend.VerseBackendException
@@ -125,6 +127,22 @@ class VersePublicProfileScreenModel(
 
     init {
         load()
+        // me/canFollow/isSelf must follow the live session:
+        // signing in or out (or the session expiring) while
+        // this screen is open must not leave a Follow button
+        // acting for a stale account, or hide it after sign-in.
+        screenModelScope.launch {
+            authManager.state.collect { auth ->
+                val me = (auth as? VerseAuthState.SignedIn)?.user
+                _state.update {
+                    it.copy(
+                        me = me,
+                        isSelf = me != null && me.id == it.profile?.user?.id,
+                        canFollow = me != null,
+                    )
+                }
+            }
+        }
     }
 
     fun retry() {
@@ -507,6 +525,11 @@ class VersePublicProfileScreen(
 
 @Composable
 private fun PublicProfileSkeleton(modifier: Modifier = Modifier) {
+    VerseShimmerProvider { PublicProfileSkeletonContent(modifier) }
+}
+
+@Composable
+private fun PublicProfileSkeletonContent(modifier: Modifier = Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(VerseSpacing.md),

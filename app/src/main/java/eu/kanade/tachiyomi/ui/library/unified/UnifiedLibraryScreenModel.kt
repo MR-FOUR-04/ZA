@@ -54,6 +54,8 @@ import tachiyomi.domain.entries.manga.interactor.GetLibraryManga
 import tachiyomi.domain.entries.manga.interactor.GetManga
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.entries.manga.model.MangaUpdate
+import tachiyomi.domain.history.anime.interactor.GetNextEpisodes
+import tachiyomi.domain.history.manga.interactor.GetNextChapters
 import tachiyomi.domain.items.chapter.interactor.GetChaptersByMangaId
 import tachiyomi.domain.items.chapter.model.Chapter
 import tachiyomi.domain.items.episode.interactor.GetEpisodesByAnimeId
@@ -97,6 +99,8 @@ class UnifiedLibraryScreenModel(
     private val setSeenStatus: SetSeenStatus = Injekt.get(),
     private val getChaptersByMangaId: GetChaptersByMangaId = Injekt.get(),
     private val getEpisodesByAnimeId: GetEpisodesByAnimeId = Injekt.get(),
+    private val getNextChapters: GetNextChapters = Injekt.get(),
+    private val getNextEpisodes: GetNextEpisodes = Injekt.get(),
     private val mangaDownloadManager: MangaDownloadManager = Injekt.get(),
     private val animeDownloadManager: AnimeDownloadManager = Injekt.get(),
     private val mangaDownloadCache: MangaDownloadCache = Injekt.get(),
@@ -1986,6 +1990,61 @@ class UnifiedLibraryScreenModel(
                     entry.anime?.let { setSeenStatus.await(anime = it.anime, seen = read) }
                 }
                 clearSelection()
+            } catch (_: Exception) {
+                mutableState.update { it.copy(actionError = true) }
+            }
+        }
+    }
+
+    /**
+     * Bulk download for the selection: queues the next [amount]
+     * unread chapters / unseen episodes of every selected title
+     * (null = all of them), skipping already downloaded or
+     * queued items — the action the legacy per-side libraries
+     * had and the unified selection was missing.
+     */
+    fun downloadSelection(amount: Int?) {
+        val entries = selectedEntries()
+        if (entries.isEmpty()) return
+        clearSelection()
+        screenModelScope.launchNonCancellable {
+            try {
+                entries.forEach { entry ->
+                    entry.manga?.let { libraryManga ->
+                        val manga = libraryManga.manga
+                        val chapters = getNextChapters.await(manga.id)
+                            .filterNot { chapter ->
+                                mangaDownloadManager.getQueuedDownloadOrNull(chapter.id) != null ||
+                                    mangaDownloadManager.isChapterDownloaded(
+                                        chapter.name,
+                                        chapter.scanlator,
+                                        manga.title,
+                                        manga.source,
+                                    )
+                            }
+                            .let { if (amount != null) it.take(amount) else it }
+                        if (chapters.isNotEmpty()) {
+                            mangaDownloadManager.downloadChapters(manga, chapters)
+                        }
+                    }
+                    entry.anime?.let { libraryAnime ->
+                        val anime = libraryAnime.anime
+                        val episodes = getNextEpisodes.await(anime.id)
+                            .filterNot { episode ->
+                                animeDownloadManager.getQueuedDownloadOrNull(episode.id) != null ||
+                                    animeDownloadManager.isEpisodeDownloaded(
+                                        episode.name,
+                                        episode.scanlator,
+                                        anime.title,
+                                        anime.source,
+                                    )
+                            }
+                            .let { if (amount != null) it.take(amount) else it }
+                        if (episodes.isNotEmpty()) {
+                            animeDownloadManager.downloadEpisodes(anime, episodes)
+                        }
+                    }
+                }
             } catch (_: Exception) {
                 mutableState.update { it.copy(actionError = true) }
             }

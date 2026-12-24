@@ -43,7 +43,15 @@ class GetNextEpisodes(
         // - The current episode if it isn't completely seen
         // - The episodes after the current episode if the current one is completely seen
         val fromEpisode = episodes.getOrNull(currEpisodeIndex)
-        return if (fromEpisode != null && !fromEpisode.seen) {
+        // The history episode is gone (source removed it, or it
+        // was deleted): resume from the first unseen episode
+        // instead of dropping the first episode of the list,
+        // which silently skipped it.
+        if (fromEpisode == null) {
+            val unseen = episodes.filterNot { it.seen }
+            return unseen.ifEmpty { episodes }
+        }
+        return if (!fromEpisode.seen) {
             nextEpisodes
         } else {
             nextEpisodes.drop(1)

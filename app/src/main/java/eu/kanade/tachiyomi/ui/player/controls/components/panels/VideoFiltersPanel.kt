@@ -34,7 +34,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -55,6 +54,7 @@ import tachiyomi.i18n.action_reset
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.player_sheets_filters_title
 import tachiyomi.i18n.aniyomi.player_sheets_filters_warning
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState

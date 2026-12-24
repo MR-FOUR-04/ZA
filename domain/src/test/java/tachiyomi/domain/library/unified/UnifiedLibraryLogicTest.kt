@@ -250,4 +250,57 @@ class UnifiedLibraryLogicTest {
         UnifiedLibraryLogic.matchesStatusFilter(finished, UnifiedLibraryLogic.StatusFilter.READING) shouldBe false
         UnifiedLibraryLogic.matchesStatusFilter(downloaded, UnifiedLibraryLogic.StatusFilter.READING) shouldBe false
     }
+
+    @Test
+    fun `mergeCategories keeps user order and same-name duplicates`() {
+        val manga = listOf(
+            Category(2, "Zeta", 0, 0, false),
+            Category(0, "Default", 1, 0, false),
+            Category(3, "Alpha", 2, 0, false),
+            Category(4, "alpha", 3, 0, false),
+        )
+        val anime = listOf(
+            Category(0, "Default", 0, 0, false),
+            Category(5, "Alpha", 1, 0, false),
+            Category(6, "Beta", 2, 0, false),
+        )
+        val merged = UnifiedLibraryLogic.mergeCategories(manga, anime)
+        // System first, then the user's own order — not A-Z.
+        merged.map { it.displayName } shouldBe listOf("Default", "Zeta", "Alpha", "alpha", "Beta")
+        // The first Alpha merged across sides; the duplicate
+        // manga list keeps its own page instead of overwriting.
+        merged.first { it.displayName == "Alpha" }.animeCategoryId shouldBe 5L
+        merged.first { it.displayName == "alpha" }.mangaCategoryId shouldBe 4L
+        merged.map { it.key }.distinct().size shouldBe merged.size
+    }
+
+    @Test
+    fun `searchEntries normalizes punctuation arabic variants and token order`() {
+        val entries = listOf(
+            entry("Omniscient Reader's Viewpoint"),
+            entry("البداية بعد النهاية"),
+            entry("Solo Leveling"),
+        )
+        UnifiedLibraryLogic.searchEntries(entries, "readers viewpoint")
+            .map { it.title } shouldBe listOf("Omniscient Reader's Viewpoint")
+        UnifiedLibraryLogic.searchEntries(entries, "viewpoint omniscient")
+            .map { it.title } shouldBe listOf("Omniscient Reader's Viewpoint")
+        UnifiedLibraryLogic.searchEntries(entries, "البدايه بعد النهايه")
+            .map { it.title } shouldBe listOf("البداية بعد النهاية")
+    }
+
+    @Test
+    fun `sortEntries descending keeps title tiebreak A to Z`() {
+        val entries = listOf(
+            entry("b", unread = 5),
+            entry("A", unread = 5),
+            entry("c", unread = 9),
+        )
+        val desc = MangaLibrarySort(
+            MangaLibrarySort.Type.UnreadCount,
+            MangaLibrarySort.Direction.Descending,
+        )
+        UnifiedLibraryLogic.sortEntries(entries, desc).map { it.title } shouldBe
+            listOf("c", "A", "b")
+    }
 }

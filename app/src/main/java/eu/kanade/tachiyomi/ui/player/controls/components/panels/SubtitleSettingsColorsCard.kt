@@ -37,7 +37,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -73,6 +72,7 @@ import tachiyomi.i18n.aniyomi.player_sheets_sub_colors_title
 import tachiyomi.i18n.aniyomi.player_sheets_subtitles_color_background
 import tachiyomi.i18n.aniyomi.player_sheets_subtitles_color_border
 import tachiyomi.i18n.aniyomi.player_sheets_subtitles_color_text
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt

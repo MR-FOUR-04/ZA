@@ -33,7 +33,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +47,7 @@ import tachiyomi.i18n.aniyomi.player_sheets_subtitles_footer_secondary_sid_no_st
 import tachiyomi.i18n.aniyomi.player_sheets_track_delay
 import tachiyomi.i18n.aniyomi.player_sheets_track_palette
 import tachiyomi.i18n.aniyomi.pref_player_subtitle
+import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
