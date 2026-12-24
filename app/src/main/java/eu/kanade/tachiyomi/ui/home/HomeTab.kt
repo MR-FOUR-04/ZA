@@ -2374,7 +2374,7 @@ private fun HomeCatalogTabs(
     val labels = listOf(
         stringResource(MR.strings.latest),
         stringResource(MR.strings.verse_home_tab_most_viewed),
-        stringResource(MR.strings.popular),
+        stringResource(MR.strings.verse_home_tab_most_popular),
         stringResource(MR.strings.verse_home_tab_top_rated),
         stringResource(MR.strings.verse_home_tab_picks),
     )
