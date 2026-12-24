@@ -1097,6 +1097,8 @@
     <string name="verse_sources_all_installed">Alle bronnen zijn geïnstalleerd.</string>
     <string name="verse_store_install_failed">Installeren mislukt. Tik om het opnieuw te proberen.</string>
     <string name="verse_sources_title">Bronnen</string>
+    <string name="verse_sources_uninstall_title">%1$s verwijderen?</string>
+    <string name="verse_sources_uninstall_message">Hiermee wordt de extensie van je apparaat verwijderd, inclusief andere bronnen die deze biedt. Je kunt deze later opnieuw installeren vanuit deze lijst.</string>
     <string name="verse_sources_preparing">Voorbereiden…</string>
     <string name="verse_sources_choose_extensions">Extensies kiezen</string>
     <string name="verse_sources_installed_count">%1$d van %2$d geïnstalleerd</string>
@@ -1643,4 +1645,9 @@
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
     <string name="verse_work_similar">Vergelijkbare werken</string>
+    <string name="verse_home_tab_most_viewed">Meest bekeken</string>
+    <string name="verse_home_tab_most_popular">Populairst</string>
+    <string name="verse_home_tab_top_rated">Hoogst beoordeeld</string>
+    <string name="verse_home_tab_picks">Asgard Verse-selectie</string>
+    <string name="verse_home_picks_empty">Nog geen selectie. Kom snel terug.</string>
 </resources>

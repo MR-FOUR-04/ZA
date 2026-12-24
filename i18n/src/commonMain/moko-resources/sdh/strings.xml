@@ -517,6 +517,8 @@
     <string name="verse_sources_all_installed">هەموو سەرچاوەکان دامەزراون.</string>
     <string name="verse_store_install_failed">نەتوانرا دابمەزرێت. کرتە بکە بۆ هەوڵدانەوە.</string>
     <string name="verse_sources_title">سەرچاوەکان</string>
+    <string name="verse_sources_uninstall_title">%1$s لابردن؟</string>
+    <string name="verse_sources_uninstall_message">ئەمە درێژکراوەکەی لە ئامێرەکەت لادەبات، لەگەڵ سەرچاوەکانی تریش کە دابینی دەکات. دواتر دەتوانیت لەم لیستەوە دووبارە دایبمەزرێنیت.</string>
     <string name="verse_sources_preparing">ئامادە دەکرێت…</string>
     <string name="verse_sources_choose_extensions">درێژکراوەکان هەڵبژێرە</string>
     <string name="verse_sources_installed_count">%1$d لە %2$d دامەزراوە</string>
@@ -1067,4 +1069,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">زۆرترین بینراو</string>
+    <string name="verse_home_tab_most_popular">بەناوبانگترین</string>
+    <string name="verse_home_tab_top_rated">بەرزترین هەڵسەنگاندن</string>
+    <string name="verse_home_tab_picks">هەڵبژاردەکانی Asgard Verse</string>
+    <string name="verse_home_picks_empty">هێشتا هەڵبژاردە نییە. بەم زووانە بگەڕێوە.</string>
 </resources>

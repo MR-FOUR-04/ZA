@@ -945,6 +945,8 @@
     <string name="verse_sources_all_installed">Všetky zdroje sú nainštalované.</string>
     <string name="verse_store_install_failed">Inštalácia zlyhala. Klepnite a skúste to znova.</string>
     <string name="verse_sources_title">Zdroje</string>
+    <string name="verse_sources_uninstall_title">Odinštalovať %1$s?</string>
+    <string name="verse_sources_uninstall_message">Týmto odstránite jeho rozšírenie zo zariadenia vrátane všetkých ďalších zdrojov, ktoré poskytuje. Neskôr ho môžete znova nainštalovať z tohto zoznamu.</string>
     <string name="verse_sources_preparing">Pripravuje sa…</string>
     <string name="verse_sources_choose_extensions">Vybrať rozšírenia</string>
     <string name="verse_sources_installed_count">Nainštalované %1$d z %2$d</string>
@@ -1491,4 +1493,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Najsledovanejšie</string>
+    <string name="verse_home_tab_most_popular">Najpopulárnejšie</string>
+    <string name="verse_home_tab_top_rated">Najlepšie hodnotené</string>
+    <string name="verse_home_tab_picks">Výber Asgard Verse</string>
+    <string name="verse_home_picks_empty">Zatiaľ žiadny výber. Skúste to čoskoro znova.</string>
 </resources>

@@ -694,6 +694,8 @@
     <string name="verse_sources_all_installed">Бары источниктар туруорулуннулар.</string>
     <string name="verse_store_install_failed">Туруорар табыллыбата. Хатылаан көрөргө баттаа.</string>
     <string name="verse_sources_title">Төрүттэр</string>
+    <string name="verse_sources_uninstall_title">%1$s сотуохха дуо?</string>
+    <string name="verse_sources_uninstall_message">Бу кини кэҥэтиитин эһиги тэрилиҥиттэн сотор, кини биэрэр атын источниктарын кытта. Кэлин бу тиһиктэн хат туруоруоххун сөп.</string>
     <string name="verse_sources_preparing">Бэлэмнэнэр…</string>
     <string name="verse_sources_choose_extensions">Тупсарыылары тал</string>
     <string name="verse_sources_installed_count">%2$d-тан %1$d туруорулунна</string>
@@ -1244,4 +1246,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Элбэх көрүллүбүт</string>
+    <string name="verse_home_tab_most_popular">Саамай биллэр</string>
+    <string name="verse_home_tab_top_rated">Үрдүк сыанабыллаах</string>
+    <string name="verse_home_tab_picks">Asgard Verse таланнара</string>
+    <string name="verse_home_picks_empty">Талан өссө суох. Сотору көрөөрүҥ.</string>
 </resources>

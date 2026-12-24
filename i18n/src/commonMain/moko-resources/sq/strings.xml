@@ -981,6 +981,8 @@
     <string name="verse_sources_all_installed">Të gjitha burimet janë instaluar.</string>
     <string name="verse_store_install_failed">Nuk mund të instalohej. Prek për të provuar përsëri.</string>
     <string name="verse_sources_title">Burimet</string>
+    <string name="verse_sources_uninstall_title">Çinstaloni %1$s?</string>
+    <string name="verse_sources_uninstall_message">Kjo heq zgjerimin e tij nga pajisja juaj, përfshirë burimet e tjera që ofron. Mund ta instaloni përsëri më vonë nga kjo listë.</string>
     <string name="verse_sources_preparing">Po përgatitet…</string>
     <string name="verse_sources_choose_extensions">Zgjidhni zgjerime</string>
     <string name="verse_sources_installed_count">%1$d nga %2$d të instaluara</string>
@@ -1530,4 +1532,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Më të shikuarat</string>
+    <string name="verse_home_tab_most_popular">Më të njohurat</string>
+    <string name="verse_home_tab_top_rated">Më të vlerësuarat</string>
+    <string name="verse_home_tab_picks">Zgjedhjet e Asgard Verse</string>
+    <string name="verse_home_picks_empty">Ende nuk ka zgjedhje. Kthehuni së shpejti.</string>
 </resources>

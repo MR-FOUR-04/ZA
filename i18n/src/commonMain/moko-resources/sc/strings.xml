@@ -1122,6 +1122,8 @@
     <string name="verse_sources_all_installed">Totu sas fontes sunt installadas.</string>
     <string name="verse_store_install_failed">No si podet installare. Toca pro torrare a provare.</string>
     <string name="verse_sources_title">Fontes</string>
+    <string name="verse_sources_uninstall_title">Disinstallai %1$s?</string>
+    <string name="verse_sources_uninstall_message">Custu bogat s\'estensioni sua de su dispositivu tuu, inclùdias is àteras fontis chi donat. Dd\'as a podi installai torra prus a tardu de custa lista.</string>
     <string name="verse_sources_preparing">Preparendi…</string>
     <string name="verse_sources_choose_extensions">Sceberai estensiones</string>
     <string name="verse_sources_installed_count">%1$d de %2$d installadas</string>
@@ -1667,4 +1669,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Prus bistos</string>
+    <string name="verse_home_tab_most_popular">Prus populares</string>
+    <string name="verse_home_tab_top_rated">Mègius valutados</string>
+    <string name="verse_home_tab_picks">Ischèltas de Asgard Verse</string>
+    <string name="verse_home_picks_empty">Ancora peruna ischèlta. Torra a curtzu.</string>
 </resources>

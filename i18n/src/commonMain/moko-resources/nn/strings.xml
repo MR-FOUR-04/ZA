@@ -548,6 +548,8 @@
     <string name="verse_sources_all_installed">Alle kjelder er installerte.</string>
     <string name="verse_store_install_failed">Kunne ikkje installere. Trykk for å prøve igjen.</string>
     <string name="verse_sources_title">Kjelder</string>
+    <string name="verse_sources_uninstall_title">Avinstaller %1$s?</string>
+    <string name="verse_sources_uninstall_message">Dette fjernar utvidinga frå eininga di, inkludert andre kjelder ho leverer. Du kan installere ho igjen seinare frå denne lista.</string>
     <string name="verse_sources_preparing">Førebuing…</string>
     <string name="verse_sources_choose_extensions">Vel utvidingar</string>
     <string name="verse_sources_installed_count">%1$d av %2$d installert</string>
@@ -1098,4 +1100,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Mest sett</string>
+    <string name="verse_home_tab_most_popular">Mest populære</string>
+    <string name="verse_home_tab_top_rated">Høgast vurdert</string>
+    <string name="verse_home_tab_picks">Asgard Verse-utval</string>
+    <string name="verse_home_picks_empty">Ingen utval enno. Kom snart attende.</string>
 </resources>

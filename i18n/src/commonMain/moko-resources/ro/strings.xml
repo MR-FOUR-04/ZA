@@ -1120,6 +1120,8 @@
     <string name="verse_sources_all_installed">Toate sursele sunt instalate.</string>
     <string name="verse_store_install_failed">Instalarea a eșuat. Atingeți pentru a încerca din nou.</string>
     <string name="verse_sources_title">Surse</string>
+    <string name="verse_sources_uninstall_title">Dezinstalați %1$s?</string>
+    <string name="verse_sources_uninstall_message">Aceasta elimină extensia sa de pe dispozitiv, inclusiv alte surse pe care le oferă. O puteți instala din nou mai târziu din această listă.</string>
     <string name="verse_sources_preparing">Se pregătește…</string>
     <string name="verse_sources_choose_extensions">Alegeți extensii</string>
     <string name="verse_sources_installed_count">%1$d din %2$d instalate</string>
@@ -1665,4 +1667,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Cele mai vizionate</string>
+    <string name="verse_home_tab_most_popular">Cele mai populare</string>
+    <string name="verse_home_tab_top_rated">Cele mai bine cotate</string>
+    <string name="verse_home_tab_picks">Selecția Asgard Verse</string>
+    <string name="verse_home_picks_empty">Încă nicio selecție. Reveniți curând.</string>
 </resources>
