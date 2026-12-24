@@ -4,10 +4,13 @@ import eu.kanade.domain.items.episode.model.toSEpisode
 import eu.kanade.tachiyomi.animesource.AnimeSource
 import eu.kanade.tachiyomi.animesource.model.Hoster
 import eu.kanade.tachiyomi.animesource.model.Hoster.Companion.toHosterList
+import eu.kanade.tachiyomi.animesource.model.SEpisode
 import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
 import eu.kanade.tachiyomi.animesource.online.ParsedAnimeHttpSource
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadManager
+import eu.kanade.tachiyomi.network.HeaderSanitizer
+import eu.kanade.tachiyomi.network.HeaderSanitizer.sanitized
 import eu.kanade.tachiyomi.ui.player.controls.components.sheets.HosterState
 import kotlinx.coroutines.CancellationException
 import tachiyomi.domain.entries.anime.model.Anime
@@ -84,15 +87,60 @@ class EpisodeLoader {
          * @param source the online source of the episode.
          */
         private suspend fun getHostersOnHttp(episode: Episode, source: AnimeHttpSource): List<Hoster> {
-            // TODO(1.6): Remove else block when dropping support for ext lib <1.6
-            return if (checkHasHosters(source)) {
-                source.getHosterList(episode.toSEpisode())
-                    .let { source.run { it.sortHosters() } }
-            } else {
-                source.getVideoList(episode.toSEpisode())
-                    .let { source.run { it.sortVideos() } }
-                    .toHosterList()
+            suspend fun fetch(sEpisode: SEpisode): List<Hoster> {
+                // TODO(1.6): Remove else block when dropping support for ext lib <1.6
+                return if (checkHasHosters(source)) {
+                    source.getHosterList(sEpisode)
+                        .let { source.run { it.sortHosters() } }
+                } else {
+                    source.getVideoList(sEpisode)
+                        .let { source.run { it.sortVideos() } }
+                        .toHosterList()
+                }
             }
+
+            val hosters = try {
+                fetch(episode.toSEpisode())
+            } catch (e: Throwable) {
+                // Extensions that build a Referer from the episode page
+                // URL throw inside OkHttp when the slug contains Arabic
+                // (or other non-ASCII) text: "Unexpected char 0x627 ...
+                // in Referer value". Retry once with the percent-encoded
+                // URL, which is the same address on the wire, instead of
+                // killing playback before it starts.
+                if (!HeaderSanitizer.isHeaderValueError(e)) throw e
+                val encoded = episode.toSEpisode().apply {
+                    url = HeaderSanitizer.sanitizeUrl(url)
+                    preview_url = preview_url?.let(HeaderSanitizer::sanitizeUrl)
+                }
+                if (encoded.url == episode.url) throw e
+                fetch(encoded)
+            }
+            return hosters.map { hoster ->
+                hoster.copy(videoList = hoster.videoList?.map(::sanitizeVideo))
+            }
+        }
+
+        /**
+         * Percent-encode non-ASCII in stream/track URLs and rebuild
+         * headers sanitized, so mpv/ffmpeg/external players never
+         * receive a value they (or OkHttp) reject.
+         */
+        private fun sanitizeVideo(video: Video): Video {
+            return video.copy(
+                videoUrl = if (video.videoUrl.startsWith("http")) {
+                    HeaderSanitizer.sanitizeUrl(video.videoUrl)
+                } else {
+                    video.videoUrl
+                },
+                headers = video.headers?.sanitized(),
+                subtitleTracks = video.subtitleTracks.map {
+                    it.copy(url = HeaderSanitizer.sanitizeUrl(it.url))
+                },
+                audioTracks = video.audioTracks.map {
+                    it.copy(url = HeaderSanitizer.sanitizeUrl(it.url))
+                },
+            )
         }
 
         /**
@@ -151,17 +199,34 @@ class EpisodeLoader {
          * @param hoster the hoster.
          */
         private suspend fun getVideos(source: AnimeSource, hoster: Hoster): List<Video> {
-            val videos = when {
-                hoster.videoList != null && source is AnimeHttpSource -> hoster.videoList!!.parseVideoUrls(source)
-                hoster.videoList != null -> hoster.videoList!!
-                source is AnimeHttpSource -> getVideosOnHttp(source, hoster)
+            suspend fun fetch(target: Hoster): List<Video> = when {
+                target.videoList != null && source is AnimeHttpSource ->
+                    target.videoList!!.parseVideoUrls(source)
+
+                target.videoList != null -> target.videoList!!
+
+                source is AnimeHttpSource -> getVideosOnHttp(source, target)
+
                 else -> error("source not supported")
             }
 
+            val videos = try {
+                fetch(hoster)
+            } catch (e: Throwable) {
+                // Same Arabic-Referer failure as getHostersOnHttp, one
+                // level down: the extension builds headers from the
+                // hoster page URL. Retry with it percent-encoded.
+                if (!HeaderSanitizer.isHeaderValueError(e)) throw e
+                val encodedUrl = HeaderSanitizer.sanitizeUrl(hoster.hosterUrl)
+                if (encodedUrl == hoster.hosterUrl) throw e
+                fetch(hoster.copy(hosterUrl = encodedUrl))
+            }
+
+            val sanitized = videos.map(::sanitizeVideo)
             return if (source is AnimeHttpSource) {
-                source.run { videos.sortVideos() }
+                source.run { sanitized.sortVideos() }
             } else {
-                videos
+                sanitized
             }
         }
 

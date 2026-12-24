@@ -47,10 +47,19 @@ object VerseTranslator {
      * to free on-device Google Translate endpoints so translations never fail
      * even when shared server IPs are rate-limited.
      */
-    suspend fun translateToAppLanguage(text: String): String? = withContext(Dispatchers.IO) {
+    suspend fun translateToAppLanguage(text: String): String? {
+        return translate(text, currentAppLanguageTag())
+    }
+
+    /**
+     * Translates [text] into [targetLang] (e.g. "en" or "ar"),
+     * same cached worker/Google chain as [translateToAppLanguage].
+     * Used by unified search to try the other catalogue language's
+     * spelling of a title when the typed query finds nothing.
+     */
+    suspend fun translate(text: String, targetLang: String): String? = withContext(Dispatchers.IO) {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return@withContext null
-        val targetLang = currentAppLanguageTag()
         val key = "$targetLang|${trimmed.hashCode()}|${trimmed.length}"
         cache[key]?.let { return@withContext it }
 

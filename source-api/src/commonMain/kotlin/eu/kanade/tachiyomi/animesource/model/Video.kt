@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.animesource.model
 
 import android.net.Uri
+import eu.kanade.tachiyomi.network.HeaderSanitizer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -241,7 +242,10 @@ data class SerializableVideo(
                         sVid.videoTitle,
                         sVid.resolution,
                         sVid.bitrate,
+                        // Stored headers may contain a raw non-ASCII
+                        // Referer; headersOf would throw on restore.
                         sVid.headers
+                            ?.let { HeaderSanitizer.sanitizePairs(it) }
                             ?.flatMap { it.toList() }
                             ?.let { Headers.headersOf(*it.toTypedArray()) },
                         sVid.preferred,

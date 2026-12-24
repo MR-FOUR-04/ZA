@@ -25,6 +25,7 @@ import eu.kanade.tachiyomi.data.download.anime.model.AnimeDownload
 import eu.kanade.tachiyomi.data.library.anime.AnimeLibraryUpdateNotifier
 import eu.kanade.tachiyomi.data.notification.NotificationHandler
 import eu.kanade.tachiyomi.data.torrent.service.TorrentServerService
+import eu.kanade.tachiyomi.network.HeaderSanitizer
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.player.loader.EpisodeLoader
 import eu.kanade.tachiyomi.ui.player.loader.HosterLoader
@@ -686,9 +687,12 @@ class AnimeDownloader(
         val ffmpegFilename = { videoFile.uri.toFFmpegString(context) }
 
         val headers = video.headers ?: download.source.headers
-        val headerOptions = headers.joinToString("", "-headers '", "'") {
-            "${it.first}: ${it.second}\r\n"
-        }
+        // Sanitize: non-ASCII Referer must be percent-encoded, and a
+        // quote/CR/LF in a value must not break ffmpeg's -headers arg.
+        val headerOptions = HeaderSanitizer.sanitizePairs(headers)
+            .joinToString("", "-headers '", "'") {
+                "${it.first}: ${it.second.replace("'", "%27")}\r\n"
+            }
 
         FFmpegKitConfig.setLogRedirectionStrategy(LogRedirectionStrategy.ALWAYS_PRINT_LOGS)
         val ffmpegOptions = getFFmpegOptions(video, headerOptions, ffmpegFilename())
@@ -850,9 +854,8 @@ class AnimeDownloader(
                 when {
                     // 1DM
                     pkgName.startsWith("idm.internet.download.manager") -> {
-                        val headers = (video.headers ?: source.headers).toMap()
                         val bundle = Bundle()
-                        for ((key, value) in headers) {
+                        for ((key, value) in HeaderSanitizer.sanitizePairs(video.headers ?: source.headers)) {
                             bundle.putString(key, value)
                         }
 
@@ -871,7 +874,7 @@ class AnimeDownloader(
 
                     // ADM
                     pkgName.startsWith("com.dv.adm") -> {
-                        val headers = (video.headers ?: source.headers).toList()
+                        val headers = HeaderSanitizer.sanitizePairs(video.headers ?: source.headers)
                         val bundle = Bundle()
                         headers.forEach { a ->
                             bundle.putString(

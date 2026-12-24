@@ -9,6 +9,7 @@ import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.animesource.AnimeCatalogueSource
 import eu.kanade.tachiyomi.animesource.model.AnimeFilter
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
+import eu.kanade.tachiyomi.data.backend.VerseTranslator
 import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
 import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
@@ -18,10 +19,12 @@ import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
 import eu.kanade.tachiyomi.ui.browse.verse.VerseWorkClassifier
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -360,9 +363,16 @@ class UnifiedSearchScreenModel(
         }
     }
 
-    /** True when [lang] is enabled, compared trimmed and case-insensitively. */
+    /**
+     * True when a source may be searched: English, Arabic and
+     * multi-language ("all") sources always may (regional codes
+     * count as their base language), other languages only when
+     * explicitly enabled. Exact-code matching here silently
+     * dropped en-US/ar-EG/all sources the user had installed,
+     * so works they carry were unfindable.
+     */
     private fun isLanguageEnabled(lang: String?, enabledKeys: Set<String>): Boolean {
-        return lang != null && lang.trim().lowercase() in enabledKeys
+        return UnifiedSearchRules.isSearchableLanguage(lang, enabledKeys)
     }
 
     private fun hasPreTierExtensionSource(snapshot: CatalogueSnapshot): Boolean {
@@ -665,9 +675,9 @@ class UnifiedSearchScreenModel(
      * chip now speaks for every spelling.
      */
     private fun availableLanguagesOf(sources: List<SearchSource>): List<String> {
-        return sources.map { source -> source.lang.trim() }
-            .filter { it.isNotEmpty() }
-            .distinctBy { it.lowercase() }
+        return sources.map { source -> UnifiedSearchRules.baseLanguage(source.lang) }
+            .filter { it.isNotEmpty() && it != "all" }
+            .distinct()
     }
 
     fun updateQuery(query: String) {
@@ -752,8 +762,9 @@ class UnifiedSearchScreenModel(
         retryJobs[key]?.cancel()
         updateSection(source) { it.copy(status = SectionStatus.LOADING) }
         retryJobs[key] = screenModelScope.launch {
+            val translated = async { fetchTranslatedQuery(query, genre, listOf(source)) }
             val result = withTimeoutOrNull(SOURCE_TIMEOUT_MS) {
-                runCatching { searchSource(source, query, genre) }
+                runCatching { searchSource(source, query, genre, translated) }
                     .onFailure { e -> if (e is CancellationException) throw e }
             }
             if (!isActive) return@launch
@@ -847,11 +858,18 @@ class UnifiedSearchScreenModel(
 
         val semaphore = Semaphore(MAX_CONCURRENT_SOURCES)
         searchJob = screenModelScope.launch {
+            // One shared translation of the query into the other
+            // catalogue language, fetched beside the source
+            // searches: an Arabic query finds nothing in English
+            // sources (and vice versa) when titles are indexed in
+            // the other language, so sources that come back empty
+            // or without an exact match retry with this spelling.
+            val translated = async { fetchTranslatedQuery(query, genre, sources) }
             sources.map { source ->
                 async {
                     semaphore.withPermit {
                         val result = withTimeoutOrNull(SOURCE_TIMEOUT_MS) {
-                            runCatching { searchSource(source, query, genre) }
+                            runCatching { searchSource(source, query, genre, translated) }
                                 .onFailure { e -> if (e is CancellationException) throw e }
                         }
                         if (!isActive) return@withPermit
@@ -861,6 +879,25 @@ class UnifiedSearchScreenModel(
             }.awaitAll()
 
             if (isActive) {
+                // A remembered language chip must never present
+                // as "found nowhere" while another language's
+                // sources did answer: fall back to All, like the
+                // stale-filter reset.
+                val current = state.value
+                val chip = current.languageCode?.trim()?.lowercase()
+                if (chip != null &&
+                    current.sections.any { it.status == SectionStatus.RESULTS } &&
+                    current.sections.none {
+                        it.status == SectionStatus.RESULTS &&
+                            (
+                                it.sourceLang.trim().lowercase() == chip ||
+                                    it.sourceLang.trim().lowercase() == "all"
+                                )
+                    }
+                ) {
+                    sourcePreferences.unifiedSearchLanguageCode().set("")
+                    mutableState.update { it.copy(languageCode = null) }
+                }
                 mutableState.update { state ->
                     val pending = if (autoOpenSingleExact && !state.autoOpenCancelled) {
                         state.singleVisibleExactMatch()
@@ -909,20 +946,52 @@ class UnifiedSearchScreenModel(
         }
     }
 
+    /**
+     * The query translated into the other catalogue language:
+     * Arabic queries get an English spelling, Latin queries an
+     * Arabic one, only when a searched source speaks that
+     * language. Null in genre mode, on timeout, or when the
+     * translation adds nothing. Never blocks the first wave:
+     * sources await it only after their own spelling fails.
+     */
+    private suspend fun fetchTranslatedQuery(
+        query: String,
+        genre: String?,
+        sources: List<SearchSource>,
+    ): String? {
+        if (genre != null || query.isBlank()) return null
+        val arabicQuery = UnifiedSearchRules.containsArabic(query)
+        val target = if (arabicQuery) "en" else "ar"
+        val useful = sources.any { source ->
+            val base = UnifiedSearchRules.baseLanguage(source.lang)
+            base == target || base == "all"
+        }
+        if (!useful) return null
+        val translated = withTimeoutOrNull(TRANSLATE_TIMEOUT_MS) {
+            runCatching { VerseTranslator.translate(query, target) }
+                .onFailure { e -> if (e is CancellationException) throw e }
+                .getOrNull()
+        }?.trim()
+        return translated?.takeIf {
+            it.isNotEmpty() && !it.equals(query, ignoreCase = true)
+        }
+    }
+
     private suspend fun searchSource(
         source: SearchSource,
         query: String,
         genre: String?,
+        translatedQuery: Deferred<String?>? = null,
     ): SourceResult {
         return withIOContext {
             if (source.isAnime) {
                 val animeSource = source.animeSource
                     ?: return@withIOContext SourceResult(emptyList())
-                searchAnimeSource(source, animeSource, query, genre)
+                searchAnimeSource(source, animeSource, query, genre, translatedQuery)
             } else {
                 val mangaSource = source.mangaSource
                     ?: return@withIOContext SourceResult(emptyList())
-                searchMangaSource(source, mangaSource, query, genre)
+                searchMangaSource(source, mangaSource, query, genre, translatedQuery)
             }
         }
     }
@@ -932,33 +1001,48 @@ class UnifiedSearchScreenModel(
         mangaSource: CatalogueSource,
         query: String,
         genre: String?,
+        translatedQuery: Deferred<String?>? = null,
     ): SourceResult {
         val genreFilters = genre?.let { mangaFiltersWithGenre(mangaSource, it) }
         val byFilter = genreFilters?.second == true
-        val searchQuery = when {
-            genre == null -> query
-
-            byFilter -> ""
-
-            // No filter speaks this genre: search its name in
-            // the source's own language, not in English.
-            else -> VerseGenres.textQueryFor(genre, source.lang)
-        }
-        val filters = genreFilters?.first ?: mangaSource.getFilterList()
-        var rawMangas = mangaSource.getSearchManga(1, searchQuery, filters).mangas
-        if (rawMangas.isEmpty() && genre == null) {
-            val fallback = seasonFallbackQuery(searchQuery)
-            if (fallback != null) {
-                rawMangas = mangaSource.getSearchManga(1, fallback, filters).mangas
+        var exactTitles: List<String> = emptyList()
+        val rawMangas = if (genre != null) {
+            val searchQuery = if (byFilter) {
+                ""
+            } else {
+                // No filter speaks this genre: search its name in
+                // the source's own language, not in English.
+                VerseGenres.textQueryFor(genre, source.lang)
             }
+            val filters = genreFilters?.first ?: mangaSource.getFilterList()
+            mangaSource.getSearchManga(1, searchQuery, filters).mangas
+        } else {
+            fetchTextSearch(
+                source = source,
+                query = query,
+                translatedQuery = translatedQuery,
+                titleOf = { it.title },
+            ) { spelling ->
+                // Fresh filter list per spelling: sources may
+                // mutate the list they are handed.
+                mangaSource.getSearchManga(1, spelling, mangaSource.getFilterList()).mangas
+            }.also { exactTitles = it.second }.first
         }
         val items = coroutineScope {
             rawMangas
                 .map {
-                    async { networkToLocalManga.await(it.toDomainManga(mangaSource.id)) }
+                    async {
+                        // One unconvertible entry must not fail
+                        // the whole source section.
+                        runCatching {
+                            networkToLocalManga.await(it.toDomainManga(mangaSource.id))
+                        }.onFailure { e ->
+                            if (e is CancellationException) throw e
+                        }.getOrNull()
+                    }
                 }
                 .awaitAll()
-        }.map { manga ->
+        }.filterNotNull().map { manga ->
             val classified = VerseWorkClassifier.classifyManga(manga.genre, source.lang)
             UnifiedItem(
                 key = "manga-${manga.source}-${manga.url}",
@@ -967,7 +1051,7 @@ class UnifiedSearchScreenModel(
                 type = classified.type,
                 typeContentDerived = classified.contentDerived,
                 genres = manga.genre.orEmpty(),
-                isExactMatch = isExact(manga.title),
+                isExactMatch = isExact(manga.title, exactTitles),
                 manga = manga,
                 anime = null,
             )
@@ -980,33 +1064,42 @@ class UnifiedSearchScreenModel(
         animeSource: AnimeCatalogueSource,
         query: String,
         genre: String?,
+        translatedQuery: Deferred<String?>? = null,
     ): SourceResult {
         val genreFilters = genre?.let { animeFiltersWithGenre(animeSource, it) }
         val byFilter = genreFilters?.second == true
-        val searchQuery = when {
-            genre == null -> query
-
-            byFilter -> ""
-
-            // No filter speaks this genre: search its name in
-            // the source's own language, not in English.
-            else -> VerseGenres.textQueryFor(genre, source.lang)
-        }
-        val filters = genreFilters?.first ?: animeSource.getFilterList()
-        var rawAnimes = animeSource.getSearchAnime(1, searchQuery, filters).animes
-        if (rawAnimes.isEmpty() && genre == null) {
-            val fallback = seasonFallbackQuery(searchQuery)
-            if (fallback != null) {
-                rawAnimes = animeSource.getSearchAnime(1, fallback, filters).animes
+        var exactTitles: List<String> = emptyList()
+        val rawAnimes = if (genre != null) {
+            val searchQuery = if (byFilter) {
+                ""
+            } else {
+                VerseGenres.textQueryFor(genre, source.lang)
             }
+            val filters = genreFilters?.first ?: animeSource.getFilterList()
+            animeSource.getSearchAnime(1, searchQuery, filters).animes
+        } else {
+            fetchTextSearch(
+                source = source,
+                query = query,
+                translatedQuery = translatedQuery,
+                titleOf = { it.title },
+            ) { spelling ->
+                animeSource.getSearchAnime(1, spelling, animeSource.getFilterList()).animes
+            }.also { exactTitles = it.second }.first
         }
         val items = coroutineScope {
             rawAnimes
                 .map {
-                    async { networkToLocalAnime.await(it.toDomainAnime(animeSource.id)) }
+                    async {
+                        runCatching {
+                            networkToLocalAnime.await(it.toDomainAnime(animeSource.id))
+                        }.onFailure { e ->
+                            if (e is CancellationException) throw e
+                        }.getOrNull()
+                    }
                 }
                 .awaitAll()
-        }.map { anime ->
+        }.filterNotNull().map { anime ->
             UnifiedItem(
                 key = "anime-${anime.source}-${anime.url}",
                 title = anime.title,
@@ -1014,12 +1107,116 @@ class UnifiedSearchScreenModel(
                 type = WorkType.ANIME,
                 typeContentDerived = true,
                 genres = anime.genre.orEmpty(),
-                isExactMatch = isExact(anime.title),
+                isExactMatch = isExact(anime.title, exactTitles),
                 manga = null,
                 anime = anime,
             )
         }
         return SourceResult(narrowToGenre(items, genre, byFilter), byFilter)
+    }
+
+    /**
+     * Text search against one source with every spelling that
+     * could plausibly be how the work is indexed there: the query
+     * as typed, known alternate titles, punctuation/apostrophe
+     * spellings, the season-stripped title, and — when those find
+     * nothing exact — the query translated into the source's
+     * catalogue language. Fetching stops at the first exact title
+     * match; alternate-title seeds are tried even after unrelated
+     * results, mere respellings only while empty. A transient
+     * failure retries once per source. The section errors only
+     * when every spelling failed; a spelling that answered empty
+     * is an answer, not an error.
+     */
+    private suspend fun <T> fetchTextSearch(
+        source: SearchSource,
+        query: String,
+        translatedQuery: Deferred<String?>?,
+        titleOf: (T) -> String,
+        fetch: suspend (String) -> List<T>,
+    ): Pair<List<T>, List<String>> {
+        val exactTitles = (listOf(query) + highlightTitles)
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinct()
+            .toMutableList()
+        val seedCount = exactTitles.size
+        val spellings = UnifiedSearchRules.queryVariants(query, highlightTitles)
+            .toMutableList()
+        seasonFallbackQuery(query)?.let { stripped ->
+            if (spellings.none { it.equals(stripped, ignoreCase = true) }) {
+                spellings += stripped
+            }
+        }
+
+        val accumulated = mutableListOf<T>()
+        var lastError: Exception? = null
+        var anyAnswered = false
+        var retried = false
+
+        suspend fun trySpelling(spelling: String): Boolean {
+            // True when fetching should stop (exact match found).
+            var attempt = 0
+            while (true) {
+                try {
+                    val results = fetch(spelling)
+                    anyAnswered = true
+                    accumulated += results
+                    return results.any { item ->
+                        UnifiedSearchRules.exactMatchIndices(
+                            listOf(titleOf(item)),
+                            exactTitles,
+                        ).isNotEmpty()
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    lastError = e
+                    if (!retried && attempt == 0) {
+                        retried = true
+                        attempt++
+                        delay(RETRY_DELAY_MS)
+                        continue
+                    }
+                    return false
+                }
+            }
+        }
+
+        for ((index, spelling) in spellings.withIndex()) {
+            // Respelling variants only earn a request while the
+            // source has returned nothing; alternate-title seeds
+            // (the first seedCount spellings) always earn one.
+            if (accumulated.isNotEmpty() && index >= seedCount) break
+            if (trySpelling(spelling)) return accumulated to exactTitles
+        }
+
+        // Cross-language spelling: only when this source speaks
+        // the translated language and nothing exact surfaced.
+        val base = UnifiedSearchRules.baseLanguage(source.lang)
+        val arabicQuery = UnifiedSearchRules.containsArabic(query)
+        val wantsTranslation = (arabicQuery && (base == "en" || base == "all")) ||
+            (!arabicQuery && (base == "ar" || base == "all"))
+        if (wantsTranslation && translatedQuery != null) {
+            val translated = translatedQuery.await()
+            if (translated != null) {
+                val translatedSpellings =
+                    UnifiedSearchRules.queryVariants(translated).take(3)
+                // The translated title is an exact-match title
+                // too, so its hits highlight and can auto-open.
+                exactTitles += translated
+                for (spelling in translatedSpellings) {
+                    if (spellings.any { it.equals(spelling, ignoreCase = true) }) continue
+                    if (trySpelling(spelling)) break
+                    if (accumulated.isNotEmpty()) break
+                }
+            }
+        }
+
+        if (!anyAnswered) {
+            lastError?.let { throw it }
+        }
+        return accumulated to exactTitles
     }
 
     /**
@@ -1243,12 +1440,12 @@ class UnifiedSearchScreenModel(
         )
     }
 
-    private fun isExact(title: String): Boolean {
+    private fun isExact(title: String, extraTitles: List<String> = emptyList()): Boolean {
         // Genre results are never exact title matches. The
         // searched question decides, so a retry during typing
         // still judges against the question its section answers.
         if (state.value.searchedGenre != null) return false
-        val titles = highlightTitles.ifEmpty { listOf(state.value.searchedQuery) }
+        val titles = (highlightTitles + extraTitles).ifEmpty { listOf(state.value.searchedQuery) }
         return UnifiedSearchRules.exactMatchIndices(listOf(title), titles).isNotEmpty()
     }
 
@@ -1313,7 +1510,7 @@ class UnifiedSearchScreenModel(
                         SearchSource(
                             id = source.id,
                             name = source.name,
-                            lang = source.lang.trim(),
+                            lang = UnifiedSearchRules.baseLanguage(source.lang),
                             isAnime = false,
                             isLocal = source.id == LocalMangaSource.ID,
                             pinned = "${source.id}" in pinnedManga,
@@ -1348,7 +1545,7 @@ class UnifiedSearchScreenModel(
                         SearchSource(
                             id = source.id,
                             name = source.name,
-                            lang = source.lang.trim(),
+                            lang = UnifiedSearchRules.baseLanguage(source.lang),
                             isAnime = true,
                             isLocal = source.id == LocalAnimeSource.ID,
                             pinned = "${source.id}" in pinnedAnime,
@@ -1519,7 +1716,8 @@ class UnifiedSearchScreenModel(
                 return sections
                     .filter { section ->
                         selectedCode == null ||
-                            section.sourceLang.trim().lowercase() == selectedCode
+                            section.sourceLang.trim().lowercase() == selectedCode ||
+                            section.sourceLang.trim().lowercase() == "all"
                     }
                     .filter { section ->
                         when (section.status) {
@@ -1532,7 +1730,18 @@ class UnifiedSearchScreenModel(
                     .map { section ->
                         when (section.status) {
                             SectionStatus.RESULTS -> {
-                                val items = section.items.filter { typeFilter.matches(it.type) }
+                                val items = section.items.filter { item ->
+                                    typeFilter.matches(item.type) ||
+                                        // No format tags: the type is a
+                                        // language guess, so the Manhwa
+                                        // chip must not hide a manhwa
+                                        // the classifier could not prove.
+                                        (
+                                            typeFilter == TypeFilter.MANHWA &&
+                                                item.manga != null &&
+                                                !item.typeContentDerived
+                                            )
+                                }
                                 if (items.isEmpty()) {
                                     section.copy(status = SectionStatus.EMPTY, items = emptyList())
                                 } else {
@@ -1662,8 +1871,10 @@ class UnifiedSearchScreenModel(
     }
 
     companion object {
-        private const val SOURCE_TIMEOUT_MS = 15_000L
-        private const val MAX_CONCURRENT_SOURCES = 6
+        private const val SOURCE_TIMEOUT_MS = 25_000L
+        private const val MAX_CONCURRENT_SOURCES = 8
+        private const val TRANSLATE_TIMEOUT_MS = 5_000L
+        private const val RETRY_DELAY_MS = 600L
 
         private val SEASON_SUFFIX_REGEX = Regex(
             pattern = """\s*(?:[:\-–—]\s*)?(?:\b(?:season|part|cour)\s*\d+\b|""" +

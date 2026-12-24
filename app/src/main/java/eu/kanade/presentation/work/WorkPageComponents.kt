@@ -57,12 +57,18 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
@@ -83,6 +89,10 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isFinite
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.allowRgb565
+import coil3.request.crossfade
+import coil3.size.Size
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.theme.VerseCover
@@ -197,9 +207,14 @@ fun WorkSectionHeader(
 }
 
 /**
- * Premium hero: banner artwork with a functional scrim from the canvas
- * color, cover card, title, rating, and one metadata line. The top app
- * bar overlays the banner, so [appBarPadding] is added to the height.
+ * Premium hero: the work's own cover fills the whole top of the page
+ * large (owner-approved look), with a functional scrim from the canvas
+ * color, cover card, title, rating, and one metadata line. The cover
+ * is preferred over the wide banner artwork: a banner in this tall
+ * frame reads as a thin cropped strip, while the portrait cover fills
+ * it with far less cropping. The banner is only the fallback when no
+ * cover exists. The top app bar overlays the artwork, so
+ * [appBarPadding] is added to the height.
  */
 @Composable
 fun WorkHeroHeader(
@@ -249,33 +264,106 @@ fun WorkHeroHeader(
         return
     }
     val canvas = MaterialTheme.colorScheme.background
-    // Minimum height only: at large font scales the title block grows the
-    // hero instead of clipping against a fixed height.
+    // Tall backdrop: ~58% of the first screen (clamped so small
+    // phones still show the title block and tablets do not turn the
+    // hero into a poster wall). Minimum height only: at large font
+    // scales the title block grows the hero instead of clipping
+    // against a fixed height.
+    val screenHeightDp = LocalConfiguration.current.screenHeightDp.dp
+    val heroMinHeight = (screenHeightDp * 0.58f).coerceIn(420.dp, 560.dp) + appBarPadding
+    // Same cover, large: the portrait cover fills this frame; the
+    // wide banner would crop into a thin strip, so it is only the
+    // fallback when the work has no cover at all.
+    val backdropModel = coverModel ?: bannerModel
+    // Light enhancement: ask CDNs for their highest-resolution
+    // variant of a string URL, decode large with high filter
+    // quality and full color (the app-wide RGB565 default bands
+    // gradients at this size), and fall back to the original URL
+    // if an upgraded variant does not exist.
+    val upgradedBackdrop = remember(backdropModel) {
+        (backdropModel as? String)?.let(::upgradeCoverUrl)
+    }
+    var upgradeFailed by remember(backdropModel) { mutableStateOf(false) }
+    val effectiveBackdrop = if (upgradeFailed) backdropModel else upgradedBackdrop ?: backdropModel
+    val context = LocalContext.current
+    val backdropRequest = remember(context, effectiveBackdrop) {
+        effectiveBackdrop?.let { model ->
+            ImageRequest.Builder(context)
+                .data(model)
+                // Decode cap well above phone width so enlarging
+                // stays sharp, without decoding a giant source
+                // cover at full size into memory.
+                .size(Size(1200, 1800))
+                .crossfade(300)
+                .allowRgb565(false)
+                .build()
+        }
+    }
+    val layoutDirection = LocalLayoutDirection.current
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 292.dp + appBarPadding),
+            .heightIn(min = heroMinHeight)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
     ) {
         AsyncImage(
-            model = bannerModel ?: coverModel,
+            model = backdropRequest,
             contentDescription = null,
             contentScale = ContentScale.Crop,
+            // Anchor the crop on the upper third, where cover
+            // faces live, instead of center-cropping heads off.
+            alignment = BiasAlignment(horizontalBias = 0f, verticalBias = -0.35f),
+            filterQuality = FilterQuality.High,
+            // Subtle saturation/contrast lift so an upscaled
+            // cover does not look washed out; kept mild enough
+            // to never look filtered.
+            colorFilter = remember { ColorFilter.colorMatrix(heroEnhanceMatrix()) },
+            onError = {
+                if (upgradedBackdrop != null && effectiveBackdrop == upgradedBackdrop) {
+                    upgradeFailed = true
+                }
+            },
             modifier = Modifier.fillMaxSize(),
         )
-        // Legibility scrim only: canvas color fading in from the bottom
-        // (and a protective band at the top/middle so bright banners never
-        // wash out white title text).
+        // Legibility scrim only: a protective band at the top for
+        // the overlaid app bar, artwork left clear through the
+        // middle, canvas color fading in hard at the bottom where
+        // the cover card and title sit.
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
                         colorStops = arrayOf(
-                            0f to canvas.copy(alpha = 0.68f),
-                            0.35f to canvas.copy(alpha = 0.42f),
-                            0.72f to canvas.copy(alpha = 0.88f),
+                            0f to canvas.copy(alpha = 0.45f),
+                            0.18f to canvas.copy(alpha = 0.08f),
+                            0.55f to canvas.copy(alpha = 0.18f),
+                            0.82f to canvas.copy(alpha = 0.88f),
                             1f to canvas,
                         ),
+                    ),
+                ),
+        )
+        // Side scrim from the title's start edge (flips with RTL)
+        // so bright artwork never washes out the title block.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.horizontalGradient(
+                        colorStops = if (layoutDirection == LayoutDirection.Rtl) {
+                            arrayOf(
+                                0f to Color.Transparent,
+                                0.45f to Color.Transparent,
+                                1f to canvas.copy(alpha = 0.38f),
+                            )
+                        } else {
+                            arrayOf(
+                                0f to canvas.copy(alpha = 0.38f),
+                                0.55f to Color.Transparent,
+                                1f to Color.Transparent,
+                            )
+                        },
                     ),
                 ),
         )
@@ -394,6 +482,71 @@ fun WorkHeroHeader(
             }
         }
     }
+}
+
+/**
+ * Highest-resolution variant of a known CDN cover URL, or the URL
+ * unchanged. Only patterns whose larger variant is certain are
+ * rewritten; the hero falls back to the original URL on load error,
+ * so a variant that does not exist costs one failed request, never
+ * a blank backdrop.
+ */
+private fun upgradeCoverUrl(url: String): String {
+    val trimmed = url.trim()
+    // AniList CDN: .../cover/{small|medium|large}/ -> extraLarge.
+    ANILIST_COVER_SIZE_REGEX.find(trimmed)?.let { match ->
+        return trimmed.replaceRange(match.range, "/cover/extraLarge/")
+    }
+    // MyAnimeList CDN thumbnails: /r/{w}x{h}/ prefix is the resize
+    // proxy; the bare path is the full image, and a trailing "l"
+    // before the extension is MAL's large variant.
+    if (trimmed.contains("cdn.myanimelist.net")) {
+        var upgraded = MAL_RESIZE_REGEX.replace(trimmed, "/")
+        upgraded = MAL_LARGE_REGEX.replace(upgraded) { match ->
+            "${match.groupValues[1]}l.${match.groupValues[2]}"
+        }
+        return upgraded
+    }
+    // Google user-content size suffix: =s200 / =w200-h300 -> =s0
+    // (original size).
+    if (trimmed.contains("googleusercontent.com")) {
+        return GOOGLE_SIZE_REGEX.replace(trimmed, "=s0")
+    }
+    // WordPress-style generated thumbnails: name-150x225.jpg is a
+    // resized copy of name.jpg.
+    return WP_THUMB_REGEX.replace(trimmed) { match ->
+        ".${match.groupValues[1]}"
+    }
+}
+
+private val ANILIST_COVER_SIZE_REGEX = Regex("/cover/(?:small|medium|large)/")
+private val MAL_RESIZE_REGEX = Regex("/r/\d+x\d+/")
+private val MAL_LARGE_REGEX = Regex("(/images/(?:anime|manga)/\d+/\d+)(?<!l)\.(jpe?g|webp)$")
+private val GOOGLE_SIZE_REGEX = Regex("=[swh]\d+(?:-h\d+)?(?:-[a-z]+)*$")
+private val WP_THUMB_REGEX = Regex("-\d+x\d+\.(jpe?g|png|webp)$", RegexOption.IGNORE_CASE)
+
+/**
+ * Mild saturation + contrast lift for the enlarged backdrop
+ * (saturation 1.06, contrast 1.04 around mid-gray). Deliberately
+ * subtle: it counters the washed-out look of upscaling without
+ * shifting skin tones or looking like a filter.
+ */
+private fun heroEnhanceMatrix(): ColorMatrix {
+    val saturation = 1.06f
+    val contrast = 1.04f
+    val invSat = 1f - saturation
+    val r = 0.213f * invSat
+    val g = 0.715f * invSat
+    val b = 0.072f * invSat
+    val translate = (1f - contrast) * 0.5f
+    return ColorMatrix(
+        floatArrayOf(
+            contrast * (r + saturation), contrast * g, contrast * b, 0f, translate,
+            contrast * r, contrast * (g + saturation), contrast * b, 0f, translate,
+            contrast * r, contrast * g, contrast * (b + saturation), 0f, translate,
+            0f, 0f, 0f, 1f, 0f,
+        ),
+    )
 }
 
 /** Type badge plus status chip: the hero's one metadata row. */
@@ -1137,13 +1290,16 @@ data class WorkFranchiseItem(
     val title: String,
     val coverUrl: String?,
     val year: Int?,
+    val type: tachiyomi.domain.work.model.WorkType,
     val related: RelatedWork?,
 )
 
 /**
- * The franchise as one honest chain: prequels and parents, then this work
- * (marked, not tappable), then sequels. Numbering is the real watch/read
- * order. Tap opens that part's work page.
+ * The franchise as one honest chain: anime and manga/manhwa/novel
+ * entries together, numbered 1, 2, 3... in watch/read order, this
+ * work marked "you are here" (not tappable) in its place. No part
+ * labels, no separate section per medium. Tap opens that entry's
+ * work page.
  */
 @Composable
 fun WorkFranchiseStrip(
@@ -1161,32 +1317,29 @@ fun WorkFranchiseStrip(
             itemsIndexed(items) { index, item ->
                 val related = item.related
                 val isSelf = related == null
-                val isAdaptation = related?.relation == RelationKind.ADAPTATION
                 val isUpcoming = related?.status == "NOT_YET_RELEASED"
                 val upcomingLabel = if (isUpcoming) stringResource(MR.strings.verse_work_upcoming) else null
-                // One tile everywhere: the 104dp CoverCard. Adaptations (manhwa/manga/anime)
-                // carry their format badge; seasons carry their order number.
+                val typeLabel = workTypeLabel(item.type)
+                // One tile everywhere: the 104dp CoverCard. Every entry —
+                // anime, manga, manhwa, novel — carries its order number
+                // as the badge (Western digits); the medium rides the
+                // subtitle so no entry looks like a separate section.
                 CoverCard(
                     coverData = item.coverUrl,
                     title = item.title,
                     onClick = related?.let { { onClick(it) } },
-                    badge = when {
-                        isAdaptation && related != null -> workTypeLabel(related.type)
-                        else -> (index + 1).toString()
-                    },
-                    subtitle = when {
-                        isSelf -> stringResource(MR.strings.verse_work_you_are_here)
-
-                        related != null -> buildString {
-                            append(workRelationLabel(related.relation))
-                            if (upcomingLabel != null) {
-                                append(" · $upcomingLabel")
-                            } else {
-                                item.year?.let { append(" · $it") }
-                            }
+                    badge = (index + 1).toString(),
+                    subtitle = buildString {
+                        if (isSelf) {
+                            append(stringResource(MR.strings.verse_work_you_are_here))
+                            append(" · ")
                         }
-
-                        else -> null
+                        append(typeLabel)
+                        if (upcomingLabel != null) {
+                            append(" · $upcomingLabel")
+                        } else {
+                            item.year?.let { append(" · $it") }
+                        }
                     },
                     width = VerseCover.rowWidth,
                 )

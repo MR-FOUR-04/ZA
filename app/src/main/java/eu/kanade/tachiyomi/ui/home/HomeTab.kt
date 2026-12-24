@@ -250,20 +250,40 @@ data object HomeTab : Tab {
         val latestFeedRows = remember(state.popularRows) {
             state.popularRows.filter { it.feed == HomeScreenModel.CatalogFeed.LATEST }
         }
-        val latestItems = remember(latestFeedRows) {
+        // Seeded random mixing: the seed changes once per
+        // catalog fetch (refresh), never on recomposition or
+        // pagination append, so the grid is stable on screen
+        // while every refresh reshuffles the mix. Latest keeps
+        // each source's recency order; Popular shuffles within
+        // each source. Both round-robin across sources and
+        // strictly alternate sides, so the first screen always
+        // mixes manhwa/manga and anime when both are installed.
+        val mixSeed = state.catalogMixSeed
+        val latestItems = remember(latestFeedRows, mixSeed) {
             interleaveCatalogItems(
-                catalogItems(latestFeedRows, isAnime = false),
-                catalogItems(latestFeedRows, isAnime = true),
+                catalogItems(latestFeedRows, isAnime = false, seed = mixSeed, shuffleItems = false),
+                catalogItems(latestFeedRows, isAnime = true, seed = mixSeed, shuffleItems = false),
+                seed = mixSeed,
             )
         }
-        val mostPopularItems = remember(popularFeedRows) {
-            interleaveCatalogItems(
-                catalogItems(popularFeedRows, isAnime = false),
-                catalogItems(popularFeedRows, isAnime = true),
-            )
+        val popularMangaItems = remember(popularFeedRows, mixSeed) {
+            catalogItems(popularFeedRows, isAnime = false, seed = mixSeed, shuffleItems = true)
         }
-        val mostViewedItems = remember(mostPopularItems) {
-            mostPopularItems.sortedByDescending { it.sourceCount }
+        val popularAnimeItems = remember(popularFeedRows, mixSeed) {
+            catalogItems(popularFeedRows, isAnime = true, seed = mixSeed, shuffleItems = true)
+        }
+        val mostPopularItems = remember(popularMangaItems, popularAnimeItems, mixSeed) {
+            interleaveCatalogItems(popularMangaItems, popularAnimeItems, seed = mixSeed)
+        }
+        // Most viewed / Top rated fallback: re-rank each side by
+        // cross-source presence, then re-interleave so the
+        // ranking can never push one side off the first screen.
+        val mostViewedItems = remember(popularMangaItems, popularAnimeItems, mixSeed) {
+            interleaveCatalogItems(
+                popularMangaItems.sortedByDescending { it.sourceCount },
+                popularAnimeItems.sortedByDescending { it.sourceCount },
+                seed = mixSeed,
+            )
         }
         val topRatedWorks = remember(state.trending) {
             state.trending.sortedByDescending { it.averageScore ?: -1 }
@@ -2281,6 +2301,7 @@ private data class CatalogItem(
     val manga: Manga?,
     val anime: Anime?,
     val sourceLang: String,
+    val sourceId: Long = 0L,
     /** How many fetched sources carry this work (Most viewed proxy). */
     val sourceCount: Int = 1,
 ) {
@@ -2291,32 +2312,68 @@ private data class CatalogItem(
 }
 
 /**
- * Mixes one side's works across sources (round-robin by rank, so
- * no single source floods the section) and deduplicates by
- * normalized title: the same work from several sources shows
- * once, represented by the library (favorite) variant when one
- * exists, otherwise the first occurrence.
+ * Deterministic mix key (splitmix64 finalizer): ordering by
+ * this key is a seeded shuffle that is stable when items are
+ * appended — existing items keep their relative order and new
+ * page items insert throughout the grid instead of clumping
+ * at the end.
+ */
+private fun catalogMixKey(seed: Long, id: Long): Long {
+    var z = seed + id * -7046029254386353131L
+    z = (z xor (z ushr 30)) * -4658895280553007687L
+    z = (z xor (z ushr 27)) * -7723592293110705685L
+    return z xor (z ushr 31)
+}
+
+/**
+ * Mixes one side's works across ALL its fetched sources:
+ * sources are visited round-robin in seeded-random order and,
+ * when [shuffleItems], each source's works are in seeded-random
+ * order too, so no single source floods the grid and every
+ * installed source appears from the first screen. Deduplicates
+ * by normalized title: the same work from several sources
+ * shows once, represented by the library (favorite) variant
+ * when one exists, otherwise the first occurrence.
  */
 private fun catalogItems(
     rows: List<HomeScreenModel.PopularRow>,
     isAnime: Boolean,
+    seed: Long,
+    shuffleItems: Boolean,
 ): List<CatalogItem> {
     val sideRows = rows.filter { it.isAnime == isAnime }
-    val maxRank = sideRows.maxOfOrNull {
-        if (isAnime) it.animeEntries.size else it.mangaEntries.size
-    } ?: 0
+        .sortedBy { catalogMixKey(seed, it.sourceId) }
+    val queues = sideRows.map { row ->
+        val items = if (isAnime) {
+            row.animeEntries.map {
+                CatalogItem(
+                    manga = null,
+                    anime = it,
+                    sourceLang = row.sourceLang,
+                    sourceId = row.sourceId,
+                )
+            }
+        } else {
+            row.mangaEntries.map {
+                CatalogItem(
+                    manga = it,
+                    anime = null,
+                    sourceLang = row.sourceLang,
+                    sourceId = row.sourceId,
+                )
+            }
+        }
+        if (shuffleItems) {
+            items.sortedBy { catalogMixKey(seed xor row.sourceId, it.entryId) }
+        } else {
+            items
+        }
+    }
+    val maxRank = queues.maxOfOrNull { it.size } ?: 0
     val byKey = LinkedHashMap<String, CatalogItem>()
     for (rank in 0 until maxRank) {
-        for (row in sideRows) {
-            val item = if (isAnime) {
-                row.animeEntries.getOrNull(rank)?.let {
-                    CatalogItem(manga = null, anime = it, sourceLang = row.sourceLang)
-                }
-            } else {
-                row.mangaEntries.getOrNull(rank)?.let {
-                    CatalogItem(manga = it, anime = null, sourceLang = row.sourceLang)
-                }
-            } ?: continue
+        for (queue in queues) {
+            val item = queue.getOrNull(rank) ?: continue
             val normalized = TitleNormalizer.normalize(item.title)
             val key = if (normalized.isBlank()) {
                 "${if (isAnime) "a" else "m"}-id-${item.entryId}"
@@ -2337,16 +2394,27 @@ private fun catalogItems(
     return byKey.values.toList()
 }
 
-/** Alternates reading and anime works for the mixed section. */
+/**
+ * Strictly alternates reading and anime works (starting side
+ * chosen by [seed]) until one side runs out, so neither side
+ * can starve the other: with one manhwa source and one anime
+ * source installed the grid is manhwa, anime, manhwa, anime
+ * from the very first row.
+ */
 private fun interleaveCatalogItems(
     mangaItems: List<CatalogItem>,
     animeItems: List<CatalogItem>,
+    seed: Long,
 ): List<CatalogItem> {
+    if (mangaItems.isEmpty()) return animeItems
+    if (animeItems.isEmpty()) return mangaItems
     val mixed = ArrayList<CatalogItem>(mangaItems.size + animeItems.size)
-    val maxSize = maxOf(mangaItems.size, animeItems.size)
+    val first = if (catalogMixKey(seed, 0L) % 2L == 0L) mangaItems else animeItems
+    val second = if (first === mangaItems) animeItems else mangaItems
+    val maxSize = maxOf(first.size, second.size)
     for (index in 0 until maxSize) {
-        mangaItems.getOrNull(index)?.let { mixed += it }
-        animeItems.getOrNull(index)?.let { mixed += it }
+        first.getOrNull(index)?.let { mixed += it }
+        second.getOrNull(index)?.let { mixed += it }
     }
     return mixed
 }

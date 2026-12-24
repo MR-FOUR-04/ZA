@@ -10,9 +10,12 @@ import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.network.POST
 import eu.kanade.tachiyomi.network.awaitSuccess
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -37,9 +40,11 @@ import tachiyomi.domain.work.model.WorkMetadata
 import tachiyomi.domain.work.model.WorkType
 import java.io.File
 import java.io.FileOutputStream
+import java.io.IOException
 import java.net.URLEncoder
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.TimeUnit
 
 /**
  * Resolves franchise metadata (characters + related works) for details
@@ -63,8 +68,14 @@ class WorkMetadataService(
 ) {
 
     // v3: pre-gating caches may hold fuzzy matches stored as identity;
-    // they must never be served again.
-    private val cacheDir = File(context.cacheDir, "work_metadata_v3")
+    // they must never be served again. Lives in filesDir, not
+    // cacheDir: the system may purge cacheDir under storage
+    // pressure, and a purged metadata cache is exactly how a
+    // previously-rated work goes blank offline. The legacy
+    // cacheDir location is still read (never written) so an
+    // upgrade does not cold-start every details page.
+    private val cacheDir = File(context.filesDir, "work_metadata_v3")
+    private val legacyCacheDir = File(context.cacheDir, "work_metadata_v3")
 
     /**
      * User-confirmed manual matches. User data, not cache: it lives
@@ -204,6 +215,16 @@ class WorkMetadataService(
     private val mutex = Mutex()
 
     /**
+     * In-flight metadata loads by full request identity. Detail,
+     * library, history, and home surfaces routinely ask for the
+     * same work in the same frame; without coalescing each one
+     * burns AniList budget (30/min degraded) and the burst
+     * itself triggers the 429 that blanks ratings.
+     */
+    private val inFlight =
+        ConcurrentHashMap<String, CompletableDeferred<MetadataResult>>()
+
+    /**
      * AniList calls go through the shared client, whose
      * interceptor paces them through the shared app-wide
      * budget. Requests are tagged in [executeAniList] with a
@@ -211,7 +232,16 @@ class WorkMetadataService(
      * behind a long cooldown fails fast to cache/Jikan instead
      * of hanging the screen.
      */
-    private val aniListClient = network.client
+    // Bounded per-call timeout: the shared client's 2-minute
+    // callTimeout is for downloads; a metadata call hanging that
+    // long reads as "ratings never load". Derived client keeps
+    // the shared AniList pacing interceptor exactly once.
+    private val aniListClient = network.client.newBuilder()
+        .callTimeout(METADATA_CALL_TIMEOUT_MS, TimeUnit.MILLISECONDS)
+        .build()
+    private val jikanClient = network.client.newBuilder()
+        .callTimeout(METADATA_CALL_TIMEOUT_MS, TimeUnit.MILLISECONDS)
+        .build()
 
     /**
      * AniList cooldown deadline (wall clock), owned by the
@@ -290,6 +320,41 @@ class WorkMetadataService(
         entrySourceId: Long? = null,
         entryUrl: String? = null,
     ): MetadataResult {
+        // Coalesce concurrent identical loads onto one network
+        // round-trip. The leader runs shielded from its own
+        // caller's cancellation (bounded by the call timeouts),
+        // so one screen closing cannot fail every waiter; a
+        // waiter's cancellation only cancels its own await.
+        val flightKey = listOf(
+            if (isAnime) "anime" else "manga",
+            TitleNormalizer.normalize(title),
+            anilistId?.toString().orEmpty(),
+            entrySourceId?.toString().orEmpty(),
+            entryUrl.orEmpty(),
+        ).joinToString("|")
+        val flight = CompletableDeferred<MetadataResult>()
+        inFlight.putIfAbsent(flightKey, flight)?.let { return it.await() }
+        try {
+            val result = withContext(NonCancellable) {
+                getMetadataResultCoalesced(title, isAnime, anilistId, entrySourceId, entryUrl)
+            }
+            flight.complete(result)
+            return result
+        } catch (e: Throwable) {
+            flight.completeExceptionally(e)
+            throw e
+        } finally {
+            inFlight.remove(flightKey, flight)
+        }
+    }
+
+    private suspend fun getMetadataResultCoalesced(
+        title: String,
+        isAnime: Boolean,
+        anilistId: Long?,
+        entrySourceId: Long? = null,
+        entryUrl: String? = null,
+    ): MetadataResult {
         // A user-confirmed manual match is identity by the user's own
         // tap: the by-id fetch needs no title revalidation, which is
         // the only way titles AniList cannot spell (Arabic-script
@@ -338,6 +403,19 @@ class WorkMetadataService(
         val activeAnilistId = if (userConfirmed) manualId else anilistId
         var cacheKey = cacheKeyFor(title, isAnime, activeAnilistId)
         var staleFallback: WorkMetadata? = null
+        var staleIsFallback = false
+        // Expired cache is still proof this work once resolved:
+        // keep it as the safety net so a refresh that fails
+        // (429, offline, provider 5xx) serves stale ratings
+        // instead of a blank page. Freshness only decides
+        // whether a refresh is attempted, never whether known
+        // data may be shown.
+        readStaleCache(cacheKey)?.let { stale ->
+            revalidateCached(stale, title, activeAnilistId, userConfirmed)?.let {
+                staleFallback = it
+                staleIsFallback = it.anilistId == null && it.malId != null
+            }
+        }
         readCache(cacheKey)?.let { cached ->
             val revalidated = revalidateCached(cached, title, activeAnilistId, userConfirmed)
             if (revalidated != null) {
@@ -352,6 +430,7 @@ class WorkMetadataService(
                 val jikanOnly = revalidated.anilistId == null && revalidated.malId != null
                 if (jikanOnly && System.currentTimeMillis() >= cooldownUntilMs) {
                     staleFallback = revalidated
+                    staleIsFallback = true
                 } else {
                     if (byIdEntry != null) {
                         rekeyManualMatch(byIdEntry, title, entrySourceId, entryUrl)
@@ -360,6 +439,8 @@ class WorkMetadataService(
                 }
             } else {
                 purgeCache(cacheKey, cached)
+                staleFallback = null
+                staleIsFallback = false
             }
         }
         // A blank title is unprovable by title: without a proven
@@ -445,7 +526,7 @@ class WorkMetadataService(
                 // is already cached: keep it instead of refetching
                 // Jikan on every open. AniList was still retried
                 // above, which is the point of the re-lookup.
-                ?: staleFallback?.takeIf { !lookupFailed }?.also { fromFallback = true }
+                ?: staleFallback?.takeIf { !lookupFailed }?.also { fromFallback = staleIsFallback }
                 ?: runCatching { fetchJikan(title, isAnime) }
                     .onFailure {
                         if (it is CancellationException) throw it
@@ -472,11 +553,12 @@ class WorkMetadataService(
         // re-lookup exists to win an AniList id at confidence 3,
         // not to trade proven enrichment for a guess.
         val metadata = when {
-            fetchedMetadata == null -> staleFallback?.also { fromFallback = true }
+            fetchedMetadata == null -> staleFallback?.also { fromFallback = staleIsFallback }
 
             staleFallback != null &&
                 fetchedMetadata.matchConfidence < 3 &&
-                staleFallback.matchConfidence == 3 -> staleFallback.also { fromFallback = true }
+                staleFallback.matchConfidence == 3 ->
+                staleFallback.also { fromFallback = staleIsFallback }
 
             else -> fetchedMetadata
         }
@@ -487,7 +569,12 @@ class WorkMetadataService(
             return MetadataResult.NoMatch(storedIdRejected)
         }
 
-        if (fromFallback) {
+        // Serving the stale safety net must not refresh its TTL:
+        // the entry stays expired so the next open retries the
+        // providers instead of pinning old ratings for a week.
+        if (metadata === staleFallback) {
+            // No cache write; fall through to the success return.
+        } else if (fromFallback) {
             // Jikan data must never poison an AniList key for the full TTL:
             // store it under its own short-lived key so AniList gets retried.
             writeCache("jikan-$cacheKey", metadata)
@@ -1839,6 +1926,7 @@ class WorkMetadataService(
             keys.forEach { purgeKey ->
                 memoryCache.remove(purgeKey)
                 runCatching { cacheFile(purgeKey).delete() }
+                runCatching { legacyCacheFile(purgeKey).delete() }
             }
         }
     }
@@ -2053,16 +2141,57 @@ class WorkMetadataService(
     private suspend fun fetchAniListSearch(title: String, isAnime: Boolean): WorkMetadata? {
         // Nothing can exact-match a blank title; skip the call.
         if (title.isBlank()) return null
-        val response = aniListQuery(
-            MEDIA_SEARCH_QUERY,
-            mapOf("search" to title, "type" to if (isAnime) "ANIME" else "MANGA"),
-        ) ?: return null
-        val media = response.data?.media ?: return null
-        val metadata = media.toMetadata()
-        // AniList search is fuzzy: accept only a confident match (exact,
-        // or a prefix passing the length and installment-marker guards).
-        val confidence = TitleNormalizer.confidentScore(title, metadata.titleVariants) ?: return null
-        return metadata.copy(matchConfidence = confidence)
+        // AniList's single-result Media(search:) returns its own
+        // fuzzy top hit, which is often a franchise neighbor;
+        // when that hit fails the confidence gate the work read
+        // as "no ratings" even though the exact work sat second
+        // in the results. Fetch a page and score every candidate
+        // ourselves: exact (3) beats guarded prefix (2), then
+        // popularity, then having a score at all. Source-title
+        // decorations ("Title (2025)", "Title [Subbed]") get
+        // cleaned retry variants, bounded and only spent when
+        // the raw title produced no confident match.
+        for (variant in searchTitleVariants(title)) {
+            val response = aniListQuery(
+                MEDIA_SEARCH_QUERY,
+                mapOf("search" to variant, "type" to if (isAnime) "ANIME" else "MANGA"),
+            ) ?: return null
+            val best = response.data?.page?.media.orEmpty()
+                .mapNotNull { media ->
+                    val metadata = media.toMetadata()
+                    TitleNormalizer.confidentScore(title, metadata.titleVariants)
+                        ?.let { confidence -> Triple(metadata, confidence, media.popularity ?: 0) }
+                }
+                .maxWithOrNull(
+                    compareBy<Triple<WorkMetadata, Int, Int>> { it.second }
+                        .thenBy { it.third }
+                        .thenBy { it.first.averageScore != null },
+                )
+            if (best != null) {
+                return best.first.copy(matchConfidence = best.second)
+            }
+        }
+        return null
+    }
+
+    /**
+     * Raw title first, then decorations stripped: bracketed
+     * suffixes, a trailing year, and a trailing " - subtitle"
+     * segment. Identity is still judged against the raw title
+     * by [TitleNormalizer.confidentScore]; variants only widen
+     * what the provider is asked, never what is accepted.
+     */
+    private fun searchTitleVariants(title: String): List<String> {
+        val variants = linkedSetOf(title.trim())
+        val unbracketed = title
+            .replace(Regex("""\s*[\[(][^\])]*[\])]\s*$"""), "")
+            .trim()
+        if (unbracketed.isNotEmpty()) variants += unbracketed
+        val deyeared = unbracketed.replace(Regex("""\s+(19|20)\d{2}$"""), "").trim()
+        if (deyeared.isNotEmpty()) variants += deyeared
+        val head = deyeared.substringBefore(" - ").trim()
+        if (head.length >= 4) variants += head
+        return variants.take(3)
     }
 
     /**
@@ -2082,10 +2211,24 @@ class WorkMetadataService(
         try {
             return aniListClient.newCall(taggedRequest).awaitSuccess()
         } catch (e: HttpException) {
-            if (e.code != 429) throw e
-            val retryMs = AniListRateBudget.retryAfterMs(e.retryAfterSeconds)
-            if (retryMs > MAX_INLINE_RETRY_MS) throw e
-            delay(retryMs)
+            when {
+                e.code == 429 -> {
+                    val retryMs = AniListRateBudget.retryAfterMs(e.retryAfterSeconds)
+                    if (retryMs > MAX_INLINE_RETRY_MS) throw e
+                    delay(retryMs)
+                }
+
+                // One bounded retry for provider-side 5xx: a
+                // single AniList hiccup must not blank ratings
+                // until the next manual Retry.
+                e.code in 500..599 -> delay(TRANSIENT_RETRY_DELAY_MS)
+
+                else -> throw e
+            }
+            return aniListClient.newCall(taggedRequest).awaitSuccess()
+        } catch (e: IOException) {
+            // Transport blip (reset, timeout): same one retry.
+            delay(TRANSIENT_RETRY_DELAY_MS)
             return aniListClient.newCall(taggedRequest).awaitSuccess()
         }
     }
@@ -2105,7 +2248,22 @@ class WorkMetadataService(
             if ((e as? HttpException)?.code == 404) throw AniListNotFoundException()
             throw e
         }
-        return response.use { json.decodeFromString<AniListResponse>(it.body.string()) }
+        val parsed = response.use { json.decodeFromString<AniListResponse>(it.body.string()) }
+        // AniList can answer 200 with a GraphQL errors payload
+        // and null data (rate-limit and validation errors both
+        // do this). Reading that as "no such work" negative-
+        // cached real works as unmatchable; it is a failure.
+        if (parsed.data?.media == null && parsed.data?.page == null &&
+            !parsed.errors.isNullOrEmpty()
+        ) {
+            val status = parsed.errors.firstNotNullOfOrNull { it.status }
+            if (status == 404) throw AniListNotFoundException()
+            throw IOException(
+                "AniList GraphQL error: " +
+                    parsed.errors.joinToString { it.message.orEmpty() },
+            )
+        }
+        return parsed
     }
 
     // Jikan fallback
@@ -2114,17 +2272,33 @@ class WorkMetadataService(
         // Nothing can exact-match a blank title; skip the call.
         if (title.isBlank()) return null
         val kind = if (isAnime) "anime" else "manga"
-        val query = URLEncoder.encode(title, "UTF-8")
-        val search = jikanGet<JikanSearchResponse>("$JIKAN_URL/$kind?q=$query&limit=5") ?: return null
-        val candidates = search.data.orEmpty()
-        // Same confidence gate as AniList: fuzzy containment is not identity.
-        val best = candidates
-            .mapNotNull { candidate ->
-                TitleNormalizer.confidentScore(title, candidate.titleVariants())
-                    ?.let { confidence -> candidate to confidence }
-            }
-            .maxByOrNull { (_, confidence) -> confidence }
-            ?: return null
+        // Same cleaned-variant discipline as AniList search:
+        // variants widen the question, the raw title still
+        // judges identity. First variant with a confident
+        // candidate wins; a transport failure throws at once
+        // (cooldown discipline lives in jikanGet).
+        var best: Pair<JikanMedia, Int>? = null
+        for (variant in searchTitleVariants(title)) {
+            val query = URLEncoder.encode(variant, "UTF-8")
+            val search = jikanGet<JikanSearchResponse>(
+                "$JIKAN_URL/$kind?q=$query&limit=10",
+            ) ?: continue
+            // Same confidence gate as AniList: fuzzy containment
+            // is not identity. Ties break toward a scored,
+            // newer entry instead of provider order.
+            best = search.data.orEmpty()
+                .mapNotNull { candidate ->
+                    TitleNormalizer.confidentScore(title, candidate.titleVariants())
+                        ?.let { confidence -> candidate to confidence }
+                }
+                .maxWithOrNull(
+                    compareBy<Pair<JikanMedia, Int>> { it.second }
+                        .thenBy { it.first.score != null }
+                        .thenBy { it.first.year ?: 0 },
+                )
+            if (best != null) break
+        }
+        val best = best ?: return null
         val (bestMedia, confidence) = best
 
         val malId = bestMedia.malId ?: return null
@@ -2209,9 +2383,7 @@ class WorkMetadataService(
             throw IllegalStateException("Jikan is cooling down")
         }
         val response = try {
-            network.client.newCall(
-                okhttp3.Request.Builder().url(url).build(),
-            ).awaitSuccess()
+            jikanCallWithRetry(url)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -2242,6 +2414,36 @@ class WorkMetadataService(
         }
     }
 
+    /**
+     * One Jikan GET with a single bounded retry: short
+     * `Retry-After` 429s wait it out, 5xx/transport blips wait
+     * a fixed beat. Anything else throws to [jikanGet]'s
+     * cooldown handling, so a persistent failure still cools
+     * down instead of looping.
+     */
+    private suspend fun jikanCallWithRetry(url: String): Response {
+        fun newCall() = jikanClient.newCall(
+            okhttp3.Request.Builder().url(url).build(),
+        )
+        try {
+            return newCall().awaitSuccess()
+        } catch (e: HttpException) {
+            val retryMs = when {
+                e.code == 429 -> AniListRateBudget.retryAfterMs(e.retryAfterSeconds)
+                    .takeIf { it <= JIKAN_SHORT_RETRY_AFTER_MS }
+
+                e.code in 500..599 -> TRANSIENT_RETRY_DELAY_MS
+
+                else -> null
+            } ?: throw e
+            delay(retryMs)
+            return newCall().awaitSuccess()
+        } catch (e: IOException) {
+            delay(TRANSIENT_RETRY_DELAY_MS)
+            return newCall().awaitSuccess()
+        }
+    }
+
     // Cache
 
     /** Memory hits expire on the same TTL as their disk entry. */
@@ -2259,18 +2461,27 @@ class WorkMetadataService(
         // Fallback data lives under its own key with a short TTL; a fresh
         // AniList answer is always preferred when one exists.
         val fallback = readCacheFile("jikan-$key", FALLBACK_TTL_MS)
-        val file = cacheFile(key)
-        if (!file.exists()) return fallback
-        if (System.currentTimeMillis() - file.lastModified() > CACHE_TTL_MS) return fallback
-        runCatching {
-            json.decodeFromString<WorkMetadataDto>(file.readText()).toMetadata()
-        }.getOrNull()?.also { memoryCache[key] = file.lastModified() to it } ?: fallback
+        readCacheFile(key, CACHE_TTL_MS) ?: fallback
+    }
+
+    /**
+     * Last known metadata for [key] at any age, AniList entry
+     * preferred over the Jikan fallback entry. Only ever a
+     * safety net behind a refresh attempt (stale-on-error);
+     * freshness is [readCache]'s job.
+     */
+    private suspend fun readStaleCache(key: String): WorkMetadata? = mutex.withLock {
+        memoryCache[key]?.second
+            ?: readCacheFile(key, Long.MAX_VALUE)
+            ?: memoryCache["jikan-$key"]?.second
+            ?: readCacheFile("jikan-$key", Long.MAX_VALUE)
     }
 
     private fun readCacheFile(key: String, ttlMs: Long): WorkMetadata? {
         memoryHit(key, ttlMs)?.let { return it }
-        val file = cacheFile(key)
-        if (!file.exists()) return null
+        // New persistent dir first, legacy cacheDir second.
+        val file = listOf(cacheFile(key), legacyCacheFile(key))
+            .firstOrNull { it.exists() } ?: return null
         if (System.currentTimeMillis() - file.lastModified() > ttlMs) return null
         return runCatching {
             json.decodeFromString<WorkMetadataDto>(file.readText()).toMetadata()
@@ -2326,12 +2537,15 @@ class WorkMetadataService(
         }
     }
 
-    private fun cacheFile(key: String): File {
-        val hash = MessageDigest.getInstance("SHA-256")
+    private fun cacheFile(key: String): File = File(cacheDir, "${cacheHash(key)}.json")
+
+    private fun legacyCacheFile(key: String): File =
+        File(legacyCacheDir, "${cacheHash(key)}.json")
+
+    private fun cacheHash(key: String): String =
+        MessageDigest.getInstance("SHA-256")
             .digest(key.toByteArray())
             .joinToString("") { "%02x".format(it) }
-        return File(cacheDir, "$hash.json")
-    }
 
     private fun Map<String, Any>.toJsonObject(): kotlinx.serialization.json.JsonObject {
         return kotlinx.serialization.json.JsonObject(
@@ -2355,7 +2569,7 @@ class WorkMetadataService(
         // day. Loads also re-lookup past the cooldown regardless;
         // this bounds how long the fallback file alone is served.
         private const val FALLBACK_TTL_MS = 30L * 60 * 1000
-        private const val NEGATIVE_TTL_MS = 10L * 60 * 1000
+        private const val NEGATIVE_TTL_MS = 3L * 60 * 1000
 
         // Jikan's fixed cooldown for non-429 failures; AniList's
         // cooldown is header-driven in AniListRateBudget.
@@ -2368,6 +2582,15 @@ class WorkMetadataService(
         // Longest Retry-After a metadata call waits out inline
         // for one retry; longer 429s degrade immediately.
         private const val MAX_INLINE_RETRY_MS = 15_000L
+
+        // Per-call ceiling for metadata requests; the shared
+        // client's 2-minute callTimeout is download-sized.
+        private const val METADATA_CALL_TIMEOUT_MS = 20_000L
+
+        // One bounded retry for transient provider failures
+        // (transport, 5xx, short 429) before degrading.
+        private const val TRANSIENT_RETRY_DELAY_MS = 800L
+        private const val JIKAN_SHORT_RETRY_AFTER_MS = 3_000L
         private const val MAX_CHARACTERS = 12
         private val JSON_MEDIA_TYPE = "application/json".toMediaType()
 
@@ -2380,11 +2603,12 @@ class WorkMetadataService(
             startDate { year }
             title { romaji english native }
             synonyms
-            coverImage { large }
+            coverImage { extraLarge large }
             bannerImage
             description(asHtml: false)
             status
             averageScore
+            popularity
             isAdult
             genres
             characters(sort: ROLE, perPage: 12) {
@@ -2402,7 +2626,7 @@ class WorkMetadataService(
                   startDate { year }
                   title { romaji english native }
                   synonyms
-                  coverImage { large }
+                  coverImage { extraLarge large }
                   isAdult
                   status
                 }
@@ -2416,7 +2640,9 @@ class WorkMetadataService(
 
         private const val MEDIA_SEARCH_QUERY = """
             query (${'$'}search: String, ${'$'}type: MediaType) {
-              Media(search: ${'$'}search, type: ${'$'}type) { $MEDIA_FIELDS }
+              Page(page: 1, perPage: 10) {
+                media(search: ${'$'}search, type: ${'$'}type) { $MEDIA_FIELDS }
+              }
             }
         """
 
@@ -2444,7 +2670,7 @@ class WorkMetadataService(
             startDate { year }
             title { romaji english native }
             synonyms
-            coverImage { large }
+            coverImage { extraLarge large }
             isAdult
         """
 
@@ -2467,7 +2693,7 @@ class WorkMetadataService(
             startDate { year }
             title { romaji english native }
             synonyms
-            coverImage { large }
+            coverImage { extraLarge large }
             bannerImage
             averageScore
             isAdult
@@ -2509,11 +2735,19 @@ private data class GraphQlRequest(
 @Serializable
 private data class AniListResponse(
     val data: AniListData? = null,
+    val errors: List<AniListGraphQlError>? = null,
+)
+
+@Serializable
+private data class AniListGraphQlError(
+    val message: String? = null,
+    val status: Int? = null,
 )
 
 @Serializable
 private data class AniListData(
     @SerialName("Media") val media: AniListMedia? = null,
+    @SerialName("Page") val page: AniListPage? = null,
 )
 
 @Serializable
@@ -2530,6 +2764,7 @@ private data class AniListMedia(
     val characters: AniListCharacters? = null,
     val relations: AniListRelations? = null,
     val averageScore: Int? = null,
+    val popularity: Int? = null,
     val genres: List<String>? = null,
     val bannerImage: String? = null,
     val description: String? = null,
@@ -2555,7 +2790,7 @@ private data class AniListMedia(
             type = WorkType.fromAniList(type, format, countryOfOrigin),
             format = format,
             year = startDate?.year,
-            coverUrl = coverImage?.large,
+            coverUrl = coverImage?.best,
             // Fail closed: an absent flag hides the candidate below
             // the ALL tier instead of surfacing it.
             isAdult = isAdult != false,
@@ -2572,7 +2807,7 @@ private data class AniListMedia(
             type = WorkType.fromAniList(type, format, countryOfOrigin),
             format = format,
             year = startDate?.year,
-            coverUrl = coverImage?.large,
+            coverUrl = coverImage?.best,
             bannerUrl = bannerImage,
             averageScore = averageScore,
             genres = genres.orEmpty(),
@@ -2595,7 +2830,7 @@ private data class AniListMedia(
                 type = WorkType.fromAniList(node.type, node.format, node.countryOfOrigin),
                 format = node.format,
                 year = node.startDate?.year,
-                coverUrl = node.coverImage?.large,
+                coverUrl = node.coverImage?.best,
                 relation = RelationKind.fromAniList(edge.relationType),
                 isAdult = node.isAdult != false,
                 status = node.status,
@@ -2610,7 +2845,7 @@ private data class AniListMedia(
             type = WorkType.fromAniList(type, format, countryOfOrigin),
             format = format,
             year = startDate?.year,
-            coverUrl = coverImage?.large,
+            coverUrl = coverImage?.best,
             description = description?.stripHtml(),
             genres = genres.orEmpty(),
             bannerUrl = bannerImage,
@@ -2642,7 +2877,13 @@ private data class AniListTitle(
 )
 
 @Serializable
-private data class AniListCover(val large: String? = null)
+private data class AniListCover(
+    val extraLarge: String? = null,
+    val large: String? = null,
+) {
+    /** Highest-resolution cover AniList offers; [large] alone upscales blurry in the tall hero. */
+    val best: String? get() = extraLarge ?: large
+}
 
 @Serializable
 private data class AniListCharacters(val edges: List<AniListCharacterEdge>? = null)
@@ -2681,6 +2922,8 @@ private data class JikanMedia(
     val title: String? = null,
     @SerialName("title_english") val titleEnglish: String? = null,
     @SerialName("title_japanese") val titleJapanese: String? = null,
+    @SerialName("title_synonyms") val titleSynonyms: List<String>? = null,
+    val titles: List<JikanTitle>? = null,
     val type: String? = null,
     val year: Int? = null,
     val images: JikanImages? = null,
@@ -2693,8 +2936,17 @@ private data class JikanMedia(
     val published: JikanDateRange? = null,
     val aired: JikanDateRange? = null,
 ) {
-    fun titleVariants(): List<String> = listOfNotNull(titleEnglish, title, titleJapanese)
+    fun titleVariants(): List<String> =
+        listOfNotNull(titleEnglish, title, titleJapanese) +
+            titleSynonyms.orEmpty() +
+            titles.orEmpty().mapNotNull { it.title }
 }
+
+@Serializable
+private data class JikanTitle(
+    val type: String? = null,
+    val title: String? = null,
+)
 
 @Serializable
 private data class JikanDateRange(val from: String? = null)

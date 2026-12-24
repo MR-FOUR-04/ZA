@@ -21,6 +21,7 @@ import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadManager
 import eu.kanade.tachiyomi.data.track.AnimeTracker
 import eu.kanade.tachiyomi.data.track.TrackerManager
+import eu.kanade.tachiyomi.network.HeaderSanitizer
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.player.loader.EpisodeLoader
 import eu.kanade.tachiyomi.ui.player.loader.HosterLoader
@@ -216,7 +217,7 @@ class ExternalIntents {
             addExtrasAndFlags(true, this)
 
             val headers = Bundle()
-            video.headers?.forEach {
+            HeaderSanitizer.sanitizePairs(video.headers.orEmpty()).forEach {
                 headers.putString(it.first, it.second)
             }
 
@@ -302,7 +303,7 @@ class ExternalIntents {
             val headers = video.headers ?: (source as? AnimeHttpSource)?.headers
             if (headers != null) {
                 var headersArray = arrayOf<String>()
-                for (header in headers) {
+                for (header in HeaderSanitizer.sanitizePairs(headers)) {
                     headersArray += arrayOf(header.first, header.second)
                 }
                 putExtra("headers", headersArray)

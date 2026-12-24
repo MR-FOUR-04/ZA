@@ -76,6 +76,7 @@ import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.data.torrent.service.TorrentServerService
 import eu.kanade.tachiyomi.databinding.PlayerLayoutBinding
+import eu.kanade.tachiyomi.network.HeaderSanitizer
 import eu.kanade.tachiyomi.network.NetworkPreferences
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.player.controls.PlayerControls
@@ -114,6 +115,7 @@ import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.background_updated
 import tachiyomi.i18n.aniyomi.http_server_start_failure
 import tachiyomi.i18n.aniyomi.mpv_media_title
+import tachiyomi.i18n.aniyomi.no_available_videos
 import tachiyomi.i18n.aniyomi.no_hosters
 import tachiyomi.i18n.aniyomi.no_next_episode
 import tachiyomi.i18n.aniyomi.share_screenshot_info
@@ -1573,10 +1575,14 @@ class PlayerActivity : BaseActivity(), PlayerHost {
      * this case the activity is closed and a toast is shown to the user.
      */
     private fun setInitialEpisodeError(error: Throwable) {
-        if (error is PlayerViewModel.ExceptionWithStringResource) {
-            toast(error.stringResource)
-        } else {
-            toast(error.message)
+        when {
+            error is PlayerViewModel.ExceptionWithStringResource -> toast(error.stringResource)
+
+            // Never show the raw OkHttp header exception ("Unexpected
+            // char 0x627 ... in Referer value") to the user.
+            HeaderSanitizer.isHeaderValueError(error) -> toast(AYMR.strings.no_available_videos)
+
+            else -> toast(error.message)
         }
         logcat(LogPriority.ERROR, error)
         finish()
@@ -1652,11 +1658,14 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         val headers = (video.headers ?: source.headers)
             .toMultimap()
             .mapValues { it.value.firstOrNull() ?: "" }
-            .toMutableMap()
 
-        val httpHeaderString = headers.map {
-            it.key + ": " + it.value.replace(",", "\\,")
-        }.joinToString(",")
+        // Sanitize before handing to mpv: a non-ASCII Referer (Arabic
+        // episode slug) must reach the server percent-encoded, and
+        // CR/LF/comma must not break mpv's header-fields list syntax.
+        val httpHeaderString = HeaderSanitizer.sanitizePairs(headers.entries.map { it.key to it.value })
+            .joinToString(",") { (name, value) ->
+                name + ": " + value.replace(",", "\\,")
+            }
 
         MPVLib.setOptionString("http-header-fields", httpHeaderString)
 

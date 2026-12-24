@@ -2284,17 +2284,32 @@ class HomeScreenModel(
                     return@launchIO
                 }
                 val verdictSemaphore = Semaphore(POPULAR_ADULT_PARALLELISM)
+                val fetchSemaphore = Semaphore(CATALOG_FETCH_PARALLELISM)
                 supervisorScope {
                     targets.map { (key, cursor) ->
                         async {
                             val fetch = if (key.isAnime) {
                                 val source = animeSources.firstOrNull { it.id == key.sourceId }
                                     ?: return@async
-                                fetchAnimeCatalogPage(source, feed, cursor.nextPage, fill = false)
+                                fetchSemaphore.withPermit {
+                                    fetchAnimeCatalogPage(
+                                        source,
+                                        feed,
+                                        cursor.nextPage,
+                                        fill = false,
+                                    )
+                                }
                             } else {
                                 val source = mangaSources.firstOrNull { it.id == key.sourceId }
                                     ?: return@async
-                                fetchMangaCatalogPage(source, feed, cursor.nextPage, fill = false)
+                                fetchSemaphore.withPermit {
+                                    fetchMangaCatalogPage(
+                                        source,
+                                        feed,
+                                        cursor.nextPage,
+                                        fill = false,
+                                    )
+                                }
                             }
                             synchronized(catalogCursorLock) {
                                 if (generation == catalogFetchGeneration) {
@@ -2384,6 +2399,28 @@ class HomeScreenModel(
         // Popular rows follow the content tier like every other
         // discovery surface: only tier-visible sources are asked,
         // so adult covers never reach Home below ALL.
+        // Wait (bounded) for both extension managers to finish
+        // initializing before visibility filtering: warnings are
+        // read from installedExtensionsFlow snapshots, and a
+        // source missing from that map reads as unknown = NSFW
+        // = invisible below ALL. Filtering before the manga
+        // manager was ready silently dropped every manhwa/manga
+        // source from the catalog while anime (ready sooner)
+        // showed alone, and nothing refetched afterwards
+        // because the visibility snapshot was already claimed
+        // during the in-flight refresh.
+        withTimeoutOrNull(EXTENSION_READY_TIMEOUT_MS) {
+            supervisorScope {
+                val mangaReady = async {
+                    mangaExtensionManager.isInitialized.first { it }
+                }
+                val animeReady = async {
+                    animeExtensionManager.isInitialized.first { it }
+                }
+                mangaReady.await()
+                animeReady.await()
+            }
+        }
         val tier = sourcePreferences.mangaContentTier()
         val warnings = mangaWarnings()
         val animeWarnings = animeWarnings()
@@ -2401,29 +2438,37 @@ class HomeScreenModel(
             .filter { isAnimeSourceVisible(it.id, tier, animeWarnings) }
 
         // Unified catalog fetch: English and Arabic sources are
-        // mixed together (no language toggle on Home), bounded
-        // per language so several sources feed the grid without
-        // fanning out unbounded. Base-language match only
-        // (en-US -> en, ar-EG -> ar); "all" and every other
-        // language stay out of the catalog. Each selected source
-        // is asked for BOTH feeds the tabs need: POPULAR (Most
-        // viewed / Most popular / Top rated fallback) and LATEST
-        // (Latest tab). Page cursors are recorded per source so
-        // infinite scroll can append further pages.
+        // mixed together (no language toggle on Home) and EVERY
+        // enabled source feeds the grid — no first-N cap, which
+        // silently starved a user's manhwa source whenever three
+        // English manga sources sorted ahead of it. Fan-out is
+        // bounded by fetch concurrency instead (see
+        // [CATALOG_FETCH_PARALLELISM]), and rows publish
+        // progressively as each source lands. Base-language
+        // match only (en-US -> en, ar-EG -> ar); "all" and every
+        // other language stay out of the catalog. Each selected
+        // source is asked for BOTH feeds the tabs need: POPULAR
+        // (Most viewed / Most popular / Top rated fallback) and
+        // LATEST (Latest tab). Page cursors are recorded per
+        // source so infinite scroll can append further pages.
         fun baseLanguage(lang: String): String =
             lang.trim().lowercase().substringBefore('-').substringBefore('_')
-        val selectedMangaSources =
-            mangaSources.filter { baseLanguage(it.lang) == "en" }.take(3) +
-                mangaSources.filter { baseLanguage(it.lang) == "ar" }.take(3)
-        val selectedAnimeSources =
-            animeSources.filter { baseLanguage(it.lang) == "en" }.take(2) +
-                animeSources.filter { baseLanguage(it.lang) == "ar" }.take(2)
+        val selectedMangaSources = mangaSources.filter {
+            baseLanguage(it.lang) == "en" || baseLanguage(it.lang) == "ar"
+        }
+        val selectedAnimeSources = animeSources.filter {
+            baseLanguage(it.lang) == "en" || baseLanguage(it.lang) == "ar"
+        }
         val generation = synchronized(catalogCursorLock) {
             catalogCursors.clear()
             ++catalogFetchGeneration
         }
         mutableState.update {
-            it.copy(catalogLoadingMoreFeed = null, catalogExhaustedFeeds = emptySet())
+            it.copy(
+                catalogLoadingMoreFeed = null,
+                catalogExhaustedFeeds = emptySet(),
+                catalogMixSeed = generation.toLong(),
+            )
         }
         fun recordCursor(key: CatalogCursorKey, fetch: CatalogPageFetch) {
             synchronized(catalogCursorLock) {
@@ -2433,10 +2478,16 @@ class HomeScreenModel(
             }
         }
         val rows = supervisorScope {
+            // Every enabled source is asked, but only a bounded
+            // number of source requests run at once so a large
+            // installed set cannot fan out unbounded.
+            val fetchSemaphore = Semaphore(CATALOG_FETCH_PARALLELISM)
             val mangaJobs = selectedMangaSources.flatMap { source ->
                 CatalogFeed.entries.map { feed ->
                     async {
-                        val fetch = fetchMangaCatalogPage(source, feed, page = 1, fill = true)
+                        val fetch = fetchSemaphore.withPermit {
+                            fetchMangaCatalogPage(source, feed, page = 1, fill = true)
+                        }
                         recordCursor(CatalogCursorKey(source.id, false, feed), fetch)
                         fetch.row
                     }
@@ -2445,7 +2496,9 @@ class HomeScreenModel(
             val animeJobs = selectedAnimeSources.flatMap { source ->
                 CatalogFeed.entries.map { feed ->
                     async {
-                        val fetch = fetchAnimeCatalogPage(source, feed, page = 1, fill = true)
+                        val fetch = fetchSemaphore.withPermit {
+                            fetchAnimeCatalogPage(source, feed, page = 1, fill = true)
+                        }
                         recordCursor(CatalogCursorKey(source.id, true, feed), fetch)
                         fetch.row
                     }
@@ -2873,6 +2926,13 @@ class HomeScreenModel(
         val newChapters: List<UnifiedLibraryLogic.Entry> = emptyList(),
         val becauseRows: List<BecauseRow> = emptyList(),
         val popularRows: List<PopularRow> = emptyList(),
+        /**
+         * Seed for the catalog's random mixing, bumped once per
+         * catalog fetch (refresh). Stable across recomposition
+         * and pagination appends within one fetch, so the grid
+         * never reshuffles under the user's finger.
+         */
+        val catalogMixSeed: Long = 0L,
         /** Feed currently appending a page for infinite scroll, if any. */
         val catalogLoadingMoreFeed: CatalogFeed? = null,
         /** Feeds whose sources have no further pages. */
@@ -2958,6 +3018,12 @@ class HomeScreenModel(
 
         /** Concurrent popular-entry adult lookups. */
         const val POPULAR_ADULT_PARALLELISM = 4
+
+        /** Concurrent catalog source page fetches (all sources asked). */
+        const val CATALOG_FETCH_PARALLELISM = 8
+
+        /** Bounded wait for extension managers before catalog filtering. */
+        const val EXTENSION_READY_TIMEOUT_MS = 3_000L
 
         /** Skip a failed adult-resolution fingerprint this long. */
         const val ADULT_RETRY_COOLDOWN_MS = 60_000L

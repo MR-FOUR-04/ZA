@@ -89,4 +89,70 @@ object UnifiedSearchRules {
             .filter { TitleNormalizer.isExactMatch(itemTitles[it], titles) }
             .toSet()
     }
+
+    /** Base language code: "en-US" -> "en", " AR " -> "ar". */
+    fun baseLanguage(language: String?): String {
+        return language?.trim()?.lowercase()?.substringBefore('-')?.substringBefore('_').orEmpty()
+    }
+
+    /**
+     * Whether an installed source may be searched at all. English,
+     * Arabic and multi-language ("all") sources always may: the
+     * user installed them on purpose, and a stored enabled-languages
+     * set narrowed by an old backup or a regional code ("en-US",
+     * "ar-EG") must not silently drop them from search — that made
+     * works the sources plainly carry unfindable. Other languages
+     * participate only when explicitly enabled. The per-source
+     * on/off switch and the content tier still gate participation
+     * in the caller.
+     */
+    fun isSearchableLanguage(language: String?, enabledLanguages: Set<String>): Boolean {
+        val base = baseLanguage(language)
+        if (base.isEmpty()) return false
+        if (base == "en" || base == "ar" || base == "all") return true
+        return enabledLanguages.any { baseLanguage(it) == base }
+    }
+
+    /** True when [text] contains Arabic-script letters. */
+    fun containsArabic(text: String): Boolean {
+        return text.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' }
+    }
+
+    /**
+     * Ordered query spellings worth trying against a source, most
+     * faithful first: the query as typed, known alternate titles
+     * (metadata/highlight variants the caller already holds), an
+     * apostrophe-free spelling ("Reader's" -> "Readers", which many
+     * source indexes store), a punctuation-free spelling, and the
+     * query without a leading "the". Arabic diacritics/tatweel are
+     * stripped in every spelling. Deduped case-insensitively and
+     * capped so a dead source is not hammered.
+     */
+    fun queryVariants(query: String, alternateTitles: List<String> = emptyList()): List<String> {
+        val seeds = (listOf(query) + alternateTitles)
+            .map { stripArabicMarks(it).trim() }
+            .filter { it.isNotEmpty() }
+        val variants = mutableListOf<String>()
+        fun add(candidate: String) {
+            val cleaned = candidate.replace(Regex("\\s+"), " ").trim()
+            if (cleaned.length >= 2 && variants.none { it.equals(cleaned, ignoreCase = true) }) {
+                variants += cleaned
+            }
+        }
+        seeds.forEach(::add)
+        seeds.forEach { seed ->
+            add(seed.replace("'", "").replace("\u2019", ""))
+            add(seed.map { if (it.isLetterOrDigit() || it.isWhitespace()) it else ' ' }.joinToString(""))
+            if (seed.startsWith("the ", ignoreCase = true)) add(seed.substring(4))
+        }
+        return variants.take(MAX_QUERY_VARIANTS)
+    }
+
+    private fun stripArabicMarks(text: String): String {
+        return text.filterNot { char ->
+            char in '\u064B'..'\u0652' || char == '\u0640' || char == '\u0670'
+        }
+    }
+
+    const val MAX_QUERY_VARIANTS = 5
 }
