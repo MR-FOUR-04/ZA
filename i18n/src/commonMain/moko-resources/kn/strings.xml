@@ -750,6 +750,10 @@
     <string name="verse_tour_browse">ಇಲ್ಲಿ anime, manga ಮತ್ತು manhwa ಹುಡುಕಿ.</string>
     <string name="verse_tour_library">ನೀವು ಅನುಸರಿಸುವ ಎಲ್ಲವೂ ಇಲ್ಲಿದೆ.</string>
     <string name="verse_tour_done_title">ನೀವು ಸಿದ್ಧರಿದ್ದೀರಿ!</string>
+    <string name="verse_tour_home_title">ನಿಮ್ಮ ಹೋಮ್</string>
+    <string name="verse_tour_browse_title">ಅನ್ವೇಷಿಸಿ</string>
+    <string name="verse_tour_sources_title">ಮೂಲಗಳನ್ನು ಪಡೆಯಿರಿ</string>
+    <string name="verse_tour_library_title">ನಿಮ್ಮ ಗ್ರಂಥಾಲಯ</string>
     <string name="verse_tour_done">Verse ಅನ್ನು ಆನಂದಿಸಿ. ನಿಮ್ಮ ಮೂಲಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುವ ಮೂಲಕ ಪ್ರಾರಂಭಿಸಿ.</string>
     <string name="verse_tour_next">ಮುಂದೆ</string>
     <string name="verse_tour_skip">ಟೂರ್ ಬಿಟ್ಟುಬಿಡಿ</string>
@@ -958,7 +962,7 @@
     <string name="verse_source_queued">ಸರದಿಯಲ್ಲಿದೆ</string>
     <string name="verse_source_hidden_by_tier">ಸ್ಥಾಪಿಸಲಾಗಿದೆ — ನಿಮ್ಮ ವಿಷಯ ಸೆಟ್ಟಿಂಗ್ ಮರೆಮಾಡಿದೆ</string>
     <string name="verse_language_no_match">ಯಾವುದೇ ಭಾಷೆಯು “%1$s” ಗೆ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">ನೀವು ಬಯಸುವ ಮೂಲಗಳನ್ನು ಇಲ್ಲಿ ಒಂದೊಂದಾಗಿ ಸ್ಥಾಪಿಸಿ. ನಂತರ ಇನ್ನಷ್ಟು ಸೇರಿಸಬಹುದು.</string>
     <string name="verse_store_search_hint">ವಿಸ್ತರಣೆಗಳನ್ನು ಹುಡುಕಿ</string>
     <string name="verse_store_no_extension_match">ಯಾವುದೇ ವಿಸ್ತರಣೆಯು “%1$s” ಗೆ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ.</string>
 

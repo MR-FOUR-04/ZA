@@ -954,6 +954,10 @@
     <string name="verse_tour_browse">Аниме, манга және манхваны осында табыңыз.</string>
     <string name="verse_tour_library">Қадағалайтындарыңыздың бәрі осында.</string>
     <string name="verse_tour_done_title">Сіз дайынсыз!</string>
+    <string name="verse_tour_home_title">Басты бетіңіз</string>
+    <string name="verse_tour_browse_title">Ашыңыз</string>
+    <string name="verse_tour_sources_title">Дереккөздерді алыңыз</string>
+    <string name="verse_tour_library_title">Кітапханаңыз</string>
     <string name="verse_tour_done">Verse-тен ләззат алыңыз. Дереккөздеріңізді жүктеуден бастаңыз.</string>
     <string name="verse_tour_next">Келесі</string>
     <string name="verse_tour_skip">Турды өткізіп жіберу</string>
@@ -1162,7 +1166,7 @@
     <string name="verse_source_queued">Кезекте</string>
     <string name="verse_source_hidden_by_tier">Орнатылды — мазмұн параметріңіз жасырып тұр</string>
     <string name="verse_language_no_match">Ешбір тіл «%1$s» сәйкес келмейді.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Қажетті дереккөздерді мұнда бір-бірлеп орнатыңыз. Кейін тағы қоса аласыз.</string>
     <string name="verse_store_search_hint">Кеңейтімдерді іздеу</string>
     <string name="verse_store_no_extension_match">Ешбір кеңейтім «%1$s» сәйкес келмейді.</string>
 

@@ -1037,6 +1037,10 @@
     <string name="verse_tour_browse">여기서 애니메이션, 만화, manhwa를 찾아보세요.</string>
     <string name="verse_tour_library">팔로우하는 모든 작품이 여기에 있습니다.</string>
     <string name="verse_tour_done_title">준비가 끝났습니다!</string>
+    <string name="verse_tour_home_title">내 홈</string>
+    <string name="verse_tour_browse_title">탐색</string>
+    <string name="verse_tour_sources_title">소스 가져오기</string>
+    <string name="verse_tour_library_title">내 라이브러리</string>
     <string name="verse_tour_done">Verse를 즐겨보세요. 소스를 다운로드해 시작하세요.</string>
     <string name="verse_tour_next">다음</string>
     <string name="verse_tour_skip">투어 건너뛰기</string>
@@ -1245,7 +1249,7 @@
     <string name="verse_source_queued">대기 중</string>
     <string name="verse_source_hidden_by_tier">설치됨 — 콘텐츠 설정으로 숨겨짐</string>
     <string name="verse_language_no_match">“%1$s”와 일치하는 언어가 없습니다.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">원하는 소스를 여기서 하나씩 설치하세요. 나중에 더 추가할 수 있습니다.</string>
     <string name="verse_store_search_hint">확장 프로그램 검색</string>
     <string name="verse_store_no_extension_match">“%1$s”와 일치하는 확장 프로그램이 없습니다.</string>
 

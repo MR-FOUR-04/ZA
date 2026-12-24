@@ -455,6 +455,10 @@
     <string name="verse_tour_browse">ស្វែងរក anime, manga និង manhwa នៅទីនេះ។</string>
     <string name="verse_tour_library">អ្វីគ្រប់យ៉ាងដែលអ្នកតាមដានមាននៅទីនេះ។</string>
     <string name="verse_tour_done_title">អ្នករួចរាល់ហើយ!</string>
+    <string name="verse_tour_home_title">ទំព័រដើមរបស់អ្នក</string>
+    <string name="verse_tour_browse_title">រកឃើញ</string>
+    <string name="verse_tour_sources_title">ទទួលបានប្រភព</string>
+    <string name="verse_tour_library_title">បណ្ណាល័យរបស់អ្នក</string>
     <string name="verse_tour_done">រីករាយជាមួយ Verse។ ចាប់ផ្តើមដោយទាញយកប្រភពរបស់អ្នក។</string>
     <string name="verse_tour_next">បន្ទាប់</string>
     <string name="verse_tour_skip">រំលងដំណើរទស្សនា</string>
@@ -663,7 +667,7 @@
     <string name="verse_source_queued">នៅក្នុងជួរ</string>
     <string name="verse_source_hidden_by_tier">បានដំឡើង — លាក់ដោយការកំណត់មាតិការបស់អ្នក</string>
     <string name="verse_language_no_match">គ្មានភាសាណាដែលត្រូវនឹង «%1$s» ទេ។</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">ដំឡើងប្រភពដែលអ្នកចង់បាននៅទីនេះ ម្តងមួយៗ។ អ្នកអាចបន្ថែមទៀតនៅពេលក្រោយ។</string>
     <string name="verse_store_search_hint">ស្វែងរកផ្នែកបន្ថែម</string>
     <string name="verse_store_no_extension_match">គ្មានផ្នែកបន្ថែមណាដែលត្រូវនឹង «%1$s» ទេ។</string>
 

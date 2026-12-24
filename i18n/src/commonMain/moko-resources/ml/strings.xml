@@ -443,6 +443,10 @@
     <string name="verse_tour_browse">ഇവിടെ anime, manga, manhwa കണ്ടെത്തുക.</string>
     <string name="verse_tour_library">നിങ്ങൾ പിന്തുടരുന്ന എല്ലാം ഇവിടെയുണ്ട്.</string>
     <string name="verse_tour_done_title">നിങ്ങൾ തയ്യാറാണ്!</string>
+    <string name="verse_tour_home_title">നിങ്ങളുടെ ഹോം</string>
+    <string name="verse_tour_browse_title">കണ്ടെത്തുക</string>
+    <string name="verse_tour_sources_title">ഉറവിടങ്ങൾ നേടുക</string>
+    <string name="verse_tour_library_title">നിങ്ങളുടെ ലൈബ്രറി</string>
     <string name="verse_tour_done">Verse ആസ്വദിക്കൂ. നിങ്ങളുടെ ഉറവിടങ്ങൾ ഡൗൺലോഡ് ചെയ്ത് തുടങ്ങുക.</string>
     <string name="verse_tour_next">അടുത്തത്</string>
     <string name="verse_tour_skip">ടൂർ ഒഴിവാക്കുക</string>
@@ -651,7 +655,7 @@
     <string name="verse_source_queued">ക്യൂവിൽ</string>
     <string name="verse_source_hidden_by_tier">ഇൻസ്റ്റാൾ ചെയ്തു — നിങ്ങളുടെ ഉള്ളടക്ക ക്രമീകരണം മറച്ചിരിക്കുന്നു</string>
     <string name="verse_language_no_match">ഒരു ഭാഷയും “%1$s” എന്നതുമായി പൊരുത്തപ്പെടുന്നില്ല.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">നിങ്ങൾക്ക് വേണ്ട ഉറവിടങ്ങൾ ഇവിടെ ഓരോന്നായി ഇൻസ്റ്റാൾ ചെയ്യുക. പിന്നീട് കൂടുതൽ ചേർക്കാം.</string>
     <string name="verse_store_search_hint">വിപുലീകരണങ്ങൾ തിരയുക</string>
     <string name="verse_store_no_extension_match">ഒരു വിപുലീകരണവും “%1$s” എന്നതുമായി പൊരുത്തപ്പെടുന്നില്ല.</string>
 

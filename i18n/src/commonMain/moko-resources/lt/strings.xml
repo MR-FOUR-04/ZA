@@ -933,6 +933,10 @@
     <string name="verse_tour_browse">Čia raskite anime, manga ir manhwa.</string>
     <string name="verse_tour_library">Viskas, ką sekate, yra čia.</string>
     <string name="verse_tour_done_title">Esate pasiruošę!</string>
+    <string name="verse_tour_home_title">Jūsų pradžia</string>
+    <string name="verse_tour_browse_title">Atraskite</string>
+    <string name="verse_tour_sources_title">Gaukite šaltinius</string>
+    <string name="verse_tour_library_title">Jūsų biblioteka</string>
     <string name="verse_tour_done">Mėgaukitės Verse. Pradėkite atsisiųsdami savo šaltinius.</string>
     <string name="verse_tour_next">Toliau</string>
     <string name="verse_tour_skip">Praleisti turą</string>
@@ -1141,7 +1145,7 @@
     <string name="verse_source_queued">Eilėje</string>
     <string name="verse_source_hidden_by_tier">Įdiegta — paslėpta jūsų turinio nustatymo</string>
     <string name="verse_language_no_match">Jokia kalba neatitinka „%1$s“.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Įdiekite čia norimus šaltinius po vieną. Vėliau galėsite pridėti daugiau.</string>
     <string name="verse_store_search_hint">Ieškoti plėtinių</string>
     <string name="verse_store_no_extension_match">Joks plėtinys neatitinka „%1$s“.</string>
 

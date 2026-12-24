@@ -517,6 +517,10 @@
     <string name="verse_tour_browse">anime, manga နှင့် manhwa များကို ဤနေရာတွင် ရှာပါ။</string>
     <string name="verse_tour_library">သင်လိုက်ကြည့်သမျှ အားလုံး ဤနေရာတွင် ရှိပါသည်။</string>
     <string name="verse_tour_done_title">သင် အဆင်သင့်ဖြစ်ပါပြီ!</string>
+    <string name="verse_tour_home_title">သင့်ပင်မစာမျက်နှာ</string>
+    <string name="verse_tour_browse_title">ရှာဖွေပါ</string>
+    <string name="verse_tour_sources_title">ရင်းမြစ်များရယူပါ</string>
+    <string name="verse_tour_library_title">သင့်စာကြည့်တိုက်</string>
     <string name="verse_tour_done">Verse ကို ပျော်ရွှင်စွာ သုံးပါ။ သင့်ရင်းမြစ်များကို ဒေါင်းလုဒ်လုပ်ပြီး စတင်ပါ။</string>
     <string name="verse_tour_next">နောက်တစ်ခု</string>
     <string name="verse_tour_skip">လှည့်လည်ကြည့်ရှုမှုကို ကျော်ရန်</string>
@@ -725,7 +729,7 @@
     <string name="verse_source_queued">တန်းစီထားသည်</string>
     <string name="verse_source_hidden_by_tier">တပ်ဆင်ပြီး — သင့်အကြောင်းအရာဆက်တင်က ဖုံးကွယ်ထားသည်</string>
     <string name="verse_language_no_match">မည်သည့်ဘာသာစကားမျှ “%1$s” နှင့် မကိုက်ညီပါ။</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">သင်လိုချင်သော ရင်းမြစ်များကို ဒီမှာ တစ်ခုချင်းစီ ထည့်သွင်းပါ။ နောက်မှ ထပ်ထည့်နိုင်ပါတယ်။</string>
     <string name="verse_store_search_hint">တိုးချဲ့မှုများ ရှာဖွေပါ</string>
     <string name="verse_store_no_extension_match">မည်သည့်တိုးချဲ့မှုမျှ “%1$s” နှင့် မကိုက်ညီပါ။</string>
 

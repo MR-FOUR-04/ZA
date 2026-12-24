@@ -996,6 +996,10 @@
     <string name="verse_tour_browse">Šeit atrodiet anime, manga un manhwa.</string>
     <string name="verse_tour_library">Viss, kam sekojat, atrodas šeit.</string>
     <string name="verse_tour_done_title">Jūs esat gatavs!</string>
+    <string name="verse_tour_home_title">Jūsu sākumlapa</string>
+    <string name="verse_tour_browse_title">Atklājiet</string>
+    <string name="verse_tour_sources_title">Iegūstiet avotus</string>
+    <string name="verse_tour_library_title">Jūsu bibliotēka</string>
     <string name="verse_tour_done">Izbaudiet Verse. Sāciet, lejupielādējot savus avotus.</string>
     <string name="verse_tour_next">Tālāk</string>
     <string name="verse_tour_skip">Izlaist tūri</string>
@@ -1204,7 +1208,7 @@
     <string name="verse_source_queued">Rindā</string>
     <string name="verse_source_hidden_by_tier">Instalēts — jūsu satura iestatījums to slēpj</string>
     <string name="verse_language_no_match">Neviena valoda neatbilst „%1$s“.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Instalējiet šeit vēlamos avotus pa vienam. Vēlāk varēsiet pievienot vēl.</string>
     <string name="verse_store_search_hint">Meklēt paplašinājumus</string>
     <string name="verse_store_no_extension_match">Neviens paplašinājums neatbilst „%1$s“.</string>
 

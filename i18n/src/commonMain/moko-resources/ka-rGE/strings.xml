@@ -670,6 +670,10 @@
     <string name="verse_tour_browse">იპოვეთ ანიმე, მანგა და მანჰვა აქ.</string>
     <string name="verse_tour_library">ყველაფერი, რასაც მიჰყვებით, აქ არის.</string>
     <string name="verse_tour_done_title">მზად ხართ!</string>
+    <string name="verse_tour_home_title">თქვენი მთავარი</string>
+    <string name="verse_tour_browse_title">აღმოაჩინეთ</string>
+    <string name="verse_tour_sources_title">მიიღეთ წყაროები</string>
+    <string name="verse_tour_library_title">თქვენი ბიბლიოთეკა</string>
     <string name="verse_tour_done">ისიამოვნეთ Verse-ით. დაიწყეთ თქვენი წყაროების ჩამოტვირთვით.</string>
     <string name="verse_tour_next">შემდეგი</string>
     <string name="verse_tour_skip">ტურის გამოტოვება</string>
@@ -878,7 +882,7 @@
     <string name="verse_source_queued">რიგშია</string>
     <string name="verse_source_hidden_by_tier">დაინსტალირდა — დამალულია თქვენი კონტენტის პარამეტრით</string>
     <string name="verse_language_no_match">არცერთი ენა არ ემთხვევა „%1$s“-ს.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">დააინსტალირეთ აქ სასურველი წყაროები სათითაოდ. მოგვიანებით შეგიძლიათ მეტი დაამატოთ.</string>
     <string name="verse_store_search_hint">გაფართოებების ძიება</string>
     <string name="verse_store_no_extension_match">არცერთი გაფართოება არ ემთხვევა „%1$s“-ს.</string>
 

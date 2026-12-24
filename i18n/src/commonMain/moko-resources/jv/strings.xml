@@ -558,6 +558,10 @@
     <string name="verse_tour_browse">Golek anime, manga, lan manhwa ing kene.</string>
     <string name="verse_tour_library">Kabeh sing panjenengan tindakake ana ing kene.</string>
     <string name="verse_tour_done_title">Panjenengan wis siyap!</string>
+    <string name="verse_tour_home_title">Omah sampeyan</string>
+    <string name="verse_tour_browse_title">Temokake</string>
+    <string name="verse_tour_sources_title">Jupuk sumber</string>
+    <string name="verse_tour_library_title">Perpustakaan sampeyan</string>
     <string name="verse_tour_done">Seneng-seneng ing Verse. Miwiti kanthi ngundhuh sumber panjenengan.</string>
     <string name="verse_tour_next">Sabanjure</string>
     <string name="verse_tour_skip">Lewati tur</string>
@@ -766,7 +770,7 @@
     <string name="verse_source_queued">Ing antrian</string>
     <string name="verse_source_hidden_by_tier">Wis dipasang — didhelikake setelan konten sampeyan</string>
     <string name="verse_language_no_match">Ora ana basa sing cocog karo “%1$s”.</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">Instal sumber sing sampeyan pengin ing kene, siji-siji. Sampeyan bisa nambah maneh mengko.</string>
     <string name="verse_store_search_hint">Goleki ekstensi</string>
     <string name="verse_store_no_extension_match">Ora ana ekstensi sing cocog karo “%1$s”.</string>
 

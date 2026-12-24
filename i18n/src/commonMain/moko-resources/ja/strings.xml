@@ -1084,6 +1084,10 @@
     <string name="verse_tour_browse">ここでアニメ、漫画、manhwaを探せます。</string>
     <string name="verse_tour_library">フォロー中のものはすべてここにあります。</string>
     <string name="verse_tour_done_title">準備完了です！</string>
+    <string name="verse_tour_home_title">あなたのホーム</string>
+    <string name="verse_tour_browse_title">見つける</string>
+    <string name="verse_tour_sources_title">ソースを入手</string>
+    <string name="verse_tour_library_title">あなたのライブラリ</string>
     <string name="verse_tour_done">Verseをお楽しみください。まずソースをダウンロードしましょう。</string>
     <string name="verse_tour_next">次へ</string>
     <string name="verse_tour_skip">ツアーをスキップ</string>
@@ -1292,7 +1296,7 @@
     <string name="verse_source_queued">待機中</string>
     <string name="verse_source_hidden_by_tier">インストール済み — コンテンツ設定で隠れています</string>
     <string name="verse_language_no_match">「%1$s」に一致する言語はありません。</string>
-    <string name="verse_tour_sources_hint">Pick your language here and install only the manga and anime sources you want, one by one.</string>
+    <string name="verse_tour_sources_hint">欲しいソースをここで1つずつインストールしてください。後で追加することもできます。</string>
     <string name="verse_store_search_hint">拡張機能を検索</string>
     <string name="verse_store_no_extension_match">「%1$s」に一致する拡張機能はありません。</string>
 
