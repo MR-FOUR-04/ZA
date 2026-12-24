@@ -1135,6 +1135,8 @@
     <string name="verse_sources_all_installed">Tüm kaynaklar yüklendi.</string>
     <string name="verse_store_install_failed">Yüklenemedi. Tekrar denemek için dokunun.</string>
     <string name="verse_sources_title">Kaynaklar</string>
+    <string name="verse_sources_uninstall_title">%1$s kaldırılsın mı?</string>
+    <string name="verse_sources_uninstall_message">Bu, uzantısını cihazınızdan kaldırır; sağladığı diğer kaynaklar da dahil. Daha sonra bu listeden tekrar kurabilirsiniz.</string>
     <string name="verse_sources_preparing">Hazırlanıyor…</string>
     <string name="verse_sources_choose_extensions">Uzantıları seç</string>
     <string name="verse_sources_installed_count">%2$d uzantıdan %1$d tanesi yüklendi</string>
@@ -1681,4 +1683,9 @@
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
     <string name="verse_work_similar">Benzer eserler</string>
+    <string name="verse_home_tab_most_viewed">En çok izlenen</string>
+    <string name="verse_home_tab_most_popular">En popüler</string>
+    <string name="verse_home_tab_top_rated">En yüksek puanlı</string>
+    <string name="verse_home_tab_picks">Asgard Verse seçimleri</string>
+    <string name="verse_home_picks_empty">Henüz seçim yok. Yakında tekrar bakın.</string>
 </resources>

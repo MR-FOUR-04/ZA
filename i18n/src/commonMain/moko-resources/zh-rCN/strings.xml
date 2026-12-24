@@ -1131,6 +1131,8 @@
     <string name="verse_sources_all_installed">所有来源均已安装。</string>
     <string name="verse_store_install_failed">无法安装。点按重试。</string>
     <string name="verse_sources_title">来源</string>
+    <string name="verse_sources_uninstall_title">卸载 %1$s？</string>
+    <string name="verse_sources_uninstall_message">这将从您的设备中移除其扩展，包括它提供的其他来源。您可以稍后从此列表重新安装。</string>
     <string name="verse_sources_preparing">正在准备…</string>
     <string name="verse_sources_choose_extensions">选择扩展</string>
     <string name="verse_sources_installed_count">已安装 %1$d/%2$d</string>
@@ -1677,4 +1679,9 @@
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
     <string name="verse_work_similar">相似作品</string>
+    <string name="verse_home_tab_most_viewed">观看最多</string>
+    <string name="verse_home_tab_most_popular">最受欢迎</string>
+    <string name="verse_home_tab_top_rated">评分最高</string>
+    <string name="verse_home_tab_picks">Asgard Verse 精选</string>
+    <string name="verse_home_picks_empty">暂无精选，敬请期待。</string>
 </resources>

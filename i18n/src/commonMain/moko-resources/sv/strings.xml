@@ -1127,6 +1127,8 @@
     <string name="verse_sources_all_installed">Alla källor är installerade.</string>
     <string name="verse_store_install_failed">Det gick inte att installera. Tryck för att försöka igen.</string>
     <string name="verse_sources_title">Källor</string>
+    <string name="verse_sources_uninstall_title">Avinstallera %1$s?</string>
+    <string name="verse_sources_uninstall_message">Detta tar bort dess tillägg från din enhet, inklusive andra källor det tillhandahåller. Du kan installera det igen senare från den här listan.</string>
     <string name="verse_sources_preparing">Förbereder…</string>
     <string name="verse_sources_choose_extensions">Välj tillägg</string>
     <string name="verse_sources_installed_count">%1$d av %2$d installerade</string>
@@ -1672,4 +1674,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Mest sedda</string>
+    <string name="verse_home_tab_most_popular">Populärast</string>
+    <string name="verse_home_tab_top_rated">Högst betyg</string>
+    <string name="verse_home_tab_picks">Asgard Verse-val</string>
+    <string name="verse_home_picks_empty">Inga val ännu. Kom tillbaka snart.</string>
 </resources>

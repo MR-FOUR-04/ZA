@@ -1119,6 +1119,8 @@
     <string name="verse_sources_all_installed">Tất cả nguồn đã được cài đặt.</string>
     <string name="verse_store_install_failed">Không thể cài đặt. Nhấn để thử lại.</string>
     <string name="verse_sources_title">Nguồn</string>
+    <string name="verse_sources_uninstall_title">Gỡ cài đặt %1$s?</string>
+    <string name="verse_sources_uninstall_message">Thao tác này sẽ xóa tiện ích của nó khỏi thiết bị của bạn, bao gồm mọi nguồn khác mà nó cung cấp. Bạn có thể cài đặt lại sau từ danh sách này.</string>
     <string name="verse_sources_preparing">Đang chuẩn bị…</string>
     <string name="verse_sources_choose_extensions">Chọn tiện ích mở rộng</string>
     <string name="verse_sources_installed_count">Đã cài %1$d trong %2$d</string>
@@ -1665,4 +1667,9 @@
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
     <string name="verse_work_similar">Tác phẩm tương tự</string>
+    <string name="verse_home_tab_most_viewed">Xem nhiều nhất</string>
+    <string name="verse_home_tab_most_popular">Phổ biến nhất</string>
+    <string name="verse_home_tab_top_rated">Đánh giá cao nhất</string>
+    <string name="verse_home_tab_picks">Lựa chọn của Asgard Verse</string>
+    <string name="verse_home_picks_empty">Chưa có lựa chọn nào. Quay lại sớm nhé.</string>
 </resources>

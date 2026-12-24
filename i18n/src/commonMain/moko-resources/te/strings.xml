@@ -474,6 +474,8 @@
     <string name="verse_sources_all_installed">అన్ని మూలాలు ఇన్‌స్టాల్ అయ్యాయి.</string>
     <string name="verse_store_install_failed">ఇన్‌స్టాల్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించడానికి నొక్కండి.</string>
     <string name="verse_sources_title">మూలాలు</string>
+    <string name="verse_sources_uninstall_title">%1$s అన్‌ఇన్‌స్టాల్ చేయాలా?</string>
+    <string name="verse_sources_uninstall_message">ఇది మీ పరికరం నుండి దాని పొడిగింపును తొలగిస్తుంది, అది అందించే ఇతర మూలాలతో సహా. మీరు దీన్ని తర్వాత ఈ జాబితా నుండి మళ్లీ ఇన్‌స్టాల్ చేయవచ్చు.</string>
     <string name="verse_sources_preparing">సిద్ధమవుతోంది…</string>
     <string name="verse_sources_choose_extensions">పొడిగింపులను ఎంచుకోండి</string>
     <string name="verse_sources_installed_count">%2$d లో %1$d ఇన్‌స్టాల్ అయ్యాయి</string>
@@ -1024,4 +1026,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">ఎక్కువగా చూసినవి</string>
+    <string name="verse_home_tab_most_popular">అత్యంత ప్రజాదరణ పొందినవి</string>
+    <string name="verse_home_tab_top_rated">అగ్ర రేటింగ్</string>
+    <string name="verse_home_tab_picks">Asgard Verse ఎంపికలు</string>
+    <string name="verse_home_picks_empty">ఇంకా ఎంపికలు లేవు. త్వరలో మళ్లీ చూడండి.</string>
 </resources>

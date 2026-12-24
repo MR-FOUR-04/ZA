@@ -1108,6 +1108,8 @@
     <string name="verse_sources_all_installed">எல்லா ஆதாரங்களும் நிறுவப்பட்டுள்ளன.</string>
     <string name="verse_store_install_failed">நிறுவ முடியவில்லை. மீண்டும் முயற்சிக்கத் தட்டவும்.</string>
     <string name="verse_sources_title">மூலங்கள்</string>
+    <string name="verse_sources_uninstall_title">%1$s நிறுவல் நீக்கவா?</string>
+    <string name="verse_sources_uninstall_message">இது உங்கள் சாதனத்திலிருந்து அதன் நீட்டிப்பை அகற்றும், அது வழங்கும் பிற மூலங்களையும் சேர்த்து. பின்னர் இந்தப் பட்டியலிலிருந்து மீண்டும் நிறுவலாம்.</string>
     <string name="verse_sources_preparing">தயாராகிறது…</string>
     <string name="verse_sources_choose_extensions">நீட்டிப்புகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="verse_sources_installed_count">%2$d இல் %1$d நிறுவப்பட்டது</string>
@@ -1653,4 +1655,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">அதிகம் பார்க்கப்பட்டவை</string>
+    <string name="verse_home_tab_most_popular">மிகவும் பிரபலமானவை</string>
+    <string name="verse_home_tab_top_rated">சிறந்த மதிப்பீடு</string>
+    <string name="verse_home_tab_picks">Asgard Verse தேர்வுகள்</string>
+    <string name="verse_home_picks_empty">இன்னும் தேர்வுகள் இல்லை. விரைவில் மீண்டும் பாருங்கள்.</string>
 </resources>

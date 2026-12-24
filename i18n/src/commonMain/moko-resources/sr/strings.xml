@@ -1081,6 +1081,8 @@
     <string name="verse_sources_all_installed">Svi izvori su instalirani.</string>
     <string name="verse_store_install_failed">Instaliranje nije uspelo. Dodirnite da biste pokušali ponovo.</string>
     <string name="verse_sources_title">Извори</string>
+    <string name="verse_sources_uninstall_title">Деинсталирати %1$s?</string>
+    <string name="verse_sources_uninstall_message">Ово уклања његово проширење са вашег уређаја, укључујући све друге изворе које пружа. Можете га поново инсталирати касније са ове листе.</string>
     <string name="verse_sources_preparing">Припрема…</string>
     <string name="verse_sources_choose_extensions">Изаберите проширења</string>
     <string name="verse_sources_installed_count">Инсталирано %1$d од %2$d</string>
@@ -1626,4 +1628,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Најгледаније</string>
+    <string name="verse_home_tab_most_popular">Најпопуларније</string>
+    <string name="verse_home_tab_top_rated">Најбоље оцењено</string>
+    <string name="verse_home_tab_picks">Избор Asgard Verse</string>
+    <string name="verse_home_picks_empty">Још нема избора. Проверите ускоро.</string>
 </resources>

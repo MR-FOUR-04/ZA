@@ -638,6 +638,8 @@
     <string name="verse_sources_all_installed">Barcha manbalar o‘rnatildi.</string>
     <string name="verse_store_install_failed">O‘rnatib bo‘lmadi. Qayta urinish uchun bosing.</string>
     <string name="verse_sources_title">Manbalar</string>
+    <string name="verse_sources_uninstall_title">%1$s olib tashlansinmi?</string>
+    <string name="verse_sources_uninstall_message">Bu uning kengaytmasini qurilmangizdan olib tashlaydi, u taqdim etadigan boshqa manbalarni ham qo‘shib. Keyinroq uni ushbu ro‘yxatdan qayta o‘rnatishingiz mumkin.</string>
     <string name="verse_sources_preparing">Tayyorlanmoqda…</string>
     <string name="verse_sources_choose_extensions">Kengaytmalarni tanlang</string>
     <string name="verse_sources_installed_count">%2$d tadan %1$d tasi o\'rnatildi</string>
@@ -1188,4 +1190,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Eng koʻp koʻrilgan</string>
+    <string name="verse_home_tab_most_popular">Eng mashhur</string>
+    <string name="verse_home_tab_top_rated">Eng yuqori baholangan</string>
+    <string name="verse_home_tab_picks">Asgard Verse tanlovlari</string>
+    <string name="verse_home_picks_empty">Hozircha tanlovlar yoʻq. Tez orada qayta tekshiring.</string>
 </resources>

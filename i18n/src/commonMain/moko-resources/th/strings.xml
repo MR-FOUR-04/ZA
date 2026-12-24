@@ -1114,6 +1114,8 @@
     <string name="verse_sources_all_installed">ติดตั้งแหล่งที่มาทั้งหมดแล้ว</string>
     <string name="verse_store_install_failed">ติดตั้งไม่ได้ แตะเพื่อลองอีกครั้ง</string>
     <string name="verse_sources_title">แหล่งที่มา</string>
+    <string name="verse_sources_uninstall_title">ถอนการติดตั้ง %1$s หรือไม่?</string>
+    <string name="verse_sources_uninstall_message">การดำเนินการนี้จะลบส่วนขยายออกจากอุปกรณ์ของคุณ รวมถึงแหล่งอื่น ๆ ที่ส่วนขยายให้มา คุณสามารถติดตั้งอีกครั้งในภายหลังจากรายการนี้</string>
     <string name="verse_sources_preparing">กำลังเตรียม…</string>
     <string name="verse_sources_choose_extensions">เลือกส่วนขยาย</string>
     <string name="verse_sources_installed_count">ติดตั้งแล้ว %1$d จาก %2$d รายการ</string>
@@ -1660,4 +1662,9 @@
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
     <string name="verse_work_similar">ผลงานที่คล้ายกัน</string>
+    <string name="verse_home_tab_most_viewed">ดูมากที่สุด</string>
+    <string name="verse_home_tab_most_popular">ยอดนิยมที่สุด</string>
+    <string name="verse_home_tab_top_rated">คะแนนสูงสุด</string>
+    <string name="verse_home_tab_picks">ตัวเลือกของ Asgard Verse</string>
+    <string name="verse_home_picks_empty">ยังไม่มีตัวเลือก กลับมาดูเร็ว ๆ นี้</string>
 </resources>
