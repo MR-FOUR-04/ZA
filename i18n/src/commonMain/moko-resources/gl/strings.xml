@@ -1566,6 +1566,18 @@
     <string name="verse_update_copy_code">Copiar o código completo</string>
     <string name="verse_update_verify_failed_title">Actualización detida pola túa seguridade</string>
     <string name="verse_update_verify_failed_message">A actualización descargada non coincide co código de seguridade de Verse, así que se eliminou e non se instalará. Descarga a actualización de novo desde a páxina oficial.</string>
+    <string name="verse_update_tab_in_app">Actualización na aplicación</string>
+    <string name="verse_update_tab_website">Desde o sitio web</string>
+    <string name="verse_update_in_app_body">Recomendado. Verse descarga a actualización aquí e comproba o seu código de seguridade antes de instalala.</string>
+    <string name="verse_update_website_body">Descarga o APK desde asgardverse.com, ábreo e toca Instalar.</string>
+    <string name="verse_update_unknown_title">Android pode pedir permiso</string>
+    <string name="verse_update_unknown_body">Se Android mostra «Install unknown apps», permíteo para Verse ou para o teu navegador. É o aviso de seguridade normal de Android para aplicacións instaladas fóra de Google Play. Non significa que Verse non sexa seguro — permíteo só para a descarga oficial desde asgardverse.com.</string>
+    <string name="verse_update_open_settings">Abrir o permiso de instalación</string>
+    <string name="verse_update_open_website">Abrir asgardverse.com</string>
+    <string name="verse_update_safety_title">Comprobado antes de instalar</string>
+    <string name="verse_update_safety_body">Sinatura oficial, código de seguridade SHA-256 verificado na aplicación e o teu teléfono escanea o APK. Un ficheiro que non coincide elimínase, nunca se instala.</string>
+    <string name="verse_update_scan_caption">Análise de seguridade do teléfono do APK de Verse — superada, sen riscos detectados.</string>
+    <string name="verse_update_step_allow">Permite, despois volve e toca Instalar de novo.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">O almacenamento está cheo</string>

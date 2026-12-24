@@ -1578,6 +1578,18 @@
     <string name="verse_update_copy_code">Salin kode lengkap</string>
     <string name="verse_update_verify_failed_title">Pembaruan dihentikan demi keamanan Anda</string>
     <string name="verse_update_verify_failed_message">Pembaruan yang diunduh tidak cocok dengan kode keamanan dari Verse, jadi telah dihapus dan tidak akan diinstal. Silakan unduh lagi pembaruan dari halaman resmi.</string>
+    <string name="verse_update_tab_in_app">Pembaruan dalam aplikasi</string>
+    <string name="verse_update_tab_website">Dari situs web</string>
+    <string name="verse_update_in_app_body">Direkomendasikan. Verse mengunduh pembaruan di sini dan memeriksa kode keamanannya sebelum menginstal.</string>
+    <string name="verse_update_website_body">Unduh APK dari asgardverse.com, buka, lalu ketuk Instal.</string>
+    <string name="verse_update_unknown_title">Android mungkin meminta izin</string>
+    <string name="verse_update_unknown_body">Jika Android menampilkan “Install unknown apps”, izinkan untuk Verse atau browser Anda. Ini adalah perintah keamanan normal Android untuk aplikasi yang diinstal di luar Google Play. Ini tidak berarti Verse tidak aman — izinkan hanya untuk unduhan resmi dari asgardverse.com.</string>
+    <string name="verse_update_open_settings">Buka izin instalasi</string>
+    <string name="verse_update_open_website">Buka asgardverse.com</string>
+    <string name="verse_update_safety_title">Diperiksa sebelum diinstal</string>
+    <string name="verse_update_safety_body">Tanda tangan resmi, kode keamanan SHA-256 terverifikasi di aplikasi, dan ponsel Anda memindai APK. Berkas yang tidak cocok akan dihapus, tidak pernah diinstal.</string>
+    <string name="verse_update_scan_caption">Pemindaian keamanan ponsel terhadap APK Verse — lulus, tidak ada risiko terdeteksi.</string>
+    <string name="verse_update_step_allow">Izinkan, lalu kembali dan ketuk Instal lagi.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Penyimpanan penuh</string>

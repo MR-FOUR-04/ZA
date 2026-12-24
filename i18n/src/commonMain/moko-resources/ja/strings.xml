@@ -1565,6 +1565,18 @@
     <string name="verse_update_copy_code">コード全体をコピー</string>
     <string name="verse_update_verify_failed_title">安全のためアップデートを停止しました</string>
     <string name="verse_update_verify_failed_message">ダウンロードしたアップデートがVerseの安全コードと一致しないため、削除され、インストールされません。公式ページからアップデートを再度ダウンロードしてください。</string>
+    <string name="verse_update_tab_in_app">アプリ内アップデート</string>
+    <string name="verse_update_tab_website">ウェブサイトから</string>
+    <string name="verse_update_in_app_body">推奨。Verse がここでアップデートをダウンロードし、インストール前に安全コードを確認します。</string>
+    <string name="verse_update_website_body">asgardverse.com から APK をダウンロードして開き、「インストール」をタップしてください。</string>
+    <string name="verse_update_unknown_title">Android が許可を求める場合があります</string>
+    <string name="verse_update_unknown_body">Android に「Install unknown apps」と表示されたら、Verse またはブラウザに対して許可してください。これは Google Play 外からインストールするアプリに対する Android の通常の安全確認です。Verse が安全でないという意味ではありません — asgardverse.com からの公式ダウンロードの場合のみ許可してください。</string>
+    <string name="verse_update_open_settings">インストール許可を開く</string>
+    <string name="verse_update_open_website">asgardverse.com を開く</string>
+    <string name="verse_update_safety_title">インストール前に確認</string>
+    <string name="verse_update_safety_body">公式署名、アプリ内で確認される SHA-256 安全コード、そしてスマートフォンが APK をスキャンします。一致しないファイルは削除され、インストールされることはありません。</string>
+    <string name="verse_update_scan_caption">スマートフォンによる Verse APK のセキュリティスキャン — 合格、リスクは検出されませんでした。</string>
+    <string name="verse_update_step_allow">許可してから戻り、もう一度「インストール」をタップしてください。</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">ストレージがいっぱいです</string>

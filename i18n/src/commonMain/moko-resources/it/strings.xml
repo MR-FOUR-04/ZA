@@ -1569,6 +1569,18 @@
     <string name="verse_update_copy_code">Copia il codice completo</string>
     <string name="verse_update_verify_failed_title">Aggiornamento interrotto per la tua sicurezza</string>
     <string name="verse_update_verify_failed_message">L’aggiornamento scaricato non corrisponde al codice di sicurezza di Verse, quindi è stato eliminato e non verrà installato. Scarica di nuovo l’aggiornamento dalla pagina ufficiale.</string>
+    <string name="verse_update_tab_in_app">Aggiornamento nell’app</string>
+    <string name="verse_update_tab_website">Dal sito web</string>
+    <string name="verse_update_in_app_body">Consigliato. Verse scarica l’aggiornamento qui e ne controlla il codice di sicurezza prima dell’installazione.</string>
+    <string name="verse_update_website_body">Scarica l’APK da asgardverse.com, aprilo e tocca Installa.</string>
+    <string name="verse_update_unknown_title">Android potrebbe chiedere l’autorizzazione</string>
+    <string name="verse_update_unknown_body">Se Android mostra “Install unknown apps”, consentilo per Verse o per il tuo browser. È il normale avviso di sicurezza di Android per le app installate fuori da Google Play. Non significa che Verse non sia sicuro — consentilo solo per il download ufficiale da asgardverse.com.</string>
+    <string name="verse_update_open_settings">Apri l’autorizzazione di installazione</string>
+    <string name="verse_update_open_website">Apri asgardverse.com</string>
+    <string name="verse_update_safety_title">Controllato prima dell’installazione</string>
+    <string name="verse_update_safety_body">Firma ufficiale, codice di sicurezza SHA-256 verificato nell’app e il telefono analizza l’APK. Un file non corrispondente viene eliminato, mai installato.</string>
+    <string name="verse_update_scan_caption">Analisi di sicurezza del telefono dell’APK di Verse — superata, nessun rischio rilevato.</string>
+    <string name="verse_update_step_allow">Consenti, poi torna indietro e tocca di nuovo Installa.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Archiviazione piena</string>

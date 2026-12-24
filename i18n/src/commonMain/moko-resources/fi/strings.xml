@@ -1401,6 +1401,18 @@
     <string name="verse_update_copy_code">Kopioi koko koodi</string>
     <string name="verse_update_verify_failed_title">Päivitys pysäytettiin turvallisuutesi vuoksi</string>
     <string name="verse_update_verify_failed_message">Ladattu päivitys ei vastaa Versen turvakoodia, joten se poistettiin eikä sitä asenneta. Lataa päivitys uudelleen viralliselta sivulta.</string>
+    <string name="verse_update_tab_in_app">Päivitys sovelluksessa</string>
+    <string name="verse_update_tab_website">Verkkosivustolta</string>
+    <string name="verse_update_in_app_body">Suositeltu. Verse lataa päivityksen tähän ja tarkistaa sen turvakoodin ennen asentamista.</string>
+    <string name="verse_update_website_body">Lataa APK osoitteesta asgardverse.com, avaa se ja napauta Asenna.</string>
+    <string name="verse_update_unknown_title">Android voi pyytää lupaa</string>
+    <string name="verse_update_unknown_body">Jos Android näyttää „Tuntemattomien sovellusten asentaminen“, salli se Verselle tai selaimellesi. Se on Androidin tavallinen turvallisuusilmoitus Google Play -palvelun ulkopuolelta asennettaville sovelluksille. Se ei tarkoita, että Verse olisi turvaton — salli se vain viralliselle lataukselle osoitteesta asgardverse.com.</string>
+    <string name="verse_update_open_settings">Avaa asennuslupa</string>
+    <string name="verse_update_open_website">Avaa asgardverse.com</string>
+    <string name="verse_update_safety_title">Tarkistetaan ennen asentamista</string>
+    <string name="verse_update_safety_body">Virallinen allekirjoitus, SHA-256-turvakoodi on vahvistettu sovelluksessa, ja puhelimesi skannaa APK-tiedoston. Yhteensopimaton tiedosto poistetaan eikä sitä koskaan asenneta.</string>
+    <string name="verse_update_scan_caption">Puhelimen turvatarkistus Verse-APK-tiedostolle — läpäisty, riskejä ei havaittu.</string>
+    <string name="verse_update_step_allow">Salli, palaa sitten takaisin ja napauta Asenna uudelleen.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Tallennustila on täynnä</string>

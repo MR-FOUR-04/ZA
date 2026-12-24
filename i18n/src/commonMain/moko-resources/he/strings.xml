@@ -1454,6 +1454,18 @@
     <string name="verse_update_copy_code">העתק את הקוד המלא</string>
     <string name="verse_update_verify_failed_title">העדכון נעצר למען בטיחותך</string>
     <string name="verse_update_verify_failed_message">העדכון שהורד אינו תואם את קוד האבטחה של Verse, ולכן נמחק ולא יותקן. הורד את העדכון שוב מהדף הרשמי.</string>
+    <string name="verse_update_tab_in_app">עדכון בתוך האפליקציה</string>
+    <string name="verse_update_tab_website">מהאתר</string>
+    <string name="verse_update_in_app_body">מומלץ. Verse מורידה את העדכון כאן ובודקת את קוד הבטיחות שלו לפני ההתקנה.</string>
+    <string name="verse_update_website_body">הורידו את ה-APK מ-asgardverse.com, פתחו אותו והקישו על התקנה.</string>
+    <string name="verse_update_unknown_title">Android עשוי לבקש הרשאה</string>
+    <string name="verse_update_unknown_body">אם Android מציג “Install unknown apps”, אפשרו זאת עבור Verse או הדפדפן שלכם. זו הנחיית הבטיחות הרגילה של Android לאפליקציות המותקנות מחוץ ל-Google Play. זה לא אומר ש-Verse אינה בטוחה — אפשרו זאת רק עבור ההורדה הרשמית מ-asgardverse.com.</string>
+    <string name="verse_update_open_settings">פתיחת הרשאת ההתקנה</string>
+    <string name="verse_update_open_website">פתיחת asgardverse.com</string>
+    <string name="verse_update_safety_title">נבדק לפני ההתקנה</string>
+    <string name="verse_update_safety_body">חתימה רשמית, קוד הבטיחות SHA-256 מאומת באפליקציה, והטלפון שלכם סורק את ה-APK. קובץ שאינו תואם נמחק ולעולם אינו מותקן.</string>
+    <string name="verse_update_scan_caption">סריקת אבטחה של הטלפון ל-APK של Verse — עברה, לא זוהו סיכונים.</string>
+    <string name="verse_update_step_allow">אפשרו, ואז חזרו והקישו שוב על התקנה.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">האחסון מלא</string>

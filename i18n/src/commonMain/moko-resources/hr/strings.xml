@@ -1565,6 +1565,18 @@
     <string name="verse_update_copy_code">Kopiraj cijeli kod</string>
     <string name="verse_update_verify_failed_title">Ažuriranje zaustavljeno radi vaše sigurnosti</string>
     <string name="verse_update_verify_failed_message">Preuzeto ažuriranje ne odgovara sigurnosnom kodu Versea, pa je izbrisano i neće biti instalirano. Preuzmite ažuriranje ponovno sa službene stranice.</string>
+    <string name="verse_update_tab_in_app">Ažuriranje u aplikaciji</string>
+    <string name="verse_update_tab_website">S web-mjesta</string>
+    <string name="verse_update_in_app_body">Preporučeno. Verse ovdje preuzima ažuriranje i provjerava njegov sigurnosni kod prije instalacije.</string>
+    <string name="verse_update_website_body">Preuzmite APK s asgardverse.com, otvorite ga i dodirnite Instaliraj.</string>
+    <string name="verse_update_unknown_title">Android može zatražiti dopuštenje</string>
+    <string name="verse_update_unknown_body">Ako Android prikaže „Install unknown apps”, dopustite to za Verse ili svoj preglednik. To je uobičajeni sigurnosni upit Androida za aplikacije instalirane izvan Google Playa. To ne znači da Verse nije siguran — dopustite to samo za službeno preuzimanje s asgardverse.com.</string>
+    <string name="verse_update_open_settings">Otvori dopuštenje za instalaciju</string>
+    <string name="verse_update_open_website">Otvori asgardverse.com</string>
+    <string name="verse_update_safety_title">Provjereno prije instalacije</string>
+    <string name="verse_update_safety_body">Službeni potpis, sigurnosni kod SHA-256 provjeren u aplikaciji, a vaš telefon skenira APK. Datoteka koja se ne podudara briše se i nikada se ne instalira.</string>
+    <string name="verse_update_scan_caption">Sigurnosno skeniranje Verse APK-a na telefonu — prošlo, nisu otkriveni rizici.</string>
+    <string name="verse_update_step_allow">Dopustite, zatim se vratite i ponovno dodirnite Instaliraj.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Pohrana je puna</string>

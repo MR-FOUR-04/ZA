@@ -1039,6 +1039,18 @@
     <string name="verse_update_copy_code">Salin kode lengkap</string>
     <string name="verse_update_verify_failed_title">Update dihentikan kanggo keamanan sampeyan</string>
     <string name="verse_update_verify_failed_message">Update sing diundhuh ora cocog karo kode keamanan saka Verse, mula wis dibusak lan ora bakal diinstal. Mangga undhuh update maneh saka kaca resmi.</string>
+    <string name="verse_update_tab_in_app">Pembaruan ing aplikasi</string>
+    <string name="verse_update_tab_website">Saka situs web</string>
+    <string name="verse_update_in_app_body">Disaranake. Verse ngundhuh pembaruan ing kene lan mriksa kode keamanane sadurunge nginstal.</string>
+    <string name="verse_update_website_body">Undhuh APK saka asgardverse.com, bukak, banjur tutul Instal.</string>
+    <string name="verse_update_unknown_title">Android bisa njaluk idin</string>
+    <string name="verse_update_unknown_body">Yen Android nampilake “Install unknown apps”, idini kanggo Verse utawa browser sampeyan. Iki pituduh keamanan normal Android kanggo aplikasi sing diinstal ing njaba Google Play. Iki ora ateges Verse ora aman — idini mung kanggo undhuhan resmi saka asgardverse.com.</string>
+    <string name="verse_update_open_settings">Bukak idin instalasi</string>
+    <string name="verse_update_open_website">Bukak asgardverse.com</string>
+    <string name="verse_update_safety_title">Dipriksa sadurunge diinstal</string>
+    <string name="verse_update_safety_body">Tandha tangan resmi, kode keamanan SHA-256 diverifikasi ing aplikasi, lan telpon sampeyan mindhai APK. Berkas sing ora cocog dibusak, ora tau diinstal.</string>
+    <string name="verse_update_scan_caption">Pemindaian keamanan telpon kanggo APK Verse — lulus, ora ana risiko sing dideteksi.</string>
+    <string name="verse_update_step_allow">Idini, banjur bali lan tutul Instal maneh.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Panyimpenan kebak</string>

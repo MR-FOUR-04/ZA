@@ -1331,6 +1331,18 @@
     <string name="verse_update_copy_code">Kopiatu kode osoa</string>
     <string name="verse_update_verify_failed_title">Eguneratzea gelditu da zure segurtasunerako</string>
     <string name="verse_update_verify_failed_message">Deskargatutako eguneratzea ez dator bat Verse-ren segurtasun-kodearekin, beraz ezabatu da eta ez da instalatuko. Deskargatu eguneratzea berriro orri ofizialetik.</string>
+    <string name="verse_update_tab_in_app">Eguneraketa aplikazioan</string>
+    <string name="verse_update_tab_website">Webgunetik</string>
+    <string name="verse_update_in_app_body">Gomendatua. Verse-k eguneraketa hemen deskargatzen du eta instalatu aurretik segurtasun-kodea egiaztatzen du.</string>
+    <string name="verse_update_website_body">Deskargatu APK asgardverse.com-etik, ireki eta sakatu Instalatu.</string>
+    <string name="verse_update_unknown_title">Android-ek baimena eska dezake</string>
+    <string name="verse_update_unknown_body">Android-ek «Instalatu aplikazio ezezagunak» erakusten badu, baimendu Verse-rentzat edo zure arakatzailearentzat. Google Play-tik kanpo instalatutako aplikazioetarako Android-en ohiko segurtasun-oharra da. Ez du esan nahi Verse segurua ez denik: baimendu asgardverse.com-eko deskarga ofizialerako soilik.</string>
+    <string name="verse_update_open_settings">Ireki instalatzeko baimena</string>
+    <string name="verse_update_open_website">Ireki asgardverse.com</string>
+    <string name="verse_update_safety_title">Instalatu aurretik egiaztatzen da</string>
+    <string name="verse_update_safety_body">Sinadura ofiziala, SHA-256 segurtasun-kodea aplikazioan egiaztatuta, eta zure telefonoak APK eskaneatzen du. Bat ez datorren fitxategia ezabatu egiten da eta ez da inoiz instalatzen.</string>
+    <string name="verse_update_scan_caption">Verse APK-aren telefonoaren segurtasun-eskaneatzea: gaindituta, ez da arriskurik antzeman.</string>
+    <string name="verse_update_step_allow">Baimendu, itzuli eta sakatu berriro Instalatu.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Biltegia beteta dago</string>

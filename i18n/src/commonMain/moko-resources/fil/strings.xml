@@ -1578,6 +1578,18 @@
     <string name="verse_update_copy_code">Kopyahin ang buong code</string>
     <string name="verse_update_verify_failed_title">Itinigil ang update para sa iyong kaligtasan</string>
     <string name="verse_update_verify_failed_message">Hindi tumutugma ang na-download na update sa safety code mula sa Verse, kaya ito ay binura at hindi mai-install. Pakidownload muli ang update mula sa opisyal na pahina.</string>
+    <string name="verse_update_tab_in_app">Update sa loob ng app</string>
+    <string name="verse_update_tab_website">Mula sa website</string>
+    <string name="verse_update_in_app_body">Inirerekomenda. Ida-download ng Verse ang update dito at titingnan ang safety code nito bago i-install.</string>
+    <string name="verse_update_website_body">I-download ang APK mula sa asgardverse.com, buksan ito, at i-tap ang Install.</string>
+    <string name="verse_update_unknown_title">Maaaring humingi ng pahintulot ang Android</string>
+    <string name="verse_update_unknown_body">Kung ipakita ng Android ang “Install unknown apps”, payagan ito para sa Verse o sa iyong browser. Ito ang normal na safety prompt ng Android para sa mga app na ini-install sa labas ng Google Play. Hindi ito nangangahulugang hindi ligtas ang Verse — payagan lamang ito para sa opisyal na download mula sa asgardverse.com.</string>
+    <string name="verse_update_open_settings">Buksan ang pahintulot sa pag-install</string>
+    <string name="verse_update_open_website">Buksan ang asgardverse.com</string>
+    <string name="verse_update_safety_title">Sinusuri bago i-install</string>
+    <string name="verse_update_safety_body">Opisyal na lagda, beripikado sa app ang SHA-256 safety code, at ini-scan ng iyong telepono ang APK. Ang hindi tugmang file ay binubura, hindi kailanman ini-install.</string>
+    <string name="verse_update_scan_caption">Security scan ng telepono sa Verse APK — pumasa, walang nakitang panganib.</string>
+    <string name="verse_update_step_allow">Payagan, pagkatapos ay bumalik at i-tap muli ang Install.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Puno na ang storage</string>

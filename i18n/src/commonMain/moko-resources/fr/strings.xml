@@ -1565,6 +1565,18 @@
     <string name="verse_update_copy_code">Copier le code complet</string>
     <string name="verse_update_verify_failed_title">Mise à jour arrêtée pour votre sécurité</string>
     <string name="verse_update_verify_failed_message">La mise à jour téléchargée ne correspond pas au code de sécurité de Verse ; elle a donc été supprimée et ne sera pas installée. Veuillez télécharger à nouveau la mise à jour depuis la page officielle.</string>
+    <string name="verse_update_tab_in_app">Mise à jour dans l’application</string>
+    <string name="verse_update_tab_website">Depuis le site web</string>
+    <string name="verse_update_in_app_body">Recommandé. Verse télécharge la mise à jour ici et vérifie son code de sécurité avant l’installation.</string>
+    <string name="verse_update_website_body">Téléchargez l’APK depuis asgardverse.com, ouvrez-le et appuyez sur Installer.</string>
+    <string name="verse_update_unknown_title">Android peut demander une autorisation</string>
+    <string name="verse_update_unknown_body">Si Android affiche « Install unknown apps », autorisez-la pour Verse ou votre navigateur. Il s’agit de l’invite de sécurité normale d’Android pour les applications installées en dehors de Google Play. Cela ne signifie pas que Verse n’est pas sûr — autorisez-la uniquement pour le téléchargement officiel depuis asgardverse.com.</string>
+    <string name="verse_update_open_settings">Ouvrir l’autorisation d’installation</string>
+    <string name="verse_update_open_website">Ouvrir asgardverse.com</string>
+    <string name="verse_update_safety_title">Vérifié avant l’installation</string>
+    <string name="verse_update_safety_body">Signature officielle, code de sécurité SHA-256 vérifié dans l’application, et votre téléphone analyse l’APK. Un fichier non conforme est supprimé, jamais installé.</string>
+    <string name="verse_update_scan_caption">Analyse de sécurité du téléphone de l’APK Verse — réussie, aucun risque détecté.</string>
+    <string name="verse_update_step_allow">Autorisez, puis revenez et appuyez à nouveau sur Installer.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">Le stockage est plein</string>

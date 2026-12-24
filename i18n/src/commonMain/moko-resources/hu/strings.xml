@@ -1539,6 +1539,18 @@
     <string name="verse_update_copy_code">A teljes kód másolása</string>
     <string name="verse_update_verify_failed_title">A frissítés leállt az Ön biztonsága érdekében</string>
     <string name="verse_update_verify_failed_message">A letöltött frissítés nem egyezik a Verse biztonsági kódjával, ezért töröltük, és nem lesz telepítve. Kérjük, töltse le újra a frissítést a hivatalos oldalról.</string>
+    <string name="verse_update_tab_in_app">Frissítés az alkalmazásban</string>
+    <string name="verse_update_tab_website">Webhelyről</string>
+    <string name="verse_update_in_app_body">Ajánlott. A Verse itt tölti le a frissítést, és telepítés előtt ellenőrzi a biztonsági kódját.</string>
+    <string name="verse_update_website_body">Töltse le az APK-t az asgardverse.com oldalról, nyissa meg, és koppintson a Telepítés gombra.</string>
+    <string name="verse_update_unknown_title">Az Android engedélyt kérhet</string>
+    <string name="verse_update_unknown_body">Ha az Android az „Install unknown apps” üzenetet jeleníti meg, engedélyezze a Verse vagy a böngészője számára. Ez az Android szokásos biztonsági figyelmeztetése a Google Playen kívül telepített alkalmazásokhoz. Nem jelenti azt, hogy a Verse nem biztonságos — csak az asgardverse.com hivatalos letöltéséhez engedélyezze.</string>
+    <string name="verse_update_open_settings">Telepítési engedély megnyitása</string>
+    <string name="verse_update_open_website">Az asgardverse.com megnyitása</string>
+    <string name="verse_update_safety_title">Telepítés előtt ellenőrizve</string>
+    <string name="verse_update_safety_body">Hivatalos aláírás, az alkalmazásban ellenőrzött SHA-256 biztonsági kód, és a telefonja átvizsgálja az APK-t. A nem egyező fájl törlődik, soha nem települ.</string>
+    <string name="verse_update_scan_caption">A Verse APK telefonos biztonsági vizsgálata — sikeres, nem észlelt kockázatot.</string>
+    <string name="verse_update_step_allow">Engedélyezze, majd lépjen vissza, és koppintson újra a Telepítés gombra.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">A tárhely megtelt</string>

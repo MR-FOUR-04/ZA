@@ -1395,6 +1395,18 @@
     <string name="verse_update_copy_code">کپی کد کامل</string>
     <string name="verse_update_verify_failed_title">به‌روزرسانی برای ایمنی شما متوقف شد</string>
     <string name="verse_update_verify_failed_message">به‌روزرسانی دانلودشده با کد ایمنی Verse مطابقت ندارد، بنابراین حذف شد و نصب نخواهد شد. لطفاً به‌روزرسانی را دوباره از صفحهٔ رسمی دانلود کنید.</string>
+    <string name="verse_update_tab_in_app">به‌روزرسانی درون برنامه</string>
+    <string name="verse_update_tab_website">از وب‌سایت</string>
+    <string name="verse_update_in_app_body">توصیه می‌شود. Verse به‌روزرسانی را اینجا دانلود می‌کند و پیش از نصب، کد امنیتی آن را بررسی می‌کند.</string>
+    <string name="verse_update_website_body">APK را از asgardverse.com دانلود کنید، آن را باز کنید و روی «نصب» بزنید.</string>
+    <string name="verse_update_unknown_title">ممکن است Android اجازه بخواهد</string>
+    <string name="verse_update_unknown_body">اگر Android پیام «نصب برنامه‌های ناشناخته» را نشان داد، آن را برای Verse یا مرورگر خود مجاز کنید. این هشدار امنیتی معمول Android برای برنامه‌هایی است که خارج از Google Play نصب می‌شوند. به این معنا نیست که Verse ناامن است — فقط برای دانلود رسمی از asgardverse.com آن را مجاز کنید.</string>
+    <string name="verse_update_open_settings">باز کردن اجازه نصب</string>
+    <string name="verse_update_open_website">باز کردن asgardverse.com</string>
+    <string name="verse_update_safety_title">پیش از نصب بررسی می‌شود</string>
+    <string name="verse_update_safety_body">امضای رسمی، کد امنیتی SHA-256 در برنامه تأیید شده است و تلفن شما APK را اسکن می‌کند. فایل ناسازگار حذف می‌شود و هرگز نصب نمی‌شود.</string>
+    <string name="verse_update_scan_caption">اسکن امنیتی تلفن از APK مربوط به Verse — قبول شد، هیچ خطری یافت نشد.</string>
+    <string name="verse_update_step_allow">اجازه دهید، سپس برگردید و دوباره روی «نصب» بزنید.</string>
 
     <!-- Verse -->
     <string name="verse_storage_full_title">حافظه پر است</string>
