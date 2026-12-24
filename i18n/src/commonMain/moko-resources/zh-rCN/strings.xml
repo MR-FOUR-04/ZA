@@ -1684,4 +1684,10 @@
     <string name="verse_home_tab_top_rated">评分最高</string>
     <string name="verse_home_tab_picks">Asgard 精选</string>
     <string name="verse_home_picks_empty">暂无精选，敬请期待。</string>
+    <string name="verse_work_source_blocked">此来源正通过验证检查阻止应用。点按“在来源中验证”，自行完成检查，然后点按“重试”——或在其他来源中查找此作品。</string>
+    <string name="verse_work_verify_in_source">在来源中验证</string>
+    <string name="verse_work_items_load_failed_chapters">无法从此来源加载章节。检查连接并点按“重试”，或在其他来源中查找此作品。</string>
+    <string name="verse_work_items_load_failed_episodes">无法从此来源加载剧集。检查连接并点按“重试”，或在其他来源中查找此作品。</string>
+    <string name="verse_work_items_empty_chapters">此来源未返回此作品的章节。点按“重试”，或在其他来源中查找。</string>
+    <string name="verse_work_items_empty_episodes">此来源未返回此作品的剧集。点按“重试”，或在其他来源中查找。</string>
 </resources>

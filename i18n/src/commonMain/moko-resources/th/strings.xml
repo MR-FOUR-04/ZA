@@ -1667,4 +1667,10 @@
     <string name="verse_home_tab_top_rated">คะแนนสูงสุด</string>
     <string name="verse_home_tab_picks">ตัวเลือกของ Asgard</string>
     <string name="verse_home_picks_empty">ยังไม่มีตัวเลือก กลับมาดูเร็ว ๆ นี้</string>
+    <string name="verse_work_source_blocked">แหล่งนี้กำลังบล็อกแอปด้วยการตรวจสอบ แตะ ยืนยันในแหล่ง ทำการตรวจสอบด้วยตัวเอง แล้วแตะ ลองอีกครั้ง — หรือค้นหาเรื่องนี้ในแหล่งอื่น</string>
+    <string name="verse_work_verify_in_source">ยืนยันในแหล่ง</string>
+    <string name="verse_work_items_load_failed_chapters">โหลดตอนจากแหล่งนี้ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วแตะ ลองอีกครั้ง หรือค้นหาเรื่องนี้ในแหล่งอื่น</string>
+    <string name="verse_work_items_load_failed_episodes">โหลดตอนจากแหล่งนี้ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วแตะ ลองอีกครั้ง หรือค้นหาเรื่องนี้ในแหล่งอื่น</string>
+    <string name="verse_work_items_empty_chapters">แหล่งนี้ไม่ส่งตอนสำหรับเรื่องนี้ แตะ ลองอีกครั้ง หรือค้นหาในแหล่งอื่น</string>
+    <string name="verse_work_items_empty_episodes">แหล่งนี้ไม่ส่งตอนสำหรับเรื่องนี้ แตะ ลองอีกครั้ง หรือค้นหาในแหล่งอื่น</string>
 </resources>

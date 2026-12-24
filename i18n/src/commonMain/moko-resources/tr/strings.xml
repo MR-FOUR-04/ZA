@@ -1688,4 +1688,10 @@
     <string name="verse_home_tab_top_rated">En yüksek puanlı</string>
     <string name="verse_home_tab_picks">Asgard seçimleri</string>
     <string name="verse_home_picks_empty">Henüz seçim yok. Yakında tekrar bakın.</string>
+    <string name="verse_work_source_blocked">Bu kaynak, uygulamayı bir doğrulama denetimiyle engelliyor. Kaynakta doğrula'ya dokunun, denetimi kendiniz tamamlayın, sonra Yeniden dene'ye dokunun — veya bu başlığı başka bir kaynakta bulun.</string>
+    <string name="verse_work_verify_in_source">Kaynakta doğrula</string>
+    <string name="verse_work_items_load_failed_chapters">Bu kaynaktan bölümler yüklenemedi. Bağlantınızı kontrol edip Yeniden dene'ye dokunun veya bu başlığı başka bir kaynakta bulun.</string>
+    <string name="verse_work_items_load_failed_episodes">Bu kaynaktan bölümler yüklenemedi. Bağlantınızı kontrol edip Yeniden dene'ye dokunun veya bu başlığı başka bir kaynakta bulun.</string>
+    <string name="verse_work_items_empty_chapters">Bu kaynak bu başlık için bölüm döndürmedi. Yeniden dene'ye dokunun veya başka bir kaynakta bulun.</string>
+    <string name="verse_work_items_empty_episodes">Bu kaynak bu başlık için bölüm döndürmedi. Yeniden dene'ye dokunun veya başka bir kaynakta bulun.</string>
 </resources>

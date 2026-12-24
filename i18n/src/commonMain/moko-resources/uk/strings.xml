@@ -1653,4 +1653,10 @@
     <string name="verse_home_tab_top_rated">Найвищий рейтинг</string>
     <string name="verse_home_tab_picks">Вибір Asgard</string>
     <string name="verse_home_picks_empty">Поки немає вибору. Загляньте пізніше.</string>
+    <string name="verse_work_source_blocked">Це джерело блокує застосунок перевіркою. Натисніть «Підтвердити в джерелі», пройдіть перевірку самостійно, потім натисніть «Повторити» — або знайдіть цю назву в іншому джерелі.</string>
+    <string name="verse_work_verify_in_source">Підтвердити в джерелі</string>
+    <string name="verse_work_items_load_failed_chapters">Не вдалося завантажити розділи з цього джерела. Перевірте з'єднання та натисніть «Повторити», або знайдіть цю назву в іншому джерелі.</string>
+    <string name="verse_work_items_load_failed_episodes">Не вдалося завантажити серії з цього джерела. Перевірте з'єднання та натисніть «Повторити», або знайдіть цю назву в іншому джерелі.</string>
+    <string name="verse_work_items_empty_chapters">Це джерело не повернуло розділів для цієї назви. Натисніть «Повторити» або знайдіть її в іншому джерелі.</string>
+    <string name="verse_work_items_empty_episodes">Це джерело не повернуло серій для цієї назви. Натисніть «Повторити» або знайдіть її в іншому джерелі.</string>
 </resources>

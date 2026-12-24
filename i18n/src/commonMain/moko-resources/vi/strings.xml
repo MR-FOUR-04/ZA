@@ -1672,4 +1672,10 @@
     <string name="verse_home_tab_top_rated">Đánh giá cao nhất</string>
     <string name="verse_home_tab_picks">Lựa chọn của Asgard</string>
     <string name="verse_home_picks_empty">Chưa có lựa chọn nào. Quay lại sớm nhé.</string>
+    <string name="verse_work_source_blocked">Nguồn này đang chặn ứng dụng bằng kiểm tra xác minh. Nhấn Xác minh trong nguồn, tự hoàn thành kiểm tra, rồi nhấn Thử lại — hoặc tìm tựa này ở nguồn khác.</string>
+    <string name="verse_work_verify_in_source">Xác minh trong nguồn</string>
+    <string name="verse_work_items_load_failed_chapters">Không tải được chương từ nguồn này. Kiểm tra kết nối và nhấn Thử lại, hoặc tìm tựa này ở nguồn khác.</string>
+    <string name="verse_work_items_load_failed_episodes">Không tải được tập từ nguồn này. Kiểm tra kết nối và nhấn Thử lại, hoặc tìm tựa này ở nguồn khác.</string>
+    <string name="verse_work_items_empty_chapters">Nguồn này không trả về chương nào cho tựa này. Nhấn Thử lại, hoặc tìm ở nguồn khác.</string>
+    <string name="verse_work_items_empty_episodes">Nguồn này không trả về tập nào cho tựa này. Nhấn Thử lại, hoặc tìm ở nguồn khác.</string>
 </resources>
