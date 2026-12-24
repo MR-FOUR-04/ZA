@@ -2,7 +2,6 @@ package eu.kanade.tachiyomi.ui.firstrun
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.RectVectorConverter
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -52,7 +51,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -474,18 +472,25 @@ fun VerseTourOverlay(
             // first hole snaps (no glide from a stale position);
             // a null hole (target not rendered yet) keeps the
             // last rect parked while the scrim shows no hole.
-            val holeAnimatable = remember { Animatable(Rect.Zero, RectVectorConverter) }
+            val holeLeft = remember { Animatable(0f) }
+            val holeTop = remember { Animatable(0f) }
+            val holeRight = remember { Animatable(0f) }
+            val holeBottom = remember { Animatable(0f) }
             var holeSnapped by remember { mutableStateOf(false) }
             LaunchedEffect(hole) {
                 if (hole != null) {
                     if (!holeSnapped) {
-                        holeAnimatable.snapTo(hole)
+                        holeLeft.snapTo(hole.left)
+                        holeTop.snapTo(hole.top)
+                        holeRight.snapTo(hole.right)
+                        holeBottom.snapTo(hole.bottom)
                         holeSnapped = true
                     } else {
-                        holeAnimatable.animateTo(
-                            hole,
-                            spring(stiffness = Spring.StiffnessMediumLow),
-                        )
+                        val spec = spring<Float>(stiffness = Spring.StiffnessMediumLow)
+                        launch { holeLeft.animateTo(hole.left, spec) }
+                        launch { holeTop.animateTo(hole.top, spec) }
+                        launch { holeRight.animateTo(hole.right, spec) }
+                        launch { holeBottom.animateTo(hole.bottom, spec) }
                     }
                 }
             }
@@ -503,7 +508,7 @@ fun VerseTourOverlay(
                 if (hole != null) {
                     scrimPath.addRoundRect(
                         RoundRect(
-                            rect = holeAnimatable.value,
+                            rect = Rect(holeLeft.value, holeTop.value, holeRight.value, holeBottom.value),
                             cornerRadius = CornerRadius(VerseRadius.card.toPx()),
                         ),
                     )
@@ -512,8 +517,11 @@ fun VerseTourOverlay(
                 if (hole != null) {
                     drawRoundRect(
                         color = ringColor,
-                        topLeft = holeAnimatable.value.topLeft,
-                        size = holeAnimatable.value.size,
+                        topLeft = Offset(holeLeft.value, holeTop.value),
+                        size = androidx.compose.ui.geometry.Size(
+                            holeRight.value - holeLeft.value,
+                            holeBottom.value - holeTop.value,
+                        ),
                         cornerRadius = CornerRadius(VerseRadius.card.toPx()),
                         style = Stroke(width = 2.dp.toPx()),
                     )
