@@ -1030,6 +1030,8 @@
     <string name="verse_sources_all_installed">Visi avoti ir instalēti.</string>
     <string name="verse_store_install_failed">Neizdevās instalēt. Pieskarieties, lai mēģinātu vēlreiz.</string>
     <string name="verse_sources_title">Avoti</string>
+    <string name="verse_sources_uninstall_title">Atinstalēt %1$s?</string>
+    <string name="verse_sources_uninstall_message">Tas noņems tā paplašinājumu no jūsu ierīces, ieskaitot citus tā nodrošinātos avotus. Vēlāk to varēsiet instalēt atkārtoti no šī saraksta.</string>
     <string name="verse_sources_preparing">Sagatavo…</string>
     <string name="verse_sources_choose_extensions">Izvēlieties paplašinājumus</string>
     <string name="verse_sources_installed_count">Instalēti %1$d no %2$d</string>
@@ -1575,4 +1577,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Visvairāk skatītie</string>
+    <string name="verse_home_tab_most_popular">Populārākie</string>
+    <string name="verse_home_tab_top_rated">Augstāk novērtētie</string>
+    <string name="verse_home_tab_picks">Asgard Verse izvēles</string>
+    <string name="verse_home_picks_empty">Vēl nav izvēļu. Ieskatieties drīz.</string>
 </resources>

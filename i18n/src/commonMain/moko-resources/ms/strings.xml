@@ -1072,6 +1072,8 @@
     <string name="verse_sources_all_installed">Semua sumber telah dipasang.</string>
     <string name="verse_store_install_failed">Tidak dapat memasang. Ketik untuk cuba lagi.</string>
     <string name="verse_sources_title">Sumber</string>
+    <string name="verse_sources_uninstall_title">Nyahpasang %1$s?</string>
+    <string name="verse_sources_uninstall_message">Ini mengalih keluar sambungannya daripada peranti anda, termasuk sumber lain yang disediakannya. Anda boleh memasangnya semula kemudian daripada senarai ini.</string>
     <string name="verse_sources_preparing">Menyediakan…</string>
     <string name="verse_sources_choose_extensions">Pilih sambungan</string>
     <string name="verse_sources_installed_count">%1$d daripada %2$d dipasang</string>
@@ -1617,4 +1619,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Paling banyak ditonton</string>
+    <string name="verse_home_tab_most_popular">Paling popular</string>
+    <string name="verse_home_tab_top_rated">Penilaian tertinggi</string>
+    <string name="verse_home_tab_picks">Pilihan Asgard Verse</string>
+    <string name="verse_home_picks_empty">Belum ada pilihan. Semak semula nanti.</string>
 </resources>

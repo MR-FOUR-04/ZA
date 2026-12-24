@@ -489,6 +489,8 @@
     <string name="verse_sources_all_installed">ប្រភពទាំងអស់ត្រូវបានដំឡើងហើយ។</string>
     <string name="verse_store_install_failed">មិនអាចដំឡើងបានទេ។ ប៉ះដើម្បីសាកល្បងម្ដងទៀត។</string>
     <string name="verse_sources_title">ប្រភព</string>
+    <string name="verse_sources_uninstall_title">លុប %1$s មែនទេ?</string>
+    <string name="verse_sources_uninstall_message">វានឹងយកផ្នែកបន្ថែមរបស់វាចេញពីឧបករណ៍របស់អ្នក រួមទាំងប្រភពផ្សេងទៀតដែលវាផ្តល់។ អ្នកអាចដំឡើងវាម្តងទៀតនៅពេលក្រោយពីបញ្ជីនេះ។</string>
     <string name="verse_sources_preparing">កំពុងរៀបចំ…</string>
     <string name="verse_sources_choose_extensions">ជ្រើសរើសផ្នែកបន្ថែម</string>
     <string name="verse_sources_installed_count">បានដំឡើង %1$d ក្នុងចំណោម %2$d</string>
@@ -1035,4 +1037,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">មើលច្រើនបំផុត</string>
+    <string name="verse_home_tab_most_popular">ពេញនិយមបំផុត</string>
+    <string name="verse_home_tab_top_rated">វាយតម្លៃខ្ពស់បំផុត</string>
+    <string name="verse_home_tab_picks">ជម្រើស Asgard Verse</string>
+    <string name="verse_home_picks_empty">មិនទាន់មានជម្រើសទេ។ ត្រឡប់មកវិញឆាប់ៗ។</string>
 </resources>

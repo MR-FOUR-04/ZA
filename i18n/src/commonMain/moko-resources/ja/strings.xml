@@ -1118,6 +1118,8 @@
     <string name="verse_sources_all_installed">すべてのソースがインストール済みです。</string>
     <string name="verse_store_install_failed">インストールできませんでした。タップして再試行してください。</string>
     <string name="verse_sources_title">ソース</string>
+    <string name="verse_sources_uninstall_title">%1$sをアンインストールしますか？</string>
+    <string name="verse_sources_uninstall_message">その拡張機能がデバイスから削除されます（提供する他のソースも含みます）。後でこのリストから再インストールできます。</string>
     <string name="verse_sources_preparing">準備中…</string>
     <string name="verse_sources_choose_extensions">拡張機能を選択</string>
     <string name="verse_sources_installed_count">%2$d 件中 %1$d 件インストール済み</string>
@@ -1664,4 +1666,9 @@
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
     <string name="verse_work_similar">類似作品</string>
+    <string name="verse_home_tab_most_viewed">最も見られている</string>
+    <string name="verse_home_tab_most_popular">人気</string>
+    <string name="verse_home_tab_top_rated">高評価</string>
+    <string name="verse_home_tab_picks">Asgard Verseのおすすめ</string>
+    <string name="verse_home_picks_empty">まだおすすめがありません。また後で確認してください。</string>
 </resources>

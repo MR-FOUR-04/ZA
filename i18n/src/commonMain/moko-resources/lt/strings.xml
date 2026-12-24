@@ -967,6 +967,8 @@
     <string name="verse_sources_all_installed">Visi šaltiniai įdiegti.</string>
     <string name="verse_store_install_failed">Nepavyko įdiegti. Palieskite, kad bandytumėte dar kartą.</string>
     <string name="verse_sources_title">Šaltiniai</string>
+    <string name="verse_sources_uninstall_title">Pašalinti %1$s?</string>
+    <string name="verse_sources_uninstall_message">Tai pašalins jo plėtinį iš jūsų įrenginio, įskaitant kitus jo teikiamus šaltinius. Vėliau galėsite jį vėl įdiegti iš šio sąrašo.</string>
     <string name="verse_sources_preparing">Ruošiama…</string>
     <string name="verse_sources_choose_extensions">Pasirinkite plėtinius</string>
     <string name="verse_sources_installed_count">Įdiegta %1$d iš %2$d</string>
@@ -1516,4 +1518,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Labiausiai žiūrimi</string>
+    <string name="verse_home_tab_most_popular">Populiariausi</string>
+    <string name="verse_home_tab_top_rated">Geriausiai įvertinti</string>
+    <string name="verse_home_tab_picks">Asgard Verse pasirinkimai</string>
+    <string name="verse_home_picks_empty">Dar nėra pasirinkimų. Užsukite vėliau.</string>
 </resources>

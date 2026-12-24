@@ -1075,6 +1075,8 @@
     <string name="verse_sources_all_installed">Alle kilder er installert.</string>
     <string name="verse_store_install_failed">Kunne ikke installere. Trykk for å prøve igjen.</string>
     <string name="verse_sources_title">Kilder</string>
+    <string name="verse_sources_uninstall_title">Avinstaller %1$s?</string>
+    <string name="verse_sources_uninstall_message">Dette fjerner utvidelsen fra enheten din, inkludert andre kilder den leverer. Du kan installere den igjen senere fra denne listen.</string>
     <string name="verse_sources_preparing">Forbereder…</string>
     <string name="verse_sources_choose_extensions">Velg utvidelser</string>
     <string name="verse_sources_installed_count">%1$d av %2$d installert</string>
@@ -1620,4 +1622,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Mest sett</string>
+    <string name="verse_home_tab_most_popular">Mest populære</string>
+    <string name="verse_home_tab_top_rated">Høyest vurdert</string>
+    <string name="verse_home_tab_picks">Asgard Verse-utvalg</string>
+    <string name="verse_home_picks_empty">Ingen utvalg ennå. Kom snart tilbake.</string>
 </resources>

@@ -477,6 +477,8 @@
     <string name="verse_sources_all_installed">എല്ലാ ഉറവിടങ്ങളും ഇൻസ്റ്റാൾ ചെയ്തിരിക്കുന്നു.</string>
     <string name="verse_store_install_failed">ഇൻസ്റ്റാൾ ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
     <string name="verse_sources_title">ഉറവിടങ്ങൾ</string>
+    <string name="verse_sources_uninstall_title">%1$s അൺഇൻസ്റ്റാൾ ചെയ്യണോ?</string>
+    <string name="verse_sources_uninstall_message">ഇത് നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് അതിന്റെ എക്സ്റ്റൻഷൻ നീക്കം ചെയ്യും, അത് നൽകുന്ന മറ്റ് ഉറവിടങ്ങളും ഉൾപ്പെടെ. പിന്നീട് ഈ ലിസ്റ്റിൽ നിന്ന് വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യാം.</string>
     <string name="verse_sources_preparing">തയ്യാറാക്കുന്നു…</string>
     <string name="verse_sources_choose_extensions">വിപുലീകരണങ്ങൾ തിരഞ്ഞെടുക്കുക</string>
     <string name="verse_sources_installed_count">%2$d-ൽ %1$d ഇൻസ്റ്റാൾ ചെയ്തു</string>
@@ -1023,4 +1025,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">ഏറ്റവും കൂടുതൽ കണ്ടത്</string>
+    <string name="verse_home_tab_most_popular">ഏറ്റവും ജനപ്രിയം</string>
+    <string name="verse_home_tab_top_rated">മികച്ച റേറ്റിംഗ്</string>
+    <string name="verse_home_tab_picks">Asgard Verse തിരഞ്ഞെടുപ്പുകൾ</string>
+    <string name="verse_home_picks_empty">ഇതുവരെ തിരഞ്ഞെടുപ്പുകളില്ല. ഉടൻ വീണ്ടും നോക്കൂ.</string>
 </resources>

@@ -988,6 +988,8 @@
     <string name="verse_sources_all_installed">Барлық дереккөздер орнатылды.</string>
     <string name="verse_store_install_failed">Орнату мүмкін болмады. Қайта көру үшін басыңыз.</string>
     <string name="verse_sources_title">Дереккөздер</string>
+    <string name="verse_sources_uninstall_title">%1$s жою керек пе?</string>
+    <string name="verse_sources_uninstall_message">Бұл оның кеңейтімін құрылғыңыздан жояды, оның беретін басқа көздерін қоса. Кейінірек оны осы тізімнен қайта орнатуға болады.</string>
     <string name="verse_sources_preparing">Дайындалуда…</string>
     <string name="verse_sources_choose_extensions">Кеңейтімдерді таңдаңыз</string>
     <string name="verse_sources_installed_count">%2$d ішінен %1$d орнатылды</string>
@@ -1533,4 +1535,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">Ең көп қаралған</string>
+    <string name="verse_home_tab_most_popular">Ең танымал</string>
+    <string name="verse_home_tab_top_rated">Ең жоғары бағаланған</string>
+    <string name="verse_home_tab_picks">Asgard Verse таңдауы</string>
+    <string name="verse_home_picks_empty">Әзірге таңдау жоқ. Жақында қайта қараңыз.</string>
 </resources>

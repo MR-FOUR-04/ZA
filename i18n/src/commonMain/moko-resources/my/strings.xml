@@ -551,6 +551,8 @@
     <string name="verse_sources_all_installed">ရင်းမြစ်အားလုံး ထည့်သွင်းပြီးပါပြီ။</string>
     <string name="verse_store_install_failed">ထည့်သွင်း၍ မရပါ။ ပြန်ကြိုးစားရန် နှိပ်ပါ။</string>
     <string name="verse_sources_title">ရင်းမြစ်များ</string>
+    <string name="verse_sources_uninstall_title">%1$s ကို ဖြုတ်မည်လား?</string>
+    <string name="verse_sources_uninstall_message">၎င်းသည် သင့်စက်မှ extension ကို ဖယ်ရှားမည်ဖြစ်ပြီး ၎င်းပေးသော အခြားရင်းမြစ်များလည်း ပါဝင်သည်။ နောက်ပိုင်းတွင် ဤစာရင်းမှ ပြန်လည်ထည့်သွင်းနိုင်ပါသည်။</string>
     <string name="verse_sources_preparing">ပြင်ဆင်နေသည်…</string>
     <string name="verse_sources_choose_extensions">Extension များ ရွေးပါ</string>
     <string name="verse_sources_installed_count">%2$d ခုအနက် %1$d ခု ထည့်သွင်းပြီး</string>
@@ -1097,4 +1099,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">အကြည့်အများဆုံး</string>
+    <string name="verse_home_tab_most_popular">လူကြိုက်အများဆုံး</string>
+    <string name="verse_home_tab_top_rated">အဆင့်အမြင့်ဆုံး</string>
+    <string name="verse_home_tab_picks">Asgard Verse ရွေးချယ်မှုများ</string>
+    <string name="verse_home_picks_empty">ရွေးချယ်မှုများ မရှိသေးပါ။ မကြာမီ ပြန်ကြည့်ပါ။</string>
 </resources>

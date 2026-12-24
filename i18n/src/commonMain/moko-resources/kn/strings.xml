@@ -784,6 +784,8 @@
     <string name="verse_sources_all_installed">ಎಲ್ಲಾ ಮೂಲಗಳನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿದೆ.</string>
     <string name="verse_store_install_failed">ಸ್ಥಾಪಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="verse_sources_title">ಮೂಲಗಳು</string>
+    <string name="verse_sources_uninstall_title">%1$s ಅಸ್ಥಾಪಿಸಬೇಕೇ?</string>
+    <string name="verse_sources_uninstall_message">ಇದು ನಿಮ್ಮ ಸಾಧನದಿಂದ ಅದರ ವಿಸ್ತರಣೆಯನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ, ಅದು ಒದಗಿಸುವ ಇತರ ಮೂಲಗಳನ್ನು ಒಳಗೊಂಡಂತೆ. ನಂತರ ಈ ಪಟ್ಟಿಯಿಂದ ಅದನ್ನು ಮತ್ತೆ ಸ್ಥಾಪಿಸಬಹುದು.</string>
     <string name="verse_sources_preparing">ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…</string>
     <string name="verse_sources_choose_extensions">ವಿಸ್ತರಣೆಗಳನ್ನು ಆರಿಸಿ</string>
     <string name="verse_sources_installed_count">%2$d ರಲ್ಲಿ %1$d ಸ್ಥಾಪಿಸಲಾಗಿದೆ</string>
@@ -1334,4 +1336,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">ಹೆಚ್ಚು ವೀಕ್ಷಿಸಿದ</string>
+    <string name="verse_home_tab_most_popular">ಅತ್ಯಂತ ಜನಪ್ರಿಯ</string>
+    <string name="verse_home_tab_top_rated">ಅಗ್ರ ರೇಟಿಂಗ್</string>
+    <string name="verse_home_tab_picks">Asgard Verse ಆಯ್ಕೆಗಳು</string>
+    <string name="verse_home_picks_empty">ಇನ್ನೂ ಆಯ್ಕೆಗಳಿಲ್ಲ. ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ನೋಡಿ.</string>
 </resources>

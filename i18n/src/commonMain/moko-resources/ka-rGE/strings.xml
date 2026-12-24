@@ -704,6 +704,8 @@
     <string name="verse_sources_all_installed">ყველა წყარო დაინსტალირებულია.</string>
     <string name="verse_store_install_failed">ინსტალაცია ვერ მოხერხდა. შეეხეთ ხელახლა ცდისთვის.</string>
     <string name="verse_sources_title">წყაროები</string>
+    <string name="verse_sources_uninstall_title">%1$s-ის წაშლა?</string>
+    <string name="verse_sources_uninstall_message">ეს წაშლის მის გაფართოებას თქვენი მოწყობილობიდან, მათ შორის სხვა წყაროებსაც, რომლებსაც ის უზრუნველყოფს. მოგვიანებით შეგიძლიათ ხელახლა დააინსტალიროთ ამ სიიდან.</string>
     <string name="verse_sources_preparing">მზადება…</string>
     <string name="verse_sources_choose_extensions">აირჩიეთ გაფართოებები</string>
     <string name="verse_sources_installed_count">დაინსტალირებულია %1$d/%2$d</string>
@@ -1254,4 +1256,9 @@
     <string name="verse_reader_mode_tip_dismiss">Got it</string>
     <string name="verse_search_more_sources_title">More sources you can install</string>
     <string name="verse_search_more_sources_subtitle">Didn't find it in your sources? Install popular sources with one tap.</string>
+    <string name="verse_home_tab_most_viewed">ყველაზე ნანახი</string>
+    <string name="verse_home_tab_most_popular">ყველაზე პოპულარული</string>
+    <string name="verse_home_tab_top_rated">უმაღლესი რეიტინგი</string>
+    <string name="verse_home_tab_picks">Asgard Verse-ის არჩევანი</string>
+    <string name="verse_home_picks_empty">ჯერ არჩევანი არ არის. მალე შეამოწმეთ.</string>
 </resources>
