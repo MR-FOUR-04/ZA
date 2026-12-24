@@ -37,7 +37,7 @@ object ChapterRecognition {
      * chapter 2021.
      */
     private val explicitChapter = Regex(
-        """(?:chapter|chap|ch|episode|ep|الفصل|فصل|الحلقة|حلقة)\s*[.\-_:/#]*\s*$NUMBER_PATTERN""",
+        """(?:(?<![a-z])(?:chapter|chap|ch|episode|ep)|الفصل|فصل|الحلقة|حلقة)\s*[.\-_:/#]*\s*$NUMBER_PATTERN""",
     )
 
     /**
@@ -90,11 +90,29 @@ object ChapterRecognition {
             // Remove unwanted white spaces.
             .replace(unwantedWhiteSpace, "")
 
-        // An explicit marker ("Chapter 137", "الفصل ١٣٧") beats
-        // every other number in the name.
+        // An explicit marker ("Chapter 137", "الفصل ١٣٧") wins
+        // unless a real chapter number already precedes it:
+        // "Tokyo ESP 027: Part 002: Chapter 001" is chapter 27,
+        // the trailing marker is subtitle text. Volume/season
+        // tags and a bare year before the marker do not count
+        // as a preceding chapter number.
         explicitChapter.find(cleanChapterName)?.let { match ->
-            val explicit = getChapterNumberFromMatch(match)
-            if (explicit > 0.0 || chapterNumber == null) return explicit
+            val prefix = unwanted.replace(
+                cleanChapterName.substring(0, match.range.first),
+                "",
+            )
+            val prefixNumbers = number.findAll(prefix).map {
+                it.groups[1]?.value?.toIntOrNull()
+            }.toList()
+            val onlyYearsBefore = prefixNumbers.all { it != null && it in 1900..2099 }
+            if (onlyYearsBefore) {
+                val explicit = getChapterNumberFromMatch(match)
+                if (explicit > 0.0) return explicit
+                parseChapterNumberFromUrl(chapterUrl)
+                    ?.takeIf { it > 0.0 }
+                    ?.let { return it }
+                if (chapterNumber == null) return explicit
+            }
         }
 
         val numberMatch = number.findAll(cleanChapterName)
@@ -113,7 +131,15 @@ object ChapterRecognition {
                     basic.find(name)?.let { return getChapterNumberFromMatch(it) }
 
                     // need to find again first number might already removed
-                    number.find(name)?.let { return getChapterNumberFromMatch(it) }
+                    number.find(name)?.let { first ->
+                        val parsed = getChapterNumberFromMatch(first)
+                        if (parsed == 0.0) {
+                            parseChapterNumberFromUrl(chapterUrl)
+                                ?.takeIf { it > 0.0 }
+                                ?.let { return it }
+                        }
+                        return parsed
+                    }
                 }
             }
         }
