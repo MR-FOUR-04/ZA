@@ -1661,4 +1661,10 @@
     <string name="verse_home_tab_top_rated">Melhor avaliados</string>
     <string name="verse_home_tab_picks">Escolhas do Asgard</string>
     <string name="verse_home_picks_empty">Ainda sem escolhas. Volte em breve.</string>
+    <string name="verse_work_source_blocked">Esta fonte está bloqueando o aplicativo com uma verificação. Toque em Verificar na fonte, conclua a verificação você mesmo e depois toque em Tentar novamente — ou encontre este título em outra fonte.</string>
+    <string name="verse_work_verify_in_source">Verificar na fonte</string>
+    <string name="verse_work_items_load_failed_chapters">Não foi possível carregar os capítulos desta fonte. Verifique sua conexão e toque em Tentar novamente, ou encontre este título em outra fonte.</string>
+    <string name="verse_work_items_load_failed_episodes">Não foi possível carregar os episódios desta fonte. Verifique sua conexão e toque em Tentar novamente, ou encontre este título em outra fonte.</string>
+    <string name="verse_work_items_empty_chapters">Esta fonte não retornou capítulos para este título. Toque em Tentar novamente ou encontre-o em outra fonte.</string>
+    <string name="verse_work_items_empty_episodes">Esta fonte não retornou episódios para este título. Toque em Tentar novamente ou encontre-o em outra fonte.</string>
 </resources>

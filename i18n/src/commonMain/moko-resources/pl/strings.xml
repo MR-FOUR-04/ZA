@@ -1675,4 +1675,10 @@
     <string name="verse_home_tab_top_rated">Najwyżej oceniane</string>
     <string name="verse_home_tab_picks">Wybór Asgard</string>
     <string name="verse_home_picks_empty">Brak wyboru. Sprawdź wkrótce.</string>
+    <string name="verse_work_source_blocked">To źródło blokuje aplikację weryfikacją. Dotknij Zweryfikuj w źródle, ukończ weryfikację samodzielnie, a potem dotknij Spróbuj ponownie — albo znajdź ten tytuł w innym źródle.</string>
+    <string name="verse_work_verify_in_source">Zweryfikuj w źródle</string>
+    <string name="verse_work_items_load_failed_chapters">Nie udało się wczytać rozdziałów z tego źródła. Sprawdź połączenie i dotknij Spróbuj ponownie, albo znajdź ten tytuł w innym źródle.</string>
+    <string name="verse_work_items_load_failed_episodes">Nie udało się wczytać odcinków z tego źródła. Sprawdź połączenie i dotknij Spróbuj ponownie, albo znajdź ten tytuł w innym źródle.</string>
+    <string name="verse_work_items_empty_chapters">To źródło nie zwróciło rozdziałów dla tego tytułu. Dotknij Spróbuj ponownie albo znajdź go w innym źródle.</string>
+    <string name="verse_work_items_empty_episodes">To źródło nie zwróciło odcinków dla tego tytułu. Dotknij Spróbuj ponownie albo znajdź go w innym źródle.</string>
 </resources>

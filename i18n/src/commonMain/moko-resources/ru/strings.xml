@@ -1688,4 +1688,10 @@
     <string name="verse_home_tab_top_rated">С высоким рейтингом</string>
     <string name="verse_home_tab_picks">Выбор Asgard</string>
     <string name="verse_home_picks_empty">Пока нет выбора. Загляните позже.</string>
+    <string name="verse_work_source_blocked">Этот источник блокирует приложение проверкой. Нажмите «Подтвердить в источнике», пройдите проверку сами, затем нажмите «Повторить» — или найдите это название в другом источнике.</string>
+    <string name="verse_work_verify_in_source">Подтвердить в источнике</string>
+    <string name="verse_work_items_load_failed_chapters">Не удалось загрузить главы из этого источника. Проверьте соединение и нажмите «Повторить», или найдите это название в другом источнике.</string>
+    <string name="verse_work_items_load_failed_episodes">Не удалось загрузить серии из этого источника. Проверьте соединение и нажмите «Повторить», или найдите это название в другом источнике.</string>
+    <string name="verse_work_items_empty_chapters">Этот источник не вернул глав для этого названия. Нажмите «Повторить» или найдите его в другом источнике.</string>
+    <string name="verse_work_items_empty_episodes">Этот источник не вернул серий для этого названия. Нажмите «Повторить» или найдите его в другом источнике.</string>
 </resources>

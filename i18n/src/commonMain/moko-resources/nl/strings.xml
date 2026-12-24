@@ -1650,4 +1650,10 @@
     <string name="verse_home_tab_top_rated">Hoogst beoordeeld</string>
     <string name="verse_home_tab_picks">Asgard-selectie</string>
     <string name="verse_home_picks_empty">Nog geen selectie. Kom snel terug.</string>
+    <string name="verse_work_source_blocked">Deze bron blokkeert de app met een verificatiecontrole. Tik op Verifiëren in bron, voltooi de controle zelf en tik daarna op Opnieuw proberen — of zoek deze titel in een andere bron.</string>
+    <string name="verse_work_verify_in_source">Verifiëren in bron</string>
+    <string name="verse_work_items_load_failed_chapters">Hoofdstukken konden niet worden geladen uit deze bron. Controleer je verbinding en tik op Opnieuw proberen, of zoek deze titel in een andere bron.</string>
+    <string name="verse_work_items_load_failed_episodes">Afleveringen konden niet worden geladen uit deze bron. Controleer je verbinding en tik op Opnieuw proberen, of zoek deze titel in een andere bron.</string>
+    <string name="verse_work_items_empty_chapters">Deze bron gaf geen hoofdstukken terug voor deze titel. Tik op Opnieuw proberen, of zoek in een andere bron.</string>
+    <string name="verse_work_items_empty_episodes">Deze bron gaf geen afleveringen terug voor deze titel. Tik op Opnieuw proberen, of zoek in een andere bron.</string>
 </resources>
