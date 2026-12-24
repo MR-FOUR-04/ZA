@@ -14,7 +14,6 @@ import eu.kanade.presentation.more.settings.screen.browse.components.anime.Anime
 import eu.kanade.presentation.more.settings.screen.browse.components.anime.AnimeExtensionStoresScreen
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.util.system.copyToClipboard
-import eu.kanade.tachiyomi.util.system.openInBrowser
 import tachiyomi.presentation.core.screens.LoadingScreen
 
 class AnimeExtensionStoresScreen(
@@ -44,8 +43,6 @@ class AnimeExtensionStoresScreen(
             state = successState,
             onClickCreate = { screenModel.showDialog(AnimeExtensionStoreDialog.Create()) },
             onCopy = { context.copyToClipboard(it.indexUrl, it.indexUrl) },
-            onOpenWebsite = { it.contact.website.let(context::openInBrowser) },
-            onOpenDiscord = { it.contact.discord?.let(context::openInBrowser) },
             onClickDelete = { screenModel.showDialog(AnimeExtensionStoreDialog.Delete(it)) },
             onClickRefresh = { screenModel.refreshRepos() },
             navigateUp = navigator::pop,

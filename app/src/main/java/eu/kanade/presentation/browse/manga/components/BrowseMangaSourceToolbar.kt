@@ -25,11 +25,8 @@ import tachiyomi.i18n.action_display_comfortable_grid
 import tachiyomi.i18n.action_display_grid
 import tachiyomi.i18n.action_display_list
 import tachiyomi.i18n.action_display_mode
-import tachiyomi.i18n.action_open_in_web_view
 import tachiyomi.i18n.action_settings
-import tachiyomi.i18n.label_help
 import tachiyomi.presentation.core.i18n.stringResource
-import tachiyomi.source.local.entries.manga.LocalMangaSource
 
 @Composable
 fun BrowseMangaSourceToolbar(
@@ -39,15 +36,12 @@ fun BrowseMangaSourceToolbar(
     displayMode: LibraryDisplayMode,
     onDisplayModeChange: (LibraryDisplayMode) -> Unit,
     navigateUp: () -> Unit,
-    onWebViewClick: () -> Unit,
-    onHelpClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onSearch: (String) -> Unit,
     scrollBehavior: TopAppBarScrollBehavior? = null,
 ) {
     // Avoid capturing unstable source in actions lambda
     val title = source?.name
-    val isLocalSource = source is LocalMangaSource
     val isConfigurableSource = source is ConfigurableSource
 
     var selectingDisplayMode by remember { mutableStateOf(false) }
@@ -74,21 +68,6 @@ fun BrowseMangaSourceToolbar(
                                 onClick = { selectingDisplayMode = true },
                             ),
                         )
-                        if (isLocalSource) {
-                            add(
-                                AppBar.OverflowAction(
-                                    title = stringResource(MR.strings.label_help),
-                                    onClick = onHelpClick,
-                                ),
-                            )
-                        } else {
-                            add(
-                                AppBar.OverflowAction(
-                                    title = stringResource(MR.strings.action_open_in_web_view),
-                                    onClick = onWebViewClick,
-                                ),
-                            )
-                        }
                         if (isConfigurableSource) {
                             add(
                                 AppBar.OverflowAction(

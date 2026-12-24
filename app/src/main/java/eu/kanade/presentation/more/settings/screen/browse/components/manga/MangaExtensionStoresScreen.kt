@@ -30,8 +30,6 @@ fun MangaExtensionStoresScreen(
     state: MangaExtensionStoreScreenState.Success,
     onClickCreate: () -> Unit,
     onCopy: (MangaExtensionStore) -> Unit,
-    onOpenWebsite: (MangaExtensionStore) -> Unit,
-    onOpenDiscord: (MangaExtensionStore) -> Unit,
     onClickDelete: (MangaExtensionStore) -> Unit,
     onClickRefresh: () -> Unit,
     navigateUp: () -> Unit,
@@ -75,8 +73,6 @@ fun MangaExtensionStoresScreen(
                 topSmallPaddingValues +
                 PaddingValues(horizontal = MaterialTheme.padding.medium),
             onCopy = onCopy,
-            onOpenWebsite = onOpenWebsite,
-            onOpenDiscord = onOpenDiscord,
             onClickDelete = onClickDelete,
         )
     }

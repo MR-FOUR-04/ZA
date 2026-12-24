@@ -34,7 +34,6 @@ import eu.kanade.tachiyomi.ui.browse.anime.extension.AnimeExtensionsScreenModel
 import eu.kanade.tachiyomi.ui.browse.anime.extension.details.AnimeExtensionDetailsScreen
 import eu.kanade.tachiyomi.ui.browse.manga.extension.MangaExtensionsScreenModel
 import eu.kanade.tachiyomi.ui.browse.manga.extension.details.MangaExtensionDetailsScreen
-import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_search
 import tachiyomi.i18n.aniyomi.AYMR
@@ -134,17 +133,6 @@ class MangaExtensionsScreen : Screen() {
                     },
                     onClickItemCancel = screenModel::cancelInstallUpdateExtension,
                     onClickUpdateAll = screenModel::updateAllExtensions,
-                    onOpenWebView = { extension ->
-                        extension.sources.getOrNull(0)?.let {
-                            navigator.push(
-                                WebViewScreen(
-                                    url = it.baseUrl,
-                                    initialTitle = it.name,
-                                    sourceId = it.id,
-                                ),
-                            )
-                        }
-                    },
                     onInstallExtension = screenModel::installExtension,
                     onOpenExtension = { navigator.push(MangaExtensionDetailsScreen(it.pkgName)) },
                     onTrustExtension = { screenModel.trustExtension(it) },
@@ -241,17 +229,6 @@ class AnimeExtensionsScreen : Screen() {
                     },
                     onClickItemCancel = screenModel::cancelInstallUpdateExtension,
                     onClickUpdateAll = screenModel::updateAllExtensions,
-                    onOpenWebView = { extension ->
-                        extension.sources.getOrNull(0)?.let {
-                            navigator.push(
-                                WebViewScreen(
-                                    url = it.baseUrl,
-                                    initialTitle = it.name,
-                                    sourceId = it.id,
-                                ),
-                            )
-                        }
-                    },
                     onInstallExtension = screenModel::installExtension,
                     onOpenExtension = { navigator.push(AnimeExtensionDetailsScreen(it.pkgName)) },
                     onTrustExtension = { screenModel.trustExtension(it) },

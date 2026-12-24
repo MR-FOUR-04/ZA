@@ -44,6 +44,9 @@ import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -111,8 +114,6 @@ import eu.kanade.presentation.util.rememberResourceBitmapPainter
 import eu.kanade.presentation.work.workTypeLabel
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.browse.BrowseTab
-import eu.kanade.tachiyomi.ui.browse.anime.source.browse.BrowseAnimeSourceScreen
-import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
 import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
 import eu.kanade.tachiyomi.ui.browse.verse.VerseWorkClassifier
@@ -136,9 +137,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.entries.anime.model.asAnimeCover
+import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.entries.manga.model.asMangaCover
 import tachiyomi.domain.library.unified.UnifiedLibraryLogic
+import tachiyomi.domain.work.model.TitleNormalizer
 import tachiyomi.domain.work.model.TrendingWork
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
@@ -150,10 +154,10 @@ import tachiyomi.i18n.home_empty_title
 import tachiyomi.i18n.home_hero_continue
 import tachiyomi.i18n.home_hero_details
 import tachiyomi.i18n.home_new_chapters_title
-import tachiyomi.i18n.home_popular_on_source
 import tachiyomi.i18n.home_trending_title
 import tachiyomi.i18n.label_home
 import tachiyomi.i18n.label_library
+import tachiyomi.i18n.popular
 import tachiyomi.i18n.verse_discover_change_content_setting
 import tachiyomi.i18n.verse_home_empty_message
 import tachiyomi.i18n.verse_home_error_message
@@ -165,6 +169,7 @@ import tachiyomi.i18n.verse_home_progress_episodes
 import tachiyomi.i18n.verse_home_search_hint
 import tachiyomi.i18n.verse_library_tier_hidden_count
 import tachiyomi.i18n.verse_library_tier_hidden_one
+import tachiyomi.i18n.work_type_anime
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
@@ -180,8 +185,10 @@ import uy.kohesive.injekt.injectLazy
  * Layout: hero carousel (auto-rotating featured) -> Continue (when
  * the user has progress) -> Trending now -> New chapters & episodes
  * -> Because you read (when seeded) -> Top 10 trending (numbered
- * climax last). Popular source rows appear only as a fallback when
- * trending is unavailable.
+ * climax last). When AniList trending is unavailable, one unified
+ * catalog (English first, Arabic beside it) mixes works from all
+ * fetched sources into shared sections; source names never show
+ * on Home.
  */
 data object HomeTab : Tab {
 
@@ -218,6 +225,30 @@ data object HomeTab : Tab {
         // biometric gate on raises included) instead of
         // naming a count the user cannot act on.
         var showTierDialog by rememberSaveable { mutableStateOf(false) }
+        // Unified catalog language: English first/default,
+        // Arabic beside it. App UI language is untouched.
+        var catalogLanguage by rememberSaveable { mutableStateOf("en") }
+        val catalogRowsByLanguage = state.popularRows.groupBy {
+            it.sourceLang.trim().lowercase().substringBefore('-').substringBefore('_')
+        }
+        // Never show an empty catalog while the other language
+        // has works: fall back to whichever language loaded.
+        val effectiveCatalogLanguage = when {
+            catalogRowsByLanguage[catalogLanguage].orEmpty().isNotEmpty() -> catalogLanguage
+            catalogRowsByLanguage["en"].orEmpty().isNotEmpty() -> "en"
+            else -> "ar"
+        }
+        val catalogRows = catalogRowsByLanguage[effectiveCatalogLanguage].orEmpty()
+        val catalogMangaItems = remember(catalogRows) {
+            catalogItems(catalogRows, isAnime = false)
+        }
+        val catalogAnimeItems = remember(catalogRows) {
+            catalogItems(catalogRows, isAnime = true)
+        }
+        val catalogTrendingItems = remember(catalogMangaItems, catalogAnimeItems) {
+            interleaveCatalogItems(catalogMangaItems, catalogAnimeItems)
+                .take(CATALOG_TRENDING_SIZE)
+        }
 
         val openEntry: (UnifiedLibraryLogic.Entry) -> Unit = { entry ->
             entry.anime?.let { navigator.push(AnimeScreen(it.anime.id)) }
@@ -545,7 +576,7 @@ data object HomeTab : Tab {
                                         HomeHeroCarousel(
                                             featured = state.featured,
                                             continueEntry = state.continueEntries.firstOrNull(),
-                                            popularRows = state.popularRows,
+                                            popularRows = catalogRows,
                                             onOpenWork = openWork,
                                             onContinue = continueEntry,
                                             onOpenEntry = openEntry,
@@ -553,6 +584,15 @@ data object HomeTab : Tab {
                                             onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
                                         )
                                     }
+                                }
+                            }
+
+                            if (state.trending.isEmpty() && state.popularRows.isNotEmpty()) {
+                                item(key = "catalog-language") {
+                                    CatalogLanguageControl(
+                                        selectedLanguage = effectiveCatalogLanguage,
+                                        onSelect = { catalogLanguage = it },
+                                    )
                                 }
                             }
 
@@ -674,53 +714,51 @@ data object HomeTab : Tab {
                                 }
                             }
 
-                            // Fallback only: when trending is unavailable,
-                            // per-source popular rows keep Home useful.
-                            if (state.trending.isEmpty()) {
-                                state.popularRows.forEach { row ->
-                                    // Side in the key: manga and anime
-                                    // source ids share the hash scheme
-                                    // and can collide across sides.
-                                    item(key = "popular-${row.isAnime}-${row.sourceId}") {
-                                        val dominantType = if (row.isAnime) {
-                                            WorkType.ANIME
-                                        } else {
-                                            VerseWorkClassifier.dominantContentType(
-                                                row.mangaEntries.map {
-                                                    VerseWorkClassifier.classifyManga(
-                                                        it.genre,
-                                                        row.sourceLang,
-                                                    )
-                                                },
-                                            )
-                                        }
+                            // Unified catalog: works from every fetched
+                            // source of the effective language mixed
+                            // into shared sections, deduplicated, with
+                            // no source names on Home. Section actions
+                            // go to Discover, never to a source page.
+                            if (state.trending.isEmpty() && catalogRows.isNotEmpty()) {
+                                if (catalogTrendingItems.isNotEmpty()) {
+                                    item(key = "catalog-trending-$effectiveCatalogLanguage") {
                                         SectionHeader(
                                             title = stringResource(
-                                                MR.strings.home_popular_on_source,
-                                                row.sourceName,
+                                                MR.strings.home_trending_title,
                                             ),
-                                            subtitle = dominantType?.let { type ->
-                                                listOf(
-                                                    workTypeLabel(type),
-                                                    row.sourceLang.uppercase()
-                                                        .takeIf { it.isNotBlank() },
-                                                ).filterNotNull().joinToString(" · ")
-                                            },
-                                            onAction = {
-                                                if (row.isAnime) {
-                                                    navigator.push(
-                                                        BrowseAnimeSourceScreen(row.sourceId, ""),
-                                                    )
-                                                } else {
-                                                    navigator.push(
-                                                        BrowseMangaSourceScreen(row.sourceId, ""),
-                                                    )
-                                                }
-                                            },
+                                            onAction = { tabNavigator.current = BrowseTab },
                                             actionGold = false,
                                         )
-                                        PopularRow(
-                                            row = row,
+                                        CatalogRow(
+                                            items = catalogTrendingItems,
+                                            onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
+                                            onOpenManga = { id -> navigator.push(MangaScreen(id)) },
+                                        )
+                                    }
+                                }
+                                if (catalogMangaItems.isNotEmpty()) {
+                                    item(key = "catalog-reading-$effectiveCatalogLanguage") {
+                                        SectionHeader(
+                                            title = stringResource(MR.strings.popular),
+                                            onAction = { tabNavigator.current = BrowseTab },
+                                            actionGold = false,
+                                        )
+                                        CatalogRow(
+                                            items = catalogMangaItems.take(CATALOG_SECTION_SIZE),
+                                            onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
+                                            onOpenManga = { id -> navigator.push(MangaScreen(id)) },
+                                        )
+                                    }
+                                }
+                                if (catalogAnimeItems.isNotEmpty()) {
+                                    item(key = "catalog-anime-$effectiveCatalogLanguage") {
+                                        SectionHeader(
+                                            title = stringResource(MR.strings.work_type_anime),
+                                            onAction = { tabNavigator.current = BrowseTab },
+                                            actionGold = false,
+                                        )
+                                        CatalogRow(
+                                            items = catalogAnimeItems.take(CATALOG_SECTION_SIZE),
                                             onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
                                             onOpenManga = { id -> navigator.push(MangaScreen(id)) },
                                         )
@@ -736,6 +774,12 @@ data object HomeTab : Tab {
 
     /** Trending-now row cap: the top works only, never a 40-cover row. */
     private const val TRENDING_ROW_SIZE = 12
+
+    /** Unified catalog mixed-section cap. */
+    private const val CATALOG_TRENDING_SIZE = 15
+
+    /** Unified catalog per-side section cap. */
+    private const val CATALOG_SECTION_SIZE = 20
 }
 
 @Composable
@@ -1371,10 +1415,11 @@ private fun ContinueHero(
 }
 
 /**
- * Hero built from the first popular source work when neither
+ * Hero built from the first unified-catalog work when neither
  * AniList featured nor a continue entry exists. Same scaffold,
  * same localized strings; the type chip only shows a
- * content-derived type, never a language guess.
+ * content-derived type, never a language guess, and the meta
+ * line never names the source.
  */
 @Composable
 private fun PopularHero(
@@ -1398,7 +1443,9 @@ private fun PopularHero(
                 coverData = anime.asAnimeCover(),
                 title = anime.title,
                 type = WorkType.ANIME,
-                metaText = stringResource(MR.strings.home_popular_on_source, row.sourceName),
+                // Genre/type only: source names never show on Home.
+                metaText = localizedGenreLabel(VerseGenres.subtitleGenre(anime.genre))
+                    ?: workTypeLabel(WorkType.ANIME),
                 showStar = false,
                 progress = 0f,
                 primaryLabel = stringResource(MR.strings.verse_home_hero_view),
@@ -1412,7 +1459,11 @@ private fun PopularHero(
                 coverData = manga.asMangaCover(),
                 title = manga.title,
                 type = classified.type.takeIf { classified.contentDerived },
-                metaText = stringResource(MR.strings.home_popular_on_source, row.sourceName),
+                // Genre/type only: source names never show on Home.
+                metaText = localizedGenreLabel(VerseGenres.subtitleGenre(manga.genre))
+                    ?: classified.type.takeIf { classified.contentDerived }
+                        ?.let { workTypeLabel(it) }
+                    ?: stringResource(MR.strings.popular),
                 showStar = false,
                 progress = 0f,
                 primaryLabel = stringResource(MR.strings.verse_home_hero_view),
@@ -2111,23 +2162,120 @@ private fun localizedGenreLabel(rawGenre: String?): String? {
     return if (labelRes != null) stringResource(labelRes) else rawGenre
 }
 
+/** One work in the unified Home catalog, from any fetched source. */
+private data class CatalogItem(
+    val manga: Manga?,
+    val anime: Anime?,
+    val sourceLang: String,
+) {
+    val isAnime: Boolean get() = anime != null
+    val title: String get() = anime?.title ?: manga?.title.orEmpty()
+    val favorite: Boolean get() = anime?.favorite ?: manga?.favorite ?: false
+    val entryId: Long get() = anime?.id ?: manga?.id ?: 0L
+}
+
+/**
+ * Mixes one side's works across sources (round-robin by rank, so
+ * no single source floods the section) and deduplicates by
+ * normalized title: the same work from several sources shows
+ * once, represented by the library (favorite) variant when one
+ * exists, otherwise the first occurrence.
+ */
+private fun catalogItems(
+    rows: List<HomeScreenModel.PopularRow>,
+    isAnime: Boolean,
+): List<CatalogItem> {
+    val sideRows = rows.filter { it.isAnime == isAnime }
+    val maxRank = sideRows.maxOfOrNull {
+        if (isAnime) it.animeEntries.size else it.mangaEntries.size
+    } ?: 0
+    val byKey = LinkedHashMap<String, CatalogItem>()
+    for (rank in 0 until maxRank) {
+        for (row in sideRows) {
+            val item = if (isAnime) {
+                row.animeEntries.getOrNull(rank)?.let {
+                    CatalogItem(manga = null, anime = it, sourceLang = row.sourceLang)
+                }
+            } else {
+                row.mangaEntries.getOrNull(rank)?.let {
+                    CatalogItem(manga = it, anime = null, sourceLang = row.sourceLang)
+                }
+            } ?: continue
+            val normalized = TitleNormalizer.normalize(item.title)
+            val key = if (normalized.isBlank()) {
+                "${if (isAnime) "a" else "m"}-id-${item.entryId}"
+            } else {
+                "${if (isAnime) "a" else "m"}-$normalized"
+            }
+            val existing = byKey[key]
+            if (existing == null || (!existing.favorite && item.favorite)) {
+                byKey[key] = item
+            }
+        }
+    }
+    return byKey.values.toList()
+}
+
+/** Alternates reading and anime works for the mixed section. */
+private fun interleaveCatalogItems(
+    mangaItems: List<CatalogItem>,
+    animeItems: List<CatalogItem>,
+): List<CatalogItem> {
+    val mixed = ArrayList<CatalogItem>(mangaItems.size + animeItems.size)
+    val maxSize = maxOf(mangaItems.size, animeItems.size)
+    for (index in 0 until maxSize) {
+        mangaItems.getOrNull(index)?.let { mixed += it }
+        animeItems.getOrNull(index)?.let { mixed += it }
+    }
+    return mixed
+}
+
+/**
+ * English first/default, Arabic beside it. Labels are the
+ * languages' own names, so no localized strings are needed.
+ */
 @Composable
-private fun PopularRow(
-    row: HomeScreenModel.PopularRow,
+private fun CatalogLanguageControl(
+    selectedLanguage: String,
+    onSelect: (String) -> Unit,
+) {
+    val languages = listOf("en" to "English", "ar" to "العربية")
+    SingleChoiceSegmentedButtonRow(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = VerseSpacing.screen)
+            .padding(top = VerseSpacing.md),
+    ) {
+        languages.forEachIndexed { index, (code, label) ->
+            SegmentedButton(
+                selected = selectedLanguage == code,
+                onClick = { onSelect(code) },
+                shape = SegmentedButtonDefaults.itemShape(index, languages.size),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(label)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CatalogRow(
+    items: List<CatalogItem>,
     onOpenAnime: (Long) -> Unit,
     onOpenManga: (Long) -> Unit,
 ) {
-    // Duplicate local ids from a repeating source would crash
-    // the lazy keys; dedupe at the row regardless of upstream
-    // (loadPopularRows already dedupes at derivation).
-    val distinctAnime = row.animeEntries.distinctBy { it.id }
-    val distinctManga = row.mangaEntries.distinctBy { it.id }
     LazyRow(
         contentPadding = PaddingValues(horizontal = VerseSpacing.screen),
         horizontalArrangement = Arrangement.spacedBy(VerseSpacing.coverGap),
     ) {
-        if (row.isAnime) {
-            items(distinctAnime, key = { "a-${it.id}" }) { anime ->
+        items(
+            items,
+            key = { "${if (it.isAnime) "a" else "m"}-${it.entryId}" },
+        ) { item ->
+            val anime = item.anime
+            val manga = item.manga
+            if (anime != null) {
                 CoverCard(
                     coverData = anime.asAnimeCover(),
                     title = anime.title,
@@ -2137,17 +2285,15 @@ private fun PopularRow(
                     ),
                     onClick = { onOpenAnime(anime.id) },
                 )
-            }
-        } else {
-            items(distinctManga, key = { "m-${it.id}" }) { manga ->
-                // Classify the work itself, never the row: an
+            } else if (manga != null) {
+                // Classify the work itself, never the source: an
                 // Arabic source serving manhwa must not stamp
                 // "Manga" on every cover. Only a content-derived
                 // type badges the card; otherwise the localized
                 // genre carries the subtitle.
                 val classified = VerseWorkClassifier.classifyManga(
                     manga.genre,
-                    row.sourceLang,
+                    item.sourceLang,
                 )
                 CoverCard(
                     coverData = manga.asMangaCover(),

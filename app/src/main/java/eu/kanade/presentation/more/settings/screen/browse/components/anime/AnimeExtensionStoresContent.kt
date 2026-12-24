@@ -11,7 +11,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -24,11 +23,8 @@ import mihon.domain.extension.anime.model.AnimeExtensionStore
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_copy_to_clipboard
 import tachiyomi.i18n.action_delete
-import tachiyomi.i18n.action_open_in_browser
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
-import tachiyomi.presentation.core.icons.CustomIcons
-import tachiyomi.presentation.core.icons.Discord
 
 @Composable
 fun AnimeExtensionStoresContent(
@@ -36,8 +32,6 @@ fun AnimeExtensionStoresContent(
     lazyListState: LazyListState,
     paddingValues: PaddingValues,
     onCopy: (AnimeExtensionStore) -> Unit,
-    onOpenWebsite: (AnimeExtensionStore) -> Unit,
-    onOpenDiscord: (AnimeExtensionStore) -> Unit,
     onClickDelete: (AnimeExtensionStore) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -52,8 +46,6 @@ fun AnimeExtensionStoresContent(
                 AnimeExtensionStoresListItem(
                     modifier = Modifier.animateItem(),
                     store = it,
-                    onOpenWebsite = { onOpenWebsite(it) },
-                    onOpenDiscord = { onOpenDiscord(it) },
                     onCopy = { onCopy(it) },
                     onDelete = { onClickDelete(it) },
                 )
@@ -65,8 +57,6 @@ fun AnimeExtensionStoresContent(
 @Composable
 private fun AnimeExtensionStoresListItem(
     store: AnimeExtensionStore,
-    onOpenWebsite: () -> Unit,
-    onOpenDiscord: () -> Unit,
     onCopy: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
@@ -96,22 +86,6 @@ private fun AnimeExtensionStoresListItem(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End,
         ) {
-            IconButton(onClick = onOpenWebsite) {
-                Icon(
-                    imageVector = Icons.Outlined.Public,
-                    contentDescription = stringResource(MR.strings.action_open_in_browser),
-                )
-            }
-
-            if (store.contact.discord != null) {
-                IconButton(onClick = onOpenDiscord) {
-                    Icon(
-                        imageVector = CustomIcons.Discord,
-                        contentDescription = null,
-                    )
-                }
-            }
-
             IconButton(onClick = onCopy) {
                 Icon(
                     imageVector = Icons.Outlined.ContentCopy,

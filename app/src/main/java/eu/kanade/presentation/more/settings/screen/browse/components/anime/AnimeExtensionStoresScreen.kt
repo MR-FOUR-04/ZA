@@ -30,8 +30,6 @@ fun AnimeExtensionStoresScreen(
     state: AnimeExtensionStoreScreenState.Success,
     onClickCreate: () -> Unit,
     onCopy: (AnimeExtensionStore) -> Unit,
-    onOpenWebsite: (AnimeExtensionStore) -> Unit,
-    onOpenDiscord: (AnimeExtensionStore) -> Unit,
     onClickDelete: (AnimeExtensionStore) -> Unit,
     onClickRefresh: () -> Unit,
     navigateUp: () -> Unit,
@@ -75,8 +73,6 @@ fun AnimeExtensionStoresScreen(
                 topSmallPaddingValues +
                 PaddingValues(horizontal = MaterialTheme.padding.medium),
             onCopy = onCopy,
-            onOpenWebsite = onOpenWebsite,
-            onOpenDiscord = onOpenDiscord,
             onClickDelete = onClickDelete,
         )
     }

@@ -35,10 +35,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -48,7 +46,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -64,7 +61,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -96,10 +92,8 @@ import eu.kanade.presentation.theme.components.ErrorState
 import eu.kanade.presentation.theme.components.VerseFilterChip
 import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import eu.kanade.presentation.theme.verseGoldTextColor
-import eu.kanade.presentation.util.AssistContentScreen
 import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.source.CatalogueSource
-import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.browse.manga.extension.details.MangaSourcePreferencesScreen
 import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreenModel.Listing
 import eu.kanade.tachiyomi.ui.browse.verse.CompactErrorRow
@@ -109,7 +103,6 @@ import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
 import eu.kanade.tachiyomi.ui.browse.verse.VerseWorkClassifier
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
-import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -126,7 +119,6 @@ import tachiyomi.i18n.action_retry
 import tachiyomi.i18n.browse_genre_all
 import tachiyomi.i18n.latest
 import tachiyomi.i18n.loading
-import tachiyomi.i18n.local_source_help_guide
 import tachiyomi.i18n.popular
 import tachiyomi.i18n.unified_search_hint
 import tachiyomi.i18n.verse_catalogue_tier_hidden
@@ -138,7 +130,6 @@ import tachiyomi.i18n.verse_discover_filters
 import tachiyomi.i18n.verse_discover_genres
 import tachiyomi.i18n.verse_discover_in_library
 import tachiyomi.i18n.verse_discover_more_genres
-import tachiyomi.i18n.verse_discover_website
 import tachiyomi.i18n.work_type_anime
 import tachiyomi.i18n.work_type_manga
 import tachiyomi.i18n.work_type_manhua
@@ -148,7 +139,6 @@ import tachiyomi.i18n.work_type_other
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
-import tachiyomi.source.local.entries.manga.LocalMangaSource
 
 /**
  * Verse source catalogue: one source's titles as a cover grid.
@@ -163,11 +153,7 @@ data class BrowseMangaSourceScreen(
     val sourceId: Long,
     private val listingQuery: String?,
     private val initialGenre: String? = null,
-) : Screen(), AssistContentScreen {
-
-    private var assistUrl: String? = null
-
-    override fun onProvideAssistUrl() = assistUrl
+) : Screen() {
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
@@ -229,23 +215,6 @@ data class BrowseMangaSourceScreen(
             return
         }
 
-        val uriHandler = LocalUriHandler.current
-        val onHelpClick = { uriHandler.openUri(LocalMangaSource.HELP_URL) }
-        val onWebViewClick = f@{
-            val source = screenModel.source as? HttpSource ?: return@f
-            navigator.push(
-                WebViewScreen(
-                    url = source.baseUrl,
-                    initialTitle = source.name,
-                    sourceId = source.id,
-                ),
-            )
-        }
-
-        LaunchedEffect(screenModel.source) {
-            assistUrl = (screenModel.source as? HttpSource)?.baseUrl
-        }
-
         // Live search: typing searches after a short pause, so the
         // grid answers without a submit tap. Programmatic query
         // changes (genre taps, arriving with a query) already match
@@ -273,10 +242,7 @@ data class BrowseMangaSourceScreen(
         }
 
         val mangaList = screenModel.mangaPagerFlowFlow.collectAsLazyPagingItems()
-        // An empty or failed grid carries its own gold primary
-        // (the empty state's action, the error state's Retry):
-        // while one is on screen the Website text action goes
-        // neutral instead of competing with it.
+        // An empty or failed grid is a terminal state.
         val emptyPrimaryShown = mangaList.itemCount == 0 &&
             mangaList.loadState.refresh !is LoadState.Loading
 
@@ -301,31 +267,6 @@ data class BrowseMangaSourceScreen(
                         title = screenModel.source.name,
                         subtitle = LocaleHelper.getLocalizedDisplayName(screenModel.source.lang.trim()),
                         navigateUp = navigateUp,
-                        actions = {
-                            if (screenModel.source is HttpSource) {
-                                TextButton(
-                                    colors = ButtonDefaults.textButtonColors(
-                                        contentColor = if (emptyPrimaryShown) {
-                                            MaterialTheme.colorScheme.onSurfaceVariant
-                                        } else {
-                                            verseGoldTextColor()
-                                        },
-                                    ),
-                                    onClick = onWebViewClick,
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Public,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(20.dp),
-                                    )
-                                    Spacer(modifier = Modifier.size(VerseSpacing.xs))
-                                    Text(
-                                        text = stringResource(MR.strings.verse_discover_website),
-                                        style = MaterialTheme.typography.labelLarge,
-                                    )
-                                }
-                            }
-                        },
                     )
                     CatalogueSearchField(
                         query = state.toolbarQuery.orEmpty(),
@@ -380,8 +321,6 @@ data class BrowseMangaSourceScreen(
                         onFiltersClick = screenModel::openFilterSheet,
                     )
                 },
-                isLocalSource = screenModel.source is LocalMangaSource,
-                onLocalSourceHelpClick = onHelpClick,
                 onMangaClick = { manga ->
                     // The tapped entry itself opens: identity
                     // travels with the tap, never a title match.
@@ -1119,8 +1058,6 @@ private fun CatalogueGrid(
     contentPadding: PaddingValues,
     showControls: Boolean,
     controls: @Composable () -> Unit,
-    isLocalSource: Boolean,
-    onLocalSourceHelpClick: () -> Unit,
     onMangaClick: (Manga) -> Unit,
     onShowPopular: () -> Unit,
 ) {
@@ -1152,16 +1089,16 @@ private fun CatalogueGrid(
                 CatalogueTerminalState {
                     EmptyState(
                         message = stringResource(MR.strings.verse_discover_catalogue_empty),
-                        actionLabel = when {
-                            isLocalSource -> stringResource(MR.strings.local_source_help_guide)
-                            alreadyPopular -> stringResource(MR.strings.action_retry)
-                            else -> stringResource(MR.strings.popular)
+                        actionLabel = if (alreadyPopular) {
+                            stringResource(MR.strings.action_retry)
+                        } else {
+                            stringResource(MR.strings.popular)
                         },
                         onAction = {
-                            when {
-                                isLocalSource -> onLocalSourceHelpClick()
-                                alreadyPopular -> mangaList.refresh()
-                                else -> onShowPopular()
+                            if (alreadyPopular) {
+                                mangaList.refresh()
+                            } else {
+                                onShowPopular()
                             }
                         },
                     )
