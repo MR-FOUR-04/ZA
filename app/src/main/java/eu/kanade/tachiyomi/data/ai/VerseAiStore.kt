@@ -9,11 +9,24 @@ import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.domain.ai.VerseAiCandidate
 import tachiyomi.domain.ai.VerseAiConversation
 import tachiyomi.domain.ai.VerseAiMemory
+import tachiyomi.domain.ai.VerseAiTombstone
+import tachiyomi.domain.ai.VerseAiTombstones
 import java.io.File
 
 /**
  * Local atomic JSON persistence for Verse AI conversations, transparent user
- * memories, and the cached catalog index of the user's installed sources.
+ * memories, deletion tombstones, and the cached catalog index of the user's
+ * installed sources.
+ *
+ * This is only the on-device copy: it lives in `filesDir`, so clearing app
+ * data or uninstalling wipes it (the manifest also sets
+ * `android:allowBackup="false"`, so Android Auto Backup never restores it).
+ * Surviving a data clear requires the account sync in [VerseAiChatSync],
+ * which mirrors this store to the signed-in Verse account.
+ *
+ * Every write keeps the previous file as `<name>.bak`; a corrupt or
+ * half-written main file falls back to that backup instead of silently
+ * returning an empty history that the next save would make permanent.
  */
 class VerseAiStore(
     context: Context,
@@ -23,6 +36,7 @@ class VerseAiStore(
     private val dir = File(context.filesDir, "verse_ai")
     private val conversationsFile = File(dir, "conversations.json")
     private val memoriesFile = File(dir, "memories.json")
+    private val tombstonesFile = File(dir, "tombstones.json")
     private val sourceIndexFile = File(dir, "source_index.json")
     private val mutex = Mutex()
 
@@ -60,6 +74,46 @@ class VerseAiStore(
         }
     }
 
+    suspend fun loadTombstones(): VerseAiTombstones = withIOContext {
+        mutex.withLock { readTombstones() }
+    }
+
+    suspend fun saveTombstones(tombstones: VerseAiTombstones) = withIOContext {
+        mutex.withLock { writeTombstones(tombstones) }
+    }
+
+    /** Records a conversation deletion so sync cannot resurrect it. */
+    suspend fun addConversationTombstone(id: String) = withIOContext {
+        mutex.withLock {
+            val current = readTombstones()
+            writeTombstones(
+                current.copy(
+                    conversations = (
+                        current.conversations.filterNot { it.id == id } +
+                            VerseAiTombstone(id, System.currentTimeMillis())
+                        )
+                        .takeLast(MAX_TOMBSTONES),
+                ),
+            )
+        }
+    }
+
+    /** Records a memory deletion so sync cannot resurrect it. */
+    suspend fun addMemoryTombstone(id: String) = withIOContext {
+        mutex.withLock {
+            val current = readTombstones()
+            writeTombstones(
+                current.copy(
+                    memories = (
+                        current.memories.filterNot { it.id == id } +
+                            VerseAiTombstone(id, System.currentTimeMillis())
+                        )
+                        .takeLast(MAX_TOMBSTONES),
+                ),
+            )
+        }
+    }
+
     suspend fun loadSourceIndex(): List<VerseAiCandidate> = withIOContext {
         mutex.withLock {
             readList(sourceIndexFile, ListSerializer(VerseAiCandidate.serializer()))
@@ -76,16 +130,51 @@ class VerseAiStore(
         }
     }
 
+    private fun readTombstones(): VerseAiTombstones {
+        return readValue(tombstonesFile, VerseAiTombstones.serializer()) ?: VerseAiTombstones()
+    }
+
+    private fun writeTombstones(tombstones: VerseAiTombstones) {
+        writeValue(
+            tombstonesFile,
+            VerseAiTombstones.serializer(),
+            tombstones.copy(
+                conversations = tombstones.conversations.takeLast(MAX_TOMBSTONES),
+                memories = tombstones.memories.takeLast(MAX_TOMBSTONES),
+            ),
+        )
+    }
+
     private fun <T> readList(
         file: File,
         serializer: kotlinx.serialization.KSerializer<List<T>>,
     ): List<T> {
-        if (!file.exists()) return emptyList()
+        return readValue(file, serializer).orEmpty()
+    }
+
+    /**
+     * Decodes [file], falling back to its `.bak` sibling when the main file
+     * is missing, blank, or corrupt. Returns null only when neither copy
+     * yields a value (fresh install or both copies unreadable).
+     */
+    private fun <T> readValue(
+        file: File,
+        serializer: kotlinx.serialization.KSerializer<T>,
+    ): T? {
+        decodeFile(file, serializer)?.let { return it }
+        return decodeFile(backupFile(file), serializer)
+    }
+
+    private fun <T> decodeFile(
+        file: File,
+        serializer: kotlinx.serialization.KSerializer<T>,
+    ): T? {
+        if (!file.exists()) return null
         return try {
             val raw = file.readText(Charsets.UTF_8)
-            if (raw.isBlank()) emptyList() else json.decodeFromString(serializer, raw)
+            if (raw.isBlank()) null else json.decodeFromString(serializer, raw)
         } catch (_: Exception) {
-            emptyList()
+            null
         }
     }
 
@@ -94,19 +183,40 @@ class VerseAiStore(
         serializer: kotlinx.serialization.KSerializer<List<T>>,
         value: List<T>,
     ) {
+        writeValue(file, serializer, value)
+    }
+
+    private fun <T> writeValue(
+        file: File,
+        serializer: kotlinx.serialization.KSerializer<T>,
+        value: T,
+    ) {
         if (!dir.exists()) dir.mkdirs()
-        val tmp = File(dir, "${file.name}.tmp")
         val encoded = json.encodeToString(serializer, value)
-        tmp.writeText(encoded, Charsets.UTF_8)
+        val tmp = File(dir, "${file.name}.tmp")
+        tmp.outputStream().use { out ->
+            out.write(encoded.toByteArray(Charsets.UTF_8))
+            out.flush()
+            // Flush to storage before the rename so a process kill or power
+            // loss right after sending cannot leave an empty history file.
+            runCatching { out.fd.sync() }
+        }
+        // Keep the previous good copy as .bak before replacing it.
+        if (file.exists()) {
+            runCatching { file.copyTo(backupFile(file), overwrite = true) }
+        }
         if (!tmp.renameTo(file)) {
             file.writeText(encoded, Charsets.UTF_8)
             tmp.delete()
         }
     }
 
+    private fun backupFile(file: File): File = File(dir, "${file.name}.bak")
+
     private companion object {
         const val MAX_CONVERSATIONS = 50
         const val MAX_MEMORIES = 50
         const val MAX_INDEXED_CANDIDATES = 400
+        const val MAX_TOMBSTONES = 500
     }
 }

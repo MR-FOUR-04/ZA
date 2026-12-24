@@ -2,8 +2,10 @@ package eu.kanade.tachiyomi.data.ai
 
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
 import eu.kanade.tachiyomi.animesource.model.SAnime
+import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
 import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.source.model.SManga
+import eu.kanade.tachiyomi.source.online.HttpSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -54,7 +56,10 @@ class VerseAiSourceIndex(
                     sourceId = m.source,
                     sourceName = sourceName,
                     url = m.url,
-                    thumbnailUrl = m.thumbnailUrl,
+                    thumbnailUrl = resolveThumbnailUrl(
+                        m.thumbnailUrl,
+                        (mangaSourceManager.get(m.source) as? HttpSource)?.baseUrl,
+                    ),
                     localId = m.id,
                 ),
             )
@@ -75,14 +80,23 @@ class VerseAiSourceIndex(
                     sourceId = a.source,
                     sourceName = sourceName,
                     url = a.url,
-                    thumbnailUrl = a.thumbnailUrl,
+                    thumbnailUrl = resolveThumbnailUrl(
+                        a.thumbnailUrl,
+                        (animeSourceManager.get(a.source) as? AnimeHttpSource)?.baseUrl,
+                    ),
                     localId = a.id,
                 ),
             )
         }
 
         // 2. Cached catalog index from previously browsed/probed installed sources
-        val cached = store.loadSourceIndex()
+        // Older cached candidates may hold relative thumbnail URLs saved
+        // before resolution existed; absolutize them against their source.
+        val cached = store.loadSourceIndex().map { candidate ->
+            val baseUrl = (mangaSourceManager.get(candidate.sourceId) as? HttpSource)?.baseUrl
+                ?: (animeSourceManager.get(candidate.sourceId) as? AnimeHttpSource)?.baseUrl
+            candidate.copy(thumbnailUrl = resolveThumbnailUrl(candidate.thumbnailUrl, baseUrl))
+        }
         pool.addAll(cached)
 
         // 3. Live probe across top installed online sources (popular if index is thin + search fallback)
@@ -121,7 +135,7 @@ class VerseAiSourceIndex(
                         try {
                             val page = source.getSearchManga(1, query, FilterList())
                             page.mangas.take(8).forEach { s ->
-                                found.add(s.toCandidate(source.id, source.name))
+                                found.add(s.toCandidate(source.id, source.name, source.baseUrl))
                             }
                         } catch (e: CancellationException) {
                             throw e
@@ -133,7 +147,7 @@ class VerseAiSourceIndex(
                         try {
                             val page = source.getPopularManga(1)
                             page.mangas.take(10).forEach { s ->
-                                found.add(s.toCandidate(source.id, source.name))
+                                found.add(s.toCandidate(source.id, source.name, source.baseUrl))
                             }
                         } catch (e: CancellationException) {
                             throw e
@@ -154,7 +168,7 @@ class VerseAiSourceIndex(
                         try {
                             val page = source.getSearchAnime(1, query, AnimeFilterList())
                             page.animes.take(8).forEach { s ->
-                                found.add(s.toCandidate(source.id, source.name))
+                                found.add(s.toCandidate(source.id, source.name, source.baseUrl))
                             }
                         } catch (e: CancellationException) {
                             throw e
@@ -166,7 +180,7 @@ class VerseAiSourceIndex(
                         try {
                             val page = source.getPopularAnime(1)
                             page.animes.take(10).forEach { s ->
-                                found.add(s.toCandidate(source.id, source.name))
+                                found.add(s.toCandidate(source.id, source.name, source.baseUrl))
                             }
                         } catch (e: CancellationException) {
                             throw e
@@ -182,7 +196,7 @@ class VerseAiSourceIndex(
         (mangaJobs + animeJobs).awaitAll().flatten()
     }
 
-    private fun SManga.toCandidate(sourceId: Long, sourceName: String): VerseAiCandidate {
+    private fun SManga.toCandidate(sourceId: Long, sourceName: String, baseUrl: String?): VerseAiCandidate {
         val genreList = genres.take(6)
         return VerseAiCandidate(
             id = "manga:$sourceId:$url",
@@ -193,11 +207,11 @@ class VerseAiSourceIndex(
             sourceId = sourceId,
             sourceName = sourceName,
             url = url,
-            thumbnailUrl = thumbnail_url,
+            thumbnailUrl = resolveThumbnailUrl(thumbnail_url, baseUrl),
         )
     }
 
-    private fun SAnime.toCandidate(sourceId: Long, sourceName: String): VerseAiCandidate {
+    private fun SAnime.toCandidate(sourceId: Long, sourceName: String, baseUrl: String?): VerseAiCandidate {
         val genreList = getGenres().orEmpty().take(6)
         return VerseAiCandidate(
             id = "anime:$sourceId:$url",
@@ -208,8 +222,35 @@ class VerseAiSourceIndex(
             sourceId = sourceId,
             sourceName = sourceName,
             url = url,
-            thumbnailUrl = thumbnail_url,
+            thumbnailUrl = resolveThumbnailUrl(thumbnail_url, baseUrl),
         )
+    }
+
+    /**
+     * Some sources return relative or protocol-relative thumbnail URLs.
+     * Stored as-is they can never load (Coil has no base to resolve them
+     * against), so absolutize against the source base URL here, at the
+     * single point candidates are created.
+     */
+    private fun resolveThumbnailUrl(raw: String?, baseUrl: String?): String? {
+        val url = raw?.trim().orEmpty()
+        if (url.isEmpty()) return null
+        return when {
+            url.startsWith("http://", ignoreCase = true) ||
+                url.startsWith("https://", ignoreCase = true) -> url
+
+            url.startsWith("//") -> "https:$url"
+
+            baseUrl.isNullOrBlank() -> url
+
+            url.startsWith("/") -> {
+                val origin = baseUrl.substringBefore("://") + "://" +
+                    baseUrl.substringAfter("://").substringBefore("/")
+                origin + url
+            }
+
+            else -> baseUrl.trimEnd('/') + "/" + url
+        }
     }
 
     private fun extractSearchTerm(rawQuery: String): String {

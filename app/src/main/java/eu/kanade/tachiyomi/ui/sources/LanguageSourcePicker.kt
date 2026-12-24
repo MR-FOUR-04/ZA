@@ -64,6 +64,7 @@ import tachiyomi.i18n.action_cancel
 import tachiyomi.i18n.action_retry
 import tachiyomi.i18n.ext_install
 import tachiyomi.i18n.ext_installed
+import tachiyomi.i18n.ext_uninstall
 import tachiyomi.i18n.sources_search_hint
 import tachiyomi.i18n.verse_picker_all_languages
 import tachiyomi.i18n.verse_picker_empty_lang
@@ -123,6 +124,7 @@ internal fun LanguageSourcePickerCard(
     failedPkgs: Set<String>,
     onInstall: (LanguageSourceItem) -> Unit,
     onCancelInstall: (String) -> Unit,
+    onUninstall: (LanguageSourceItem) -> Unit,
     onRetrySync: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -353,6 +355,7 @@ internal fun LanguageSourcePickerCard(
                                 isFailed = item.pkgName in failedPkgs,
                                 onInstall = { onInstall(item) },
                                 onCancel = { onCancelInstall(item.pkgName) },
+                                onUninstall = { onUninstall(item) },
                             )
                         }
                     }
@@ -377,6 +380,7 @@ private fun LanguageSourceRow(
     isFailed: Boolean,
     onInstall: () -> Unit,
     onCancel: () -> Unit,
+    onUninstall: () -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -438,25 +442,45 @@ private fun LanguageSourceRow(
 
         when {
             item.installed -> {
-                Surface(
-                    shape = RoundedCornerShape(VerseRadius.pill),
-                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                // Installed is a state, not a dead end: the chip
+                // says so, and Uninstall right under it removes
+                // the extension (the caller confirms first). The
+                // row then flips back to Install from the same
+                // flows, so re-adding later is one tap here.
+                Column(horizontalAlignment = Alignment.End) {
+                    Surface(
+                        shape = RoundedCornerShape(VerseRadius.pill),
+                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Check,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(16.dp),
-                        )
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(
+                                text = stringResource(MR.strings.ext_installed),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error,
+                        ),
+                        onClick = onUninstall,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
                         Text(
-                            text = stringResource(MR.strings.ext_installed),
+                            text = stringResource(MR.strings.ext_uninstall),
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
                         )
                     }
                 }

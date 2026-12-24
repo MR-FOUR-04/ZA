@@ -111,3 +111,39 @@ sealed interface VerseAiSegment {
     data class Card(val card: VerseAiCardRef) : VerseAiSegment
     data class SearchPick(val title: String) : VerseAiSegment
 }
+
+@Serializable
+data class VerseAiTombstone(
+    val id: String,
+    val deletedAtMs: Long,
+)
+
+/**
+ * Deletion markers kept locally and exchanged with the backend so a chat
+ * deleted on one device is not resurrected by another device's copy.
+ */
+@Serializable
+data class VerseAiTombstones(
+    val conversations: List<VerseAiTombstone> = emptyList(),
+    val memories: List<VerseAiTombstone> = emptyList(),
+)
+
+/**
+ * Account sync payload for AI chat history (PUT /sync/ai-chats).
+ * The server merges by conversation id, keeping the copy with the
+ * greatest [VerseAiConversation.updatedAtMs], and honours tombstones.
+ */
+@Serializable
+data class VerseAiSyncPushRequest(
+    val conversations: List<VerseAiConversation>,
+    val memories: List<VerseAiMemory>,
+    val tombstones: VerseAiTombstones = VerseAiTombstones(),
+)
+
+/** Account sync snapshot returned by GET /sync/ai-chats. */
+@Serializable
+data class VerseAiSyncPullResponse(
+    val conversations: List<VerseAiConversation> = emptyList(),
+    val memories: List<VerseAiMemory> = emptyList(),
+    val tombstones: VerseAiTombstones = VerseAiTombstones(),
+)

@@ -1,6 +1,7 @@
 package eu.kanade.presentation.entries.anime.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Label
@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.outlined.LabelOff
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Circle
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkRemove
 import androidx.compose.material.icons.outlined.Delete
@@ -54,7 +55,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -113,6 +113,7 @@ fun AnimeEpisodeListItem(
     onEpisodeSwipe: (LibraryPreferences.EpisodeSwipeAction) -> Unit,
     modifier: Modifier = Modifier,
     episodeNumberLabel: String? = null,
+    coverUrl: String? = null,
     isNextUnseen: Boolean = false,
 ) {
     val start = getSwipeAction(
@@ -160,13 +161,15 @@ fun AnimeEpisodeListItem(
                 )
                 .padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 12.dp),
         ) {
-            // With a thumbnail the number badge would duplicate the episode
-            // title, so it only shows in the text-only layouts, where its
-            // slot is always reserved.
+            // Episodes with a preview already show artwork; in the
+            // text-only layouts the slot shows the work's cover instead
+            // of a number badge (the number stays in the title text).
             if (previewUrl.isNullOrBlank()) {
-                EpisodeNumberBadge(
-                    label = episodeNumberLabel ?: "–",
+                EpisodeCoverThumbnail(
+                    coverUrl = coverUrl,
+                    contentDescription = episodeNumberLabel ?: "",
                     isNextUnseen = isNextUnseen,
+                    seen = seen,
                 )
                 Spacer(modifier = Modifier.width(12.dp))
             }
@@ -267,42 +270,57 @@ fun AnimeEpisodeListItem(
     }
 }
 
+/**
+ * Fixed 46dp cover slot (the old number-badge footprint). Next-unseen
+ * gets a primary ring on top of the row background and "Next" chip; seen
+ * episodes dim like their titles. A missing cover falls back to a play
+ * icon on a neutral surface — never a number. A cover that fails to
+ * load shows ItemCover's error artwork.
+ */
 @Composable
-private fun EpisodeNumberBadge(
-    label: String,
+private fun EpisodeCoverThumbnail(
+    coverUrl: String?,
+    contentDescription: String,
     isNextUnseen: Boolean,
+    seen: Boolean,
 ) {
+    val shape = RoundedCornerShape(VerseRadius.cover)
     Box(
         modifier = Modifier
-            .widthIn(min = 46.dp)
-            .height(46.dp)
-            .clip(RoundedCornerShape(VerseRadius.cover))
-            .background(
-                if (isNextUnseen) {
+            .size(46.dp)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .border(
+                width = if (isNextUnseen) 2.dp else 1.dp,
+                color = if (isNextUnseen) {
                     MaterialTheme.colorScheme.primary
                 } else {
-                    MaterialTheme.colorScheme.surfaceContainerHigh
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                 },
+                shape = shape,
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = label,
-            style = if (label.length >= 4) {
-                MaterialTheme.typography.labelMedium
-            } else {
-                MaterialTheme.typography.labelLarge
-            },
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            color = if (isNextUnseen) {
-                MaterialTheme.colorScheme.onPrimary
-            } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
-            },
-            modifier = Modifier.padding(horizontal = 6.dp),
-        )
+        if (!coverUrl.isNullOrBlank()) {
+            ItemCover.Square(
+                data = ImageRequest.Builder(LocalContext.current)
+                    .data(coverUrl)
+                    .crossfade(true)
+                    .build(),
+                contentDescription = contentDescription,
+                shape = shape,
+                modifier = Modifier
+                    .size(46.dp)
+                    .then(if (seen) Modifier.alpha(0.55f) else Modifier),
+            )
+        } else {
+            Icon(
+                imageVector = Icons.Filled.PlayArrow,
+                contentDescription = contentDescription,
+                modifier = Modifier.size(22.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

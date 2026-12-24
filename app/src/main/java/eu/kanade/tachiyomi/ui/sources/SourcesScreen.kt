@@ -68,6 +68,7 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabbedScreen
 import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresScreenModel
 import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresState
+import eu.kanade.presentation.more.settings.screen.browse.LanguageSourceItem
 import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.components.SectionHeader
@@ -101,6 +102,7 @@ import tachiyomi.i18n.communityStores_sectionAnime
 import tachiyomi.i18n.communityStores_sectionManga
 import tachiyomi.i18n.ext_counts_available
 import tachiyomi.i18n.ext_permission_install_apps_warning
+import tachiyomi.i18n.ext_uninstall
 import tachiyomi.i18n.migrate
 import tachiyomi.i18n.pref_manga_content_tier
 import tachiyomi.i18n.pref_manga_content_tier_all
@@ -126,6 +128,8 @@ import tachiyomi.i18n.verse_sources_no_search_results
 import tachiyomi.i18n.verse_sources_only_local
 import tachiyomi.i18n.verse_sources_see_stores
 import tachiyomi.i18n.verse_sources_title
+import tachiyomi.i18n.verse_sources_uninstall_message
+import tachiyomi.i18n.verse_sources_uninstall_title
 import tachiyomi.i18n.verse_sources_untrusted_plain
 import tachiyomi.i18n.verse_store_change_content_setting
 import tachiyomi.i18n.verse_stores_intro_short
@@ -173,6 +177,8 @@ data class SourcesScreen(
         val context = LocalContext.current
 
         var optionsSource by remember { mutableStateOf<SourcesScreenModel.SourceItem?>(null) }
+        var uninstallSource by remember { mutableStateOf<SourcesScreenModel.SourceItem?>(null) }
+        var uninstallPickerItem by remember { mutableStateOf<LanguageSourceItem?>(null) }
         var showTierDialog by remember { mutableStateOf(false) }
         var showAdvancedStores by remember { mutableStateOf(false) }
 
@@ -285,6 +291,7 @@ data class SourcesScreen(
                                     storesModel.installExtension(item.store, item.pkgName)
                                 },
                                 onCancelInstall = storesModel::cancelExtensionInstall,
+                                onUninstall = { item -> uninstallPickerItem = item },
                                 onRetrySync = storesModel::retry,
                             )
                         }
@@ -759,6 +766,35 @@ data class SourcesScreen(
             )
         }
 
+        // Uninstall always confirms first: private extensions
+        // are removed without a system dialog, so this is the
+        // one place the user can back out. Reinstalling later
+        // from the picker above is named in the message.
+        uninstallSource?.let { source ->
+            UninstallSourceDialog(
+                name = source.name,
+                onDismiss = { uninstallSource = null },
+                onConfirm = {
+                    uninstallSource = null
+                    screenModel.uninstallSource(source)
+                },
+            )
+        }
+
+        uninstallPickerItem?.let { item ->
+            UninstallSourceDialog(
+                name = item.name,
+                onDismiss = { uninstallPickerItem = null },
+                onConfirm = {
+                    uninstallPickerItem = null
+                    screenModel.uninstallExtension(
+                        pkgName = item.pkgName,
+                        isAnime = item.side == CommunityStore.Side.ANIME,
+                    )
+                },
+            )
+        }
+
         optionsSource?.let { source ->
             SourceOptionsDialog(
                 source = source,
@@ -778,6 +814,14 @@ data class SourcesScreen(
                 onDisable = {
                     screenModel.disableSource(source)
                     optionsSource = null
+                },
+                onUninstall = if (source.canUninstall) {
+                    {
+                        optionsSource = null
+                        uninstallSource = source
+                    }
+                } else {
+                    null
                 },
                 onSettings = {
                     optionsSource = null
@@ -994,7 +1038,15 @@ private fun SourceRow(
         },
         supportingContent = {
             Text(
-                text = "${workTypeLabel(source.type)} · ${source.lang.uppercase()}",
+                text = buildString {
+                    append(workTypeLabel(source.type))
+                    append(" · ")
+                    append(source.lang.uppercase())
+                    source.extensionVersionName?.takeIf { it.isNotBlank() }?.let { version ->
+                        append(" · v")
+                        append(version)
+                    }
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -1101,6 +1153,7 @@ private fun SourceOptionsDialog(
     onTogglePin: () -> Unit,
     onDisable: () -> Unit,
     onSettings: () -> Unit,
+    onUninstall: (() -> Unit)? = null,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -1161,9 +1214,67 @@ private fun SourceOptionsDialog(
                 ) {
                     Text(text = stringResource(MR.strings.sources_disable_source))
                 }
+                if (onUninstall != null) {
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error,
+                        ),
+                        onClick = onUninstall,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
+                    ) {
+                        Text(text = stringResource(MR.strings.ext_uninstall))
+                    }
+                }
             }
         },
         confirmButton = {},
+        dismissButton = {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(text = stringResource(MR.strings.action_cancel))
+            }
+        },
+    )
+}
+
+/**
+ * Confirmation before removing an installed source's extension.
+ * Names the source, says the extension (and any other sources it
+ * provides) leaves the device, and that it can be installed
+ * again later from this same screen.
+ */
+@Composable
+private fun UninstallSourceDialog(
+    name: String,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(MR.strings.verse_sources_uninstall_title, name))
+        },
+        text = {
+            Text(text = stringResource(MR.strings.verse_sources_uninstall_message))
+        },
+        confirmButton = {
+            TextButton(
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.error,
+                ),
+                onClick = onConfirm,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(text = stringResource(MR.strings.ext_uninstall))
+            }
+        },
         dismissButton = {
             TextButton(
                 colors = ButtonDefaults.textButtonColors(

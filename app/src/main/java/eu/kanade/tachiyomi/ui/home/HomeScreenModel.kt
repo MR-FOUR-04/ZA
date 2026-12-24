@@ -12,6 +12,8 @@ import eu.kanade.tachiyomi.animesource.AnimeCatalogueSource
 import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
 import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
+import eu.kanade.tachiyomi.network.NetworkHelper
+import eu.kanade.tachiyomi.network.await
 import eu.kanade.tachiyomi.source.CatalogueSource
 import eu.kanade.tachiyomi.util.chapter.getNextUnread
 import eu.kanade.tachiyomi.util.episode.getNextUnseen
@@ -36,6 +38,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.json.Json
 import logcat.LogPriority
 import mihon.domain.communitystore.CommunityStoreCatalog
 import mihon.domain.communitystore.CommunityStoreMatcher
@@ -43,6 +46,7 @@ import mihon.domain.extension.anime.interactor.GetAnimeExtensionStores
 import mihon.domain.extension.manga.interactor.GetMangaExtensionStores
 import mihon.domain.extension.manga.model.MangaContentTier
 import mihon.domain.extension.manga.model.MangaContentWarning
+import okhttp3.Request
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.anime.interactor.GetLibraryAnime
@@ -92,6 +96,8 @@ class HomeScreenModel(
         Injekt.get(),
     private val animeDownloadManager: eu.kanade.tachiyomi.data.download.anime.AnimeDownloadManager =
         Injekt.get(),
+    private val network: NetworkHelper = Injekt.get(),
+    private val json: Json = Injekt.get(),
 ) : StateScreenModel<HomeScreenModel.State>(State()) {
 
     /**
@@ -191,6 +197,26 @@ class HomeScreenModel(
 
     @Volatile
     private var popularJob: Job? = null
+
+    // Infinite-scroll cursors for the Home catalog grid: one per
+    // (source, side, feed), written by the initial catalog fetch
+    // and advanced by loadMoreCatalog. Guarded by catalogCursorLock;
+    // catalogFetchGeneration stops a cancelled fetch's late cursor
+    // writes from clobbering a fresher fetch's cursors.
+    private val catalogCursorLock = Any()
+    private val catalogCursors = mutableMapOf<CatalogCursorKey, CatalogCursor>()
+
+    @Volatile
+    private var catalogFetchGeneration: Int = 0
+
+    @Volatile
+    private var catalogLoadingMore: Boolean = false
+
+    @Volatile
+    private var recommendationsJob: Job? = null
+
+    @Volatile
+    private var recommendationsCache: List<HomeRecommendation> = emptyList()
 
     // Last extension visibility snapshot the re-filter ran
     // against, so extension-flow emissions that move no
@@ -1627,6 +1653,10 @@ class HomeScreenModel(
      * trending cache TTL; the initial load may serve the cache.
      */
     fun refresh(forceRefresh: Boolean = false) {
+        // Server-driven Asgard Verse picks: refetched on every
+        // refresh so the owner can change them without an app
+        // update; failures keep the last good list.
+        loadRecommendations()
         // Pull-refresh is a retry trigger for adult resolution
         // and Because fetches whose last attempt failed (offline
         // cold start): run both even when the re-entrancy guard
@@ -1674,18 +1704,7 @@ class HomeScreenModel(
                 mutableState.update {
                     val writeTier = sourcePreferences.mangaContentTier()
                     val writePopular = freshPopular.mapNotNull { row ->
-                        visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())?.let { visible ->
-                            visible.copy(
-                                mangaEntries = shuffleForCurrentSixHourWindow(
-                                    visible.mangaEntries,
-                                    salt = visible.sourceId,
-                                ),
-                                animeEntries = shuffleForCurrentSixHourWindow(
-                                    visible.animeEntries,
-                                    salt = visible.sourceId,
-                                ),
-                            )
-                        }
+                        visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())
                     }
                     it.copy(
                         loadFailed = writePopular.isEmpty(),
@@ -2074,30 +2093,286 @@ class HomeScreenModel(
     private fun publishPopularRow(row: PopularRow) {
         synchronized(popularPublishLock) {
             rawPopularRows = rawPopularRows.filterNot {
-                it.sourceId == row.sourceId && it.isAnime == row.isAnime
+                it.sourceId == row.sourceId && it.isAnime == row.isAnime && it.feed == row.feed
             } + row
             val snapshot = rawPopularRows
             mutableState.update { state ->
                 val writeTier = sourcePreferences.mangaContentTier()
                 val visible = snapshot.mapNotNull { candidate ->
+                    // No shuffle: the catalog tabs (Latest /
+                    // Most viewed / Most popular) present the
+                    // sources' own ranking, so entry order is
+                    // meaningful and must survive publishing.
                     visiblePopularRow(candidate, writeTier, mangaWarnings(), animeWarnings())
-                        ?.let { visibleRow ->
-                            visibleRow.copy(
-                                mangaEntries = shuffleForCurrentSixHourWindow(
-                                    visibleRow.mangaEntries,
-                                    salt = visibleRow.sourceId,
-                                ),
-                                animeEntries = shuffleForCurrentSixHourWindow(
-                                    visibleRow.animeEntries,
-                                    salt = visibleRow.sourceId,
-                                ),
-                            )
-                        }
                 }
                 state.copy(
                     popularRows = visible,
                     hasLoadedOnce = true,
                     loadFailed = false,
+                )
+            }
+        }
+    }
+
+    /**
+     * Fetches one catalog page from a manga source. [fill] is the
+     * initial load: a duplicate-heavy first page that cannot fill
+     * the row fetches page 2 once (bounded, never a paging loop).
+     * Later pages (infinite scroll) fetch exactly one page and
+     * keep more entries, since the grid appends them.
+     */
+    private suspend fun fetchMangaCatalogPage(
+        source: tachiyomi.domain.source.manga.model.Source,
+        feed: CatalogFeed,
+        page: Int,
+        fill: Boolean,
+    ): CatalogPageFetch {
+        val catalogue = mangaSourceManager.get(source.id) as? CatalogueSource
+            ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+        if (feed == CatalogFeed.LATEST && !catalogue.supportsLatest) {
+            return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+        }
+        suspend fun fetchPage(p: Int) = withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
+            runCatching {
+                if (feed == CatalogFeed.LATEST) {
+                    catalogue.getLatestUpdates(p)
+                } else {
+                    catalogue.getPopularManga(p)
+                }
+            }.getOrNull()
+        }
+        val firstPage = fetchPage(page)
+            ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+        var fetched = firstPage.mangas.distinctBy { popularUrlDedupeKey(it.url) }
+        var hasNextPage = firstPage.hasNextPage
+        var nextPage = page + 1
+        if (fill && fetched.size < 8 && firstPage.hasNextPage) {
+            val secondPage = withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
+                runCatching {
+                    if (feed == CatalogFeed.LATEST) {
+                        catalogue.getLatestUpdates(page + 1)
+                    } else {
+                        catalogue.getPopularManga(page + 1)
+                    }
+                }.getOrNull()
+            }
+            if (secondPage != null) {
+                fetched = (fetched + secondPage.mangas)
+                    .distinctBy { popularUrlDedupeKey(it.url) }
+                hasNextPage = secondPage.hasNextPage
+                nextPage = page + 2
+            }
+        }
+        val entries = fetched.take(if (fill) POPULAR_ROW_SIZE else CATALOG_PAGE_SIZE)
+            .map { sManga -> networkToLocalManga.await(sManga.toDomainManga(source.id)) }
+            .distinctBy { it.id }
+        val row = if (entries.isEmpty()) {
+            null
+        } else {
+            PopularRow(
+                sourceId = source.id,
+                sourceName = source.name,
+                isAnime = false,
+                type = WorkType.fromSourceLanguage(source.lang),
+                sourceLang = source.lang,
+                feed = feed,
+                mangaEntries = entries,
+                animeEntries = emptyList(),
+            )
+        }
+        return CatalogPageFetch(row, hasNextPage, nextPage)
+    }
+
+    /** Anime twin of [fetchMangaCatalogPage]. */
+    private suspend fun fetchAnimeCatalogPage(
+        source: tachiyomi.domain.source.anime.model.AnimeSource,
+        feed: CatalogFeed,
+        page: Int,
+        fill: Boolean,
+    ): CatalogPageFetch {
+        val catalogue = animeSourceManager.get(source.id) as? AnimeCatalogueSource
+            ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+        if (feed == CatalogFeed.LATEST && !catalogue.supportsLatest) {
+            return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+        }
+        suspend fun fetchPage(p: Int) = withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
+            runCatching {
+                if (feed == CatalogFeed.LATEST) {
+                    catalogue.getLatestUpdates(p)
+                } else {
+                    catalogue.getPopularAnime(p)
+                }
+            }.getOrNull()
+        }
+        val firstPage = fetchPage(page)
+            ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+        var fetched = firstPage.animes.distinctBy { popularUrlDedupeKey(it.url) }
+        var hasNextPage = firstPage.hasNextPage
+        var nextPage = page + 1
+        if (fill && fetched.size < 8 && firstPage.hasNextPage) {
+            val secondPage = withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
+                runCatching {
+                    if (feed == CatalogFeed.LATEST) {
+                        catalogue.getLatestUpdates(page + 1)
+                    } else {
+                        catalogue.getPopularAnime(page + 1)
+                    }
+                }.getOrNull()
+            }
+            if (secondPage != null) {
+                fetched = (fetched + secondPage.animes)
+                    .distinctBy { popularUrlDedupeKey(it.url) }
+                hasNextPage = secondPage.hasNextPage
+                nextPage = page + 2
+            }
+        }
+        val entries = fetched.take(if (fill) POPULAR_ROW_SIZE else CATALOG_PAGE_SIZE)
+            .map { sAnime -> networkToLocalAnime.await(sAnime.toDomainAnime(source.id)) }
+            .distinctBy { it.id }
+        val row = if (entries.isEmpty()) {
+            null
+        } else {
+            PopularRow(
+                sourceId = source.id,
+                sourceName = source.name,
+                isAnime = true,
+                type = WorkType.ANIME,
+                sourceLang = source.lang,
+                feed = feed,
+                mangaEntries = emptyList(),
+                animeEntries = entries,
+            )
+        }
+        return CatalogPageFetch(row, hasNextPage, nextPage)
+    }
+
+    /**
+     * Infinite scroll: appends the next page of [feed] from every
+     * catalog source that still has one, merging into the retained
+     * rows (deduped by entry id; the UI dedupes by title) and
+     * publishing progressively per source. Concurrent calls and
+     * calls during the initial load are ignored; a feed whose
+     * sources are all exhausted is marked so the UI stops asking.
+     */
+    fun loadMoreCatalog(feed: CatalogFeed) {
+        synchronized(catalogCursorLock) {
+            if (catalogLoadingMore) return
+            if (feed in state.value.catalogExhaustedFeeds) return
+            if (popularJob?.isActive == true || refreshJob?.isActive == true) return
+            catalogLoadingMore = true
+        }
+        val generation = catalogFetchGeneration
+        mutableState.update { it.copy(catalogLoadingMoreFeed = feed) }
+        screenModelScope.launchIO {
+            try {
+                val tier = sourcePreferences.mangaContentTier()
+                val mangaSources = runCatching { getEnabledMangaSources.subscribe().first() }
+                    .getOrDefault(emptyList())
+                    .distinctBy { it.id }
+                val animeSources = runCatching { getEnabledAnimeSources.subscribe().first() }
+                    .getOrDefault(emptyList())
+                    .distinctBy { it.id }
+                val targets = synchronized(catalogCursorLock) {
+                    catalogCursors.entries
+                        .filter { it.key.feed == feed && it.value.hasNextPage }
+                        .map { it.key to it.value }
+                }
+                if (targets.isEmpty()) {
+                    mutableState.update {
+                        it.copy(catalogExhaustedFeeds = it.catalogExhaustedFeeds + feed)
+                    }
+                    return@launchIO
+                }
+                val verdictSemaphore = Semaphore(POPULAR_ADULT_PARALLELISM)
+                supervisorScope {
+                    targets.map { (key, cursor) ->
+                        async {
+                            val fetch = if (key.isAnime) {
+                                val source = animeSources.firstOrNull { it.id == key.sourceId }
+                                    ?: return@async
+                                fetchAnimeCatalogPage(source, feed, cursor.nextPage, fill = false)
+                            } else {
+                                val source = mangaSources.firstOrNull { it.id == key.sourceId }
+                                    ?: return@async
+                                fetchMangaCatalogPage(source, feed, cursor.nextPage, fill = false)
+                            }
+                            synchronized(catalogCursorLock) {
+                                if (generation == catalogFetchGeneration) {
+                                    catalogCursors[key] =
+                                        CatalogCursor(fetch.nextPage, fetch.hasNextPage)
+                                }
+                            }
+                            val newRow = fetch.row ?: return@async
+                            // Merge appended entries into the
+                            // retained row for this source/feed,
+                            // keeping source ranking order.
+                            val existing = rawPopularRows.firstOrNull {
+                                it.sourceId == key.sourceId &&
+                                    it.isAnime == key.isAnime &&
+                                    it.feed == feed
+                            }
+                            val merged = if (existing == null) {
+                                newRow
+                            } else {
+                                existing.copy(
+                                    mangaEntries = (existing.mangaEntries + newRow.mangaEntries)
+                                        .distinctBy { it.id },
+                                    animeEntries = (existing.animeEntries + newRow.animeEntries)
+                                        .distinctBy { it.id },
+                                )
+                            }
+                            val resolved = if (tier == MangaContentTier.ALL) {
+                                merged
+                            } else {
+                                resolvePopularRowVerdicts(merged, verdictSemaphore)
+                            }
+                            publishPopularRow(resolved)
+                        }
+                    }.awaitAll()
+                }
+                val exhausted = synchronized(catalogCursorLock) {
+                    generation == catalogFetchGeneration &&
+                        catalogCursors.entries.none {
+                            it.key.feed == feed && it.value.hasNextPage
+                        }
+                }
+                if (exhausted) {
+                    mutableState.update {
+                        it.copy(catalogExhaustedFeeds = it.catalogExhaustedFeeds + feed)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // A failed append keeps what is on screen; the
+                // next scroll near the end retries.
+            } finally {
+                synchronized(catalogCursorLock) { catalogLoadingMore = false }
+                mutableState.update { it.copy(catalogLoadingMoreFeed = null) }
+            }
+        }
+    }
+
+    /**
+     * Loads the server-driven Asgard Verse picks. The last good
+     * response is cached in memory; any failure keeps it (or the
+     * elegant empty state when nothing ever loaded).
+     */
+    private fun loadRecommendations() {
+        if (recommendationsJob?.isActive == true) return
+        recommendationsJob = screenModelScope.launchIO {
+            val fetched = runCatching {
+                withTimeoutOrNull(RECOMMENDATIONS_TIMEOUT_MS) {
+                    fetchHomeRecommendations(network, json)
+                }
+            }.getOrNull()
+            if (!fetched.isNullOrEmpty()) {
+                recommendationsCache = fetched
+            }
+            mutableState.update {
+                it.copy(
+                    recommendations = recommendationsCache,
+                    recommendationsLoaded = true,
                 )
             }
         }
@@ -2125,11 +2400,16 @@ class HomeScreenModel(
             .distinctBy { it.id }
             .filter { isAnimeSourceVisible(it.id, tier, animeWarnings) }
 
-        // Unified catalog fetch: English sources first, Arabic
-        // beside them, bounded per language so Home mixes works
-        // from several sources without fanning out unbounded.
-        // Base-language match only (en-US -> en, ar-EG -> ar);
-        // "all" and every other language stay out of the catalog.
+        // Unified catalog fetch: English and Arabic sources are
+        // mixed together (no language toggle on Home), bounded
+        // per language so several sources feed the grid without
+        // fanning out unbounded. Base-language match only
+        // (en-US -> en, ar-EG -> ar); "all" and every other
+        // language stay out of the catalog. Each selected source
+        // is asked for BOTH feeds the tabs need: POPULAR (Most
+        // viewed / Most popular / Top rated fallback) and LATEST
+        // (Latest tab). Page cursors are recorded per source so
+        // infinite scroll can append further pages.
         fun baseLanguage(lang: String): String =
             lang.trim().lowercase().substringBefore('-').substringBefore('_')
         val selectedMangaSources =
@@ -2138,101 +2418,44 @@ class HomeScreenModel(
         val selectedAnimeSources =
             animeSources.filter { baseLanguage(it.lang) == "en" }.take(2) +
                 animeSources.filter { baseLanguage(it.lang) == "ar" }.take(2)
+        val generation = synchronized(catalogCursorLock) {
+            catalogCursors.clear()
+            ++catalogFetchGeneration
+        }
+        mutableState.update {
+            it.copy(catalogLoadingMoreFeed = null, catalogExhaustedFeeds = emptySet())
+        }
+        fun recordCursor(key: CatalogCursorKey, fetch: CatalogPageFetch) {
+            synchronized(catalogCursorLock) {
+                if (generation == catalogFetchGeneration) {
+                    catalogCursors[key] = CatalogCursor(fetch.nextPage, fetch.hasNextPage)
+                }
+            }
+        }
         val rows = supervisorScope {
-            val mangaJobs = selectedMangaSources.map { source ->
-                async {
-                    val catalogue = mangaSourceManager.get(source.id) as? CatalogueSource
-                        ?: return@async null
-                    val firstPage = withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
-                        runCatching { catalogue.getPopularManga(1) }.getOrNull()
-                    } ?: return@async null
-                    // Dedupe by URL before the row cap: a
-                    // duplicate-heavy first page (the same work
-                    // repeated) must not shrink the row below
-                    // POPULAR_ROW_SIZE while unique works sit
-                    // further down the page. When the deduped
-                    // page still cannot fill the row and the
-                    // source reports another page, fetch page 2
-                    // once and fill from it — one bounded extra
-                    // fetch, never a paging loop. A failed page
-                    // 2 keeps the deduped first page.
-                    var fetched = firstPage.mangas.distinctBy { popularUrlDedupeKey(it.url) }
-                    if (fetched.size < 8 && firstPage.hasNextPage) {
-                        val secondPage = withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
-                            runCatching { catalogue.getPopularManga(2) }.getOrNull()
-                        }
-                        if (secondPage != null) {
-                            fetched = (fetched + secondPage.mangas)
-                                .distinctBy { popularUrlDedupeKey(it.url) }
-                        }
-                    }
-                    // A source repeating an entry maps to the
-                    // same local id twice; dedupe the mapped
-                    // entries so the row's lazy keys stay unique.
-                    val entries = fetched.take(POPULAR_ROW_SIZE).map { sManga ->
-                        networkToLocalManga.await(sManga.toDomainManga(source.id))
-                    }.distinctBy { it.id }
-                    if (entries.isEmpty()) {
-                        null
-                    } else {
-                        PopularRow(
-                            sourceId = source.id,
-                            sourceName = source.name,
-                            isAnime = false,
-                            type = WorkType.fromSourceLanguage(source.lang),
-                            sourceLang = source.lang,
-                            mangaEntries = entries,
-                            animeEntries = emptyList(),
-                        )
+            val mangaJobs = selectedMangaSources.flatMap { source ->
+                CatalogFeed.entries.map { feed ->
+                    async {
+                        val fetch = fetchMangaCatalogPage(source, feed, page = 1, fill = true)
+                        recordCursor(CatalogCursorKey(source.id, false, feed), fetch)
+                        fetch.row
                     }
                 }
             }
-            val animeJobs = selectedAnimeSources.map { source ->
-                async {
-                    val catalogue = animeSourceManager.get(source.id) as? AnimeCatalogueSource
-                        ?: return@async null
-                    val firstPage = withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
-                        runCatching { catalogue.getPopularAnime(1) }.getOrNull()
-                    } ?: return@async null
-                    // Same pre-cap dedupe and bounded page-2
-                    // fill as the manga path: URL duplicates
-                    // never shrink the row while unique works
-                    // sit further down the page or on page 2.
-                    var fetched = firstPage.animes.distinctBy { popularUrlDedupeKey(it.url) }
-                    if (fetched.size < 8 && firstPage.hasNextPage) {
-                        val secondPage = withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
-                            runCatching { catalogue.getPopularAnime(2) }.getOrNull()
-                        }
-                        if (secondPage != null) {
-                            fetched = (fetched + secondPage.animes)
-                                .distinctBy { popularUrlDedupeKey(it.url) }
-                        }
-                    }
-                    // Same duplicate-entry guard as the manga
-                    // path: dedupe mapped entries by local id.
-                    val entries = fetched.take(POPULAR_ROW_SIZE).map { sAnime ->
-                        networkToLocalAnime.await(sAnime.toDomainAnime(source.id))
-                    }.distinctBy { it.id }
-                    if (entries.isEmpty()) {
-                        null
-                    } else {
-                        PopularRow(
-                            sourceId = source.id,
-                            sourceName = source.name,
-                            isAnime = true,
-                            type = WorkType.ANIME,
-                            sourceLang = source.lang,
-                            mangaEntries = emptyList(),
-                            animeEntries = entries,
-                        )
+            val animeJobs = selectedAnimeSources.flatMap { source ->
+                CatalogFeed.entries.map { feed ->
+                    async {
+                        val fetch = fetchAnimeCatalogPage(source, feed, page = 1, fill = true)
+                        recordCursor(CatalogCursorKey(source.id, true, feed), fetch)
+                        fetch.row
                     }
                 }
             }
             // Progressive publish: rows are handed to [onRow] as
             // each source lands (after that row's own adult
-            // verdicts), so the slowest source or language never
-            // gates the whole catalog. Verdict jobs run beside
-            // the remaining fetches under one shared semaphore.
+            // verdicts), so the slowest source never gates the
+            // whole catalog. Verdict jobs run beside the
+            // remaining fetches under one shared semaphore.
             val verdictSemaphore = Semaphore(POPULAR_ADULT_PARALLELISM)
             val pending = (mangaJobs + animeJobs).toMutableList()
             val finishJobs = mutableListOf<Deferred<PopularRow?>>()
@@ -2520,7 +2743,9 @@ class HomeScreenModel(
             // stamped under.
             val merged = rawPopularRows.map { current ->
                 val match = resolved.firstOrNull {
-                    it.sourceId == current.sourceId && it.isAnime == current.isAnime
+                    it.sourceId == current.sourceId &&
+                        it.isAnime == current.isAnime &&
+                        it.feed == current.feed
                 } ?: return@map current
                 mergePopularVerdicts(current, match)
             }
@@ -2582,6 +2807,8 @@ class HomeScreenModel(
         val isAnime: Boolean,
         val type: WorkType,
         val sourceLang: String = "",
+        /** Which catalog feed this row came from (popular or latest). */
+        val feed: CatalogFeed = CatalogFeed.POPULAR,
         val mangaEntries: List<Manga>,
         val animeEntries: List<Anime>,
         /**
@@ -2599,6 +2826,27 @@ class HomeScreenModel(
         val unresolvedKeys: Set<String> = emptySet(),
         /** Identity fingerprint each entry stamp was made under, by entry key. */
         val adultFingerprints: Map<String, String> = emptyMap(),
+    )
+
+    /** Home catalog feeds fetched per source for the tabbed grid. */
+    enum class CatalogFeed { POPULAR, LATEST }
+
+    private data class CatalogCursorKey(
+        val sourceId: Long,
+        val isAnime: Boolean,
+        val feed: CatalogFeed,
+    )
+
+    private data class CatalogCursor(
+        val nextPage: Int,
+        val hasNextPage: Boolean,
+    )
+
+    /** One fetched catalog page: the row (null when empty/failed) plus paging state. */
+    private data class CatalogPageFetch(
+        val row: PopularRow?,
+        val hasNextPage: Boolean,
+        val nextPage: Int,
     )
 
     @Immutable
@@ -2625,6 +2873,14 @@ class HomeScreenModel(
         val newChapters: List<UnifiedLibraryLogic.Entry> = emptyList(),
         val becauseRows: List<BecauseRow> = emptyList(),
         val popularRows: List<PopularRow> = emptyList(),
+        /** Feed currently appending a page for infinite scroll, if any. */
+        val catalogLoadingMoreFeed: CatalogFeed? = null,
+        /** Feeds whose sources have no further pages. */
+        val catalogExhaustedFeeds: Set<CatalogFeed> = emptySet(),
+        /** Asgard Verse picks from the server (see HomeRecommendation.kt). */
+        val recommendations: List<HomeRecommendation> = emptyList(),
+        /** True once a recommendations fetch settled (success or failure). */
+        val recommendationsLoaded: Boolean = false,
         /**
          * Library entries hidden by the content tier below
          * ALL — adult verdict or source warning — counted
@@ -2692,20 +2948,12 @@ class HomeScreenModel(
         val adult: Map<String, Boolean>,
     )
 
-    private fun <T> shuffleForCurrentSixHourWindow(
-        items: List<T>,
-        salt: Long = 0L,
-    ): List<T> {
-        if (items.size <= 1) return items
-        val slot = System.currentTimeMillis() / SIX_HOUR_MS
-        return items.shuffled(kotlin.random.Random(slot * 1_000_003L + salt))
-    }
-
     private companion object {
-        const val SIX_HOUR_MS = 6L * 60L * 60L * 1000L
         const val POPULAR_TIMEOUT_MS = 6_000L
         const val POPULAR_PAGE2_TIMEOUT_MS = 4_000L
         const val POPULAR_ROW_SIZE = 15
+        const val CATALOG_PAGE_SIZE = 30
+        const val RECOMMENDATIONS_TIMEOUT_MS = 8_000L
         const val FEATURED_COUNT = 5
 
         /** Concurrent popular-entry adult lookups. */

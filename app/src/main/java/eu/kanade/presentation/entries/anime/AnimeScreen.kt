@@ -1960,6 +1960,7 @@ private fun LazyGridScope.sharedEpisodeItems(
                     } else {
                         null
                     },
+                    coverUrl = anime.thumbnailUrl,
                     isNextUnseen = episodeItem.id == nextUnseenId,
                 )
             }

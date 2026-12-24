@@ -12,6 +12,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import tachiyomi.domain.ai.VerseAiChatRequest
 import tachiyomi.domain.ai.VerseAiChatResponse
 import tachiyomi.domain.ai.VerseAiLimitErrorResponse
+import tachiyomi.domain.ai.VerseAiSyncPullResponse
+import tachiyomi.domain.ai.VerseAiSyncPushRequest
 import tachiyomi.domain.backend.model.AddListItemRequest
 import tachiyomi.domain.backend.model.AnilistStatsResponse
 import tachiyomi.domain.backend.model.AvatarResponse
@@ -329,6 +331,26 @@ class VerseBackendApi(
             }
             return VerseAiChatResult.Unavailable
         }
+    }
+
+    /**
+     * Pulls the signed-in account's AI chat history snapshot
+     * (conversations, memories, deletion tombstones). Throws
+     * [VerseBackendException] when signed out or the endpoint is not
+     * deployed yet; callers treat sync as best-effort.
+     */
+    suspend fun pullAiChats(): VerseAiSyncPullResponse {
+        return decode(execute("GET", "/sync/ai-chats", null, authenticated = true))
+    }
+
+    /** Pushes the local AI chat history snapshot for server-side merge. */
+    suspend fun pushAiChats(request: VerseAiSyncPushRequest) {
+        execute(
+            method = "PUT",
+            path = "/sync/ai-chats",
+            bodyJson = json.encodeToString(VerseAiSyncPushRequest.serializer(), request),
+            authenticated = true,
+        )
     }
 
     // endregion

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -146,15 +147,12 @@ import tachiyomi.i18n.verse_discover_no_match
 import tachiyomi.i18n.verse_discover_no_results
 import tachiyomi.i18n.verse_discover_open_sources
 import tachiyomi.i18n.verse_discover_popular_searches
-import tachiyomi.i18n.verse_discover_search_empty_sources
 import tachiyomi.i18n.verse_discover_search_no_match_no_sources
 import tachiyomi.i18n.verse_discover_search_no_sources
-import tachiyomi.i18n.verse_discover_search_partial
 import tachiyomi.i18n.verse_discover_search_partial_empty
 import tachiyomi.i18n.verse_discover_search_prompt
 import tachiyomi.i18n.verse_discover_search_sources_off
 import tachiyomi.i18n.verse_discover_search_unreachable
-import tachiyomi.i18n.verse_discover_source_load_error
 import tachiyomi.i18n.verse_discover_sources_language_hidden
 import tachiyomi.i18n.verse_discover_sources_tier_hidden
 import tachiyomi.i18n.verse_discover_trending
@@ -574,9 +572,6 @@ data class UnifiedSearchScreen(
                                 ),
                             )
                         }
-                    },
-                    onRetrySource = { section ->
-                        screenModel.retrySource(section.sourceId, section.isAnime)
                     },
                     onRetryAll = screenModel::retryAllFailed,
                     // The recovery actions take over from the
@@ -1345,7 +1340,6 @@ private fun ColumnScope.ResultsList(
     onTrendingClick: (TrendingWork) -> Unit,
     onPopularSearchClick: (String) -> Unit,
     onShowMore: (UnifiedSearchSection<UnifiedSearchScreenModel.UnifiedItem>) -> Unit,
-    onRetrySource: (UnifiedSearchSection<UnifiedSearchScreenModel.UnifiedItem>) -> Unit,
     onRetryAll: () -> Unit,
     onAddSources: () -> Unit,
     onChangeTier: () -> Unit,
@@ -1648,7 +1642,13 @@ private fun ColumnScope.ResultsList(
         }
     }
 
-    val shownSections = state.visibleSections.filter { it.status != SectionStatus.EMPTY }
+    // Failed and empty sources never render: no per-source
+    // error card, no empty header. Only when nothing at all
+    // answered do the terminal states above speak, with the
+    // single retry-all action.
+    val shownSections = state.visibleSections.filter {
+        it.status == SectionStatus.LOADING || it.status == SectionStatus.RESULTS
+    }
     // One polite "Loading…" announcement per loading state:
     // only the first loading section announces; later skeletons
     // stay silent instead of stacking duplicates.
@@ -1712,23 +1712,6 @@ private fun ColumnScope.ResultsList(
                 header()
             }
         }
-        // The note describes the sections on screen; while the
-        // typed query is still stale those sections answer the
-        // previous question, so the note waits with the empty
-        // summary instead of describing results the user has
-        // already typed past.
-        if (state.partialFailure && state.hasAnyResults && !state.isQueryStale) {
-            item(key = "partial-note") {
-                CompactErrorRow(
-                    message = stringResource(MR.strings.verse_discover_search_partial),
-                    onRetry = onRetryAll,
-                    modifier = Modifier.padding(
-                        horizontal = VerseSpacing.screen,
-                        vertical = VerseSpacing.sm,
-                    ),
-                )
-            }
-        }
         if (shownSections.isEmpty()) {
             // Searching with every section filtered out by language:
             // skeletons hold the screen, not a false empty state.
@@ -1745,7 +1728,6 @@ private fun ColumnScope.ResultsList(
         ) { section ->
             SourceSection(
                 section = section,
-                onUserScroll = onUserScroll,
                 // The subtitle describes the question the section
                 // answers: the searched genre, which outlives the
                 // live genre's first-keystroke clearing.
@@ -1755,33 +1737,7 @@ private fun ColumnScope.ResultsList(
                     firstLoadingSectionKey,
                 onItemClick = onItemClick,
                 onShowMore = { onShowMore(section) },
-                onRetry = { onRetrySource(section) },
             )
-        }
-        // While the typed query is stale the summary would describe
-        // the previous question beside the new one's skeletons;
-        // it waits until the sections answer what is typed. A
-        // retry flight waits the same way: the count is not
-        // final while a section is still answering.
-        if (!state.isSearching &&
-            !state.isRetrying &&
-            !state.isQueryStale &&
-            state.emptySectionCount > 0
-        ) {
-            item(key = "empty-summary") {
-                Text(
-                    text = stringResource(
-                        MR.strings.verse_discover_search_empty_sources,
-                        state.emptySectionCount,
-                    ),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(
-                        horizontal = VerseSpacing.screen,
-                        vertical = VerseSpacing.lg,
-                    ),
-                )
-            }
         }
         if (uninstalledSourcesFooter != null &&
             !state.isSearching &&
@@ -1997,61 +1953,76 @@ private fun SearchPrompt(
 @Composable
 private fun SourceSection(
     section: UnifiedSearchSection<UnifiedSearchScreenModel.UnifiedItem>,
-    onUserScroll: () -> Unit,
     genreSearchedByName: Boolean,
     // Only the first loading section of a search announces
     // "Loading…"; the rest render silent skeletons.
     announceLoading: Boolean,
     onItemClick: (UnifiedSearchScreenModel.UnifiedItem) -> Unit,
     onShowMore: () -> Unit,
-    onRetry: () -> Unit,
 ) {
-    // Hoisted above the status branches so the hook order
-    // never depends on the section's state; while the
-    // section loads or errors the collectors simply never
-    // fire. The row has no programmatic scroll, so no
-    // guard is needed.
-    val rowState = rememberLazyListState()
-    CancelOnRowScroll(rowState, onUserScroll)
-    Column(modifier = Modifier.fillMaxWidth()) {
-        SectionHeader(
-            title = section.sourceName,
-            subtitle = sectionSubtitle(section, genreSearchedByName),
-            actionLabel = if (section.status == SectionStatus.RESULTS) {
-                stringResource(MR.strings.unified_search_show_more)
-            } else {
-                null
-            },
-            onAction = if (section.status == SectionStatus.RESULTS) onShowMore else null,
-        )
+    when (section.status) {
+        // Pending sources hold a subtle skeleton only; when
+        // they answer it becomes results, and when they fail
+        // the section disappears without a trace (the caller
+        // filters ERROR/EMPTY out entirely).
+        SectionStatus.LOADING -> SkeletonRow(announce = announceLoading)
 
-        when (section.status) {
-            SectionStatus.LOADING -> SkeletonRow(
-                showTitle = false,
-                announce = announceLoading,
+        SectionStatus.RESULTS -> Column(modifier = Modifier.fillMaxWidth()) {
+            SectionHeader(
+                title = section.sourceName,
+                subtitle = sectionSubtitle(section, genreSearchedByName),
+                actionLabel = stringResource(MR.strings.unified_search_show_more),
+                onAction = onShowMore,
             )
+            ResultsGrid(section = section, onItemClick = onItemClick)
+        }
 
-            SectionStatus.EMPTY -> Unit
+        SectionStatus.EMPTY, SectionStatus.ERROR -> Unit
+    }
+}
 
-            SectionStatus.ERROR -> CompactErrorRow(
-                message = stringResource(
-                    MR.strings.verse_discover_source_load_error,
-                    section.sourceName,
-                ),
-                onRetry = onRetry,
-                modifier = Modifier.padding(horizontal = VerseSpacing.screen),
-            )
+/**
+ * Clean adaptive cover grid: two rows at catalogue cover width,
+ * the rest behind Show more. An exact match beyond the cap
+ * takes the last slot so the highlight is never cut off.
+ */
+@Composable
+private fun ResultsGrid(
+    section: UnifiedSearchSection<UnifiedSearchScreenModel.UnifiedItem>,
+    onItemClick: (UnifiedSearchScreenModel.UnifiedItem) -> Unit,
+) {
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = VerseSpacing.screen),
+    ) {
+        val columns = maxOf(3, (maxWidth / 110.dp).toInt())
+        val cap = columns * 2
+        val exact = section.items.firstOrNull { it.isExactMatch }
+        val shown = when {
+            section.items.size <= cap -> section.items
 
-            SectionStatus.RESULTS -> LazyRow(
-                state = rowState,
-                contentPadding = PaddingValues(horizontal = VerseSpacing.screen),
-                horizontalArrangement = Arrangement.spacedBy(VerseSpacing.coverGap),
-            ) {
-                items(section.items, key = { it.key }) { item ->
-                    UnifiedItemCard(
-                        item = item,
-                        onClick = { onItemClick(item) },
-                    )
+            exact != null && exact !in section.items.take(cap) ->
+                section.items.take(cap - 1) + exact
+
+            else -> section.items.take(cap)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(VerseSpacing.lg)) {
+            shown.chunked(columns).forEach { rowItems ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(VerseSpacing.coverGap),
+                ) {
+                    rowItems.forEach { item ->
+                        UnifiedItemCard(
+                            item = item,
+                            onClick = { onItemClick(item) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    repeat(columns - rowItems.size) {
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
                 }
             }
         }
@@ -2075,6 +2046,9 @@ private fun sectionSubtitle(
         parts += workTypeLabel(WorkType.fromSourceLanguage(section.sourceLang))
     }
     parts += LocaleHelper.getLocalizedDisplayName(section.sourceLang)
+    if (section.status == SectionStatus.RESULTS) {
+        parts += section.items.size.toString()
+    }
     if (genreSearchedByName) {
         parts += stringResource(MR.strings.verse_search_genre_by_name)
     }
@@ -2085,14 +2059,17 @@ private fun sectionSubtitle(
 private fun UnifiedItemCard(
     item: UnifiedSearchScreenModel.UnifiedItem,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val coverData = item.manga?.asMangaCover() ?: item.anime?.asAnimeCover()
-    Column {
+    Column(modifier = modifier) {
         Box {
             CoverCard(
                 coverData = coverData,
                 title = item.title,
                 onClick = onClick,
+                modifier = Modifier.fillMaxWidth(),
+                width = null,
                 badge = if (item.typeContentDerived && item.anime == null) {
                     workTypeLabel(item.type)
                 } else {
@@ -2106,8 +2083,8 @@ private fun UnifiedItemCard(
                 // The highlight frames the cover only, not the title.
                 Box(
                     modifier = Modifier
-                        .width(VerseCover.rowWidth)
-                        .height(VerseCover.rowWidth * 3 / 2)
+                        .fillMaxWidth()
+                        .aspectRatio(VerseCover.ASPECT_RATIO)
                         .border(
                             width = 2.dp,
                             color = verseGoldTextColor(),

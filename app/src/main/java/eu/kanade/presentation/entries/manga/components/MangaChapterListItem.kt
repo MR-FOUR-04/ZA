@@ -14,12 +14,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Circle
+import androidx.compose.material.icons.outlined.Book
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkRemove
 import androidx.compose.material.icons.outlined.Delete
@@ -35,15 +35,19 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import eu.kanade.presentation.entries.components.DotSeparatorText
+import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import me.saket.swipe.SwipeableActionsBox
@@ -64,8 +68,9 @@ import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.selectedBackground
 
 /**
- * Chapter row: number badge, title, date, read state, and download state.
- * Every state is readable at a glance — no mystery icons.
+ * Chapter row: cover thumbnail, title, date, read state, and download
+ * state. The chapter number lives in the title text; the thumbnail slot
+ * shows the work's cover instead of a number badge.
  */
 @Composable
 fun MangaChapterListItem(
@@ -87,6 +92,7 @@ fun MangaChapterListItem(
     onChapterSwipe: (LibraryPreferences.ChapterSwipeAction) -> Unit,
     modifier: Modifier = Modifier,
     chapterNumberLabel: String? = null,
+    coverUrl: String? = null,
     isNextUnread: Boolean = false,
 ) {
     val start = getSwipeAction(
@@ -147,41 +153,14 @@ fun MangaChapterListItem(
                 .padding(start = 12.dp, top = 10.dp, end = 4.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The badge slot is always reserved so titles never shift; it
-            // grows past 52dp for long numbers like 1000.5.
-            Box(
-                modifier = Modifier
-                    .widthIn(min = 52.dp)
-                    .height(52.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(
-                        if (isNextUnread) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainerHighest
-                        },
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                val badgeLabel = chapterNumberLabel ?: "–"
-                Text(
-                    text = badgeLabel,
-                    style = if (badgeLabel.length >= 4) {
-                        MaterialTheme.typography.labelLarge
-                    } else {
-                        MaterialTheme.typography.titleMedium
-                    },
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    color = if (isNextUnread) {
-                        MaterialTheme.colorScheme.onPrimary
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    },
-                    modifier = Modifier.padding(horizontal = 6.dp),
-                )
-            }
+            ChapterCoverThumbnail(
+                coverUrl = coverUrl,
+                // No visible number in the slot, but TalkBack still
+                // announces it before the title.
+                contentDescription = chapterNumberLabel ?: "",
+                isNextUnread = isNextUnread,
+                read = read,
+            )
             Spacer(modifier = Modifier.width(14.dp))
             Column(
                 modifier = Modifier.weight(1f),
@@ -299,6 +278,60 @@ fun MangaChapterListItem(
                     onClick = onDownloadClick,
                 )
             }
+        }
+    }
+}
+
+/**
+ * Fixed 52dp cover slot (the old number-badge footprint) so titles never
+ * shift between rows. Next-unread gets a primary ring on top of the row's
+ * border and "Next" chip; read chapters dim like their titles. A missing
+ * cover falls back to a book icon on a neutral surface — never a number.
+ * A cover that fails to load shows ItemCover's error artwork.
+ */
+@Composable
+private fun ChapterCoverThumbnail(
+    coverUrl: String?,
+    contentDescription: String,
+    isNextUnread: Boolean,
+    read: Boolean,
+) {
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier = Modifier
+            .size(52.dp)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .border(
+                width = if (isNextUnread) 2.dp else 1.dp,
+                color = if (isNextUnread) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                },
+                shape = shape,
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (!coverUrl.isNullOrBlank()) {
+            ItemCover.Square(
+                data = ImageRequest.Builder(LocalContext.current)
+                    .data(coverUrl)
+                    .crossfade(true)
+                    .build(),
+                contentDescription = contentDescription,
+                shape = shape,
+                modifier = Modifier
+                    .size(52.dp)
+                    .then(if (read) Modifier.alpha(0.55f) else Modifier),
+            )
+        } else {
+            Icon(
+                imageVector = Icons.Outlined.Book,
+                contentDescription = contentDescription,
+                modifier = Modifier.size(24.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

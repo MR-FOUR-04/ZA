@@ -13,7 +13,9 @@ import eu.kanade.domain.source.manga.interactor.ToggleMangaSource
 import eu.kanade.domain.source.manga.interactor.ToggleMangaSourcePin
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
+import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
+import eu.kanade.tachiyomi.extension.manga.model.MangaExtension
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
@@ -66,7 +68,20 @@ class SourcesScreenModel(
         val isPinned: Boolean,
         val mangaSource: tachiyomi.domain.source.manga.model.Source? = null,
         val animeSource: tachiyomi.domain.source.anime.model.AnimeSource? = null,
+        /** Package of the installed extension providing this source, if known. */
+        val extensionPkgName: String? = null,
+        /** Installed extension version, shown beside the language. */
+        val extensionVersionName: String? = null,
     ) {
+        /**
+         * The user can remove this source's extension from the
+         * sources room. Local sources are built in and stay;
+         * a source whose extension is unknown (still loading,
+         * or untrusted) offers no uninstall here.
+         */
+        val canUninstall: Boolean
+            get() = !isLocal && extensionPkgName != null
+
         val key: String
             get() = "${if (isAnime) "anime" else "manga"}-$id"
 
@@ -81,6 +96,20 @@ class SourcesScreenModel(
     }
 
     private var observeJob: Job? = null
+
+    /**
+     * Latest installed extensions per side, kept so an uninstall
+     * tap (a source row, or an installed picker row that only
+     * knows its package) resolves the exact extension object
+     * the managers uninstall. Refreshed by the same flows that
+     * build the room state, so a removed extension drops out
+     * and its rows disappear with it.
+     */
+    @Volatile
+    private var installedMangaExtensions: List<MangaExtension.Installed> = emptyList()
+
+    @Volatile
+    private var installedAnimeExtensions: List<AnimeExtension.Installed> = emptyList()
 
     init {
         observe()
@@ -126,6 +155,28 @@ class SourcesScreenModel(
                     // propagates into the hidden count so the
                     // hiding stays explained while a broken
                     // source is installed.
+                    installedMangaExtensions =
+                        mangaExtensions.installed + mangaExtensions.updates
+                    installedAnimeExtensions =
+                        animeExtensions.installed + animeExtensions.updates
+                    // Source id -> its installed extension, so each
+                    // row knows its package (uninstall) and version.
+                    val mangaExtensionBySourceId = installedMangaExtensions
+                        .flatMap { extension ->
+                            extension.sources.mapNotNull { source ->
+                                runCatching { source.id }.getOrNull()
+                                    ?.let { it to extension }
+                            }
+                        }
+                        .toMap()
+                    val animeExtensionBySourceId = installedAnimeExtensions
+                        .flatMap { extension ->
+                            extension.sources.mapNotNull { source ->
+                                runCatching { source.id }.getOrNull()
+                                    ?.let { it to extension }
+                            }
+                        }
+                        .toMap()
                     var mangaIdFailure = false
                     val mangaWarnings = (mangaExtensions.installed + mangaExtensions.updates)
                         .flatMap { extension ->
@@ -160,6 +211,9 @@ class SourcesScreenModel(
                                 type = WorkType.fromSourceLanguage(source.lang),
                                 isPinned = tachiyomi.domain.source.manga.model.Pin.Pinned in source.pin,
                                 mangaSource = source,
+                                extensionPkgName = mangaExtensionBySourceId[source.id]?.pkgName,
+                                extensionVersionName = mangaExtensionBySourceId[source.id]
+                                    ?.versionName,
                             )
                         } +
                             animeSources.map { source ->
@@ -171,6 +225,10 @@ class SourcesScreenModel(
                                     type = WorkType.ANIME,
                                     isPinned = tachiyomi.domain.source.anime.model.Pin.Pinned in source.pin,
                                     animeSource = source,
+                                    extensionPkgName = animeExtensionBySourceId[source.id]
+                                        ?.pkgName,
+                                    extensionVersionName = animeExtensionBySourceId[source.id]
+                                        ?.versionName,
                                 )
                             }
                         ).distinctBy { it.key }
@@ -304,6 +362,34 @@ class SourcesScreenModel(
                 // The list refreshes from its flows; a failed toggle
                 // simply leaves the source as it was.
             }
+        }
+    }
+
+    /**
+     * Uninstalls the extension behind an installed source row,
+     * through the same extension managers the extension screens
+     * use. The room and picker refresh from their flows once
+     * the package is gone, and the source can be installed
+     * again later from the picker above.
+     */
+    fun uninstallSource(source: SourceItem) {
+        val pkgName = source.extensionPkgName ?: return
+        uninstallExtension(pkgName, source.isAnime)
+    }
+
+    /** Uninstalls an installed extension by package (picker rows). */
+    fun uninstallExtension(pkgName: String, isAnime: Boolean) {
+        try {
+            if (isAnime) {
+                installedAnimeExtensions.firstOrNull { it.pkgName == pkgName }
+                    ?.let { animeExtensionManager.uninstallExtension(it) }
+            } else {
+                installedMangaExtensions.firstOrNull { it.pkgName == pkgName }
+                    ?.let { mangaExtensionManager.uninstallExtension(it) }
+            }
+        } catch (_: Exception) {
+            // The list refreshes from its flows; a failed
+            // uninstall simply leaves the source as it was.
         }
     }
 

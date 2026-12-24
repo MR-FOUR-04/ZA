@@ -5,13 +5,20 @@ import android.net.Uri
 import androidx.compose.runtime.Immutable
 import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import eu.kanade.tachiyomi.data.ai.VerseAiChatSync
 import eu.kanade.tachiyomi.data.ai.VerseAiImageEncoder
 import eu.kanade.tachiyomi.data.ai.VerseAiSourceIndex
 import eu.kanade.tachiyomi.data.ai.VerseAiStore
 import eu.kanade.tachiyomi.data.backend.VerseAiChatResult
+import eu.kanade.tachiyomi.data.backend.VerseAuthManager
+import eu.kanade.tachiyomi.data.backend.VerseAuthState
 import eu.kanade.tachiyomi.data.backend.VerseBackendApi
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
@@ -38,11 +45,15 @@ class VerseAiScreenModel(
     private val backendApi: VerseBackendApi = Injekt.get(),
     private val store: VerseAiStore = Injekt.get(),
     private val sourceIndex: VerseAiSourceIndex = Injekt.get(),
+    private val authManager: VerseAuthManager = Injekt.get(),
+    private val chatSync: VerseAiChatSync = VerseAiChatSync(store, backendApi),
 ) : StateScreenModel<VerseAiScreenModel.State>(State()) {
 
     private val _events = Channel<Event>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
     private val stateMutex = Mutex()
+    private val syncMutex = Mutex()
+    private var pushJob: Job? = null
 
     init {
         screenModelScope.launchIO {
@@ -64,6 +75,60 @@ class VerseAiScreenModel(
                     )
                 }
             }
+            // Account sync: restore history after clear-data/reinstall and
+            // upload chats created before sign-in. Fires immediately when
+            // already signed in, and again on every later sign-in.
+            authManager.state
+                .map { (it as? VerseAuthState.SignedIn)?.user?.id }
+                .distinctUntilChanged()
+                .collect { userId ->
+                    if (userId != null) syncWithAccount()
+                }
+        }
+    }
+
+    /**
+     * Pulls the account snapshot, merges it with local history, and
+     * applies the result. Best-effort: offline or a backend without the
+     * sync endpoints leaves local history untouched.
+     */
+    private suspend fun syncWithAccount() {
+        syncMutex.withLock {
+            val current = state.value
+            val merged = chatSync.sync(current.conversations, current.memories) ?: return
+            stateMutex.withLock {
+                mutableState.update { cur ->
+                    // Keep anything created while the sync was in flight.
+                    val conversations = VerseAiChatSync.mergeConversations(
+                        cur.conversations,
+                        merged.conversations,
+                        merged.tombstones.conversations,
+                    )
+                    val memories = VerseAiChatSync.mergeMemories(
+                        cur.memories,
+                        merged.memories,
+                        merged.tombstones.memories,
+                    )
+                    cur.copy(
+                        conversations = conversations,
+                        memories = memories,
+                        activeConversationId = cur.activeConversationId
+                            ?.takeIf { id -> conversations.any { it.id == id } }
+                            ?: conversations.firstOrNull()?.id,
+                    )
+                }
+            }
+        }
+    }
+
+    /** Debounced best-effort push of the current snapshot to the account. */
+    private fun schedulePush() {
+        if (!authManager.isSignedIn) return
+        pushJob?.cancel()
+        pushJob = screenModelScope.launchIO {
+            delay(PUSH_DEBOUNCE_MS)
+            val current = state.value
+            chatSync.push(current.conversations, current.memories)
         }
     }
 
@@ -109,8 +174,10 @@ class VerseAiScreenModel(
                         },
                     )
                 }
+                store.addConversationTombstone(id)
                 store.saveConversations(updatedToSave)
             }
+            schedulePush()
         }
     }
 
@@ -123,8 +190,10 @@ class VerseAiScreenModel(
                     updatedToSave = updated
                     current.copy(memories = updated)
                 }
+                store.addMemoryTombstone(id)
                 store.saveMemories(updatedToSave)
             }
+            schedulePush()
         }
     }
 
@@ -218,23 +287,9 @@ class VerseAiScreenModel(
 
         screenModelScope.launchIO {
             try {
-                // Encode attached images on-device (rejecting videos if any slipped through)
-                val encodedImages = mutableListOf<String>()
-                var sawVideo = false
-                for (att in imagesToSend.take(VerseAiParser.MAX_IMAGES_PER_MESSAGE)) {
-                    when (val res = VerseAiImageEncoder.encode(appContext, Uri.parse(att.uriString))) {
-                        is VerseAiImageEncoder.Result.Encoded -> encodedImages.add(res.dataUrl)
-                        VerseAiImageEncoder.Result.VideoNotSupported -> sawVideo = true
-                        VerseAiImageEncoder.Result.Failed -> Unit
-                    }
-                }
-                if (sawVideo) {
-                    _events.send(Event.VideoNotSupported)
-                }
-                if (prompt.isEmpty() && encodedImages.isEmpty()) {
-                    return@launchIO
-                }
-
+                // Persist the user message FIRST, before image encoding or
+                // any network work, so process death mid-reply can never
+                // lose a sent message.
                 // Atomically persist user message
                 val updatedConv = stateMutex.withLock {
                     var resultConv: VerseAiConversation? = null
@@ -259,6 +314,36 @@ class VerseAiScreenModel(
                     }
                     store.saveConversations(toSave)
                     resultConv!!
+                }
+
+                schedulePush()
+
+                // Encode attached images on-device (rejecting videos if any slipped through)
+                val encodedImages = mutableListOf<String>()
+                var sawVideo = false
+                for (att in imagesToSend.take(VerseAiParser.MAX_IMAGES_PER_MESSAGE)) {
+                    when (val res = VerseAiImageEncoder.encode(appContext, Uri.parse(att.uriString))) {
+                        is VerseAiImageEncoder.Result.Encoded -> encodedImages.add(res.dataUrl)
+                        VerseAiImageEncoder.Result.VideoNotSupported -> sawVideo = true
+                        VerseAiImageEncoder.Result.Failed -> Unit
+                    }
+                }
+                if (sawVideo) {
+                    _events.send(Event.VideoNotSupported)
+                }
+                if (prompt.isEmpty() && encodedImages.isEmpty()) {
+                    appendAssistantMessage(
+                        convId,
+                        VerseAiMessage(
+                            id = UUID.randomUUID().toString(),
+                            role = "assistant",
+                            content = "",
+                            timestampMs = System.currentTimeMillis(),
+                            isError = true,
+                            errorKind = ERROR_UNAVAILABLE,
+                        ),
+                    )
+                    return@launchIO
                 }
 
                 // Step 2: Gather real candidates from user's installed sources ONLY for recommendation intent
@@ -430,6 +515,7 @@ class VerseAiScreenModel(
             }
             toSave?.let { store.saveMemories(it) }
         }
+        schedulePush()
     }
 
     private suspend fun appendAssistantMessage(convId: String, message: VerseAiMessage) {
@@ -451,6 +537,7 @@ class VerseAiScreenModel(
             }
             store.saveConversations(toSave)
         }
+        schedulePush()
     }
 
     private fun buildSteps(
@@ -507,5 +594,6 @@ class VerseAiScreenModel(
         const val ERROR_DAILY_LIMIT = "daily_limit"
         const val ERROR_UNAVAILABLE = "unavailable"
         private const val TOTAL_REPLY_TIMEOUT_MS = 52_000L
+        private const val PUSH_DEBOUNCE_MS = 1_200L
     }
 }

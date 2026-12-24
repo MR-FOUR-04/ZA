@@ -1423,6 +1423,7 @@ private fun LazyListScope.sharedChapterItems(
                     } else {
                         null
                     },
+                    coverUrl = manga.thumbnailUrl,
                     isNextUnread = item.id == nextUnreadId,
                 )
             }

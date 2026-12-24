@@ -49,6 +49,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -81,6 +82,8 @@ import tachiyomi.domain.ai.VerseAiMemory
 import tachiyomi.domain.ai.VerseAiStepKind
 import tachiyomi.domain.ai.VerseAiStepStatus
 import tachiyomi.domain.ai.VerseAiThinkingStep
+import tachiyomi.domain.entries.anime.model.AnimeCover
+import tachiyomi.domain.entries.manga.model.MangaCover
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.verse_ai_drawer_history_empty
 import tachiyomi.i18n.verse_ai_drawer_new_chat
@@ -329,30 +332,7 @@ internal fun VerseAiWorkCard(
                 .fillMaxWidth()
                 .padding(VerseSpacing.sm),
         ) {
-            Box(
-                modifier = Modifier
-                    .width(48.dp)
-                    .height(68.dp)
-                    .clip(RoundedCornerShape(VerseRadius.cover))
-                    .background(MaterialTheme.colorScheme.surfaceContainer),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (!card.thumbnailUrl.isNullOrBlank()) {
-                    AsyncImage(
-                        model = card.thumbnailUrl,
-                        contentDescription = card.title,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.matchParentSize(),
-                    )
-                } else {
-                    Icon(
-                        imageVector = Icons.Outlined.BookmarkBorder,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
-            }
+            VerseAiCardCover(card)
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -384,6 +364,98 @@ internal fun VerseAiWorkCard(
                 contentDescription = null,
                 tint = verseAccentTextColor(),
             )
+        }
+    }
+}
+
+/**
+ * Cover for an AI recommendation card.
+ *
+ * Loads through [MangaCover]/[AnimeCover] instead of the raw thumbnail URL:
+ * the cover fetchers attach the source's own headers (Referer/User-Agent/
+ * cookies), which many source CDNs require — a bare URL request is answered
+ * 403 and the card stayed blank. When the source cover is missing or still
+ * fails, falls back to the AniList/Jikan metadata cover for the title,
+ * then to a placeholder icon.
+ */
+@Composable
+private fun VerseAiCardCover(card: VerseAiCardRef) {
+    var sourceCoverFailed by remember(card.id, card.thumbnailUrl) { mutableStateOf(false) }
+    val hasSourceCover = !card.thumbnailUrl.isNullOrBlank() && !sourceCoverFailed
+    val fallbackCoverUrl by androidx.compose.runtime.produceState<String?>(
+        initialValue = null,
+        key1 = card.title,
+        key2 = hasSourceCover,
+    ) {
+        if (hasSourceCover) {
+            value = null
+        } else {
+            val service = uy.kohesive.injekt.Injekt
+                .get<eu.kanade.tachiyomi.data.metadata.WorkMetadataService>()
+            val isAnime = card.type.equals("anime", ignoreCase = true)
+            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching {
+                    service.getMetadata(card.title, isAnime = isAnime, anilistId = null)
+                        ?.coverUrl?.takeIf { it.isNotBlank() }
+                        ?: service.getMetadata(card.title, isAnime = !isAnime, anilistId = null)
+                            ?.coverUrl?.takeIf { it.isNotBlank() }
+                }.getOrNull()
+            }
+        }
+    }
+    Box(
+        modifier = Modifier
+            .width(48.dp)
+            .height(68.dp)
+            .clip(RoundedCornerShape(VerseRadius.cover))
+            .background(MaterialTheme.colorScheme.surfaceContainer),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.BookmarkBorder,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(22.dp),
+        )
+        when {
+            hasSourceCover -> {
+                // isFavorite=false: cards are not necessarily library
+                // entries, so use Coil disk cache, not the library cover
+                // cache file (which errors when absent).
+                val model: Any = if (card.type.equals("anime", ignoreCase = true)) {
+                    AnimeCover(
+                        animeId = card.localId ?: -1L,
+                        sourceId = card.sourceId,
+                        isAnimeFavorite = false,
+                        url = card.thumbnailUrl,
+                        lastModified = 0L,
+                    )
+                } else {
+                    MangaCover(
+                        mangaId = card.localId ?: -1L,
+                        sourceId = card.sourceId,
+                        isMangaFavorite = false,
+                        url = card.thumbnailUrl,
+                        lastModified = 0L,
+                    )
+                }
+                AsyncImage(
+                    model = model,
+                    contentDescription = card.title,
+                    contentScale = ContentScale.Crop,
+                    onError = { sourceCoverFailed = true },
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
+
+            fallbackCoverUrl != null -> {
+                AsyncImage(
+                    model = fallbackCoverUrl,
+                    contentDescription = card.title,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
         }
     }
 }

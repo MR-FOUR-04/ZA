@@ -24,11 +24,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -41,13 +42,13 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.WifiOff
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -157,19 +158,23 @@ import tachiyomi.i18n.home_new_chapters_title
 import tachiyomi.i18n.home_trending_title
 import tachiyomi.i18n.label_home
 import tachiyomi.i18n.label_library
-import tachiyomi.i18n.popular
+import tachiyomi.i18n.latest
 import tachiyomi.i18n.verse_discover_change_content_setting
 import tachiyomi.i18n.verse_home_empty_message
 import tachiyomi.i18n.verse_home_error_message
 import tachiyomi.i18n.verse_home_featured_page
 import tachiyomi.i18n.verse_home_hero_view
 import tachiyomi.i18n.verse_home_offline_note
+import tachiyomi.i18n.verse_home_picks_empty
 import tachiyomi.i18n.verse_home_progress_chapters
 import tachiyomi.i18n.verse_home_progress_episodes
 import tachiyomi.i18n.verse_home_search_hint
+import tachiyomi.i18n.verse_home_tab_most_popular
+import tachiyomi.i18n.verse_home_tab_most_viewed
+import tachiyomi.i18n.verse_home_tab_picks
+import tachiyomi.i18n.verse_home_tab_top_rated
 import tachiyomi.i18n.verse_library_tier_hidden_count
 import tachiyomi.i18n.verse_library_tier_hidden_one
-import tachiyomi.i18n.work_type_anime
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
@@ -186,9 +191,10 @@ import uy.kohesive.injekt.injectLazy
  * the user has progress) -> Trending now -> New chapters & episodes
  * -> Because you read (when seeded) -> Top 10 trending (numbered
  * climax last). When AniList trending is unavailable, one unified
- * catalog (English first, Arabic beside it) mixes works from all
- * fetched sources into shared sections; source names never show
- * on Home.
+ * catalog mixes English and Arabic works from all fetched
+ * sources into one tabbed grid (Latest / Most viewed / Most
+ * popular / Top rated / Asgard Verse picks); source names never
+ * show on Home.
  */
 data object HomeTab : Tab {
 
@@ -226,29 +232,53 @@ data object HomeTab : Tab {
         // biometric gate on raises included) instead of
         // naming a count the user cannot act on.
         var showTierDialog by rememberSaveable { mutableStateOf(false) }
-        // Unified catalog language: English first/default,
-        // Arabic beside it. App UI language is untouched.
-        var catalogLanguage by rememberSaveable { mutableStateOf("en") }
-        val catalogRowsByLanguage = state.popularRows.groupBy {
-            it.sourceLang.trim().lowercase().substringBefore('-').substringBefore('_')
+        // Unified catalog: English and Arabic works mixed in one
+        // tabbed grid, no language toggle. Tab data mapping:
+        // Latest = sources' latest-updates feed; Most popular =
+        // sources' popular feed in source ranking order; Most
+        // viewed = the same popular feed re-ranked by how many
+        // sources carry the work (cross-source presence is the
+        // only view proxy sources expose); Top rated = AniList
+        // trending sorted by average score when available, else
+        // the popular feed by cross-source presence; Picks =
+        // server-driven Asgard Verse recommendations.
+        var catalogTabIndex by rememberSaveable { mutableStateOf(0) }
+        val catalogTab = HomeCatalogTab.entries[catalogTabIndex]
+        val popularFeedRows = remember(state.popularRows) {
+            state.popularRows.filter { it.feed == HomeScreenModel.CatalogFeed.POPULAR }
         }
-        // Never show an empty catalog while the other language
-        // has works: fall back to whichever language loaded.
-        val effectiveCatalogLanguage = when {
-            catalogRowsByLanguage[catalogLanguage].orEmpty().isNotEmpty() -> catalogLanguage
-            catalogRowsByLanguage["en"].orEmpty().isNotEmpty() -> "en"
-            else -> "ar"
+        val latestFeedRows = remember(state.popularRows) {
+            state.popularRows.filter { it.feed == HomeScreenModel.CatalogFeed.LATEST }
         }
-        val catalogRows = catalogRowsByLanguage[effectiveCatalogLanguage].orEmpty()
-        val catalogMangaItems = remember(catalogRows) {
-            catalogItems(catalogRows, isAnime = false)
+        val latestItems = remember(latestFeedRows) {
+            interleaveCatalogItems(
+                catalogItems(latestFeedRows, isAnime = false),
+                catalogItems(latestFeedRows, isAnime = true),
+            )
         }
-        val catalogAnimeItems = remember(catalogRows) {
-            catalogItems(catalogRows, isAnime = true)
+        val mostPopularItems = remember(popularFeedRows) {
+            interleaveCatalogItems(
+                catalogItems(popularFeedRows, isAnime = false),
+                catalogItems(popularFeedRows, isAnime = true),
+            )
         }
-        val catalogTrendingItems = remember(catalogMangaItems, catalogAnimeItems) {
-            interleaveCatalogItems(catalogMangaItems, catalogAnimeItems)
-                .take(CATALOG_TRENDING_SIZE)
+        val mostViewedItems = remember(mostPopularItems) {
+            mostPopularItems.sortedByDescending { it.sourceCount }
+        }
+        val topRatedWorks = remember(state.trending) {
+            state.trending.sortedByDescending { it.averageScore ?: -1 }
+        }
+        val catalogItemsForTab = when (catalogTab) {
+            HomeCatalogTab.LATEST -> latestItems
+            HomeCatalogTab.MOST_VIEWED -> mostViewedItems
+            HomeCatalogTab.MOST_POPULAR -> mostPopularItems
+            HomeCatalogTab.TOP_RATED -> mostViewedItems
+            HomeCatalogTab.PICKS -> emptyList()
+        }
+        val catalogFeedForTab = when (catalogTab) {
+            HomeCatalogTab.LATEST -> HomeScreenModel.CatalogFeed.LATEST
+            HomeCatalogTab.PICKS -> null
+            else -> HomeScreenModel.CatalogFeed.POPULAR
         }
 
         val openEntry: (UnifiedLibraryLogic.Entry) -> Unit = { entry ->
@@ -341,11 +371,25 @@ data object HomeTab : Tab {
             }
         }
 
-        val listState = rememberLazyListState()
+        val gridState = rememberLazyGridState()
         LaunchedEffect(Unit) {
             requestScrollTopEvent.receiveAsFlow().collect {
-                listState.animateScrollToItem(0)
+                gridState.animateScrollToItem(0)
             }
+        }
+        // Infinite scroll: near the grid end, append the next
+        // page of the selected tab's feed from the same sources.
+        // The model guards concurrent loads and exhausted feeds.
+        LaunchedEffect(gridState, catalogFeedForTab) {
+            val feed = catalogFeedForTab ?: return@LaunchedEffect
+            snapshotFlow { gridState.layoutInfo }
+                .collect { info ->
+                    val total = info.totalItemsCount
+                    val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: 0
+                    if (total > 0 && lastVisible >= total - CATALOG_PREFETCH_THRESHOLD) {
+                        screenModel.loadMoreCatalog(feed)
+                    }
+                }
         }
         // Live connectivity: the offline note follows the network
         // mid-session instead of freezing at the last load. The
@@ -428,10 +472,17 @@ data object HomeTab : Tab {
             ) {
                 BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                     val viewportHeight = maxHeight
-                    LazyColumn(
-                        state = listState,
+                    LazyVerticalGrid(
+                        columns = GridCells.Adaptive(112.dp),
+                        state = gridState,
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = VerseSpacing.xl),
+                        contentPadding = PaddingValues(
+                            start = VerseSpacing.screen,
+                            end = VerseSpacing.screen,
+                            bottom = VerseSpacing.xl,
+                        ),
+                        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.coverGap),
+                        verticalArrangement = Arrangement.spacedBy(VerseSpacing.md),
                     ) {
                         // No setup cards or consent-style prompts before
                         // content (hard rule): Home always opens on
@@ -440,11 +491,11 @@ data object HomeTab : Tab {
                         // "Add sources" action; the first-run tour owns
                         // sources onboarding.
                         if (!state.hasAnyContent && !state.hasLoadedOnce) {
-                            item(key = "skeleton") {
+                            item(key = "skeleton", span = { GridItemSpan(maxLineSpan) }) {
                                 HomeSkeleton()
                             }
                         } else if (!state.hasAnyContent) {
-                            item(key = "empty") {
+                            item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
                                 // The hidden-titles note rides above
                                 // the empty/error state: when the
                                 // tier rule suppresses every library
@@ -563,7 +614,7 @@ data object HomeTab : Tab {
                                 }
                             }
                         } else {
-                            item(key = "hero") {
+                            item(key = "hero", span = { GridItemSpan(maxLineSpan) }) {
                                 // Hero space is reserved by the skeleton
                                 // until the first load resolves, so the
                                 // hero source never swaps with a jump.
@@ -577,7 +628,7 @@ data object HomeTab : Tab {
                                         HomeHeroCarousel(
                                             featured = state.featured,
                                             continueEntry = state.continueEntries.firstOrNull(),
-                                            popularRows = catalogRows,
+                                            popularRows = popularFeedRows,
                                             onOpenWork = openWork,
                                             onContinue = continueEntry,
                                             onOpenEntry = openEntry,
@@ -588,11 +639,11 @@ data object HomeTab : Tab {
                                 }
                             }
 
-                            if (state.trending.isEmpty() && state.popularRows.isNotEmpty()) {
-                                item(key = "catalog-language") {
-                                    CatalogLanguageControl(
-                                        selectedLanguage = effectiveCatalogLanguage,
-                                        onSelect = { catalogLanguage = it },
+                            if (state.popularRows.isNotEmpty()) {
+                                item(key = "catalog-tabs", span = { GridItemSpan(maxLineSpan) }) {
+                                    HomeCatalogTabs(
+                                        selectedIndex = catalogTabIndex,
+                                        onSelect = { catalogTabIndex = it },
                                     )
                                 }
                             }
@@ -612,7 +663,7 @@ data object HomeTab : Tab {
                                         state.popularRows.isNotEmpty()
                                     )
                             ) {
-                                item(key = "offline-note") {
+                                item(key = "offline-note", span = { GridItemSpan(maxLineSpan) }) {
                                     OfflineNoteRow()
                                 }
                             }
@@ -643,7 +694,7 @@ data object HomeTab : Tab {
                             // shows: consistent, and it carries the
                             // way back.
                             if (state.hiddenByTierCount > 0) {
-                                item(key = "hidden-note") {
+                                item(key = "hidden-note", span = { GridItemSpan(maxLineSpan) }) {
                                     HiddenByTierNoteRow(
                                         count = state.hiddenByTierCount,
                                         onClick = { showTierDialog = true },
@@ -652,7 +703,7 @@ data object HomeTab : Tab {
                             }
 
                             if (state.continueEntries.isNotEmpty()) {
-                                item(key = "continue") {
+                                item(key = "continue", span = { GridItemSpan(maxLineSpan) }) {
                                     SectionHeader(
                                         title = stringResource(MR.strings.home_continue_title),
                                         actionLabel = stringResource(MR.strings.label_library),
@@ -672,7 +723,7 @@ data object HomeTab : Tab {
                             }
 
                             if (state.trending.isNotEmpty()) {
-                                item(key = "trending") {
+                                item(key = "trending", span = { GridItemSpan(maxLineSpan) }) {
                                     SectionHeader(
                                         title = stringResource(MR.strings.home_trending_title),
                                         onAction = { tabNavigator.current = BrowseTab },
@@ -686,7 +737,7 @@ data object HomeTab : Tab {
                             }
 
                             if (state.newChapters.isNotEmpty()) {
-                                item(key = "new-chapters") {
+                                item(key = "new-chapters", span = { GridItemSpan(maxLineSpan) }) {
                                     SectionHeader(
                                         title = stringResource(MR.strings.home_new_chapters_title),
                                         onAction = { VerseDestinations.openUpdates(navigator) },
@@ -701,7 +752,7 @@ data object HomeTab : Tab {
                             }
 
                             state.becauseRows.forEach { row ->
-                                item(key = "because-${row.seedKey}") {
+                                item(key = "because-${row.seedKey}", span = { GridItemSpan(maxLineSpan) }) {
                                     SectionHeader(
                                         title = stringResource(
                                             MR.strings.home_because_title,
@@ -715,54 +766,116 @@ data object HomeTab : Tab {
                                 }
                             }
 
-                            // Unified catalog: works from every fetched
-                            // source of the effective language mixed
-                            // into shared sections, deduplicated, with
-                            // no source names on Home. Section actions
-                            // go to Discover, never to a source page.
-                            if (state.trending.isEmpty() && catalogRows.isNotEmpty()) {
-                                if (catalogTrendingItems.isNotEmpty()) {
-                                    item(key = "catalog-trending-$effectiveCatalogLanguage") {
-                                        SectionHeader(
-                                            title = stringResource(
-                                                MR.strings.home_trending_title,
-                                            ),
-                                            onAction = { tabNavigator.current = BrowseTab },
-                                            actionGold = false,
-                                        )
-                                        CatalogRow(
-                                            items = catalogTrendingItems,
-                                            onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
-                                            onOpenManga = { id -> navigator.push(MangaScreen(id)) },
+                            // Unified catalog grid for the selected
+                            // tab: English and Arabic works mixed,
+                            // deduplicated, no source names. The
+                            // grid appends further source pages
+                            // near its end (infinite scroll).
+                            if (catalogTab == HomeCatalogTab.PICKS) {
+                                if (state.recommendations.isEmpty()) {
+                                    item(
+                                        key = "catalog-picks-empty",
+                                        span = { GridItemSpan(maxLineSpan) },
+                                    ) {
+                                        if (state.recommendationsLoaded) {
+                                            Text(
+                                                text = stringResource(
+                                                    MR.strings.verse_home_picks_empty,
+                                                ),
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(vertical = VerseSpacing.xl),
+                                            )
+                                        } else {
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(vertical = VerseSpacing.xl),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                CircularProgressIndicator()
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    items(
+                                        count = state.recommendations.size,
+                                        key = { index ->
+                                            "pick-${state.recommendations[index].title}"
+                                        },
+                                    ) { index ->
+                                        val recommendation = state.recommendations[index]
+                                        CoverCard(
+                                            coverData = recommendation.coverUrl,
+                                            title = recommendation.title,
+                                            width = null,
+                                            onClick = {
+                                                navigator.push(
+                                                    UnifiedSearchScreen(
+                                                        initialQuery = recommendation.query,
+                                                        highlightTitles = listOf(
+                                                            recommendation.title,
+                                                        ),
+                                                        autoOpenSingleExact = true,
+                                                    ),
+                                                )
+                                            },
                                         )
                                     }
                                 }
-                                if (catalogMangaItems.isNotEmpty()) {
-                                    item(key = "catalog-reading-$effectiveCatalogLanguage") {
-                                        SectionHeader(
-                                            title = stringResource(MR.strings.popular),
-                                            onAction = { tabNavigator.current = BrowseTab },
-                                            actionGold = false,
-                                        )
-                                        CatalogRow(
-                                            items = catalogMangaItems.take(CATALOG_SECTION_SIZE),
-                                            onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
-                                            onOpenManga = { id -> navigator.push(MangaScreen(id)) },
-                                        )
-                                    }
+                            } else if (
+                                catalogTab == HomeCatalogTab.TOP_RATED &&
+                                topRatedWorks.isNotEmpty()
+                            ) {
+                                items(
+                                    count = topRatedWorks.size,
+                                    key = { index ->
+                                        "top-rated-${topRatedWorks[index].anilistId}"
+                                    },
+                                ) { index ->
+                                    val work = topRatedWorks[index]
+                                    CoverCard(
+                                        coverData = work.coverUrl,
+                                        title = work.title,
+                                        badge = workTypeLabel(work.type),
+                                        rating = formatVerseRating(work.averageScore),
+                                        subtitle = work.year?.toString(),
+                                        width = null,
+                                        onClick = { openWork(work) },
+                                    )
                                 }
-                                if (catalogAnimeItems.isNotEmpty()) {
-                                    item(key = "catalog-anime-$effectiveCatalogLanguage") {
-                                        SectionHeader(
-                                            title = stringResource(MR.strings.work_type_anime),
-                                            onAction = { tabNavigator.current = BrowseTab },
-                                            actionGold = false,
-                                        )
-                                        CatalogRow(
-                                            items = catalogAnimeItems.take(CATALOG_SECTION_SIZE),
-                                            onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
-                                            onOpenManga = { id -> navigator.push(MangaScreen(id)) },
-                                        )
+                            } else {
+                                items(
+                                    count = catalogItemsForTab.size,
+                                    key = { index ->
+                                        val item = catalogItemsForTab[index]
+                                        "catalog-${catalogTab.name}-" +
+                                            "${if (item.isAnime) "a" else "m"}-${item.entryId}"
+                                    },
+                                ) { index ->
+                                    CatalogCard(
+                                        item = catalogItemsForTab[index],
+                                        onOpenAnime = { id -> navigator.push(AnimeScreen(id)) },
+                                        onOpenManga = { id -> navigator.push(MangaScreen(id)) },
+                                    )
+                                }
+                                if (state.catalogLoadingMoreFeed != null &&
+                                    state.catalogLoadingMoreFeed == catalogFeedForTab
+                                ) {
+                                    item(
+                                        key = "catalog-loading-more",
+                                        span = { GridItemSpan(maxLineSpan) },
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(vertical = VerseSpacing.md),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            CircularProgressIndicator()
+                                        }
                                     }
                                 }
                             }
@@ -776,11 +889,8 @@ data object HomeTab : Tab {
     /** Trending-now row cap: the top works only, never a 40-cover row. */
     private const val TRENDING_ROW_SIZE = 12
 
-    /** Unified catalog mixed-section cap. */
-    private const val CATALOG_TRENDING_SIZE = 15
-
-    /** Unified catalog per-side section cap. */
-    private const val CATALOG_SECTION_SIZE = 20
+    /** Grid items from the end that trigger the next catalog page. */
+    private const val CATALOG_PREFETCH_THRESHOLD = 9
 }
 
 @Composable
@@ -1467,7 +1577,7 @@ private fun PopularHero(
                 // Genre/type only: source names never show on Home.
                 metaText = localizedGenreLabel(VerseGenres.subtitleGenre(manga.genre))
                     ?: heroTypeLabel
-                    ?: stringResource(MR.strings.popular),
+                    ?: stringResource(MR.strings.verse_home_tab_most_popular),
                 showStar = false,
                 progress = 0f,
                 primaryLabel = stringResource(MR.strings.verse_home_hero_view),
@@ -2171,6 +2281,8 @@ private data class CatalogItem(
     val manga: Manga?,
     val anime: Anime?,
     val sourceLang: String,
+    /** How many fetched sources carry this work (Most viewed proxy). */
+    val sourceCount: Int = 1,
 ) {
     val isAnime: Boolean get() = anime != null
     val title: String get() = anime?.title ?: manga?.title.orEmpty()
@@ -2212,8 +2324,13 @@ private fun catalogItems(
                 "${if (isAnime) "a" else "m"}-$normalized"
             }
             val existing = byKey[key]
-            if (existing == null || (!existing.favorite && item.favorite)) {
-                byKey[key] = item
+            byKey[key] = when {
+                existing == null -> item
+
+                !existing.favorite && item.favorite ->
+                    item.copy(sourceCount = existing.sourceCount + 1)
+
+                else -> existing.copy(sourceCount = existing.sourceCount + 1)
             }
         }
     }
@@ -2234,86 +2351,93 @@ private fun interleaveCatalogItems(
     return mixed
 }
 
+/** Home catalog tabs, in display order. */
+private enum class HomeCatalogTab {
+    LATEST,
+    MOST_VIEWED,
+    MOST_POPULAR,
+    TOP_RATED,
+    PICKS,
+}
+
 /**
- * English first/default, Arabic beside it. Labels are the
- * languages' own names, so no localized strings are needed.
+ * Scrollable catalog tab row (Latest / Most viewed / Most
+ * popular / Top rated / Asgard Verse picks). Only these five
+ * tabs exist; there is no language toggle — English and Arabic
+ * works are mixed in every tab.
  */
 @Composable
-private fun CatalogLanguageControl(
-    selectedLanguage: String,
-    onSelect: (String) -> Unit,
+private fun HomeCatalogTabs(
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
 ) {
-    val languages = listOf("en" to "English", "ar" to "العربية")
-    SingleChoiceSegmentedButtonRow(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = VerseSpacing.screen)
-            .padding(top = VerseSpacing.md),
+    val labels = listOf(
+        stringResource(MR.strings.latest),
+        stringResource(MR.strings.verse_home_tab_most_viewed),
+        stringResource(MR.strings.popular),
+        stringResource(MR.strings.verse_home_tab_top_rated),
+        stringResource(MR.strings.verse_home_tab_picks),
+    )
+    ScrollableTabRow(
+        selectedTabIndex = selectedIndex,
+        edgePadding = 0.dp,
+        containerColor = Color.Transparent,
+        divider = {},
     ) {
-        languages.forEachIndexed { index, (code, label) ->
-            SegmentedButton(
-                selected = selectedLanguage == code,
-                onClick = { onSelect(code) },
-                shape = SegmentedButtonDefaults.itemShape(index, languages.size),
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text(label)
-            }
+        labels.forEachIndexed { index, label ->
+            Tab(
+                selected = selectedIndex == index,
+                onClick = { onSelect(index) },
+                text = { Text(label, maxLines = 1) },
+                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
 
+/** One catalog grid card: cover, type/genre badge line, title. */
 @Composable
-private fun CatalogRow(
-    items: List<CatalogItem>,
+private fun CatalogCard(
+    item: CatalogItem,
     onOpenAnime: (Long) -> Unit,
     onOpenManga: (Long) -> Unit,
 ) {
-    LazyRow(
-        contentPadding = PaddingValues(horizontal = VerseSpacing.screen),
-        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.coverGap),
-    ) {
-        items(
-            items,
-            key = { "${if (it.isAnime) "a" else "m"}-${it.entryId}" },
-        ) { item ->
-            val anime = item.anime
-            val manga = item.manga
-            if (anime != null) {
-                CoverCard(
-                    coverData = anime.asAnimeCover(),
-                    title = anime.title,
-                    badge = workTypeLabel(WorkType.ANIME),
-                    subtitle = localizedGenreLabel(
-                        VerseGenres.subtitleGenre(anime.genre),
-                    ),
-                    onClick = { onOpenAnime(anime.id) },
-                )
-            } else if (manga != null) {
-                // Classify the work itself, never the source: an
-                // Arabic source serving manhwa must not stamp
-                // "Manga" on every cover. Only a content-derived
-                // type badges the card; otherwise the localized
-                // genre carries the subtitle.
-                val classified = VerseWorkClassifier.classifyManga(
-                    manga.genre,
-                    item.sourceLang,
-                )
-                CoverCard(
-                    coverData = manga.asMangaCover(),
-                    title = manga.title,
-                    badge = if (classified.contentDerived) {
-                        workTypeLabel(classified.type)
-                    } else {
-                        null
-                    },
-                    subtitle = localizedGenreLabel(
-                        VerseGenres.subtitleGenre(manga.genre),
-                    ),
-                    onClick = { onOpenManga(manga.id) },
-                )
-            }
-        }
+    val anime = item.anime
+    val manga = item.manga
+    if (anime != null) {
+        CoverCard(
+            coverData = anime.asAnimeCover(),
+            title = anime.title,
+            badge = workTypeLabel(WorkType.ANIME),
+            subtitle = localizedGenreLabel(
+                VerseGenres.subtitleGenre(anime.genre),
+            ),
+            width = null,
+            onClick = { onOpenAnime(anime.id) },
+        )
+    } else if (manga != null) {
+        // Classify the work itself, never the source: an Arabic
+        // source serving manhwa must not stamp "Manga" on every
+        // cover. Only a content-derived type badges the card;
+        // otherwise the localized genre carries the subtitle.
+        val classified = VerseWorkClassifier.classifyManga(
+            manga.genre,
+            item.sourceLang,
+        )
+        CoverCard(
+            coverData = manga.asMangaCover(),
+            title = manga.title,
+            badge = if (classified.contentDerived) {
+                workTypeLabel(classified.type)
+            } else {
+                null
+            },
+            subtitle = localizedGenreLabel(
+                VerseGenres.subtitleGenre(manga.genre),
+            ),
+            width = null,
+            onClick = { onOpenManga(manga.id) },
+        )
     }
 }
 
