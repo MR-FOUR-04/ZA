@@ -89,8 +89,10 @@ object PanelIdentity {
      */
     fun chapterNumber(chapterNumber: Double): Double {
         if (!chapterNumber.isFinite() || chapterNumber < 0.0) return 0.0
-        val rounded = (chapterNumber * 1000).roundToInt() / 1000.0
-        return rounded.coerceIn(0.0, 100000.0)
+        // Clamp before scaling: huge inputs overflow Int when
+        // multiplied by 1000 and would wrap negative.
+        val clamped = chapterNumber.coerceIn(0.0, 100000.0)
+        return (clamped * 1000).roundToInt() / 1000.0
     }
 
     /** `12.0 -> "12"`, `12.50 -> "12.5"`, Western digits always. */
@@ -199,12 +201,12 @@ data class PanelCropRect(
         if (r - l < MIN_SIZE) {
             val center = (l + r) / 2f
             l = (center - MIN_SIZE / 2f).coerceIn(0f, 1f - MIN_SIZE)
-            r = l + MIN_SIZE
+            r = (l + MIN_SIZE + EPSILON).coerceAtMost(1f)
         }
         if (b - t < MIN_SIZE) {
             val center = (t + b) / 2f
             t = (center - MIN_SIZE / 2f).coerceIn(0f, 1f - MIN_SIZE)
-            b = t + MIN_SIZE
+            b = (t + MIN_SIZE + EPSILON).coerceAtMost(1f)
         }
         return PanelCropRect(l, t, r, b)
     }
@@ -221,6 +223,9 @@ data class PanelCropRect(
 
     companion object {
         const val MIN_SIZE = 0.05f
+
+        // Float guard so an expanded rect truly measures >= MIN_SIZE.
+        private const val EPSILON = 0.0001f
         val WHOLE_PAGE = PanelCropRect(0f, 0f, 1f, 1f)
 
         /** Rect from two drag corners, in any order. */
