@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import cafe.adriel.voyager.core.model.rememberScreenModel
+import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.entries.components.ItemCover
@@ -124,7 +125,7 @@ import java.util.Locale
  * never presented with the same certainty.
  */
 @Composable
-fun CalendarScreen(contentPadding: PaddingValues) {
+fun Screen.CalendarScreen(contentPadding: PaddingValues) {
     val navigator = LocalNavigator.currentOrThrow
     val screenModel = rememberScreenModel { CalendarScreenModel() }
     val state by screenModel.state.collectAsState()

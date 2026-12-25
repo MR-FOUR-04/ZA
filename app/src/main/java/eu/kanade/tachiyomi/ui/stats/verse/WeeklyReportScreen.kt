@@ -446,7 +446,7 @@ private fun WeeklyChartCard(report: WeeklyReportPayload) {
                         Box(
                             Modifier
                                 .width(28.dp)
-                                .height((8 + 84 * seconds / max).dp)
+                                .height((8 + 84 * seconds / max).toInt().dp)
                                 .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
                                 .background(Color(0xFFE8B84B)),
                         )

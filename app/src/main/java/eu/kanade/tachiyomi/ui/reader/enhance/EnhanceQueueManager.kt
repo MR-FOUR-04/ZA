@@ -1109,7 +1109,9 @@ class EnhanceQueueManager(
         }
 
         var attempt = 0
-        val bytes: ByteArray
+        // var: the retry loop below may assign more than once;
+        // only read after a successful load breaks the loop.
+        var bytes: ByteArray = ByteArray(0)
         while (true) {
             try {
                 bytes = page.loadBytes()

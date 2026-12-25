@@ -458,7 +458,7 @@ class ReleaseCalendarRepository(
         val animeProgressCache = ConcurrentHashMap<Long, CachedProgress>()
 
         fun <V> putBounded(cache: ConcurrentHashMap<Long, V>, key: Long, value: V) {
-            if (cache.size >= MAX_CACHE_ENTRIES && key !in cache) {
+            if (cache.size >= MAX_CACHE_ENTRIES && !cache.containsKey(key)) {
                 // Cheap bound: drop an arbitrary slice rather than
                 // tracking LRU order for a best-effort cache.
                 cache.keys.take(MAX_CACHE_ENTRIES / 4).forEach { cache.remove(it) }
