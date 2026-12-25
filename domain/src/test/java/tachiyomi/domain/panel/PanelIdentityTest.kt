@@ -154,7 +154,7 @@ class PanelIdentityTest {
         assertEquals(0.0, PanelIdentity.chapterNumber(Double.NaN))
         assertEquals(100000.0, PanelIdentity.chapterNumber(200000.0))
         // Server rounds to 3 decimals; client matches.
-        assertEquals(12.345, PanelIdentity.chapterNumber(12.3456), 0.0001)
+        assertEquals(12.346, PanelIdentity.chapterNumber(12.3456), 0.0001)
     }
 
     @Test
