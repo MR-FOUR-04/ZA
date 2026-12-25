@@ -56,6 +56,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -83,19 +84,25 @@ import eu.kanade.presentation.theme.components.VersePrimaryButton
 import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import eu.kanade.presentation.theme.verseAccentTextColor
 import eu.kanade.presentation.util.Tab
+import eu.kanade.presentation.work.rememberShowAdultContent
 import eu.kanade.tachiyomi.data.backend.VerseAuthManager
 import eu.kanade.tachiyomi.data.backend.VerseAuthState
 import eu.kanade.tachiyomi.data.backend.VerseBackendConfig
 import eu.kanade.tachiyomi.data.backend.VerseSignInResult
+import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
 import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import eu.kanade.tachiyomi.ui.home.HomeScreen
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import tachiyomi.domain.ai.VerseAiCardRef
 import tachiyomi.domain.ai.VerseAiMessage
 import tachiyomi.domain.ai.VerseAiParser
 import tachiyomi.domain.ai.VerseAiSegment
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_retry
 import tachiyomi.i18n.verse_ai_attach_image
@@ -724,7 +731,7 @@ private fun VerseAiMessageItem(
                 }
 
                 is VerseAiSegment.SearchPick -> {
-                    VerseAiSearchPickCard(
+                    VerseAiGatedSearchPick(
                         title = segment.title,
                         subtitle = searchPickSubtitle,
                         onClick = { onSearchPickClick(segment.title) },
@@ -732,6 +739,52 @@ private fun VerseAiMessageItem(
                 }
             }
         }
+    }
+}
+
+/**
+ * SEARCH pick gate: the pick carries only a title (no pool genres
+ * ran), so it waits for a metadata verdict. Explicit hentai
+ * (confidence-3 metadata) renders nothing below ALL; mature,
+ * unknown and failed lookups render normally per owner policy.
+ */
+@Composable
+private fun VerseAiGatedSearchPick(
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+) {
+    val showAdult = rememberShowAdultContent()
+    // null = verdict still out; true = explicit; false = allowed.
+    val explicit by produceState<Boolean?>(initialValue = null, key1 = title) {
+        val meta = withContext(Dispatchers.IO) {
+            try {
+                val service = Injekt.get<WorkMetadataService>()
+                service.getMetadata(title, isAnime = false, anilistId = null)
+                    ?: service.getMetadata(title, isAnime = true, anilistId = null)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+        }
+        value = meta != null && AdultPolicy.isExplicitHentai(
+            metadataGenres = meta.genres,
+            metadataIsAdult = meta.isAdult,
+            metadataConfidence = meta.matchConfidence,
+        )
+    }
+    when {
+        explicit == null -> Unit
+
+        // verdict out: render nothing yet
+        explicit == true && !showAdult -> Unit
+
+        else -> VerseAiSearchPickCard(
+            title = title,
+            subtitle = subtitle,
+            onClick = onClick,
+        )
     }
 }
 

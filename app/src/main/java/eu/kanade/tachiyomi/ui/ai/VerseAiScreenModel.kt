@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.runtime.Immutable
 import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.data.ai.VerseAiChatSync
 import eu.kanade.tachiyomi.data.ai.VerseAiImageEncoder
 import eu.kanade.tachiyomi.data.ai.VerseAiSourceIndex
@@ -13,6 +14,8 @@ import eu.kanade.tachiyomi.data.backend.VerseAiChatResult
 import eu.kanade.tachiyomi.data.backend.VerseAuthManager
 import eu.kanade.tachiyomi.data.backend.VerseAuthState
 import eu.kanade.tachiyomi.data.backend.VerseBackendApi
+import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
+import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -24,6 +27,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.domain.ai.VerseAiApiMessage
 import tachiyomi.domain.ai.VerseAiCandidate
@@ -36,6 +40,7 @@ import tachiyomi.domain.ai.VerseAiParser
 import tachiyomi.domain.ai.VerseAiStepKind
 import tachiyomi.domain.ai.VerseAiStepStatus
 import tachiyomi.domain.ai.VerseAiThinkingStep
+import tachiyomi.domain.ai.VerseVibeSearch
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.util.Locale
@@ -46,6 +51,9 @@ class VerseAiScreenModel(
     private val store: VerseAiStore = Injekt.get(),
     private val sourceIndex: VerseAiSourceIndex = Injekt.get(),
     private val authManager: VerseAuthManager = Injekt.get(),
+    private val sourcePreferences: SourcePreferences = Injekt.get(),
+    private val mangaExtensionManager: MangaExtensionManager = Injekt.get(),
+    private val animeExtensionManager: AnimeExtensionManager = Injekt.get(),
     private val chatSync: VerseAiChatSync = VerseAiChatSync(store, backendApi),
 ) : StateScreenModel<VerseAiScreenModel.State>(State()) {
 
@@ -472,7 +480,9 @@ class VerseAiScreenModel(
                             ),
                         )
                     }
-                    sourceIndex.gatherCandidates(searchQueryForSources)
+                    filterExplicitCandidates(
+                        sourceIndex.gatherCandidates(searchQueryForSources),
+                    )
                 } else {
                     emptyList()
                 }
@@ -509,6 +519,7 @@ class VerseAiScreenModel(
                     memories = memoriesText,
                     userLanguage = userLocale,
                     isRecommendationIntent = isRecIntent,
+                    adultAllowed = sourcePreferences.animeNsfwVisible(),
                 )
 
                 val chatResult = withTimeoutOrNull(TOTAL_REPLY_TIMEOUT_MS) {
@@ -609,6 +620,42 @@ class VerseAiScreenModel(
                     )
                 }
             }
+        }
+    }
+
+    /**
+     * Drops explicit-hentai candidates from the pool (and therefore
+     * from any CARD the reply can reference) below the ALL tier:
+     * explicit tag, or strong tag on an NSFW source. Mature/ecchi/
+     * unknown and NSFW-source-alone works stay, per owner policy.
+     * SEARCH picks carry no genres; they are gated at render time
+     * in the tab by the same explicit verdict on metadata.
+     */
+    private fun filterExplicitCandidates(
+        candidates: List<VerseAiCandidate>,
+    ): List<VerseAiCandidate> {
+        if (sourcePreferences.animeNsfwVisible()) return candidates
+        val nsfwSourceIds = buildSet {
+            mangaExtensionManager.installedExtensionsFlow.value.forEach { extension ->
+                if (extension.contentWarning == MangaContentWarning.NSFW) {
+                    extension.sources.forEach { source ->
+                        runCatching { source.id }.getOrNull()?.let(::add)
+                    }
+                }
+            }
+            animeExtensionManager.installedExtensionsFlow.value.forEach { extension ->
+                if (extension.contentWarning == MangaContentWarning.NSFW) {
+                    extension.sources.forEach { source ->
+                        runCatching { source.id }.getOrNull()?.let(::add)
+                    }
+                }
+            }
+        }
+        return candidates.filterNot { candidate ->
+            VerseVibeSearch.isKnownAdultCandidate(
+                genres = candidate.genres,
+                sourceIsNsfw = candidate.sourceId in nsfwSourceIds,
+            )
         }
     }
 

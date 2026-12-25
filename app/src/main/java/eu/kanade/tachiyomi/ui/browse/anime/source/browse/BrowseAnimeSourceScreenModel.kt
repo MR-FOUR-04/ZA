@@ -59,7 +59,7 @@ import tachiyomi.domain.items.episode.interactor.SetAnimeDefaultEpisodeFlags
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.anime.interactor.GetRemoteAnime
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
-import tachiyomi.domain.work.model.UnifiedSearchRules
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.source.local.entries.anime.LocalAnimeSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -99,12 +99,16 @@ class BrowseAnimeSourceScreenModel(
      * or any later filter read.
      */
     private fun freshFilterList(): AnimeFilterList {
-        return runCatching { source.getFilterList() }
+        val filters = runCatching { source.getFilterList() }
             .getOrElse { e ->
                 if (e is CancellationException) throw e
                 logcat(LogPriority.ERROR, e) { "getFilterList failed for source $sourceId" }
                 AnimeFilterList()
             }
+        // A fresh default explicit genre must not enforce
+        // below ALL.
+        clearExplicitSelections(filters)
+        return filters
     }
 
     init {
@@ -190,11 +194,37 @@ class BrowseAnimeSourceScreenModel(
                     // bad read neither crashes nor kills the
                     // tier collector.
                     runCatching {
+                        if (tier != MangaContentTier.ALL) {
+                            // Below ALL explicit genre options
+                            // hide and stop enforcing: clear any
+                            // explicit selection the sheet or a
+                            // default left on, and close an
+                            // explicit genre listing to Popular.
+                            clearExplicitSelections(state.value.filters)
+                            clearExplicitSelections(state.value.listing.filters)
+                            state.value.sheetFilters?.let(::clearExplicitSelections)
+                            if (state.value.selectedGenre?.let {
+                                    AdultPolicy.hasExplicitTag(listOf(it))
+                                } == true
+                            ) {
+                                selectGenre(null)
+                            }
+                        }
                         mutableState.update {
                             val missing = isSourceMissing()
+                            val showExplicit = tier == MangaContentTier.ALL
                             it.copy(
                                 sourceMissing = missing,
                                 tierHidden = !missing && isTierHidden(tier),
+                                genreOptions = genreOptionsOf(it.filters),
+                                appendedGenreOptions = it.appendedGenreOptions.filter { option ->
+                                    showExplicit ||
+                                        !AdultPolicy.hasExplicitTag(listOf(option))
+                                },
+                                selectedGenre = it.selectedGenre?.takeIf { genre ->
+                                    showExplicit ||
+                                        !AdultPolicy.hasExplicitTag(listOf(genre))
+                                },
                             )
                         }
                     }.onFailure { e ->
@@ -218,11 +248,8 @@ class BrowseAnimeSourceScreenModel(
     }
 
     /*
-     * True when the content setting hides this catalogue's
-     * source at [tier], judged by the same fail-closed rules as
-     * discovery: the extension's NSFW flag decides (18+ anime
-     * sources show only at the ALL tier), an unknown flag counts
-     * as NSFW, and the local source is always visible.
+     * The content setting never hides this catalogue: only
+     * explicit items/options filter below ALL.
      */
 
     /**
@@ -248,22 +275,53 @@ class BrowseAnimeSourceScreenModel(
     }
 
     private fun isTierHidden(tier: MangaContentTier): Boolean {
-        // Fail closed: an unreadable warning lookup hides the
-        // catalogue instead of crashing or flashing it.
-        return runCatching {
-            val warning = animeExtensionManager.installedExtensionsFlow.value
-                .firstOrNull { extension -> extension.sources.any { it.id == sourceId } }
-                ?.contentWarning
-            !UnifiedSearchRules.isAnimeSourceVisible(
-                warning = warning,
-                tier = tier,
-                isLocalSource = sourceId == LocalAnimeSource.ID,
-            )
-        }.getOrElse { e ->
-            if (e is CancellationException) throw e
-            logcat(LogPriority.ERROR, e) { "Tier visibility check failed for $sourceId" }
-            true
+        // Owner policy: this catalogue is never tier-hidden,
+        // NSFW-declared and unknown-warning sources included.
+        // Only explicit items and explicit genre options hide
+        // below ALL (pager filter + genreOptionsOf + sheet).
+        return false
+    }
+
+    /**
+     * Below ALL, switches off explicit genre selections
+     * (hentai/pornographic options) in [filters] so a hidden
+     * option never keeps enforcing. Mature/ecchi options
+     * stay untouched. No-op at ALL.
+     */
+    private fun clearExplicitSelections(filters: AnimeFilterList) {
+        if (sourcePreferences.animeNsfwVisible()) return
+        fun clear(filter: AnimeFilter<*>) {
+            when (filter) {
+                is AnimeFilter.Group<*> ->
+                    filter.state.filterIsInstance<AnimeFilter<*>>().forEach(::clear)
+
+                is AnimeFilter.TriState -> if (
+                    filter.state == AnimeFilter.TriState.STATE_INCLUDE &&
+                    AdultPolicy.hasExplicitTag(listOf(filter.name))
+                ) {
+                    filter.state = AnimeFilter.TriState.STATE_IGNORE
+                }
+
+                is AnimeFilter.CheckBox -> if (
+                    filter.state && AdultPolicy.hasExplicitTag(listOf(filter.name))
+                ) {
+                    filter.state = false
+                }
+
+                is AnimeFilter.Select<*> -> {
+                    val value = filter.values.getOrNull(filter.state)?.toString()
+                    if (value != null && AdultPolicy.hasExplicitTag(listOf(value))) {
+                        val index = filter.values.indexOfFirst {
+                            !AdultPolicy.hasExplicitTag(listOf(it.toString()))
+                        }
+                        if (index >= 0) filter.state = index
+                    }
+                }
+
+                else -> Unit
+            }
         }
+        filters.forEach(::clear)
     }
 
     /**
@@ -275,8 +333,14 @@ class BrowseAnimeSourceScreenModel(
     val animePagerFlowFlow = combine(
         state.map { it.listing }.distinctUntilChanged(),
         sourcePreferences.hideInAnimeLibraryItems().changes(),
-    ) { listing, hideInLibraryItems -> listing to hideInLibraryItems }
-        .map { (listing, hideInLibraryItems) ->
+        // Tier changes re-derive the pager so explicit items
+        // drop below ALL and return at ALL without leaving
+        // the catalogue.
+        sourcePreferences.animeNsfwVisibleChanges(),
+    ) { listing, hideInLibraryItems, showExplicit ->
+        Triple(listing, hideInLibraryItems, showExplicit)
+    }
+        .map { (listing, hideInLibraryItems, showExplicit) ->
             Pager(PagingConfig(pageSize = 25)) {
                 getRemoteAnime.subscribe(sourceId, listing.query ?: "", listing.filters)
             }.flow.map { pagingData ->
@@ -295,7 +359,13 @@ class BrowseAnimeSourceScreenModel(
                         .filterNotNull()
                         .stateIn(ioCoroutineScope)
                 }
-                    .filter { entry -> !hideInLibraryItems || !entry.value.favorite }
+                    .filter { entry ->
+                        (!hideInLibraryItems || !entry.value.favorite) &&
+                            (
+                                showExplicit ||
+                                    !AdultPolicy.hasExplicitTag(entry.value.genre)
+                                )
+                    }
             }
                 .cachedIn(ioCoroutineScope)
         }
@@ -411,8 +481,10 @@ class BrowseAnimeSourceScreenModel(
         return runCatching {
             val genreFilter = genreFilterOf(filters) ?: return@runCatching emptyList()
             val primaryOrNamed = isPrimaryOrNamedGenreFilter(genreFilter, filters)
+            val showExplicit = sourcePreferences.animeNsfwVisible()
             genreOptionNames(genreFilter)
                 .filter { VerseGenres.isGenreSpeakingOption(it, primaryOrNamed) }
+                .filter { showExplicit || !AdultPolicy.hasExplicitTag(listOf(it)) }
                 .distinctBy { VerseGenres.genreOptionKey(it) }
         }.getOrElse { e ->
             if (e is CancellationException) throw e
@@ -492,6 +564,12 @@ class BrowseAnimeSourceScreenModel(
         claimed: String?,
     ): List<String> {
         if (claimed == null) return current
+        // An explicit claim never appends a chip below ALL.
+        if (!sourcePreferences.animeNsfwVisible() &&
+            AdultPolicy.hasExplicitTag(listOf(claimed))
+        ) {
+            return current.filter { !AdultPolicy.hasExplicitTag(listOf(it)) }
+        }
         val claimedKey = VerseGenres.genreOptionKey(claimed)
         val alreadyListed = options.any {
             VerseGenres.genreOptionKey(it) == claimedKey
@@ -643,6 +721,7 @@ class BrowseAnimeSourceScreenModel(
     }
 
     fun search(query: String? = null, filters: AnimeFilterList? = null) {
+        filters?.let(::clearExplicitSelections)
         val input = state.value.listing as? Listing.Search
             ?: Listing.Search(query = null, filters = freshFilterList())
 
@@ -707,6 +786,13 @@ class BrowseAnimeSourceScreenModel(
     }
 
     fun searchGenre(genreName: String) {
+        // An explicit genre only opens at the ALL tier;
+        // mature/ecchi genres always open.
+        if (!sourcePreferences.animeNsfwVisible() &&
+            AdultPolicy.hasExplicitTag(listOf(genreName))
+        ) {
+            return
+        }
         val defaultFilters = freshFilterList()
         // The genre-named filter speaks first; any other filter
         // offering the genre is the fallback. Either way the genre

@@ -33,6 +33,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
 import tachiyomi.core.common.util.lang.withIOContext
+import tachiyomi.domain.work.AdultPolicy
 import uy.kohesive.injekt.injectLazy
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -86,8 +87,11 @@ class MyAnimeListApi(
             val url = "$BASE_API_URL/manga".toUri().buildUpon()
                 // MAL API throws a 400 when the query is over 64 characters...
                 .appendQueryParameter("q", query.take(64))
-                // Clean by default; follows the user's NSFW opt-in preference.
-                .appendQueryParameter("nsfw", (sourcePreferences.mangaContentTier() == MangaContentTier.ALL).toString())
+                // Always nsfw=true: MAL's broad flag also hides
+                // mature/ecchi works the owner policy allows.
+                // Literal hentai is filtered client-side below
+                // ALL by explicit genre / Rx rating instead.
+                .appendQueryParameter("nsfw", "true")
                 .build()
             with(json) {
                 authClient.newCall(GET(url.toString()))
@@ -97,6 +101,7 @@ class MyAnimeListApi(
                     .map { async { getMangaDetails(it.node.id) } }
                     .awaitAll()
                     .filter { !it.publishing_type.contains("novel") }
+                    .filter { showExplicit() || !it.isExplicitHentai() }
             }
         }
     }
@@ -106,8 +111,11 @@ class MyAnimeListApi(
             val url = "$BASE_API_URL/anime".toUri().buildUpon()
                 // MAL API throws a 400 when the query is over 64 characters...
                 .appendQueryParameter("q", query.take(64))
-                // Clean by default; follows the user's NSFW opt-in preference.
-                .appendQueryParameter("nsfw", (sourcePreferences.mangaContentTier() == MangaContentTier.ALL).toString())
+                // Always nsfw=true: MAL's broad flag also hides
+                // mature/ecchi works the owner policy allows.
+                // Literal hentai is filtered client-side below
+                // ALL by explicit genre / Rx rating instead.
+                .appendQueryParameter("nsfw", "true")
                 .build()
             with(json) {
                 authClient.newCall(GET(url.toString()))
@@ -116,6 +124,7 @@ class MyAnimeListApi(
                     .data
                     .map { async { getAnimeDetails(it.node.id) } }
                     .awaitAll()
+                    .filter { showExplicit() || !it.isExplicitHentai() }
             }
         }
     }
@@ -126,7 +135,7 @@ class MyAnimeListApi(
                 .appendPath(id.toString())
                 .appendQueryParameter(
                     "fields",
-                    "id,title,synopsis,num_chapters,mean,main_picture,status,media_type,start_date",
+                    "id,title,synopsis,num_chapters,mean,main_picture,status,media_type,start_date,genres",
                 )
                 .build()
             with(json) {
@@ -145,6 +154,7 @@ class MyAnimeListApi(
                             publishing_status = it.status.replace("_", " ")
                             publishing_type = it.mediaType.replace("_", " ")
                             start_date = it.startDate ?: ""
+                            genres = it.genres.map { genre -> genre.name }
                         }
                     }
             }
@@ -157,7 +167,7 @@ class MyAnimeListApi(
                 .appendPath(id.toString())
                 .appendQueryParameter(
                     "fields",
-                    "id,title,synopsis,num_episodes,mean,main_picture,status,media_type,start_date",
+                    "id,title,synopsis,num_episodes,mean,main_picture,status,media_type,start_date,genres,rating",
                 )
                 .build()
             with(json) {
@@ -176,11 +186,17 @@ class MyAnimeListApi(
                             publishing_status = it.status.replace("_", " ")
                             publishing_type = it.mediaType.replace("_", " ")
                             start_date = it.startDate ?: ""
+                            genres = it.genres.map { genre -> genre.name }
+                            rating = it.rating.orEmpty()
                         }
                     }
             }
         }
     }
+
+    /** ALL tier shows explicit works; below it they hide. */
+    private fun showExplicit(): Boolean =
+        sourcePreferences.mangaContentTier() == MangaContentTier.ALL
 
     suspend fun updateItem(track: MangaTrack): MangaTrack {
         return withIOContext {
@@ -432,3 +448,11 @@ class MyAnimeListApi(
         }
     }
 }
+
+/** Literal hentai only: explicit genre tag or MAL Rx rating. */
+private fun MangaTrackSearch.isExplicitHentai(): Boolean =
+    AdultPolicy.hasExplicitTag(genres)
+
+private fun AnimeTrackSearch.isExplicitHentai(): Boolean =
+    AdultPolicy.hasExplicitTag(genres) ||
+        rating.startsWith("rx", ignoreCase = true)

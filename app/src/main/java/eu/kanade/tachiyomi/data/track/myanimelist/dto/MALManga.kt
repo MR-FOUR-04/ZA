@@ -18,6 +18,7 @@ data class MALManga(
     val mediaType: String,
     @SerialName("start_date")
     val startDate: String?,
+    val genres: List<MALGenre> = emptyList(),
 )
 
 @Serializable

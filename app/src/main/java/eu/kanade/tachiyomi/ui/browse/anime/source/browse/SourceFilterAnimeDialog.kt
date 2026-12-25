@@ -37,12 +37,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isFinite
+import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.components.AdaptiveSheet
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.components.VersePrimaryButton
 import eu.kanade.tachiyomi.animesource.model.AnimeFilter
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
 import tachiyomi.core.common.preference.TriState
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_filter
 import tachiyomi.i18n.action_reset
@@ -57,6 +59,8 @@ import tachiyomi.presentation.core.components.TextItem
 import tachiyomi.presentation.core.components.TriStateItem
 import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
+import uy.kohesive.injekt.Injekt
+import uy.kohesive.injekt.api.get
 
 @Composable
 fun SourceFilterAnimeDialog(
@@ -68,6 +72,12 @@ fun SourceFilterAnimeDialog(
     onOpenSettings: (() -> Unit)? = null,
 ) {
     val updateFilters = { onUpdate(filters) }
+    // Owner policy: explicit genre options hide below the
+    // ALL tier; mature/ecchi options always show. Read once
+    // per sheet opening — the tier cannot change under it.
+    val hideExplicit = remember {
+        !Injekt.get<SourcePreferences>().animeNsfwVisible()
+    }
 
     AdaptiveSheet(onDismissRequest = onDismissRequest) {
         LazyColumn {
@@ -83,7 +93,7 @@ fun SourceFilterAnimeDialog(
             }
 
             items(filters) {
-                FilterItem(it, updateFilters)
+                FilterItem(it, updateFilters, hideExplicit)
             }
 
             // Source settings live here, labeled, instead of an
@@ -491,7 +501,7 @@ private fun sourceFilterTextFits(
 private val SOURCE_FILTER_SEGMENT_REGEX = Regex("(?<=[\\s\\-/])")
 
 @Composable
-private fun FilterItem(filter: AnimeFilter<*>, onUpdate: () -> Unit) {
+private fun FilterItem(filter: AnimeFilter<*>, onUpdate: () -> Unit, hideExplicit: Boolean) {
     when (filter) {
         is AnimeFilter.Header -> {
             HeadingItem(filter.name)
@@ -502,6 +512,7 @@ private fun FilterItem(filter: AnimeFilter<*>, onUpdate: () -> Unit) {
         }
 
         is AnimeFilter.CheckBox -> {
+            if (hideExplicit && AdultPolicy.hasExplicitTag(listOf(filter.name))) return
             CheckboxItem(
                 label = filter.name,
                 checked = filter.state,
@@ -512,6 +523,7 @@ private fun FilterItem(filter: AnimeFilter<*>, onUpdate: () -> Unit) {
         }
 
         is AnimeFilter.TriState -> {
+            if (hideExplicit && AdultPolicy.hasExplicitTag(listOf(filter.name))) return
             TriStateItem(
                 label = filter.name,
                 state = filter.state.toTriStateFilter(),
@@ -532,15 +544,23 @@ private fun FilterItem(filter: AnimeFilter<*>, onUpdate: () -> Unit) {
         }
 
         is AnimeFilter.Select<*> -> {
-            SelectItem(
-                label = filter.name,
-                options = filter.values,
-                selectedIndex = filter.state,
-                onSelect = {
-                    filter.state = it
-                    onUpdate()
-                },
-            )
+            // Explicit values leave the dropdown below ALL;
+            // indices map back to the filter's own values.
+            val visibleIndices = filter.values.indices.filter { index ->
+                !hideExplicit ||
+                    !AdultPolicy.hasExplicitTag(listOf(filter.values[index].toString()))
+            }
+            if (visibleIndices.isNotEmpty()) {
+                SelectItem(
+                    label = filter.name,
+                    options = visibleIndices.map { filter.values[it] }.toTypedArray(),
+                    selectedIndex = visibleIndices.indexOf(filter.state).coerceAtLeast(0),
+                    onSelect = {
+                        filter.state = visibleIndices[it]
+                        onUpdate()
+                    },
+                )
+            }
         }
 
         is AnimeFilter.Sort -> {
@@ -577,7 +597,13 @@ private fun FilterItem(filter: AnimeFilter<*>, onUpdate: () -> Unit) {
                 Column {
                     filter.state
                         .filterIsInstance<AnimeFilter<*>>()
-                        .map { FilterItem(filter = it, onUpdate = onUpdate) }
+                        .map {
+                            FilterItem(
+                                filter = it,
+                                onUpdate = onUpdate,
+                                hideExplicit = hideExplicit,
+                            )
+                        }
                 }
             }
         }

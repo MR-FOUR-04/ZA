@@ -18,6 +18,15 @@ data class MALAnime(
     val mediaType: String,
     @SerialName("start_date")
     val startDate: String?,
+    val genres: List<MALGenre> = emptyList(),
+    /** MAL age rating, e.g. "rx" for hentai; null when absent. */
+    val rating: String? = null,
+)
+
+@Serializable
+data class MALGenre(
+    val id: Int = 0,
+    val name: String = "",
 )
 
 @Serializable

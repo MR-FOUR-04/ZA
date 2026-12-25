@@ -33,7 +33,6 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import logcat.LogPriority
-import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.entries.anime.interactor.NetworkToLocalAnime
@@ -42,6 +41,7 @@ import tachiyomi.domain.entries.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.SectionStatus
 import tachiyomi.domain.work.model.TrendingWork
 import tachiyomi.domain.work.model.UnifiedSearchRules
@@ -87,8 +87,16 @@ class UnifiedSearchScreenModel(
         // Genre wins over text on arrival: with an initial genre
         // the genre search opens and the text query is ignored.
         query = if (initialGenre.isNullOrBlank()) initialQuery else "",
+        // An explicit genre (hentai/pornographic) only opens
+        // at the ALL tier; mature/ecchi genres always open.
         activeGenre = initialGenre?.let { VerseGenres.canonicalize(it) }
-            ?.takeIf { it.isNotBlank() },
+            ?.takeIf {
+                it.isNotBlank() &&
+                    (
+                        sourcePreferences.animeNsfwVisible() ||
+                            !AdultPolicy.hasExplicitTag(listOf(it))
+                        )
+            },
         languageCode = sourcePreferences.unifiedSearchLanguageCode().get()
             .trim().ifBlank { null },
     ),
@@ -127,6 +135,12 @@ class UnifiedSearchScreenModel(
     // uninitialized.
     private var rawPromptTrending: List<tachiyomi.domain.work.model.TrendingWork> = emptyList()
 
+    // Last ALL-tier value the tier collector acted on, so its
+    // first emission is a no-op re-filter and only a real raise
+    // to ALL re-runs a searched screen to restore explicit
+    // items dropped below ALL.
+    private var lastShowExplicit: Boolean = sourcePreferences.animeNsfwVisible()
+
     init {
         // Construction-time derivation is total: a catalogue read
         // failure degrades to the pending diagnosis (the live
@@ -157,19 +171,72 @@ class UnifiedSearchScreenModel(
             logcat(LogPriority.ERROR, e) { "Initial source derivation failed" }
             mutableState.update { it.copy(sourcesDiagnosisPending = true) }
         }
-        // Tier changes re-filter retained prompt trending immediately.
-        // The full tier-filtered list is kept: the type chip narrows
-        // it for display, and truncating first would starve a chip
-        // whose works sit past the cut.
+        // Tier changes re-filter immediately. Owner policy:
+        // only literal hentai/pornographic works hide below
+        // ALL; mature/ecchi/18+/adult-tag/unknown stay. The
+        // full filtered trending list is kept: the type chip
+        // narrows it for display, and truncating first would
+        // starve a chip whose works sit past the cut.
         screenModelScope.launch {
             try {
-                sourcePreferences.animeNsfwVisibleChanges().collect { showAdult ->
-                    if (rawPromptTrending.isEmpty()) return@collect
-                    mutableState.update {
-                        it.copy(
-                            promptTrending = rawPromptTrending
-                                .filter { work -> showAdult || !work.isAdult },
+                sourcePreferences.animeNsfwVisibleChanges().collect { showExplicit ->
+                    val previous = lastShowExplicit
+                    lastShowExplicit = showExplicit
+                    if (!showExplicit &&
+                        (
+                            state.value.activeGenre?.let {
+                                AdultPolicy.hasExplicitTag(listOf(it))
+                            } == true ||
+                                state.value.searchedGenre?.let {
+                                    AdultPolicy.hasExplicitTag(listOf(it))
+                                } == true
+                            )
+                    ) {
+                        // The explicit genre search itself closes
+                        // below ALL, back to the prompt.
+                        searchJob?.cancel()
+                        retryJobs.values.forEach { it.cancel() }
+                        retryJobs.clear()
+                        clearResults()
+                    }
+                    mutableState.update { state ->
+                        var next = state.copy(
+                            promptTrending = rawPromptTrending.filter { work ->
+                                showExplicit || !AdultPolicy.hasExplicitTag(work.genres)
+                            },
                         )
+                        if (!showExplicit) {
+                            next = next.copy(
+                                sections = next.sections.map { section ->
+                                    val items = section.items.filter { item ->
+                                        !AdultPolicy.hasExplicitTag(item.genres)
+                                    }
+                                    section.copy(
+                                        items = items,
+                                        status = if (
+                                            section.status == SectionStatus.RESULTS &&
+                                            items.isEmpty()
+                                        ) {
+                                            SectionStatus.EMPTY
+                                        } else {
+                                            section.status
+                                        },
+                                    )
+                                },
+                                pendingAutoOpen = next.pendingAutoOpen?.takeIf { item ->
+                                    !AdultPolicy.hasExplicitTag(item.genres)
+                                },
+                            )
+                        }
+                        next
+                    }
+                    // Raising to ALL restores explicit items the
+                    // publish-time filter dropped: re-run the
+                    // same question (the searched key clears so
+                    // the dedupe lets it run).
+                    if (showExplicit && !previous && state.value.hasSearched) {
+                        mutableState.update { it.copy(searchedKey = "") }
+                        search(preserveAutoOpenCancellation = true)
                     }
                 }
             } catch (e: CancellationException) {
@@ -262,10 +329,11 @@ class UnifiedSearchScreenModel(
     ): SourceDiagnosis {
         val hasVisibleExtension = visible.any { !it.isLocal }
         val hasPreTier = hasPreTierExtensionSource(snapshot)
-        val tierFires = !hasVisibleExtension &&
-            hasPreTier &&
-            extensionsReady() &&
-            preTierSourcesAllKnownTierHidden(snapshot)
+        // Owner policy: an NSFW-declared or unknown-warning
+        // source is never hidden by the tier — only explicit
+        // items filter per item below ALL — so the tier can
+        // no longer be why no source can search.
+        val tierFires = false
         // No extension source can search and the tier is not
         // known to be the cause: either an extension manager
         // is still on its first load, or the source catalogues
@@ -387,77 +455,6 @@ class UnifiedSearchScreenModel(
                 isLanguageEnabled(safeValue { source.lang }, enabledLanguages) &&
                     safeValue { source.id }?.let { "$it" !in disabledAnime } == true
             }
-    }
-
-    /**
-     * Every pre-tier extension source is known-hidden by the
-     * content setting: its warning actually landed (warning
-     * known and not enabled at the tier, on either side). One
-     * source whose warning is still
-     * unknown keeps this false — fail-closed filtering hides
-     * it, but the setting is never blamed for it.
-     */
-    private fun preTierSourcesAllKnownTierHidden(snapshot: CatalogueSnapshot): Boolean {
-        val enabledLanguages = enabledLanguageKeys()
-        val disabledManga = sourcePreferences.disabledMangaSources().get()
-        val disabledAnime = sourcePreferences.disabledAnimeSources().get()
-        val tier = sourcePreferences.mangaContentTier()
-        val mangaWarnings = mangaWarningsBySourceId()
-        val animeWarnings = animeWarningsBySourceId()
-        val mangaPreTier = snapshot.installedMangaSources.filter { source ->
-            isLanguageEnabled(safeValue { source.lang }, enabledLanguages) &&
-                safeValue { source.id }?.let { "$it" !in disabledManga } == true
-        }
-        val animePreTier = snapshot.installedAnimeSources.filter { source ->
-            isLanguageEnabled(safeValue { source.lang }, enabledLanguages) &&
-                safeValue { source.id }?.let { "$it" !in disabledAnime } == true
-        }
-        if (mangaPreTier.isEmpty() && animePreTier.isEmpty()) return false
-        return mangaPreTier.all { source ->
-            val warning = safeValue { source.id }?.let { mangaWarnings[it] }
-            warning != null && warning !in tier.enabledWarnings()
-        } &&
-            animePreTier.all { source ->
-                val warning = safeValue { source.id }?.let { animeWarnings[it] }
-                warning != null && warning !in tier.enabledWarnings()
-            }
-    }
-
-    /** Installed sources exist that only the language setting keeps out. */
-    private fun hasLanguageHiddenExtensionSource(snapshot: CatalogueSnapshot): Boolean {
-        val enabledLanguages = enabledLanguageKeys()
-        val disabledManga = sourcePreferences.disabledMangaSources().get()
-        val disabledAnime = sourcePreferences.disabledAnimeSources().get()
-        return snapshot.installedMangaSources.any { source ->
-            safeValue { source.id }?.let { "$it" !in disabledManga } == true &&
-                !isLanguageEnabled(safeValue { source.lang }, enabledLanguages)
-        } ||
-            snapshot.installedAnimeSources.any { source ->
-                safeValue { source.id }?.let { "$it" !in disabledAnime } == true &&
-                    !isLanguageEnabled(safeValue { source.lang }, enabledLanguages)
-            }
-    }
-
-    /** Known manga content warnings by source id; absent means not landed yet. */
-    private fun mangaWarningsBySourceId(): Map<Long, MangaContentWarning> {
-        return mangaExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension ->
-                extension.sources.mapNotNull { source ->
-                    safeValue { source.id }?.let { it to extension.contentWarning }
-                }
-            }
-            .toMap()
-    }
-
-    /** Known anime content warnings by source id; absent means not landed yet. */
-    private fun animeWarningsBySourceId(): Map<Long, MangaContentWarning> {
-        return animeExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension ->
-                extension.sources.mapNotNull { source ->
-                    safeValue { source.id }?.let { it to extension.contentWarning }
-                }
-            }
-            .toMap()
     }
 
     /**
@@ -621,15 +618,17 @@ class UnifiedSearchScreenModel(
             // The tier is read at update time, not before the
             // fetch: a tier lowered mid-fetch must win over this
             // completion, never be overwritten by a stale read.
-            val showAdult = sourcePreferences.animeNsfwVisible()
-            val trending = rawPromptTrending.filter { showAdult || !it.isAdult }
+            val showExplicit = sourcePreferences.animeNsfwVisible()
+            val trending = rawPromptTrending.filter {
+                showExplicit || !AdultPolicy.hasExplicitTag(it.genres)
+            }
             mutableState.update {
                 it.copy(
                     promptTrending = trending,
                     promptLoading = false,
                     // Nothing came back: the prompt says so plainly
                     // and offers a retry instead of a silent void.
-                    // Adult works filtered out by tier are not an
+                    // Explicit works filtered out by tier are not an
                     // error — only a raw empty fetch is.
                     promptError = rawPromptTrending.isEmpty(),
                 )
@@ -921,7 +920,14 @@ class UnifiedSearchScreenModel(
         // A source returning the same entry twice must not
         // produce duplicate lazy keys in its section row:
         // the first occurrence wins, here at publish.
+        // Per-item explicit filter at publish time (the tier
+        // in force when the answer lands, not when the search
+        // started): only hentai/pornographic-tagged items hide
+        // below ALL; NSFW-source, mature, ecchi, 18+ and
+        // untagged items all stay.
+        val showExplicit = sourcePreferences.animeNsfwVisible()
         val dedupedItems = sourceResult?.items?.distinctBy { it.key }.orEmpty()
+            .filter { showExplicit || !AdultPolicy.hasExplicitTag(it.genres) }
         val key = "${source.isAnime}-${source.id}"
         mutableState.update { current ->
             current.copy(
@@ -1499,14 +1505,15 @@ class UnifiedSearchScreenModel(
 
     private fun collectSources(snapshot: CatalogueSnapshot): List<SearchSource> {
         val enabledLanguages = enabledLanguageKeys()
-        val tier = sourcePreferences.mangaContentTier()
         val disabledManga = sourcePreferences.disabledMangaSources().get()
         val disabledAnime = sourcePreferences.disabledAnimeSources().get()
         val pinnedManga = sourcePreferences.pinnedMangaSources().get()
         val pinnedAnime = sourcePreferences.pinnedAnimeSources().get()
 
-        val mangaWarnings = mangaWarningsBySourceId()
-        val animeWarnings = animeWarningsBySourceId()
+        // No tier gate on sources: NSFW-declared and
+        // unknown-warning sources search at every tier, and
+        // only explicit items filter out below ALL (see
+        // applySourceResult).
 
         // Language codes are trimmed once, here at the
         // entry to search state: a source reporting a
@@ -1529,12 +1536,7 @@ class UnifiedSearchScreenModel(
                         isLanguageEnabled(source.lang, enabledLanguages) ||
                             source.id == LocalMangaSource.ID
                         ) &&
-                        "${source.id}" !in disabledManga &&
-                        UnifiedSearchRules.isMangaSourceVisible(
-                            warning = mangaWarnings[source.id],
-                            tier = tier,
-                            isLocalSource = source.id == LocalMangaSource.ID,
-                        )
+                        "${source.id}" !in disabledManga
                     if (!visible) {
                         null
                     } else {
@@ -1564,12 +1566,7 @@ class UnifiedSearchScreenModel(
                         isLanguageEnabled(source.lang, enabledLanguages) ||
                             source.id == LocalAnimeSource.ID
                         ) &&
-                        "${source.id}" !in disabledAnime &&
-                        UnifiedSearchRules.isAnimeSourceVisible(
-                            warning = animeWarnings[source.id],
-                            tier = tier,
-                            isLocalSource = source.id == LocalAnimeSource.ID,
-                        )
+                        "${source.id}" !in disabledAnime
                     if (!visible) {
                         null
                     } else {
