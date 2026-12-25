@@ -1053,4 +1053,5 @@
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">చిట్కా: మెరుగైన ఫలితాలు మరియు డేటా కోసం మీ భాషలోని అన్ని మూలాలను ఇన్‌స్టాల్ చేయండి.</string>
+    <string name="verse_home_for_you">మీ కోసం</string>
 </resources>

@@ -1710,4 +1710,5 @@
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">İpucu: daha zengin sonuçlar ve daha iyi veriler için dilinizdeki tüm kaynakları kurun.</string>
+    <string name="verse_home_for_you">Senin için</string>
 </resources>

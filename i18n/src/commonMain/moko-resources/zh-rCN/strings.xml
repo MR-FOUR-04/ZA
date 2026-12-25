@@ -1706,4 +1706,5 @@
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">提示：安装您语言的所有来源，以获得更丰富的结果和更好的数据。</string>
+    <string name="verse_home_for_you">为你推荐</string>
 </resources>

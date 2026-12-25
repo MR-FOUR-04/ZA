@@ -1675,4 +1675,5 @@
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Порада: встановіть усі джерела вашою мовою для повніших результатів і кращих даних.</string>
+    <string name="verse_home_for_you">Для вас</string>
 </resources>
