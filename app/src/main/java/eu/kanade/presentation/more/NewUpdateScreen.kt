@@ -138,24 +138,23 @@ fun NewUpdateScreen(
             modifier = Modifier.padding(top = MaterialTheme.padding.medium),
         )
 
-        // Android install-permission explainer. Always shown on the
-        // website path (the browser needs the grant there); on the
-        // in-app path only while Verse itself lacks the grant.
-        if (tab == 1 || !canInstall) {
-            UpdateInfoCard(
-                title = stringResource(MR.strings.verse_update_unknown_title),
-                body = stringResource(MR.strings.verse_update_unknown_body) +
-                    "\n\n" + stringResource(MR.strings.verse_update_step_allow),
-            ) {
-                if (!canInstall) {
-                    OutlinedButton(
-                        onClick = onOpenInstallSettings,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = MaterialTheme.padding.small),
-                    ) {
-                        Text(text = stringResource(MR.strings.verse_update_open_settings))
-                    }
+        // Android install-permission explainer, shown on both paths
+        // so the system prompt never surprises the user either way.
+        // The settings shortcut appears only while Verse itself
+        // lacks the grant.
+        UpdateInfoCard(
+            title = stringResource(MR.strings.verse_update_unknown_title),
+            body = stringResource(MR.strings.verse_update_unknown_body) +
+                "\n\n" + stringResource(MR.strings.verse_update_step_allow),
+        ) {
+            if (!canInstall) {
+                OutlinedButton(
+                    onClick = onOpenInstallSettings,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = MaterialTheme.padding.small),
+                ) {
+                    Text(text = stringResource(MR.strings.verse_update_open_settings))
                 }
             }
         }
