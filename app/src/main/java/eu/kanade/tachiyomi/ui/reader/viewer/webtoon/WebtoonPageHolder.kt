@@ -12,9 +12,13 @@ import androidx.core.view.updateMargins
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView
 import eu.kanade.tachiyomi.databinding.ReaderErrorBinding
 import eu.kanade.tachiyomi.source.model.Page
+import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceFailure
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
+import eu.kanade.tachiyomi.ui.reader.translate.ReaderTranslateManager
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateChipTicker
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateLogic
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateOutcome
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateOverlayRenderer
 import eu.kanade.tachiyomi.ui.reader.translate.createTranslateChip
 import eu.kanade.tachiyomi.ui.reader.translate.translateChapterKey
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderPageImageView
@@ -23,18 +27,23 @@ import eu.kanade.tachiyomi.util.system.dpToPx
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import logcat.LogPriority
 import okio.Buffer
 import okio.BufferedSource
+import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.ImageUtil
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_enhance_processing
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
@@ -85,10 +94,12 @@ class WebtoonPageHolder(
 
     private var translateConfigJob: Job? = null
     private var translateRefreshJob: Job? = null
+    private var enhanceConfigJob: Job? = null
+    private var enhanceChipJob: Job? = null
 
     /**
      * Paint generation: every bind/recycle, config change and setImage
-     * run bumps it, so a slow load or translation resolving late can
+     * run bumps it, so a slow load or enhance/translation resolving late can
      * never paint over a newer page, config or language.
      */
     private val paintGeneration = AtomicInteger(0)
@@ -97,12 +108,26 @@ class WebtoonPageHolder(
         TranslateChipTicker(translateChip, viewer.activity.translateManager)
     }
 
+    // Reuses the translate chip styling; only shown when enhance
+    // processing takes longer than 800ms (see setImage).
+    private val enhanceChip = createTranslateChip(context).apply {
+        text = context.stringResource(MR.strings.verse_enhance_processing)
+    }
+
     init {
         frame.addView(
             translateChip,
             FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
                 gravity = android.view.Gravity.TOP or android.view.Gravity.START
                 topMargin = 12.dpToPx
+                marginStart = 12.dpToPx
+            },
+        )
+        frame.addView(
+            enhanceChip,
+            FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+                gravity = android.view.Gravity.TOP or android.view.Gravity.START
+                topMargin = 52.dpToPx
                 marginStart = 12.dpToPx
             },
         )
@@ -142,6 +167,21 @@ class WebtoonPageHolder(
                 }
             }
         }
+        // Same re-render contract for Enhance: mode/style/intensity
+        // changes and adult-gate flips repaint the page.
+        enhanceConfigJob?.cancel()
+        enhanceConfigJob = scope.launch {
+            val manager = viewer.activity.enhanceManager
+            combine(manager.config, manager.adultBlocked) { config, blocked ->
+                config to blocked
+            }.drop(1).collect {
+                paintGeneration.incrementAndGet()
+                if (this@WebtoonPageHolder.page?.status is Page.State.Ready) {
+                    translateRefreshJob?.cancel()
+                    translateRefreshJob = scope.launch { setImage() }
+                }
+            }
+        }
         refreshLayoutParams()
     }
 
@@ -168,8 +208,13 @@ class WebtoonPageHolder(
         translateConfigJob = null
         translateRefreshJob?.cancel()
         translateRefreshJob = null
+        enhanceConfigJob?.cancel()
+        enhanceConfigJob = null
+        enhanceChipJob?.cancel()
+        enhanceChipJob = null
         translateChipTicker.stop()
         translateChip.isVisible = false
+        enhanceChip.isVisible = false
 
         removeErrorLayout()
         frame.recycle()
@@ -242,10 +287,10 @@ class WebtoonPageHolder(
     /**
      * Called when the page is ready.
      *
-     * With translation off this is the original streaming path: the
+     * With translation and Enhance off this is the original streaming path: the
      * processed source goes straight to the image view, with no
-     * full-page byte-array copy. With translation on, the original page
-     * paints immediately and the translated rendering swaps in when it
+     * full-page byte-array copy. With either on, the original page
+     * paints immediately and the enhanced/translated rendering swaps in when it
      * resolves; every paint is generation-guarded (and bound-page
      * checked) so a stale load or translation can never overwrite a
      * newer page, config or language.
@@ -258,11 +303,18 @@ class WebtoonPageHolder(
 
         val translateManager = viewer.activity.translateManager
         val translateConfig = translateManager.config.value
+        val enhanceManager = viewer.activity.enhanceManager
+        val enhanceConfig = enhanceManager.config.value
+        val enhanceAdultBlocked = enhanceManager.adultBlocked.value
+        val enhanceActive = enhanceConfig.enabled && enhanceConfig.anyMode &&
+            !enhanceAdultBlocked
         val generation = paintGeneration.incrementAndGet()
         fun isCurrent(): Boolean =
             paintGeneration.get() == generation &&
                 page === boundPage &&
-                translateManager.config.value == translateConfig
+                translateManager.config.value == translateConfig &&
+                enhanceManager.config.value == enhanceConfig &&
+                enhanceManager.adultBlocked.value == enhanceAdultBlocked
 
         fun readerConfig() = ReaderPageImageView.Config(
             zoomDuration = viewer.config.doubleTapAnimDuration,
@@ -270,8 +322,13 @@ class WebtoonPageHolder(
             cropBorders = viewer.config.imageCropBorders,
         )
 
+        // A fresh run owns the chips; stale runs never hide them
+        // (their finally blocks are generation-guarded).
+        translateChip.isVisible = false
+        enhanceChip.isVisible = false
+
         try {
-            if (!translateConfig.enabled) {
+            if (!translateConfig.enabled && !enhanceActive) {
                 val (source, isAnimated) = withIOContext {
                     val source = streamFn().use { process(Buffer().readFrom(it)) }
                     val isAnimated = ImageUtil.isAnimatedAndSupported(source)
@@ -286,9 +343,9 @@ class WebtoonPageHolder(
                 return
             }
 
-            // Translation on: bytes are needed for hashing/rendering.
-            // Decode and the SHA-256 cache check run on IO, never on
-            // the main thread.
+            // Translation and/or Enhance on: bytes are needed for
+            // hashing/rendering/processing. Decode and the SHA-256
+            // cache check run on IO, never on the main thread.
             val loaded = withIOContext {
                 val source = streamFn().use { process(Buffer().readFrom(it)) }
                 val bytes = source.readByteArray()
@@ -296,13 +353,14 @@ class WebtoonPageHolder(
                 LoadedPage(
                     bytes = bytes,
                     isAnimated = isAnimated,
-                    cached = !isAnimated && translateManager.isCached(bytes),
+                    cached = !isAnimated && translateConfig.enabled &&
+                        translateManager.isCached(bytes),
                 )
             }
             if (!isCurrent()) return
 
-            // Original page first: the user reads while translation
-            // resolves instead of staring at a spinner.
+            // Original page first: the user reads while enhance /
+            // translation resolve instead of staring at a spinner.
             withUIContext {
                 if (!isCurrent()) return@withUIContext
                 frame.setImage(
@@ -312,7 +370,70 @@ class WebtoonPageHolder(
                 )
                 removeErrorLayout()
             }
+            // Animated pages skip enhance + translation entirely.
             if (loaded.isAnimated) return
+
+            // Enhance first (enhance -> colorize -> upscale inside
+            // processBytes); translation patches then render on the
+            // enhanced page. Any failure keeps the original bytes.
+            var pageBytes = loaded.bytes
+            var enhanceApplied = false
+            if (enhanceActive) {
+                // Chip only when processing is actually slow, so
+                // cached/fast pages never flash an indicator.
+                enhanceChipJob?.cancel()
+                enhanceChipJob = scope.launch {
+                    delay(800L)
+                    if (isCurrent()) {
+                        enhanceChip.bringToFront()
+                        enhanceChip.isVisible = true
+                    }
+                }
+                try {
+                    val result = withIOContext {
+                        enhanceManager.processBytes(loaded.bytes, enhanceConfig)
+                    }
+                    // Partial result counts: ENHANCE applied with
+                    // PACK_MISSING (colorize/upscale skipped) still
+                    // returns processed bytes worth painting.
+                    if (result.appliedModes.isNotEmpty() &&
+                        (
+                            result.failure == null ||
+                                result.failure == EnhanceFailure.PACK_MISSING
+                            )
+                    ) {
+                        pageBytes = result.bytes
+                        enhanceApplied = true
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    // The original is already on screen; an enhance
+                    // failure must not turn a readable page into an
+                    // error.
+                    logcat(LogPriority.ERROR, e)
+                } finally {
+                    if (isCurrent()) {
+                        enhanceChipJob?.cancel()
+                        enhanceChipJob = null
+                        enhanceChip.isVisible = false
+                    }
+                }
+            }
+
+            if (!translateConfig.enabled) {
+                if (enhanceApplied && isCurrent()) {
+                    withUIContext {
+                        if (!isCurrent()) return@withUIContext
+                        frame.setImage(
+                            Buffer().write(pageBytes),
+                            false,
+                            readerConfig(),
+                        )
+                    }
+                }
+                return
+            }
 
             if (!loaded.cached && isCurrent()) {
                 translateChip.bringToFront()
@@ -321,14 +442,56 @@ class WebtoonPageHolder(
             }
             try {
                 val outcome = withIOContext {
-                    translateManager.renderTranslated(
-                        chapterKey = boundPage.translateChapterKey(),
-                        pageIndex = boundPage.index,
-                        imageBytes = loaded.bytes,
-                        workTitle = viewer.activity.translateWorkTitle(),
-                        totalPages = boundPage.chapter.pages?.size ?: 0,
-                        sourceLang = viewer.activity.translateSourceLang(),
-                    )
+                    if (!enhanceApplied) {
+                        translateManager.renderTranslated(
+                            chapterKey = boundPage.translateChapterKey(),
+                            pageIndex = boundPage.index,
+                            imageBytes = loaded.bytes,
+                            workTitle = viewer.activity.translateWorkTitle(),
+                            totalPages = boundPage.chapter.pages?.size ?: 0,
+                            sourceLang = viewer.activity.translateSourceLang(),
+                        )
+                    } else {
+                        // Bubbles are fetched/cached against the
+                        // ORIGINAL page bytes and only rendered onto
+                        // the enhanced bytes (same split as the share
+                        // path), so toggling Enhance can never change
+                        // the cache key or re-charge a translation.
+                        // renderTranslated takes one byte array for
+                        // both key and render, hence the two-step
+                        // public API here.
+                        when (
+                            val result = translateManager.translatePageToCache(
+                                chapterKey = boundPage.translateChapterKey(),
+                                pageIndex = boundPage.index,
+                                imageBytes = loaded.bytes,
+                                workTitle = viewer.activity.translateWorkTitle(),
+                                targetLang = translateConfig.targetLang,
+                                style = translateConfig.style,
+                                sourceLang = viewer.activity.translateSourceLang(),
+                                pagesTotal = boundPage.chapter.pages?.size ?: 0,
+                            )
+                        ) {
+                            is ReaderTranslateManager.BubblesResult.Ok -> {
+                                val rendered = if (result.bubbles.isEmpty()) {
+                                    null
+                                } else {
+                                    TranslateOverlayRenderer.render(
+                                        imageBytes = pageBytes,
+                                        bubbles = result.bubbles,
+                                        rtl = TranslateLogic.isRtlLanguage(
+                                            translateConfig.targetLang,
+                                        ),
+                                    )
+                                }
+                                rendered?.let { TranslateOutcome.Rendered(it) }
+                                    ?: TranslateOutcome.Skipped
+                            }
+
+                            is ReaderTranslateManager.BubblesResult.Failed ->
+                                result.outcome
+                        }
+                    }
                 }
                 if (outcome is TranslateOutcome.Rendered && isCurrent()) {
                     withUIContext {
@@ -339,13 +502,35 @@ class WebtoonPageHolder(
                             readerConfig(),
                         )
                     }
+                } else if (enhanceApplied && isCurrent()) {
+                    // Translation produced nothing (e.g. no bubbles):
+                    // the enhanced page must still replace the original.
+                    withUIContext {
+                        if (!isCurrent()) return@withUIContext
+                        frame.setImage(
+                            Buffer().write(pageBytes),
+                            false,
+                            readerConfig(),
+                        )
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
-                // The original is already on screen; a translation
-                // failure must not turn a readable page into an error.
+                // The original/enhanced page is already on screen; a
+                // translation failure must not turn a readable page
+                // into an error.
                 logcat(LogPriority.ERROR, e)
+                if (enhanceApplied && isCurrent()) {
+                    withUIContext {
+                        if (!isCurrent()) return@withUIContext
+                        frame.setImage(
+                            Buffer().write(pageBytes),
+                            false,
+                            readerConfig(),
+                        )
+                    }
+                }
             } finally {
                 // Only the current generation owns the chip; a stale
                 // run must not hide a newer run's indicator.

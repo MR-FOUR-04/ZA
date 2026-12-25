@@ -82,6 +82,10 @@ import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.AddToLibraryFirst
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Error
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Success
+import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceFailure
+import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceManager
+import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceQueueManager
+import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceSheet
 import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
@@ -132,6 +136,7 @@ import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.ai.VerseTranslateBubble
 import tachiyomi.domain.ai.VerseVibeSearch
+import tachiyomi.domain.enhance.EnhanceMode
 import tachiyomi.domain.panel.PanelIdentity
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.i18n.MR
@@ -145,6 +150,7 @@ import tachiyomi.i18n.off
 import tachiyomi.i18n.on
 import tachiyomi.i18n.picture_saved
 import tachiyomi.i18n.share_page_info
+import tachiyomi.i18n.verse_enhance_adult_gate
 import tachiyomi.i18n.verse_panel_adult_gate
 import tachiyomi.i18n.verse_reader_mode_tip
 import tachiyomi.i18n.verse_reader_mode_tip_dismiss
@@ -201,6 +207,11 @@ class ReaderActivity : BaseActivity() {
 
     /** Shared AI chapter translation singleton; used by page holders. */
     val translateManager: ReaderTranslateManager by lazy { Injekt.get() }
+
+    /** Shared Enhance (enhance/colorize/upscale) singleton; page holders. */
+    val enhanceManager: EnhanceManager by lazy { Injekt.get() }
+
+    private val enhanceQueueManager: EnhanceQueueManager by lazy { Injekt.get() }
 
     private val mangaSourceManager: MangaSourceManager by lazy { Injekt.get() }
 
@@ -279,6 +290,12 @@ class ReaderActivity : BaseActivity() {
         }
 
         super.onCreate(savedInstanceState)
+
+        // Fail-closed synchronously on reader entry: the shared
+        // Enhance singleton may still carry the previous work's
+        // "not blocked" verdict, and page holders must not process
+        // this work before its own adult verdict lands.
+        enhanceManager.resetAdultBlocked()
 
         binding = ReaderActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -416,7 +433,9 @@ class ReaderActivity : BaseActivity() {
 
     override fun onDestroy() {
         // Shared singleton: never shut it down with the reader, only
-        // stop this session's prefetch warm-up.
+        // stop this session's prefetch warm-up. Adult gate resets
+        // fail-closed so the next work starts blocked until verified.
+        enhanceManager.resetAdultBlocked()
         translateManager.cancelPrefetch()
         super.onDestroy()
         viewModel.state.value.viewer?.destroy()
@@ -604,22 +623,41 @@ class ReaderActivity : BaseActivity() {
             viewModel.state.value.currentChapter?.chapter?.id
         val viewport = if (isCurrentPage) captureViewportBitmap() else null
         return withContext(Dispatchers.IO) {
-            val pageBytes = runCatching {
-                page.stream?.invoke()?.use { input ->
-                    val out = ByteArrayOutputStream()
-                    val buffer = ByteArray(64 * 1024)
-                    var total = 0
-                    while (true) {
-                        val read = input.read(buffer)
-                        if (read < 0) break
-                        total += read
-                        if (total > MAX_PANEL_PAGE_BYTES) return@runCatching null
-                        out.write(buffer, 0, read)
-                    }
-                    out.toByteArray()
+            val originalBytes = loadPageBytesCapped(page)
+            // Bubbles are cached against the original page bytes;
+            // read them before Enhance changes the image.
+            val bubbles = originalBytes?.let { readCachedBubbles(it) }.orEmpty()
+            // Composition order: enhance -> colorize -> upscale
+            // (inside processBytes), then translation patches on top.
+            // Adult-blocked works never enter Enhance.
+            val enhanceConfig = enhanceManager.config.value
+            var aiColored = false
+            val pageBytes = if (
+                originalBytes != null &&
+                enhanceConfig.enabled &&
+                enhanceConfig.anyMode &&
+                !enhanceManager.adultBlocked.value
+            ) {
+                val result = runCatching {
+                    enhanceManager.processBytes(originalBytes, enhanceConfig)
+                }.getOrNull()
+                // Partial results count: ENHANCE applied with the pack
+                // missing still improves the shared page (aiColored
+                // stays truthful via appliedModes).
+                if (result != null && result.appliedModes.isNotEmpty() &&
+                    (
+                        result.failure == null ||
+                            result.failure == EnhanceFailure.PACK_MISSING
+                        )
+                ) {
+                    aiColored = EnhanceMode.COLORIZE in result.appliedModes
+                    result.bytes
+                } else {
+                    originalBytes
                 }
-            }.getOrNull()
-            val bubbles = pageBytes?.let { readCachedBubbles(it) }.orEmpty()
+            } else {
+                originalBytes
+            }
             val translatedBytes = if (pageBytes != null && bubbles.isNotEmpty()) {
                 val lang = translateManager.config.value.targetLang
                 TranslateOverlayRenderer.render(
@@ -638,9 +676,34 @@ class ReaderActivity : BaseActivity() {
                 translatedBytes = translatedBytes,
                 viewportBitmap = viewport,
                 bubbles = bubbles,
+                aiColored = aiColored,
             )
         }
     }
+
+    /**
+     * Reads a page's image bytes with a hard size cap, or null when
+     * the page has no stream, fails, or exceeds the cap. Shared by
+     * the share-panel editor and the Enhance compare preview.
+     */
+    private suspend fun loadPageBytesCapped(page: ReaderPage): ByteArray? =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                page.stream?.invoke()?.use { input ->
+                    val out = ByteArrayOutputStream()
+                    val buffer = ByteArray(64 * 1024)
+                    var total = 0
+                    while (true) {
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        total += read
+                        if (total > MAX_PANEL_PAGE_BYTES) return@runCatching null
+                        out.write(buffer, 0, read)
+                    }
+                    out.toByteArray()
+                }
+            }.getOrNull()
+        }
 
     /** Read-only peek at cached translation bubbles for these bytes. */
     private fun readCachedBubbles(pageBytes: ByteArray): List<VerseTranslateBubble> {
@@ -764,6 +827,9 @@ class ReaderActivity : BaseActivity() {
 
             val translateConfig by translateManager.config.collectAsState()
             var showTranslateDialog by remember { mutableStateOf(false) }
+            val enhanceConfig by enhanceManager.config.collectAsState()
+            var showEnhanceSheet by remember { mutableStateOf(false) }
+            var enhancePageBytes by remember { mutableStateOf<ByteArray?>(null) }
 
             // Panel comments/share for the current page. Identity is
             // source-free (canonical work key + chapter number + page
@@ -809,6 +875,14 @@ class ReaderActivity : BaseActivity() {
                     null
                 }
             }
+            // Work changed under the reader: reset fail-closed during
+            // composition, before holders can act on the stale verdict.
+            // The effect below (keyed by manga id too) reapplies the
+            // new work's verdict even if blocked-ness did not change.
+            remember(state.manga?.id) {
+                enhanceManager.resetAdultBlocked()
+                state.manga?.id
+            }
             val panelSyncAdult = isAdultPanelWork()
             val panelIsAdult = panelSyncAdult || panelMetadataAdult == true
             val panelVerdictKnown = panelSyncAdult || panelMetadataAdult != null
@@ -843,10 +917,28 @@ class ReaderActivity : BaseActivity() {
             }
             // Verdict flip to adult-hidden: badge and any open
             // share sheet are rechecked immediately.
-            LaunchedEffect(panelAdultBlocked) {
+            LaunchedEffect(panelAdultBlocked, state.manga?.id) {
+                // Enhance shares the panel adult gate: holders stop
+                // processing at once and an open sheet closes.
+                enhanceManager.setAdultBlocked(panelAdultBlocked)
                 if (panelAdultBlocked) {
                     panelCommentsCount = null
                     panelShareRequest = null
+                    showEnhanceSheet = false
+                }
+            }
+            // Current page bytes for the Enhance compare preview,
+            // loaded (size-capped) when the sheet opens or the page
+            // changes under it.
+            LaunchedEffect(
+                showEnhanceSheet,
+                state.currentPage,
+                state.currentChapter?.chapter?.id,
+            ) {
+                if (showEnhanceSheet) {
+                    val page = state.currentChapter?.pages
+                        ?.getOrNull(state.currentPage - 1)
+                    enhancePageBytes = page?.let { loadPageBytesCapped(it) }
                 }
             }
             DisposableEffect(panelController) {
@@ -926,6 +1018,32 @@ class ReaderActivity : BaseActivity() {
                     panelDialogPage = null
                     showPanelComments = true
                 },
+                enhanceEnabled = enhanceConfig.enabled && enhanceConfig.anyMode &&
+                    !panelAdultBlocked,
+                onClickEnhance = {
+                    if (panelAdultBlocked) {
+                        toast(MR.strings.verse_enhance_adult_gate)
+                    } else {
+                        showEnhanceSheet = true
+                    }
+                },
+                onLongClickEnhance = {
+                    if (panelAdultBlocked) {
+                        toast(MR.strings.verse_enhance_adult_gate)
+                    } else {
+                        // Quick-toggle the last mode; if that needs
+                        // the model pack and it is missing, open the
+                        // sheet (download consent) instead of failing
+                        // silently on the page.
+                        enhanceManager.toggleLastMode()
+                        val config = enhanceManager.config.value
+                        if (config.enabled && config.needsPack &&
+                            !enhanceManager.packManager.isInstalled()
+                        ) {
+                            showEnhanceSheet = true
+                        }
+                    }
+                },
             )
 
             if (showPanelComments && panelController != null) {
@@ -972,6 +1090,26 @@ class ReaderActivity : BaseActivity() {
                     onSelectStyle = translateManager::setStyle,
                     onDismissRequest = { showTranslateDialog = false },
                 )
+            }
+
+            if (showEnhanceSheet) {
+                state.manga?.let { manga ->
+                    EnhanceSheet(
+                        manager = enhanceManager,
+                        queueManager = enhanceQueueManager,
+                        adultBlocked = panelAdultBlocked,
+                        isAdultWork = panelIsAdult,
+                        adultVerdictKnown = panelVerdictKnown,
+                        adultAllowed = panelShowAdult,
+                        mangaId = manga.id,
+                        sourceId = manga.source,
+                        workTitle = manga.title,
+                        coverUrl = manga.thumbnailUrl,
+                        currentChapterId = state.currentChapter?.chapter?.id ?: -1L,
+                        currentPageBytes = enhancePageBytes,
+                        onDismiss = { showEnhanceSheet = false },
+                    )
+                }
             }
 
             val dailyLimitResetAt by translateDailyLimitResetAt.collectAsState()

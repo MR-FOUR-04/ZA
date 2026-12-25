@@ -23,6 +23,9 @@ import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import eu.kanade.tachiyomi.data.saver.Image
 import eu.kanade.tachiyomi.data.saver.ImageSaver
 import eu.kanade.tachiyomi.data.saver.Location
+import eu.kanade.tachiyomi.data.stats.ActivityRepository
+import eu.kanade.tachiyomi.data.stats.ActivityTemplate
+import eu.kanade.tachiyomi.data.stats.ReaderActivityRecorder
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.reader.loader.ChapterLoader
@@ -78,6 +81,7 @@ import tachiyomi.domain.items.chapter.model.ChapterUpdate
 import tachiyomi.domain.items.chapter.service.getChapterSort
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.stats.VerseActivityKind
 import tachiyomi.source.local.entries.manga.isLocal
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -147,6 +151,23 @@ class ReaderViewModel @JvmOverloads constructor(
      * The time the chapter was started reading
      */
     private var chapterReadStartTime: Long? = null
+
+    // Verse stats recorder (idea 8): lazy so handler resolution never
+    // runs during ViewModel construction.
+    private val statsRecorder by lazy { ReaderActivityRecorder() }
+
+    /**
+     * Highest recognized chapter number in the FULL unfiltered chapter
+     * list (no scanlator/reader filters), for the stats work-completed
+     * bonus: finishing the last chapter of a filtered reader list is not
+     * finishing the work.
+     */
+    private val statsFinalChapterNumber: Double by lazy {
+        val manga = manga ?: return@lazy -1.0
+        runBlocking {
+            getChaptersByMangaId.await(manga.id, applyScanlatorFilter = false)
+        }.map { it.chapterNumber }.filter { it >= 0 }.maxOrNull() ?: -1.0
+    }
 
     private var chapterToDownload: MangaDownload? = null
 
@@ -256,6 +277,9 @@ class ReaderViewModel @JvmOverloads constructor(
     }
 
     override fun onCleared() {
+        if (!incognitoMode) {
+            statsRecorder.finish(completed = getCurrentChapter()?.chapter?.read == true)
+        }
         val currentChapters = state.value.viewerChapters
         if (currentChapters != null) {
             currentChapters.unref()
@@ -270,6 +294,9 @@ class ReaderViewModel @JvmOverloads constructor(
      * trigger deletion of the downloaded chapters.
      */
     fun onActivityFinish() {
+        if (!incognitoMode) {
+            statsRecorder.finish(completed = getCurrentChapter()?.chapter?.read == true)
+        }
         deletePendingChapters()
     }
 
@@ -343,7 +370,34 @@ class ReaderViewModel @JvmOverloads constructor(
                 )
             }
         }
+        startStatsRecording(chapter)
         return newChapters
+    }
+
+    private fun startStatsRecording(chapter: ReaderChapter) {
+        if (incognitoMode) return
+        val manga = manga ?: return
+        val chapterId = chapter.chapter.id ?: return
+        if (statsRecorder.activeItemId == chapterId) return
+        val genres = manga.genre.orEmpty()
+        statsRecorder.start(
+            template = ActivityTemplate(
+                kind = VerseActivityKind.MANGA,
+                entryId = manga.id,
+                itemId = chapterId,
+                workKey = "manga:${manga.source}/${manga.id}",
+                title = manga.title,
+                genres = genres,
+                isAdult = ActivityRepository.isAdultGenres(genres) ||
+                    ActivityRepository.isAdultMangaSource(manga.source),
+                workCompleted = manga.status == 2L &&
+                    statsFinalChapterNumber >= 0 &&
+                    chapter.chapter.chapter_number.toDouble() >=
+                    statsFinalChapterNumber - 0.001,
+            ),
+            initialPage = chapter.requestedPage.coerceAtLeast(0),
+            pagesTotal = chapter.pages?.size ?: 0,
+        )
     }
 
     /**
@@ -458,6 +512,12 @@ class ReaderViewModel @JvmOverloads constructor(
         // updated immediately; the DB write is coalesced so fast webtoon
         // scrolling does not fire one write per page crossed.
         updateChapterProgress(selectedChapter, page)
+        if (!incognitoMode) {
+            if (statsRecorder.activeItemId != selectedChapter.chapter.id) {
+                startStatsRecording(selectedChapter)
+            }
+            statsRecorder.onPageSelected(page.index, pages.size)
+        }
 
         if (selectedChapter != getCurrentChapter()) {
             logcat { "Setting ${selectedChapter.chapter.url} as active" }
@@ -641,6 +701,9 @@ class ReaderViewModel @JvmOverloads constructor(
     }
 
     fun flushReadTimer() {
+        if (!incognitoMode) {
+            statsRecorder.flush(completed = getCurrentChapter()?.chapter?.read == true)
+        }
         flushPendingProgress()
         getCurrentChapter()?.let {
             viewModelScope.launchNonCancellable {

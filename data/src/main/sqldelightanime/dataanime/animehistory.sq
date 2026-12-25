@@ -64,3 +64,17 @@ DO UPDATE
 SET
     last_seen = :seenAt
 WHERE episode_id = :episodeId;
+
+-- Verse stats backfill source: anime history touches with work snapshot.
+getAnimeHistoryTouches:
+SELECT
+    M._id AS entry_id,
+    H.episode_id AS item_id,
+    M.source AS source,
+    M.title AS title,
+    CAST(M.genre AS TEXT) AS genre,
+    CAST(H.last_seen AS INTEGER) AS last_seen
+FROM animehistory H
+JOIN episodes EP ON H.episode_id = EP._id
+JOIN animes M ON EP.anime_id = M._id
+WHERE H.last_seen IS NOT NULL AND H.last_seen > 0;

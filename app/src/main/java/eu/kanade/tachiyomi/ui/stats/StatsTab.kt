@@ -15,6 +15,7 @@ import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.stats.anime.animeStatsTab
 import eu.kanade.tachiyomi.ui.stats.manga.mangaStatsTab
+import eu.kanade.tachiyomi.ui.stats.verse.verseStatsOverviewTab
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.label_stats
@@ -39,8 +40,9 @@ data object StatsTab : Tab {
         val context = LocalContext.current
 
         val tabs = persistentListOf(
-            animeStatsTab(),
+            verseStatsOverviewTab(),
             mangaStatsTab(),
+            animeStatsTab(),
         )
         val state = rememberPagerState { tabs.size }
 

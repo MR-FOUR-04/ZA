@@ -12,6 +12,9 @@ spotless = "8.12.0"
 credentials = "1.6.0"
 googleid = "1.2.1"
 mlkit-text = "16.0.1"
+# ONNX Runtime for on-device colorize/upscale inference; model weights are
+# downloaded separately as an optional pack, never bundled in the APK.
+onnxruntime = "1.32.0"
 # ktlint held at 1.8.0: ktlint 2.0.0 Spotless integration is UNVERIFIED
 # and carries tree-wide reformat risk (R4); upstream Mihon also holds
 # 1.8.0 on AGP 9.5.3. Documented deferral, bump as its own commit.
@@ -33,6 +36,7 @@ mlkit-text-korean = { module = "com.google.mlkit:text-recognition-korean", versi
 mlkit-text-japanese = { module = "com.google.mlkit:text-recognition-japanese", version.ref = "mlkit-text" }
 mlkit-text-chinese = { module = "com.google.mlkit:text-recognition-chinese", version.ref = "mlkit-text" }
 mlkit-text-devanagari = { module = "com.google.mlkit:text-recognition-devanagari", version.ref = "mlkit-text" }
+onnxruntime-android = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnxruntime" }
 
 okhttp-core = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp_version" }
 okhttp-logging = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp_version" }
