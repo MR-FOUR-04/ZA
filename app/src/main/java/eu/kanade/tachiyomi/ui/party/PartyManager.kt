@@ -287,9 +287,6 @@ class PartyManager(
     private var lastChatSentMs = 0L
     private val typingExpiry = mutableMapOf<String, Pair<String, Long>>()
 
-    private val socket = PartySocket(api, scope, json) { event ->
-        scope.launch { applySocketEvent(event) }
-    }
     private var foreground =
         ProcessLifecycleOwner.get().lifecycle.currentState
             .isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
@@ -308,6 +305,11 @@ class PartyManager(
      * (restore) from a real switch/logout. */
     private var authSeen = false
     private var lastAuthUserId: String? = null
+
+    // Assigned first in init: its event lambda launches into
+    // applySocketEvent, which touches the state vars above, so
+    // they must initialize before the socket exists.
+    private lateinit var socket: PartySocket
 
     private fun blockedKey(userId: String?): String =
         if (userId == null) KEY_BLOCKED else "${KEY_BLOCKED}_$userId"
@@ -331,6 +333,9 @@ class PartyManager(
         get() = prefs.getFloat(KEY_ACKED_CHAPTER, 0f).toDouble()
 
     init {
+        socket = PartySocket(api, scope, json) { event ->
+            scope.launch { applySocketEvent(event) }
+        }
         // Tier lowering: leave an adult room at once, even
         // offline (render gates also hide it before this runs).
         scope.launch {
