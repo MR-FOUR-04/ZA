@@ -67,7 +67,6 @@ import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -517,7 +516,7 @@ fun WorkHeroHeader(
                         text = title,
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontWeight = FontWeight.ExtraBold,
-                            drawStyle = Stroke(width = 7f, join = StrokeJoin.Round),
+                            drawStyle = Stroke(width = 7f),
                         ),
                         color = Color.Black.copy(alpha = 0.9f),
                         maxLines = 3,
