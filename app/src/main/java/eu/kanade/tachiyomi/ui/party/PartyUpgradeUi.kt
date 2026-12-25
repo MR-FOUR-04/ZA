@@ -113,7 +113,7 @@ fun PartyFloatingOverlay(
                             fade.animateTo(0f, tween(800))
                         }
                     }
-                    val xJitter = ((item.id % 5) - 2) * 14
+                    val xJitter = ((item.id % 5) - 2).toInt() * 14
                     Text(
                         text = partyReactionEmoji(item.reaction),
                         fontSize = 30.sp,
