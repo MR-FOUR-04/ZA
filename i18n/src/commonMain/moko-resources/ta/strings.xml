@@ -1683,4 +1683,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">குறிப்பு: சிறந்த முடிவுகள் மற்றும் தரவுக்காக உங்கள் மொழியில் உள்ள அனைத்து மூலங்களையும் நிறுவவும்.</string>
     <string name="verse_home_for_you">உங்களுக்காக</string>
+    <string name="verse_playback_failed">Couldn\'t play this episode from %1$s. Try another server or source.</string>
 </resources>

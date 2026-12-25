@@ -1702,4 +1702,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Tips: installera alla källor på ditt språk för rikare resultat och bättre data.</string>
     <string name="verse_home_for_you">För dig</string>
+    <string name="verse_playback_failed">Couldn\'t play this episode from %1$s. Try another server or source.</string>
 </resources>

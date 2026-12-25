@@ -1695,4 +1695,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Mẹo: cài đặt tất cả nguồn bằng ngôn ngữ của bạn để có kết quả phong phú và dữ liệu tốt hơn.</string>
     <string name="verse_home_for_you">Dành cho bạn</string>
+    <string name="verse_playback_failed">Không thể phát tập này từ %1$s. Hãy thử máy chủ hoặc nguồn khác.</string>
 </resources>

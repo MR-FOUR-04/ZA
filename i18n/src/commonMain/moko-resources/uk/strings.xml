@@ -1676,4 +1676,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Порада: встановіть усі джерела вашою мовою для повніших результатів і кращих даних.</string>
     <string name="verse_home_for_you">Для вас</string>
+    <string name="verse_playback_failed">Не вдалося відтворити цю серію з %1$s. Спробуйте інший сервер або джерело.</string>
 </resources>

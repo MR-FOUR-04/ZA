@@ -1711,4 +1711,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">İpucu: daha zengin sonuçlar ve daha iyi veriler için dilinizdeki tüm kaynakları kurun.</string>
     <string name="verse_home_for_you">Senin için</string>
+    <string name="verse_playback_failed">Bu bölüm %1$s kaynağından oynatılamadı. Başka bir sunucu veya kaynak deneyin.</string>
 </resources>

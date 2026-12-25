@@ -1707,4 +1707,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">提示：安装您语言的所有来源，以获得更丰富的结果和更好的数据。</string>
     <string name="verse_home_for_you">为你推荐</string>
+    <string name="verse_playback_failed">无法从 %1$s 播放此集。请尝试其他服务器或来源。</string>
 </resources>

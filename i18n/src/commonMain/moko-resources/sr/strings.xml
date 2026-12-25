@@ -1656,4 +1656,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Савет: инсталирајте све изворе на свом језику за богатије резултате и боље податке.</string>
     <string name="verse_home_for_you">За тебе</string>
+    <string name="verse_playback_failed">Couldn\'t play this episode from %1$s. Try another server or source.</string>
 </resources>

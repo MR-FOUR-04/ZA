@@ -1696,4 +1696,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">提示：安裝您語言的所有來源，以獲得更豐富的結果和更好的資料。</string>
     <string name="verse_home_for_you">為你推薦</string>
+    <string name="verse_playback_failed">無法從 %1$s 播放此集。請嘗試其他伺服器或來源。</string>
 </resources>
