@@ -1074,4 +1074,5 @@
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">टीप: अधिक समृद्ध निकाल आणि चांगल्या डेटासाठी तुमच्या भाषेतील सर्व स्रोत इंस्टॉल करा.</string>
+    <string name="verse_home_for_you">तुमच्यासाठी</string>
 </resources>
