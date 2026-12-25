@@ -1676,4 +1676,14 @@
     <string name="verse_sources_language_tip">نصيحة: ثبّت كل المصادر بلغتك لتحصل على نتائج أغنى وبيانات أفضل.</string>
     <string name="verse_home_for_you">لأجلك</string>
     <string name="verse_playback_failed">تعذّر تشغيل هذه الحلقة من %1$s. جرّب سيرفرًا أو مصدرًا آخر.</string>
+    <string name="verse_translate_action">ترجمة</string>
+    <string name="verse_translate_title">ترجمة الفصل</string>
+    <string name="verse_translate_translating">جارٍ الترجمة…</string>
+    <string name="verse_translate_enabled">الترجمة مفعّلة</string>
+    <string name="verse_translate_disabled">الترجمة متوقفة</string>
+    <string name="verse_translate_sign_in">سجّل الدخول لترجمة الفصول</string>
+    <string name="verse_translate_daily_limit">وصلت إلى حد الترجمة اليومي. يتجدد على %1$s.</string>
+    <string name="verse_translate_unavailable">الترجمة غير متاحة حاليًا. حاول لاحقًا.</string>
+    <string name="verse_translate_style_formal">عربية فصحى</string>
+    <string name="verse_translate_style_dialect">دارجة</string>
 </resources>

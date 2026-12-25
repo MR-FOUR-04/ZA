@@ -1712,4 +1712,14 @@
     <string name="verse_sources_language_tip">Tipp: Installiere alle Quellen in deiner Sprache für reichhaltigere Ergebnisse und bessere Daten.</string>
     <string name="verse_home_for_you">Für dich</string>
     <string name="verse_playback_failed">Diese Folge konnte von %1$s nicht abgespielt werden. Versuche einen anderen Server oder eine andere Quelle.</string>
+    <string name="verse_translate_action">Übersetzen</string>
+    <string name="verse_translate_title">Kapitel übersetzen</string>
+    <string name="verse_translate_translating">Übersetzen…</string>
+    <string name="verse_translate_enabled">Übersetzung an</string>
+    <string name="verse_translate_disabled">Übersetzung aus</string>
+    <string name="verse_translate_sign_in">Melde dich an, um Kapitel zu übersetzen</string>
+    <string name="verse_translate_daily_limit">Tägliches Übersetzungslimit erreicht. Zurücksetzung um %1$s.</string>
+    <string name="verse_translate_unavailable">Übersetzung ist gerade nicht verfügbar. Versuche es später erneut.</string>
+    <string name="verse_translate_style_formal">Formelles Arabisch</string>
+    <string name="verse_translate_style_dialect">Dialekt (Darija)</string>
 </resources>
