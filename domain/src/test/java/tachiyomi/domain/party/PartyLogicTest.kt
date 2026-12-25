@@ -201,8 +201,8 @@ class PartyLogicTest {
             emptyList(),
         )) {
             assertFalse(
-                "allowed: $genres",
                 PartyLogic.explicitHentaiIsAdult(genres = genres),
+                "allowed: $genres",
             )
         }
         assertFalse(
