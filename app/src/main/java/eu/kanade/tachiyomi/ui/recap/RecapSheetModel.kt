@@ -122,10 +122,10 @@ data class RecapSheetState(
  * Discipline enforced here:
  * - Opening the sheet never generates (no quota charge on open); the
  *   first generation requires an explicit tap, including after sign-in.
- * - The adult gate is fail-closed: unknown/low-confidence identity
- *   blocks below ALL, and generate/ask/feedback all re-check it. The
- *   wire carries isAdult (fail-closed) + adultAllowed (ALL tier only)
- *   so the server enforces the same gate.
+ * - The adult gate is explicit-hentai only: mature/unknown works
+ *   generate below ALL, and generate/ask/feedback all re-check it.
+ *   The wire carries isAdult (explicit verdict) + adultAllowed
+ *   (ALL tier only) so the server enforces the same gate.
  * - Every completion is generation-token checked and its boundary
  *   validated; moving the boundary cancels in-flight work and drops
  *   Q&A turns answered above the new boundary.

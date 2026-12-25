@@ -234,28 +234,22 @@ class PanelCommentsController(
     val authManager: VerseAuthManager,
     val identity: PanelThreadIdentity,
     isAdultWork: Boolean,
-    adultVerdictKnown: Boolean = false,
     adultAllowed: Boolean = false,
 ) {
     /**
-     * Recomputed by the reader (metadata/source verdicts can land
-     * after creation, and the content tier can change); the sheet
+     * Explicit-hentai verdict only (owner policy), recomputed by
+     * the reader as metadata lands and the tier changes; the sheet
      * and summary fetch read the current value, never a stale one.
+     * Mature/ecchi/unknown works arrive here as false and are
+     * allowed below ALL.
      */
     var isAdultWork: Boolean = isAdultWork
-
-    /**
-     * False while the metadata verdict is still loading (or
-     * unavailable): the work is treated as adult-hidden and the
-     * wire verdict fails closed until a verdict lands.
-     */
-    var adultVerdictKnown: Boolean = adultVerdictKnown
 
     /** True only when the content tier shows adult works (ALL). */
     var adultAllowed: Boolean = adultAllowed
 
-    /** Wire verdict: unknown counts as adult, never as safe. */
-    val wireIsAdult: Boolean get() = isAdultWork || !adultVerdictKnown
+    /** Wire verdict: explicit hentai only; unknown is allowed. */
+    val wireIsAdult: Boolean get() = isAdultWork
 
     fun adultBlockedNow(): Boolean = wireIsAdult && !adultAllowed
 
@@ -1149,7 +1143,6 @@ fun createPanelCommentsController(
     context: Context,
     identity: PanelThreadIdentity,
     isAdultWork: Boolean,
-    adultVerdictKnown: Boolean = false,
     adultAllowed: Boolean = false,
 ): PanelCommentsController {
     return PanelCommentsController(
@@ -1158,7 +1151,6 @@ fun createPanelCommentsController(
         authManager = Injekt.get<VerseAuthManager>(),
         identity = identity,
         isAdultWork = isAdultWork,
-        adultVerdictKnown = adultVerdictKnown,
         adultAllowed = adultAllowed,
     )
 }
@@ -1182,28 +1174,25 @@ fun PanelCommentsSheet(
      * controller was created).
      */
     isAdultWork: Boolean = controller.isAdultWork,
-    /** False while metadata verdict loading/unavailable: fail closed. */
-    adultVerdictKnown: Boolean = controller.adultVerdictKnown,
 ) {
     val context = LocalContext.current
     val state by controller.state.collectAsState()
     val authState by controller.authState.collectAsState()
     val signedIn = authState is VerseAuthState.SignedIn && !state.sessionExpired
     val showAdult = rememberShowAdultContent()
-    // Unknown verdict counts as adult-hidden until it lands;
-    // a server adult_blocked answer gates too.
-    val adultBlocked = ((isAdultWork || !adultVerdictKnown) && !showAdult) ||
+    // Explicit hentai below ALL gates; mature/unknown allowed.
+    // A server adult_blocked answer gates too until it clears.
+    val adultBlocked = (isAdultWork && !showAdult) ||
         state.adultBlockedByServer
     // Keep the controller's fetch gate in sync with the live tier.
-    LaunchedEffect(adultBlocked, isAdultWork, adultVerdictKnown, showAdult) {
+    LaunchedEffect(adultBlocked, isAdultWork, showAdult) {
         controller.isAdultWork = isAdultWork
-        controller.adultVerdictKnown = adultVerdictKnown
         controller.adultAllowed = showAdult
-        if (showAdult || (adultVerdictKnown && !isAdultWork)) {
+        if (showAdult || !isAdultWork) {
             controller.clearAdultServerBlock()
         }
         controller.adultGateBlocked = adultBlocked &&
-            !(showAdult || (adultVerdictKnown && !isAdultWork))
+            !(showAdult || !isAdultWork)
     }
     val scope = rememberCoroutineScope()
 

@@ -145,10 +145,9 @@ class WeeklyReportScreen(
                     val comparable = !stats.estimated && !prev.estimated
                     val streak = repository.refreshStreak(today)
                     val topWork = stats.topWorks.firstOrNull()
-                    val topGenre = VerseStatsLogic.visibleTopGenres(
-                        stats.topGenres,
-                        includeAdult = false,
-                    ).firstOrNull()
+                    // Raw top genre + explicit flag; masking is
+                    // render-time against the live tier.
+                    val topGenre = stats.topGenres.firstOrNull()
                     WeeklyReportPayload(
                         weekKey = VerseStatsLogic.weekKey(start),
                         weekStart = start.toString(),
@@ -189,6 +188,7 @@ class WeeklyReportScreen(
                         topWorkActiveSeconds = topWork?.activeSeconds ?: 0,
                         topGenre = topGenre?.genre,
                         topGenreShare = topGenre?.share ?: 0.0,
+                        topGenreIsAdult = topGenre?.isAdult ?: false,
                         completions = stats.completions.map { it.title },
                         completionsAdult = stats.completions.map { it.isAdult },
                         streakCurrent = streak.current,
@@ -465,7 +465,8 @@ private fun WeeklyChartCard(report: WeeklyReportPayload) {
     }
 }
 
-/** Adult titles render only at the ALL content tier. */
+/** Explicit-hentai titles render only at the ALL content tier;
+ * mature/+18 titles always render. Read live per composition. */
 @Composable
 internal fun rememberShowAdultTitles(): Boolean = remember {
     eu.kanade.domain.source.service.SourcePreferences(Injekt.get<PreferenceStore>())
@@ -488,7 +489,13 @@ private fun WeeklyHighlightsCard(report: WeeklyReportPayload) {
                 )
             }
             report.topGenre
-                ?.takeIf { showAdult || !VerseStatsLogic.isAdultGenre(it) }
+                ?.takeIf {
+                    showAdult ||
+                        (
+                            !report.topGenreIsAdult &&
+                                !VerseStatsLogic.isAdultGenre(it)
+                            )
+                }
                 ?.let { genre ->
                     StatRow(
                         stringResource(MR.strings.verse_weekly_top_genre),
@@ -618,7 +625,13 @@ private fun renderWeeklyCard(
     }
     if (!hideGenres) {
         report.topGenre
-            ?.takeIf { includeAdult || !VerseStatsLogic.isAdultGenre(it) }
+            ?.takeIf {
+                includeAdult ||
+                    (
+                        !report.topGenreIsAdult &&
+                            !VerseStatsLogic.isAdultGenre(it)
+                        )
+            }
             ?.let { genre ->
                 lines += StatsCardRenderer.CardLine(
                     str(MR.strings.verse_weekly_top_genre),

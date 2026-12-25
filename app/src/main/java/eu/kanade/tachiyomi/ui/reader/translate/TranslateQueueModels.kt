@@ -11,6 +11,13 @@ enum class TranslateJobState {
 
     /** Parked until the user signs in; auto-resumes on sign-in. */
     WAITING_AUTH,
+
+    /**
+     * Parked explicit-hentai job while the tier is below ALL;
+     * auto-resumes when the tier rises to ALL. Mature/unknown
+     * jobs never park here.
+     */
+    WAITING_ADULT,
     DONE,
 
     /** Some pages translated, some failed; see [TranslateJob.failedPages]. */
@@ -57,16 +64,31 @@ data class TranslateJob(
      * still register the complete key list for delete/cache checks.
      */
     val pageCacheKeys: List<String> = emptyList(),
+
+    /**
+     * Explicit-hentai verdict snapshotted at enqueue (owner
+     * policy: mature/ecchi/unknown are false). Clearance is
+     * rechecked against the current tier at process time.
+     */
+    val isAdult: Boolean = false,
+
+    /** Entry+metadata genres at enqueue, for load re-derivation. */
+    val genres: List<String> = emptyList(),
+
+    /** True when [isAdult] was snapshotted under explicit policy. */
+    val explicitPolicy: Boolean = false,
 ) {
     /**
-     * Queued, running or parked (WAITING_LIMIT/WAITING_AUTH) work.
+     * Queued, running or parked (WAITING_LIMIT/WAITING_AUTH/
+     * WAITING_ADULT) work.
      * PARTIAL is deliberately not active: it needs an explicit retry.
      */
     val isActive: Boolean
         get() = state == TranslateJobState.QUEUED ||
             state == TranslateJobState.RUNNING ||
             state == TranslateJobState.WAITING_LIMIT ||
-            state == TranslateJobState.WAITING_AUTH
+            state == TranslateJobState.WAITING_AUTH ||
+            state == TranslateJobState.WAITING_ADULT
 
     val isTerminal: Boolean
         get() = state == TranslateJobState.DONE ||
@@ -106,6 +128,19 @@ data class TranslatedChapterRecord(
     val downloaded: Boolean = false,
     val localPath: String? = null,
     val sizeBytes: Long = 0L,
+
+    /**
+     * Explicit-hentai verdict copied from the job. Downloads UI
+     * masks title/chapter and blocks opening below ALL; mature/
+     * unknown records stay visible. Legacy rows default false.
+     */
+    val isAdult: Boolean = false,
+
+    /** Entry+metadata genres copied from the job. */
+    val genres: List<String> = emptyList(),
+
+    /** See [TranslateJob.explicitPolicy]. */
+    val explicitPolicy: Boolean = false,
 )
 
 @Serializable

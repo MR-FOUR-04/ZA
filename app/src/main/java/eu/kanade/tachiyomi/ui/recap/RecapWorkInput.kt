@@ -39,9 +39,9 @@ data class RecapWorkInput(
     val chapters: List<VerseRecapChapterRef> = emptyList(),
     /**
      * Provider adult flag when identity is proven (confidence 3 only);
-     * null = unknown/low-confidence. Fail-closed: below the ALL tier an
-     * unknown flag blocks entry and generation until identity resolves
-     * to a proven non-adult, and the wire sends isAdult=true.
+     * null = unknown/low-confidence. Unknown is allowed per owner
+     * policy; this flag only matters combined with an NSFW source
+     * (see [VerseRecapLogic.explicitHentai]).
      */
     val isAdult: Boolean? = null,
     /** True once metadata identity resolution finished (match or not). */
@@ -64,8 +64,8 @@ data class RecapWorkInput(
     val currentChapterNumber: Double? = null,
     /**
      * True when the work's source comes from an extension declared
-     * NSFW. An explicit adult signal: it overrides even a proven
-     * non-adult metadata flag below the ALL tier.
+     * NSFW. Alone it never blocks; it only counts together with a
+     * confidence-3 metadata isAdult flag.
      */
     val sourceIsNsfw: Boolean = false,
 ) {
@@ -75,19 +75,18 @@ data class RecapWorkInput(
     val readCount: Int
         get() = VerseRecapLogic.readCount(chapters)
 
-    /** Explicit adult genre/source signal, overriding metadata proof. */
+    /** Explicit hentai tag in the entry+identity genre union. */
     val adultSignal: Boolean
         get() = VerseRecapLogic.hasAdultSignal(genres, sourceIsNsfw)
 
     /**
-     * Wire isAdult value: false only on proven non-adult identity
-     * with no adult signal. Unknown identity and signalled works
-     * both send true so the server gate agrees with the client.
+     * Wire isAdult value: the explicit-hentai verdict only, so the
+     * server gate agrees with the client. Mature/unknown send false.
      */
     val wireIsAdult: Boolean
-        get() = isAdult != false || adultSignal
+        get() = VerseRecapLogic.explicitHentai(isAdult, genres, sourceIsNsfw)
 
-    /** Fail-closed adult gate; see [VerseRecapLogic.adultBlocked]. */
+    /** Explicit-only adult gate; see [VerseRecapLogic.adultBlocked]. */
     fun adultBlocked(showAdult: Boolean): Boolean =
         VerseRecapLogic.adultBlocked(isAdult, showAdult, genres, sourceIsNsfw)
 }

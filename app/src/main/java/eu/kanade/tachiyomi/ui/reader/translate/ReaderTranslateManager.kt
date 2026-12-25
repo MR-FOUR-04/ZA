@@ -51,7 +51,7 @@ data class ReaderTranslateConfig(
     val style: String = "formal",
 )
 
-enum class TranslateFailKind { SIGN_IN, DAILY_LIMIT, RATE_LIMITED, UNAVAILABLE }
+enum class TranslateFailKind { SIGN_IN, DAILY_LIMIT, RATE_LIMITED, UNAVAILABLE, ADULT_BLOCKED }
 
 sealed interface TranslateOutcome {
     /** Page image bytes with translation patches rendered in. */
@@ -121,6 +121,38 @@ class ReaderTranslateManager(
 
     private val _config = MutableStateFlow(savedConfig())
     val config: StateFlow<ReaderTranslateConfig> = _config.asStateFlow()
+
+    /**
+     * Reader explicit-hentai gate (owner policy): true only when
+     * the open work is literal hentai AND the tier is below ALL.
+     * Mature/ecchi/unknown works never set it. The wire verdict
+     * ([wireIsAdult]/[wireAdultAllowed]) rides every request so
+     * the backend enforces the same gate.
+     */
+    private val _adultBlocked = MutableStateFlow(false)
+    val adultBlocked: StateFlow<Boolean> = _adultBlocked.asStateFlow()
+
+    @Volatile
+    private var wireIsAdult = false
+
+    @Volatile
+    private var wireAdultAllowed = false
+
+    /** Reader sets its single explicit verdict here. */
+    fun setAdultVerdict(isAdult: Boolean, adultAllowed: Boolean) {
+        wireIsAdult = isAdult
+        wireAdultAllowed = adultAllowed
+        val blocked = isAdult && !adultAllowed
+        _adultBlocked.value = blocked
+        if (blocked) cancelPrefetch()
+    }
+
+    /** Clears the gate on reader entry/exit (unknown = allowed). */
+    fun resetAdultGate() {
+        wireIsAdult = false
+        wireAdultAllowed = false
+        _adultBlocked.value = false
+    }
 
     /**
      * Last known daily quota, from backend responses: 50 chapters/day
@@ -216,6 +248,9 @@ class ReaderTranslateManager(
 
     fun setEnabled(enabled: Boolean) {
         if (!enabled) cancelPrefetch()
+        // Explicit hentai below ALL never enables, even via the
+        // translated-tab intent extras racing the verdict.
+        if (enabled && _adultBlocked.value) return
         _config.update { it.copy(enabled = enabled) }
     }
 
@@ -326,7 +361,7 @@ class ReaderTranslateManager(
     fun prefetch(pages: List<PrefetchPage>) {
         cancelPrefetch()
         val cfg = _config.value
-        if (!cfg.enabled || pages.isEmpty()) return
+        if (!cfg.enabled || pages.isEmpty() || _adultBlocked.value) return
         prefetchJob = scope.launch {
             coroutineScope {
                 pages.map { page ->
@@ -375,7 +410,7 @@ class ReaderTranslateManager(
         sourceLang: String? = null,
     ): TranslateOutcome {
         val cfg = _config.value
-        if (!cfg.enabled) return TranslateOutcome.Skipped
+        if (!cfg.enabled || _adultBlocked.value) return TranslateOutcome.Skipped
         registerChapterTotal(chapterKey, totalPages)
         val bubbles = when (
             val result = bubblesFor(
@@ -425,6 +460,13 @@ class ReaderTranslateManager(
         sourceLang: String? = null,
         /** Chapter page count for the backend chapter quota; 0 if unknown. */
         pagesTotal: Int = 0,
+        /**
+         * Queue job's explicit-hentai snapshot + current tier.
+         * Null (reader holders) inherits the reader verdict, so
+         * the enhance+translate path cannot bypass the gate.
+         */
+        isAdult: Boolean? = null,
+        adultAllowed: Boolean? = null,
     ): BubblesResult = bubblesFor(
         chapterKey = chapterKey,
         pageIndex = pageIndex,
@@ -441,6 +483,8 @@ class ReaderTranslateManager(
         // surfaces its own error via bubblesFor's joiner path.
         silent = true,
         priority = TranslatePriority.NORMAL,
+        isAdult = isAdult ?: wireIsAdult,
+        adultAllowed = adultAllowed ?: wireAdultAllowed,
     )
 
     private suspend fun bubblesFor(
@@ -454,7 +498,13 @@ class ReaderTranslateManager(
         sourceLang: String? = null,
         silent: Boolean = false,
         priority: TranslatePriority = TranslatePriority.NORMAL,
+        isAdult: Boolean = wireIsAdult,
+        adultAllowed: Boolean = wireAdultAllowed,
     ): BubblesResult {
+        // Explicit hentai below ALL: no cache render, no request.
+        if (isAdult && !adultAllowed) {
+            return failed(TranslateFailKind.ADULT_BLOCKED, silent = silent)
+        }
         // SHA-256 of the full page bytes: callers must invoke this off
         // the main thread (reader holders and queue both do).
         val key = TranslateLogic.cacheKey(imageBytes, targetLang, style)
@@ -482,6 +532,8 @@ class ReaderTranslateManager(
                 sourceLang = sourceLang,
                 silent = silent,
                 priority = priority,
+                isAdult = isAdult,
+                adultAllowed = adultAllowed,
             )
         }
         val existing = inFlight.putIfAbsent(key, created)
@@ -538,6 +590,8 @@ class ReaderTranslateManager(
         sourceLang: String?,
         silent: Boolean,
         priority: TranslatePriority,
+        isAdult: Boolean,
+        adultAllowed: Boolean,
     ): BubblesResult {
         readDiskCache(key)?.let { cached ->
             memoryCache[key] = cached
@@ -566,6 +620,8 @@ class ReaderTranslateManager(
                     style = style,
                     sourceLang = sourceLang,
                     silent = silent,
+                    isAdult = isAdult,
+                    adultAllowed = adultAllowed,
                 )
                 succeeded = result is BubblesResult.Ok
                 result
@@ -589,6 +645,8 @@ class ReaderTranslateManager(
         style: String,
         sourceLang: String?,
         silent: Boolean,
+        isAdult: Boolean,
+        adultAllowed: Boolean,
     ): BubblesResult {
         // Method 1+2 merged: exact on-device OCR blocks ride along with each
         // segment image; the vision translator echoes block ids and the
@@ -618,6 +676,8 @@ class ReaderTranslateManager(
                 chapterKey = hashedChapterKey,
                 pageIndex = pageIndex,
                 pagesTotal = pagesTotal,
+                isAdult = isAdult,
+                adultAllowed = adultAllowed,
             )
             // Explicit burst 429 (RateLimited) retries this segment with
             // backoff, up to MAX_ATTEMPTS attempts; already-translated
@@ -668,6 +728,9 @@ class ReaderTranslateManager(
 
                     VerseTranslateResult.SignInRequired ->
                         return failed(TranslateFailKind.SIGN_IN, silent = silent)
+
+                    VerseTranslateResult.AdultBlocked ->
+                        return failed(TranslateFailKind.ADULT_BLOCKED, silent = silent)
 
                     VerseTranslateResult.Unavailable -> {
                         // Ambiguous: the POST may already have reached the

@@ -30,8 +30,11 @@ import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.verseAccentTextColor
 import eu.kanade.presentation.work.rememberShowAdultContent
+import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
+import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreenModel
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreenModel
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.domain.ai.VerseRecapLogic
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.verse_recap_boundary_episode
@@ -39,12 +42,14 @@ import tachiyomi.i18n.verse_recap_card_body
 import tachiyomi.i18n.verse_recap_insufficient_title
 import tachiyomi.i18n.verse_recap_title
 import tachiyomi.presentation.core.i18n.stringResource
+import uy.kohesive.injekt.Injekt
+import uy.kohesive.injekt.api.get
 
 /**
  * "Previously on" entry card on the work detail page (manga + anime).
- * Renders only once the user finished at least one chapter/episode and
- * never below the ALL tier unless identity proves the work non-adult
- * (fail-closed). Self-contained: tapping opens [RecapSheet], so detail
+ * Renders only once the user finished at least one chapter/episode;
+ * explicit hentai hides it below ALL, mature/unknown works show it.
+ * Self-contained: tapping opens [RecapSheet], so detail
  * integration is one item per layout.
  */
 @Composable
@@ -53,7 +58,7 @@ fun RecapEntryCard(
     modifier: Modifier = Modifier,
 ) {
     val input = remember(state.manga.id, state.chapters, state.metadata) {
-        recapInputFromDetail(state)
+        recapInputFromDetail(state, sourceIsNsfw = isNsfwSource(state.manga.source))
     }
     RecapEntryCard(input = input, modifier = modifier)
 }
@@ -65,7 +70,7 @@ fun RecapEntryCard(
     modifier: Modifier = Modifier,
 ) {
     val input = remember(state.anime.id, state.episodes, state.metadata) {
-        recapInputFromAnimeDetail(state)
+        recapInputFromAnimeDetail(state, sourceIsNsfw = isNsfwSource(state.anime.source))
     }
     RecapEntryCard(input = input, modifier = modifier)
 }
@@ -82,8 +87,7 @@ private fun RecapEntryCard(
     // insufficient state instead of fabricating a chapter number.
     val unnumberedRead = boundary == null &&
         VerseRecapLogic.availableNumbers(input.chapters).isEmpty()
-    // Fail-closed: unknown/low-confidence adult identity hides the
-    // card below ALL until identity resolves to proven non-adult.
+    // Explicit hentai only hides the card below ALL.
     if (input.readCount < 1 ||
         (boundary == null && !unnumberedRead) ||
         input.adultBlocked(showAdult)
@@ -152,4 +156,28 @@ private fun RecapEntryCard(
     if (showSheet) {
         RecapSheet(input = input, onDismissRequest = { showSheet = false })
     }
+}
+
+/**
+ * True when [sourceId] belongs to an extension declared NSFW. Alone
+ * this never blocks recap; it only feeds the explicit-hentai
+ * combination (confirmed metadata isAdult + NSFW source).
+ */
+private fun isNsfwSource(sourceId: Long): Boolean = try {
+    val mangaNsfw = Injekt.get<MangaExtensionManager>()
+        .installedExtensionsFlow.value.any { extension ->
+            extension.contentWarning == MangaContentWarning.NSFW &&
+                extension.sources.any { source ->
+                    runCatching { source.id }.getOrNull() == sourceId
+                }
+        }
+    mangaNsfw || Injekt.get<AnimeExtensionManager>()
+        .installedExtensionsFlow.value.any { extension ->
+            extension.contentWarning == MangaContentWarning.NSFW &&
+                extension.sources.any { source ->
+                    runCatching { source.id }.getOrNull() == sourceId
+                }
+        }
+} catch (_: Exception) {
+    false
 }

@@ -9,6 +9,7 @@ import androidx.work.Constraints
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
+import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.backend.VerseAuthManager
 import eu.kanade.tachiyomi.data.backend.VerseAuthState
@@ -53,6 +54,7 @@ import tachiyomi.domain.ai.VerseTranslateBubble
 import tachiyomi.domain.entries.manga.interactor.GetManga
 import tachiyomi.domain.items.chapter.interactor.GetChapter
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.verse_translate_notification_title
 import tachiyomi.i18n.verse_translate_waiting_limit_short
@@ -103,6 +105,11 @@ class TranslateQueueManager(
     private val downloadManager: MangaDownloadManager by lazy { Injekt.get() }
     private val downloadProvider: MangaDownloadProvider by lazy { Injekt.get() }
     private val authManager: VerseAuthManager by lazy { Injekt.get() }
+    private val sourcePreferences: SourcePreferences by lazy { Injekt.get() }
+
+    /** Explicit job clears only at ALL; mature/unknown always clear. */
+    private fun adultClearance(job: TranslateJob): Boolean =
+        !job.isAdult || sourcePreferences.animeNsfwVisible()
 
     private val storeFile = File(appContext.filesDir, "translate-queue.json")
     private val json = Json { ignoreUnknownKeys = true }
@@ -174,6 +181,7 @@ class TranslateQueueManager(
             )
         }
         observeAuth()
+        observeAdultTier()
         ensureEngine()
     }
 
@@ -187,6 +195,10 @@ class TranslateQueueManager(
      * CANCELLED chapters may be enqueued again.
      */
     fun enqueue(newJobs: List<TranslateJob>): Int {
+        // Explicit hentai below ALL never enqueues. Mature/unknown
+        // jobs pass; explicit jobs enqueued at ALL park in
+        // WAITING_ADULT if the tier later drops.
+        val accepted = newJobs.filter { adultClearance(it) }
         var added = 0
         mutate { snap ->
             val known = snap.jobs
@@ -197,7 +209,7 @@ class TranslateQueueManager(
                 }
                 .map { it.registryKey() }.toMutableSet()
             known += snap.registry.map { it.registryKey }
-            val fresh = newJobs.filter { known.add(it.registryKey()) }.take(MAX_BATCH)
+            val fresh = accepted.filter { known.add(it.registryKey()) }.take(MAX_BATCH)
             added = fresh.size
             snap.copy(jobs = snap.jobs + fresh)
         }
@@ -331,6 +343,8 @@ class TranslateQueueManager(
                     style = record.style,
                     sourceLang = null,
                     downloadOffline = record.downloaded,
+                    isAdult = record.isAdult,
+                    genres = record.genres,
                 ),
             ),
         )
@@ -612,6 +626,43 @@ class TranslateQueueManager(
         }
     }
 
+    /** Raising the tier to ALL resumes parked explicit jobs. */
+    private fun observeAdultTier() {
+        scope.launch {
+            try {
+                sourcePreferences.animeNsfwVisibleChanges().collect { visible ->
+                    if (visible) {
+                        var changed = false
+                        mutate { snap ->
+                            snap.copy(
+                                jobs = snap.jobs.map { job ->
+                                    if (job.state == TranslateJobState.WAITING_ADULT) {
+                                        changed = true
+                                        job.copy(
+                                            state = TranslateJobState.QUEUED,
+                                            resumeAtMs = 0L,
+                                            updatedAt = now(),
+                                        )
+                                    } else {
+                                        job
+                                    }
+                                },
+                            )
+                        }
+                        if (changed) ensureEngine()
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) {
+                    "Translate queue tier observer stopped; WAITING_ADULT " +
+                        "jobs will resume on next manual retry or app restart"
+                }
+            }
+        }
+    }
+
     private suspend fun processJob(job: TranslateJob) {
         currentJobId = job.id
         var started = false
@@ -628,6 +679,19 @@ class TranslateQueueManager(
             if (currentJobId == job.id) currentJobId = null
             return
         }
+        if (!adultClearance(job)) {
+            // Tier dropped after enqueue: park, never fail.
+            finishJob(job.id, terminal = false) {
+                it.copy(
+                    state = TranslateJobState.WAITING_ADULT,
+                    resumeAtMs = 0L,
+                    updatedAt = now(),
+                    error = null,
+                )
+            }
+            if (currentJobId == job.id) currentJobId = null
+            return
+        }
 
         val doneCount = AtomicInteger(0)
         val failedPages = Collections.synchronizedSet(mutableSetOf<Int>())
@@ -638,6 +702,7 @@ class TranslateQueueManager(
         val limitHit = AtomicBoolean(false)
         val limitResetAt = AtomicLong(0L)
         val authHit = AtomicBoolean(false)
+        val adultHit = AtomicBoolean(false)
         val failure = AtomicReference<String?>(null)
         val offlineFailed = AtomicBoolean(false)
         var totalPages = 0
@@ -687,6 +752,7 @@ class TranslateQueueManager(
                                     limitHit = limitHit,
                                     limitResetAt = limitResetAt,
                                     authHit = authHit,
+                                    adultHit = adultHit,
                                     failure = failure,
                                     offlineFailed = offlineFailed,
                                 )
@@ -703,6 +769,23 @@ class TranslateQueueManager(
                         finishJob(job.id) {
                             it.copy(
                                 state = TranslateJobState.CANCELLED,
+                                pagesDone = displayDone(job, doneCount, pages.size),
+                                pagesTotal = pages.size,
+                                failedPages = failed,
+                                pageCacheKeys = keyList,
+                                resumeAtMs = 0L,
+                                updatedAt = now(),
+                                error = null,
+                            )
+                        }
+                    }
+
+                    adultHit.get() -> {
+                        // Tier dropped mid-job (or server gate):
+                        // park in WAITING_ADULT, never fail.
+                        finishJob(job.id, terminal = false) {
+                            it.copy(
+                                state = TranslateJobState.WAITING_ADULT,
                                 pagesDone = displayDone(job, doneCount, pages.size),
                                 pagesTotal = pages.size,
                                 failedPages = failed,
@@ -867,12 +950,17 @@ class TranslateQueueManager(
         limitHit: AtomicBoolean,
         limitResetAt: AtomicLong,
         authHit: AtomicBoolean,
+        adultHit: AtomicBoolean,
         failure: AtomicReference<String?>,
         offlineFailed: AtomicBoolean,
     ) {
         var attempt = 0
         while (true) {
-            if (limitHit.get() || authHit.get()) return
+            if (limitHit.get() || authHit.get() || adultHit.get()) return
+            if (!adultClearance(job)) {
+                adultHit.set(true)
+                return
+            }
             if (cancelRequestedId == job.id) throw CancellationException()
 
             val bytes = try {
@@ -915,6 +1003,8 @@ class TranslateQueueManager(
                     // Lets the backend count this chapter once against
                     // the 50-chapters/day quota.
                     pagesTotal = totalPages,
+                    isAdult = job.isAdult,
+                    adultAllowed = sourcePreferences.animeNsfwVisible(),
                 )
             } catch (e: CancellationException) {
                 throw e
@@ -965,6 +1055,11 @@ class TranslateQueueManager(
 
                         TranslateFailKind.SIGN_IN -> {
                             authHit.set(true)
+                            return
+                        }
+
+                        TranslateFailKind.ADULT_BLOCKED -> {
+                            adultHit.set(true)
                             return
                         }
 
@@ -1040,6 +1135,9 @@ class TranslateQueueManager(
             downloaded = downloaded,
             localPath = localPath,
             sizeBytes = sizeBytes,
+            isAdult = job.isAdult,
+            genres = job.genres,
+            explicitPolicy = job.explicitPolicy,
         )
         mutate { snap ->
             val current = snap.jobs.firstOrNull { it.id == job.id }
@@ -1290,7 +1388,33 @@ class TranslateQueueManager(
     private fun loadSnapshot(): TranslateQueueSnapshot {
         if (!storeFile.isFile) return TranslateQueueSnapshot()
         return try {
-            json.decodeFromString(TranslateQueueSnapshot.serializer(), storeFile.readText())
+            val decoded = json.decodeFromString(
+                TranslateQueueSnapshot.serializer(),
+                storeFile.readText(),
+            )
+            // Legacy rows predate the explicit snapshot (isAdult
+            // defaults false, unknown allowed); policy rows keep
+            // their verdict, which may rest on metadata not stored.
+            // A non-policy row with stored genres re-derives from
+            // the explicit tag alone.
+            decoded.copy(
+                jobs = decoded.jobs.map { job ->
+                    if (job.explicitPolicy) {
+                        job
+                    } else {
+                        job.copy(isAdult = AdultPolicy.hasExplicitTag(job.genres))
+                    }
+                },
+                registry = decoded.registry.map { record ->
+                    if (record.explicitPolicy) {
+                        record
+                    } else {
+                        record.copy(
+                            isAdult = AdultPolicy.hasExplicitTag(record.genres),
+                        )
+                    }
+                },
+            )
         } catch (e: Exception) {
             // Never silently lose the queue: keep the corrupt file for
             // inspection/recovery before starting from an empty snapshot.
@@ -1511,6 +1635,8 @@ class TranslateQueueManager(
             style: String,
             sourceLang: String?,
             downloadOffline: Boolean = false,
+            isAdult: Boolean = false,
+            genres: List<String> = emptyList(),
         ): TranslateJob {
             val now = System.currentTimeMillis()
             return TranslateJob(
@@ -1528,6 +1654,9 @@ class TranslateQueueManager(
                 style = style,
                 sourceLang = sourceLang,
                 downloadOffline = downloadOffline,
+                isAdult = isAdult,
+                genres = genres,
+                explicitPolicy = true,
                 createdAt = now,
                 updatedAt = now,
             )

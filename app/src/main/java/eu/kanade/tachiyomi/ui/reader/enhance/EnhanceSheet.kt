@@ -142,8 +142,8 @@ fun EnhanceSheet(
     queueManager: EnhanceQueueManager,
     adultBlocked: Boolean,
     isAdultWork: Boolean,
-    adultVerdictKnown: Boolean,
     adultAllowed: Boolean,
+    workGenres: List<String> = emptyList(),
     mangaId: Long,
     sourceId: Long,
     workTitle: String,
@@ -215,12 +215,13 @@ fun EnhanceSheet(
                 chapterUrl = chapter.url,
                 config = config,
                 downloadOffline = downloadOffline,
-                // Unknown verdict counts as adult for the persisted
-                // job/registry: the queue rechecks clearance against
-                // the current tier, and downloads stay masked until
-                // the work is proven non-adult.
-                isAdult = isAdultWork || !adultVerdictKnown,
+                // Explicit-hentai verdict only: mature/unknown
+                // jobs queue and download unmasked below ALL. The
+                // queue still rechecks clearance against the
+                // current tier at process time.
+                isAdult = isAdultWork,
                 adultAllowed = adultAllowed,
+                genres = workGenres,
             )
         }
         val added = queueManager.enqueue(jobs)
