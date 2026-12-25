@@ -58,6 +58,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.animation.doOnEnd
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen
@@ -89,9 +90,13 @@ import eu.kanade.tachiyomi.core.common.Constants
 import eu.kanade.tachiyomi.data.backend.VerseUpdateChecker
 import eu.kanade.tachiyomi.data.backend.VerseUpdateState
 import eu.kanade.tachiyomi.data.cache.ChapterCache
+import eu.kanade.tachiyomi.data.calendar.CalendarPreferences
+import eu.kanade.tachiyomi.data.calendar.ReleaseNotifier
+import eu.kanade.tachiyomi.data.calendar.ReleaseReminderWorker
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadCache
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadCache
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
+import eu.kanade.tachiyomi.data.notification.weekly.WeeklyReportWorker
 import eu.kanade.tachiyomi.data.player.service.HttpServerService
 import eu.kanade.tachiyomi.data.updater.AppUpdateChecker
 import eu.kanade.tachiyomi.data.updater.AppUpdateDownloadJob
@@ -111,6 +116,7 @@ import eu.kanade.tachiyomi.ui.deeplink.manga.DeepLinkMangaScreen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import eu.kanade.tachiyomi.ui.firstrun.LanguagePickerScreen
+import eu.kanade.tachiyomi.ui.firstrun.VerseOnboardingLogic
 import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
 import eu.kanade.tachiyomi.ui.firstrun.VerseTourOverlay
 import eu.kanade.tachiyomi.ui.home.HomeScreen
@@ -118,6 +124,8 @@ import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
 import eu.kanade.tachiyomi.ui.more.VerseRestoreScreen
 import eu.kanade.tachiyomi.ui.player.ExternalIntents
 import eu.kanade.tachiyomi.ui.player.PlayerActivity
+import eu.kanade.tachiyomi.ui.stats.verse.WeeklyReportScreen
+import eu.kanade.tachiyomi.ui.updates.UpdatesTab
 import eu.kanade.tachiyomi.util.system.copyToClipboard
 import eu.kanade.tachiyomi.util.system.dpToPx
 import eu.kanade.tachiyomi.util.system.isNavigationBarNeedsScrim
@@ -206,6 +214,13 @@ class MainActivity : BaseActivity() {
 
     private var navigator: Navigator? = null
 
+    /**
+     * Weekly-report deep link that arrived before the navigator
+     * had any screens (cold start race). Consumed once the
+     * Navigator composes; never persisted.
+     */
+    private var pendingWeeklyReport: Pair<String, Boolean>? = null
+
     init {
         registerSecureActivity(this)
     }
@@ -270,7 +285,9 @@ class MainActivity : BaseActivity() {
             var firstRunDone by remember {
                 mutableStateOf(
                     preferences.firstRunV2LanguageDone().get() &&
-                        preferences.firstRunV2TourDone().get(),
+                        preferences.firstRunV2TourDone().get() &&
+                        preferences.onboardingVersion().get() >=
+                        VerseOnboardingLogic.CURRENT_VERSION,
                 )
             }
 
@@ -291,6 +308,10 @@ class MainActivity : BaseActivity() {
 
                         // Reset Incognito Mode on relaunch
                         preferences.incognitoMode().set(false)
+                    }
+                    pendingWeeklyReport?.let { (weekKey, share) ->
+                        pendingWeeklyReport = null
+                        navigator.push(WeeklyReportScreen(weekKey, share))
                     }
                 }
                 LaunchedEffect(navigator.lastItem) {
@@ -370,14 +391,18 @@ class MainActivity : BaseActivity() {
                 var softPromptVisible by remember { mutableStateOf(false) }
                 var downloadedUpdateReady by remember { mutableStateOf(false) }
 
-                CheckForUpdates(firstRunDone = firstRunDone)
+                // Update prompts also wait out a Settings replay
+                // of the tour, not just first run: nothing stacks
+                // over the tour dialog.
+                val promptsAllowed = firstRunDone && !VerseTourController.active
+                CheckForUpdates(firstRunDone = promptsAllowed)
                 CheckVerseForceUpdate(
-                    firstRunDone = firstRunDone,
+                    firstRunDone = promptsAllowed,
                     downloadedUpdateReady = downloadedUpdateReady,
                     onSoftPromptVisibleChange = { softPromptVisible = it },
                 )
                 CheckDownloadedUpdate(
-                    firstRunDone = firstRunDone,
+                    firstRunDone = promptsAllowed,
                     softPromptVisible = softPromptVisible,
                     onDownloadedUpdateReadyChange = { downloadedUpdateReady = it },
                 )
@@ -386,6 +411,8 @@ class MainActivity : BaseActivity() {
                     navigator = navigator,
                     onFinished = {
                         preferences.firstRunV2TourDone().set(true)
+                        preferences.onboardingVersion()
+                            .set(VerseOnboardingLogic.CURRENT_VERSION)
                         firstRunDone = preferences.firstRunV2LanguageDone().get()
                     },
                 )
@@ -976,16 +1003,51 @@ class MainActivity : BaseActivity() {
                 savedTourStep = VerseTourController.stepIndex
             }
         }
+        // Once the tour finishes (seen version persisted), forget
+        // the saved step: a later What's New or replay must start
+        // at page 1, not resume mid-tour from a stale step. The
+        // seen-version check keeps a mid-tour process death (not
+        // yet persisted) resuming where it left off.
+        LaunchedEffect(VerseTourController.active) {
+            if (!VerseTourController.active &&
+                preferences.onboardingVersion().get() >=
+                VerseOnboardingLogic.CURRENT_VERSION
+            ) {
+                savedTourStep = 0
+            }
+        }
 
         LaunchedEffect(Unit) {
-            when {
-                !preferences.firstRunV2LanguageDone().get() -> {
-                    if (navigator.lastItem !is LanguagePickerScreen) {
-                        navigator.push(LanguagePickerScreen())
-                    }
+            if (!preferences.firstRunV2LanguageDone().get()) {
+                if (navigator.lastItem !is LanguagePickerScreen) {
+                    navigator.push(LanguagePickerScreen())
                 }
+            } else {
+                // New users get the full 11-page tour; users who
+                // finished the old tour get What's New once. The
+                // seen version is only persisted on finish/skip, so
+                // process death resumes instead of losing the tour.
+                when (
+                    VerseOnboardingLogic.decide(
+                        languageDone = true,
+                        oldTourDone = preferences.firstRunV2TourDone().get(),
+                        seenVersion = preferences.onboardingVersion().get(),
+                    )
+                ) {
+                    VerseOnboardingLogic.Gate.FULL_TOUR ->
+                        VerseTourController.startAt(
+                            savedTourStep,
+                            VerseTourController.Mode.FULL,
+                        )
 
-                !preferences.firstRunV2TourDone().get() -> VerseTourController.startAt(savedTourStep)
+                    VerseOnboardingLogic.Gate.WHATS_NEW ->
+                        VerseTourController.startAt(
+                            savedTourStep,
+                            VerseTourController.Mode.WHATS_NEW,
+                        )
+
+                    VerseOnboardingLogic.Gate.NONE -> Unit
+                }
             }
         }
     }
@@ -1034,6 +1096,24 @@ class MainActivity : BaseActivity() {
         }
     }
 
+    /**
+     * Applies a release-calendar mute from a notification action.
+     * [workKey] is "anime:<id>" / "manga:<id>" (CalendarItem.workKey);
+     * anything malformed is ignored rather than crashing the launch.
+     */
+    private fun applyCalendarMute(workKey: String) {
+        runCatching {
+            CalendarPreferences().setMuted(workKey, true)
+            val kind = workKey.substringBefore(':').uppercase()
+            val workId = workKey.substringAfter(':').toLongOrNull()
+            if (workId != null && (kind == "ANIME" || kind == "MANGA")) {
+                NotificationManagerCompat.from(applicationContext)
+                    .cancel(ReleaseNotifier.TAG_AIRING + kind, workId.hashCode())
+            }
+            ReleaseReminderWorker.setup(applicationContext)
+        }
+    }
+
     private fun handleIntentAction(intent: Intent, navigator: Navigator): Boolean {
         // The finally guarantees ready even if a malformed
         // parcelable extra (or anything else) throws mid-body:
@@ -1052,6 +1132,42 @@ class MainActivity : BaseActivity() {
                     notificationId,
                     intent.getIntExtra("groupId", 0),
                 )
+            }
+
+            // Weekly stats report notification: open that week's
+            // report (share action opens it with the share sheet).
+            // Extras are consumed so a recreate never reopens it.
+            val weeklyWeekKey =
+                intent.getStringExtra(WeeklyReportWorker.EXTRA_WEEKLY_REPORT_WEEK_KEY)
+            if (weeklyWeekKey != null) {
+                val share = intent.getBooleanExtra(
+                    WeeklyReportWorker.EXTRA_WEEKLY_REPORT_SHARE,
+                    false,
+                )
+                intent.removeExtra(WeeklyReportWorker.EXTRA_WEEKLY_REPORT_WEEK_KEY)
+                intent.removeExtra(WeeklyReportWorker.EXTRA_WEEKLY_REPORT_SHARE)
+                if (navigator.items.isEmpty()) {
+                    pendingWeeklyReport = weeklyWeekKey to share
+                } else {
+                    navigator.push(WeeklyReportScreen(weeklyWeekKey, share))
+                }
+                ready = true
+                return true
+            }
+
+            // Release-calendar "Mute this work" action: apply the
+            // mute, cancel that work's reminder notification, and
+            // re-plan reminders without it. The same intent also
+            // carries EXTRA_OPEN_CALENDAR, handled just below.
+            intent.getStringExtra(ReleaseNotifier.EXTRA_MUTE_WORK)?.let { workKey ->
+                intent.removeExtra(ReleaseNotifier.EXTRA_MUTE_WORK)
+                applyCalendarMute(workKey)
+            }
+            val openCalendar =
+                intent.getBooleanExtra(ReleaseNotifier.EXTRA_OPEN_CALENDAR, false)
+            if (openCalendar) {
+                intent.removeExtra(ReleaseNotifier.EXTRA_OPEN_CALENDAR)
+                UpdatesTab.requestCalendar()
             }
 
             val tabToOpen = when (intent.action) {
@@ -1217,8 +1333,14 @@ class MainActivity : BaseActivity() {
                 }
 
                 else -> {
-                    ready = true
-                    return false
+                    // Calendar notification without a shortcut
+                    // action still lands on Updates > Calendar.
+                    if (openCalendar) {
+                        HomeScreen.Tab.Updates
+                    } else {
+                        ready = true
+                        return false
+                    }
                 }
             }
 

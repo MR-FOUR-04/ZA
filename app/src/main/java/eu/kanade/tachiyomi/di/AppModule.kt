@@ -51,6 +51,8 @@ import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.source.anime.AndroidAnimeSourceManager
 import eu.kanade.tachiyomi.source.manga.AndroidMangaSourceManager
 import eu.kanade.tachiyomi.ui.player.ExternalIntents
+import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceManager
+import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceQueueManager
 import eu.kanade.tachiyomi.ui.reader.translate.ReaderTranslateManager
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateQueueManager
 import io.requery.android.database.sqlite.RequerySQLiteOpenHelperFactory
@@ -242,6 +244,8 @@ class AppModule(val app: Application) : InjektModule {
         addSingletonFactory { VersePanelApi(app, get(), get(), get(), get(), get()) }
         addSingletonFactory { ReaderTranslateManager(app, get(), get()) }
         addSingletonFactory { TranslateQueueManager(app, get()) }
+        addSingletonFactory { EnhanceManager(app) }
+        addSingletonFactory { EnhanceQueueManager(app, get()) }
         addSingletonFactory { VerseAiStore(app, get()) }
         addSingletonFactory { VerseAiSourceIndex(get(), get(), get(), get(), get()) }
         addSingletonFactory {

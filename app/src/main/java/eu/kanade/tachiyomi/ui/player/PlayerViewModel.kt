@@ -70,6 +70,9 @@ import eu.kanade.tachiyomi.data.download.anime.model.AnimeDownload
 import eu.kanade.tachiyomi.data.saver.Image
 import eu.kanade.tachiyomi.data.saver.ImageSaver
 import eu.kanade.tachiyomi.data.saver.Location
+import eu.kanade.tachiyomi.data.stats.ActivityRepository
+import eu.kanade.tachiyomi.data.stats.ActivityTemplate
+import eu.kanade.tachiyomi.data.stats.PlayerActivityRecorder
 import eu.kanade.tachiyomi.data.track.TrackerManager
 import eu.kanade.tachiyomi.data.track.anilist.Anilist
 import eu.kanade.tachiyomi.data.track.myanimelist.MyAnimeList
@@ -131,6 +134,7 @@ import tachiyomi.domain.items.episode.model.EpisodeUpdate
 import tachiyomi.domain.items.episode.service.getEpisodeSort
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
+import tachiyomi.domain.stats.VerseActivityKind
 import tachiyomi.domain.track.anime.interactor.GetAnimeTracks
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
@@ -329,6 +333,23 @@ class PlayerViewModel @JvmOverloads constructor(
 
     val isLoading = MutableStateFlow(true)
     val playbackSpeed = MutableStateFlow(playerPreferences.playerSpeed().get())
+
+    // Verse stats recorder (idea 8): lazy, incognito never starts it.
+    private val statsRecorder by lazy { PlayerActivityRecorder() }
+
+    // Highest recognized episode number in the FULL unfiltered episode
+    // list, cached per anime, for the stats work-completed bonus.
+    private var statsFinalEpisodeCache: Pair<Long, Double>? = null
+
+    private fun statsFinalEpisodeNumber(animeId: Long): Double {
+        statsFinalEpisodeCache?.let { (cachedId, number) ->
+            if (cachedId == animeId) return number
+        }
+        val number = runBlocking { getEpisodesByAnimeId.await(animeId) }
+            .map { it.episodeNumber }.filter { it >= 0 }.maxOrNull() ?: -1.0
+        statsFinalEpisodeCache = animeId to number
+        return number
+    }
 
     private val _subtitleTracks = MutableStateFlow<List<VideoTrack>>(emptyList())
     val subtitleTracks = _subtitleTracks.asStateFlow()
@@ -1380,6 +1401,13 @@ class PlayerViewModel @JvmOverloads constructor(
     }
 
     override fun onCleared() {
+        if (!incognitoMode) {
+            statsRecorder.finish(
+                completed = currentEpisode.value?.let {
+                    it.seen || completedEpisodeIds.contains(it.id ?: -1L)
+                } ?: false,
+            )
+        }
         synchronized(hostLock) {
             host = null
             fetchedCustomButtons = null
@@ -2634,6 +2662,34 @@ class PlayerViewModel @JvmOverloads constructor(
         }
     }
 
+    private fun recordStatsSecond(currentEp: Episode, position: Int, duration: Int) {
+        if (incognitoMode) return
+        val anime = currentAnime.value ?: return
+        val epId = currentEp.id ?: return
+        if (statsRecorder.activeItemId != epId) {
+            val genres = anime.genre.orEmpty()
+            statsRecorder.start(
+                template = ActivityTemplate(
+                    kind = VerseActivityKind.ANIME,
+                    entryId = anime.id,
+                    itemId = epId,
+                    workKey = "anime:${anime.source}/${anime.id}",
+                    title = anime.title,
+                    genres = genres,
+                    isAdult = ActivityRepository.isAdultGenres(genres) ||
+                        ActivityRepository.isAdultAnimeSource(anime.source),
+                    workCompleted = anime.status == 2L &&
+                        statsFinalEpisodeNumber(anime.id) >= 0 &&
+                        currentEp.episode_number.toDouble() >=
+                        statsFinalEpisodeNumber(anime.id) - 0.001,
+                ),
+                initialPosition = position,
+                duration = duration,
+            )
+        }
+        statsRecorder.onSecond(position, duration, playbackSpeed.value)
+    }
+
     /**
      * Called every time a second is reached in the player. Used to mark the flag of episode being
      * seen, update tracking services, enqueue downloaded episode deletion and download next episode.
@@ -2643,6 +2699,8 @@ class PlayerViewModel @JvmOverloads constructor(
         val currentEp = currentEpisode.value ?: return
         if (episodeId == -1L) return
         if (duration == 0) return
+
+        recordStatsSecond(currentEp, position, duration)
 
         val seconds = position * 1000L
         val totalSeconds = duration * 1000L

@@ -24,6 +24,7 @@ import eu.kanade.tachiyomi.data.backup.restore.restorers.MangaCategoriesRestorer
 import eu.kanade.tachiyomi.data.backup.restore.restorers.MangaExtensionStoreRestorer
 import eu.kanade.tachiyomi.data.backup.restore.restorers.MangaRestorer
 import eu.kanade.tachiyomi.data.backup.restore.restorers.PreferenceRestorer
+import eu.kanade.tachiyomi.data.stats.ActivityRepository
 import eu.kanade.tachiyomi.util.system.createFileInCacheDir
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -174,6 +175,13 @@ class BackupRestorer(
             }
             if (options.extensions) {
                 restoreExtensions(backup.backupExtensions)
+            }
+            // No dedicated stats restore flag; stats restore only with
+            // the library they describe.
+            if (options.libraryEntries && backup.backupVerseStats.isNotEmpty()) {
+                restoreSection("Verse stats") {
+                    ActivityRepository().importBackupJson(backup.backupVerseStats)
+                }
             }
 
             // TODO: optionally trigger online library + tracker update
