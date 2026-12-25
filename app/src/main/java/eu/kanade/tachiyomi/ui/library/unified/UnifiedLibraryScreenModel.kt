@@ -63,6 +63,7 @@ import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.domain.library.manga.model.MangaLibrarySort
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.library.unified.UnifiedLibraryLogic
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.source.local.entries.anime.LocalAnimeSource
 import tachiyomi.source.local.entries.manga.LocalMangaSource
@@ -226,6 +227,14 @@ class UnifiedLibraryScreenModel(
      */
     private val resolvedAdult = mutableMapOf<String, Boolean>()
 
+    /**
+     * Conf-3 metadata genres by entry key, landed beside
+     * [resolvedAdult]. The explicit-hentai policy reads them
+     * for a literal hentai/pornographic tag; absent means no
+     * exact metadata genres are known yet.
+     */
+    private val resolvedMetadataGenres = mutableMapOf<String, List<String>>()
+
     /** Anime twin of [attemptedTypeFingerprints]. */
     private val attemptedAnimeFingerprints = mutableMapOf<Long, String>()
     private val typeResolutionVersion = MutableStateFlow(0)
@@ -343,7 +352,7 @@ class UnifiedLibraryScreenModel(
                     state.map { it.statusFilter }.distinctUntilChanged(),
                 ) { sort, seed, _, _, statusFilter -> Triple(sort, seed, statusFilter) },
                 // Tier + installed-extension warnings drive the
-                // known-adult filter live, exactly like Browse:
+                // explicit-hentai filter live (see hiddenByTier):
                 // lowering the tier or an extension's warning
                 // flipping re-derives every page at once.
                 combine(
@@ -355,10 +364,11 @@ class UnifiedLibraryScreenModel(
                 ) { tier, mangaExtensions, animeExtensions, mangaReady, animeReady ->
                     // Per-source id guards keep an id-throwing
                     // source from killing this derivation, and
-                    // the failure holds readiness down: absent
-                    // from the map would otherwise read as
-                    // uninstalled (visible) once ready, leaking
-                    // a broken installed extension's titles.
+                    // the failure holds readiness down so the
+                    // hidden-count notice waits for trustworthy
+                    // warnings. Absent from the map reads as
+                    // unknown provenance (visible unless the
+                    // entry itself is explicit-tagged).
                     var mangaIdFailure = false
                     val mangaWarnings = mangaExtensions
                         .flatMap { extension ->
@@ -414,10 +424,11 @@ class UnifiedLibraryScreenModel(
                 // never republished under a new identity, and a
                 // title changed away from a proven-adult verdict
                 // stays hidden until its new answer settles.
-                val adultSnapshot = synchronized(resolveLock) {
-                    detectIdentityChangesLocked(libraryManga, libraryAnime)
-                    resolvedAdult.toMap()
-                }
+                val (adultSnapshot, metadataGenresSnapshot) =
+                    synchronized(resolveLock) {
+                        detectIdentityChangesLocked(libraryManga, libraryAnime)
+                        resolvedAdult.toMap() to resolvedMetadataGenres.toMap()
+                    }
                 val cacheVersion = downloadCacheVersion.value
                 val mangaDownloadCounts = libraryManga.distinctBy { it.manga.id }.associate { item ->
                     item.manga.id to mangaDownloadManager.getDownloadCount(item.manga)
@@ -482,7 +493,7 @@ class UnifiedLibraryScreenModel(
                 var downloadedTitlesCount = 0
                 var totalDownloadedBytes = 0L
                 allDistinctEntries.forEach { entry ->
-                    if (hiddenByTier(entry, tierInputs, adultSnapshot)) {
+                    if (hiddenByTier(entry, tierInputs, adultSnapshot, metadataGenresSnapshot)) {
                         hiddenAdultKeys += entry.key
                     } else {
                         visibleEntryKeys += entry.key
@@ -500,11 +511,11 @@ class UnifiedLibraryScreenModel(
                         mangaByCategoryId = mangaByCategory,
                         animeByCategoryId = animeByCategory,
                     ).map { entry -> entry.withResolvedType().withDownloads() }
-                    // Known-adult titles leave before search and
-                    // type matching, so no library search can
-                    // surface a title the tier hides.
+                    // Tier-hidden explicit titles leave before
+                    // search and type matching, so no library
+                    // search can surface a title the tier hides.
                     val entries = rawEntries.filter { entry ->
-                        !hiddenByTier(entry, tierInputs, adultSnapshot)
+                        !hiddenByTier(entry, tierInputs, adultSnapshot, metadataGenresSnapshot)
                     }
                     if (UnifiedLibraryLogic.searchEntries(entries, searchQuery.orEmpty())
                             .isNotEmpty()
@@ -709,20 +720,33 @@ class UnifiedLibraryScreenModel(
     }
 
     /**
-     * Known-adult hiding for one entry. Installed sources answer
-     * with their declared warning; local files are the user's own
-     * shelf; a source missing from the installed map after the
-     * managers initialized is uninstalled (unknown provenance,
-     * stays visible). Before initialization a missing warning
-     * fails closed, mirroring UnifiedSearchRules, so a
-     * just-installed NSFW source never flashes below ALL.
+     * Explicit-hentai hiding for one entry (owner policy
+     * 2026-12-25): below ALL only a literally
+     * hentai/pornographic work hides — an explicit tag on the
+     * entry, conf-3 metadata with an explicit genre, or
+     * conf-3 adult metadata from an NSFW-declared source.
+     * Mature/ecchi/18+/adult-tagged works, NSFW-source works
+     * without that combination, and unknown verdicts stay
+     * visible. Installed sources answer with their declared
+     * warning; local files are the user's own shelf; a source
+     * missing from the installed map — uninstalled, or the
+     * managers not initialized yet — is unknown provenance
+     * (null), never NSFW evidence, so pre-init entries are
+     * not false-hidden while warnings load.
      */
     private fun hiddenByTier(
         entry: UnifiedLibraryLogic.Entry,
         tierInputs: TierInputs,
         adultSnapshot: Map<String, Boolean>,
+        metadataGenresSnapshot: Map<String, List<String>>,
     ): Boolean {
         val metadataAdult = adultSnapshot[entry.key]
+        val metadataGenres = metadataGenresSnapshot[entry.key]
+        // Snapshot values only land from conf-3 metadata (or a
+        // retained/persisted conf-3 verdict), so a present
+        // value is a conf-3 verdict; absent is unknown.
+        val metadataConfidence =
+            if (metadataAdult != null || metadataGenres != null) 3 else null
         return if (entry.isAnime) {
             val sourceId = entry.anime!!.anime.source
             val warning = when {
@@ -731,11 +755,16 @@ class UnifiedLibraryScreenModel(
                 tierInputs.animeWarnings.containsKey(sourceId) ->
                     tierInputs.animeWarnings[sourceId]
 
-                !tierInputs.animeReady -> MangaContentWarning.NSFW
-
                 else -> null
             }
-            UnifiedLibraryLogic.animeHiddenByTier(warning, tierInputs.tier, metadataAdult)
+            UnifiedLibraryLogic.animeHiddenByTier(
+                warning = warning,
+                tier = tierInputs.tier,
+                entryGenres = entry.anime!!.anime.genre,
+                metadataGenres = metadataGenres,
+                metadataAdult = metadataAdult,
+                metadataConfidence = metadataConfidence,
+            )
         } else {
             val sourceId = entry.manga!!.manga.source
             val warning = when {
@@ -744,11 +773,16 @@ class UnifiedLibraryScreenModel(
                 tierInputs.mangaWarnings.containsKey(sourceId) ->
                     tierInputs.mangaWarnings[sourceId]
 
-                !tierInputs.mangaReady -> MangaContentWarning.NSFW
-
                 else -> null
             }
-            UnifiedLibraryLogic.mangaHiddenByTier(warning, tierInputs.tier, metadataAdult)
+            UnifiedLibraryLogic.mangaHiddenByTier(
+                warning = warning,
+                tier = tierInputs.tier,
+                entryGenres = entry.manga!!.manga.genre,
+                metadataGenres = metadataGenres,
+                metadataAdult = metadataAdult,
+                metadataConfidence = metadataConfidence,
+            )
         }
     }
 
@@ -817,6 +851,12 @@ class UnifiedLibraryScreenModel(
                 if (resolvedAdult["manga-${manga.id}"] != true) {
                     resolvedAdult.remove("manga-${manga.id}")
                 }
+                if (!AdultPolicy.hasExplicitTag(
+                        resolvedMetadataGenres["manga-${manga.id}"],
+                    )
+                ) {
+                    resolvedMetadataGenres.remove("manga-${manga.id}")
+                }
                 failedTypeIds.remove(manga.id)
                 softFailedTypeIds.remove(manga.id)
                 manualRetriedIds.remove(manga.id)
@@ -845,12 +885,12 @@ class UnifiedLibraryScreenModel(
             // previous session proved adult. A settled
             // identity (attempted fingerprint current) is
             // never re-seeded over its own answer.
-            // Decision (fail-closed by design): an
-            // unreadable verdict store seeds every
-            // unsettled title as adult, so a corrupt
-            // store over-hides across restarts until each
-            // title's verdict settles again — hiding is
-            // the safe side.
+            // An unreadable verdict store seeds every
+            // unsettled title as adult; under the
+            // explicit-only policy that flag alone hides
+            // nothing — it only completes the combination
+            // arm for NSFW-source titles until each
+            // title's verdict settles again.
             if (attemptedTypeFingerprints[manga.id] != fingerprint &&
                 resolvedAdult["manga-${manga.id}"] != true &&
                 workMetadataService.persistedAdultVerdict(
@@ -874,6 +914,12 @@ class UnifiedLibraryScreenModel(
                 resolvedScores.remove("anime-${anime.id}")
                 if (resolvedAdult["anime-${anime.id}"] != true) {
                     resolvedAdult.remove("anime-${anime.id}")
+                }
+                if (!AdultPolicy.hasExplicitTag(
+                        resolvedMetadataGenres["anime-${anime.id}"],
+                    )
+                ) {
+                    resolvedMetadataGenres.remove("anime-${anime.id}")
                 }
                 priorityAnimeIds += anime.id
                 changedAnimeIds += anime.id
@@ -1429,6 +1475,8 @@ class UnifiedLibraryScreenModel(
                                         priorityMangaIds -= manga.id
                                         resolvedTypes[manga.id] = metadata.type
                                         resolvedAdult["manga-${manga.id}"] = metadata.isAdult
+                                        resolvedMetadataGenres["manga-${manga.id}"] =
+                                            metadata.genres
                                         metadata.averageScore?.let { score ->
                                             resolvedScores["manga-${manga.id}"] = score
                                         }
@@ -1478,6 +1526,8 @@ class UnifiedLibraryScreenModel(
                                         if (contradictory) {
                                             resolvedAdult["manga-${manga.id}"] =
                                                 metadata.isAdult
+                                            resolvedMetadataGenres["manga-${manga.id}"] =
+                                                metadata.genres
                                         }
                                     }
                                 }
@@ -1528,7 +1578,10 @@ class UnifiedLibraryScreenModel(
                                         resolvedAdult.remove("manga-${manga.id}") == true
                                     val hadScore =
                                         resolvedScores.remove("manga-${manga.id}") != null
-                                    wasAdult || hadScore
+                                    val hadExplicitGenres = AdultPolicy.hasExplicitTag(
+                                        resolvedMetadataGenres.remove("manga-${manga.id}"),
+                                    )
+                                    wasAdult || hadScore || hadExplicitGenres
                                 }
                             }
                             if (driftedAtMutation) {
@@ -1712,6 +1765,8 @@ class UnifiedLibraryScreenModel(
                                     priorityAnimeIds -= anime.id
                                     exact?.let { metadata ->
                                         resolvedAdult["anime-${anime.id}"] = metadata.isAdult
+                                        resolvedMetadataGenres["anime-${anime.id}"] =
+                                            metadata.genres
                                         metadata.averageScore?.let { score ->
                                             resolvedScores["anime-${anime.id}"] = score
                                         }
@@ -1756,7 +1811,10 @@ class UnifiedLibraryScreenModel(
                                         resolvedAdult.remove("anime-${anime.id}") == true
                                     val hadScore =
                                         resolvedScores.remove("anime-${anime.id}") != null
-                                    wasAdult || hadScore
+                                    val hadExplicitGenres = AdultPolicy.hasExplicitTag(
+                                        resolvedMetadataGenres.remove("anime-${anime.id}"),
+                                    )
+                                    wasAdult || hadScore || hadExplicitGenres
                                 }
                             }
                             if (driftedAtMutation) {
@@ -2422,7 +2480,7 @@ class UnifiedLibraryScreenModel(
         val totalDownloadedBytes: Long,
     )
 
-    /** Tier state for the known-adult filter, derived live. */
+    /** Tier state for the explicit-hentai filter, derived live. */
     @Immutable
     private data class TierInputs(
         val tier: MangaContentTier,
@@ -2455,7 +2513,7 @@ class UnifiedLibraryScreenModel(
         val totalCount: Int = 0,
         /** Every saved title, tier-hidden ones included. */
         val rawTotalCount: Int = 0,
-        /** Known-adult titles the content tier is hiding. */
+        /** Explicit titles the content tier is hiding below ALL. */
         val hiddenAdultCount: Int = 0,
         /** The search matches something once the type chip is ignored. */
         val searchMatchesExist: Boolean = false,

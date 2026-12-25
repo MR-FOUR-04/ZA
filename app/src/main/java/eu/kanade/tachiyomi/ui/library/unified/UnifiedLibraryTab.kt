@@ -1085,17 +1085,12 @@ data object UnifiedLibraryTab : Tab {
                                     }
                                 }
                                 when {
-                                    state.isAllHiddenByTier && !state.extensionsReady -> {
-                                        // Pre-init the hidden count is
-                                        // computed against fail-closed
-                                        // warnings and spikes before
-                                        // settling: show loading, not
-                                        // a wrong count.
-                                        Box(modifier = Modifier.weight(1f)) {
-                                            LibrarySkeleton()
-                                        }
-                                    }
-
+                                    // No pre-init loading branch:
+                                    // unknown warnings never hide a
+                                    // title, so all-hidden already
+                                    // means every title is proven
+                                    // explicit, even before the
+                                    // extension managers load.
                                     state.isAllHiddenByTier -> {
                                         LibraryTerminalState {
                                             LibraryEmptyState(
