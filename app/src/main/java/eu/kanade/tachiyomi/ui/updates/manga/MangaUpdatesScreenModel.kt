@@ -59,11 +59,11 @@ import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.domain.updates.manga.interactor.GetMangaUpdates
 import tachiyomi.domain.updates.manga.model.MangaUpdatesWithRelations
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.source.local.entries.manga.LocalMangaSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.time.ZonedDateTime
-import tachiyomi.domain.work.AdultPolicy
 
 class MangaUpdatesScreenModel(
     private val sourceManager: MangaSourceManager = Injekt.get(),
@@ -271,7 +271,9 @@ class MangaUpdatesScreenModel(
                 val hiddenUpdates = updates.filter { update ->
                     val warning = when {
                         update.sourceId == LocalMangaSource.ID -> MangaContentWarning.SAFE
+
                         warnings.containsKey(update.sourceId) -> warnings[update.sourceId]
+
                         // Unknown/pre-init warning is not
                         // NSFW evidence: never false-hide.
                         else -> null

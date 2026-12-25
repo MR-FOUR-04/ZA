@@ -261,7 +261,9 @@ class AnimeHistoryScreenModel(
                         val sourceId = item.coverData.sourceId
                         val warning = when {
                             sourceId == LocalAnimeSource.ID -> MangaContentWarning.SAFE
+
                             warningsBySource.containsKey(sourceId) -> warningsBySource[sourceId]
+
                             // Unknown/pre-init warning is not
                             // NSFW evidence: never false-hide.
                             else -> null
