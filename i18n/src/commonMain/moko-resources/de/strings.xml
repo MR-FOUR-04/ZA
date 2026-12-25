@@ -1711,4 +1711,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Tipp: Installiere alle Quellen in deiner Sprache für reichhaltigere Ergebnisse und bessere Daten.</string>
     <string name="verse_home_for_you">Für dich</string>
+    <string name="verse_playback_failed">Diese Folge konnte von %1$s nicht abgespielt werden. Versuche einen anderen Server oder eine andere Quelle.</string>
 </resources>

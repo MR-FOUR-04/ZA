@@ -1675,4 +1675,5 @@
     <string name="verse_local_import_failed">تعذّر استيراد هذا الملف. تحقق من إذن التخزين وحاول مرة أخرى.</string>
     <string name="verse_sources_language_tip">نصيحة: ثبّت كل المصادر بلغتك لتحصل على نتائج أغنى وبيانات أفضل.</string>
     <string name="verse_home_for_you">لأجلك</string>
+    <string name="verse_playback_failed">تعذّر تشغيل هذه الحلقة من %1$s. جرّب سيرفرًا أو مصدرًا آخر.</string>
 </resources>
