@@ -85,6 +85,9 @@ sealed interface VerseTranslateResult {
     /** Burst anti-abuse limit; callers back off [retryAfterMs] and retry. */
     data class RateLimited(val retryAfterMs: Long = 0L) : VerseTranslateResult
     data object SignInRequired : VerseTranslateResult
+
+    /** Server explicit gate: isAdult && !adultAllowed. Never retry as-is. */
+    data object AdultBlocked : VerseTranslateResult
     data object Unavailable : VerseTranslateResult
 }
 
@@ -479,7 +482,18 @@ class VerseBackendApi(
                 retried = true
                 if (refreshSession(force = true, failedAccessToken = session.accessToken)) continue
             }
-            if (status == 401 || status == 403) {
+            if (status == 403) {
+                val parsed = try {
+                    json.decodeFromString<VerseTranslateLimitErrorResponse>(rawBody)
+                } catch (_: Exception) {
+                    null
+                }
+                if (parsed?.error == "adult_blocked") {
+                    return VerseTranslateResult.AdultBlocked
+                }
+                return VerseTranslateResult.SignInRequired
+            }
+            if (status == 401) {
                 return VerseTranslateResult.SignInRequired
             }
             if (status == 429) {

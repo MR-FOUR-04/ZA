@@ -1,16 +1,37 @@
 package eu.kanade.presentation.work
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import eu.kanade.domain.source.service.SourcePreferences
+import eu.kanade.presentation.components.AppBar
+import eu.kanade.presentation.components.AppBarTitle
+import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
+import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
+import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
+import mihon.domain.extension.manga.model.MangaContentWarning
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.FranchiseOrder
 import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.domain.work.model.WorkMetadata
+import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_discover_change_content_setting
+import tachiyomi.i18n.verse_work_hidden_title
 import tachiyomi.i18n.verse_work_similar
+import tachiyomi.i18n.verse_work_tier_hidden
+import tachiyomi.presentation.core.components.material.Scaffold
+import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
@@ -24,9 +45,11 @@ import uy.kohesive.injekt.api.get
 // stays full.
 
 /**
- * Adult works from provider metadata are discovery, so they follow the
- * content tier exactly like sources: visible only at the ALL tier.
- * Unknown adult flags fail closed in the data layer.
+ * Whether the ALL content tier is active. Below ALL only literally
+ * hentai/pornographic works hide (see [AdultPolicy]); mature, ecchi,
+ * violent, 18+-rated, adult-tagged and unknown works stay visible
+ * everywhere, so callers gate on an explicit verdict combined with
+ * this flag, never on a provider adult flag alone.
  */
 @Composable
 fun rememberShowAdultContent(): Boolean {
@@ -34,6 +57,93 @@ fun rememberShowAdultContent(): Boolean {
     val showAdult by sourcePreferences.animeNsfwVisibleChanges()
         .collectAsState(initial = sourcePreferences.animeNsfwVisible())
     return showAdult
+}
+
+/**
+ * Whether the manga source's installed extension declares the NSFW
+ * content warning. An NSFW source alone never hides a work; it only
+ * completes [AdultPolicy]'s combination arm (strong tag or confirmed
+ * provider adult flag on an NSFW source). Unknown sources (local,
+ * uninstalled, id-throwing) read as not NSFW: unknown is allowed.
+ */
+@Composable
+fun rememberMangaSourceIsNsfw(sourceId: Long): Boolean {
+    val extensionManager = remember { Injekt.get<MangaExtensionManager>() }
+    val extensions by extensionManager.installedExtensionsFlow.collectAsState()
+    return extensions.any { extension ->
+        extension.contentWarning == MangaContentWarning.NSFW &&
+            extension.sources.any { source ->
+                runCatching { source.id == sourceId }.getOrDefault(false)
+            }
+    }
+}
+
+/** Anime twin of [rememberMangaSourceIsNsfw]. */
+@Composable
+fun rememberAnimeSourceIsNsfw(sourceId: Long): Boolean {
+    val extensionManager = remember { Injekt.get<AnimeExtensionManager>() }
+    val extensions by extensionManager.installedExtensionsFlow.collectAsState()
+    return extensions.any { extension ->
+        extension.contentWarning == MangaContentWarning.NSFW &&
+            extension.sources.any { source ->
+                runCatching { source.id == sourceId }.getOrDefault(false)
+            }
+    }
+}
+
+/**
+ * The masked page for an explicit hentai/pornographic work below the
+ * ALL tier, mirroring WorkDetails' proven-adult state: neutral title,
+ * no cover/banner/genres, no reading or watching actions — only the
+ * tier card, whose Change action opens the content setting. Raising
+ * the tier to ALL restores the full page in place.
+ */
+@Composable
+fun WorkTierHiddenPage(navigateUp: () -> Unit) {
+    var showTierDialog by rememberSaveable { mutableStateOf(false) }
+    val hiddenTitle = stringResource(MR.strings.verse_work_hidden_title)
+    Scaffold(
+        topBar = {
+            AppBar(
+                titleContent = { AppBarTitle(hiddenTitle) },
+                navigateUp = navigateUp,
+            )
+        },
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues),
+        ) {
+            WorkHeroHeader(
+                title = hiddenTitle,
+                type = null,
+                coverModel = null,
+                bannerModel = null,
+                rating = null,
+                year = null,
+                statusText = null,
+                formatText = null,
+                countText = null,
+                onCoverClick = null,
+                compact = true,
+            )
+            WorkEmptyState(
+                message = stringResource(MR.strings.verse_work_tier_hidden),
+                actionLabel = stringResource(
+                    MR.strings.verse_discover_change_content_setting,
+                ),
+                onAction = { showTierDialog = true },
+                actionIcon = Icons.Outlined.Tune,
+                icon = Icons.Outlined.Shield,
+                primaryAction = true,
+                centered = true,
+            )
+        }
+    }
+    if (showTierDialog) {
+        ContentTierDialog(onDismiss = { showTierDialog = false })
+    }
 }
 
 /** Identity key for deduping related works: AniList id, else normalized title. */
@@ -58,8 +168,12 @@ fun franchiseChain(
 ): List<WorkFranchiseItem> {
     val selfKey = metadata.anilistId?.let { "anilist-$it" }
         ?: "title-${tachiyomi.domain.work.model.TitleNormalizer.normalize(metadata.title)}"
+    // Related works stay visible below ALL unless explicit, and
+    // RelatedWork carries no genres — a provider 18+ flag alone is
+    // mature, not hentai, so nothing here can prove explicit and
+    // nothing is filtered. Tapping one lands on its work page,
+    // which masks only on an explicit metadata verdict.
     val chainMembers = metadata.related
-        .filter { showAdult || !it.isAdult }
         .filter { related ->
             related.titleVariants.none {
                 tachiyomi.domain.work.model.TitleNormalizer.normalize(it) in excludedNormalizedTitles
@@ -78,7 +192,13 @@ fun franchiseChain(
         .filter { it.identityKey() != selfKey }
     if (chainMembers.isEmpty()) return emptyList()
 
-    val useOpenedSelf = metadata.matchConfidence != 3 || (metadata.isAdult && !showAdult)
+    val selfExplicitHidden = !showAdult &&
+        AdultPolicy.isExplicitHentai(
+            metadataGenres = metadata.genres,
+            metadataIsAdult = metadata.isAdult,
+            metadataConfidence = metadata.matchConfidence,
+        )
+    val useOpenedSelf = metadata.matchConfidence != 3 || selfExplicitHidden
     val self = WorkFranchiseItem(
         title = if (useOpenedSelf) selfTitle?.takeIf { it.isNotBlank() } ?: metadata.title else metadata.title,
         coverUrl = if (useOpenedSelf) selfCoverUrl ?: metadata.coverUrl else metadata.coverUrl,
@@ -109,11 +229,19 @@ fun WorkFranchiseSection(
 ) {
     if (metadata == null) return
     val showAdult = rememberShowAdultContent()
-    // The chain is relation artwork of this work: for a
-    // proven-adult work it follows the tier like the banner and
-    // characters, hidden entirely below ALL instead of surfacing
-    // the adult work's sequels and prequels on its entry page.
-    if (metadata.isAdult && !showAdult) return
+    // The chain is relation artwork of this work: for an explicit
+    // hentai/pornographic work it hides entirely below ALL instead
+    // of surfacing its sequels and prequels on the entry page.
+    // A merely mature/18+ work keeps its chain.
+    if (!showAdult &&
+        AdultPolicy.isExplicitHentai(
+            metadataGenres = metadata.genres,
+            metadataIsAdult = metadata.isAdult,
+            metadataConfidence = metadata.matchConfidence,
+        )
+    ) {
+        return
+    }
     WorkFranchiseStrip(
         items = franchiseChain(
             metadata,
@@ -134,10 +262,18 @@ fun WorkCharactersSection(
 ) {
     val showAdult = rememberShowAdultContent()
     if (metadata == null || metadata.characters.isEmpty()) return
-    // Character portraits are provider artwork: for an adult work
-    // they follow the content tier exactly like the banner, hidden
-    // entirely below ALL instead of surfacing through this section.
-    if (metadata.isAdult && !showAdult) return
+    // Character portraits are provider artwork: for an explicit
+    // hentai/pornographic work they hide entirely below ALL; a
+    // mature/18+ work keeps its characters.
+    if (!showAdult &&
+        AdultPolicy.isExplicitHentai(
+            metadataGenres = metadata.genres,
+            metadataIsAdult = metadata.isAdult,
+            metadataConfidence = metadata.matchConfidence,
+        )
+    ) {
+        return
+    }
     WorkCharactersRow(
         characters = metadata.characters,
         modifier = modifier,
@@ -168,7 +304,11 @@ fun WorkSimilarSection(
     val showAdult = rememberShowAdultContent()
     val visible = remember(similarWorks, showAdult) {
         similarWorks
-            .filter { showAdult || !it.isAdult }
+            // Similar works: unknown and mature/18+ stay visible
+            // below ALL; only an explicit hentai/pornographic genre
+            // tag hides one (no source/confidence context exists
+            // here for AdultPolicy's combination arm).
+            .filter { showAdult || !AdultPolicy.hasExplicitTag(it.genres) }
             .distinctBy { it.anilistId }
     }
     if (visible.isEmpty()) return

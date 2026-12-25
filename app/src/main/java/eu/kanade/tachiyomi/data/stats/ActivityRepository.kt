@@ -77,6 +77,12 @@ class ActivityRepository(
         val effective = session.copy(
             localDate = credited ?: session.localDate,
             clockGuarded = clockGuarded,
+            // Owner policy at the storage boundary: explicit
+            // hentai tag in the snapshot genres only. Recorder
+            // templates may carry broader signals (NSFW source,
+            // metadata isAdult, mature tags) — those works are
+            // allowed and must not mask in stats.
+            isAdult = isAdultGenres(session.genres),
         )
 
         val todaySessions = sessionsInRange(effective.localDate, effective.localDate)
@@ -667,12 +673,12 @@ class ActivityRepository(
         // Snapshot state as of week end, never persisted over current data.
         val streak = refreshStreakLocked(today = weekEnd, persist = false)
         val topWork = stats.topWorks.firstOrNull()
-        // Adult genres / adult-work genre time never enter the immutable
-        // snapshot: it renders below the ALL tier and in share cards.
-        val topGenre = VerseStatsLogic.visibleTopGenres(
-            stats.topGenres,
-            includeAdult = false,
-        ).firstOrNull()
+        // Raw top genre + explicit flag enter the snapshot;
+        // masking is a render decision against the live tier
+        // (and the share dialog's include-adult choice), so
+        // raising the tier later reveals it instead of the
+        // generation-time tier being baked in forever.
+        val topGenre = stats.topGenres.firstOrNull()
         val payload = WeeklyReportPayload(
             weekKey = weekKey,
             weekStart = weekStart.toString(),
@@ -713,6 +719,7 @@ class ActivityRepository(
             topWorkActiveSeconds = topWork?.activeSeconds ?: 0,
             topGenre = topGenre?.genre,
             topGenreShare = topGenre?.share ?: 0.0,
+            topGenreIsAdult = topGenre?.isAdult ?: false,
             completions = stats.completions.map { it.title },
             completionsAdult = stats.completions.map { it.isAdult },
             streakCurrent = streak.current,
@@ -992,9 +999,11 @@ class ActivityRepository(
                 workKey = dto.workKey.take(500).ifBlank { "${kind.storageValue}:${dto.entryId}" },
                 title = dto.title.take(500),
                 genres = genres,
-                // Adult flag recomputes from genres: an edited backup
-                // cannot launder an adult work into share cards.
-                isAdult = dto.isAdult || isAdultGenres(genres),
+                // Explicit flag recomputes from genres only: an
+                // edited backup cannot launder a hentai work into
+                // share cards, and an old-policy backup flag does
+                // not mask a mature work.
+                isAdult = isAdultGenres(genres),
                 startedAt = startedAt,
                 endedAt = endedAt,
                 localDate = date,
@@ -1191,10 +1200,15 @@ class ActivityRepository(
         const val MAX_BACKUP_SESSIONS = 20_000
         const val MAX_BACKUP_REPORTS = 104
 
+        /** Explicit-hentai tag in [genres] only (owner policy). */
         fun isAdultGenres(genres: List<String>): Boolean =
             VerseStatsLogic.hasAdultGenre(genres)
 
-        /** NSFW-extension source signal, mirroring the panel adult gate. */
+        /**
+         * NSFW-extension source signal. Never an adult verdict by
+         * itself; only a combo input to AdultPolicy (strong tag /
+         * confident AniList isAdult + NSFW source).
+         */
         fun isAdultMangaSource(sourceId: Long): Boolean = try {
             Injekt.get<eu.kanade.tachiyomi.extension.manga.MangaExtensionManager>()
                 .installedExtensionsFlow.value.any { extension ->
@@ -1234,7 +1248,8 @@ private fun sessionRowToDomain(
     work_key: String,
     title: String,
     genres: String,
-    is_adult: Long,
+    // Legacy stored flag, ignored: verdict recomputes from genres.
+    @Suppress("UNUSED_PARAMETER") is_adult: Long,
     started_at: Long,
     ended_at: Long,
     local_date: String,
@@ -1263,7 +1278,12 @@ private fun sessionRowToDomain(
     workKey = work_key,
     title = title,
     genres = genres.split(", ").filter { it.isNotBlank() },
-    isAdult = is_adult == 1L,
+    // Recomputed from stored genres on every load: the stored
+    // flag predates the explicit-only policy and would keep
+    // masking mature works. is_adult column is legacy now.
+    isAdult = VerseStatsLogic.hasAdultGenre(
+        genres.split(", ").filter { it.isNotBlank() },
+    ),
     startedAt = started_at,
     endedAt = ended_at,
     localDate = LocalDate.parse(local_date),

@@ -20,7 +20,7 @@ class CalendarPreferences(
 
     fun mangaDigest() = preferenceStore.getBoolean(KEY_MANGA_DIGEST, false)
 
-    /** Replace adult titles with a generic label in notifications. */
+    /** Replace explicit-hentai titles with a generic label in notifications. */
     fun hideAdultTitles() = preferenceStore.getBoolean(KEY_HIDE_ADULT_TITLES, true)
 
     fun quietStartMinute() = preferenceStore.getInt(

@@ -48,6 +48,12 @@ class MangaTrackSearch : MangaTrack {
 
     var start_date: String = ""
 
+    /** Provider genres when the tracker supplies them (MAL). */
+    var genres: List<String> = emptyList()
+
+    /** Provider age rating when supplied (MAL anime "rx"). */
+    var rating: String = ""
+
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false

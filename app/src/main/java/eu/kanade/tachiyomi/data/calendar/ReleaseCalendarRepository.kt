@@ -1,17 +1,14 @@
 package eu.kanade.tachiyomi.data.calendar
 
+import eu.kanade.tachiyomi.data.stats.ActivityRepository
 import eu.kanade.tachiyomi.data.track.TrackerManager
-import eu.kanade.tachiyomi.extension.anime.AnimeExtensionManager
-import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.util.lang.withIOContext
-import tachiyomi.domain.ai.VerseVibeSearch
 import tachiyomi.domain.backend.model.VerseWorkKey
 import tachiyomi.domain.calendar.CalendarAdultVerdict
 import tachiyomi.domain.calendar.CalendarItem
@@ -27,8 +24,6 @@ import tachiyomi.domain.entries.manga.repository.MangaRepository
 import tachiyomi.domain.items.chapter.repository.ChapterRepository
 import tachiyomi.domain.items.episode.repository.EpisodeRepository
 import tachiyomi.domain.track.anime.repository.AnimeTrackRepository
-import tachiyomi.source.local.entries.anime.LocalAnimeSource
-import tachiyomi.source.local.entries.manga.LocalMangaSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.util.concurrent.ConcurrentHashMap
@@ -45,10 +40,13 @@ import java.util.concurrent.ConcurrentHashMap
  * Matching by title guess is deliberately not done: the wrong show
  * would mean wrong notifications.
  *
- * Adult handling is fail-closed ([CalendarAdultVerdict]): explicit
- * genre tags, NSFW-declared source extensions (the same signal
- * the reader panel gate uses), and AniList verdicts decide; a work
- * no signal can prove non-adult is hidden below the ALL tier.
+ * Adult handling follows the owner policy ([CalendarAdultVerdict]):
+ * only literal hentai hides below the ALL tier — explicit tags
+ * (entry genres, or AniList's genre list for the exact id), or
+ * the combination arm (confident AniList isAdult / strong entry
+ * tag together with an NSFW source). Mature/ecchi/+18 works,
+ * AniList isAdult alone, NSFW/MIXED/unknown sources alone and
+ * unknown verdicts all stay visible.
  *
  * Duplicate library rows collapse before anything renders: anime
  * sharing one AniList id and manga sharing one normalized title
@@ -70,10 +68,10 @@ class ReleaseCalendarRepository(
         /** Works silent far beyond their rhythm; no date is shown. */
         val onBreak: List<CalendarItem>,
         val unlinkedAnime: Int,
-        /** Subset of [unlinkedAnime] provably non-adult (hint below ALL). */
+        /** Subset of [unlinkedAnime] not explicit hentai (hint below ALL). */
         val unlinkedAnimeNonAdult: Int,
         val insufficientManga: Int,
-        /** Subset of [insufficientManga] provably non-adult (hint below ALL). */
+        /** Subset of [insufficientManga] not explicit hentai (hint below ALL). */
         val insufficientMangaNonAdult: Int,
         val airingFetchedAtMs: Long,
         val airingStale: Boolean,
@@ -89,8 +87,6 @@ class ReleaseCalendarRepository(
         val tracks = animeTrackRepository.getAnimeTracksAsFlow().first()
             .filter { it.trackerId == TrackerManager.ANILIST && it.remoteId > 0L }
             .associateBy { it.animeId }
-        val mangaSourceNsfw = mangaSourceWarnings()
-        val animeSourceNsfw = animeSourceWarnings()
 
         // --- Anime: exact AniList schedule --------------------------
         val anilistIdByAnime = anime.mapNotNull { work ->
@@ -99,13 +95,14 @@ class ReleaseCalendarRepository(
         }.toMap()
         val unlinked = anime.filter { it.id !in anilistIdByAnime }
         val unlinkedAnime = unlinked.size
-        // Hint counts must not leak how many adult-hidden works
-        // exist below the ALL tier, so the UI gets a non-adult
-        // subset to show there (same fail-closed verdict).
+        // Hint counts must not leak how many hentai-hidden works
+        // exist below the ALL tier, so the UI gets the
+        // not-explicit subset to show there.
         val unlinkedAnimeNonAdult = unlinked.count { work ->
             !CalendarAdultVerdict.isAdultHidden(
-                genreAdult = VerseVibeSearch.hasAdultGenreTag(work.genre.orEmpty()),
-                sourceNsfw = animeSourceNsfw[work.source],
+                entryGenres = work.genre.orEmpty(),
+                sourceIsNsfw = ActivityRepository
+                    .isAdultAnimeSource(work.source),
             )
         }
         val linkedAnime = anime.filter { it.id in anilistIdByAnime }
@@ -148,8 +145,6 @@ class ReleaseCalendarRepository(
         val items = mutableListOf<CalendarItem>()
         for (work in dedupedAnime) {
             val anilistId = anilistIdByAnime.getValue(work.id)
-            val genreAdult = VerseVibeSearch.hasAdultGenreTag(work.genre.orEmpty())
-            val sourceNsfw = animeSourceNsfw[work.source]
             val entries = snapshot.schedules[anilistId].orEmpty()
                 .distinctBy { it.episode to it.airingAtSec }
             for (entry in entries) {
@@ -164,10 +159,17 @@ class ReleaseCalendarRepository(
                     atMs = atMs,
                     exact = true,
                     confidence = null,
+                    // AniList isAdult alone never hides (mature
+                    // stays visible); only an explicit Hentai
+                    // genre tag, entry- or AniList-side, does.
                     isAdult = CalendarAdultVerdict.isAdultHidden(
-                        genreAdult = genreAdult,
-                        sourceNsfw = sourceNsfw,
-                        anilistAdult = entry.isAdult,
+                        entryGenres = work.genre.orEmpty(),
+                        metadataGenres = entry.genres,
+                        // Exact tracked AniList id: identity-grade.
+                        metadataIsAdult = entry.isAdult == true,
+                        metadataConfidence = 3,
+                        sourceIsNsfw = ActivityRepository
+                            .isAdultAnimeSource(work.source),
                     ),
                     muted = "anime:${work.id}" in muted,
                     hasProgress = animeProgress(work) > 0.0,
@@ -225,8 +227,9 @@ class ReleaseCalendarRepository(
                 exact = false,
                 confidence = prediction.confidence,
                 isAdult = CalendarAdultVerdict.isAdultHidden(
-                    genreAdult = VerseVibeSearch.hasAdultGenreTag(work.genre.orEmpty()),
-                    sourceNsfw = mangaSourceNsfw[work.source],
+                    entryGenres = work.genre.orEmpty(),
+                    sourceIsNsfw = ActivityRepository
+                        .isAdultMangaSource(work.source),
                 ),
                 muted = "manga:${work.id}" in muted,
                 hasProgress = true,
@@ -256,79 +259,6 @@ class ReleaseCalendarRepository(
             airingFetchedAtMs = snapshot.fetchedAtMs,
             airingStale = snapshot.stale,
         )
-    }
-
-    /**
-     * Source id -> NSFW verdict for manga: true only for an
-     * NSFW-declared extension, false only for an installed SAFE
-     * extension or the local source, null/absent (unknown) for a
-     * MIXED extension — it carries adult works too, so it proves
-     * nothing about this one — or when the extension is
-     * uninstalled/unloaded. Unknown fails closed below ALL.
-     * Mirrors the reader's `isAdultPanelWork` signal.
-     */
-    private fun mangaSourceWarnings(): Map<Long, Boolean?> {
-        val warnings = mutableMapOf<Long, Boolean?>()
-        warnings[LocalMangaSource.ID] = false
-        try {
-            for (extension in Injekt.get<MangaExtensionManager>()
-                .installedExtensionsFlow.value) {
-                for (source in extension.sources) {
-                    val id = try {
-                        source.id
-                    } catch (_: Exception) {
-                        continue
-                    }
-                    warnings.mergeSourceWarning(id, extension.contentWarning)
-                }
-            }
-        } catch (_: Exception) {
-            // Extension manager unavailable: every non-local source
-            // stays unknown and fails closed below ALL.
-        }
-        return warnings
-    }
-
-    /** Anime twin of [mangaSourceWarnings]. */
-    private fun animeSourceWarnings(): Map<Long, Boolean?> {
-        val warnings = mutableMapOf<Long, Boolean?>()
-        warnings[LocalAnimeSource.ID] = false
-        try {
-            for (extension in Injekt.get<AnimeExtensionManager>()
-                .installedExtensionsFlow.value) {
-                for (source in extension.sources) {
-                    val id = try {
-                        source.id
-                    } catch (_: Exception) {
-                        continue
-                    }
-                    warnings.mergeSourceWarning(id, extension.contentWarning)
-                }
-            }
-        } catch (_: Exception) {
-            // As above: unknown fails closed.
-        }
-        return warnings
-    }
-
-    /**
-     * Merge one extension's verdict for a source id that may
-     * appear in two extensions: NSFW wins over everything, and
-     * unknown (MIXED) wins over SAFE — only an uncontradicted
-     * SAFE declaration proves a source non-adult.
-     */
-    private fun MutableMap<Long, Boolean?>.mergeSourceWarning(
-        id: Long,
-        warning: MangaContentWarning,
-    ) {
-        val verdict = CalendarAdultVerdict.sourceNsfw(warning)
-        val existing = this[id]
-        this[id] = when {
-            !containsKey(id) -> verdict
-            existing == true || verdict == true -> true
-            existing == null || verdict == null -> null
-            else -> false
-        }
     }
 
     /** Furthest local episode reached: seen, or partially watched. */

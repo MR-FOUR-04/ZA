@@ -67,15 +67,18 @@ class WorkMetadataService(
     private val json: Json,
 ) {
 
-    // v3: pre-gating caches may hold fuzzy matches stored as identity;
-    // they must never be served again. Lives in filesDir, not
+    // v4: v3 caches hold pre-policy adult flags (absent AniList
+    // isAdult stored adult, any Jikan explicit genre stored
+    // adult) that hide mature/ecchi works the owner policy
+    // allows; they must never be served again, so the legacy
+    // read dir bumps too. Lives in filesDir, not
     // cacheDir: the system may purge cacheDir under storage
     // pressure, and a purged metadata cache is exactly how a
     // previously-rated work goes blank offline. The legacy
     // cacheDir location is still read (never written) so an
     // upgrade does not cold-start every details page.
-    private val cacheDir = File(context.filesDir, "work_metadata_v3")
-    private val legacyCacheDir = File(context.cacheDir, "work_metadata_v3")
+    private val cacheDir = File(context.filesDir, "work_metadata_v4")
+    private val legacyCacheDir = File(context.cacheDir, "work_metadata_v4")
 
     /**
      * User-confirmed manual matches. User data, not cache: it lives
@@ -130,7 +133,10 @@ class WorkMetadataService(
      * manual-match store this is user data in filesDir, never
      * cache.
      */
-    private val adultVerdictFile = File(context.filesDir, "adult_verdicts.json")
+    // v2: pre-policy settlements may mark mature/ecchi works
+    // adult; discarding the old store lets them re-settle
+    // under the explicit-hentai-only derivation.
+    private val adultVerdictFile = File(context.filesDir, "adult_verdicts_v2.json")
     private val adultVerdictLock = Any()
     private var adultVerdictStoreCache: AdultVerdictStoreState? = null
 
@@ -1147,13 +1153,9 @@ class WorkMetadataService(
      *   its retained record.
      * - Records under other fingerprints only (identity
      *   drifted since settlement), or no record at all,
-     *   answers `!complete`: false while the store is known
-     *   complete — the caller revalidates the drifted or
-     *   unknown identity and settles it — and true (fail
-     *   closed) while the store is incomplete, because
-     *   verdicts settled before the store was damaged are
-     *   lost and answering "no verdict" would resurrect a
-     *   known-adult entry below ALL at cold start offline.
+     *   answers false: owner policy allows unknown/unsettled
+     *   works, so an incomplete store never hides an entry
+     *   by itself. The caller revalidates and settles it.
      *
      * A null source id or URL has no identity to key on and
      * never matches (false). Only per-identity settlement
@@ -1182,11 +1184,11 @@ class WorkMetadataService(
             if (record != null) {
                 return record.isAdult
             }
-            // Fail closed when the record set is incomplete —
-            // including cap eviction of an adult record,
-            // whose fingerprint can no longer answer for
-            // itself and must not read as non-adult offline.
-            return !state.complete || settledVerdictIncomplete
+            // Owner policy: an unsettled identity is allowed,
+            // never adult by default — even when the record
+            // set is incomplete. Only a settled explicit-
+            // hentai verdict hides a work below ALL.
+            return false
         }
     }
 
@@ -2345,9 +2347,9 @@ class WorkMetadataService(
                         year = null,
                         coverUrl = null,
                         relation = jikanRelationKind(group.relation),
-                        // Jikan relations carry no per-entry rating, so
-                        // the tier gate fails closed: hidden below ALL.
-                        isAdult = true,
+                        // Jikan relations carry no per-entry rating;
+                        // unknown is allowed per owner policy.
+                        isAdult = false,
                     )
                 }
             }
@@ -2368,8 +2370,12 @@ class WorkMetadataService(
             bannerUrl = null,
             status = bestMedia.status,
             averageScore = bestMedia.score?.let { (it * 10).toInt() },
+            // Owner policy: only literal hentai is adult — an
+            // Rx rating or a genre actually named Hentai.
+            // Erotica/smut explicit genres and R+ ratings allow.
             isAdult = bestMedia.rating?.startsWith("Rx") == true ||
-                !bestMedia.explicitGenres.isNullOrEmpty(),
+                (bestMedia.genres.orEmpty() + bestMedia.explicitGenres.orEmpty())
+                    .any { it.name?.trim().equals("Hentai", ignoreCase = true) },
             matchConfidence = confidence,
             characters = characters,
             related = related.sortedBy { RelationKind.displayOrder.indexOf(it.relation) },
@@ -2672,6 +2678,7 @@ class WorkMetadataService(
             synonyms
             coverImage { extraLarge large }
             isAdult
+            genres
         """
 
         private const val CANDIDATE_SEARCH_QUERY = """
@@ -2683,7 +2690,7 @@ class WorkMetadataService(
         """
 
         private const val TRENDING_TTL_MS = 6L * 60 * 60 * 1000
-        private const val TRENDING_CACHE_KEY = "anilist-trending-v1"
+        private const val TRENDING_CACHE_KEY = "anilist-trending-v2"
 
         private const val TRENDING_FIELDS = """
             id
@@ -2791,9 +2798,10 @@ private data class AniListMedia(
             format = format,
             year = startDate?.year,
             coverUrl = coverImage?.best,
-            // Fail closed: an absent flag hides the candidate below
-            // the ALL tier instead of surfacing it.
-            isAdult = isAdult != false,
+            // Absent flag is allowed (owner policy): only an
+            // explicit AniList isAdult=true marks the work.
+            isAdult = isAdult == true,
+            genres = genres.orEmpty(),
         )
     }
 
@@ -2811,9 +2819,9 @@ private data class AniListMedia(
             bannerUrl = bannerImage,
             averageScore = averageScore,
             genres = genres.orEmpty(),
-            // Fail closed: an absent flag hides the work below
-            // the ALL tier instead of surfacing it.
-            isAdult = isAdult != false,
+            // Absent flag is allowed (owner policy): only an
+            // explicit AniList isAdult=true marks the work.
+            isAdult = isAdult == true,
         )
     }
 
@@ -2832,7 +2840,7 @@ private data class AniListMedia(
                 year = node.startDate?.year,
                 coverUrl = node.coverImage?.best,
                 relation = RelationKind.fromAniList(edge.relationType),
-                isAdult = node.isAdult != false,
+                isAdult = node.isAdult == true,
                 status = node.status,
             )
         }.sortedBy { RelationKind.displayOrder.indexOf(it.relation) }
@@ -2851,7 +2859,7 @@ private data class AniListMedia(
             bannerUrl = bannerImage,
             status = status,
             averageScore = averageScore,
-            isAdult = isAdult != false,
+            isAdult = isAdult == true,
             characters = characters?.edges.orEmpty().mapNotNull { edge ->
                 val node = edge.node ?: return@mapNotNull null
                 val name = node.name?.full ?: return@mapNotNull null
@@ -3010,9 +3018,9 @@ private data class WorkMetadataDto(
     val bannerUrl: String? = null,
     val status: String? = null,
     val averageScore: Int? = null,
-    // Fail closed: a cache written before this field existed
-    // deserializes as adult, hidden below ALL, never as safe.
-    val isAdult: Boolean = true,
+    // Unknown/absent is allowed per owner policy (false);
+    // pre-policy caches are invalidated by the v4 cache dir.
+    val isAdult: Boolean = false,
     val matchConfidence: Int = 0,
     val characters: List<CharacterDto>,
     val related: List<RelatedDto>,
@@ -3103,9 +3111,8 @@ private data class RelatedDto(
     val year: Int?,
     val coverUrl: String?,
     val relation: String,
-    // Fail closed, as in WorkMetadataDto: pre-field caches hide
-    // below ALL instead of surfacing as safe.
-    val isAdult: Boolean = true,
+    // Unknown/absent is allowed per owner policy (false).
+    val isAdult: Boolean = false,
     val status: String? = null,
 )
 
@@ -3246,7 +3253,7 @@ private data class TrendingWorkDto(
     val bannerUrl: String? = null,
     val averageScore: Int? = null,
     val genres: List<String> = emptyList(),
-    val isAdult: Boolean = true,
+    val isAdult: Boolean = false,
 ) {
     fun toTrendingWork(): TrendingWork = TrendingWork(
         anilistId = anilistId,

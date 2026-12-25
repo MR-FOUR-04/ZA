@@ -18,6 +18,7 @@ import tachiyomi.domain.entries.anime.interactor.GetLibraryAnime
 import tachiyomi.domain.entries.manga.interactor.GetLibraryManga
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.AdultPolicy
 
 /**
  * Builds and refreshes a source-grounded candidate pool strictly from the user's
@@ -52,7 +53,7 @@ class VerseAiSourceIndex(
                     type = inferMangaType(m.genre),
                     status = mangaStatusLabel(m.status),
                     chapters = lib.totalChapters.toInt(),
-                    genres = m.genre.orEmpty().take(6),
+                    genres = capGenres(m.genre.orEmpty()),
                     sourceId = m.source,
                     sourceName = sourceName,
                     url = m.url,
@@ -76,7 +77,7 @@ class VerseAiSourceIndex(
                     type = "anime",
                     status = animeStatusLabel(a.status),
                     chapters = lib.totalCount.toInt(),
-                    genres = a.genre.orEmpty().take(6),
+                    genres = capGenres(a.genre.orEmpty()),
                     sourceId = a.source,
                     sourceName = sourceName,
                     url = a.url,
@@ -197,7 +198,7 @@ class VerseAiSourceIndex(
     }
 
     private fun SManga.toCandidate(sourceId: Long, sourceName: String, baseUrl: String?): VerseAiCandidate {
-        val genreList = genres.take(6)
+        val genreList = capGenres(genres)
         return VerseAiCandidate(
             id = "manga:$sourceId:$url",
             title = title,
@@ -212,7 +213,7 @@ class VerseAiSourceIndex(
     }
 
     private fun SAnime.toCandidate(sourceId: Long, sourceName: String, baseUrl: String?): VerseAiCandidate {
-        val genreList = getGenres().orEmpty().take(6)
+        val genreList = capGenres(getGenres().orEmpty())
         return VerseAiCandidate(
             id = "anime:$sourceId:$url",
             title = title,
@@ -257,6 +258,25 @@ class VerseAiSourceIndex(
         val cleaned = rawQuery.trim()
         if (cleaned.length <= 40) return cleaned
         return cleaned.split(Regex("""\s+""")).take(4).joinToString(" ")
+    }
+
+    /**
+     * Caps genres for the candidate payload WITHOUT dropping the
+     * tags the explicit-hentai pre-check needs: an explicit tag
+     * (or a strong adult/smut/erotica/r18 tag, which counts with
+     * an NSFW source) past position 6 is kept, so truncation can
+     * never smuggle a literal hentai work into the AI pool.
+     */
+    private fun capGenres(genres: List<String>): List<String> {
+        if (genres.size <= 6) return genres
+        val head = genres.take(6)
+        val tail = genres.drop(6).filter { genre ->
+            AdultPolicy.hasExplicitTag(listOf(genre)) ||
+                genre.trim().lowercase(java.util.Locale.ROOT)
+                    .replace(Regex("[^a-z0-9]+"), " ").trim() in
+                setOf("adult", "adults only", "smut", "erotica", "r18", "r 18")
+        }
+        return (head + tail).distinct()
     }
 
     private fun inferMangaType(genres: List<String>?): String {

@@ -4,9 +4,10 @@ import kotlinx.serialization.Serializable
 
 /**
  * Immutable weekly report snapshot stored as JSON in verse_weekly_reports.
- * Deleting history later never rewrites a past report. Adult top-work
- * titles are stored with [topWorkIsAdult] so every render/share path can
- * mask them; notification bodies never contain titles at all.
+ * Deleting history later never rewrites a past report. Explicit-hentai
+ * top-work titles / top genre are stored raw with their flags so every
+ * render/share path can mask them against the live tier; notification
+ * bodies never contain titles at all. Mature works are never flagged.
  */
 @Serializable
 data class WeeklyReportPayload(
@@ -33,6 +34,10 @@ data class WeeklyReportPayload(
     val topWorkActiveSeconds: Long = 0,
     val topGenre: String? = null,
     val topGenreShare: Double = 0.0,
+    /** Top genre is explicit hentai; mask below ALL at render.
+     * Missing in old snapshots = not explicit (their top genre
+     * was pre-filtered at generation). */
+    val topGenreIsAdult: Boolean = false,
     val completions: List<String> = emptyList(),
     /** Parallel to [completions]; missing in old snapshots = not adult. */
     val completionsAdult: List<Boolean> = emptyList(),

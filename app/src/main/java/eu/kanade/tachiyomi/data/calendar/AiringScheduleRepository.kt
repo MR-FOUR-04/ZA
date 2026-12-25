@@ -10,6 +10,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -162,8 +163,15 @@ class AiringScheduleRepository(
                         anilistId = id,
                         episode = episode,
                         airingAtSec = airingAt,
-                        // Absent stays null (unknown), never "safe".
                         isAdult = obj["isAdult"]?.jsonPrimitive?.booleanOrNull,
+                        // Explicit-tag evidence (e.g. "Hentai");
+                        // old caches without it read as empty and
+                        // refresh within the TTL.
+                        genres = (obj["genres"] as? JsonArray)
+                            ?.mapNotNull {
+                                it.jsonPrimitive.contentOrNull
+                            }
+                            .orEmpty(),
                     )
                 }
                 id to entries
@@ -214,6 +222,13 @@ class AiringScheduleRepository(
                                         put("episode", entry.episode)
                                         put("airingAtSec", entry.airingAtSec)
                                         entry.isAdult?.let { put("isAdult", it) }
+                                        if (entry.genres.isNotEmpty()) {
+                                            putJsonArray("genres") {
+                                                entry.genres.forEach {
+                                                    add(it)
+                                                }
+                                            }
+                                        }
                                     },
                                 )
                             }

@@ -128,9 +128,13 @@ class AniListScheduleClient(
                 result[id] = emptyList()
                 continue
             }
-            // Nullable: a missing verdict stays unknown so the
-            // calendar can fail closed instead of reading "safe".
+            // AniList isAdult alone never hides a work (owner
+            // policy: mature/+18 stays visible); the genre list
+            // is what carries an explicit "Hentai" tag.
             val isAdult = work["isAdult"]?.jsonPrimitive?.booleanOrNull
+            val genres = (work["genres"] as? JsonArray)
+                ?.mapNotNull { it.jsonPrimitive.contentOrNull }
+                .orEmpty()
             val nodes = work["airingSchedule"]?.jsonObject
                 ?.get("nodes") as? JsonArray ?: JsonArray(emptyList())
             result[id] = nodes.mapNotNull { node ->
@@ -143,6 +147,7 @@ class AniListScheduleClient(
                     episode = episode,
                     airingAtSec = airingAt,
                     isAdult = isAdult,
+                    genres = genres,
                 )
             }.sortedBy { it.airingAtSec }
         }
@@ -165,6 +170,7 @@ class AniListScheduleClient(
                   id
                   status
                   isAdult
+                  genres
                   airingSchedule(notYetAired: true, perPage: 8) {
                     nodes {
                       episode

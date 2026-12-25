@@ -192,6 +192,27 @@ class VersePanelApi(
     }
 
     /**
+     * Reports a party chat message through the same /reports API.
+     * [targetId] is the server message id when the payload carries
+     * one, else "<code>:<seq>" which identifies the message
+     * uniquely inside its room.
+     */
+    suspend fun reportPartyMessage(targetId: String, reason: String) {
+        execute(
+            "POST",
+            "/reports",
+            json.encodeToString(
+                PanelReportRequest.serializer(),
+                PanelReportRequest(
+                    targetType = "party_message",
+                    targetId = targetId,
+                    reason = reason,
+                ),
+            ),
+        )
+    }
+
+    /**
      * Backend block (POST /blocks/:userId): blocked users' comments
      * and reactions are excluded server-side in both directions.
      * The controller also keeps a local set for instant filtering
