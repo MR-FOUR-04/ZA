@@ -839,8 +839,8 @@
 
     
     <string name="pref_manga_content_tier">コンテンツレベル</string>
-    <string name="pref_manga_content_tier_safe_only">18+を非表示</string>
-    <string name="pref_manga_content_tier_all">すべて（NSFW含む）(18+)</string>
+    <string name="pref_manga_content_tier_safe_only">ヘンタイのみ非表示</string>
+    <string name="pref_manga_content_tier_all">ヘンタイを含むすべて</string>
     <string name="unified_search_title">統合検索</string>
     <string name="unified_search_hint">すべてのソースを検索…</string>
     <string name="unified_search_tab_all">すべて</string>
@@ -1076,7 +1076,7 @@
     <string name="verse_profile_group_help">ヘルプと情報</string>
     <string name="verse_profile_advanced">詳細設定</string>
     <string name="verse_profile_advanced_subtitle">リーダー、プレーヤーなど</string>
-    <string name="verse_profile_content_tier_message">18+を非表示にすると、18+のタイトルと成人向けソースが非表示になります。混合ソースは表示されたままです。すべて表示するにはデバイスの確認が必要です。</string>
+    <string name="verse_profile_content_tier_message">ヘンタイを非表示にすると、露骨なヘンタイ作品だけが非表示になります。大人向け・エッチ・暴力的な18+作品は表示されたままです。すべて表示するにはデバイスの確認が必要です。</string>
 
     
     <string name="verse_first_run_title">言語を選択</string>
@@ -1964,7 +1964,7 @@
     <string name="verse_onboard_welcome_title">Verseへようこそ</string>
     <string name="verse_onboard_welcome_body">マンワ、マンガ、アニメが一つのライブラリに。検索は一つで、すべてを一か所で読んで観られます。</string>
     <string name="verse_onboard_sources_title">ソースを追加</string>
-    <string name="verse_onboard_sources_body">Verseには内蔵カタログがありません。好きなソースを自分で追加します。英語とアラビア語は最初から使え、検索ではすべてのソースがまとめて表示されるので、画面がごちゃごちゃしません。</string>
+    <string name="verse_onboard_sources_body">Verseには内蔵カタログがありません。好きなソースを自分で追加します。英語とアラビア語は最初から使え、検索ではすべてのソースがまとめて表示されるので、画面がごちゃごちゃしません。コンテンツ設定で非表示になるのは露骨なヘンタイだけです。大人向け作品は表示されたままです。</string>
     <string name="verse_onboard_translate_title">どのチャプターも翻訳</string>
     <string name="verse_onboard_translate_body">吹き出しの中の文字が置き換わり、自分の言語で読めます。最大50チャプターまでキューに入れて、オフライン保存かオンラインのみか選べます。AI翻訳にはサーバーの処理が必要なため、制限は1日1台あたり50チャプターまでです。</string>
     <string name="verse_onboard_import_title">ライブラリを持ち込む</string>
@@ -1995,8 +1995,8 @@
     <string name="verse_onboard_wn2_body">コマのカードを共有し、ネタバレ防止付きでページにコメント。作品に戻ったときはネタバレなしのあらすじも確認できます。</string>
     <string name="verse_onboard_wn3_title">カレンダーとカラー化</string>
     <string name="verse_onboard_wn3_body">スマート通知付きのリリースカレンダーと、白黒ページを端末上でカラー化・画質向上する機能（約70 MBの任意ダウンロード）。</string>
-    <string name="verse_onboard_wn4_title">統計、週間レポート</string>
-    <string name="verse_onboard_wn4_body">連続記録付きの読書統計と週間レポート通知。</string>
+    <string name="verse_onboard_wn4_title">統計、週次レポート、パーティー</string>
+    <string name="verse_onboard_wn4_body">連続記録付きの読書統計、週次レポートの通知、そして同期して一緒に読んだり観たりできるパーティー。</string>
     <string name="verse_calendar_airing_body">第%1$s話は約1時間後の%2$sに放送されます</string>
     <string name="verse_calendar_airing_reminders">放送リマインダー</string>
     <string name="verse_calendar_airing_reminders_body">新エピソードの放送約1時間前に通知します。視聴を開始したアニメのみ対象です。</string>
@@ -2017,8 +2017,8 @@
     <string name="verse_calendar_filter_anime">アニメ</string>
     <string name="verse_calendar_filter_manga">マンガ</string>
     <string name="verse_calendar_generic_work">ライブラリの作品</string>
-    <string name="verse_calendar_hide_adult_titles">通知で成人向けタイトルを隠す</string>
-    <string name="verse_calendar_hide_adult_titles_body">成人向け作品はタイトルの代わりに一般的なラベルで表示されます。</string>
+    <string name="verse_calendar_hide_adult_titles">通知でヘンタイのタイトルを非表示</string>
+    <string name="verse_calendar_hide_adult_titles_body">露骨なヘンタイ作品はタイトルではなく一般的なラベルで表示されます。大人向け作品はタイトルのままです。</string>
     <string name="verse_calendar_insufficient_hint">ライブラリのマンガ%1$d件は、まだ日付を予測できるほどの履歴がありません。</string>
     <string name="verse_calendar_irregular">不定期更新</string>
     <string name="verse_calendar_load_failed">カレンダーを読み込めませんでした。接続を確認して再試行してください。</string>
@@ -2125,7 +2125,7 @@
     <string name="verse_stats_active_days">アクティブ日数</string>
     <string name="verse_stats_active_time">アクティブ時間</string>
     <string name="verse_stats_activity_heatmap">アクティビティ</string>
-    <string name="verse_stats_adult_work_hidden">成人向け作品を非表示</string>
+    <string name="verse_stats_adult_work_hidden">ヘンタイ作品は非表示</string>
     <string name="verse_stats_avg_session">平均セッション</string>
     <string name="verse_stats_best_day">ベストデー</string>
     <string name="verse_stats_chapters_read">読んだ話数</string>
@@ -2143,7 +2143,7 @@
     <string name="verse_stats_hide_genres">ジャンルを隠す</string>
     <string name="verse_stats_hide_time">時間を隠す</string>
     <string name="verse_stats_hide_titles">タイトルを隠す</string>
-    <string name="verse_stats_include_adult_titles">成人向けタイトルを含める</string>
+    <string name="verse_stats_include_adult_titles">ヘンタイのタイトルを含める</string>
     <string name="verse_stats_level">レベル %1$d</string>
     <string name="verse_stats_level_label">レベル</string>
     <string name="verse_stats_level_title_1">新米読者</string>
@@ -2210,4 +2210,67 @@
     <string name="verse_wrapped_persona_verse_reader">Verse読者</string>
     <string name="verse_wrapped_warming_up">Wrappedを準備中です。もう少し読むと解放されます。</string>
     <string name="verse_wrapped_year">年間</string>
+    <string name="verse_party_adult_blocked">このパーティーは露骨なヘンタイ作品のため、コンテンツ設定で非表示になっています。大人向け作品はブロックされません。</string>
+    <string name="verse_party_bar_create">パーティーを開始</string>
+    <string name="verse_party_bar_host_syncing">あなたがホストとして同期中です</string>
+    <string name="verse_party_bar_members">オンライン %1$d/%2$d人</string>
+    <string name="verse_party_bar_search_title">この作品を探す</string>
+    <string name="verse_party_bar_wrong_work">パーティーの作品は %1$s です</string>
+    <string name="verse_party_chat_hint">パーティーにメッセージ…</string>
+    <string name="verse_party_chat_title">パーティーチャット</string>
+    <string name="verse_party_code_hint">例：ABC234</string>
+    <string name="verse_party_code_label">パーティーコード</string>
+    <string name="verse_party_create">パーティーを作成</string>
+    <string name="verse_party_create_body">作品、章、またはエピソードを開いて、そこからパーティーを作成してください。友達はあなたのコードで参加できます。</string>
+    <string name="verse_party_create_from_work">%1$s のパーティーを開始します。友達はあなたのコードで参加し、あなたのページやエピソードに追従できます。</string>
+    <string name="verse_party_create_title">パーティーを作成</string>
+    <string name="verse_party_end">パーティーを終了</string>
+    <string name="verse_party_end_confirm">このパーティーを全員のために終了しますか？</string>
+    <string name="verse_party_entry_subtitle">同期しながら一緒に読んだり観たりできます</string>
+    <string name="verse_party_error_generic">問題が発生しました。もう一度お試しください。</string>
+    <string name="verse_party_follow_host">ホストに追従</string>
+    <string name="verse_party_follow_host_body">ホストの章、ページ、またはエピソードへ自動的に移動します。</string>
+    <string name="verse_party_full">このパーティーは満員です。</string>
+    <string name="verse_party_held_message">メッセージは確認のため保留されています。</string>
+    <string name="verse_party_host_badge">ホスト</string>
+    <string name="verse_party_invalid_code">そのコードは無効です。確認して、もう一度お試しください。</string>
+    <string name="verse_party_invite_share_text">私の Verse パーティー（%1$s）に参加してください。コード：%2$s\n%3$s</string>
+    <string name="verse_party_join">参加</string>
+    <string name="verse_party_join_title">パーティーに参加</string>
+    <string name="verse_party_kick">削除</string>
+    <string name="verse_party_kick_confirm">%1$s をこのパーティーから削除しますか？</string>
+    <string name="verse_party_leave">パーティーを退出</string>
+    <string name="verse_party_members_count">メンバー · オンライン %1$d/%2$d人</string>
+    <string name="verse_party_not_found">そのコードのパーティーが見つかりません。終了している可能性があります。</string>
+    <string name="verse_party_notice_ended">ホストがパーティーを終了しました。</string>
+    <string name="verse_party_notice_expired">パーティーの期限が切れました。</string>
+    <string name="verse_party_notice_host_left">ホストが退出しました。パーティーは終了しました。</string>
+    <string name="verse_party_notice_kicked">パーティーから削除されました。</string>
+    <string name="verse_party_offline_member">オフライン</string>
+    <string name="verse_party_online_member">オンライン</string>
+    <string name="verse_party_own_source_note">各自が自分のソースから作品を開きます。Verse は章やエピソードを共有しません。</string>
+    <string name="verse_party_position_anime">エピソード %1$s · %2$s</string>
+    <string name="verse_party_position_manga">章 %1$s · ページ %2$d</string>
+    <string name="verse_party_preview_host">ホスト：%1$s · メンバー %2$d/%3$d人</string>
+    <string name="verse_party_reconnecting">再接続中…</string>
+    <string name="verse_party_sign_in_required">パーティーを作成または参加するにはサインインしてください。</string>
+    <string name="verse_party_spoiler_body">ホストはすでに章/エピソード %1$s にいます。参加すると前の部分のネタバレになる可能性があります。</string>
+    <string name="verse_party_spoiler_join_anyway">それでも参加</string>
+    <string name="verse_party_spoiler_title">ネタバレ注意</string>
+    <string name="verse_party_sync_toggle">ホスト同期</string>
+    <string name="verse_party_sync_toggle_body">オンにすると、あなたをフォローするメンバーがあなたの章、ページ、またはエピソードへ移動します。</string>
+    <string name="verse_party_title">パーティー</string>
+    <string name="verse_party_kicked_blocked">You were removed from this party and cannot rejoin it.</string>
+    <string name="verse_party_chat_banned">You are temporarily banned from commenting.</string>
+    <string name="verse_party_chat_duplicate">That message was already sent.</string>
+    <string name="verse_party_chat_daily_limit">Daily party chat limit reached. Try again tomorrow.</string>
+    <string name="verse_party_preview_chapter">Host is at chapter/episode %1$s</string>
+    <string name="verse_party_chapter_changed">Host moved to chapter/episode %1$s</string>
+    <string name="verse_party_load_host_chapter">Load it</string>
+    <string name="verse_party_leave_confirm">Leave this party?</string>
+    <string name="verse_party_host_leave_confirm">You are the host. Leaving ends the party for everyone.</string>
+    <string name="verse_party_switch_confirm">Leave your current party and join %1$s?</string>
+    <string name="verse_party_resume">Resume party %1$s</string>
+    <string name="verse_party_sync_failed">Party sync is failing. Guests may not see your position.</string>
+    <string name="verse_party_leave_failed">Could not leave the party. Check your connection and try again.</string>
 </resources>

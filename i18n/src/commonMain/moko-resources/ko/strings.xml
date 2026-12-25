@@ -792,8 +792,8 @@
 
     
     <string name="pref_manga_content_tier">콘텐츠 수준</string>
-    <string name="pref_manga_content_tier_safe_only">18+ 숨기기</string>
-    <string name="pref_manga_content_tier_all">NSFW 포함 전체 (18+)</string>
+    <string name="pref_manga_content_tier_safe_only">헨타이만 숨기기</string>
+    <string name="pref_manga_content_tier_all">헨타이 포함 모두</string>
     <string name="unified_search_title">통합 검색</string>
     <string name="unified_search_hint">모든 소스에서 검색…</string>
     <string name="unified_search_tab_all">전체</string>
@@ -1029,7 +1029,7 @@
     <string name="verse_profile_group_help">도움말 및 정보</string>
     <string name="verse_profile_advanced">고급</string>
     <string name="verse_profile_advanced_subtitle">리더, 플레이어 등</string>
-    <string name="verse_profile_content_tier_message">18+ 숨기기는 18+ 제목과 성인 소스를 숨깁니다. 혼합 소스는 계속 표시됩니다. 모두 표시하려면 기기 확인이 필요합니다.</string>
+    <string name="verse_profile_content_tier_message">헨타이 숨기기는 노골적인 헨타이 제목만 숨깁니다. 성인 취향·에치·폭력적인 18+ 작품은 계속 보입니다. 모두 표시하려면 기기 확인이 필요합니다.</string>
 
     
     <string name="verse_first_run_title">언어를 선택하세요</string>
@@ -1917,7 +1917,7 @@
     <string name="verse_onboard_welcome_title">Verse에 오신 것을 환영합니다</string>
     <string name="verse_onboard_welcome_body">만화, 망가, 애니메이션을 하나의 라이브러리에서. 한 번의 검색으로 모든 것을 한곳에서 읽고 시청하세요.</string>
     <string name="verse_onboard_sources_title">소스 추가하기</string>
-    <string name="verse_onboard_sources_body">Verse에는 기본 카탈로그가 없습니다. 원하는 소스를 직접 추가하세요. 영어와 아랍어는 기본으로 준비되어 있고, 검색은 모든 소스를 함께 섞어 보여줘 화면이 복잡하지 않습니다.</string>
+    <string name="verse_onboard_sources_body">Verse에는 기본 카탈로그가 없습니다. 원하는 소스를 직접 추가하세요. 영어와 아랍어는 기본으로 준비되어 있고, 검색은 모든 소스를 함께 섞어 보여줘 화면이 복잡하지 않습니다. 콘텐츠 설정은 노골적인 헨타이만 숨깁니다. 성인 취향 작품은 계속 보입니다.</string>
     <string name="verse_onboard_translate_title">어떤 챕터든 번역하기</string>
     <string name="verse_onboard_translate_body">말풍선 속 텍스트가 새 언어로 바뀐 채로 읽을 수 있습니다. 최대 50개 챕터를 대기열에 넣고 오프라인 다운로드나 온라인 전용 중 선택하세요. AI 번역은 서버 시간이 필요해 기기당 하루 50개 챕터까지 제한됩니다.</string>
     <string name="verse_onboard_import_title">라이브러리 가져오기</string>
@@ -1948,8 +1948,8 @@
     <string name="verse_onboard_wn2_body">장면 카드를 공유하고 스포일러 방지 기능으로 페이지에 댓글을 남기세요. 작품으로 돌아올 때는 스포일러 없는 요약을 받을 수 있습니다.</string>
     <string name="verse_onboard_wn3_title">캘린더와 컬러 변환</string>
     <string name="verse_onboard_wn3_body">스마트 알림이 있는 출시 캘린더와 흑백 페이지를 기기에서 컬러로 바꾸고 선명하게 하는 기능(약 70 MB 선택 다운로드).</string>
-    <string name="verse_onboard_wn4_title">통계, 주간 리포트</string>
-    <string name="verse_onboard_wn4_body">연속 기록이 있는 독서 통계와 주간 리포트 알림.</string>
+    <string name="verse_onboard_wn4_title">통계, 주간 리포트, 파티</string>
+    <string name="verse_onboard_wn4_body">연속 기록이 있는 읽기 통계, 주간 리포트 알림, 동기화하여 함께 읽거나 볼 수 있는 파티.</string>
     <string name="verse_calendar_airing_body">%1$s화가 약 1시간 뒤 %2$s에 방영됩니다</string>
     <string name="verse_calendar_airing_reminders">방영 알림</string>
     <string name="verse_calendar_airing_reminders_body">새 에피소드 방영 약 1시간 전에 알림을 보냅니다. 시청을 시작한 애니메이션만 해당됩니다.</string>
@@ -1970,8 +1970,8 @@
     <string name="verse_calendar_filter_anime">애니메이션</string>
     <string name="verse_calendar_filter_manga">만화</string>
     <string name="verse_calendar_generic_work">라이브러리의 작품</string>
-    <string name="verse_calendar_hide_adult_titles">알림에서 성인 제목 숨기기</string>
-    <string name="verse_calendar_hide_adult_titles_body">성인 작품은 제목 대신 일반 라벨로 표시됩니다.</string>
+    <string name="verse_calendar_hide_adult_titles">알림에서 헨타이 제목 숨기기</string>
+    <string name="verse_calendar_hide_adult_titles_body">노골적인 헨타이 작품은 제목 대신 일반 라벨로 표시됩니다. 성인 취향 작품은 제목이 유지됩니다.</string>
     <string name="verse_calendar_insufficient_hint">라이브러리의 만화 %1$d개는 아직 날짜를 예측할 만큼 기록이 충분하지 않습니다.</string>
     <string name="verse_calendar_irregular">비정기 연재</string>
     <string name="verse_calendar_load_failed">캘린더를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
@@ -2078,7 +2078,7 @@
     <string name="verse_stats_active_days">활동 일수</string>
     <string name="verse_stats_active_time">활동 시간</string>
     <string name="verse_stats_activity_heatmap">활동</string>
-    <string name="verse_stats_adult_work_hidden">성인 작품 숨김</string>
+    <string name="verse_stats_adult_work_hidden">헨타이 작품 숨김</string>
     <string name="verse_stats_avg_session">평균 세션</string>
     <string name="verse_stats_best_day">최고의 날</string>
     <string name="verse_stats_chapters_read">읽은 회차</string>
@@ -2096,7 +2096,7 @@
     <string name="verse_stats_hide_genres">장르 숨기기</string>
     <string name="verse_stats_hide_time">시간 숨기기</string>
     <string name="verse_stats_hide_titles">제목 숨기기</string>
-    <string name="verse_stats_include_adult_titles">성인 제목 포함</string>
+    <string name="verse_stats_include_adult_titles">헨타이 제목 포함</string>
     <string name="verse_stats_level">레벨 %1$d</string>
     <string name="verse_stats_level_label">레벨</string>
     <string name="verse_stats_level_title_1">새 독자</string>
@@ -2163,4 +2163,67 @@
     <string name="verse_wrapped_persona_verse_reader">Verse 독자</string>
     <string name="verse_wrapped_warming_up">Wrapped를 준비 중입니다. 조금 더 읽으면 열립니다.</string>
     <string name="verse_wrapped_year">연간</string>
+    <string name="verse_party_adult_blocked">이 파티는 노골적인 헨타이 작품이라 콘텐츠 설정으로 숨겨져 있습니다. 성인 취향 작품은 차단되지 않습니다.</string>
+    <string name="verse_party_bar_create">파티 시작</string>
+    <string name="verse_party_bar_host_syncing">호스트로 동기화 중입니다</string>
+    <string name="verse_party_bar_members">온라인 %1$d/%2$d명</string>
+    <string name="verse_party_bar_search_title">이 작품 찾기</string>
+    <string name="verse_party_bar_wrong_work">파티 작품은 %1$s입니다</string>
+    <string name="verse_party_chat_hint">파티에 메시지 보내기…</string>
+    <string name="verse_party_chat_title">파티 채팅</string>
+    <string name="verse_party_code_hint">예: ABC234</string>
+    <string name="verse_party_code_label">파티 코드</string>
+    <string name="verse_party_create">파티 만들기</string>
+    <string name="verse_party_create_body">작품, 회차 또는 에피소드를 열고 거기에서 파티를 만드세요. 친구들은 내 코드로 참여할 수 있습니다.</string>
+    <string name="verse_party_create_from_work">%1$s 파티를 시작합니다. 친구들은 내 코드로 참여하여 내 페이지나 에피소드를 따라갈 수 있습니다.</string>
+    <string name="verse_party_create_title">파티 만들기</string>
+    <string name="verse_party_end">파티 종료</string>
+    <string name="verse_party_end_confirm">모두를 위해 이 파티를 종료할까요?</string>
+    <string name="verse_party_entry_subtitle">동기화하여 함께 읽기 또는 시청하기</string>
+    <string name="verse_party_error_generic">문제가 발생했습니다. 다시 시도하세요.</string>
+    <string name="verse_party_follow_host">호스트 따라가기</string>
+    <string name="verse_party_follow_host_body">호스트의 회차, 페이지 또는 에피소드로 자동 이동합니다.</string>
+    <string name="verse_party_full">이 파티는 가득 찼습니다.</string>
+    <string name="verse_party_held_message">메시지가 검토를 위해 보류되었습니다.</string>
+    <string name="verse_party_host_badge">호스트</string>
+    <string name="verse_party_invalid_code">유효하지 않은 코드입니다. 확인 후 다시 시도하세요.</string>
+    <string name="verse_party_invite_share_text">%1$s Verse 파티에 참여하세요. 코드: %2$s\n%3$s</string>
+    <string name="verse_party_join">참여</string>
+    <string name="verse_party_join_title">파티 참여</string>
+    <string name="verse_party_kick">내보내기</string>
+    <string name="verse_party_kick_confirm">%1$s님을 이 파티에서 내보낼까요?</string>
+    <string name="verse_party_leave">파티 나가기</string>
+    <string name="verse_party_members_count">멤버 · 온라인 %1$d/%2$d명</string>
+    <string name="verse_party_not_found">해당 코드의 파티를 찾을 수 없습니다. 종료되었을 수 있습니다.</string>
+    <string name="verse_party_notice_ended">호스트가 파티를 종료했습니다.</string>
+    <string name="verse_party_notice_expired">파티가 만료되었습니다.</string>
+    <string name="verse_party_notice_host_left">호스트가 나갔습니다. 파티가 종료되었습니다.</string>
+    <string name="verse_party_notice_kicked">파티에서 내보내졌습니다.</string>
+    <string name="verse_party_offline_member">오프라인</string>
+    <string name="verse_party_online_member">온라인</string>
+    <string name="verse_party_own_source_note">각자 자신의 소스에서 작품을 엽니다. Verse는 회차나 에피소드를 공유하지 않습니다.</string>
+    <string name="verse_party_position_anime">에피소드 %1$s · %2$s</string>
+    <string name="verse_party_position_manga">회차 %1$s · 페이지 %2$d</string>
+    <string name="verse_party_preview_host">호스트: %1$s · 멤버 %2$d/%3$d명</string>
+    <string name="verse_party_reconnecting">다시 연결 중…</string>
+    <string name="verse_party_sign_in_required">파티를 만들거나 참여하려면 로그인하세요.</string>
+    <string name="verse_party_spoiler_body">호스트는 이미 회차/에피소드 %1$s에 있습니다. 참여하면 앞부분이 스포일러될 수 있습니다.</string>
+    <string name="verse_party_spoiler_join_anyway">그래도 참여</string>
+    <string name="verse_party_spoiler_title">스포일러 주의</string>
+    <string name="verse_party_sync_toggle">호스트 동기화</string>
+    <string name="verse_party_sync_toggle_body">켜면 나를 따라오는 멤버가 내 회차, 페이지 또는 에피소드로 이동합니다.</string>
+    <string name="verse_party_title">파티</string>
+    <string name="verse_party_kicked_blocked">You were removed from this party and cannot rejoin it.</string>
+    <string name="verse_party_chat_banned">You are temporarily banned from commenting.</string>
+    <string name="verse_party_chat_duplicate">That message was already sent.</string>
+    <string name="verse_party_chat_daily_limit">Daily party chat limit reached. Try again tomorrow.</string>
+    <string name="verse_party_preview_chapter">Host is at chapter/episode %1$s</string>
+    <string name="verse_party_chapter_changed">Host moved to chapter/episode %1$s</string>
+    <string name="verse_party_load_host_chapter">Load it</string>
+    <string name="verse_party_leave_confirm">Leave this party?</string>
+    <string name="verse_party_host_leave_confirm">You are the host. Leaving ends the party for everyone.</string>
+    <string name="verse_party_switch_confirm">Leave your current party and join %1$s?</string>
+    <string name="verse_party_resume">Resume party %1$s</string>
+    <string name="verse_party_sync_failed">Party sync is failing. Guests may not see your position.</string>
+    <string name="verse_party_leave_failed">Could not leave the party. Check your connection and try again.</string>
 </resources>
