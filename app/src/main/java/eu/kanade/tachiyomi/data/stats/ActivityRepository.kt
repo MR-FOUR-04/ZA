@@ -4,9 +4,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import tachiyomi.data.Verse_activity_days
-import tachiyomi.data.Verse_activity_sessions
-import tachiyomi.data.Verse_weekly_reports
 import tachiyomi.data.handlers.anime.AnimeDatabaseHandler
 import tachiyomi.data.handlers.manga.MangaDatabaseHandler
 import tachiyomi.domain.stats.VerseActivityDay
@@ -158,8 +155,9 @@ class ActivityRepository(
         // earn it. The awarded XP persists on the row so heartbeat
         // recomputes keep it exactly once.
         val existingRow = if (effective.id != 0L) {
-            mangaHandler.awaitOneOrNull { activityQueries.getSessionById(effective.id) }
-                ?.toDomain()
+            mangaHandler.awaitOneOrNull {
+                activityQueries.getSessionById(effective.id, ::sessionRowToDomain)
+            }
         } else {
             null
         }
@@ -298,18 +296,22 @@ class ActivityRepository(
 
     suspend fun sessionsInRange(start: LocalDate, end: LocalDate): List<VerseActivitySession> =
         mangaHandler.awaitList {
-            activityQueries.getSessionsInRange(start.toString(), end.toString())
-        }.map { it.toDomain() }
+            activityQueries.getSessionsInRange(
+                start.toString(),
+                end.toString(),
+                ::sessionRowToDomain,
+            )
+        }
 
     suspend fun allSessions(): List<VerseActivitySession> =
-        mangaHandler.awaitList { activityQueries.getAllSessions() }.map { it.toDomain() }
+        mangaHandler.awaitList { activityQueries.getAllSessions(::sessionRowToDomain) }
 
     private suspend fun sessionsForItem(
         kind: VerseActivityKind,
         itemId: Long,
     ): List<VerseActivitySession> = mangaHandler.awaitList {
-        activityQueries.getSessionsForItem(kind.storageValue, itemId)
-    }.map { it.toDomain() }
+        activityQueries.getSessionsForItem(kind.storageValue, itemId, ::sessionRowToDomain)
+    }
 
     suspend fun totalXp(): Int =
         mangaHandler.await { activityQueries.getTotalXp().executeAsOne().toInt() }
@@ -331,8 +333,12 @@ class ActivityRepository(
         val live = sessions.filter { it.origin == VerseSessionOrigin.LIVE }
         val backfill = sessions.filter { it.origin == VerseSessionOrigin.BACKFILL }
         val existingFreeze = mangaHandler.awaitList {
-            activityQueries.getDaysInRange(date.toString(), date.toString())
-        }.firstOrNull()?.freeze_used == 1L
+            activityQueries.getDaysInRange(
+                date.toString(),
+                date.toString(),
+                ::dayRowToDomain,
+            )
+        }.firstOrNull()?.freezeUsed == true
         // Clock-guarded sessions display in totals but can never qualify
         // the day; a day that live-qualifies clears any freeze label.
         val qualifyingLive = live.filter { !it.clockGuarded }
@@ -372,11 +378,11 @@ class ActivityRepository(
 
     suspend fun daysInRange(start: LocalDate, end: LocalDate): List<VerseActivityDay> =
         mangaHandler.awaitList {
-            activityQueries.getDaysInRange(start.toString(), end.toString())
-        }.map { it.toDomain() }
+            activityQueries.getDaysInRange(start.toString(), end.toString(), ::dayRowToDomain)
+        }
 
     suspend fun allDays(): List<VerseActivityDay> =
-        mangaHandler.awaitList { activityQueries.getAllDays() }.map { it.toDomain() }
+        mangaHandler.awaitList { activityQueries.getAllDays(::dayRowToDomain) }
 
     /**
      * Recomputes the streak deterministically from day rollups and persists
@@ -741,7 +747,9 @@ class ActivityRepository(
         return runCatching { json.decodeFromString<WeeklyReportPayload>(row.payload) }.getOrNull()
     }
 
-    suspend fun weeklyReportRows(limit: Long = 104): List<Verse_weekly_reports> =
+    // Return type inferred: generated row class lives in a SQLDelight
+    // subpackage; callers only read week_key/seen_at/notified_at/payload.
+    suspend fun weeklyReportRows(limit: Long = 104) =
         mangaHandler.awaitList { activityQueries.getWeeklyReports(limit) }
 
     suspend fun weeklyReports(limit: Long = 104): List<WeeklyReportPayload> =
@@ -1215,7 +1223,39 @@ class ActivityRepository(
     }
 }
 
-private fun Verse_activity_sessions.toDomain(): VerseActivitySession = VerseActivitySession(
+// SQLDelight mapper lambdas (column order = activity.sq table order).
+// Explicit generated row types are avoided: they live in a SQLDelight
+// subpackage derived from the .sq folder, not tachiyomi.data.
+private fun sessionRowToDomain(
+    _id: Long,
+    kind: String,
+    entry_id: Long,
+    item_id: Long,
+    work_key: String,
+    title: String,
+    genres: String,
+    is_adult: Long,
+    started_at: Long,
+    ended_at: Long,
+    local_date: String,
+    tz_id: String,
+    active_seconds: Long,
+    pages_viewed: Long,
+    pages_total: Long,
+    viewed_pages: String,
+    clock_guarded: Long,
+    progress_from: Double,
+    progress_to: Double,
+    completed: Long,
+    qualified_completion: Long,
+    first_completion: Long,
+    work_completed: Long,
+    watched_seconds: Long,
+    duration_seconds: Long,
+    milestone_xp: Long,
+    xp_awarded: Long,
+    origin: String,
+): VerseActivitySession = VerseActivitySession(
     id = _id,
     kind = VerseActivityKind.fromStorage(kind),
     entryId = entry_id,
@@ -1250,7 +1290,17 @@ private fun Verse_activity_sessions.toDomain(): VerseActivitySession = VerseActi
     origin = VerseSessionOrigin.fromStorage(origin),
 )
 
-private fun Verse_activity_days.toDomain(): VerseActivityDay = VerseActivityDay(
+private fun dayRowToDomain(
+    local_date: String,
+    chapters: Long,
+    episodes: Long,
+    pages: Long,
+    active_seconds: Long,
+    xp: Long,
+    qualified: Long,
+    freeze_used: Long,
+    estimated: Long,
+): VerseActivityDay = VerseActivityDay(
     date = LocalDate.parse(local_date),
     chapters = chapters.toInt(),
     episodes = episodes.toInt(),
