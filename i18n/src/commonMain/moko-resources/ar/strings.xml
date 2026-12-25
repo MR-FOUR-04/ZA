@@ -1674,4 +1674,5 @@
     <string name="verse_local_imported">أُضيف إلى مكتبتك المحلية</string>
     <string name="verse_local_import_failed">تعذّر استيراد هذا الملف. تحقق من إذن التخزين وحاول مرة أخرى.</string>
     <string name="verse_sources_language_tip">نصيحة: ثبّت كل المصادر بلغتك لتحصل على نتائج أغنى وبيانات أفضل.</string>
+    <string name="verse_home_for_you">لأجلك</string>
 </resources>

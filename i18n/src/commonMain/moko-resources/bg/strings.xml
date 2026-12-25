@@ -1501,4 +1501,5 @@
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Съвет: инсталирайте всички източници на вашия език за по-богати резултати и по-добри данни.</string>
+    <string name="verse_home_for_you">За теб</string>
 </resources>
