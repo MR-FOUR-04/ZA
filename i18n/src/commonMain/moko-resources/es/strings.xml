@@ -1706,4 +1706,14 @@
     <string name="verse_sources_language_tip">Consejo: instala todas las fuentes en tu idioma para obtener resultados más completos y mejores datos.</string>
     <string name="verse_home_for_you">Para ti</string>
     <string name="verse_playback_failed">No se pudo reproducir este episodio desde %1$s. Prueba otro servidor o fuente.</string>
+    <string name="verse_translate_action">Traducir</string>
+    <string name="verse_translate_title">Traducir capítulo</string>
+    <string name="verse_translate_translating">Traduciendo…</string>
+    <string name="verse_translate_enabled">Traducción activada</string>
+    <string name="verse_translate_disabled">Traducción desactivada</string>
+    <string name="verse_translate_sign_in">Inicia sesión para traducir capítulos</string>
+    <string name="verse_translate_daily_limit">Límite diario de traducción alcanzado. Se restablece a las %1$s.</string>
+    <string name="verse_translate_unavailable">La traducción no está disponible ahora. Inténtalo más tarde.</string>
+    <string name="verse_translate_style_formal">Árabe formal</string>
+    <string name="verse_translate_style_dialect">Dialecto (dariya)</string>
 </resources>

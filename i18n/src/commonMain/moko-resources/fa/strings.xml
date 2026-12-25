@@ -1526,4 +1526,14 @@
     <string name="verse_sources_language_tip">نکته: برای نتایج غنی‌تر و داده‌های بهتر، همه منابع به زبان خودتان را نصب کنید.</string>
     <string name="verse_home_for_you">برای شما</string>
     <string name="verse_playback_failed">این قسمت از %1$s پخش نشد. سرور یا منبع دیگری را امتحان کنید.</string>
+    <string name="verse_translate_action">ترجمه</string>
+    <string name="verse_translate_title">ترجمه فصل</string>
+    <string name="verse_translate_translating">در حال ترجمه…</string>
+    <string name="verse_translate_enabled">ترجمه روشن</string>
+    <string name="verse_translate_disabled">ترجمه خاموش</string>
+    <string name="verse_translate_sign_in">برای ترجمه فصل‌ها وارد شوید</string>
+    <string name="verse_translate_daily_limit">به سقف ترجمه روزانه رسیدید. ساعت %1$s بازنشانی می‌شود.</string>
+    <string name="verse_translate_unavailable">ترجمه فعلاً در دسترس نیست. بعداً دوباره تلاش کنید.</string>
+    <string name="verse_translate_style_formal">عربی رسمی</string>
+    <string name="verse_translate_style_dialect">گویش (داریجه)</string>
 </resources>

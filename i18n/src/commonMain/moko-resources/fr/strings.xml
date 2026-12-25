@@ -1695,4 +1695,14 @@
     <string name="verse_sources_language_tip">Astuce : installez toutes les sources dans votre langue pour des résultats plus riches et de meilleures données.</string>
     <string name="verse_home_for_you">Pour vous</string>
     <string name="verse_playback_failed">Impossible de lire cet épisode depuis %1$s. Essayez un autre serveur ou une autre source.</string>
+    <string name="verse_translate_action">Traduire</string>
+    <string name="verse_translate_title">Traduire le chapitre</string>
+    <string name="verse_translate_translating">Traduction…</string>
+    <string name="verse_translate_enabled">Traduction activée</string>
+    <string name="verse_translate_disabled">Traduction désactivée</string>
+    <string name="verse_translate_sign_in">Connectez-vous pour traduire les chapitres</string>
+    <string name="verse_translate_daily_limit">Limite quotidienne de traduction atteinte. Réinitialisation à %1$s.</string>
+    <string name="verse_translate_unavailable">La traduction est indisponible pour le moment. Réessayez plus tard.</string>
+    <string name="verse_translate_style_formal">Arabe formel</string>
+    <string name="verse_translate_style_dialect">Dialecte (darija)</string>
 </resources>

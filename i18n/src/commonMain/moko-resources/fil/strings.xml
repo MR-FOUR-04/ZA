@@ -1707,4 +1707,14 @@
     <string name="verse_sources_language_tip">Tip: i-install ang lahat ng source sa iyong wika para sa mas mayamang resulta at mas mahusay na data.</string>
     <string name="verse_home_for_you">Para sa iyo</string>
     <string name="verse_playback_failed">Hindi ma-play ang episode na ito mula sa %1$s. Subukan ang ibang server o source.</string>
+    <string name="verse_translate_action">Translate</string>
+    <string name="verse_translate_title">Translate chapter</string>
+    <string name="verse_translate_translating">Translating…</string>
+    <string name="verse_translate_enabled">Translation on</string>
+    <string name="verse_translate_disabled">Translation off</string>
+    <string name="verse_translate_sign_in">Sign in to translate chapters</string>
+    <string name="verse_translate_daily_limit">Daily translation limit reached. Resets at %1$s.</string>
+    <string name="verse_translate_unavailable">Translation is unavailable right now. Try again later.</string>
+    <string name="verse_translate_style_formal">Formal Arabic</string>
+    <string name="verse_translate_style_dialect">Dialect (Darija)</string>
 </resources>

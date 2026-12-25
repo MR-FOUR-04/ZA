@@ -1707,4 +1707,14 @@
     <string name="verse_sources_language_tip">Tips: pasang semua sumber dalam bahasa Anda untuk hasil yang lebih kaya dan data yang lebih baik.</string>
     <string name="verse_home_for_you">Untukmu</string>
     <string name="verse_playback_failed">Tidak dapat memutar episode ini dari %1$s. Coba server atau sumber lain.</string>
+    <string name="verse_translate_action">Terjemahkan</string>
+    <string name="verse_translate_title">Terjemahkan bab</string>
+    <string name="verse_translate_translating">Menerjemahkan…</string>
+    <string name="verse_translate_enabled">Terjemahan aktif</string>
+    <string name="verse_translate_disabled">Terjemahan nonaktif</string>
+    <string name="verse_translate_sign_in">Masuk untuk menerjemahkan bab</string>
+    <string name="verse_translate_daily_limit">Batas terjemahan harian tercapai. Direset pukul %1$s.</string>
+    <string name="verse_translate_unavailable">Terjemahan tidak tersedia saat ini. Coba lagi nanti.</string>
+    <string name="verse_translate_style_formal">Arab formal</string>
+    <string name="verse_translate_style_dialect">Dialek (Darija)</string>
 </resources>

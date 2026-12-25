@@ -1543,4 +1543,14 @@
     <string name="verse_sources_language_tip">सुझाव: बेहतर परिणामों और बेहतर डेटा के लिए अपनी भाषा के सभी स्रोत इंस्टॉल करें।</string>
     <string name="verse_home_for_you">आपके लिए</string>
     <string name="verse_playback_failed">%1$s से यह एपिसोड नहीं चल सका। कोई दूसरा सर्वर या स्रोत आज़माएँ।</string>
+    <string name="verse_translate_action">अनुवाद</string>
+    <string name="verse_translate_title">अध्याय का अनुवाद करें</string>
+    <string name="verse_translate_translating">अनुवाद हो रहा है…</string>
+    <string name="verse_translate_enabled">अनुवाद चालू</string>
+    <string name="verse_translate_disabled">अनुवाद बंद</string>
+    <string name="verse_translate_sign_in">अध्यायों का अनुवाद करने के लिए साइन इन करें</string>
+    <string name="verse_translate_daily_limit">दैनिक अनुवाद सीमा पूरी हो गई। %1$s पर रीसेट होगा।</string>
+    <string name="verse_translate_unavailable">अनुवाद अभी उपलब्ध नहीं है। बाद में प्रयास करें।</string>
+    <string name="verse_translate_style_formal">औपचारिक अरबी</string>
+    <string name="verse_translate_style_dialect">बोली (दरिजा)</string>
 </resources>
