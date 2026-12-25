@@ -69,7 +69,7 @@ fun PartyPlayerOverlay(
     val matchesWork = room != null &&
         room.kind == PartyLogic.KIND_ANIME &&
         room.workKey == workKey
-    val episodeNumber = episode?.episodeNumber
+    val episodeNumber = episode?.episode_number?.toDouble()
 
     // Party adult verdict, owner policy via AdultPolicy:
     // only literal hentai/pornographic works are adult
@@ -212,7 +212,7 @@ fun PartyPlayerOverlay(
             val currentRoom = currentState.room
                 ?.takeIf { !it.isAdult || manager.adultAllowed }
             val currentEpisode = viewModel.currentEpisode.value
-                ?.episodeNumber
+                ?.episode_number?.toDouble()
             if (currentRoom != null && currentState.followHost &&
                 currentRoom.syncEnabled &&
                 !manager.isHost(currentRoom) &&

@@ -151,7 +151,7 @@ import uy.kohesive.injekt.api.get
  */
 class PartyScreen(
     private val joinCode: String? = null,
-) : Screen() {
+) : Screen {
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable

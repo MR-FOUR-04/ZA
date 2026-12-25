@@ -458,6 +458,30 @@ class UnifiedSearchScreenModel(
     }
 
     /**
+     * An extension source is installed and switched on, but its
+     * language alone keeps it out of search: English, Arabic and
+     * multi-language sources always participate, so only a
+     * readable other language the user has not enabled counts.
+     * An unreadable or blank language blames nothing.
+     */
+    private fun hasLanguageHiddenExtensionSource(snapshot: CatalogueSnapshot): Boolean {
+        val enabledLanguages = enabledLanguageKeys()
+        val disabledManga = sourcePreferences.disabledMangaSources().get()
+        val disabledAnime = sourcePreferences.disabledAnimeSources().get()
+        fun languageHidden(lang: String?): Boolean {
+            return !lang.isNullOrBlank() && !isLanguageEnabled(lang, enabledLanguages)
+        }
+        return snapshot.installedMangaSources.any { source ->
+            languageHidden(safeValue { source.lang }) &&
+                safeValue { source.id }?.let { "$it" !in disabledManga } == true
+        } ||
+            snapshot.installedAnimeSources.any { source ->
+                languageHidden(safeValue { source.lang }) &&
+                    safeValue { source.id }?.let { "$it" !in disabledAnime } == true
+            }
+    }
+
+    /**
      * Catalogue sources of the installed extensions, read from
      * the extension managers rather than the source-manager
      * catalogues: the catalogues rebuild a beat after each
