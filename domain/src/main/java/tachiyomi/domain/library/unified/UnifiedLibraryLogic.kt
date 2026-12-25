@@ -391,6 +391,10 @@ object UnifiedLibraryLogic {
 
                 char == 'ئ' -> builder.append('ي')
 
+                // Apostrophes join instead of splitting: Reader's -> readers,
+                // so a query typed without the apostrophe still matches.
+                char == '\'' || char == '\u2019' || char == '`' -> Unit
+
                 char.isLetterOrDigit() -> builder.append(char)
 
                 else -> builder.append(' ')
