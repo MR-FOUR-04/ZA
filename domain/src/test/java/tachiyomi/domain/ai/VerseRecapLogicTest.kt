@@ -114,7 +114,7 @@ class VerseRecapLogicTest {
         )
         capped.map { it.chapter } shouldBe listOf(1.0, 2.0)
         capped.all { it.text.length <= 6_000 } shouldBe true
-        capped.sumOf { it.text.length } <= 7_000 shouldBe true
+        (capped.sumOf { it.text.length } <= 7_000) shouldBe true
         capped.none { it.text.contains("spoiler") } shouldBe true
     }
 
