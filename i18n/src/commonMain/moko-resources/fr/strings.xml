@@ -1693,4 +1693,5 @@
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Astuce : installez toutes les sources dans votre langue pour des résultats plus riches et de meilleures données.</string>
+    <string name="verse_home_for_you">Pour vous</string>
 </resources>

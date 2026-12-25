@@ -1697,4 +1697,5 @@
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Consiglio: installa tutte le fonti nella tua lingua per risultati più ricchi e dati migliori.</string>
+    <string name="verse_home_for_you">Per te</string>
 </resources>
