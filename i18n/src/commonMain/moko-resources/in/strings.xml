@@ -852,8 +852,8 @@
 
     
     <string name="pref_manga_content_tier">Tingkat konten</string>
-    <string name="pref_manga_content_tier_safe_only">Sembunyikan 18+</string>
-    <string name="pref_manga_content_tier_all">Semua, termasuk NSFW (18+)</string>
+    <string name="pref_manga_content_tier_safe_only">Sembunyikan hentai saja</string>
+    <string name="pref_manga_content_tier_all">Semua, termasuk hentai</string>
     <string name="unified_search_title">Pencarian terpadu</string>
     <string name="unified_search_hint">Cari di semua sumber Anda…</string>
     <string name="unified_search_tab_all">Semua</string>
@@ -1089,7 +1089,7 @@
     <string name="verse_profile_group_help">Bantuan dan tentang</string>
     <string name="verse_profile_advanced">Lanjutan</string>
     <string name="verse_profile_advanced_subtitle">Pembaca, pemutar, dan lainnya</string>
-    <string name="verse_profile_content_tier_message">Menyembunyikan 18+ menyembunyikan judul 18+ dan sumber dewasa. Sumber campuran tetap terlihat. Menampilkan semuanya meminta konfirmasi perangkat Anda.</string>
+    <string name="verse_profile_content_tier_message">Menyembunyikan hentai hanya menyembunyikan judul hentai eksplisit. Karya dewasa, ecchi, dan kekerasan 18+ tetap terlihat. Menampilkan semua meminta konfirmasi perangkat Anda.</string>
 
     
     <string name="verse_first_run_title">Pilih bahasa Anda</string>
@@ -1976,7 +1976,7 @@
     <string name="verse_onboard_welcome_title">Selamat datang di Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga, dan anime dalam satu perpustakaan. Baca dan tonton semuanya di satu tempat, dengan satu pencarian.</string>
     <string name="verse_onboard_sources_title">Tambahkan sumbermu</string>
-    <string name="verse_onboard_sources_body">Verse tidak punya katalog bawaan: kamu yang menambahkan sumber yang kamu suka. Bahasa Inggris dan Arab sudah siap secara default, dan pencarian mencampur semua sumbermu, tanpa tampilan yang berantakan.</string>
+    <string name="verse_onboard_sources_body">Verse tidak punya katalog bawaan: kamu yang menambahkan sumber yang kamu suka. Bahasa Inggris dan Arab sudah siap secara default, dan pencarian mencampur semua sumbermu, tanpa tampilan yang berantakan. Pengaturan konten hanya menyembunyikan hentai eksplisit; karya dewasa tetap terlihat.</string>
     <string name="verse_onboard_translate_title">Terjemahkan chapter apa pun</string>
     <string name="verse_onboard_translate_body">Baca chapter dalam bahasamu, dengan teks baru di dalam balon kata. Antrekan hingga 50 chapter dan pilih unduh untuk offline atau online saja. Batas: 50 chapter terjemahan per hari per perangkat, karena terjemahan AI memakai waktu server.</string>
     <string name="verse_onboard_import_title">Bawa perpustakaanmu</string>
@@ -2007,8 +2007,8 @@
     <string name="verse_onboard_wn2_body">Bagikan kartu panel, beri komentar di halaman dengan pelindung spoiler, dan dapatkan ringkasan aman spoiler saat kembali ke suatu karya.</string>
     <string name="verse_onboard_wn3_title">Kalender dan pewarnaan</string>
     <string name="verse_onboard_wn3_body">Kalender rilisan dengan notifikasi pintar, plus pewarnaan dan peningkatan kualitas di perangkat untuk halaman hitam-putih (unduhan opsional sekitar 70 MB).</string>
-    <string name="verse_onboard_wn4_title">Statistik, laporan mingguan</string>
-    <string name="verse_onboard_wn4_body">Statistik membaca dengan rentetan hari dan notifikasi laporan mingguan.</string>
+    <string name="verse_onboard_wn4_title">Statistik, laporan mingguan, party</string>
+    <string name="verse_onboard_wn4_body">Statistik membaca dengan rentetan hari, notifikasi laporan mingguan, dan party untuk membaca atau menonton bersama secara sinkron.</string>
     <string name="verse_calendar_airing_body">Episode %1$s tayang sekitar satu jam lagi, pukul %2$s</string>
     <string name="verse_calendar_airing_reminders">Pengingat tayang</string>
     <string name="verse_calendar_airing_reminders_body">Satu notifikasi sekitar satu jam sebelum episode baru tayang. Hanya untuk anime yang sudah Anda mulai.</string>
@@ -2029,8 +2029,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Karya di perpustakaan Anda</string>
-    <string name="verse_calendar_hide_adult_titles">Sembunyikan judul dewasa di notifikasi</string>
-    <string name="verse_calendar_hide_adult_titles_body">Karya dewasa ditampilkan dengan label umum, bukan judulnya.</string>
+    <string name="verse_calendar_hide_adult_titles">Sembunyikan judul hentai di notifikasi</string>
+    <string name="verse_calendar_hide_adult_titles_body">Karya hentai eksplisit ditampilkan dengan label umum, bukan judulnya. Karya dewasa tetap memakai judulnya.</string>
     <string name="verse_calendar_insufficient_hint">Riwayat bab belum cukup untuk memperkirakan tanggal. Manga di perpustakaan tanpa perkiraan: %1$d</string>
     <string name="verse_calendar_irregular">jadwal tidak teratur</string>
     <string name="verse_calendar_load_failed">Tidak dapat memuat kalender. Periksa koneksi Anda dan coba lagi.</string>
@@ -2137,7 +2137,7 @@
     <string name="verse_stats_active_days">Hari aktif</string>
     <string name="verse_stats_active_time">Waktu aktif</string>
     <string name="verse_stats_activity_heatmap">Aktivitas</string>
-    <string name="verse_stats_adult_work_hidden">Karya dewasa disembunyikan</string>
+    <string name="verse_stats_adult_work_hidden">Karya hentai disembunyikan</string>
     <string name="verse_stats_avg_session">Rata-rata sesi</string>
     <string name="verse_stats_best_day">Hari terbaik</string>
     <string name="verse_stats_chapters_read">Bab yang dibaca</string>
@@ -2155,7 +2155,7 @@
     <string name="verse_stats_hide_genres">Sembunyikan genre</string>
     <string name="verse_stats_hide_time">Sembunyikan waktu</string>
     <string name="verse_stats_hide_titles">Sembunyikan judul</string>
-    <string name="verse_stats_include_adult_titles">Sertakan judul dewasa</string>
+    <string name="verse_stats_include_adult_titles">Sertakan judul hentai</string>
     <string name="verse_stats_level">Level %1$d</string>
     <string name="verse_stats_level_label">Level</string>
     <string name="verse_stats_level_title_1">Pembaca Baru</string>
@@ -2222,4 +2222,67 @@
     <string name="verse_wrapped_persona_verse_reader">Pembaca Verse</string>
     <string name="verse_wrapped_warming_up">Wrapped Anda sedang disiapkan. Baca sedikit lagi dan akan terbuka.</string>
     <string name="verse_wrapped_year">Tahun</string>
+    <string name="verse_party_adult_blocked">Sesi ini untuk karya hentai eksplisit dan disembunyikan oleh pengaturan konten Anda. Karya dewasa tidak diblokir.</string>
+    <string name="verse_party_bar_create">Mulai party</string>
+    <string name="verse_party_bar_host_syncing">Kamu menjadi host dan menyinkronkan</string>
+    <string name="verse_party_bar_members">%1$d online dari %2$d</string>
+    <string name="verse_party_bar_search_title">Temukan karya ini</string>
+    <string name="verse_party_bar_wrong_work">Party sedang di %1$s</string>
+    <string name="verse_party_chat_hint">Kirim pesan ke party…</string>
+    <string name="verse_party_chat_title">Obrolan party</string>
+    <string name="verse_party_code_hint">mis. ABC234</string>
+    <string name="verse_party_code_label">Kode party</string>
+    <string name="verse_party_create">Buat party</string>
+    <string name="verse_party_create_body">Buka sebuah karya, bab, atau episode, lalu buat party dari sana. Teman dapat bergabung dengan kodemu.</string>
+    <string name="verse_party_create_from_work">Mulai party untuk %1$s. Teman dapat bergabung dengan kodemu dan mengikuti halaman atau episodem.</string>
+    <string name="verse_party_create_title">Buat party</string>
+    <string name="verse_party_end">Akhiri party</string>
+    <string name="verse_party_end_confirm">Akhiri party ini untuk semua orang?</string>
+    <string name="verse_party_entry_subtitle">Baca atau tonton bersama secara sinkron</string>
+    <string name="verse_party_error_generic">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="verse_party_follow_host">Ikuti host</string>
+    <string name="verse_party_follow_host_body">Otomatis berpindah ke bab, halaman, atau episode host.</string>
+    <string name="verse_party_full">Party ini sudah penuh.</string>
+    <string name="verse_party_held_message">Pesan ditahan untuk ditinjau.</string>
+    <string name="verse_party_host_badge">Host</string>
+    <string name="verse_party_invalid_code">Kode itu tidak valid. Periksa lalu coba lagi.</string>
+    <string name="verse_party_invite_share_text">Gabung ke party Verse saya untuk %1$s. Kode: %2$s\n%3$s</string>
+    <string name="verse_party_join">Gabung</string>
+    <string name="verse_party_join_title">Gabung ke party</string>
+    <string name="verse_party_kick">Keluarkan</string>
+    <string name="verse_party_kick_confirm">Keluarkan %1$s dari party ini?</string>
+    <string name="verse_party_leave">Tinggalkan party</string>
+    <string name="verse_party_members_count">Anggota · %1$d online dari %2$d</string>
+    <string name="verse_party_not_found">Tidak ada party dengan kode itu. Party mungkin sudah berakhir.</string>
+    <string name="verse_party_notice_ended">Host mengakhiri party.</string>
+    <string name="verse_party_notice_expired">Party telah kedaluwarsa.</string>
+    <string name="verse_party_notice_host_left">Host pergi. Party telah berakhir.</string>
+    <string name="verse_party_notice_kicked">Kamu dikeluarkan dari party.</string>
+    <string name="verse_party_offline_member">Offline</string>
+    <string name="verse_party_online_member">Online</string>
+    <string name="verse_party_own_source_note">Setiap orang membuka karya dari sumbernya sendiri. Verse tidak membagikan bab atau episode.</string>
+    <string name="verse_party_position_anime">Episode %1$s · %2$s</string>
+    <string name="verse_party_position_manga">Bab %1$s · Halaman %2$d</string>
+    <string name="verse_party_preview_host">Host: %1$s · %2$d/%3$d anggota</string>
+    <string name="verse_party_reconnecting">Menghubungkan ulang…</string>
+    <string name="verse_party_sign_in_required">Masuk untuk membuat atau bergabung ke party.</string>
+    <string name="verse_party_spoiler_body">Host sudah berada di bab/episode %1$s. Bergabung dapat membocorkan bagian sebelumnya.</string>
+    <string name="verse_party_spoiler_join_anyway">Tetap gabung</string>
+    <string name="verse_party_spoiler_title">Peringatan spoiler</string>
+    <string name="verse_party_sync_toggle">Sinkronisasi host</string>
+    <string name="verse_party_sync_toggle_body">Jika aktif, anggota yang mengikutimu akan berpindah ke bab, halaman, atau episodem.</string>
+    <string name="verse_party_title">Party</string>
+    <string name="verse_party_kicked_blocked">You were removed from this party and cannot rejoin it.</string>
+    <string name="verse_party_chat_banned">You are temporarily banned from commenting.</string>
+    <string name="verse_party_chat_duplicate">That message was already sent.</string>
+    <string name="verse_party_chat_daily_limit">Daily party chat limit reached. Try again tomorrow.</string>
+    <string name="verse_party_preview_chapter">Host is at chapter/episode %1$s</string>
+    <string name="verse_party_chapter_changed">Host moved to chapter/episode %1$s</string>
+    <string name="verse_party_load_host_chapter">Load it</string>
+    <string name="verse_party_leave_confirm">Leave this party?</string>
+    <string name="verse_party_host_leave_confirm">You are the host. Leaving ends the party for everyone.</string>
+    <string name="verse_party_switch_confirm">Leave your current party and join %1$s?</string>
+    <string name="verse_party_resume">Resume party %1$s</string>
+    <string name="verse_party_sync_failed">Party sync is failing. Guests may not see your position.</string>
+    <string name="verse_party_leave_failed">Could not leave the party. Check your connection and try again.</string>
 </resources>

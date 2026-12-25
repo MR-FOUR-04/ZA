@@ -686,8 +686,8 @@
 
     
     <string name="pref_manga_content_tier">सामग्री स्तर</string>
-    <string name="pref_manga_content_tier_safe_only">18+ छिपाएँ</string>
-    <string name="pref_manga_content_tier_all">सभी, NSFW (18+) सहित</string>
+    <string name="pref_manga_content_tier_safe_only">केवल हेंटाई छिपाएँ</string>
+    <string name="pref_manga_content_tier_all">सब कुछ, हेंटाई सहित</string>
     <string name="unified_search_title">एकीकृत खोज</string>
     <string name="unified_search_hint">अपने सभी स्रोतों में खोजें…</string>
     <string name="unified_search_tab_all">सभी</string>
@@ -923,7 +923,7 @@
     <string name="verse_profile_group_help">सहायता और जानकारी</string>
     <string name="verse_profile_advanced">उन्नत</string>
     <string name="verse_profile_advanced_subtitle">रीडर, प्लेयर और अधिक</string>
-    <string name="verse_profile_content_tier_message">18+ छिपाना 18+ शीर्षकों और वयस्क स्रोतों को छिपाता है। मिश्रित स्रोत दिखाई देते रहते हैं। सब कुछ दिखाने के लिए आपके डिवाइस की पुष्टि चाहिए।</string>
+    <string name="verse_profile_content_tier_message">हेंटाई छिपाने से केवल स्पष्ट हेंटाई शीर्षक छिपते हैं। परिपक्व, एचि और हिंसक 18+ कृतियाँ दिखती रहती हैं। सब दिखाने के लिए डिवाइस की पुष्टि चाहिए।</string>
 
     
     <string name="verse_first_run_title">अपनी भाषा चुनें</string>
@@ -1812,7 +1812,7 @@
     <string name="verse_onboard_welcome_title">Verse में आपका स्वागत है</string>
     <string name="verse_onboard_welcome_body">मैनह्वा, मंगा और एनीमे एक ही लाइब्रेरी में। एक ही खोज से सब कुछ एक जगह पढ़ें और देखें।</string>
     <string name="verse_onboard_sources_title">अपने सोर्स जोड़ें</string>
-    <string name="verse_onboard_sources_body">Verse में कोई बना-बनाया कैटलॉग नहीं है: आप अपनी पसंद के सोर्स जोड़ते हैं। अंग्रेज़ी और अरबी डिफ़ॉल्ट रूप से तैयार हैं, और खोज आपके सभी सोर्स को एक साथ मिला देती है, बिना किसी अव्यवस्था के।</string>
+    <string name="verse_onboard_sources_body">Verse में कोई बना-बनाया कैटलॉग नहीं है: आप अपनी पसंद के सोर्स जोड़ते हैं। अंग्रेज़ी और अरबी डिफ़ॉल्ट रूप से तैयार हैं, और खोज आपके सभी सोर्स को एक साथ मिला देती है, बिना किसी अव्यवस्था के। सामग्री सेटिंग केवल स्पष्ट हेंटाई छिपाती है; परिपक्व कृतियाँ दिखती रहती हैं।</string>
     <string name="verse_onboard_translate_title">किसी भी चैप्टर का अनुवाद करें</string>
     <string name="verse_onboard_translate_body">चैप्टर अपनी भाषा में पढ़ें, बबल के अंदर नए टेक्स्ट के साथ। 50 चैप्टर तक कतार में लगाएँ और ऑफ़लाइन डाउनलोड या केवल ऑनलाइन चुनें। सीमा: प्रति डिवाइस रोज़ 50 अनुवादित चैप्टर, क्योंकि AI अनुवाद में सर्वर का समय लगता है।</string>
     <string name="verse_onboard_import_title">अपनी लाइब्रेरी लाएँ</string>
@@ -1843,8 +1843,8 @@
     <string name="verse_onboard_wn2_body">पैनल कार्ड शेयर करें, स्पॉइलर सुरक्षा के साथ पेजों पर कमेंट करें, और किसी रचना पर वापस आने पर स्पॉइलर-मुक्त सार पाएँ।</string>
     <string name="verse_onboard_wn3_title">कैलेंडर और रंगीन करना</string>
     <string name="verse_onboard_wn3_body">स्मार्ट नोटिफिकेशन वाला रिलीज़ कैलेंडर, साथ में ब्लैक-एंड-व्हाइट पेजों के लिए डिवाइस पर ही रंगीन करना और बेहतर बनाना (लगभग 70 MB का वैकल्पिक डाउनलोड)।</string>
-    <string name="verse_onboard_wn4_title">आँकड़े, साप्ताहिक रिपोर्ट</string>
-    <string name="verse_onboard_wn4_body">स्ट्रीक वाले पढ़ने के आँकड़े और साप्ताहिक रिपोर्ट नोटिफिकेशन।</string>
+    <string name="verse_onboard_wn4_title">आँकड़े, साप्ताहिक रिपोर्ट, पार्टी</string>
+    <string name="verse_onboard_wn4_body">स्ट्रीक के साथ पढ़ने के आँकड़े, साप्ताहिक रिपोर्ट की सूचना, और सिंक करके साथ पढ़ने या देखने के लिए पार्टियाँ।</string>
     <string name="verse_calendar_airing_body">एपिसोड %1$s लगभग एक घंटे में, %2$s पर प्रसारित होगा</string>
     <string name="verse_calendar_airing_reminders">प्रसारण रिमाइंडर</string>
     <string name="verse_calendar_airing_reminders_body">नए एपिसोड के प्रसारण से लगभग एक घंटे पहले एक सूचना। केवल शुरू किए गए anime के लिए।</string>
@@ -1865,8 +1865,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">लाइब्रेरी की एक रचना</string>
-    <string name="verse_calendar_hide_adult_titles">सूचनाओं में वयस्क शीर्षक छिपाएँ</string>
-    <string name="verse_calendar_hide_adult_titles_body">वयस्क रचनाएँ शीर्षक की जगह सामान्य लेबल के साथ दिखाई जाती हैं।</string>
+    <string name="verse_calendar_hide_adult_titles">सूचनाओं में हेंटाई शीर्षक छिपाएँ</string>
+    <string name="verse_calendar_hide_adult_titles_body">स्पष्ट हेंटाई कृतियाँ शीर्षक के बजाय सामान्य लेबल से दिखती हैं। परिपक्व कृतियों का शीर्षक बना रहता है।</string>
     <string name="verse_calendar_insufficient_hint">लाइब्रेरी के %1$d manga के लिए तिथियों का अनुमान लगाने हेतु अभी पर्याप्त अध्याय इतिहास नहीं है।</string>
     <string name="verse_calendar_irregular">अनियमित कार्यक्रम</string>
     <string name="verse_calendar_load_failed">कैलेंडर लोड नहीं हो सका। कनेक्शन जाँचकर फिर प्रयास करें।</string>
@@ -1973,7 +1973,7 @@
     <string name="verse_stats_active_days">सक्रिय दिन</string>
     <string name="verse_stats_active_time">सक्रिय समय</string>
     <string name="verse_stats_activity_heatmap">गतिविधि</string>
-    <string name="verse_stats_adult_work_hidden">वयस्क रचना छिपी है</string>
+    <string name="verse_stats_adult_work_hidden">हेंटाई कृति छिपी है</string>
     <string name="verse_stats_avg_session">औसत सत्र</string>
     <string name="verse_stats_best_day">सर्वश्रेष्ठ दिन</string>
     <string name="verse_stats_chapters_read">पढ़े गए अध्याय</string>
@@ -1991,7 +1991,7 @@
     <string name="verse_stats_hide_genres">शैलियाँ छिपाएँ</string>
     <string name="verse_stats_hide_time">समय छिपाएँ</string>
     <string name="verse_stats_hide_titles">शीर्षक छिपाएँ</string>
-    <string name="verse_stats_include_adult_titles">वयस्क शीर्षक शामिल करें</string>
+    <string name="verse_stats_include_adult_titles">हेंटाई शीर्षक शामिल करें</string>
     <string name="verse_stats_level">स्तर %1$d</string>
     <string name="verse_stats_level_label">स्तर</string>
     <string name="verse_stats_level_title_1">नया पाठक</string>
@@ -2058,4 +2058,67 @@
     <string name="verse_wrapped_persona_verse_reader">Verse पाठक</string>
     <string name="verse_wrapped_warming_up">Wrapped तैयार हो रहा है। थोड़ा और पढ़ें और यह खुल जाएगा।</string>
     <string name="verse_wrapped_year">वर्ष</string>
+    <string name="verse_party_adult_blocked">यह पार्टी स्पष्ट हेंटाई कृति के लिए है और आपकी सामग्री सेटिंग से छिपी है। परिपक्व कृतियाँ अवरुद्ध नहीं हैं।</string>
+    <string name="verse_party_bar_create">पार्टी शुरू करें</string>
+    <string name="verse_party_bar_host_syncing">आप होस्ट हैं और सिंक कर रहे हैं</string>
+    <string name="verse_party_bar_members">ऑनलाइन %1$d/%2$d</string>
+    <string name="verse_party_bar_search_title">यह कृति खोजें</string>
+    <string name="verse_party_bar_wrong_work">पार्टी %1$s पर है</string>
+    <string name="verse_party_chat_hint">पार्टी को संदेश भेजें…</string>
+    <string name="verse_party_chat_title">पार्टी चैट</string>
+    <string name="verse_party_code_hint">जैसे ABC234</string>
+    <string name="verse_party_code_label">पार्टी कोड</string>
+    <string name="verse_party_create">पार्टी बनाएं</string>
+    <string name="verse_party_create_body">कोई कृति, अध्याय या एपिसोड खोलें, फिर वहीं से पार्टी बनाएं। दोस्त आपके कोड से जुड़ सकते हैं।</string>
+    <string name="verse_party_create_from_work">%1$s के लिए पार्टी शुरू करें। दोस्त आपके कोड से जुड़कर आपके पेज या एपिसोड को फ़ॉलो कर सकते हैं।</string>
+    <string name="verse_party_create_title">पार्टी बनाएं</string>
+    <string name="verse_party_end">पार्टी समाप्त करें</string>
+    <string name="verse_party_end_confirm">सभी के लिए यह पार्टी समाप्त करें?</string>
+    <string name="verse_party_entry_subtitle">सिंक करके साथ पढ़ें या देखें</string>
+    <string name="verse_party_error_generic">कुछ गलत हो गया। कृपया फिर कोशिश करें।</string>
+    <string name="verse_party_follow_host">होस्ट को फ़ॉलो करें</string>
+    <string name="verse_party_follow_host_body">होस्ट के अध्याय, पेज या एपिसोड पर अपने आप जाएं।</string>
+    <string name="verse_party_full">यह पार्टी भर चुकी है।</string>
+    <string name="verse_party_held_message">संदेश समीक्षा के लिए रोका गया है।</string>
+    <string name="verse_party_host_badge">होस्ट</string>
+    <string name="verse_party_invalid_code">वह कोड मान्य नहीं है। जांचकर फिर कोशिश करें।</string>
+    <string name="verse_party_invite_share_text">%1$s के लिए मेरी Verse पार्टी में जुड़ें। कोड: %2$s\n%3$s</string>
+    <string name="verse_party_join">जुड़ें</string>
+    <string name="verse_party_join_title">पार्टी में जुड़ें</string>
+    <string name="verse_party_kick">हटाएं</string>
+    <string name="verse_party_kick_confirm">%1$s को इस पार्टी से हटाएं?</string>
+    <string name="verse_party_leave">पार्टी छोड़ें</string>
+    <string name="verse_party_members_count">सदस्य · ऑनलाइन %1$d/%2$d</string>
+    <string name="verse_party_not_found">उस कोड से कोई पार्टी नहीं मिली। वह समाप्त हो चुकी हो सकती है।</string>
+    <string name="verse_party_notice_ended">होस्ट ने पार्टी समाप्त कर दी।</string>
+    <string name="verse_party_notice_expired">पार्टी की अवधि समाप्त हो गई।</string>
+    <string name="verse_party_notice_host_left">होस्ट ने पार्टी छोड़ दी। पार्टी समाप्त हो गई।</string>
+    <string name="verse_party_notice_kicked">आपको पार्टी से हटा दिया गया।</string>
+    <string name="verse_party_offline_member">ऑफ़लाइन</string>
+    <string name="verse_party_online_member">ऑनलाइन</string>
+    <string name="verse_party_own_source_note">हर व्यक्ति कृति अपने स्रोतों से खोलता है। Verse अध्याय या एपिसोड साझा नहीं करता।</string>
+    <string name="verse_party_position_anime">एपिसोड %1$s · %2$s</string>
+    <string name="verse_party_position_manga">अध्याय %1$s · पृष्ठ %2$d</string>
+    <string name="verse_party_preview_host">होस्ट: %1$s · %2$d/%3$d सदस्य</string>
+    <string name="verse_party_reconnecting">फिर से कनेक्ट हो रहा है…</string>
+    <string name="verse_party_sign_in_required">पार्टी बनाने या उसमें जुड़ने के लिए साइन इन करें।</string>
+    <string name="verse_party_spoiler_body">होस्ट पहले से अध्याय/एपिसोड %1$s पर है। जुड़ने से पहले के हिस्सों का स्पॉइलर मिल सकता है।</string>
+    <string name="verse_party_spoiler_join_anyway">फिर भी जुड़ें</string>
+    <string name="verse_party_spoiler_title">स्पॉइलर चेतावनी</string>
+    <string name="verse_party_sync_toggle">होस्ट सिंक</string>
+    <string name="verse_party_sync_toggle_body">चालू होने पर, आपको फ़ॉलो करने वाले सदस्य आपके अध्याय, पेज या एपिसोड पर चले जाएंगे।</string>
+    <string name="verse_party_title">पार्टी</string>
+    <string name="verse_party_kicked_blocked">You were removed from this party and cannot rejoin it.</string>
+    <string name="verse_party_chat_banned">You are temporarily banned from commenting.</string>
+    <string name="verse_party_chat_duplicate">That message was already sent.</string>
+    <string name="verse_party_chat_daily_limit">Daily party chat limit reached. Try again tomorrow.</string>
+    <string name="verse_party_preview_chapter">Host is at chapter/episode %1$s</string>
+    <string name="verse_party_chapter_changed">Host moved to chapter/episode %1$s</string>
+    <string name="verse_party_load_host_chapter">Load it</string>
+    <string name="verse_party_leave_confirm">Leave this party?</string>
+    <string name="verse_party_host_leave_confirm">You are the host. Leaving ends the party for everyone.</string>
+    <string name="verse_party_switch_confirm">Leave your current party and join %1$s?</string>
+    <string name="verse_party_resume">Resume party %1$s</string>
+    <string name="verse_party_sync_failed">Party sync is failing. Guests may not see your position.</string>
+    <string name="verse_party_leave_failed">Could not leave the party. Check your connection and try again.</string>
 </resources>
