@@ -235,6 +235,30 @@
             android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|uiMode|fontScale|locale|density|layoutDirection"
             android:exported="false"
             android:theme="@style/Theme.Tachiyomi" />
+        <!-- Public panel-card links: https://asgardverse.com/w/<slug>?ch=&p=
+             Opens unified search for the work title, auto-opening a
+             single exact match. No source data is ever in the link. -->
+        <activity
+            android:name=".ui.reader.panel.VerseWorkLinkActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="asgardverse.com"
+                    android:pathPattern="/w/.*"
+                    android:scheme="https" />
+                <data
+                    android:host="www.asgardverse.com"
+                    android:pathPattern="/w/.*"
+                    android:scheme="https" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".ui.player.PlayerActivity"
             android:autoRemoveFromRecents="true"

@@ -10,8 +10,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +34,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_settings
 import tachiyomi.i18n.pref_crop_borders
 import tachiyomi.i18n.rotation_type
+import tachiyomi.i18n.verse_panel_comments
 import tachiyomi.i18n.verse_translate_action
 import tachiyomi.i18n.viewer
 import tachiyomi.presentation.core.i18n.stringResource
@@ -49,6 +53,8 @@ fun BottomReaderBar(
     onClickTranslate: () -> Unit,
     onLongClickTranslate: () -> Unit,
     onClickSettings: () -> Unit,
+    commentsCount: Int? = null,
+    onClickComments: () -> Unit = {},
 ) {
     Row(
         modifier = Modifier
@@ -108,6 +114,36 @@ fun BottomReaderBar(
                 } else {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 },
+            )
+        }
+
+        // Panel comments for the current page; badge is the page
+        // comment count when the summary has loaded.
+        Column(
+            modifier = Modifier
+                .combinedClickable(
+                    role = Role.Button,
+                    onClick = onClickComments,
+                )
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            BadgedBox(
+                badge = {
+                    if (commentsCount != null && commentsCount > 0) {
+                        Badge { Text(commentsCount.toString()) }
+                    }
+                },
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.ChatBubbleOutline,
+                    contentDescription = stringResource(MR.strings.verse_panel_comments),
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            Text(
+                text = stringResource(MR.strings.verse_panel_comments),
+                fontSize = 10.sp,
             )
         }
 

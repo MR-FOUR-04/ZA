@@ -127,6 +127,7 @@ import eu.kanade.tachiyomi.ui.browse.anime.extension.details.AnimeSourcePreferen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreenModel
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeSeasonItem
 import eu.kanade.tachiyomi.ui.entries.anime.EpisodeList
+import eu.kanade.tachiyomi.ui.recap.RecapEntryCard
 import kotlinx.coroutines.delay
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.items.episode.model.Episode
@@ -1394,6 +1395,17 @@ private fun AnimeScreenSmallImpl(
                         }
                     }
 
+                    item(
+                        key = "verse_recap_card",
+                        contentType = "verse_recap_card",
+                        span = { GridItemSpan(maxLineSpan) },
+                    ) {
+                        RecapEntryCard(
+                            state = state,
+                            modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                        )
+                    }
+
                     // Source relations and related stay below the
                     // episode belt; franchise sits above it and
                     // characters ride in the header under the story.
@@ -1739,6 +1751,7 @@ fun AnimeScreenLargeImpl(
                                     onSignInClick = onVerseSignInClick,
                                 )
                             }
+                            RecapEntryCard(state = state)
                             Spacer(modifier = Modifier.height(VerseSpacing.sectionGap))
                         }
                     },

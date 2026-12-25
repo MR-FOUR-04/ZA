@@ -6,6 +6,8 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
@@ -32,10 +34,13 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,12 +68,15 @@ import eu.kanade.presentation.reader.ReaderPageActionsDialog
 import eu.kanade.presentation.reader.ReadingModeSelectDialog
 import eu.kanade.presentation.reader.appbars.ReaderAppBars
 import eu.kanade.presentation.reader.settings.ReaderSettingsDialog
+import eu.kanade.presentation.work.rememberShowAdultContent
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.core.common.Constants
 import eu.kanade.tachiyomi.data.coil.TachiyomiImageDecoder
+import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.databinding.ReaderActivityBinding
+import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.AddToLibraryFirst
@@ -77,6 +85,11 @@ import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Success
 import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.panel.PanelCommentsSheet
+import eu.kanade.tachiyomi.ui.reader.panel.PanelShareRequest
+import eu.kanade.tachiyomi.ui.reader.panel.PanelThreadIdentity
+import eu.kanade.tachiyomi.ui.reader.panel.SharePanelSheet
+import eu.kanade.tachiyomi.ui.reader.panel.createPanelCommentsController
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderSettingsScreenModel
@@ -84,13 +97,19 @@ import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import eu.kanade.tachiyomi.ui.reader.translate.ReaderTranslateManager
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateFailKind
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateLanguageDialog
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateOverlayRenderer
 import eu.kanade.tachiyomi.ui.reader.translate.translateChapterKey
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderProgressIndicator
+import eu.kanade.tachiyomi.ui.recap.RecapSheet
+import eu.kanade.tachiyomi.ui.recap.recapInputFromReader
 import eu.kanade.tachiyomi.util.system.hasDisplayCutout
 import eu.kanade.tachiyomi.util.system.isNightMode
 import eu.kanade.tachiyomi.util.system.toShareIntent
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.view.setComposeContent
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -101,12 +120,19 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
 import logcat.LogPriority
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.lang.launchNonCancellable
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.ai.VerseTranslateBubble
+import tachiyomi.domain.ai.VerseVibeSearch
+import tachiyomi.domain.panel.PanelIdentity
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_ok
@@ -119,6 +145,7 @@ import tachiyomi.i18n.off
 import tachiyomi.i18n.on
 import tachiyomi.i18n.picture_saved
 import tachiyomi.i18n.share_page_info
+import tachiyomi.i18n.verse_panel_adult_gate
 import tachiyomi.i18n.verse_reader_mode_tip
 import tachiyomi.i18n.verse_reader_mode_tip_dismiss
 import tachiyomi.i18n.verse_reader_mode_tip_settings
@@ -134,6 +161,7 @@ import tachiyomi.presentation.core.util.collectAsState
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.text.DateFormat
 import java.util.Date
 
@@ -161,6 +189,8 @@ class ReaderActivity : BaseActivity() {
                 putExtra(EXTRA_TRANSLATE_STYLE, style)
             }
         }
+
+        private const val MAX_PANEL_PAGE_BYTES = 32 * 1024 * 1024
 
         const val EXTRA_TRANSLATE_LANG = "translate_lang"
         const val EXTRA_TRANSLATE_STYLE = "translate_style"
@@ -497,6 +527,156 @@ class ReaderActivity : BaseActivity() {
             .launchIn(lifecycleScope)
     }
 
+    /**
+     * Source-free panel identity for [pageIndex]. [dialogPage]
+     * (page-actions dialog on an adjacent chapter's page) brings
+     * its own chapter: identity must follow the dialog page, not
+     * the chapter currently on screen.
+     */
+    private fun panelIdentityFor(
+        pageIndex: Int,
+        dialogPage: ReaderPage? = null,
+    ): PanelThreadIdentity? {
+        val manga = viewModel.state.value.manga ?: return null
+        val chapter = dialogPage?.chapter?.chapter
+            ?: viewModel.state.value.currentChapter?.chapter ?: return null
+        val workKey = PanelIdentity.workKey(manga.anilistId, manga.title)
+        val chapterKey = PanelIdentity.chapterKey(
+            chapter.chapter_number.toDouble(),
+            chapter.name,
+        )
+        val safePage = PanelIdentity.clampPageIndex(pageIndex)
+        return PanelThreadIdentity(
+            workKey = workKey,
+            chapterKey = chapterKey,
+            panelKey = PanelIdentity.panelKey(workKey, chapterKey, safePage),
+            chapterNumber = PanelIdentity.chapterNumber(chapter.chapter_number.toDouble()),
+            pageIndex = safePage,
+            title = manga.title,
+            chapterLabel = if (chapter.chapter_number >= 0f) {
+                PanelIdentity.formatChapterNumber(chapter.chapter_number.toDouble())
+            } else {
+                chapter.name
+            },
+            chapterRecognized = PanelIdentity.isRecognizedChapter(
+                chapter.chapter_number.toDouble(),
+            ),
+        )
+    }
+
+    /**
+     * Synchronous adult signals: explicit genre tag on the work, or
+     * a source from an extension declared NSFW. The metadata
+     * verdict is layered on asynchronously in composition.
+     */
+    private fun isAdultPanelWork(): Boolean {
+        val manga = viewModel.manga ?: return false
+        if (VerseVibeSearch.hasAdultGenreTag(manga.genre.orEmpty())) return true
+        return try {
+            Injekt.get<MangaExtensionManager>().installedExtensionsFlow.value.any { extension ->
+                extension.contentWarning == MangaContentWarning.NSFW &&
+                    extension.sources.any { source ->
+                        try {
+                            source.id == manga.source
+                        } catch (_: Exception) {
+                            false
+                        }
+                    }
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /**
+     * Prepares the share-panel editor input for [page]: original bytes,
+     * cached translation bubbles (read-only from the translate cache)
+     * with patches baked in when present, and a capture of the visible
+     * viewer area for the viewport crop mode.
+     */
+    private suspend fun preparePanelShare(page: ReaderPage): PanelShareRequest {
+        val manga = viewModel.manga
+        val chapter = page.chapter.chapter
+        // The viewport shows the current page only; capturing it for
+        // a different (dialog) page would share the wrong panel.
+        val isCurrentPage = page.index == viewModel.state.value.currentPage - 1 &&
+            page.chapter.chapter.id ==
+            viewModel.state.value.currentChapter?.chapter?.id
+        val viewport = if (isCurrentPage) captureViewportBitmap() else null
+        return withContext(Dispatchers.IO) {
+            val pageBytes = runCatching {
+                page.stream?.invoke()?.use { input ->
+                    val out = ByteArrayOutputStream()
+                    val buffer = ByteArray(64 * 1024)
+                    var total = 0
+                    while (true) {
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        total += read
+                        if (total > MAX_PANEL_PAGE_BYTES) return@runCatching null
+                        out.write(buffer, 0, read)
+                    }
+                    out.toByteArray()
+                }
+            }.getOrNull()
+            val bubbles = pageBytes?.let { readCachedBubbles(it) }.orEmpty()
+            val translatedBytes = if (pageBytes != null && bubbles.isNotEmpty()) {
+                val lang = translateManager.config.value.targetLang
+                TranslateOverlayRenderer.render(
+                    imageBytes = pageBytes,
+                    bubbles = bubbles,
+                    rtl = lang in setOf("ar", "he", "fa", "ur"),
+                )
+            } else {
+                null
+            }
+            PanelShareRequest(
+                title = manga?.title.orEmpty(),
+                chapterNumber = chapter.chapter_number.toDouble(),
+                pageIndex = PanelIdentity.clampPageIndex(page.index),
+                pageBytes = pageBytes,
+                translatedBytes = translatedBytes,
+                viewportBitmap = viewport,
+                bubbles = bubbles,
+            )
+        }
+    }
+
+    /** Read-only peek at cached translation bubbles for these bytes. */
+    private fun readCachedBubbles(pageBytes: ByteArray): List<VerseTranslateBubble> {
+        val config = translateManager.config.value
+        val key = translateManager.cacheKeyFor(pageBytes, config.targetLang, config.style)
+        val file = File(File(filesDir, "translate-cache"), "$key.json")
+        if (!file.isFile) return emptyList()
+        return runCatching {
+            Json { ignoreUnknownKeys = true }.decodeFromString(
+                ListSerializer(VerseTranslateBubble.serializer()),
+                file.readText(),
+            )
+        }.getOrDefault(emptyList())
+    }
+
+    private fun captureViewportBitmap(): Bitmap? {
+        val view = binding.viewerContainer
+        if (view.width <= 0 || view.height <= 0) return null
+        return runCatching {
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            view.draw(Canvas(bitmap))
+            if (bitmap.width > 1080) {
+                val scaled = Bitmap.createScaledBitmap(
+                    bitmap,
+                    1080,
+                    (bitmap.height * 1080f / bitmap.width).toInt().coerceAtLeast(1),
+                    true,
+                )
+                bitmap.recycle()
+                scaled
+            } else {
+                bitmap
+            }
+        }.getOrNull()
+    }
+
     private fun toggleTranslate() {
         val enabled = !translateManager.config.value.enabled
         translateManager.setEnabled(enabled)
@@ -520,7 +700,7 @@ class ReaderActivity : BaseActivity() {
                 val stream = page.stream ?: return@mapNotNull null
                 ReaderTranslateManager.PrefetchPage(
                     chapterKey = page.translateChapterKey(),
-                    pageIndex = page.index,
+                    pageIndex = PanelIdentity.clampPageIndex(page.index),
                     totalPages = pages.size,
                     workTitle = translateWorkTitle(),
                     sourceLang = sourceLang,
@@ -585,6 +765,119 @@ class ReaderActivity : BaseActivity() {
             val translateConfig by translateManager.config.collectAsState()
             var showTranslateDialog by remember { mutableStateOf(false) }
 
+            // Panel comments/share for the current page. Identity is
+            // source-free (canonical work key + chapter number + page
+            // hash); the controller is recreated per panel and the
+            // badge summary loads lazily, silently, debounced so page
+            // flips do not spam the backend.
+            var showPanelComments by remember { mutableStateOf(false) }
+            var panelShareRequest by remember { mutableStateOf<PanelShareRequest?>(null) }
+            var panelCommentsCount by remember { mutableStateOf<Int?>(null) }
+            val panelScope = rememberCoroutineScope()
+            // Page-actions dialog targets its own page, which may not
+            // be the page currently on screen.
+            var panelDialogPage by remember { mutableStateOf<ReaderPage?>(null) }
+            val panelIdentity = panelIdentityFor(
+                panelDialogPage?.index ?: (state.currentPage - 1),
+                dialogPage = panelDialogPage,
+            )
+            // Adult verdict, recomputed per work and per tier change:
+            // genre/source signals synchronously, metadata verdict
+            // layered in when it lands.
+            val panelShowAdult = rememberShowAdultContent()
+            // Null = verdict unknown (loading or no metadata):
+            // treated as adult-hidden until a verdict lands.
+            var panelMetadataAdult by remember(state.manga?.id) {
+                mutableStateOf<Boolean?>(null)
+            }
+            LaunchedEffect(state.manga?.id) {
+                val manga = state.manga ?: return@LaunchedEffect
+                panelMetadataAdult = try {
+                    Injekt.get<WorkMetadataService>().getMetadata(
+                        title = manga.title,
+                        isAnime = false,
+                        anilistId = manga.anilistId,
+                        entrySourceId = manga.source,
+                        entryUrl = manga.url,
+                    )?.let { meta ->
+                        meta.isAdult ||
+                            VerseVibeSearch.hasAdultGenreTag(meta.genres)
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    null
+                }
+            }
+            val panelSyncAdult = isAdultPanelWork()
+            val panelIsAdult = panelSyncAdult || panelMetadataAdult == true
+            val panelVerdictKnown = panelSyncAdult || panelMetadataAdult != null
+            val panelAdultBlocked = (panelIsAdult || !panelVerdictKnown) &&
+                !panelShowAdult
+            val panelChapterRecognized = panelIdentity?.chapterRecognized ?: true
+            val panelController = panelIdentity?.let { identity ->
+                remember(identity.panelKey) {
+                    createPanelCommentsController(
+                        context = this@ReaderActivity,
+                        identity = identity,
+                        isAdultWork = panelIsAdult,
+                        adultVerdictKnown = panelVerdictKnown,
+                        adultAllowed = panelShowAdult,
+                    )
+                }
+            }
+            // Keep the live controller's gate in sync and cancel its
+            // requests when the panel identity changes or the reader
+            // leaves composition.
+            LaunchedEffect(
+                panelController,
+                panelIsAdult,
+                panelAdultBlocked,
+                panelVerdictKnown,
+                panelShowAdult,
+            ) {
+                panelController?.isAdultWork = panelIsAdult
+                panelController?.adultVerdictKnown = panelVerdictKnown
+                panelController?.adultAllowed = panelShowAdult
+                panelController?.adultGateBlocked = panelAdultBlocked
+            }
+            // Verdict flip to adult-hidden: badge and any open
+            // share sheet are rechecked immediately.
+            LaunchedEffect(panelAdultBlocked) {
+                if (panelAdultBlocked) {
+                    panelCommentsCount = null
+                    panelShareRequest = null
+                }
+            }
+            DisposableEffect(panelController) {
+                onDispose { panelController?.close() }
+            }
+            LaunchedEffect(panelController) {
+                panelCommentsCount = null
+                val controller = panelController ?: return@LaunchedEffect
+                controller.state.collect { panelState ->
+                    panelCommentsCount = if (
+                        panelAdultBlocked || !controller.identity.chapterRecognized
+                    ) {
+                        null
+                    } else {
+                        panelState.summary
+                            ?.commentCountOnPage(controller.identity.pageIndex)
+                    }
+                }
+            }
+            LaunchedEffect(
+                panelController?.identity?.panelKey,
+                state.menuVisible,
+                panelAdultBlocked,
+            ) {
+                if (state.menuVisible && panelController != null && !panelAdultBlocked) {
+                    delay(500)
+                    panelController.refreshSummary()
+                }
+            }
+            var showRecapSheet by remember { mutableStateOf(false) }
+
             ReaderAppBars(
                 visible = state.menuVisible,
                 fullscreen = isFullscreen,
@@ -595,6 +888,7 @@ class ReaderActivity : BaseActivity() {
                 onClickTopAppBar = ::openMangaScreen,
                 bookmarked = state.bookmarked,
                 onToggleBookmarked = viewModel::toggleChapterBookmark,
+                onClickRecap = { showRecapSheet = true },
 
                 viewer = state.viewer,
 
@@ -627,7 +921,44 @@ class ReaderActivity : BaseActivity() {
                 onClickTranslate = ::toggleTranslate,
                 onLongClickTranslate = { showTranslateDialog = true },
                 onClickSettings = viewModel::openSettingsDialog,
+                commentsCount = panelCommentsCount,
+                onClickComments = {
+                    panelDialogPage = null
+                    showPanelComments = true
+                },
             )
+
+            if (showPanelComments && panelController != null) {
+                PanelCommentsSheet(
+                    controller = panelController,
+                    onDismissRequest = {
+                        showPanelComments = false
+                        panelDialogPage = null
+                    },
+                    isAdultWork = panelIsAdult,
+                    adultVerdictKnown = panelVerdictKnown,
+                )
+            }
+            if (!panelAdultBlocked) {
+                panelShareRequest?.let { shareRequest ->
+                    SharePanelSheet(
+                        request = shareRequest,
+                        onDismissRequest = { panelShareRequest = null },
+                    )
+                }
+            }
+
+            if (showRecapSheet) {
+                state.manga?.let { manga ->
+                    RecapSheet(
+                        input = recapInputFromReader(
+                            manga = manga,
+                            currentChapter = state.currentChapter?.chapter,
+                        ),
+                        onDismissRequest = { showRecapSheet = false },
+                    )
+                }
+            }
 
             val translateQuota by translateManager.quota.collectAsState()
             if (showTranslateDialog) {
@@ -775,11 +1106,47 @@ class ReaderActivity : BaseActivity() {
                 }
 
                 is ReaderViewModel.Dialog.PageActions -> {
+                    val dialogPage =
+                        (state.dialog as? ReaderViewModel.Dialog.PageActions)?.page
+                    // Count is for the current page/chapter only;
+                    // an adjacent chapter's page hides it rather
+                    // than showing the wrong thread's count.
+                    val dialogCommentsCount = if (
+                        dialogPage != null &&
+                        dialogPage.index == state.currentPage - 1 &&
+                        dialogPage.chapter.chapter.id ==
+                        state.currentChapter?.chapter?.id
+                    ) {
+                        panelCommentsCount
+                    } else {
+                        null
+                    }
                     ReaderPageActionsDialog(
                         onDismissRequest = onDismissRequest,
                         onSetAsCover = viewModel::setAsCover,
                         onShare = viewModel::shareImage,
                         onSave = viewModel::saveImage,
+                        commentsCount = dialogCommentsCount,
+                        onSharePanel = {
+                            // Share entry follows the same adult
+                            // gate as comments when adult-hidden.
+                            if (panelAdultBlocked) {
+                                toast(MR.strings.verse_panel_adult_gate)
+                            } else {
+                                val page =
+                                    (state.dialog as? ReaderViewModel.Dialog.PageActions)?.page
+                                if (page != null) {
+                                    panelScope.launch {
+                                        panelShareRequest = preparePanelShare(page)
+                                    }
+                                }
+                            }
+                        },
+                        onOpenComments = {
+                            panelDialogPage =
+                                (state.dialog as? ReaderViewModel.Dialog.PageActions)?.page
+                            showPanelComments = true
+                        },
                     )
                 }
 

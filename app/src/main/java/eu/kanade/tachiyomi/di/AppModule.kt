@@ -24,6 +24,7 @@ import eu.kanade.tachiyomi.data.backend.VerseAuthManager
 import eu.kanade.tachiyomi.data.backend.VerseBackendApi
 import eu.kanade.tachiyomi.data.backend.VerseBackendConfig
 import eu.kanade.tachiyomi.data.backend.VerseLocalSocialStore
+import eu.kanade.tachiyomi.data.backend.VersePanelApi
 import eu.kanade.tachiyomi.data.backend.VersePushRegistrar
 import eu.kanade.tachiyomi.data.backend.VersePushTokenProvider
 import eu.kanade.tachiyomi.data.backend.VerseSocialRepository
@@ -238,6 +239,7 @@ class AppModule(val app: Application) : InjektModule {
         addSingletonFactory { VerseTokenStore(app, get()) }
         addSingletonFactory { VerseLocalSocialStore(app, get()) }
         addSingletonFactory { VerseBackendApi(get(), get(), get(), get()) }
+        addSingletonFactory { VersePanelApi(app, get(), get(), get(), get(), get()) }
         addSingletonFactory { ReaderTranslateManager(app, get(), get()) }
         addSingletonFactory { TranslateQueueManager(app, get()) }
         addSingletonFactory { VerseAiStore(app, get()) }

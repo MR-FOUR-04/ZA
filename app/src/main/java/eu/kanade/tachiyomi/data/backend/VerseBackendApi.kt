@@ -14,6 +14,12 @@ import tachiyomi.domain.ai.VerseAiChatResponse
 import tachiyomi.domain.ai.VerseAiLimitErrorResponse
 import tachiyomi.domain.ai.VerseAiSyncPullResponse
 import tachiyomi.domain.ai.VerseAiSyncPushRequest
+import tachiyomi.domain.ai.VerseAskWorkRequest
+import tachiyomi.domain.ai.VerseAskWorkResponse
+import tachiyomi.domain.ai.VerseRecapFeedbackRequest
+import tachiyomi.domain.ai.VerseRecapLimitErrorResponse
+import tachiyomi.domain.ai.VerseRecapRequest
+import tachiyomi.domain.ai.VerseRecapResponse
 import tachiyomi.domain.ai.VerseTranslateBubble
 import tachiyomi.domain.ai.VerseTranslateLimitErrorResponse
 import tachiyomi.domain.ai.VerseTranslatePageRequest
@@ -80,6 +86,38 @@ sealed interface VerseTranslateResult {
     data class RateLimited(val retryAfterMs: Long = 0L) : VerseTranslateResult
     data object SignInRequired : VerseTranslateResult
     data object Unavailable : VerseTranslateResult
+}
+
+sealed interface VerseRecapResult {
+    data class Success(val response: VerseRecapResponse) : VerseRecapResult
+
+    /** Tier C abstention: not enough spoiler-safe evidence to recap honestly. */
+    data object InsufficientEvidence : VerseRecapResult
+    data class DailyLimitReached(val resetAtMs: Long) : VerseRecapResult
+    data class RateLimited(val retryAfterMs: Long = 0L) : VerseRecapResult
+    data object SignInRequired : VerseRecapResult
+
+    /** Server adult gate: isAdult && !adultAllowed. Never retry as-is. */
+    data object AdultBlocked : VerseRecapResult
+
+    /** 400 invalid_request: the request itself is wrong; retry is futile. */
+    data object InvalidRequest : VerseRecapResult
+    data object Unavailable : VerseRecapResult
+}
+
+sealed interface VerseAskWorkResult {
+    data class Success(val response: VerseAskWorkResponse) : VerseAskWorkResult
+    data object InsufficientEvidence : VerseAskWorkResult
+    data class DailyLimitReached(val resetAtMs: Long) : VerseAskWorkResult
+    data class RateLimited(val retryAfterMs: Long = 0L) : VerseAskWorkResult
+    data object SignInRequired : VerseAskWorkResult
+
+    /** Server adult gate: isAdult && !adultAllowed. Never retry as-is. */
+    data object AdultBlocked : VerseAskWorkResult
+
+    /** 400 invalid_request: the request itself is wrong; retry is futile. */
+    data object InvalidRequest : VerseAskWorkResult
+    data object Unavailable : VerseAskWorkResult
 }
 
 class VerseBackendException(
@@ -377,7 +415,7 @@ class VerseBackendApi(
     private val translateClient by lazy {
         client.newBuilder()
             .connectTimeout(15, TimeUnit.SECONDS)
-            .readTimeout(60, TimeUnit.SECONDS)
+            .readTimeout(150, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
             .build()
     }
@@ -390,7 +428,7 @@ class VerseBackendApi(
      */
     suspend fun translatePage(
         request: VerseTranslatePageRequest,
-        deviceIdHash: String = "",
+        deviceIdHash: String? = null,
     ): VerseTranslateResult {
         if (!config.isConfigured) return VerseTranslateResult.Unavailable
         val bodyBytes = json.encodeToString(VerseTranslatePageRequest.serializer(), request)
@@ -405,7 +443,7 @@ class VerseBackendApi(
                 // Device-bound limiting: SHA-256 hex of ANDROID_ID computed
                 // by the caller; the raw device id is never sent.
                 .apply {
-                    if (deviceIdHash.isNotBlank()) header("X-Verse-Device", deviceIdHash)
+                    if (!deviceIdHash.isNullOrBlank()) header("X-Verse-Device", deviceIdHash)
                 }
                 .post(bodyBytes.toRequestBody(JSON_MEDIA_TYPE.toMediaType()))
                 .build()
@@ -461,6 +499,213 @@ class VerseBackendApi(
                 }
             }
             return VerseTranslateResult.Unavailable
+        }
+    }
+
+    private val recapClient by lazy {
+        client.newBuilder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(150, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
+            .build()
+    }
+
+    /**
+     * AI "previously on" recap up to a spoiler boundary. Evidence in
+     * [request] is already boundary-filtered client-side; the backend may
+     * still abstain with [VerseRecapResult.InsufficientEvidence] rather
+     * than invent plot. Mirrors [translatePage] auth/refresh handling.
+     */
+    suspend fun recap(
+        request: VerseRecapRequest,
+        deviceIdHash: String? = null,
+    ): VerseRecapResult {
+        if (!config.isConfigured) return VerseRecapResult.Unavailable
+        val bodyBytes = json.encodeToString(VerseRecapRequest.serializer(), request)
+            .toByteArray(Charsets.UTF_8)
+        val (status, rawBody) = recapRawCall("/ai/recap", bodyBytes, deviceIdHash)
+            ?: return VerseRecapResult.SignInRequired
+        if (status in 200..299) {
+            return try {
+                val parsed = json.decodeFromString<VerseRecapResponse>(rawBody)
+                when {
+                    parsed.ok && parsed.recap != null -> VerseRecapResult.Success(parsed)
+
+                    // Backend abstention is a 200: insufficient_evidence or
+                    // spoiler_guard both land on the honest-abstain UI.
+                    parsed.ok && parsed.abstained -> VerseRecapResult.InsufficientEvidence
+
+                    else -> VerseRecapResult.Unavailable
+                }
+            } catch (_: Exception) {
+                VerseRecapResult.Unavailable
+            }
+        }
+        return when (val error = recapError(status, rawBody)) {
+            RecapCallError.SignIn -> VerseRecapResult.SignInRequired
+            RecapCallError.Insufficient -> VerseRecapResult.InsufficientEvidence
+            is RecapCallError.DailyLimit -> VerseRecapResult.DailyLimitReached(error.resetAtMs)
+            is RecapCallError.RateLimited -> VerseRecapResult.RateLimited(error.retryAfterMs)
+            RecapCallError.AdultBlocked -> VerseRecapResult.AdultBlocked
+            RecapCallError.Invalid -> VerseRecapResult.InvalidRequest
+            RecapCallError.Unavailable -> VerseRecapResult.Unavailable
+        }
+    }
+
+    /** Spoiler-safe Q&A about a work, bounded exactly like [recap]. */
+    suspend fun askWork(
+        request: VerseAskWorkRequest,
+        deviceIdHash: String? = null,
+    ): VerseAskWorkResult {
+        if (!config.isConfigured) return VerseAskWorkResult.Unavailable
+        val bodyBytes = json.encodeToString(VerseAskWorkRequest.serializer(), request)
+            .toByteArray(Charsets.UTF_8)
+        val (status, rawBody) = recapRawCall("/ai/ask-work", bodyBytes, deviceIdHash)
+            ?: return VerseAskWorkResult.SignInRequired
+        if (status in 200..299) {
+            return try {
+                val parsed = json.decodeFromString<VerseAskWorkResponse>(rawBody)
+                when {
+                    // Spoiler-guard abstention is a refusal turn, not an
+                    // error: Success with spoilerRefusal=true, blank answer.
+                    parsed.ok && (parsed.answer.isNotBlank() || parsed.spoilerRefusal) ->
+                        VerseAskWorkResult.Success(parsed)
+
+                    parsed.ok && parsed.abstained ->
+                        VerseAskWorkResult.InsufficientEvidence
+
+                    else -> VerseAskWorkResult.Unavailable
+                }
+            } catch (_: Exception) {
+                VerseAskWorkResult.Unavailable
+            }
+        }
+        return when (val error = recapError(status, rawBody)) {
+            RecapCallError.SignIn -> VerseAskWorkResult.SignInRequired
+            RecapCallError.Insufficient -> VerseAskWorkResult.InsufficientEvidence
+            is RecapCallError.DailyLimit -> VerseAskWorkResult.DailyLimitReached(error.resetAtMs)
+            is RecapCallError.RateLimited -> VerseAskWorkResult.RateLimited(error.retryAfterMs)
+            RecapCallError.AdultBlocked -> VerseAskWorkResult.AdultBlocked
+            RecapCallError.Invalid -> VerseAskWorkResult.InvalidRequest
+            RecapCallError.Unavailable -> VerseAskWorkResult.Unavailable
+        }
+    }
+
+    /**
+     * Best-effort quality feedback against a cached recap. UI kinds map
+     * to the backend enum here (wrong -> inaccurate); spoiler passes
+     * through. Never surfaces an error to the reader.
+     */
+    suspend fun recapFeedback(
+        cacheKey: String,
+        kind: String,
+        boundaryChapter: Double,
+        lang: String,
+    ): Boolean {
+        if (!config.isConfigured || cacheKey.isBlank()) return false
+        val wireKind = when (kind) {
+            "wrong" -> "inaccurate"
+            "spoiler", "helpful", "inaccurate", "other" -> kind
+            else -> return false
+        }
+        val bodyBytes = json.encodeToString(
+            VerseRecapFeedbackRequest.serializer(),
+            VerseRecapFeedbackRequest(
+                cacheKey = cacheKey,
+                kind = wireKind,
+                boundaryChapter = boundaryChapter,
+                lang = lang,
+            ),
+        ).toByteArray(Charsets.UTF_8)
+        val (status, _) = recapRawCall("/ai/recap-feedback", bodyBytes) ?: return false
+        return status in 200..299
+    }
+
+    /**
+     * Authenticated POST shared by recap/ask/feedback: attaches the access
+     * token, refreshes once after a 401 (same contract as [aiChat]), and
+     * returns status + body. Null means no usable session (sign-in needed);
+     * transport failures collapse to status -1 so callers map them to
+     * Unavailable. Cancellation always propagates.
+     */
+    private suspend fun recapRawCall(
+        path: String,
+        bodyBytes: ByteArray,
+        deviceIdHash: String? = null,
+    ): Pair<Int, String>? {
+        var retried = false
+        while (true) {
+            val session = validSession() ?: return null
+            val httpReq = Request.Builder()
+                .url(config.baseUrl + path)
+                .header("Accept", JSON_MEDIA_TYPE)
+                .header("Authorization", "Bearer ${session.accessToken}")
+                // Device-bound quota: SHA-256 hex of ANDROID_ID computed
+                // by the caller; the raw device id is never sent. The
+                // backend buckets recap/ask limits per user AND device.
+                .apply {
+                    if (!deviceIdHash.isNullOrBlank()) header("X-Verse-Device", deviceIdHash)
+                }
+                .post(bodyBytes.toRequestBody(JSON_MEDIA_TYPE.toMediaType()))
+                .build()
+            val (status, rawBody) = try {
+                recapClient.newCall(httpReq).await().use { response ->
+                    response.code to response.body?.string().orEmpty()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return -1 to ""
+            }
+            if (VerseAuthLogic.shouldRetryAfterRefresh(status, retried)) {
+                retried = true
+                if (refreshSession(force = true, failedAccessToken = session.accessToken)) {
+                    continue
+                }
+            }
+            return status to rawBody
+        }
+    }
+
+    private sealed interface RecapCallError {
+        data object SignIn : RecapCallError
+        data object Insufficient : RecapCallError
+        data class DailyLimit(val resetAtMs: Long) : RecapCallError
+        data class RateLimited(val retryAfterMs: Long) : RecapCallError
+        data object AdultBlocked : RecapCallError
+        data object Invalid : RecapCallError
+        data object Unavailable : RecapCallError
+    }
+
+    /**
+     * Maps recap-family HTTP errors. The error CODE wins over the status
+     * where they disagree: adult_blocked may arrive as 403 and must not
+     * be mistaken for a sign-in problem, and a 400 is a malformed
+     * request that retrying verbatim can never fix.
+     */
+    private fun recapError(status: Int, rawBody: String): RecapCallError {
+        val parsed = try {
+            json.decodeFromString<VerseRecapLimitErrorResponse>(rawBody)
+        } catch (_: Exception) {
+            null
+        }
+        val code = parsed?.error?.takeIf { it.isNotBlank() } ?: parseErrorCode(rawBody)
+        return when {
+            code == "adult_blocked" -> RecapCallError.AdultBlocked
+
+            code == "insufficient_evidence" -> RecapCallError.Insufficient
+
+            code.endsWith("daily_limit") ->
+                RecapCallError.DailyLimit(parsed?.resetAt ?: 0L)
+
+            status == 400 || code == "invalid_request" -> RecapCallError.Invalid
+
+            status == 401 || status == 403 -> RecapCallError.SignIn
+
+            status == 429 -> RecapCallError.RateLimited(parsed?.retryAfterMs ?: 0L)
+
+            // 502 recap_unavailable and everything else stay Unavailable.
+            else -> RecapCallError.Unavailable
         }
     }
 
@@ -541,6 +786,15 @@ class VerseBackendApi(
     }
 
     /**
+     * Shared entry for sibling clients (panel comments) so every
+     * Verse call rotates the refresh token under this one lock.
+     */
+    suspend fun refreshSessionShared(
+        force: Boolean = false,
+        failedAccessToken: String? = null,
+    ): Boolean = refreshSession(force, failedAccessToken)
+
+    /**
      * Rotates the refresh token once; concurrent callers share the result.
      * With [force] (after a 401) the token is rotated even when it has not
      * reached its expiry window; if another caller already rotated past
@@ -596,6 +850,8 @@ class VerseBackendApi(
                     ),
                 )
                 true
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 false
             }

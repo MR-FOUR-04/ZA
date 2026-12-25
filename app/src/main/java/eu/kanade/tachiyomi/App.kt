@@ -33,6 +33,8 @@ import eu.kanade.presentation.more.settings.screen.browse.DownloadAllManager
 import eu.kanade.tachiyomi.crash.CrashActivity
 import eu.kanade.tachiyomi.crash.CrashReporter
 import eu.kanade.tachiyomi.crash.GlobalExceptionHandler
+import eu.kanade.tachiyomi.data.backend.VerseAuthManager
+import eu.kanade.tachiyomi.data.backend.VerseAuthState
 import eu.kanade.tachiyomi.data.backend.VerseSyncManager
 import eu.kanade.tachiyomi.data.backup.restore.PendingRestoreResumer
 import eu.kanade.tachiyomi.data.coil.AnimeCoverKeyer
@@ -50,6 +52,7 @@ import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.network.NetworkPreferences
 import eu.kanade.tachiyomi.security.AppSignatureGuard
 import eu.kanade.tachiyomi.ui.base.delegate.SecureActivityDelegate
+import eu.kanade.tachiyomi.ui.reader.panel.PanelCommentsController
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateQueueManager
 import eu.kanade.tachiyomi.util.system.GLUtil
 import eu.kanade.tachiyomi.util.system.LocaleHelper
@@ -59,7 +62,9 @@ import eu.kanade.tachiyomi.util.system.notify
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import logcat.AndroidLogcatLogger
 import logcat.LogPriority
@@ -128,6 +133,24 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         // jobs recover/resume without waiting for a detail screen.
         ProcessLifecycleOwner.get().lifecycleScope.launchIO {
             runCatching { Injekt.get<TranslateQueueManager>() }
+        }
+
+        // Panel comments cache/drafts/blocks are per account:
+        // purge other accounts' data at start and on every auth
+        // change, so sign-out with the reader closed still
+        // clears the previous account from this device.
+        ProcessLifecycleOwner.get().lifecycleScope.launchIO {
+            runCatching {
+                Injekt.get<VerseAuthManager>().state
+                    .map { auth -> (auth as? VerseAuthState.SignedIn)?.user?.id }
+                    .distinctUntilChanged()
+                    .collect { userId ->
+                        PanelCommentsController.purgeOtherUsers(
+                            applicationContext,
+                            userId,
+                        )
+                    }
+            }
         }
 
         setupNotificationChannels()

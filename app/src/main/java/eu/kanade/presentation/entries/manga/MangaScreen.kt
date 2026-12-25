@@ -112,6 +112,7 @@ import eu.kanade.tachiyomi.source.ConfigurableSource
 import eu.kanade.tachiyomi.ui.browse.manga.extension.details.MangaSourcePreferencesScreen
 import eu.kanade.tachiyomi.ui.entries.manga.ChapterList
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreenModel
+import eu.kanade.tachiyomi.ui.recap.RecapEntryCard
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.items.chapter.model.Chapter
 import tachiyomi.domain.items.chapter.service.missingChaptersCount
@@ -1026,6 +1027,13 @@ private fun MangaScreenSmallImpl(
                     }
 
                     item(
+                        key = "verse_recap_card",
+                        contentType = "verse_recap_card",
+                    ) {
+                        RecapEntryCard(state = state)
+                    }
+
+                    item(
                         key = "verse_translated_section",
                         contentType = "verse_translated_section",
                     ) {
@@ -1385,6 +1393,12 @@ fun MangaScreenLargeImpl(
                                     onChapterSelected = onChapterSelected,
                                     onChapterSwipe = onChapterSwipe,
                                 )
+                            }
+                            item(
+                                key = "verse_recap_card",
+                                contentType = "verse_recap_card",
+                            ) {
+                                RecapEntryCard(state = state)
                             }
                             item(
                                 key = "verse_translated_section",

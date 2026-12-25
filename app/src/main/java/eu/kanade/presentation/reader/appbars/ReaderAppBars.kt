@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
@@ -31,6 +32,7 @@ import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_bookmark
 import tachiyomi.i18n.action_remove_bookmark
+import tachiyomi.i18n.verse_recap_title
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -47,6 +49,7 @@ fun ReaderAppBars(
     onClickTopAppBar: () -> Unit,
     bookmarked: Boolean,
     onToggleBookmarked: () -> Unit,
+    onClickRecap: (() -> Unit)? = null,
 
     viewer: Viewer?,
     onNextChapter: () -> Unit,
@@ -67,6 +70,8 @@ fun ReaderAppBars(
     onClickTranslate: () -> Unit,
     onLongClickTranslate: () -> Unit,
     onClickSettings: () -> Unit,
+    commentsCount: Int? = null,
+    onClickComments: () -> Unit = {},
 ) {
     val isRtl = viewer is R2LPagerViewer
     val backgroundColor = MaterialTheme.colorScheme
@@ -105,6 +110,17 @@ fun ReaderAppBars(
                     AppBarActions(
                         actions = persistentListOf<AppBar.AppBarAction>().builder()
                             .apply {
+                                if (onClickRecap != null) {
+                                    add(
+                                        AppBar.Action(
+                                            title = stringResource(
+                                                MR.strings.verse_recap_title,
+                                            ),
+                                            icon = Icons.Outlined.History,
+                                            onClick = onClickRecap,
+                                        ),
+                                    )
+                                }
                                 add(
                                     AppBar.Action(
                                         title = stringResource(
@@ -168,6 +184,8 @@ fun ReaderAppBars(
                     onClickTranslate = onClickTranslate,
                     onLongClickTranslate = onLongClickTranslate,
                     onClickSettings = onClickSettings,
+                    commentsCount = commentsCount,
+                    onClickComments = onClickComments,
                 )
             }
         }

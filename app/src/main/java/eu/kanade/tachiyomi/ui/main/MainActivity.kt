@@ -1140,7 +1140,17 @@ class MainActivity : BaseActivity() {
                     val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
                     if (!query.isNullOrEmpty()) {
                         navigator.popUntilRoot()
-                        navigator.push(UnifiedSearchScreen(initialQuery = query))
+                        // Panel-card deep links ask for exact-match
+                        // auto-open; extension searches keep the
+                        // plain results list.
+                        val autoOpen = intent.getBooleanExtra("verse_auto_open", false)
+                        navigator.push(
+                            UnifiedSearchScreen(
+                                initialQuery = query,
+                                highlightTitles = if (autoOpen) listOf(query) else emptyList(),
+                                autoOpenSingleExact = autoOpen,
+                            ),
+                        )
                     }
                     null
                 }
