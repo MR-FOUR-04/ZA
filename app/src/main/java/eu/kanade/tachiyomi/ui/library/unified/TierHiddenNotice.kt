@@ -31,9 +31,12 @@ import tachiyomi.presentation.core.i18n.stringResource
  *
  * Renders nothing when [hiddenCount] is zero — a "0 titles
  * hidden" line is noise — and nothing before the extension
- * managers are ready: pre-init counts are computed against
- * fail-closed warnings and spike before settling, so screens
- * show their loading state instead of a wrong count.
+ * managers are ready: pre-init the source-warning arm of
+ * the explicit-hentai rule is still unknown, so the count
+ * can only grow once warnings land; the notice waits for
+ * the settled number instead of printing an undercount.
+ * Titles themselves are never hidden pre-init on unknown
+ * warnings — only proven-explicit ones leave the list.
  *
  * Stacked (count line, then a full-width button below) whenever
  * the notice's row is under 512dp wide or the font scale is

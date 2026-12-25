@@ -59,6 +59,7 @@ import tachiyomi.domain.items.chapter.model.Chapter
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.source.local.entries.manga.LocalMangaSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -84,6 +85,23 @@ class MangaHistoryScreenModel(
 
     /** Manga ids exact metadata marks 18+; guarded by [adultLock]. */
     private val adultMangaIds = mutableSetOf<Long>()
+
+    /**
+     * Entry genre tags by entry id, refreshed by
+     * prepareAdultState from the DB row before each publish.
+     * The explicit-hentai policy hides an entry whose own
+     * tags literally mark it hentai/pornographic. Guarded by
+     * [adultLock].
+     */
+    private val entryGenresById = mutableMapOf<Long, List<String>>()
+
+    /**
+     * Conf-3 metadata genres by entry id, landed beside
+     * [adultMangaIds]. Only an explicit hentai/pornographic
+     * genre hides; mature/ecchi/adult genres do not.
+     * Guarded by [adultLock].
+     */
+    private val metadataGenresById = mutableMapOf<Long, List<String>>()
 
     /**
      * Terminally attempted identities by entry id, fingerprinted
@@ -208,9 +226,11 @@ class MangaHistoryScreenModel(
                     adultVersion,
                 ) { history, tier, extensions, extensionsReady, _ ->
                     // An id-throwing source drops out of the
-                    // map; the failure holds readiness down so
-                    // its entries fail closed instead of
-                    // reading as uninstalled (visible).
+                    // map and reads as unknown provenance
+                    // (visible unless explicit-tagged); the
+                    // failure holds readiness down so the
+                    // hidden-count notice waits for
+                    // trustworthy warnings.
                     var anyIdFailure = false
                     val warnings = extensions
                         .flatMap { extension ->
@@ -226,22 +246,43 @@ class MangaHistoryScreenModel(
                     val effectiveReady = extensionsReady && !anyIdFailure
                     // Seed persisted verdicts and detect
                     // identity changes before anything
-                    // publishes, so a known-adult title never
+                    // publishes, so a proven-explicit title never
                     // flashes visible on a cold start.
                     prepareAdultState(history)
-                    val adultSnapshot = synchronized(adultLock) { adultMangaIds.toSet() }
+                    val (adultSnapshot, entryGenresSnapshot, metadataGenresSnapshot) =
+                        synchronized(adultLock) {
+                            Triple(
+                                adultMangaIds.toSet(),
+                                entryGenresById.toMap(),
+                                metadataGenresById.toMap(),
+                            )
+                        }
                     val visible = history.filter { item ->
                         val sourceId = item.coverData.sourceId
                         val warning = when {
                             sourceId == LocalMangaSource.ID -> MangaContentWarning.SAFE
                             warnings.containsKey(sourceId) -> warnings[sourceId]
-                            !effectiveReady -> MangaContentWarning.NSFW
+                            // Unknown/pre-init warning is not
+                            // NSFW evidence: never false-hide.
                             else -> null
                         }
                         !UnifiedLibraryLogic.mangaHiddenByTier(
                             warning = warning,
                             tier = tier,
+                            entryGenres = entryGenresSnapshot[item.mangaId],
+                            metadataGenres = metadataGenresSnapshot[item.mangaId],
                             metadataAdult = if (item.mangaId in adultSnapshot) true else null,
+                            // Snapshot verdicts only land at conf 3
+                            // (or retained/persisted conf-3); absent
+                            // is unknown and cannot hide.
+                            metadataConfidence = if (
+                                item.mangaId in adultSnapshot ||
+                                metadataGenresSnapshot.containsKey(item.mangaId)
+                            ) {
+                                3
+                            } else {
+                                null
+                            },
                         )
                     }
                     val hiddenCount = history.map { it.mangaId }.toSet()
@@ -329,6 +370,8 @@ class MangaHistoryScreenModel(
         synchronized(adultLock) {
             priorityIds.retainAll(itemsById.keys)
             knownManga.keys.retainAll(itemsById.keys)
+            entryGenresById.keys.retainAll(itemsById.keys)
+            metadataGenresById.keys.retainAll(itemsById.keys)
         }
         // Entry rows re-read in parallel (bounded): the
         // relations item carries no AniList id or url, so
@@ -364,6 +407,13 @@ class MangaHistoryScreenModel(
             }
             val manga = fetched ?: synchronized(adultLock) { knownManga[mangaId] }
             if (manga == null) return@forEach
+            // The entry's own genre tags are known before
+            // publish, so an explicit-tagged title hides
+            // below ALL without waiting for metadata, and a
+            // mature/ecchi/adult-tagged one never does.
+            synchronized(adultLock) {
+                entryGenresById[mangaId] = manga.genre.orEmpty()
+            }
             val fingerprint = mangaFingerprint(manga)
             val settled = synchronized(adultLock) {
                 val attempted = attemptedAdultFingerprints[mangaId]
@@ -388,12 +438,12 @@ class MangaHistoryScreenModel(
                 }
                 attempted == fingerprint
             }
-            // Decision (fail-closed by design): an
-            // unreadable verdict store seeds every
-            // unsettled title as adult, so a corrupt
-            // store over-hides across restarts until each
-            // title's verdict settles again — hiding is
-            // the safe side.
+            // An unreadable verdict store seeds every
+            // unsettled title as adult; under the
+            // explicit-only policy that flag alone hides
+            // nothing — it only completes the combination
+            // arm for NSFW-source titles until each
+            // title's verdict settles again.
             val persistedAdult = !settled &&
                 workMetadataService.persistedAdultVerdict(
                     isAnime = false,
@@ -421,6 +471,7 @@ class MangaHistoryScreenModel(
                         ?.contains(currentFingerprint) == true
                 ) {
                     adultMangaIds -= mangaId
+                    metadataGenresById.remove(mangaId)
                 } else {
                     // Same-fingerprint re-check,
                     // belt-and-braces: this model's own
@@ -736,6 +787,11 @@ class MangaHistoryScreenModel(
                     // NoMatch, null when the answer settles
                     // nothing (guarded match, failure).
                     var adultAfterSettlement: Boolean? = null
+
+                    // Conf-3 metadata genres for the explicit
+                    // arm; null when the answer settles
+                    // nothing (guarded match, failure).
+                    var settledMetadataGenres: List<String>? = null
                     when (result) {
                         is WorkMetadataService.MetadataResult.Success -> {
                             val metadata = result.metadata
@@ -743,6 +799,7 @@ class MangaHistoryScreenModel(
                                 settled = true
                                 settledAdult = metadata.isAdult
                                 adultAfterSettlement = metadata.isAdult
+                                settledMetadataGenres = metadata.genres
                             }
                         }
 
@@ -872,6 +929,20 @@ class MangaHistoryScreenModel(
                                 is WorkMetadataService.MetadataResult.Success -> {
                                     attemptedAdultFingerprints[mangaId] = fingerprint
                                     priorityIds -= mangaId
+                                    settledMetadataGenres?.let { genres ->
+                                        val wasExplicit = AdultPolicy.hasExplicitTag(
+                                            metadataGenresById[mangaId],
+                                        )
+                                        metadataGenresById[mangaId] = genres
+                                        if (wasExplicit !=
+                                            AdultPolicy.hasExplicitTag(genres)
+                                        ) {
+                                            // The explicit-genre verdict
+                                            // flips visibility on its
+                                            // own; publish it now.
+                                            landingChanged = true
+                                        }
+                                    }
                                     if (adultAfterSettlement == true) {
                                         settledNonAdultFingerprints[mangaId]
                                             ?.remove(fingerprint)
@@ -898,6 +969,12 @@ class MangaHistoryScreenModel(
                                     settledNonAdultFingerprints
                                         .getOrPut(mangaId) { mutableSetOf() } += fingerprint
                                     if (adultMangaIds.remove(mangaId)) {
+                                        landingChanged = true
+                                    }
+                                    if (AdultPolicy.hasExplicitTag(
+                                            metadataGenresById.remove(mangaId),
+                                        )
+                                    ) {
                                         landingChanged = true
                                     }
                                 }

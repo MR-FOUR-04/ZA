@@ -59,11 +59,9 @@ import tachiyomi.domain.home.HomeSectionLogic
 import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.TrendingWork
-import tachiyomi.domain.work.model.UnifiedSearchRules
 import tachiyomi.domain.work.model.WorkType
-import tachiyomi.source.local.entries.anime.LocalAnimeSource
-import tachiyomi.source.local.entries.manga.LocalMangaSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
@@ -541,6 +539,9 @@ class HomeScreenModel(
                     !popularPending &&
                     refreshJob?.isActive != true,
                 becauseRows = pruneBecauseRows(rawBecauseRows, visibility),
+                // Tier change re-derives picks from the full
+                // cached server list (explicit marks only).
+                recommendations = recommendationsCache.visibleAtTier(tier),
             )
         }
         applyLibraryRows()
@@ -602,33 +603,45 @@ class HomeScreenModel(
     }
 
     /**
-     * Tier visibility for one manga source. The local source (the
-     * user's own files) is always visible; every other source goes
-     * through [UnifiedSearchRules] so Home follows the same policy
-     * as Discover and search.
+     * Source visibility on Home. Owner policy: an
+     * NSFW-declared or unknown-warning source is allowed at
+     * every tier — only literal hentai/pornographic items
+     * hide below ALL, per item. The parameters stay so the
+     * publish paths keep one derivation shape.
      */
     private fun isMangaSourceVisible(
         sourceId: Long,
         tier: MangaContentTier,
         warnings: Map<Long, MangaContentWarning>,
-    ): Boolean {
-        return sourceId == LocalMangaSource.ID ||
-            UnifiedSearchRules.isMangaSourceVisible(warnings[sourceId], tier)
-    }
+    ): Boolean = true
 
-    /**
-     * Tier visibility for one anime source, warning-aware like
-     * the manga twin. Local is always visible; a source missing
-     * from the extension map (for example uninstalled) has no
-     * known warning, so unknown fails closed below ALL.
-     */
+    /** Anime twin of [isMangaSourceVisible]: always visible. */
     private fun isAnimeSourceVisible(
         sourceId: Long,
         tier: MangaContentTier,
         warnings: Map<Long, MangaContentWarning>,
+    ): Boolean = true
+
+    /**
+     * Explicit-hentai verdict for one entry from its own
+     * genres plus already-resolved metadata (conf-3 only,
+     * per [AdultPolicy]). Mature/ecchi/18+/adult-tag and
+     * unknown all read non-explicit.
+     */
+    private fun explicitVerdict(
+        entryGenres: Collection<String>?,
+        metadata: tachiyomi.domain.work.model.WorkMetadata,
+        sourceId: Long,
+        isAnime: Boolean,
     ): Boolean {
-        return sourceId == LocalAnimeSource.ID ||
-            UnifiedSearchRules.isAnimeSourceVisible(warnings[sourceId], tier)
+        val warning = if (isAnime) animeWarnings()[sourceId] else mangaWarnings()[sourceId]
+        return AdultPolicy.isExplicitHentai(
+            entryGenres = entryGenres,
+            metadataGenres = metadata.genres,
+            metadataIsAdult = metadata.isAdult,
+            metadataConfidence = metadata.matchConfidence,
+            sourceIsNsfw = warning == MangaContentWarning.NSFW,
+        )
     }
 
     /**
@@ -655,49 +668,22 @@ class HomeScreenModel(
     }
 
     /**
-     * Known-adult visibility for one library entry, the same
-     * rule Library, History, and Updates apply
-     * ([UnifiedLibraryLogic.mangaHiddenByTier] /
-     * [UnifiedLibraryLogic.animeHiddenByTier]): below ALL an
-     * entry hides when exact metadata marks it adult or its
-     * installed source's warning is not enabled at the tier,
-     * so a conf-3 adult title from a SAFE source hides on
-     * Home exactly as it hides in Library. Local files are
-     * the user's own shelf; a source missing from the
-     * installed map after the managers initialized is
-     * uninstalled (unknown provenance, stays visible unless
-     * exact metadata marks it adult). Before initialization
-     * a missing warning fails closed, so a just-installed
-     * NSFW source never flashes below ALL.
+     * Visibility for one library entry (Continue/New/Because
+     * seeds). Owner policy: below ALL only literal
+     * hentai/pornographic entries hide — an explicit genre
+     * tag on the entry itself, or a settled conf-3 explicit
+     * verdict in [EntryVisibility.adult]. Mature, ecchi,
+     * violence, 18+, an "adult" tag, an NSFW-declared source
+     * and unknown verdicts are all visible at every tier.
      */
     private fun isEntryVisible(
         entry: UnifiedLibraryLogic.Entry,
         visibility: EntryVisibility,
     ): Boolean {
-        val metadataAdult = visibility.adult[entry.key]
-        return if (entry.isAnime) {
-            val sourceId = entry.anime!!.anime.source
-            val warning = when {
-                sourceId == LocalAnimeSource.ID -> MangaContentWarning.SAFE
-
-                visibility.animeWarnings.containsKey(sourceId) ->
-                    visibility.animeWarnings[sourceId]
-
-                !visibility.animeReady -> MangaContentWarning.NSFW
-
-                else -> null
-            }
-            !UnifiedLibraryLogic.animeHiddenByTier(warning, visibility.tier, metadataAdult)
-        } else {
-            val sourceId = entry.manga!!.manga.source
-            val warning = when {
-                sourceId == LocalMangaSource.ID -> MangaContentWarning.SAFE
-                visibility.warnings.containsKey(sourceId) -> visibility.warnings[sourceId]
-                !visibility.mangaReady -> MangaContentWarning.NSFW
-                else -> null
-            }
-            !UnifiedLibraryLogic.mangaHiddenByTier(warning, visibility.tier, metadataAdult)
-        }
+        if (visibility.tier == MangaContentTier.ALL) return true
+        if (visibility.adult[entry.key] == true) return false
+        val genres = entry.anime?.anime?.genre ?: entry.manga?.manga?.genre
+        return !AdultPolicy.hasExplicitTag(genres)
     }
 
     /**
@@ -720,9 +706,16 @@ class HomeScreenModel(
             isMangaSourceVisible(row.sourceId, tier, warnings)
         }
         if (!sourceVisible) return null
-        if (tier == MangaContentTier.ALL || row.adultKeys.isEmpty()) return row
-        val mangaEntries = row.mangaEntries.filter { "manga-${it.id}" !in row.adultKeys }
-        val animeEntries = row.animeEntries.filter { "anime-${it.id}" !in row.adultKeys }
+        if (tier == MangaContentTier.ALL) return row
+        // Explicit only: a settled explicit verdict key, or an
+        // explicit genre tag on the entry itself (which hides
+        // even while metadata resolution is unsettled).
+        val mangaEntries = row.mangaEntries.filter {
+            "manga-${it.id}" !in row.adultKeys && !AdultPolicy.hasExplicitTag(it.genre)
+        }
+        val animeEntries = row.animeEntries.filter {
+            "anime-${it.id}" !in row.adultKeys && !AdultPolicy.hasExplicitTag(it.genre)
+        }
         if (mangaEntries.isEmpty() && animeEntries.isEmpty()) return null
         return row.copy(mangaEntries = mangaEntries, animeEntries = animeEntries)
     }
@@ -792,9 +785,9 @@ class HomeScreenModel(
         entry: UnifiedLibraryLogic.Entry,
         visibility: EntryVisibility,
     ): Boolean {
-        if (isEntryVisible(entry, visibility)) return false
-        if (visibility.adult[entry.key] == true) return true
-        return if (entry.isAnime) visibility.animeReady else visibility.mangaReady
+        // Explicit evidence (entry tag or settled verdict)
+        // does not depend on extension readiness.
+        return !isEntryVisible(entry, visibility)
     }
 
     /**
@@ -953,7 +946,7 @@ class HomeScreenModel(
         rows: List<BecauseRow>,
         visibility: EntryVisibility,
     ): List<BecauseRow> {
-        val showAdult = visibility.tier == MangaContentTier.ALL
+        val showExplicit = visibility.tier == MangaContentTier.ALL
         // Seeds are keyed by entry identity, not title: an adult
         // entry hidden below ALL whose title duplicates a visible
         // safe entry must not keep its seeded row alive through
@@ -965,7 +958,9 @@ class HomeScreenModel(
         return rows
             .filter { row -> visibleSeedFingerprints[row.seedKey] == row.seedFingerprint }
             .mapNotNull { row ->
-                val works = row.works.filter { work -> showAdult || !work.isAdult }
+                val works = row.works.filter { work ->
+                    showExplicit || !AdultPolicy.hasExplicitTag(work.genres)
+                }
                 if (works.isEmpty()) null else row.copy(works = works)
             }
     }
@@ -1432,11 +1427,21 @@ class HomeScreenModel(
                                             if (metadata.matchConfidence == 3) {
                                                 // Settled exact verdict: the
                                                 // only Success shape that may
-                                                // replace a retained verdict,
-                                                // adult or non-adult alike.
+                                                // replace a retained verdict.
+                                                // The verdict is explicit-only:
+                                                // a mature/18+ conf-3 adult
+                                                // flag alone never hides.
+                                                val explicit = explicitVerdict(
+                                                    entryGenres = entry.anime?.anime?.genre
+                                                        ?: entry.manga?.manga?.genre,
+                                                    metadata = metadata,
+                                                    sourceId = entry.anime?.anime?.source
+                                                        ?: entry.manga!!.manga.source,
+                                                    isAnime = entry.isAnime,
+                                                )
                                                 val previous = resolvedAdult[entry.key]
-                                                resolvedAdult[entry.key] = metadata.isAdult
-                                                visibilityChanged = previous == true || metadata.isAdult
+                                                resolvedAdult[entry.key] = explicit
+                                                visibilityChanged = previous == true || explicit
                                             }
                                             // A sub-conf-3 Success is not an
                                             // exact proof either way: the
@@ -1457,7 +1462,14 @@ class HomeScreenModel(
                                                 url = entry.anime?.anime?.url
                                                     ?: entry.manga!!.manga.url,
                                                 fingerprint = claimedFingerprint,
-                                                isAdult = metadata.isAdult,
+                                                isAdult = explicitVerdict(
+                                                    entryGenres = entry.anime?.anime?.genre
+                                                        ?: entry.manga?.manga?.genre,
+                                                    metadata = metadata,
+                                                    sourceId = entry.anime?.anime?.source
+                                                        ?: entry.manga!!.manga.source,
+                                                    isAnime = entry.isAnime,
+                                                ),
                                             )
                                         }
                                     }
@@ -2400,7 +2412,12 @@ class HomeScreenModel(
             }
             mutableState.update {
                 it.copy(
-                    recommendations = recommendationsCache,
+                    // Explicit-marked picks hide below ALL;
+                    // the cache keeps the full server list so
+                    // raising the tier restores them.
+                    recommendations = recommendationsCache.visibleAtTier(
+                        sourcePreferences.mangaContentTier(),
+                    ),
                     recommendationsLoaded = true,
                 )
             }
@@ -2410,19 +2427,14 @@ class HomeScreenModel(
     private suspend fun loadPopularRows(
         onRow: ((PopularRow) -> Unit)? = null,
     ): List<PopularRow> {
-        // Popular rows follow the content tier like every other
-        // discovery surface: only tier-visible sources are asked,
-        // so adult covers never reach Home below ALL.
-        // Wait (bounded) for both extension managers to finish
-        // initializing before visibility filtering: warnings are
-        // read from installedExtensionsFlow snapshots, and a
-        // source missing from that map reads as unknown = NSFW
-        // = invisible below ALL. Filtering before the manga
-        // manager was ready silently dropped every manhwa/manga
-        // source from the catalog while anime (ready sooner)
-        // showed alone, and nothing refetched afterwards
-        // because the visibility snapshot was already claimed
-        // during the in-flight refresh.
+        // Every enabled source is asked, NSFW-declared and
+        // unknown-warning included; only explicit items hide
+        // below ALL, per item at publish. Wait (bounded) for
+        // both extension managers to finish initializing so
+        // the enabled-source lists are complete: asking before
+        // the manga manager was ready silently dropped every
+        // manhwa/manga source from the catalog while anime
+        // (ready sooner) showed alone.
         withTimeoutOrNull(EXTENSION_READY_TIMEOUT_MS) {
             supervisorScope {
                 val mangaReady = async {
@@ -2616,6 +2628,7 @@ class HomeScreenModel(
         val anilistId: Long?,
         val sourceId: Long,
         val url: String,
+        val genres: List<String>?,
     )
 
     private fun popularEntryRefs(row: PopularRow): List<PopularEntryRef> {
@@ -2634,6 +2647,7 @@ class HomeScreenModel(
                 anilistId = manga.anilistId,
                 sourceId = manga.source,
                 url = manga.url,
+                genres = manga.genre,
             )
         } +
             row.animeEntries.map { anime ->
@@ -2651,6 +2665,7 @@ class HomeScreenModel(
                     anilistId = anime.anilistId,
                     sourceId = anime.source,
                     url = anime.url,
+                    genres = anime.genre,
                 )
             }
     }
@@ -2732,7 +2747,15 @@ class HomeScreenModel(
                     fingerprints[ref.key] = ref.fingerprint
                     unresolvedKeys.remove(ref.key)
                     if (metadata.matchConfidence == 3) {
-                        if (metadata.isAdult) {
+                        // Explicit-only verdict: mature/18+ alone
+                        // never stamps the entry hidden.
+                        val explicit = explicitVerdict(
+                            entryGenres = ref.genres,
+                            metadata = metadata,
+                            sourceId = ref.sourceId,
+                            isAnime = ref.isAnime,
+                        )
+                        if (explicit) {
                             adultKeys.add(ref.key)
                         } else {
                             adultKeys.remove(ref.key)
@@ -2742,7 +2765,7 @@ class HomeScreenModel(
                             ref.sourceId,
                             ref.url,
                             ref.fingerprint,
-                            metadata.isAdult,
+                            explicit,
                         )
                     }
                     // Sub-conf-3: attempt settles, retained

@@ -105,8 +105,11 @@ fun Screen.mangaHistoryTab(
             // All-hidden is a tier state, not "nothing read
             // recently": when every loaded title is hidden,
             // the tier copy leads and the notice steps aside.
-            val tierAllHidden = state.extensionsReady &&
-                state.hiddenAdultCount > 0 &&
+            // No extensionsReady gate: unknown warnings
+            // never hide a title, so all-hidden already
+            // means every title is proven explicit, even
+            // before the extension managers load.
+            val tierAllHidden = state.hiddenAdultCount > 0 &&
                 state.list?.none { it is MangaHistoryUiModel.Item } == true
             Column(modifier = Modifier.fillMaxSize()) {
                 if (!tierAllHidden) {
@@ -117,13 +120,11 @@ fun Screen.mangaHistoryTab(
                     )
                 }
                 Box(modifier = Modifier.weight(1f)) {
-                    if (!state.extensionsReady &&
-                        state.list?.none { it is MangaHistoryUiModel.Item } == true
-                    ) {
-                        // Pre-init the filter runs fail-closed:
-                        // an empty list here is not "nothing
-                        // recent" yet, so show loading until
-                        // the counts settle.
+                    if (state.list == null) {
+                        // Nothing has published yet; an empty
+                        // published list is a real empty (or
+                        // all-explicit-hidden) state, not a
+                        // pre-init artifact.
                         LoadingScreen(modifier = Modifier.fillMaxSize())
                         SnackbarHost(
                             hostState = snackbarHostState,

@@ -7,7 +7,9 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
+import mihon.domain.extension.manga.model.MangaContentTier
 import okhttp3.Request
 
 /**
@@ -16,6 +18,12 @@ import okhttp3.Request
  *
  * Server format (https://asgardverse.com/recommendations.json):
  * {"items":[{"title":"...","cover":"https://...","query":"...","type":"manhwa"}]}
+ *
+ * An item may carry "adult": true to mark a literally
+ * explicit (hentai/pornographic) pick: it shows only at the
+ * ALL content tier. Absent or false means allowed at every
+ * tier — mature/ecchi/18+-rated picks stay unmarked and
+ * visible below ALL (owner policy 2026-12-25).
  *
  * [query] is what tapping the pick searches in the user's own
  * sources (unified search); it falls back to [title] when absent.
@@ -27,7 +35,22 @@ data class HomeRecommendation(
     val query: String,
     /** Raw server type ("anime"/"manga"/"manhwa"/"manhua"/"novel"), if set. */
     val type: String? = null,
+    /** Server-marked explicit pick; hidden below the ALL tier. */
+    val adult: Boolean = false,
 )
+
+/**
+ * Picks visible at [tier]: explicit-marked picks leave below
+ * ALL, everything else (including unmarked mature picks)
+ * stays. Applied at publish and on every tier change, so
+ * the cached server list itself is never trimmed.
+ */
+fun List<HomeRecommendation>.visibleAtTier(
+    tier: MangaContentTier,
+): List<HomeRecommendation> {
+    if (tier == MangaContentTier.ALL) return this
+    return filter { !it.adult }
+}
 
 private const val RECOMMENDATIONS_URL = "https://asgardverse.com/recommendations.json"
 
@@ -64,11 +87,20 @@ private fun parseHomeRecommendations(
         fun field(name: String): String? =
             (item[name] as? JsonPrimitive)?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() }
         val title = field("title") ?: return@mapNotNull null
+        // Optional explicit mark: JSON boolean true (a
+        // string "true" is accepted too, so a hand-edited
+        // server file cannot silently unmark a pick).
+        val adult = (item["adult"] as? JsonPrimitive)?.let { primitive ->
+            primitive.booleanOrNull ?: primitive.contentOrNull
+                ?.trim()
+                ?.equals("true", ignoreCase = true)
+        } ?: false
         HomeRecommendation(
             title = title,
             coverUrl = field("cover"),
             query = field("query") ?: title,
             type = field("type")?.lowercase(),
+            adult = adult,
         )
     }.distinctBy { it.title.lowercase() }
 }
