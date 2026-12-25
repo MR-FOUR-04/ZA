@@ -835,8 +835,8 @@
 
     
     <string name="pref_manga_content_tier">Nível de conteúdo</string>
-    <string name="pref_manga_content_tier_safe_only">Ocultar 18+</string>
-    <string name="pref_manga_content_tier_all">Tudo, incluindo NSFW (18+)</string>
+    <string name="pref_manga_content_tier_safe_only">Ocultar apenas hentai</string>
+    <string name="pref_manga_content_tier_all">Tudo, incluindo hentai</string>
     <string name="unified_search_title">Pesquisa unificada</string>
     <string name="unified_search_hint">Pesquisar em todas as suas fontes…</string>
     <string name="unified_search_tab_all">Tudo</string>
@@ -1072,7 +1072,7 @@
     <string name="verse_profile_group_help">Ajuda e acerca de</string>
     <string name="verse_profile_advanced">Avançado</string>
     <string name="verse_profile_advanced_subtitle">Leitor, reprodutor e mais</string>
-    <string name="verse_profile_content_tier_message">Ocultar 18+ oculta títulos 18+ e fontes para adultos. As fontes mistas permanecem visíveis. Mostrar tudo pede a confirmação do dispositivo.</string>
+    <string name="verse_profile_content_tier_message">Ocultar hentai oculta apenas títulos hentai explícitos. Obras maduras, ecchi e violentas 18+ continuam visíveis. Mostrar tudo pede a confirmação do seu dispositivo.</string>
 
     
     <string name="verse_first_run_title">Escolha o seu idioma</string>
@@ -1960,7 +1960,7 @@
     <string name="verse_onboard_welcome_title">Boas-vindas ao Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga e anime numa só biblioteca. Lê e vê tudo no mesmo sítio, com uma única pesquisa.</string>
     <string name="verse_onboard_sources_title">Adiciona as tuas fontes</string>
-    <string name="verse_onboard_sources_body">O Verse não tem catálogo integrado: és tu que adicionas as fontes de que gostas. O inglês e o árabe estão prontos por predefinição, e a pesquisa mistura todas as tuas fontes, sem confusão.</string>
+    <string name="verse_onboard_sources_body">O Verse não tem catálogo integrado: és tu que adicionas as fontes de que gostas. O inglês e o árabe estão prontos por predefinição, e a pesquisa mistura todas as tuas fontes, sem confusão. A definição de conteúdo oculta apenas hentai explícito; obras maduras continuam visíveis.</string>
     <string name="verse_onboard_translate_title">Traduz qualquer capítulo</string>
     <string name="verse_onboard_translate_body">Lê um capítulo na tua língua, com o texto novo dentro dos balões. Coloca até 50 capítulos na fila e escolhe descarregar para offline ou só online. Limite: 50 capítulos traduzidos por dia e por dispositivo, porque a tradução por IA consome tempo do servidor.</string>
     <string name="verse_onboard_import_title">Traz a tua biblioteca</string>
@@ -1991,8 +1991,8 @@
     <string name="verse_onboard_wn2_body">Partilha cartões de vinhetas, comenta páginas com proteção contra spoilers e recebe um resumo sem spoilers quando voltares a uma obra.</string>
     <string name="verse_onboard_wn3_title">Calendário e colorir</string>
     <string name="verse_onboard_wn3_body">Um calendário de lançamentos com notificações inteligentes, mais colorir e melhorar no dispositivo para páginas a preto e branco (transferência opcional de cerca de 70 MB).</string>
-    <string name="verse_onboard_wn4_title">Estatísticas, relatório semanal</string>
-    <string name="verse_onboard_wn4_body">Estatísticas de leitura com sequências e notificação do relatório semanal.</string>
+    <string name="verse_onboard_wn4_title">Estatísticas, relatório semanal e grupo</string>
+    <string name="verse_onboard_wn4_body">Estatísticas de leitura com sequências de dias, uma notificação de relatório semanal e grupos para ler ou ver em conjunto, em sincronia.</string>
     <string name="verse_calendar_airing_body">O episódio %1$s é transmitido dentro de cerca de uma hora, às %2$s</string>
     <string name="verse_calendar_airing_reminders">Lembretes de transmissão</string>
     <string name="verse_calendar_airing_reminders_body">Uma notificação cerca de uma hora antes da transmissão de um novo episódio. Apenas para anime que já começaste.</string>
@@ -2013,8 +2013,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Uma obra da tua biblioteca</string>
-    <string name="verse_calendar_hide_adult_titles">Ocultar títulos para adultos nas notificações</string>
-    <string name="verse_calendar_hide_adult_titles_body">As obras para adultos são mostradas com um rótulo genérico em vez do título.</string>
+    <string name="verse_calendar_hide_adult_titles">Ocultar títulos hentai nas notificações</string>
+    <string name="verse_calendar_hide_adult_titles_body">Obras hentai explícitas aparecem com um rótulo genérico em vez do título. Obras maduras mantêm o título.</string>
     <string name="verse_calendar_insufficient_hint">Manga sem previsão por histórico insuficiente: %1$d</string>
     <string name="verse_calendar_irregular">horário irregular</string>
     <string name="verse_calendar_load_failed">Não foi possível carregar o calendário. Verifica a tua ligação e tenta novamente.</string>
@@ -2121,7 +2121,7 @@
     <string name="verse_stats_active_days">Dias ativos</string>
     <string name="verse_stats_active_time">Tempo ativo</string>
     <string name="verse_stats_activity_heatmap">Atividade</string>
-    <string name="verse_stats_adult_work_hidden">Obra para adultos oculta</string>
+    <string name="verse_stats_adult_work_hidden">Obra hentai oculta</string>
     <string name="verse_stats_avg_session">Sessão média</string>
     <string name="verse_stats_best_day">Melhor dia</string>
     <string name="verse_stats_chapters_read">Capítulos lidos</string>
@@ -2139,7 +2139,7 @@
     <string name="verse_stats_hide_genres">Ocultar géneros</string>
     <string name="verse_stats_hide_time">Ocultar tempo</string>
     <string name="verse_stats_hide_titles">Ocultar títulos</string>
-    <string name="verse_stats_include_adult_titles">Incluir títulos para adultos</string>
+    <string name="verse_stats_include_adult_titles">Incluir títulos hentai</string>
     <string name="verse_stats_level">Nível %1$d</string>
     <string name="verse_stats_level_label">Nível</string>
     <string name="verse_stats_level_title_1">Novo leitor</string>
@@ -2206,4 +2206,67 @@
     <string name="verse_wrapped_persona_verse_reader">Leitor do Verse</string>
     <string name="verse_wrapped_warming_up">O teu Wrapped está a aquecer. Lê um pouco mais e vai ser desbloqueado.</string>
     <string name="verse_wrapped_year">Ano</string>
+    <string name="verse_party_adult_blocked">Esta sessão é de uma obra hentai explícita e está oculta pela sua definição de conteúdo. Obras maduras não são bloqueadas.</string>
+    <string name="verse_party_bar_create">Iniciar grupo</string>
+    <string name="verse_party_bar_host_syncing">És o anfitrião e estás a sincronizar</string>
+    <string name="verse_party_bar_members">%1$d em linha de %2$d</string>
+    <string name="verse_party_bar_search_title">Encontrar esta obra</string>
+    <string name="verse_party_bar_wrong_work">O grupo está em %1$s</string>
+    <string name="verse_party_chat_hint">Mensagem para o grupo…</string>
+    <string name="verse_party_chat_title">Conversa do grupo</string>
+    <string name="verse_party_code_hint">ex.: ABC234</string>
+    <string name="verse_party_code_label">Código do grupo</string>
+    <string name="verse_party_create">Criar grupo</string>
+    <string name="verse_party_create_body">Abre uma obra, capítulo ou episódio e cria um grupo a partir daí. Os teus amigos entram com o teu código.</string>
+    <string name="verse_party_create_from_work">Inicia um grupo para %1$s. Os teus amigos podem entrar com o teu código e acompanhar a tua página ou episódio.</string>
+    <string name="verse_party_create_title">Criar um grupo</string>
+    <string name="verse_party_end">Terminar o grupo</string>
+    <string name="verse_party_end_confirm">Terminar este grupo para todos?</string>
+    <string name="verse_party_entry_subtitle">Lê ou vê em conjunto, em sincronia</string>
+    <string name="verse_party_error_generic">Algo correu mal. Tenta novamente.</string>
+    <string name="verse_party_follow_host">Seguir o anfitrião</string>
+    <string name="verse_party_follow_host_body">Passar automaticamente para o capítulo, página ou episódio do anfitrião.</string>
+    <string name="verse_party_full">Este grupo está cheio.</string>
+    <string name="verse_party_held_message">Mensagem retida para revisão.</string>
+    <string name="verse_party_host_badge">Anfitrião</string>
+    <string name="verse_party_invalid_code">Esse código não é válido. Verifica-o e tenta novamente.</string>
+    <string name="verse_party_invite_share_text">Junta-te ao meu grupo no Verse para %1$s. Código: %2$s\n%3$s</string>
+    <string name="verse_party_join">Entrar</string>
+    <string name="verse_party_join_title">Entrar num grupo</string>
+    <string name="verse_party_kick">Remover</string>
+    <string name="verse_party_kick_confirm">Remover %1$s deste grupo?</string>
+    <string name="verse_party_leave">Sair do grupo</string>
+    <string name="verse_party_members_count">Membros · %1$d em linha de %2$d</string>
+    <string name="verse_party_not_found">Não foi encontrado nenhum grupo com esse código. Pode já ter terminado.</string>
+    <string name="verse_party_notice_ended">O anfitrião terminou o grupo.</string>
+    <string name="verse_party_notice_expired">O grupo expirou.</string>
+    <string name="verse_party_notice_host_left">O anfitrião saiu. O grupo terminou.</string>
+    <string name="verse_party_notice_kicked">Foste removido do grupo.</string>
+    <string name="verse_party_offline_member">Desligado</string>
+    <string name="verse_party_online_member">Em linha</string>
+    <string name="verse_party_own_source_note">Cada pessoa abre a obra a partir das suas próprias fontes. O Verse não partilha capítulos nem episódios.</string>
+    <string name="verse_party_position_anime">Episódio %1$s · %2$s</string>
+    <string name="verse_party_position_manga">Capítulo %1$s · Página %2$d</string>
+    <string name="verse_party_preview_host">Anfitrião: %1$s · %2$d/%3$d membros</string>
+    <string name="verse_party_reconnecting">A reconectar…</string>
+    <string name="verse_party_sign_in_required">Inicia sessão para criar um grupo ou entrar num.</string>
+    <string name="verse_party_spoiler_body">O anfitrião já está no capítulo/episódio %1$s. Entrar pode revelar partes anteriores.</string>
+    <string name="verse_party_spoiler_join_anyway">Entrar mesmo assim</string>
+    <string name="verse_party_spoiler_title">Aviso de spoilers</string>
+    <string name="verse_party_sync_toggle">Sincronização do anfitrião</string>
+    <string name="verse_party_sync_toggle_body">Quando está ativa, os membros que te seguem passam para o teu capítulo, página ou episódio.</string>
+    <string name="verse_party_title">Grupo</string>
+    <string name="verse_party_kicked_blocked">You were removed from this party and cannot rejoin it.</string>
+    <string name="verse_party_chat_banned">You are temporarily banned from commenting.</string>
+    <string name="verse_party_chat_duplicate">That message was already sent.</string>
+    <string name="verse_party_chat_daily_limit">Daily party chat limit reached. Try again tomorrow.</string>
+    <string name="verse_party_preview_chapter">Host is at chapter/episode %1$s</string>
+    <string name="verse_party_chapter_changed">Host moved to chapter/episode %1$s</string>
+    <string name="verse_party_load_host_chapter">Load it</string>
+    <string name="verse_party_leave_confirm">Leave this party?</string>
+    <string name="verse_party_host_leave_confirm">You are the host. Leaving ends the party for everyone.</string>
+    <string name="verse_party_switch_confirm">Leave your current party and join %1$s?</string>
+    <string name="verse_party_resume">Resume party %1$s</string>
+    <string name="verse_party_sync_failed">Party sync is failing. Guests may not see your position.</string>
+    <string name="verse_party_leave_failed">Could not leave the party. Check your connection and try again.</string>
 </resources>

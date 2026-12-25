@@ -269,8 +269,8 @@
 
     
     <string name="pref_manga_content_tier">Innhaldsnivå</string>
-    <string name="pref_manga_content_tier_safe_only">Skjul 18+</string>
-    <string name="pref_manga_content_tier_all">Alt, med NSFW (18+)</string>
+    <string name="pref_manga_content_tier_safe_only">Hide hentai only</string>
+    <string name="pref_manga_content_tier_all">All, including hentai</string>
     <string name="unified_search_title">Samla søk</string>
     <string name="unified_search_hint">Søk i alle kjeldene dine…</string>
     <string name="unified_search_tab_all">Alle</string>
@@ -506,7 +506,7 @@
     <string name="verse_profile_group_help">Hjelp og om</string>
     <string name="verse_profile_advanced">Avansert</string>
     <string name="verse_profile_advanced_subtitle">Lesar, spelar og meir</string>
-    <string name="verse_profile_content_tier_message">Å skjule 18+ skjuler 18+-titlar og vaksenkjelder. Blanda kjelder forblir synlege. Å vise alt ber om stadfesting på eininga di.</string>
+    <string name="verse_profile_content_tier_message">Hiding hentai hides only explicit hentai titles. Mature, ecchi and violent 18+ works stay visible. Showing everything asks for your device confirmation.</string>
 
     
     <string name="verse_first_run_title">Vel språk</string>
@@ -1399,7 +1399,7 @@
     <string name="verse_onboard_welcome_title">Welcome to Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga and anime in one library. Read and watch everything in one place, with one search.</string>
     <string name="verse_onboard_sources_title">Add your sources</string>
-    <string name="verse_onboard_sources_body">Verse has no built-in catalog: you add the sources you like. English and Arabic are ready by default, and search mixes all your sources together, with no clutter in your way.</string>
+    <string name="verse_onboard_sources_body">Verse has no built-in catalog: you add the sources you like. English and Arabic are ready by default, and search mixes all your sources together, with no clutter in your way. Only explicit hentai is hidden by the content setting; mature works stay visible.</string>
     <string name="verse_onboard_translate_title">Translate any chapter</string>
     <string name="verse_onboard_translate_body">Read a chapter in your language, with the new text inside the bubbles. Queue up to 50 chapters and choose offline download or online only. Limit: 50 translated chapters a day per device, because AI translation costs server time.</string>
     <string name="verse_onboard_import_title">Bring your library</string>
@@ -1430,8 +1430,8 @@
     <string name="verse_onboard_wn2_body">Share panel cards, comment on pages with a spoiler shield, and get a spoiler-safe recap when you return to a work.</string>
     <string name="verse_onboard_wn3_title">Calendar and colorize</string>
     <string name="verse_onboard_wn3_body">A release calendar with smart notifications, plus on-device colorize and enhance for black-and-white pages (optional download of about 70 MB).</string>
-    <string name="verse_onboard_wn4_title">Stats, weekly report</string>
-    <string name="verse_onboard_wn4_body">Reading stats with streaks and a weekly report notification.</string>
+    <string name="verse_onboard_wn4_title">Stats, weekly report, party</string>
+    <string name="verse_onboard_wn4_body">Reading stats with streaks, a weekly report notification, and parties to read or watch together in sync.</string>
     <string name="verse_calendar_airing_body">Episode %1$s airs in about an hour, at %2$s</string>
     <string name="verse_calendar_airing_reminders">Airing reminders</string>
     <string name="verse_calendar_airing_reminders_body">One notification about an hour before a new episode airs. Only for anime you have started.</string>
@@ -1452,8 +1452,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">A work in your library</string>
-    <string name="verse_calendar_hide_adult_titles">Hide adult titles in notifications</string>
-    <string name="verse_calendar_hide_adult_titles_body">Adult works are shown with a generic label instead of their title.</string>
+    <string name="verse_calendar_hide_adult_titles">Hide hentai titles in notifications</string>
+    <string name="verse_calendar_hide_adult_titles_body">Explicit hentai works are shown with a generic label instead of their title. Mature works keep their title.</string>
     <string name="verse_calendar_insufficient_hint">Not enough chapter history to predict dates for %1$d manga in your library yet.</string>
     <string name="verse_calendar_irregular">irregular schedule</string>
     <string name="verse_calendar_load_failed">Could not load the calendar. Check your connection and try again.</string>
@@ -1560,7 +1560,7 @@
     <string name="verse_stats_active_days">Active days</string>
     <string name="verse_stats_active_time">Active time</string>
     <string name="verse_stats_activity_heatmap">Activity</string>
-    <string name="verse_stats_adult_work_hidden">Adult work hidden</string>
+    <string name="verse_stats_adult_work_hidden">Hentai work hidden</string>
     <string name="verse_stats_avg_session">Average session</string>
     <string name="verse_stats_best_day">Best day</string>
     <string name="verse_stats_chapters_read">Chapters read</string>
@@ -1578,7 +1578,7 @@
     <string name="verse_stats_hide_genres">Hide genres</string>
     <string name="verse_stats_hide_time">Hide time</string>
     <string name="verse_stats_hide_titles">Hide titles</string>
-    <string name="verse_stats_include_adult_titles">Include adult titles</string>
+    <string name="verse_stats_include_adult_titles">Include hentai titles</string>
     <string name="verse_stats_level">Level %1$d</string>
     <string name="verse_stats_level_label">Level</string>
     <string name="verse_stats_level_title_1">New Reader</string>
@@ -1645,4 +1645,67 @@
     <string name="verse_wrapped_persona_verse_reader">Verse Reader</string>
     <string name="verse_wrapped_warming_up">Your Wrapped is warming up. Read a little more and it will unlock.</string>
     <string name="verse_wrapped_year">Year</string>
+    <string name="verse_party_adult_blocked">This party is for an explicit hentai work and is hidden by your content setting. Mature works are not blocked.</string>
+    <string name="verse_party_bar_create">Start party</string>
+    <string name="verse_party_bar_host_syncing">You are hosting and syncing</string>
+    <string name="verse_party_bar_members">%1$d online of %2$d</string>
+    <string name="verse_party_bar_search_title">Find this work</string>
+    <string name="verse_party_bar_wrong_work">Party is on %1$s</string>
+    <string name="verse_party_chat_hint">Message the party…</string>
+    <string name="verse_party_chat_title">Party chat</string>
+    <string name="verse_party_code_hint">e.g. ABC234</string>
+    <string name="verse_party_code_label">Party code</string>
+    <string name="verse_party_create">Create party</string>
+    <string name="verse_party_create_body">Open a work, chapter or episode, then create a party from there. Friends join with your code.</string>
+    <string name="verse_party_create_from_work">Start a party for %1$s. Friends can join with your code and follow your page or episode.</string>
+    <string name="verse_party_create_title">Create a party</string>
+    <string name="verse_party_end">End party</string>
+    <string name="verse_party_end_confirm">End this party for everyone?</string>
+    <string name="verse_party_entry_subtitle">Read or watch together in sync</string>
+    <string name="verse_party_error_generic">Something went wrong. Please try again.</string>
+    <string name="verse_party_follow_host">Follow host</string>
+    <string name="verse_party_follow_host_body">Automatically move to the host\'s chapter, page or episode.</string>
+    <string name="verse_party_full">This party is full.</string>
+    <string name="verse_party_held_message">Message held for review.</string>
+    <string name="verse_party_host_badge">Host</string>
+    <string name="verse_party_invalid_code">That code is not valid. Check it and try again.</string>
+    <string name="verse_party_invite_share_text">Join my Verse party for %1$s. Code: %2$s\n%3$s</string>
+    <string name="verse_party_join">Join</string>
+    <string name="verse_party_join_title">Join a party</string>
+    <string name="verse_party_kick">Remove</string>
+    <string name="verse_party_kick_confirm">Remove %1$s from this party?</string>
+    <string name="verse_party_leave">Leave party</string>
+    <string name="verse_party_members_count">Members · %1$d online of %2$d</string>
+    <string name="verse_party_not_found">No party found with that code. It may have ended.</string>
+    <string name="verse_party_notice_ended">The host ended the party.</string>
+    <string name="verse_party_notice_expired">The party expired.</string>
+    <string name="verse_party_notice_host_left">The host left. The party has ended.</string>
+    <string name="verse_party_notice_kicked">You were removed from the party.</string>
+    <string name="verse_party_offline_member">Offline</string>
+    <string name="verse_party_online_member">Online</string>
+    <string name="verse_party_own_source_note">Everyone opens the work from their own sources. Verse does not share chapters or episodes.</string>
+    <string name="verse_party_position_anime">Episode %1$s · %2$s</string>
+    <string name="verse_party_position_manga">Chapter %1$s · Page %2$d</string>
+    <string name="verse_party_preview_host">Host: %1$s · %2$d/%3$d members</string>
+    <string name="verse_party_reconnecting">Reconnecting…</string>
+    <string name="verse_party_sign_in_required">Sign in to create or join a party.</string>
+    <string name="verse_party_spoiler_body">The host is already at chapter/episode %1$s. Joining may spoil earlier parts.</string>
+    <string name="verse_party_spoiler_join_anyway">Join anyway</string>
+    <string name="verse_party_spoiler_title">Spoiler warning</string>
+    <string name="verse_party_sync_toggle">Host sync</string>
+    <string name="verse_party_sync_toggle_body">When on, members who follow you move to your chapter, page or episode.</string>
+    <string name="verse_party_title">Party</string>
+    <string name="verse_party_kicked_blocked">You were removed from this party and cannot rejoin it.</string>
+    <string name="verse_party_chat_banned">You are temporarily banned from commenting.</string>
+    <string name="verse_party_chat_duplicate">That message was already sent.</string>
+    <string name="verse_party_chat_daily_limit">Daily party chat limit reached. Try again tomorrow.</string>
+    <string name="verse_party_preview_chapter">Host is at chapter/episode %1$s</string>
+    <string name="verse_party_chapter_changed">Host moved to chapter/episode %1$s</string>
+    <string name="verse_party_load_host_chapter">Load it</string>
+    <string name="verse_party_leave_confirm">Leave this party?</string>
+    <string name="verse_party_host_leave_confirm">You are the host. Leaving ends the party for everyone.</string>
+    <string name="verse_party_switch_confirm">Leave your current party and join %1$s?</string>
+    <string name="verse_party_resume">Resume party %1$s</string>
+    <string name="verse_party_sync_failed">Party sync is failing. Guests may not see your position.</string>
+    <string name="verse_party_leave_failed">Could not leave the party. Check your connection and try again.</string>
 </resources>
