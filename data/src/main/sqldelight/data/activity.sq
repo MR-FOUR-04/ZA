@@ -1,0 +1,237 @@
+-- Verse stats (idea 8): activity sessions, day rollup, streak state and
+-- weekly report snapshots. Unified home in the manga DB; anime sessions
+-- reference anime/episode ids without FKs so entry deletion never
+-- cascade-erases stats. Title/genre/adult are snapshots.
+CREATE TABLE verse_activity_sessions(
+    _id INTEGER NOT NULL PRIMARY KEY,
+    kind TEXT NOT NULL,
+    entry_id INTEGER NOT NULL,
+    item_id INTEGER NOT NULL,
+    work_key TEXT NOT NULL,
+    title TEXT NOT NULL,
+    genres TEXT NOT NULL DEFAULT '',
+    is_adult INTEGER NOT NULL DEFAULT 0,
+    started_at INTEGER NOT NULL,
+    ended_at INTEGER NOT NULL,
+    local_date TEXT NOT NULL,
+    tz_id TEXT NOT NULL DEFAULT '',
+    active_seconds INTEGER NOT NULL DEFAULT 0,
+    pages_viewed INTEGER NOT NULL DEFAULT 0,
+    pages_total INTEGER NOT NULL DEFAULT 0,
+    viewed_pages TEXT NOT NULL DEFAULT '',
+    clock_guarded INTEGER NOT NULL DEFAULT 0,
+    progress_from REAL NOT NULL DEFAULT 0,
+    progress_to REAL NOT NULL DEFAULT 0,
+    completed INTEGER NOT NULL DEFAULT 0,
+    qualified_completion INTEGER NOT NULL DEFAULT 0,
+    first_completion INTEGER NOT NULL DEFAULT 0,
+    work_completed INTEGER NOT NULL DEFAULT 0,
+    watched_seconds INTEGER NOT NULL DEFAULT 0,
+    duration_seconds INTEGER NOT NULL DEFAULT 0,
+    milestone_xp INTEGER NOT NULL DEFAULT 0,
+    xp_awarded INTEGER NOT NULL DEFAULT 0,
+    origin TEXT NOT NULL DEFAULT 'live'
+);
+
+CREATE INDEX verse_activity_sessions_date_index ON verse_activity_sessions(local_date);
+CREATE INDEX verse_activity_sessions_work_date_index ON verse_activity_sessions(work_key, local_date);
+CREATE INDEX verse_activity_sessions_item_index ON verse_activity_sessions(kind, item_id);
+
+CREATE TABLE verse_activity_days(
+    local_date TEXT NOT NULL PRIMARY KEY,
+    chapters INTEGER NOT NULL DEFAULT 0,
+    episodes INTEGER NOT NULL DEFAULT 0,
+    pages INTEGER NOT NULL DEFAULT 0,
+    active_seconds INTEGER NOT NULL DEFAULT 0,
+    xp INTEGER NOT NULL DEFAULT 0,
+    qualified INTEGER NOT NULL DEFAULT 0,
+    freeze_used INTEGER NOT NULL DEFAULT 0,
+    estimated INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE verse_streak_state(
+    id INTEGER NOT NULL PRIMARY KEY CHECK(id = 1),
+    current INTEGER NOT NULL DEFAULT 0,
+    longest INTEGER NOT NULL DEFAULT 0,
+    longest_start TEXT,
+    longest_end TEXT,
+    last_qualified_date TEXT,
+    freezes_held INTEGER NOT NULL DEFAULT 1,
+    total_xp INTEGER NOT NULL DEFAULT 0,
+    max_seen_date TEXT
+);
+
+CREATE TABLE verse_weekly_reports(
+    week_key TEXT NOT NULL PRIMARY KEY,
+    week_start TEXT NOT NULL,
+    week_end TEXT NOT NULL,
+    generated_at INTEGER NOT NULL,
+    payload TEXT NOT NULL,
+    notified_at INTEGER,
+    seen_at INTEGER,
+    comeback INTEGER NOT NULL DEFAULT 0
+);
+
+insertSession:
+INSERT INTO verse_activity_sessions(
+    kind, entry_id, item_id, work_key, title, genres, is_adult,
+    started_at, ended_at, local_date, tz_id, active_seconds,
+    pages_viewed, pages_total, viewed_pages, clock_guarded,
+    progress_from, progress_to,
+    completed, qualified_completion, first_completion, work_completed,
+    watched_seconds, duration_seconds, milestone_xp, xp_awarded, origin
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateSession:
+UPDATE verse_activity_sessions SET
+    ended_at = :endedAt,
+    active_seconds = :activeSeconds,
+    pages_viewed = :pagesViewed,
+    pages_total = :pagesTotal,
+    viewed_pages = :viewedPages,
+    clock_guarded = :clockGuarded,
+    progress_to = :progressTo,
+    completed = :completed,
+    qualified_completion = :qualifiedCompletion,
+    first_completion = :firstCompletion,
+    work_completed = :workCompleted,
+    watched_seconds = :watchedSeconds,
+    duration_seconds = :durationSeconds,
+    milestone_xp = :milestoneXp,
+    xp_awarded = :xpAwarded
+WHERE _id = :id;
+
+lastInsertRowId:
+SELECT last_insert_rowid();
+
+getSessionsInRange:
+SELECT * FROM verse_activity_sessions
+WHERE local_date >= :startDate AND local_date <= :endDate
+ORDER BY started_at ASC;
+
+getAllSessions:
+SELECT * FROM verse_activity_sessions ORDER BY started_at ASC;
+
+getSessionById:
+SELECT * FROM verse_activity_sessions WHERE _id = :id;
+
+countWorkCompletedForWork:
+SELECT count(*) FROM verse_activity_sessions
+WHERE work_key = :workKey AND origin = 'live' AND work_completed = 1 AND _id != :excludeId;
+
+getSessionsForItem:
+SELECT * FROM verse_activity_sessions
+WHERE kind = :kind AND item_id = :itemId AND origin = 'live';
+
+countLiveCompletionsForItem:
+SELECT count(*) FROM verse_activity_sessions
+WHERE kind = :kind AND item_id = :itemId AND origin = 'live' AND completed = 1;
+
+getDayXp:
+SELECT coalesce(sum(xp_awarded), 0) FROM verse_activity_sessions
+WHERE local_date = :localDate AND origin = 'live';
+
+getTotalXp:
+SELECT coalesce(sum(xp_awarded), 0) FROM verse_activity_sessions
+WHERE origin = 'live';
+
+getTotalXpAsOf:
+SELECT coalesce(sum(xp_awarded), 0) FROM verse_activity_sessions
+WHERE origin = 'live' AND local_date <= :asOfDate;
+
+upsertDay:
+INSERT INTO verse_activity_days(
+    local_date, chapters, episodes, pages, active_seconds, xp,
+    qualified, freeze_used, estimated
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+ON CONFLICT(local_date) DO UPDATE SET
+    chapters = excluded.chapters,
+    episodes = excluded.episodes,
+    pages = excluded.pages,
+    active_seconds = excluded.active_seconds,
+    xp = excluded.xp,
+    qualified = excluded.qualified,
+    freeze_used = excluded.freeze_used,
+    estimated = excluded.estimated;
+
+getDaysInRange:
+SELECT * FROM verse_activity_days
+WHERE local_date >= :startDate AND local_date <= :endDate
+ORDER BY local_date ASC;
+
+getAllDays:
+SELECT * FROM verse_activity_days ORDER BY local_date ASC;
+
+getStreakState:
+SELECT * FROM verse_streak_state WHERE id = 1;
+
+upsertStreakState:
+INSERT INTO verse_streak_state(
+    id, current, longest, longest_start, longest_end,
+    last_qualified_date, freezes_held, total_xp, max_seen_date
+) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
+ON CONFLICT(id) DO UPDATE SET
+    current = excluded.current,
+    longest = excluded.longest,
+    longest_start = excluded.longest_start,
+    longest_end = excluded.longest_end,
+    last_qualified_date = excluded.last_qualified_date,
+    freezes_held = excluded.freezes_held,
+    total_xp = excluded.total_xp,
+    max_seen_date = excluded.max_seen_date;
+
+insertWeeklyReport:
+INSERT OR IGNORE INTO verse_weekly_reports(
+    week_key, week_start, week_end, generated_at, payload, comeback
+) VALUES (?, ?, ?, ?, ?, ?);
+
+getWeeklyReport:
+SELECT * FROM verse_weekly_reports WHERE week_key = :weekKey;
+
+getWeeklyReports:
+SELECT * FROM verse_weekly_reports ORDER BY week_start DESC LIMIT :limit;
+
+updateWeeklyReportComeback:
+UPDATE verse_weekly_reports SET comeback = 1, payload = :payload
+WHERE week_key = :weekKey;
+
+markWeeklyReportNotified:
+UPDATE verse_weekly_reports SET notified_at = :notifiedAt WHERE week_key = :weekKey;
+
+markWeeklyReportSeen:
+UPDATE verse_weekly_reports SET seen_at = :seenAt WHERE week_key = :weekKey;
+
+deleteWeeklyReport:
+DELETE FROM verse_weekly_reports WHERE week_key = :weekKey;
+
+pruneWeeklyReports:
+DELETE FROM verse_weekly_reports
+WHERE week_key NOT IN (
+    SELECT week_key FROM verse_weekly_reports ORDER BY week_start DESC LIMIT 104
+);
+
+deleteAllSessions:
+DELETE FROM verse_activity_sessions;
+
+deleteAllDays:
+DELETE FROM verse_activity_days;
+
+deleteStreakState:
+DELETE FROM verse_streak_state;
+
+deleteAllWeeklyReports:
+DELETE FROM verse_weekly_reports;
+
+-- Backfill source: manga history touches with work snapshot.
+getMangaHistoryTouches:
+SELECT
+    M._id AS entry_id,
+    H.chapter_id AS item_id,
+    M.source AS source,
+    M.title AS title,
+    CAST(M.genre AS TEXT) AS genre,
+    CAST(H.last_read AS INTEGER) AS last_read
+FROM history H
+JOIN chapters C ON H.chapter_id = C._id
+JOIN mangas M ON C.manga_id = M._id
+WHERE H.last_read IS NOT NULL AND H.last_read > 0;
