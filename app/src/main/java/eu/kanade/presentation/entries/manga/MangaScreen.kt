@@ -77,6 +77,7 @@ import eu.kanade.presentation.entries.components.EntryToolbar
 import eu.kanade.presentation.entries.components.ItemHeader
 import eu.kanade.presentation.entries.components.MissingItemCountListItem
 import eu.kanade.presentation.entries.components.VerseMangaDownloadSheetHost
+import eu.kanade.presentation.entries.components.VerseTranslateSection
 import eu.kanade.presentation.entries.components.entrySortLabel
 import eu.kanade.presentation.entries.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.entries.manga.components.MangaChapterListItem
@@ -1024,6 +1025,13 @@ private fun MangaScreenSmallImpl(
                         }
                     }
 
+                    item(
+                        key = "verse_translated_section",
+                        contentType = "verse_translated_section",
+                    ) {
+                        VerseTranslateSection(state = state)
+                    }
+
                     // Related stays below the chapter belt; franchise
                     // sits above it and characters ride in the header
                     // under the story. Franchise and related are identity
@@ -1377,6 +1385,12 @@ fun MangaScreenLargeImpl(
                                     onChapterSelected = onChapterSelected,
                                     onChapterSwipe = onChapterSwipe,
                                 )
+                            }
+                            item(
+                                key = "verse_translated_section",
+                                contentType = "verse_translated_section",
+                            ) {
+                                VerseTranslateSection(state = state)
                             }
                         }
                     }

@@ -13,6 +13,10 @@ import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView
 import eu.kanade.tachiyomi.databinding.ReaderErrorBinding
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateChipTicker
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateOutcome
+import eu.kanade.tachiyomi.ui.reader.translate.createTranslateChip
+import eu.kanade.tachiyomi.ui.reader.translate.translateChapterKey
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderPageImageView
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderProgressIndicator
 import eu.kanade.tachiyomi.util.system.dpToPx
@@ -20,6 +24,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import logcat.LogPriority
@@ -30,6 +35,7 @@ import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.ImageUtil
 import tachiyomi.core.common.util.system.logcat
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Holder of the webtoon reader for a single page of a chapter.
@@ -77,7 +83,29 @@ class WebtoonPageHolder(
      */
     private var loadJob: Job? = null
 
+    private var translateConfigJob: Job? = null
+    private var translateRefreshJob: Job? = null
+
+    /**
+     * Paint generation: every bind/recycle, config change and setImage
+     * run bumps it, so a slow load or translation resolving late can
+     * never paint over a newer page, config or language.
+     */
+    private val paintGeneration = AtomicInteger(0)
+    private val translateChip = createTranslateChip(context)
+    private val translateChipTicker by lazy {
+        TranslateChipTicker(translateChip, viewer.activity.translateManager)
+    }
+
     init {
+        frame.addView(
+            translateChip,
+            FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+                gravity = android.view.Gravity.TOP or android.view.Gravity.START
+                topMargin = 12.dpToPx
+                marginStart = 12.dpToPx
+            },
+        )
         refreshLayoutParams()
 
         frame.onImageLoaded = { onImageDecoded() }
@@ -95,9 +123,25 @@ class WebtoonPageHolder(
      * Binds the given [page] with this view holder, subscribing to its state.
      */
     fun bind(page: ReaderPage) {
+        paintGeneration.incrementAndGet()
         this.page = page
         loadJob?.cancel()
         loadJob = scope.launch { loadPageAndProcessStatus() }
+        // Re-render this page when translation is toggled or its
+        // language/style changes; drop(1) skips the current value,
+        // which the initial load already applies.
+        translateConfigJob?.cancel()
+        translateConfigJob = scope.launch {
+            viewer.activity.translateManager.config.drop(1).collect {
+                // Invalidate any in-flight paint for the old config at
+                // once, before the refresh below even starts.
+                paintGeneration.incrementAndGet()
+                if (this@WebtoonPageHolder.page?.status is Page.State.Ready) {
+                    translateRefreshJob?.cancel()
+                    translateRefreshJob = scope.launch { setImage() }
+                }
+            }
+        }
         refreshLayoutParams()
     }
 
@@ -117,8 +161,15 @@ class WebtoonPageHolder(
      * Called when the view is recycled and added to the view pool.
      */
     override fun recycle() {
+        paintGeneration.incrementAndGet()
         loadJob?.cancel()
         loadJob = null
+        translateConfigJob?.cancel()
+        translateConfigJob = null
+        translateRefreshJob?.cancel()
+        translateRefreshJob = null
+        translateChipTicker.stop()
+        translateChip.isVisible = false
 
         removeErrorLayout()
         frame.recycle()
@@ -190,6 +241,14 @@ class WebtoonPageHolder(
 
     /**
      * Called when the page is ready.
+     *
+     * With translation off this is the original streaming path: the
+     * processed source goes straight to the image view, with no
+     * full-page byte-array copy. With translation on, the original page
+     * paints immediately and the translated rendering swaps in when it
+     * resolves; every paint is generation-guarded (and bound-page
+     * checked) so a stale load or translation can never overwrite a
+     * newer page, config or language.
      */
     private suspend fun setImage() {
         progressIndicator.setProgress(0)
@@ -197,40 +256,121 @@ class WebtoonPageHolder(
         val boundPage = page ?: return
         val streamFn = boundPage.stream ?: return
 
+        val translateManager = viewer.activity.translateManager
+        val translateConfig = translateManager.config.value
+        val generation = paintGeneration.incrementAndGet()
+        fun isCurrent(): Boolean =
+            paintGeneration.get() == generation &&
+                page === boundPage &&
+                translateManager.config.value == translateConfig
+
+        fun readerConfig() = ReaderPageImageView.Config(
+            zoomDuration = viewer.config.doubleTapAnimDuration,
+            minimumScaleType = SubsamplingScaleImageView.SCALE_TYPE_FIT_WIDTH,
+            cropBorders = viewer.config.imageCropBorders,
+        )
+
         try {
-            val (source, isAnimated) = withIOContext {
-                val source = streamFn().use { process(Buffer().readFrom(it)) }
-                val isAnimated = ImageUtil.isAnimatedAndSupported(source)
-                Pair(source, isAnimated)
+            if (!translateConfig.enabled) {
+                val (source, isAnimated) = withIOContext {
+                    val source = streamFn().use { process(Buffer().readFrom(it)) }
+                    val isAnimated = ImageUtil.isAnimatedAndSupported(source)
+                    Pair(source, isAnimated)
+                }
+                if (!isCurrent()) return
+                withUIContext {
+                    if (!isCurrent()) return@withUIContext
+                    frame.setImage(source, isAnimated, readerConfig())
+                    removeErrorLayout()
+                }
+                return
             }
-            // Holder may have been recycled/rebound to another page while
-            // decoding; never paint the previous page into the new binding.
-            if (page !== boundPage) return
+
+            // Translation on: bytes are needed for hashing/rendering.
+            // Decode and the SHA-256 cache check run on IO, never on
+            // the main thread.
+            val loaded = withIOContext {
+                val source = streamFn().use { process(Buffer().readFrom(it)) }
+                val bytes = source.readByteArray()
+                val isAnimated = ImageUtil.isAnimatedAndSupported(Buffer().write(bytes))
+                LoadedPage(
+                    bytes = bytes,
+                    isAnimated = isAnimated,
+                    cached = !isAnimated && translateManager.isCached(bytes),
+                )
+            }
+            if (!isCurrent()) return
+
+            // Original page first: the user reads while translation
+            // resolves instead of staring at a spinner.
             withUIContext {
-                if (page !== boundPage) return@withUIContext
+                if (!isCurrent()) return@withUIContext
                 frame.setImage(
-                    source,
-                    isAnimated,
-                    ReaderPageImageView.Config(
-                        zoomDuration = viewer.config.doubleTapAnimDuration,
-                        minimumScaleType = SubsamplingScaleImageView.SCALE_TYPE_FIT_WIDTH,
-                        cropBorders = viewer.config.imageCropBorders,
-                    ),
+                    Buffer().write(loaded.bytes),
+                    loaded.isAnimated,
+                    readerConfig(),
                 )
                 removeErrorLayout()
+            }
+            if (loaded.isAnimated) return
+
+            if (!loaded.cached && isCurrent()) {
+                translateChip.bringToFront()
+                translateChip.isVisible = true
+                translateChipTicker.start(scope, boundPage.translateChapterKey())
+            }
+            try {
+                val outcome = withIOContext {
+                    translateManager.renderTranslated(
+                        chapterKey = boundPage.translateChapterKey(),
+                        pageIndex = boundPage.index,
+                        imageBytes = loaded.bytes,
+                        workTitle = viewer.activity.translateWorkTitle(),
+                        totalPages = boundPage.chapter.pages?.size ?: 0,
+                        sourceLang = viewer.activity.translateSourceLang(),
+                    )
+                }
+                if (outcome is TranslateOutcome.Rendered && isCurrent()) {
+                    withUIContext {
+                        if (!isCurrent()) return@withUIContext
+                        frame.setImage(
+                            Buffer().write(outcome.bytes),
+                            false,
+                            readerConfig(),
+                        )
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // The original is already on screen; a translation
+                // failure must not turn a readable page into an error.
+                logcat(LogPriority.ERROR, e)
+            } finally {
+                // Only the current generation owns the chip; a stale
+                // run must not hide a newer run's indicator.
+                if (isCurrent()) {
+                    translateChipTicker.stop()
+                    translateChip.isVisible = false
+                }
             }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
+            if (!isCurrent()) return
             logcat(LogPriority.ERROR, e)
-            if (page === boundPage) {
-                boundPage.status = Page.State.Error(e)
-                withUIContext {
-                    if (page === boundPage) setError()
-                }
+            boundPage.status = Page.State.Error(e)
+            withUIContext {
+                if (isCurrent()) setError()
             }
         }
     }
+
+    private class LoadedPage(
+        val bytes: ByteArray,
+        val isAnimated: Boolean,
+        val cached: Boolean,
+    )
 
     private fun process(imageSource: BufferedSource): BufferedSource {
         if (viewer.config.dualPageRotateToFit) {

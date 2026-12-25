@@ -34,7 +34,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -79,12 +81,17 @@ import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderSettingsScreenModel
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
+import eu.kanade.tachiyomi.ui.reader.translate.ReaderTranslateManager
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateFailKind
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateLanguageDialog
+import eu.kanade.tachiyomi.ui.reader.translate.translateChapterKey
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderProgressIndicator
 import eu.kanade.tachiyomi.util.system.hasDisplayCutout
 import eu.kanade.tachiyomi.util.system.isNightMode
 import eu.kanade.tachiyomi.util.system.toShareIntent
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.view.setComposeContent
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
@@ -100,7 +107,9 @@ import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.lang.launchNonCancellable
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.action_ok
 import tachiyomi.i18n.action_share
 import tachiyomi.i18n.cover_updated
 import tachiyomi.i18n.loading
@@ -113,11 +122,20 @@ import tachiyomi.i18n.share_page_info
 import tachiyomi.i18n.verse_reader_mode_tip
 import tachiyomi.i18n.verse_reader_mode_tip_dismiss
 import tachiyomi.i18n.verse_reader_mode_tip_settings
+import tachiyomi.i18n.verse_translate_daily_limit_body
+import tachiyomi.i18n.verse_translate_daily_limit_title
+import tachiyomi.i18n.verse_translate_disabled
+import tachiyomi.i18n.verse_translate_enabled
+import tachiyomi.i18n.verse_translate_rate_limited
+import tachiyomi.i18n.verse_translate_sign_in
+import tachiyomi.i18n.verse_translate_unavailable
 import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.util.collectAsState
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.io.ByteArrayOutputStream
+import java.text.DateFormat
+import java.util.Date
 
 class ReaderActivity : BaseActivity() {
 
@@ -129,10 +147,68 @@ class ReaderActivity : BaseActivity() {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
             }
         }
+
+        /** Opens a chapter with AI translation already enabled (Translated tab). */
+        fun newTranslatedIntent(
+            context: Context,
+            mangaId: Long,
+            chapterId: Long,
+            targetLang: String,
+            style: String,
+        ): Intent {
+            return newIntent(context, mangaId, chapterId).apply {
+                putExtra(EXTRA_TRANSLATE_LANG, targetLang)
+                putExtra(EXTRA_TRANSLATE_STYLE, style)
+            }
+        }
+
+        const val EXTRA_TRANSLATE_LANG = "translate_lang"
+        const val EXTRA_TRANSLATE_STYLE = "translate_style"
     }
 
     private val readerPreferences = Injekt.get<ReaderPreferences>()
     private val preferences = Injekt.get<BasePreferences>()
+
+    /** Shared AI chapter translation singleton; used by page holders. */
+    val translateManager: ReaderTranslateManager by lazy { Injekt.get() }
+
+    private val mangaSourceManager: MangaSourceManager by lazy { Injekt.get() }
+
+    fun translateWorkTitle(): String? = viewModel.state.value.manga?.title
+
+    /** Source language of the open work, or null when unknown/multi-language. */
+    fun translateSourceLang(): String? {
+        val sourceId = viewModel.state.value.manga?.source ?: return null
+        val lang = runCatching { mangaSourceManager.getOrStub(sourceId).lang }.getOrNull()
+        return lang?.takeIf { it.isNotBlank() && it != "all" }
+    }
+
+    /**
+     * Opens translation from intent extras (Translated tab) for this
+     * session only: setSessionLangStyle does not overwrite saved prefs.
+     * A normal open (no extras) first clears any session override left
+     * by a previous reader session on the shared singleton — enabled
+     * flag and translated-intent language/style alike — so translation
+     * always starts off, in the saved language, unless this very intent
+     * asked for a translated chapter.
+     */
+    private fun applyTranslateExtras(sourceIntent: Intent, freshOpen: Boolean = true) {
+        // A fresh open always starts from the saved choice, disabled; a
+        // translated intent then applies its own language/style on top.
+        // Recreation (rotation) is not a new open and keeps the session.
+        if (freshOpen) translateManager.resetSessionConfig()
+        val lang = sourceIntent.extras?.getString(EXTRA_TRANSLATE_LANG) ?: return
+        val style = sourceIntent.extras?.getString(EXTRA_TRANSLATE_STYLE)
+            ?: if (lang == "ar") translateManager.config.value.style else "formal"
+        translateManager.setSessionLangStyle(lang, style)
+        translateManager.setEnabled(true)
+    }
+
+    /** Chapter keys whose daily-limit dialog was already shown this session. */
+    private val translateLimitShownChapters = mutableSetOf<String>()
+
+    /** Reset time (ms) when the daily-limit notice should show; 0 = hidden. */
+    private val translateDailyLimitResetAt = MutableStateFlow(0L)
 
     lateinit var binding: ReaderActivityBinding
 
@@ -177,6 +253,11 @@ class ReaderActivity : BaseActivity() {
         binding = ReaderActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Opened from the Translated tab: enable translation up front so
+        // cached translated pages render immediately. A normal fresh
+        // open resets the shared session config instead.
+        applyTranslateExtras(intent, freshOpen = savedInstanceState == null)
+
         if (viewModel.needsInit()) {
             val manga = intent.extras?.getLong("manga", -1) ?: -1L
             val chapter = intent.extras?.getLong("chapter", -1) ?: -1L
@@ -205,6 +286,7 @@ class ReaderActivity : BaseActivity() {
 
         config = ReaderConfig()
         initializeMenu()
+        observeTranslateErrors()
 
         // Finish when incognito mode is disabled
         preferences.incognitoMode().changes()
@@ -270,7 +352,42 @@ class ReaderActivity : BaseActivity() {
     /**
      * Called when the activity is destroyed. Cleans up the viewer, configuration and any view.
      */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        applyTranslateExtras(intent)
+        // viewModel.init() no-ops once a manga is loaded
+        // (needsInit() == false), so a redelivered intent can only
+        // initialize a not-yet-initialized reader. An already-open
+        // reader keeps its current manga/chapter; only the
+        // translation extras above take effect on it.
+        if (viewModel.needsInit()) {
+            val manga = intent.extras?.getLong("manga", -1) ?: -1L
+            val chapter = intent.extras?.getLong("chapter", -1) ?: -1L
+            if (manga != -1L && chapter != -1L) {
+                NotificationReceiver.dismissNotification(
+                    this,
+                    manga.hashCode(),
+                    Notifications.ID_NEW_CHAPTERS,
+                )
+                lifecycleScope.launchNonCancellable {
+                    val initResult = viewModel.init(manga, chapter)
+                    if (!initResult.getOrDefault(false)) {
+                        val exception = initResult.exceptionOrNull()
+                            ?: IllegalStateException("Unknown err")
+                        withUIContext {
+                            setInitialChapterError(exception)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     override fun onDestroy() {
+        // Shared singleton: never shut it down with the reader, only
+        // stop this session's prefetch warm-up.
+        translateManager.cancelPrefetch()
         super.onDestroy()
         viewModel.state.value.viewer?.destroy()
         config = null
@@ -351,6 +468,68 @@ class ReaderActivity : BaseActivity() {
         return handled || super.dispatchGenericMotionEvent(event)
     }
 
+    private fun observeTranslateErrors() {
+        translateManager.errors
+            .onEach { failed ->
+                when (failed.kind) {
+                    // Light professional dialog; original pages stay readable.
+                    TranslateFailKind.DAILY_LIMIT -> {
+                        // Once per chapter per reader session; further
+                        // page failures in the same chapter stay silent.
+                        val chapter = viewModel.state.value.currentChapter?.chapter
+                        val chapterKey = chapter?.id?.toString() ?: chapter?.url ?: "unknown"
+                        if (translateLimitShownChapters.add(chapterKey)) {
+                            translateDailyLimitResetAt.value =
+                                failed.resetAtMs.takeIf { it > 0 } ?: 1L
+                        }
+                    }
+
+                    TranslateFailKind.SIGN_IN ->
+                        toast(stringResource(MR.strings.verse_translate_sign_in))
+
+                    TranslateFailKind.RATE_LIMITED ->
+                        toast(stringResource(MR.strings.verse_translate_rate_limited))
+
+                    TranslateFailKind.UNAVAILABLE ->
+                        toast(stringResource(MR.strings.verse_translate_unavailable))
+                }
+            }
+            .launchIn(lifecycleScope)
+    }
+
+    private fun toggleTranslate() {
+        val enabled = !translateManager.config.value.enabled
+        translateManager.setEnabled(enabled)
+        toast(
+            if (enabled) MR.strings.verse_translate_enabled else MR.strings.verse_translate_disabled,
+        )
+        if (enabled) {
+            val state = viewModel.state.value
+            val pages = state.currentChapter?.pages ?: return
+            prefetchTranslate(pages, fromIndex = state.currentPage - 1)
+        }
+    }
+
+    /** Warms the translation cache for the next 3 already-loaded pages. */
+    private fun prefetchTranslate(pages: List<ReaderPage>, fromIndex: Int) {
+        if (!translateManager.config.value.enabled) return
+        val sourceLang = translateSourceLang()
+        val upcoming = pages
+            .filter { it.index in (fromIndex + 1)..(fromIndex + 3) }
+            .mapNotNull { page ->
+                val stream = page.stream ?: return@mapNotNull null
+                ReaderTranslateManager.PrefetchPage(
+                    chapterKey = page.translateChapterKey(),
+                    pageIndex = page.index,
+                    totalPages = pages.size,
+                    workTitle = translateWorkTitle(),
+                    sourceLang = sourceLang,
+                    stream = stream,
+                )
+            }
+        translateManager.prefetch(upcoming)
+    }
+
     /**
      * Initializes the reader menu. It sets up click listeners and the initial visibility.
      */
@@ -403,6 +582,9 @@ class ReaderActivity : BaseActivity() {
                 colorBlendMode = colorOverlayBlendMode,
             )
 
+            val translateConfig by translateManager.config.collectAsState()
+            var showTranslateDialog by remember { mutableStateOf(false) }
+
             ReaderAppBars(
                 visible = state.menuVisible,
                 fullscreen = isFullscreen,
@@ -441,8 +623,55 @@ class ReaderActivity : BaseActivity() {
                     menuToggleToast?.cancel()
                     menuToggleToast = toast(if (enabled) MR.strings.on else MR.strings.off)
                 },
+                translateEnabled = translateConfig.enabled,
+                onClickTranslate = ::toggleTranslate,
+                onLongClickTranslate = { showTranslateDialog = true },
                 onClickSettings = viewModel::openSettingsDialog,
             )
+
+            val translateQuota by translateManager.quota.collectAsState()
+            if (showTranslateDialog) {
+                TranslateLanguageDialog(
+                    config = translateConfig,
+                    chaptersRemaining = translateQuota.chaptersRemaining,
+                    onSelectLanguage = { lang ->
+                        translateManager.setTargetLang(lang)
+                        if (!translateManager.config.value.enabled) toggleTranslate()
+                    },
+                    onSelectStyle = translateManager::setStyle,
+                    onDismissRequest = { showTranslateDialog = false },
+                )
+            }
+
+            val dailyLimitResetAt by translateDailyLimitResetAt.collectAsState()
+            if (dailyLimitResetAt > 0L) {
+                val resetText = if (dailyLimitResetAt > 1L) {
+                    DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+                        .format(Date(dailyLimitResetAt))
+                } else {
+                    ""
+                }
+                AlertDialog(
+                    onDismissRequest = { translateDailyLimitResetAt.value = 0L },
+                    title = {
+                        Text(stringResource(MR.strings.verse_translate_daily_limit_title))
+                    },
+                    text = {
+                        Text(
+                            stringResource(
+                                MR.strings.verse_translate_daily_limit_body,
+                                translateQuota.dailyLimit,
+                                resetText,
+                            ),
+                        )
+                    },
+                    confirmButton = {
+                        Button(onClick = { translateDailyLimitResetAt.value = 0L }) {
+                            Text(stringResource(MR.strings.action_ok))
+                        }
+                    },
+                )
+            }
 
             val hintSeen by readerPreferences.readerModeHintSeen().collectAsState()
             if (!hintSeen) {
@@ -720,6 +949,7 @@ class ReaderActivity : BaseActivity() {
      */
     fun onPageSelected(page: ReaderPage) {
         viewModel.onPageSelected(page)
+        page.chapter.pages?.let { prefetchTranslate(it, fromIndex = page.index) }
     }
 
     /**

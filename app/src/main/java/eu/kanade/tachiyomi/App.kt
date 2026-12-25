@@ -50,6 +50,7 @@ import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.network.NetworkPreferences
 import eu.kanade.tachiyomi.security.AppSignatureGuard
 import eu.kanade.tachiyomi.ui.base.delegate.SecureActivityDelegate
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateQueueManager
 import eu.kanade.tachiyomi.util.system.GLUtil
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import eu.kanade.tachiyomi.util.system.WebViewUtil
@@ -121,6 +122,12 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         if (isErrorHandlerProcess) {
             setAppCompatDelegateThemeMode(Injekt.get<UiPreferences>().themeMode().get())
             return
+        }
+
+        // Instantiate the translation queue at app start so persisted
+        // jobs recover/resume without waiting for a detail screen.
+        ProcessLifecycleOwner.get().lifecycleScope.launchIO {
+            runCatching { Injekt.get<TranslateQueueManager>() }
         }
 
         setupNotificationChannels()

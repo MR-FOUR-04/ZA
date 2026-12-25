@@ -2054,10 +2054,16 @@ fun workStatusLabel(status: Long, isAnime: Boolean): String? {
 fun workProviderStatusLabel(rawStatus: String?): String? {
     val raw = rawStatus?.takeIf { it.isNotBlank() } ?: return null
     return when (raw.uppercase().replace('-', '_').replace(' ', '_')) {
-        "RELEASING", "CURRENTLY_PUBLISHING", "CURRENTLY_AIRING", "PUBLISHING" ->
+        "RELEASING", "CURRENTLY_PUBLISHING", "CURRENTLY_AIRING", "PUBLISHING", "ONGOING" ->
             stringResource(MR.strings.ongoing)
 
-        "FINISHED", "FINISHED_AIRING" -> stringResource(MR.strings.completed)
+        "FINISHED", "FINISHED_AIRING", "COMPLETED" -> stringResource(MR.strings.completed)
+
+        "UPCOMING" -> stringResource(MR.strings.label_upcoming)
+
+        "DROPPED" -> stringResource(MR.strings.dropped)
+
+        "LICENSED" -> stringResource(MR.strings.licensed)
 
         "NOT_YET_RELEASED", "NOT_YET_AIRED", "NOT_YET_PUBLISHED" ->
             stringResource(MR.strings.label_upcoming)

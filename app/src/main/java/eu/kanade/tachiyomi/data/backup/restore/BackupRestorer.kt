@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.Uri
 import eu.kanade.tachiyomi.data.backup.BackupDecoder
 import eu.kanade.tachiyomi.data.backup.BackupNotifier
+import eu.kanade.tachiyomi.data.backup.importer.LibraryImportLogic
+import eu.kanade.tachiyomi.data.backup.importer.SeasonEntryRef
 import eu.kanade.tachiyomi.data.backup.models.BackupAnime
 import eu.kanade.tachiyomi.data.backup.models.BackupCategory
 import eu.kanade.tachiyomi.data.backup.models.BackupCustomButtons
@@ -40,6 +42,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Collections
 import java.util.Date
+import java.util.IdentityHashMap
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -219,11 +222,59 @@ class BackupRestorer(
         backupAnimes: List<BackupAnime>,
         backupAnimeCategories: List<BackupCategory>,
     ) = launch {
+        val backupAnimeIds = backupAnimes.mapNotNull { it.id }.toSet()
+        // Same season classification as the importer: a season
+        // attaches only to a root parent. Self-parent, nested and
+        // cyclic seasons cannot attach anywhere; report them in
+        // the error log instead of vanishing them silently.
+        // Orphans (parent missing from the file) keep the
+        // long-standing standalone restore below.
+        val classification = LibraryImportLogic.classifySeasons(
+            backupAnimes.mapIndexed { index, anime ->
+                SeasonEntryRef(index, anime.id, anime.parentId)
+            },
+        )
+        val invalidSeasonIndexes = classification.invalidSeasonIndexes.toSet()
+        val indexByEntry = IdentityHashMap<BackupAnime, Int>()
+        backupAnimes.forEachIndexed { index, anime -> indexByEntry[anime] = index }
         animeRestorer.sortByNew(backupAnimes)
             .forEach {
                 ensureActive()
 
-                val seasons = backupAnimes.filter { s -> s.parentId == it.id }
+                val parentId = it.parentId
+                if (parentId != null && parentId in backupAnimeIds) {
+                    if (indexByEntry[it] in invalidSeasonIndexes) {
+                        // Self-parent / nested / cyclic season: no
+                        // root parent exists to attach it to.
+                        errors.add(
+                            Date() to "${it.title}: season without a root " +
+                                "parent work in the backup; skipped",
+                        )
+                    }
+                    // Valid season: restored (with episodes/
+                    // categories/tracking) under its parent below.
+                    // Restoring it again standalone would re-apply
+                    // the backup's foreign parent id over the
+                    // corrected one.
+                    val progress = restoreProgress.incrementAndGet()
+                    notifier.showRestoreProgress(it.title, progress, restoreAmount, isSync)
+                    return@forEach
+                }
+                if (parentId != null) {
+                    // Orphan season: parent missing from the file.
+                    // Restore it as a standalone work rather than
+                    // pointing it at a foreign database id.
+                    it.parentId = null
+                }
+                // A null id must match no seasons: parentId == null
+                // entries are roots, not this entry's seasons.
+                val seasons = if (it.id == null) {
+                    emptyList()
+                } else {
+                    classification.validSeasonsByParentIndex[indexByEntry[it]]
+                        .orEmpty()
+                        .map { seasonIndex -> backupAnimes[seasonIndex] }
+                }
                 try {
                     animeRestorer.restore(it, backupAnimeCategories, seasons)
                 } catch (e: Exception) {

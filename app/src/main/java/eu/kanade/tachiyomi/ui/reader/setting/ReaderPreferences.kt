@@ -56,6 +56,12 @@ class ReaderPreferences(
 
     fun readerModeHintSeen() = preferenceStore.getBoolean("pref_verse_reader_mode_hint_seen", false)
 
+    /** Target language for AI chapter translation; empty means follow the app language. */
+    fun verseTranslateTargetLang() = preferenceStore.getString("pref_verse_translate_target_lang", "")
+
+    /** Translation style: "formal" or "dialect" (dialect only offered for Arabic). */
+    fun verseTranslateStyle() = preferenceStore.getString("pref_verse_translate_style", "formal")
+
     fun fullscreen() = preferenceStore.getBoolean("fullscreen", true)
 
     fun cutoutShort() = preferenceStore.getBoolean("cutout_short", true)

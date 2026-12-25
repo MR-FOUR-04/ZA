@@ -52,17 +52,26 @@ class MangaRestorer(
             )
     }
 
+    /**
+     * [preserveExistingMetadata] is for AniList merges retargeted
+     * onto an existing library entry: only progress / tracker /
+     * categories merge, and the existing entry's metadata (title,
+     * dateAdded, cover, flags, version, ...) is never overwritten
+     * by the incoming pseudo-source entry. A missing entry still
+     * restores as new, as a fallback.
+     */
     suspend fun restore(
         backupManga: BackupManga,
         backupCategories: List<BackupCategory>,
+        preserveExistingMetadata: Boolean = false,
     ) {
         handler.await(inTransaction = true) {
             val dbManga = findExistingManga(backupManga)
             val manga = backupManga.getMangaImpl()
-            val restoredManga = if (dbManga == null) {
-                restoreNewManga(manga)
-            } else {
-                restoreExistingManga(manga, dbManga)
+            val restoredManga = when {
+                dbManga == null -> restoreNewManga(manga)
+                preserveExistingMetadata -> preserveExistingManga(manga, dbManga)
+                else -> restoreExistingManga(manga, dbManga)
             }
 
             restoreMangaDetails(
@@ -79,6 +88,15 @@ class MangaRestorer(
 
     private suspend fun findExistingManga(backupManga: BackupManga): Manga? {
         return getMangaByUrlAndSourceId.await(backupManga.url, backupManga.source)
+    }
+
+    /** Existing entry untouched except a favorite flip if needed. */
+    private suspend fun preserveExistingManga(manga: Manga, dbManga: Manga): Manga {
+        return if (!dbManga.favorite && manga.favorite) {
+            updateManga(dbManga.copy(favorite = true))
+        } else {
+            dbManga
+        }
     }
 
     private suspend fun restoreExistingManga(manga: Manga, dbManga: Manga): Manga {
@@ -162,24 +180,17 @@ class MangaRestorer(
                     return@mapNotNull null
                 }
 
-                // Update to an existing chapter
-                var updatedChapter = chapter
+                // Update to an existing chapter. Progress only ever
+                // moves forward: read is sticky and lastPageRead is
+                // the furthest point either side reached.
+                chapter
                     .copyFrom(dbChapter)
                     .copy(
                         id = dbChapter.id,
                         bookmark = chapter.bookmark || dbChapter.bookmark,
+                        read = chapter.read || dbChapter.read,
+                        lastPageRead = max(chapter.lastPageRead, dbChapter.lastPageRead),
                     )
-                if (dbChapter.read && !updatedChapter.read) {
-                    updatedChapter = updatedChapter.copy(
-                        read = true,
-                        lastPageRead = dbChapter.lastPageRead,
-                    )
-                } else if (updatedChapter.lastPageRead == 0L && dbChapter.lastPageRead != 0L) {
-                    updatedChapter = updatedChapter.copy(
-                        lastPageRead = dbChapter.lastPageRead,
-                    )
-                }
-                updatedChapter
             }
             .partition { it.id > 0 }
 
@@ -313,10 +324,16 @@ class MangaRestorer(
             }
         }
 
-        if (mangaCategoriesToUpdate.isNotEmpty()) {
+        // Union, never replace: categories the user put this work
+        // in inside Verse survive a restore/import that does not
+        // know about them. Only missing links are inserted.
+        val existingCategoryIds = getCategories.await(manga.id).map { it.id }.toSet()
+        val missing = mangaCategoriesToUpdate
+            .distinctBy { it.second }
+            .filter { it.second !in existingCategoryIds }
+        if (missing.isNotEmpty()) {
             handler.await(true) {
-                mangas_categoriesQueries.deleteMangaCategoryByMangaId(manga.id)
-                mangaCategoriesToUpdate.forEach { (mangaId, categoryId) ->
+                missing.forEach { (mangaId, categoryId) ->
                     mangas_categoriesQueries.insert(mangaId, categoryId)
                 }
             }
@@ -381,11 +398,22 @@ class MangaRestorer(
                     return@mapNotNull null
                 }
 
-                // Update to an existing track
+                // Update to an existing track. Progress/score only
+                // move forward, and an existing libraryId is never
+                // wiped by a backup that carries 0 (e.g. AniList
+                // username import).
                 dbTrack.copy(
                     remoteId = track.remoteId,
-                    libraryId = track.libraryId,
+                    libraryId = track.libraryId.takeIf { it != 0L } ?: dbTrack.libraryId,
                     lastChapterRead = max(dbTrack.lastChapterRead, track.lastChapterRead),
+                    totalChapters = max(dbTrack.totalChapters, track.totalChapters),
+                    status = if (track.lastChapterRead >= dbTrack.lastChapterRead) {
+                        track.status
+                    } else {
+                        dbTrack.status
+                    },
+                    score = max(dbTrack.score, track.score),
+                    remoteUrl = track.remoteUrl.ifBlank { dbTrack.remoteUrl },
                 )
             }
             .partition { it.id > 0 }

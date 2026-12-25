@@ -24,6 +24,7 @@ import tachiyomi.i18n.label_backup
 import tachiyomi.i18n.label_library
 import tachiyomi.i18n.label_recent_updates
 import tachiyomi.i18n.pref_incognito_mode
+import tachiyomi.i18n.verse_translate_notification_title
 
 /**
  * Class to manage the basic information of all the notifications used in the app.
@@ -125,6 +126,16 @@ object Notifications {
     const val ID_EXTENSION_INSTALLER = -402
     const val ID_DOWNLOAD_ALL = -403
 
+    /**
+     * Notification channel and id used by the chapter-translation queue.
+     */
+    const val CHANNEL_TRANSLATE_PROGRESS = "translate_progress_channel"
+    const val ID_TRANSLATE_QUEUE = -1001
+
+    /** Foreground notification of the resume worker (distinct from the
+     * queue service's, so neither cancels the other's). */
+    const val ID_TRANSLATE_RESUME = -1002
+
     private val deprecatedChannels = listOf(
         "downloader_channel",
         "downloader_complete_channel",
@@ -223,6 +234,12 @@ object Notifications {
                 buildNotificationChannel(CHANNEL_EXTENSIONS_UPDATE, IMPORTANCE_DEFAULT) {
                     setGroup(GROUP_APK_UPDATES)
                     setName(context.stringResource(MR.strings.channel_ext_updates))
+                },
+                buildNotificationChannel(CHANNEL_TRANSLATE_PROGRESS, IMPORTANCE_LOW) {
+                    setName(
+                        context.stringResource(MR.strings.verse_translate_notification_title),
+                    )
+                    setShowBadge(false)
                 },
             ),
         )

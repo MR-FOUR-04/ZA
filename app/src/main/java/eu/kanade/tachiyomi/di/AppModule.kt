@@ -50,6 +50,8 @@ import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.source.anime.AndroidAnimeSourceManager
 import eu.kanade.tachiyomi.source.manga.AndroidMangaSourceManager
 import eu.kanade.tachiyomi.ui.player.ExternalIntents
+import eu.kanade.tachiyomi.ui.reader.translate.ReaderTranslateManager
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateQueueManager
 import io.requery.android.database.sqlite.RequerySQLiteOpenHelperFactory
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.protobuf.ProtoBuf
@@ -236,6 +238,8 @@ class AppModule(val app: Application) : InjektModule {
         addSingletonFactory { VerseTokenStore(app, get()) }
         addSingletonFactory { VerseLocalSocialStore(app, get()) }
         addSingletonFactory { VerseBackendApi(get(), get(), get(), get()) }
+        addSingletonFactory { ReaderTranslateManager(app, get(), get()) }
+        addSingletonFactory { TranslateQueueManager(app, get()) }
         addSingletonFactory { VerseAiStore(app, get()) }
         addSingletonFactory { VerseAiSourceIndex(get(), get(), get(), get(), get()) }
         addSingletonFactory {

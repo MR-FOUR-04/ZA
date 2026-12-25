@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,8 +36,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.ImageSearch
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ButtonDefaults
@@ -113,6 +116,7 @@ import eu.kanade.tachiyomi.ui.browse.anime.source.browse.BrowseAnimeSourceScreen
 import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
 import eu.kanade.tachiyomi.ui.browse.verse.CompactErrorRow
 import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
+import eu.kanade.tachiyomi.ui.browse.vibe.VibeSearchScreen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
@@ -163,6 +167,10 @@ import tachiyomi.i18n.verse_search_genre_chip
 import tachiyomi.i18n.verse_search_locals_only_language_hidden
 import tachiyomi.i18n.verse_search_locals_only_sources_off
 import tachiyomi.i18n.verse_search_locals_only_tier_hidden
+import tachiyomi.i18n.verse_vibe_cover_subtitle
+import tachiyomi.i18n.verse_vibe_cover_title
+import tachiyomi.i18n.verse_vibe_entry
+import tachiyomi.i18n.verse_vibe_entry_subtitle
 import tachiyomi.i18n.work_type_anime
 import tachiyomi.i18n.work_type_manga
 import tachiyomi.i18n.work_type_manhua
@@ -545,6 +553,10 @@ data class UnifiedSearchScreen(
                     onPopularSearchClick = { title ->
                         screenModel.updateQuery(title)
                         screenModel.search()
+                    },
+                    onVibeSearchClick = { coverFirst ->
+                        screenModel.cancelAutoOpen()
+                        navigator.push(VibeSearchScreen(coverFirst = coverFirst))
                     },
                     onShowMore = { section ->
                         screenModel.cancelAutoOpen()
@@ -1339,6 +1351,7 @@ private fun ColumnScope.ResultsList(
     onItemClick: (UnifiedSearchScreenModel.UnifiedItem) -> Unit,
     onTrendingClick: (TrendingWork) -> Unit,
     onPopularSearchClick: (String) -> Unit,
+    onVibeSearchClick: (Boolean) -> Unit,
     onShowMore: (UnifiedSearchSection<UnifiedSearchScreenModel.UnifiedItem>) -> Unit,
     onRetryAll: () -> Unit,
     onAddSources: () -> Unit,
@@ -1409,45 +1422,54 @@ private fun ColumnScope.ResultsList(
                 }
 
                 state.sourcesHiddenByTier -> TerminalState(header = header) {
-                    EmptyState(
-                        message = stringResource(MR.strings.verse_discover_sources_tier_hidden),
-                        actionLabel = stringResource(
-                            MR.strings.verse_discover_change_content_setting,
-                        ),
-                        onAction = onChangeTier,
-                        // Shield for the setting, Tune on its action:
-                        // the same tier-hidden treatment app-wide.
-                        icon = Icons.Outlined.Shield,
-                        actionIcon = Icons.Outlined.Tune,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EmptyState(
+                            message = stringResource(MR.strings.verse_discover_sources_tier_hidden),
+                            actionLabel = stringResource(
+                                MR.strings.verse_discover_change_content_setting,
+                            ),
+                            onAction = onChangeTier,
+                            // Shield for the setting, Tune on its action:
+                            // the same tier-hidden treatment app-wide.
+                            icon = Icons.Outlined.Shield,
+                            actionIcon = Icons.Outlined.Tune,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
 
                 state.sourcesHiddenByLanguage -> TerminalState(header = header) {
-                    EmptyState(
-                        message = stringResource(MR.strings.verse_discover_sources_language_hidden),
-                        actionLabel = stringResource(MR.strings.verse_discover_open_sources),
-                        onAction = onAddSources,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EmptyState(
+                            message = stringResource(MR.strings.verse_discover_sources_language_hidden),
+                            actionLabel = stringResource(MR.strings.verse_discover_open_sources),
+                            onAction = onAddSources,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
 
                 else -> TerminalState(header = header) {
-                    EmptyState(
-                        message = stringResource(
-                            if (state.hasInstalledSources) {
-                                MR.strings.verse_discover_search_sources_off
-                            } else {
-                                MR.strings.verse_discover_search_no_sources
-                            },
-                        ),
-                        actionLabel = stringResource(
-                            if (state.hasInstalledSources) {
-                                MR.strings.verse_discover_open_sources
-                            } else {
-                                MR.strings.home_empty_add_sources
-                            },
-                        ),
-                        onAction = onAddSources,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EmptyState(
+                            message = stringResource(
+                                if (state.hasInstalledSources) {
+                                    MR.strings.verse_discover_search_sources_off
+                                } else {
+                                    MR.strings.verse_discover_search_no_sources
+                                },
+                            ),
+                            actionLabel = stringResource(
+                                if (state.hasInstalledSources) {
+                                    MR.strings.verse_discover_open_sources
+                                } else {
+                                    MR.strings.home_empty_add_sources
+                                },
+                            ),
+                            onAction = onAddSources,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
             }
             return
@@ -1474,6 +1496,7 @@ private fun ColumnScope.ResultsList(
                     onRetry = onRetryPrompt,
                     onTrendingClick = onTrendingClick,
                     onPopularSearchClick = onPopularSearchClick,
+                    onVibeSearchClick = onVibeSearchClick,
                     onClearFilters = onClearFilters,
                     onChangeTier = onChangeTier,
                 )
@@ -1492,10 +1515,13 @@ private fun ColumnScope.ResultsList(
             !state.isQueryStale &&
             state.totalFailure -> {
             TerminalState(header = header) {
-                ErrorState(
-                    message = stringResource(MR.strings.verse_discover_search_unreachable),
-                    onRetry = onRetryAll,
-                )
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    ErrorState(
+                        message = stringResource(MR.strings.verse_discover_search_unreachable),
+                        onRetry = onRetryAll,
+                    )
+                    VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                }
             }
             return
         }
@@ -1528,13 +1554,16 @@ private fun ColumnScope.ResultsList(
                 // local source that failed must not be masked
                 // by "add sources" when a retry is its fix.
                 state.partialFailure -> TerminalState(header = header) {
-                    ErrorState(
-                        message = stringResource(
-                            MR.strings.verse_discover_search_partial_empty,
-                            searchLabel,
-                        ),
-                        onRetry = onRetryAll,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        ErrorState(
+                            message = stringResource(
+                                MR.strings.verse_discover_search_partial_empty,
+                                searchLabel,
+                            ),
+                            onRetry = onRetryAll,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
 
                 // The content setting hides every extension
@@ -1547,16 +1576,19 @@ private fun ColumnScope.ResultsList(
                 // still outranks it, with the banner naming
                 // this blocker beside the retry.
                 state.tierHiddenBehindLocals -> TerminalState(header = header) {
-                    EmptyState(
-                        message = stringResource(
-                            MR.strings.verse_search_locals_only_tier_hidden,
-                        ),
-                        actionLabel = stringResource(
-                            MR.strings.verse_discover_change_content_setting,
-                        ),
-                        onAction = onChangeTier,
-                        actionIcon = Icons.Outlined.Tune,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EmptyState(
+                            message = stringResource(
+                                MR.strings.verse_search_locals_only_tier_hidden,
+                            ),
+                            actionLabel = stringResource(
+                                MR.strings.verse_discover_change_content_setting,
+                            ),
+                            onAction = onChangeTier,
+                            actionIcon = Icons.Outlined.Tune,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
 
                 // Extension sources are installed but the
@@ -1566,32 +1598,38 @@ private fun ColumnScope.ResultsList(
                 // Second among the behind-locals diagnoses,
                 // mirroring the banner's precedence.
                 state.languageHiddenBehindLocals -> TerminalState(header = header) {
-                    EmptyState(
-                        message = stringResource(
-                            MR.strings.verse_search_locals_only_language_hidden,
-                        ),
-                        actionLabel = stringResource(
-                            MR.strings.verse_discover_open_sources,
-                        ),
-                        onAction = onAddSources,
-                        actionIcon = Icons.Filled.Add,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EmptyState(
+                            message = stringResource(
+                                MR.strings.verse_search_locals_only_language_hidden,
+                            ),
+                            actionLabel = stringResource(
+                                MR.strings.verse_discover_open_sources,
+                            ),
+                            onAction = onAddSources,
+                            actionIcon = Icons.Filled.Add,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
 
                 // Extension sources are installed but every one
                 // is turned off, so only the locals searched:
                 // same treatment, last of the three.
                 state.turnedOffBehindLocals -> TerminalState(header = header) {
-                    EmptyState(
-                        message = stringResource(
-                            MR.strings.verse_search_locals_only_sources_off,
-                        ),
-                        actionLabel = stringResource(
-                            MR.strings.verse_discover_open_sources,
-                        ),
-                        onAction = onAddSources,
-                        actionIcon = Icons.Filled.Add,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EmptyState(
+                            message = stringResource(
+                                MR.strings.verse_search_locals_only_sources_off,
+                            ),
+                            actionLabel = stringResource(
+                                MR.strings.verse_discover_open_sources,
+                            ),
+                            onAction = onAddSources,
+                            actionIcon = Icons.Filled.Add,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
 
                 // No extension source is installed, so only the
@@ -1601,41 +1639,50 @@ private fun ColumnScope.ResultsList(
                 // state names that blocker and its one fix —
                 // adding sources — instead of blaming the query.
                 !state.hasInstalledSources -> TerminalState(header = header) {
-                    EmptyState(
-                        message = stringResource(
-                            MR.strings.verse_discover_search_no_match_no_sources,
-                            searchLabel,
-                        ),
-                        actionLabel = stringResource(MR.strings.home_empty_add_sources),
-                        onAction = onAddSources,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EmptyState(
+                            message = stringResource(
+                                MR.strings.verse_discover_search_no_match_no_sources,
+                                searchLabel,
+                            ),
+                            actionLabel = stringResource(MR.strings.home_empty_add_sources),
+                            onAction = onAddSources,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
 
                 state.hasActiveFilters -> TerminalState(header = header) {
-                    EmptyState(
-                        message = stringResource(MR.strings.verse_discover_no_results),
-                        actionLabel = stringResource(MR.strings.browse_clear_filters),
-                        onAction = onClearFilters,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EmptyState(
+                            message = stringResource(MR.strings.verse_discover_no_results),
+                            actionLabel = stringResource(MR.strings.browse_clear_filters),
+                            onAction = onClearFilters,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
 
                 else -> TerminalState(header = header) {
-                    EmptyState(
-                        message = stringResource(
-                            MR.strings.verse_discover_no_match,
-                            searchLabel,
-                        ),
-                        // In genre mode this button clears the genre,
-                        // and says so.
-                        actionLabel = stringResource(
-                            if (state.activeGenre != null) {
-                                MR.strings.verse_search_clear_genre
-                            } else {
-                                MR.strings.verse_discover_clear_search
-                            },
-                        ),
-                        onAction = onClearSearch,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EmptyState(
+                            message = stringResource(
+                                MR.strings.verse_discover_no_match,
+                                searchLabel,
+                            ),
+                            // In genre mode this button clears the genre,
+                            // and says so.
+                            actionLabel = stringResource(
+                                if (state.activeGenre != null) {
+                                    MR.strings.verse_search_clear_genre
+                                } else {
+                                    MR.strings.verse_discover_clear_search
+                                },
+                            ),
+                            onAction = onClearSearch,
+                        )
+                        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
+                    }
                 }
             }
             return
@@ -1836,6 +1883,77 @@ private fun ColumnScope.TerminalState(
  * banners jointly with this content.
  */
 @Composable
+private fun VibeEntryCard(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        shape = RoundedCornerShape(VerseRadius.card),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = modifier.clickable(onClick = onClick),
+    ) {
+        Column(
+            modifier = Modifier.padding(VerseSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(VerseSpacing.xs),
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = verseGoldTextColor(),
+                modifier = Modifier.size(24.dp),
+            )
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/**
+ * Vibe + cover search entry cards, shared by the prompt state and the
+ * no-results state: when sources find nothing, describing the mood or
+ * picking a cover is exactly the next tap that can still succeed.
+ */
+@Composable
+private fun VibeEntryCards(onVibeSearchClick: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = VerseSpacing.screen, vertical = VerseSpacing.md),
+        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
+    ) {
+        VibeEntryCard(
+            icon = Icons.Filled.AutoAwesome,
+            title = stringResource(MR.strings.verse_vibe_entry),
+            subtitle = stringResource(MR.strings.verse_vibe_entry_subtitle),
+            onClick = { onVibeSearchClick(false) },
+            modifier = Modifier.weight(1f),
+        )
+        VibeEntryCard(
+            icon = Icons.Outlined.ImageSearch,
+            title = stringResource(MR.strings.verse_vibe_cover_title),
+            subtitle = stringResource(MR.strings.verse_vibe_cover_subtitle),
+            onClick = { onVibeSearchClick(true) },
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
 private fun SearchPrompt(
     trending: List<TrendingWork>,
     isLoading: Boolean,
@@ -1845,6 +1963,7 @@ private fun SearchPrompt(
     onRetry: () -> Unit,
     onTrendingClick: (TrendingWork) -> Unit,
     onPopularSearchClick: (String) -> Unit,
+    onVibeSearchClick: (Boolean) -> Unit,
     onClearFilters: () -> Unit,
     onChangeTier: () -> Unit,
 ) {
@@ -1859,6 +1978,10 @@ private fun SearchPrompt(
     Column(
         modifier = Modifier.fillMaxWidth(),
     ) {
+        // Vibe + cover search entries: describe the mood or pick a
+        // cover and Verse AI does the finding. Above trending because
+        // this is the discovery path no source search can answer.
+        VibeEntryCards(onVibeSearchClick = onVibeSearchClick)
         Text(
             text = stringResource(MR.strings.verse_discover_search_prompt),
             style = MaterialTheme.typography.bodyMedium,

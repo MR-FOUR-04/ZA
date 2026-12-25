@@ -4,6 +4,7 @@ import android.content.Context
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.domain.ai.VerseAiCandidate
@@ -38,6 +39,7 @@ class VerseAiStore(
     private val memoriesFile = File(dir, "memories.json")
     private val tombstonesFile = File(dir, "tombstones.json")
     private val sourceIndexFile = File(dir, "source_index.json")
+    private val vibeRecentsFile = File(dir, "vibe_recents.json")
     private val mutex = Mutex()
 
     suspend fun loadConversations(): List<VerseAiConversation> = withIOContext {
@@ -130,6 +132,23 @@ class VerseAiStore(
         }
     }
 
+    /** Recent vibe-search descriptions, most recent first (local only). */
+    suspend fun loadVibeRecents(): List<String> = withIOContext {
+        mutex.withLock {
+            readList(vibeRecentsFile, ListSerializer(String.serializer()))
+        }
+    }
+
+    suspend fun saveVibeRecents(recents: List<String>) = withIOContext {
+        mutex.withLock {
+            writeList(
+                vibeRecentsFile,
+                ListSerializer(String.serializer()),
+                recents.take(MAX_VIBE_RECENTS),
+            )
+        }
+    }
+
     private fun readTombstones(): VerseAiTombstones {
         return readValue(tombstonesFile, VerseAiTombstones.serializer()) ?: VerseAiTombstones()
     }
@@ -215,6 +234,7 @@ class VerseAiStore(
 
     private companion object {
         const val MAX_CONVERSATIONS = 50
+        const val MAX_VIBE_RECENTS = 10
         const val MAX_MEMORIES = 50
         const val MAX_INDEXED_CANDIDATES = 400
         const val MAX_TOMBSTONES = 500

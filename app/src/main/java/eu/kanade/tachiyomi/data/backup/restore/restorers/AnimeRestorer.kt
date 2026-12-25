@@ -52,45 +52,88 @@ class AnimeRestorer(
             )
     }
 
+    /**
+     * [preserveExistingMetadata] is for merges onto an existing
+     * library entry (AniList retarget, or a new season under an
+     * existing parent): the existing entry's metadata (title,
+     * dateAdded, cover, backgroundUrl, seasonNumber, flags,
+     * version, ...) is never overwritten; only progress /
+     * tracker / categories merge. [restoreParentDetails] = false
+     * additionally leaves the parent's own episodes / categories /
+     * tracking / history alone, restoring only its seasons.
+     * Missing entries still restore as new, as a fallback.
+     */
     suspend fun restore(
         backupAnime: BackupAnime,
         backupCategories: List<BackupCategory>,
         backupSeasons: List<BackupAnime>,
+        preserveExistingMetadata: Boolean = false,
+        restoreParentDetails: Boolean = true,
     ) {
         handler.await(inTransaction = true) {
             val dbAnime = findExistingAnime(backupAnime)
             val anime = backupAnime.getAnimeImpl()
-            val restoredAnime = if (dbAnime == null) {
-                restoreNewAnime(anime)
-            } else {
-                restoreExistingAnime(anime, dbAnime)
+            val restoredAnime = when {
+                dbAnime == null -> restoreNewAnime(anime)
+                preserveExistingMetadata -> preserveExistingAnime(anime, dbAnime)
+                else -> restoreExistingAnime(anime, dbAnime)
             }
 
             backupSeasons.forEach { bs ->
-                val dbAnime = findExistingAnime(bs)
-                val anime = bs.getAnimeImpl().copy(
+                val dbSeason = findExistingAnime(bs)
+                val season = bs.getAnimeImpl().copy(
                     parentId = restoredAnime.id,
                 )
-                if (dbAnime == null) {
-                    restoreNewAnime(anime)
-                } else {
-                    restoreExistingAnime(anime, dbAnime)
+                val restoredSeason = when {
+                    dbSeason == null -> restoreNewAnime(season)
+                    preserveExistingMetadata -> preserveExistingAnime(season, dbSeason)
+                    else -> restoreExistingAnime(season, dbSeason)
                 }
+                // A season is a full entry: its episodes, categories,
+                // tracking and history restore under the corrected
+                // parent id, not just the season row itself.
+                restoreAnimeDetails(
+                    anime = restoredSeason,
+                    episodes = bs.episodes,
+                    categories = bs.categories,
+                    backupCategories = backupCategories,
+                    history = bs.history,
+                    tracks = bs.tracking,
+                )
             }
 
-            restoreAnimeDetails(
-                anime = restoredAnime,
-                episodes = backupAnime.episodes,
-                categories = backupAnime.categories,
-                backupCategories = backupCategories,
-                history = backupAnime.history,
-                tracks = backupAnime.tracking,
-            )
+            if (restoreParentDetails) {
+                restoreAnimeDetails(
+                    anime = restoredAnime,
+                    episodes = backupAnime.episodes,
+                    categories = backupAnime.categories,
+                    backupCategories = backupCategories,
+                    history = backupAnime.history,
+                    tracks = backupAnime.tracking,
+                )
+            }
         }
     }
 
     private suspend fun findExistingAnime(backupAnime: BackupAnime): Anime? {
         return getAnimeByUrlAndSourceId.await(backupAnime.url, backupAnime.source)
+    }
+
+    /**
+     * Existing entry untouched except a favorite flip and, for a
+     * season, re-parenting under the corrected parent. An
+     * incoming null parentId never detaches an existing season.
+     */
+    private suspend fun preserveExistingAnime(anime: Anime, dbAnime: Anime): Anime {
+        val targetParentId = anime.parentId ?: dbAnime.parentId
+        val targetFavorite = dbAnime.favorite || anime.favorite
+        return if (dbAnime.parentId != targetParentId || dbAnime.favorite != targetFavorite) {
+            updateAnime(
+                dbAnime.copy(parentId = targetParentId, favorite = targetFavorite),
+            )
+        } else {
+            dbAnime
+        }
     }
 
     private suspend fun restoreExistingAnime(anime: Anime, dbAnime: Anime): Anime {
@@ -183,25 +226,19 @@ class AnimeRestorer(
                     return@mapNotNull null
                 }
 
-                // Update to an existing episode
-                var updatedEpisode = episode
+                // Update to an existing episode. Progress only ever
+                // moves forward: seen is sticky and lastSecondSeen
+                // is the furthest point either side reached.
+                episode
                     .copyFrom(dbEpisode)
                     .copy(
                         id = dbEpisode.id,
                         bookmark = episode.bookmark || dbEpisode.bookmark,
                         fillermark = episode.fillermark || dbEpisode.fillermark,
+                        seen = episode.seen || dbEpisode.seen,
+                        lastSecondSeen = max(episode.lastSecondSeen, dbEpisode.lastSecondSeen),
+                        totalSeconds = max(episode.totalSeconds, dbEpisode.totalSeconds),
                     )
-                if (dbEpisode.seen && !updatedEpisode.seen) {
-                    updatedEpisode = updatedEpisode.copy(
-                        seen = true,
-                        lastSecondSeen = dbEpisode.lastSecondSeen,
-                    )
-                } else if (updatedEpisode.lastSecondSeen == 0L && dbEpisode.lastSecondSeen != 0L) {
-                    updatedEpisode = updatedEpisode.copy(
-                        lastSecondSeen = dbEpisode.lastSecondSeen,
-                    )
-                }
-                updatedEpisode
             }
             .partition { it.id > 0 }
 
@@ -348,10 +385,16 @@ class AnimeRestorer(
             }
         }
 
-        if (animeCategoriesToUpdate.isNotEmpty()) {
+        // Union, never replace: categories the user put this work
+        // in inside Verse survive a restore/import that does not
+        // know about them. Only missing links are inserted.
+        val existingCategoryIds = getCategories.await(anime.id).map { it.id }.toSet()
+        val missing = animeCategoriesToUpdate
+            .distinctBy { it.second }
+            .filter { it.second !in existingCategoryIds }
+        if (missing.isNotEmpty()) {
             handler.await(true) {
-                animes_categoriesQueries.deleteAnimeCategoryByAnimeId(anime.id)
-                animeCategoriesToUpdate.forEach { (animeId, categoryId) ->
+                missing.forEach { (animeId, categoryId) ->
                     animes_categoriesQueries.insert(animeId, categoryId)
                 }
             }
@@ -414,11 +457,22 @@ class AnimeRestorer(
                     return@mapNotNull null
                 }
 
-                // Update to an existing track
+                // Update to an existing track. Progress/score only
+                // move forward, and an existing libraryId is never
+                // wiped by a backup that carries 0 (e.g. AniList
+                // username import).
                 dbTrack.copy(
                     remoteId = track.remoteId,
-                    libraryId = track.libraryId,
+                    libraryId = track.libraryId.takeIf { it != 0L } ?: dbTrack.libraryId,
                     lastEpisodeSeen = max(dbTrack.lastEpisodeSeen, track.lastEpisodeSeen),
+                    totalEpisodes = max(dbTrack.totalEpisodes, track.totalEpisodes),
+                    status = if (track.lastEpisodeSeen >= dbTrack.lastEpisodeSeen) {
+                        track.status
+                    } else {
+                        dbTrack.status
+                    },
+                    score = max(dbTrack.score, track.score),
+                    remoteUrl = track.remoteUrl.ifBlank { dbTrack.remoteUrl },
                 )
             }
             .partition { it.id > 0 }

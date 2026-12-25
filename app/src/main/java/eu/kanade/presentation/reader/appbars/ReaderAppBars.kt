@@ -63,6 +63,9 @@ fun ReaderAppBars(
     onClickOrientation: () -> Unit,
     cropEnabled: Boolean,
     onClickCropBorder: () -> Unit,
+    translateEnabled: Boolean,
+    onClickTranslate: () -> Unit,
+    onLongClickTranslate: () -> Unit,
     onClickSettings: () -> Unit,
 ) {
     val isRtl = viewer is R2LPagerViewer
@@ -161,6 +164,9 @@ fun ReaderAppBars(
                     onClickOrientation = onClickOrientation,
                     cropEnabled = cropEnabled,
                     onClickCropBorder = onClickCropBorder,
+                    translateEnabled = translateEnabled,
+                    onClickTranslate = onClickTranslate,
+                    onLongClickTranslate = onLongClickTranslate,
                     onClickSettings = onClickSettings,
                 )
             }

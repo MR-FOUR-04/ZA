@@ -14,6 +14,10 @@ import tachiyomi.domain.ai.VerseAiChatResponse
 import tachiyomi.domain.ai.VerseAiLimitErrorResponse
 import tachiyomi.domain.ai.VerseAiSyncPullResponse
 import tachiyomi.domain.ai.VerseAiSyncPushRequest
+import tachiyomi.domain.ai.VerseTranslateBubble
+import tachiyomi.domain.ai.VerseTranslateLimitErrorResponse
+import tachiyomi.domain.ai.VerseTranslatePageRequest
+import tachiyomi.domain.ai.VerseTranslatePageResponse
 import tachiyomi.domain.backend.model.AddListItemRequest
 import tachiyomi.domain.backend.model.AnilistStatsResponse
 import tachiyomi.domain.backend.model.AvatarResponse
@@ -48,6 +52,34 @@ sealed interface VerseAiChatResult {
     data class Success(val response: VerseAiChatResponse) : VerseAiChatResult
     data class DailyLimitReached(val resetAtMs: Long) : VerseAiChatResult
     data object Unavailable : VerseAiChatResult
+}
+
+sealed interface VerseTranslateResult {
+    data class Success(
+        val bubbles: List<VerseTranslateBubble>,
+        /** Legacy pages-based quota, parsed for back-compat; callers ignore it. */
+        val pagesRemaining: Int? = null,
+        val pagesUsedToday: Int? = null,
+        /** 50 chapters/day per user+device quota, when the backend reports it. */
+        val chaptersUsedToday: Int? = null,
+        val chaptersRemaining: Int? = null,
+        val resetAtMs: Long = 0L,
+    ) : VerseTranslateResult
+
+    /**
+     * 50 chapters/day per user+device reached; queue pauses until
+     * [resetAtMs], reader shows a light notice.
+     */
+    data class DailyLimitReached(
+        val resetAtMs: Long,
+        val chaptersUsedToday: Int? = null,
+        val chaptersRemaining: Int? = 0,
+    ) : VerseTranslateResult
+
+    /** Burst anti-abuse limit; callers back off [retryAfterMs] and retry. */
+    data class RateLimited(val retryAfterMs: Long = 0L) : VerseTranslateResult
+    data object SignInRequired : VerseTranslateResult
+    data object Unavailable : VerseTranslateResult
 }
 
 class VerseBackendException(
@@ -339,6 +371,96 @@ class VerseBackendApi(
                 }
             }
             return VerseAiChatResult.Unavailable
+        }
+    }
+
+    private val translateClient by lazy {
+        client.newBuilder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
+            .build()
+    }
+
+    /**
+     * Translates one reader page image server-side (vision model).
+     * Mirrors [aiChat] auth/refresh handling; unlike chat, a missing or
+     * rejected session surfaces as [VerseTranslateResult.SignInRequired]
+     * so the reader can tell the user to sign in.
+     */
+    suspend fun translatePage(
+        request: VerseTranslatePageRequest,
+        deviceIdHash: String = "",
+    ): VerseTranslateResult {
+        if (!config.isConfigured) return VerseTranslateResult.Unavailable
+        val bodyBytes = json.encodeToString(VerseTranslatePageRequest.serializer(), request)
+            .toByteArray(Charsets.UTF_8)
+        var retried = false
+        while (true) {
+            val session = validSession() ?: return VerseTranslateResult.SignInRequired
+            val httpReq = Request.Builder()
+                .url(config.baseUrl + "/ai/translate-page")
+                .header("Accept", JSON_MEDIA_TYPE)
+                .header("Authorization", "Bearer ${session.accessToken}")
+                // Device-bound limiting: SHA-256 hex of ANDROID_ID computed
+                // by the caller; the raw device id is never sent.
+                .apply {
+                    if (deviceIdHash.isNotBlank()) header("X-Verse-Device", deviceIdHash)
+                }
+                .post(bodyBytes.toRequestBody(JSON_MEDIA_TYPE.toMediaType()))
+                .build()
+            val (status, rawBody) = try {
+                translateClient.newCall(httpReq).await().use { response ->
+                    response.code to response.body?.string().orEmpty()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return VerseTranslateResult.Unavailable
+            }
+            if (status in 200..299) {
+                return try {
+                    val parsed = json.decodeFromString<VerseTranslatePageResponse>(rawBody)
+                    if (parsed.ok) {
+                        VerseTranslateResult.Success(
+                            bubbles = parsed.bubbles,
+                            pagesRemaining = parsed.pagesRemaining,
+                            pagesUsedToday = parsed.pagesUsedToday,
+                            chaptersUsedToday = parsed.chaptersUsedToday,
+                            chaptersRemaining = parsed.chaptersRemaining,
+                            resetAtMs = parsed.resetAt,
+                        )
+                    } else {
+                        VerseTranslateResult.Unavailable
+                    }
+                } catch (_: Exception) {
+                    VerseTranslateResult.Unavailable
+                }
+            }
+            if (VerseAuthLogic.shouldRetryAfterRefresh(status, retried)) {
+                retried = true
+                if (refreshSession(force = true, failedAccessToken = session.accessToken)) continue
+            }
+            if (status == 401 || status == 403) {
+                return VerseTranslateResult.SignInRequired
+            }
+            if (status == 429) {
+                val parsed = try {
+                    json.decodeFromString<VerseTranslateLimitErrorResponse>(rawBody)
+                } catch (_: Exception) {
+                    null
+                }
+                return if (parsed?.error == "translate_daily_limit") {
+                    VerseTranslateResult.DailyLimitReached(
+                        resetAtMs = parsed.resetAt,
+                        chaptersUsedToday = parsed.chaptersUsedToday,
+                        chaptersRemaining = parsed.chaptersRemaining ?: 0,
+                    )
+                } else {
+                    VerseTranslateResult.RateLimited(parsed?.retryAfterMs ?: 0L)
+                }
+            }
+            return VerseTranslateResult.Unavailable
         }
     }
 

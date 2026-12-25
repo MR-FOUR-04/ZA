@@ -46,6 +46,7 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import com.hippo.unifile.UniFile
 import eu.kanade.presentation.more.settings.Preference
 import eu.kanade.presentation.more.settings.screen.data.CreateBackupScreen
+import eu.kanade.presentation.more.settings.screen.data.ImportLibraryScreen
 import eu.kanade.presentation.more.settings.screen.data.RestoreBackupScreen
 import eu.kanade.presentation.more.settings.screen.data.StorageInfo
 import eu.kanade.presentation.more.settings.widget.BasePreferenceWidget
@@ -117,6 +118,8 @@ import tachiyomi.i18n.update_48hour
 import tachiyomi.i18n.update_6hour
 import tachiyomi.i18n.update_weekly
 import tachiyomi.i18n.used_cache
+import tachiyomi.i18n.verse_import_settings_subtitle
+import tachiyomi.i18n.verse_import_title
 import tachiyomi.i18n.verse_storage_fallback_in_use
 import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
@@ -297,6 +300,13 @@ object SettingsDataScreen : SearchableSettings {
                         },
                     )
                 },
+
+                // One-tap migration from another app / AniList
+                Preference.PreferenceItem.TextPreference(
+                    title = stringResource(MR.strings.verse_import_title),
+                    subtitle = stringResource(MR.strings.verse_import_settings_subtitle),
+                    onClick = { navigator.push(ImportLibraryScreen()) },
+                ),
 
                 // Automatic backups
                 Preference.PreferenceItem.ListPreference(

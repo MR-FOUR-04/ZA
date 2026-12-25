@@ -66,6 +66,7 @@ import eu.kanade.tachiyomi.ui.download.anime.animeDownloadTab
 import eu.kanade.tachiyomi.ui.download.manga.MangaDownloadHeaderItem
 import eu.kanade.tachiyomi.ui.download.manga.MangaDownloadQueueScreenModel
 import eu.kanade.tachiyomi.ui.download.manga.mangaDownloadTab
+import eu.kanade.tachiyomi.ui.reader.translate.TranslateQueueManager
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
@@ -86,10 +87,13 @@ import tachiyomi.i18n.aniyomi.action_stop
 import tachiyomi.i18n.aniyomi.label_anime
 import tachiyomi.i18n.aniyomi.manga
 import tachiyomi.i18n.label_download_queue
+import tachiyomi.i18n.verse_translate_downloaded_section
 import tachiyomi.presentation.core.components.Pill
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.TabText
 import tachiyomi.presentation.core.i18n.stringResource
+import uy.kohesive.injekt.Injekt
+import uy.kohesive.injekt.api.get
 
 data object DownloadsTab : Tab {
 
@@ -119,8 +123,13 @@ data object DownloadsTab : Tab {
         val mangaDownloadCount by remember {
             derivedStateOf { mangaDownloadList.sumOf { it.subItems.size } }
         }
+        val translateQueueManager = remember { Injekt.get<TranslateQueueManager>() }
+        val translateSnapshot by translateQueueManager.snapshot.collectAsState()
+        val translatedDownloadCount = remember(translateSnapshot) {
+            translateQueueManager.downloadedRecords().size
+        }
 
-        val state = rememberPagerState { 2 }
+        val state = rememberPagerState { 3 }
         val snackbarHostState = remember { SnackbarHostState() }
 
         val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
@@ -158,10 +167,10 @@ data object DownloadsTab : Tab {
                                 modifier = Modifier.weight(1f, false),
                                 overflow = TextOverflow.Ellipsis,
                             )
-                            val activeDownloadCount = if (state.currentPage == 0) {
-                                animeDownloadCount
-                            } else {
-                                mangaDownloadCount
+                            val activeDownloadCount = when (state.currentPage) {
+                                0 -> animeDownloadCount
+                                1 -> mangaDownloadCount
+                                else -> translatedDownloadCount
                             }
                             if (activeDownloadCount > 0) {
                                 val pillAlpha = if (isSystemInDarkTheme()) 0.12f else 0.08f
@@ -288,6 +297,19 @@ data object DownloadsTab : Tab {
                             },
                             unselectedContentColor = MaterialTheme.colorScheme.onSurface,
                         ),
+                        Tab(
+                            selected = state.currentPage == 2,
+                            onClick = { scope.launch { state.animateScrollToPage(2) } },
+                            text = {
+                                TabText(
+                                    text = stringResource(
+                                        MR.strings.verse_translate_downloaded_section,
+                                    ),
+                                    badgeCount = translatedDownloadCount,
+                                )
+                            },
+                            unselectedContentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
                     )
                 }
 
@@ -310,6 +332,12 @@ data object DownloadsTab : Tab {
                         ).content(
                             PaddingValues(bottom = contentPadding.calculateBottomPadding()),
                             snackbarHostState,
+                        )
+
+                        2 -> TranslatedDownloadsContent(
+                            contentPadding = PaddingValues(
+                                bottom = contentPadding.calculateBottomPadding(),
+                            ),
                         )
                     }
                 }

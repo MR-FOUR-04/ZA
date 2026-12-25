@@ -19,7 +19,10 @@ class MangaCategoriesRestorer(
             val dbCategoriesByName = dbCategories.associateBy { it.name }
             var nextOrder = dbCategories.maxOfOrNull { it.order }?.plus(1) ?: 0
 
+            // A backup carrying the same category name twice must
+            // not create it twice.
             val categories = backupCategories
+                .distinctBy { it.name }
                 .sortedBy { it.order }
                 .map {
                     val dbCategory = dbCategoriesByName[it.name]
