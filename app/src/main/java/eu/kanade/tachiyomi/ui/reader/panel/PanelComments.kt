@@ -291,6 +291,16 @@ class PanelCommentsController(
      */
     private val generation = AtomicInteger(0)
 
+    /**
+     * Accumulated flat comments from the backend (chapter scope,
+     * cursor pages merged). Threading, page filtering and blocked
+     * filtering are derived views over this list; the backend has
+     * no page filter, so page scope narrows client-side and deeper
+     * pages arrive via [loadMore].
+     */
+    private var flatComments: List<PanelCommentDto> = emptyList()
+
+
     /** Cancels every in-flight panel request; call on dispose. */
     fun close() {
         scope.cancel()
@@ -356,15 +366,6 @@ class PanelCommentsController(
 
     val authState: StateFlow<VerseAuthState> = authManager.state
     val isSignedIn: Boolean get() = authManager.isSignedIn
-
-    /**
-     * Accumulated flat comments from the backend (chapter scope,
-     * cursor pages merged). Threading, page filtering and blocked
-     * filtering are derived views over this list; the backend has
-     * no page filter, so page scope narrows client-side and deeper
-     * pages arrive via [loadMore].
-     */
-    private var flatComments: List<PanelCommentDto> = emptyList()
 
     private fun blockedKey(): String = KEY_BLOCKED_PREFIX + userNamespace()
 
