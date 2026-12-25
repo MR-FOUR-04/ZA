@@ -1673,4 +1673,5 @@
     <string name="verse_local_importing">جارٍ استيراد الملف إلى مكتبتك المحلية…</string>
     <string name="verse_local_imported">أُضيف إلى مكتبتك المحلية</string>
     <string name="verse_local_import_failed">تعذّر استيراد هذا الملف. تحقق من إذن التخزين وحاول مرة أخرى.</string>
+    <string name="verse_sources_language_tip">نصيحة: ثبّت كل المصادر بلغتك لتحصل على نتائج أغنى وبيانات أفضل.</string>
 </resources>
