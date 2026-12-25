@@ -1282,4 +1282,5 @@
     <string name="verse_local_importing">Importing file into your local library…</string>
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
+    <string name="verse_sources_language_tip">Tip: install all sources in your language for richer results and better data.</string>
 </resources>

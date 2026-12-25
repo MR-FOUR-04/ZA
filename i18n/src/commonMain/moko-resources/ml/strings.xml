@@ -1051,4 +1051,5 @@
     <string name="verse_local_importing">Importing file into your local library…</string>
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
+    <string name="verse_sources_language_tip">നുറുങ്ങ്: സമ്പന്നമായ ഫലങ്ങൾക്കും മികച്ച ഡാറ്റയ്ക്കും നിങ്ങളുടെ ഭാഷയിലെ എല്ലാ ഉറവിടങ്ങളും ഇൻസ്റ്റാൾ ചെയ്യുക.</string>
 </resources>
