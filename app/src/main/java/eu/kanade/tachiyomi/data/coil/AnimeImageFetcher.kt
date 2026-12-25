@@ -73,11 +73,19 @@ class AnimeImageFetcher(
 
         // diskCacheKey is thumbnail_url
         if (url == null) error("No cover specified")
-        return when (getResourceType(url)) {
-            Type.URL -> httpLoader()
-            Type.File -> fileLoader(File(url.substringAfter("file://")))
-            Type.URI -> uniFileLoader(url)
-            null -> error("Invalid image")
+        // Relative/protocol-relative thumbnails resolve against the
+        // owning source's site root; only a non-network value (local
+        // file path, content URI) falls through to file handling.
+        val resolvedUrl = CoverFetchSupport.resolveCoverUrl(url, sourceLazy.value?.baseUrl)
+        return when {
+            resolvedUrl != null -> httpLoader(resolvedUrl)
+
+            url.startsWith("file://") || url.startsWith("/") ->
+                fileLoader(File(url.substringAfter("file://")))
+
+            url.startsWith("content") -> uniFileLoader(url)
+
+            else -> error("Invalid image")
         }
     }
 
@@ -103,7 +111,7 @@ class AnimeImageFetcher(
         )
     }
 
-    private suspend fun httpLoader(): FetchResult {
+    private suspend fun httpLoader(resolvedUrl: String): FetchResult {
         // Only cache separately if it's a library item
         val libraryCoverCacheFile = if (isLibraryAnime) {
             coverFileLazy.value ?: error("No cover specified")
@@ -111,10 +119,20 @@ class AnimeImageFetcher(
             null
         }
         if (libraryCoverCacheFile?.exists() == true && options.diskCachePolicy.readEnabled) {
-            return fileLoader(libraryCoverCacheFile)
+            if (CoverFetchSupport.isImageFile(libraryCoverCacheFile)) {
+                return fileLoader(libraryCoverCacheFile)
+            }
+            // A cached non-image (HTML challenge page, empty body)
+            // would decode-fail forever and suppress re-download.
+            libraryCoverCacheFile.delete()
         }
 
         var snapshot = readFromDiskCache()
+        if (snapshot != null && !CoverFetchSupport.isImageFile(snapshot.data.toFile())) {
+            snapshot.close()
+            imageLoader.diskCache?.remove(diskCacheKey)
+            snapshot = null
+        }
         try {
             // Fetch from disk cache
             if (snapshot != null) {
@@ -133,7 +151,7 @@ class AnimeImageFetcher(
             }
 
             // Fetch from network
-            val response = executeNetworkRequest()
+            val response = executeNetworkRequest(resolvedUrl)
             val responseBody = checkNotNull(response.body) { "Null response source" }
             try {
                 // Read from cover cache after library manga cover updated
@@ -168,24 +186,59 @@ class AnimeImageFetcher(
         }
     }
 
-    private suspend fun executeNetworkRequest(): Response {
-        val client = sourceLazy.value?.client ?: callFactoryLazy.value
-        val response = client.newCall(newRequest()).await()
-        if (!response.isSuccessful && response.code != HTTP_NOT_MODIFIED) {
-            response.close()
-            throw IOException(response.message)
+    private suspend fun executeNetworkRequest(resolvedUrl: String): Response {
+        // First attempt: the source's own client (cookies/Cloudflare
+        // state) with its sanitized headers plus a site-root Referer
+        // for hotlink-protected cover CDNs.
+        val source = sourceLazy.value
+        val firstFailure = try {
+            val response = (source?.client ?: callFactoryLazy.value)
+                .newCall(
+                    newRequest(
+                        resolvedUrl,
+                        CoverFetchSupport.coverHeaders(source?.headers, source?.baseUrl),
+                    ),
+                )
+                .await()
+            if (response.isSuccessful || response.code == HTTP_NOT_MODIFIED) {
+                if (response.code == HTTP_NOT_MODIFIED ||
+                    CoverFetchSupport.isImageResponse(response)
+                ) {
+                    return response
+                }
+                response.close()
+                IOException("Cover response is not an image")
+            } else {
+                val code = response.code
+                response.close()
+                IOException("Cover request failed: HTTP $code")
+            }
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            e
         }
-        return response
+
+        // One bare retry, never more: generic client, User-Agent
+        // only (no Referer/session headers some CDNs reject), and
+        // http upgraded to https. A 403 from hotlink protection or
+        // a dead cleartext host often succeeds this way.
+        val retryUrl = CoverFetchSupport.httpsUpgraded(resolvedUrl)
+        val retry = callFactoryLazy.value
+            .newCall(newRequest(retryUrl, CoverFetchSupport.minimalHeaders(source?.headers)))
+            .await()
+        if ((retry.isSuccessful || retry.code == HTTP_NOT_MODIFIED) &&
+            (retry.code == HTTP_NOT_MODIFIED || CoverFetchSupport.isImageResponse(retry))
+        ) {
+            return retry
+        }
+        retry.close()
+        throw firstFailure
     }
 
-    private fun newRequest(): Request {
+    private fun newRequest(requestUrl: String, headers: okhttp3.Headers): Request {
         val request = Request.Builder().apply {
-            url(url!!)
-
-            val sourceHeaders = sourceLazy.value?.headers
-            if (sourceHeaders != null) {
-                headers(sourceHeaders)
-            }
+            url(requestUrl)
+            headers(headers)
         }
 
         when {
@@ -279,22 +332,6 @@ class AnimeImageFetcher(
             diskCacheKey = diskCacheKey,
             closeable = this,
         )
-    }
-
-    private fun getResourceType(cover: String?): Type? {
-        return when {
-            cover.isNullOrEmpty() -> null
-            cover.startsWith("http", true) || cover.startsWith("Custom-", true) -> Type.URL
-            cover.startsWith("/") || cover.startsWith("file://") -> Type.File
-            cover.startsWith("content") -> Type.URI
-            else -> null
-        }
-    }
-
-    private enum class Type {
-        File,
-        URL,
-        URI,
     }
 
     class AnimeFactory(

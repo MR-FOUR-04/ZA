@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
@@ -25,6 +26,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -44,6 +46,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -60,6 +63,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastMap
@@ -88,12 +92,14 @@ import eu.kanade.presentation.work.WorkFactsCard
 import eu.kanade.presentation.work.WorkFranchiseSection
 import eu.kanade.presentation.work.WorkGenreChips
 import eu.kanade.presentation.work.WorkHeroHeader
+import eu.kanade.presentation.work.WorkItemsBelt
 import eu.kanade.presentation.work.WorkItemsFailureState
 import eu.kanade.presentation.work.WorkItemsFetchError
 import eu.kanade.presentation.work.WorkManualMatchPrompt
 import eu.kanade.presentation.work.WorkMenuItem
 import eu.kanade.presentation.work.WorkPrimaryActions
 import eu.kanade.presentation.work.WorkRelatedSection
+import eu.kanade.presentation.work.WorkStatsRow
 import eu.kanade.presentation.work.WorkSynopsis
 import eu.kanade.presentation.work.rememberShowAdultContent
 import eu.kanade.presentation.work.workFormatLabel
@@ -118,6 +124,7 @@ import tachiyomi.i18n.action_webview_refresh
 import tachiyomi.i18n.artist
 import tachiyomi.i18n.author
 import tachiyomi.i18n.chapter_progress
+import tachiyomi.i18n.chapters
 import tachiyomi.i18n.display_mode_chapter
 import tachiyomi.i18n.manga_num_chapters
 import tachiyomi.i18n.status
@@ -413,7 +420,19 @@ private fun MangaWorkHeader(
             onCoverClick = onCoverClicked,
             appBarPadding = appBarPadding,
         )
-        // Source pill directly under the hero: the source name lives
+        // Clean stat cards under the hero (rating / chapters /
+        // status-year); these facts no longer ride on the artwork.
+        Spacer(modifier = Modifier.height(VerseSpacing.md))
+        WorkStatsRow(
+            rating = heroRating?.first,
+            ratingLabel = heroRating?.second,
+            countValue = totalChapters.takeIf { it > 0 }?.toString(),
+            countLabel = stringResource(MR.strings.chapters),
+            statusText = statusText,
+            year = identityProviderMetadata?.year,
+            formatText = workFormatLabel(identityProviderMetadata?.format, identityMetadata?.type),
+        )
+        // Source pill under the stats: the source name lives
         // here only, never on Home cards. Then the primary action.
         Spacer(modifier = Modifier.height(VerseSpacing.md))
         SourcePill(
@@ -448,6 +467,12 @@ private fun MangaWorkHeader(
             description = synopsis,
             onRefresh = onRefresh,
         )
+        // Characters directly under the story (owner request),
+        // before details/chapters. Identity claim: confidence 3
+        // only, tier-gated inside the section.
+        if (identityMetadata?.characters.orEmpty().isNotEmpty()) {
+            WorkCharactersSection(metadata = identityMetadata)
+        }
         WorkFactsCard(
             facts = buildList {
                 add(
@@ -851,7 +876,11 @@ private fun MangaScreenSmallImpl(
                     contentPadding = PaddingValues(
                         start = contentPadding.calculateStartPadding(layoutDirection),
                         end = contentPadding.calculateEndPadding(layoutDirection),
-                        bottom = contentPadding.calculateBottomPadding(),
+                        // Clearance for the floating Start pill so
+                        // the ratings card at the page bottom can
+                        // scroll fully above it instead of hiding
+                        // under it.
+                        bottom = contentPadding.calculateBottomPadding() + 96.dp,
                     ),
                 ) {
                     item(
@@ -876,6 +905,20 @@ private fun MangaScreenSmallImpl(
                             onOpenDownloadSheet = onOpenDownloadSheet,
                             onFindInOtherSources = onFindInOtherSources,
                         )
+                    }
+
+                    if (identityMetadata?.related.orEmpty().isNotEmpty()) {
+                        item(
+                            key = "work_franchise_section",
+                            contentType = "work_franchise_section",
+                        ) {
+                            WorkFranchiseSection(
+                                metadata = identityMetadata,
+                                onFranchiseClick = onFranchiseClick,
+                                selfTitle = state.manga.title,
+                                selfCoverUrl = state.manga.thumbnailUrl,
+                            )
+                        }
                     }
 
                     item(
@@ -931,52 +974,63 @@ private fun MangaScreenSmallImpl(
                         }
                     }
                     if (chapters.isNotEmpty()) {
-                        sharedChapterItems(
-                            manga = state.manga,
-                            chapters = listItem,
-                            nextUnreadId = state.nextUnreadChapter?.id,
-                            isAnyChapterSelected = chapters.fastAny { it.selected },
-                            chapterSwipeStartAction = chapterSwipeStartAction,
-                            chapterSwipeEndAction = chapterSwipeEndAction,
-                            onChapterClicked = onChapterClicked,
-                            onDownloadChapter = onDownloadChapter,
-                            onChapterSelected = onChapterSelected,
-                            onChapterSwipe = onChapterSwipe,
-                        )
+                        item(
+                            key = "chapters_belt",
+                            contentType = "chapters_belt",
+                        ) {
+                            // Bounded inner-scroll belt: about ten
+                            // compact rows visible, the rest scroll
+                            // inside the frame instead of stretching
+                            // the whole page (581 chapters). Starts
+                            // positioned at the next unread chapter.
+                            val beltState = rememberLazyListState()
+                            var beltPositioned by rememberSaveable { mutableStateOf(false) }
+                            val nextUnreadId = state.nextUnreadChapter?.id
+                            LaunchedEffect(listItem, nextUnreadId) {
+                                if (!beltPositioned && listItem.isNotEmpty()) {
+                                    val nextIndex = listItem.indexOfFirst {
+                                        it is ChapterList.Item && it.id == nextUnreadId
+                                    }
+                                    if (nextIndex > 2) {
+                                        beltState.scrollToItem(nextIndex - 2)
+                                    }
+                                    beltPositioned = true
+                                }
+                            }
+                            WorkItemsBelt(
+                                itemCount = listItem.size,
+                                estimatedRowHeight = 62.dp,
+                            ) {
+                                LazyColumn(
+                                    state = beltState,
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentPadding = PaddingValues(vertical = 6.dp),
+                                ) {
+                                    sharedChapterItems(
+                                        manga = state.manga,
+                                        chapters = listItem,
+                                        nextUnreadId = nextUnreadId,
+                                        isAnyChapterSelected = chapters.fastAny { it.selected },
+                                        chapterSwipeStartAction = chapterSwipeStartAction,
+                                        chapterSwipeEndAction = chapterSwipeEndAction,
+                                        onChapterClicked = onChapterClicked,
+                                        onDownloadChapter = onDownloadChapter,
+                                        onChapterSelected = onChapterSelected,
+                                        onChapterSwipe = onChapterSwipe,
+                                        compact = true,
+                                    )
+                                }
+                            }
+                        }
                     }
 
-                    // Below the chapter list so late-arriving metadata never
-                    // shoves the chapters around while the user is reading.
-                    // Franchise, characters, and related are identity
+                    // Related stays below the chapter belt; franchise
+                    // sits above it and characters ride in the header
+                    // under the story. Franchise and related are identity
                     // claims: they render only for an exact (confidence
                     // 3) match, never for a guarded neighbor, and each
                     // section hides itself for a proven-adult entry
                     // below ALL (see adultEnrichmentHidden above).
-                    if (identityMetadata?.related.orEmpty().isNotEmpty()) {
-                        item(
-                            key = "work_franchise_section",
-                            contentType = "work_franchise_section",
-                        ) {
-                            WorkFranchiseSection(
-                                metadata = identityMetadata,
-                                onFranchiseClick = onFranchiseClick,
-                                selfTitle = state.manga.title,
-                                selfCoverUrl = state.manga.thumbnailUrl,
-                            )
-                        }
-                    }
-
-                    if (identityMetadata?.characters.orEmpty().isNotEmpty()) {
-                        item(
-                            key = "work_characters_section",
-                            contentType = "work_characters_section",
-                        ) {
-                            WorkCharactersSection(
-                                metadata = identityMetadata,
-                            )
-                        }
-                    }
-
                     if (identityMetadata?.related.orEmpty().isNotEmpty()) {
                         item(
                             key = "work_related_section",
@@ -1204,7 +1258,8 @@ fun MangaScreenLargeImpl(
                             onFindInOtherSources = onFindInOtherSources,
                         )
                         // Same section order as the phone layout:
-                        // franchise, characters, related, ratings.
+                        // characters ride in the header under the
+                        // story; then franchise, related, ratings.
                         // Identity sections render only at confidence 3
                         // and hide themselves for a proven-adult entry
                         // below ALL.
@@ -1215,9 +1270,6 @@ fun MangaScreenLargeImpl(
                                 selfTitle = state.manga.title,
                                 selfCoverUrl = state.manga.thumbnailUrl,
                             )
-                        }
-                        if (identityMetadata?.characters.orEmpty().isNotEmpty()) {
-                            WorkCharactersSection(metadata = identityMetadata)
                         }
                         if (identityMetadata?.related.orEmpty().isNotEmpty()) {
                             WorkRelatedSection(
@@ -1388,6 +1440,7 @@ private fun LazyListScope.sharedChapterItems(
     onDownloadChapter: ((List<ChapterList.Item>, ChapterDownloadAction) -> Unit)?,
     onChapterSelected: (ChapterList.Item, Boolean, Boolean, Boolean) -> Unit,
     onChapterSwipe: (ChapterList.Item, LibraryPreferences.ChapterSwipeAction) -> Unit,
+    compact: Boolean = false,
 ) {
     items(
         items = chapters,
@@ -1482,6 +1535,7 @@ private fun LazyListScope.sharedChapterItems(
                     },
                     coverUrl = manga.thumbnailUrl,
                     isNextUnread = item.id == nextUnreadId,
+                    compact = compact,
                 )
             }
         }

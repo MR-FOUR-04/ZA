@@ -1,5 +1,16 @@
 package eu.kanade.tachiyomi.ui.sources
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,6 +42,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.AlertDialog
@@ -54,14 +66,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import eu.kanade.domain.base.BasePreferences
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabbedScreen
@@ -85,6 +101,7 @@ import eu.kanade.tachiyomi.ui.browse.manga.migration.sources.migrateMangaSourceT
 import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
 import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
 import eu.kanade.tachiyomi.ui.firstrun.tourTarget
+import eu.kanade.tachiyomi.util.system.animatorDurationScale
 import eu.kanade.tachiyomi.util.system.launchRequestPackageInstallsPermission
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
@@ -93,6 +110,7 @@ import mihon.domain.communitystore.model.CommunityStore
 import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.action_close
 import tachiyomi.i18n.action_pin
 import tachiyomi.i18n.action_retry
 import tachiyomi.i18n.action_settings
@@ -120,6 +138,7 @@ import tachiyomi.i18n.verse_sources_extensions_off
 import tachiyomi.i18n.verse_sources_hero_title
 import tachiyomi.i18n.verse_sources_hidden_by_tier_count
 import tachiyomi.i18n.verse_sources_hidden_by_tier_one
+import tachiyomi.i18n.verse_sources_language_tip
 import tachiyomi.i18n.verse_sources_load_failed
 import tachiyomi.i18n.verse_sources_manage_extensions
 import tachiyomi.i18n.verse_sources_more_options_for
@@ -183,6 +202,11 @@ data class SourcesScreen(
         var showAdvancedStores by remember { mutableStateOf(false) }
 
         val sourcePreferences = remember { Injekt.get<SourcePreferences>() }
+        val languageTipPref = remember {
+            Injekt.get<BasePreferences>().sourcesLanguageTipDismissed()
+        }
+        val languageTipDismissed by languageTipPref.changes()
+            .collectAsState(initial = languageTipPref.get())
         val contentTier by sourcePreferences.mangaContentTierChanges()
             .collectAsState(initial = sourcePreferences.mangaContentTier())
 
@@ -258,6 +282,13 @@ data class SourcesScreen(
                     .padding(paddingValues),
                 contentPadding = PaddingValues(bottom = MaterialTheme.padding.large),
             ) {
+                item(key = "sources-language-tip") {
+                    SourcesLanguageTipBanner(
+                        dismissed = languageTipDismissed,
+                        onDismiss = { languageTipPref.set(true) },
+                    )
+                }
+
                 item(key = "language-source-picker") {
                     when {
                         storesState is CommunityStoresState.Error -> SourcesHeroError(
@@ -832,6 +863,113 @@ data class SourcesScreen(
                     }
                 },
             )
+        }
+    }
+}
+
+/**
+ * Beginner tip at the very top of the Sources room: install every
+ * source in your language for richer results and better data. It
+ * slides in from the start side, then sways gently side to side
+ * (يمين يسار) to catch a new user's eye — slow and small, never a
+ * shake — and the close button dismisses it for good (persisted).
+ * Reduced motion (animator scale 0) gets a plain fade and no sway.
+ * The sway is symmetric and mirrored in RTL, so it reads the same
+ * in both directions.
+ */
+@Composable
+private fun SourcesLanguageTipBanner(
+    dismissed: Boolean,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    val reducedMotion = remember { context.animatorDurationScale == 0f }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    // Start hidden so the enter animation actually plays on the
+    // first frame instead of the banner simply being there.
+    var entered by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { entered = true }
+
+    val swayTransition = rememberInfiniteTransition(label = "sourcesTipSway")
+    val swayDp by swayTransition.animateFloat(
+        initialValue = -6f,
+        targetValue = 6f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1600, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "sourcesTipSwayOffset",
+    )
+    val density = LocalDensity.current
+
+    AnimatedVisibility(
+        visible = entered && !dismissed,
+        enter = if (reducedMotion) {
+            fadeIn(tween(durationMillis = 200))
+        } else {
+            slideInHorizontally(
+                animationSpec = tween(durationMillis = 450, easing = FastOutSlowInEasing),
+                initialOffsetX = { fullWidth -> if (rtl) fullWidth else -fullWidth },
+            ) + fadeIn(tween(durationMillis = 450))
+        },
+        exit = if (reducedMotion) {
+            fadeOut(tween(durationMillis = 200))
+        } else {
+            slideOutHorizontally(
+                animationSpec = tween(durationMillis = 350, easing = FastOutSlowInEasing),
+                targetOffsetX = { fullWidth -> if (rtl) -fullWidth else fullWidth },
+            ) + fadeOut(tween(durationMillis = 350))
+        },
+    ) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = MaterialTheme.padding.medium,
+                    vertical = MaterialTheme.padding.small,
+                )
+                .graphicsLayer {
+                    translationX = if (reducedMotion) {
+                        0f
+                    } else {
+                        with(density) { (if (rtl) -swayDp else swayDp).dp.toPx() }
+                    }
+                },
+            shape = RoundedCornerShape(VerseRadius.card),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+            ),
+        ) {
+            Row(
+                modifier = Modifier.padding(
+                    start = MaterialTheme.padding.medium,
+                    end = MaterialTheme.padding.extraSmall,
+                    top = MaterialTheme.padding.small,
+                    bottom = MaterialTheme.padding.small,
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Info,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(22.dp),
+                )
+                Text(
+                    text = stringResource(MR.strings.verse_sources_language_tip),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = onDismiss) {
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = stringResource(MR.strings.action_close),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                }
+            }
         }
     }
 }

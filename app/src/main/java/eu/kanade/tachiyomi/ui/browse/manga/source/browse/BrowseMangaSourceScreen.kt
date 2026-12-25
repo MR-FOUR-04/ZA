@@ -1158,11 +1158,9 @@ private fun CatalogueGrid(
                                 coverData = manga.asMangaCover(),
                                 title = manga.title,
                                 onClick = { onMangaClick(manga) },
-                                badge = if (classified.contentDerived) {
-                                    workTypeLabel(classified.type)
-                                } else {
-                                    null
-                                },
+                                // Always name the type: format
+                                // evidence, else manga fallback.
+                                badge = workTypeLabel(classified.type),
                                 subtitle = if (manga.favorite) {
                                     stringResource(MR.strings.verse_discover_in_library)
                                 } else {

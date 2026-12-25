@@ -773,9 +773,8 @@ private fun DiscoverGrid(
 }
 
 /**
- * Section subtitle: the row's type when it is only a language proxy
- * (so the badge lives here, not on every cover), then the active
- * genre or "Popular", then the source language.
+ * Section subtitle: the active genre or "Popular", then the source
+ * language. The type lives on every card, so it is not repeated here.
  */
 @Composable
 private fun sectionSubtitle(
@@ -783,11 +782,6 @@ private fun sectionSubtitle(
     section: BrowseScreenModel.SourceSection,
 ): String {
     val parts = mutableListOf<String>()
-    if (section.source.isAnime) {
-        parts += workTypeLabel(WorkType.ANIME)
-    } else if (section.contentType == null) {
-        parts += workTypeLabel(section.source.proxyType)
-    }
     parts += if (state.selectedGenre != null) {
         genreLabel(state.selectedGenre)
     } else {
@@ -1141,6 +1135,7 @@ private fun SourceCoverRow(
                     coverData = anime.asAnimeCover(),
                     title = anime.title,
                     onClick = { onAnimeClick(anime) },
+                    badge = workTypeLabel(WorkType.ANIME),
                     // A format tag ("Movie") never fills the
                     // genre slot; the type is already named.
                     subtitle = localizedGenreLabel(VerseGenres.subtitleGenre(anime.genre)),
@@ -1156,14 +1151,10 @@ private fun SourceCoverRow(
                     coverData = manga.asMangaCover(),
                     title = manga.title,
                     onClick = { onMangaClick(manga) },
-                    // Only content-derived types badge the cover; a
-                    // language-proxy type is named once in the row
-                    // header instead of stamped on every cover.
-                    badge = if (classified.contentDerived) {
-                        workTypeLabel(classified.type)
-                    } else {
-                        null
-                    },
+                    // Every card names its type: format evidence
+                    // when present, the classifier fallback
+                    // (manga for Arabic/English) otherwise.
+                    badge = workTypeLabel(classified.type),
                     // A format tag ("Manhwa") is the badge's
                     // job; the subtitle names a genre or is empty.
                     subtitle = localizedGenreLabel(VerseGenres.subtitleGenre(manga.genre)),

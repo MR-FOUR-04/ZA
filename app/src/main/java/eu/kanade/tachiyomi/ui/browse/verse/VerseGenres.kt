@@ -1405,6 +1405,7 @@ object VerseWorkClassifier {
 
             tags.any {
                 it.contains("manhwa") || it.contains("webtoon") || it == "korean" ||
+                    it.contains("long strip") || it.contains("long-strip") ||
                     it.contains("مانهوا") || it.contains("مانها") ||
                     it.contains("ويبتون") || it == "كوري" || it == "كوريه"
             } -> WorkType.MANHWA

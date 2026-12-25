@@ -148,6 +148,97 @@ object UnifiedSearchRules {
         return variants.take(MAX_QUERY_VARIANTS)
     }
 
+    /**
+     * Whether at least one result title is plausibly about the
+     * query. Some sources answer a no-match search with their
+     * popular/latest list instead of an empty page (field report
+     * 2026-12-25: searching "My Disciples Are All Villains", one
+     * Arabic source returned 16 unrelated works); a section where
+     * NOTHING overlaps the query is that junk fallback and the
+     * caller hides it like a failed source. One relevant result
+     * keeps the whole section.
+     *
+     * [queryTitles] must carry every spelling actually sent,
+     * including the translated variant: an Arabic-titled work
+     * found through the Arabic translation overlaps that variant
+     * even though it shares no token with the typed query.
+     *
+     * Relevance is exact-token overlap after [TitleNormalizer]
+     * folding (apostrophes removed first, so "Reader's" and
+     * "readers" share a token), counting only meaningful tokens:
+     * length >= 3 and not a stopword — "all"/"the" overlap alone
+     * ("All Hail the Sect Leader") proves nothing, and a shared
+     * prefix is not a shared token ("villainous" does not match
+     * "villains"). A glued installment numeral still counts
+     * ("leveling2" ~ "leveling"). Exact/contained normalized
+     * titles always count, which also covers queries made only
+     * of short/stopword tokens.
+     *
+     * When no query title shares a script with any result title
+     * (Latin query, all-Arabic results, translation unavailable)
+     * relevance cannot be judged from titles, so the section is
+     * kept rather than hiding a work the source matched through
+     * its own index.
+     */
+    fun hasRelevantResult(itemTitles: List<String>, queryTitles: List<String>): Boolean {
+        val queries = queryTitles.map { relevanceTokens(it) }.filter { it.isNotEmpty() }
+        if (queries.isEmpty() || itemTitles.isEmpty()) return true
+        val items = itemTitles.map { relevanceTokens(it) }
+        val queryScripts = queries.flatten().map { tokenScript(it) }.toSet()
+        val itemScripts = items.flatten().map { tokenScript(it) }.toSet()
+        if (queryScripts.intersect(itemScripts).isEmpty()) return true
+        val meaningful = queries.flatten()
+            .filter { it.length >= 3 && it !in RELEVANCE_STOPWORDS }
+            .toSet()
+        return items.any { itemTokens ->
+            itemTokens.isNotEmpty() && (
+                queries.any { queryTokens ->
+                    val queryTitle = queryTokens.joinToString(" ")
+                    val itemTitle = itemTokens.joinToString(" ")
+                    queryTitle == itemTitle ||
+                        itemTitle.contains(queryTitle) ||
+                        queryTitle.contains(itemTitle)
+                } || itemTokens.any { token ->
+                    token in meaningful || meaningful.any { queryToken ->
+                        isGluedNumeralVariant(token, queryToken) ||
+                            isGluedNumeralVariant(queryToken, token)
+                    }
+                }
+                )
+        }
+    }
+
+    /** Normalized title tokens; apostrophes join instead of splitting. */
+    private fun relevanceTokens(title: String): List<String> {
+        val joined = title.replace("'", "").replace("\u2019", "").replace("`", "")
+        return TitleNormalizer.normalize(joined).split(' ').filter { it.isNotEmpty() }
+    }
+
+    /** "leveling2" is "leveling" with a glued installment numeral. */
+    private fun isGluedNumeralVariant(token: String, base: String): Boolean {
+        return token.length > base.length && token.startsWith(base) &&
+            token.substring(base.length).all { it.isDigit() }
+    }
+
+    private enum class TokenScript { ARABIC, LATIN, OTHER }
+
+    private fun tokenScript(token: String): TokenScript = when {
+        token.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' } ->
+            TokenScript.ARABIC
+
+        token.any { it in 'a'..'z' } -> TokenScript.LATIN
+
+        else -> TokenScript.OTHER
+    }
+
+    // Normalized forms (TitleNormalizer folds ة->ه, إ/أ/آ->ا, ى->ي
+    // and drops the ال prefix), so Arabic entries are written folded.
+    private val RELEVANCE_STOPWORDS = setOf(
+        "the", "a", "an", "of", "to", "in", "on", "at", "by", "for",
+        "with", "and", "or", "my", "are", "is", "all", "no", "wa",
+        "في", "من", "الي", "علي", "ان", "ما", "لا", "هو", "هي",
+    )
+
     private fun stripArabicMarks(text: String): String {
         return text.filterNot { char ->
             char in '\u064B'..'\u0652' || char == '\u0640' || char == '\u0670'

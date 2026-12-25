@@ -60,6 +60,7 @@ import eu.kanade.presentation.work.WorkHeroHeader
 import eu.kanade.presentation.work.WorkManualMatchPrompt
 import eu.kanade.presentation.work.WorkRelatedSection
 import eu.kanade.presentation.work.WorkSectionSkeleton
+import eu.kanade.presentation.work.WorkStatsRow
 import eu.kanade.presentation.work.WorkSynopsis
 import eu.kanade.presentation.work.isArabicScriptText
 import eu.kanade.presentation.work.rememberArabicUiLocale
@@ -820,7 +821,7 @@ data class WorkDetailsScreen(
                     modifier = Modifier
                         .widthIn(max = 840.dp)
                         .fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = VerseSpacing.sectionGap),
+                    contentPadding = PaddingValues(bottom = VerseSpacing.sectionGap + VerseSpacing.xxl),
                 ) {
                     item(key = "hero", contentType = "hero") {
                         if (provenAdultHidden) {
@@ -908,6 +909,27 @@ data class WorkDetailsScreen(
                                 // void: a compact header, then the
                                 // state card.
                                 compact = adultHidden,
+                            )
+                        }
+                    }
+
+                    // Clean stat cards under the hero (rating /
+                    // status-year); no chapter count exists on a
+                    // metadata-only page, so that card hides.
+                    if (!adultHidden) {
+                        item(key = "stats", contentType = "stats") {
+                            WorkStatsRow(
+                                rating = heroRating?.first,
+                                ratingLabel = heroRating?.second,
+                                countValue = null,
+                                countLabel = null,
+                                statusText = displayStatus,
+                                year = displayYear,
+                                formatText = workFormatLabel(
+                                    trustedMetadata?.format,
+                                    displayType,
+                                ),
+                                modifier = Modifier.padding(top = VerseSpacing.md),
                             )
                         }
                     }
@@ -1911,6 +1933,14 @@ data class WorkDetailsScreen(
                         }
                     }
 
+                    // Characters directly under the story (owner
+                    // request), before details/franchise/ratings.
+                    if (!adultHidden && trustedMetadata?.characters.orEmpty().isNotEmpty()) {
+                        item(key = "characters", contentType = "characters") {
+                            WorkCharactersSection(metadata = trustedMetadata)
+                        }
+                    }
+
                     if (loading && !adultHidden) {
                         item(key = "skeleton", contentType = "skeleton") {
                             // Below-fold placeholders only: the hero above is
@@ -2016,12 +2046,6 @@ data class WorkDetailsScreen(
                                 selfTitle = title,
                                 selfCoverUrl = coverUrl,
                             )
-                        }
-                    }
-
-                    if (!adultHidden && trustedMetadata?.characters.orEmpty().isNotEmpty()) {
-                        item(key = "characters", contentType = "characters") {
-                            WorkCharactersSection(metadata = trustedMetadata)
                         }
                     }
 

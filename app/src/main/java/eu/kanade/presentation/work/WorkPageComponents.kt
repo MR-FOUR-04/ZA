@@ -59,11 +59,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -71,6 +75,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -129,6 +134,7 @@ import tachiyomi.i18n.licensed
 import tachiyomi.i18n.on_hiatus
 import tachiyomi.i18n.ongoing
 import tachiyomi.i18n.publishing_finished
+import tachiyomi.i18n.status
 import tachiyomi.i18n.verse_work_about
 import tachiyomi.i18n.verse_work_average_rating
 import tachiyomi.i18n.verse_work_details
@@ -165,6 +171,7 @@ import tachiyomi.i18n.verse_work_translate_error
 import tachiyomi.i18n.verse_work_translating
 import tachiyomi.i18n.verse_work_upcoming
 import tachiyomi.i18n.verse_work_view_cover
+import tachiyomi.i18n.verse_work_year
 import tachiyomi.i18n.verse_work_you_are_here
 import tachiyomi.i18n.work_also_available_as
 import tachiyomi.i18n.work_characters
@@ -355,8 +362,8 @@ fun WorkHeroHeader(
                         colorStops = arrayOf(
                             0f to canvas.copy(alpha = 0.45f),
                             0.18f to canvas.copy(alpha = 0.08f),
-                            0.55f to canvas.copy(alpha = 0.18f),
-                            0.82f to canvas.copy(alpha = 0.88f),
+                            0.5f to canvas.copy(alpha = 0.3f),
+                            0.78f to canvas.copy(alpha = 0.92f),
                             1f to canvas,
                         ),
                     ),
@@ -373,11 +380,11 @@ fun WorkHeroHeader(
                             arrayOf(
                                 0f to Color.Transparent,
                                 0.45f to Color.Transparent,
-                                1f to canvas.copy(alpha = 0.38f),
+                                1f to canvas.copy(alpha = 0.5f),
                             )
                         } else {
                             arrayOf(
-                                0f to canvas.copy(alpha = 0.38f),
+                                0f to canvas.copy(alpha = 0.5f),
                                 0.55f to Color.Transparent,
                                 1f to Color.Transparent,
                             )
@@ -499,57 +506,44 @@ fun WorkHeroHeader(
             Column(modifier = Modifier.weight(1f)) {
                 HeroBadgeRow(type = type, statusText = statusText)
                 Spacer(modifier = Modifier.height(VerseSpacing.sm))
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                val metaParts = buildList {
-                    year?.let { add(it.toString()) }
-                    formatText?.takeIf { it.isNotBlank() }?.let { add(it) }
-                    countText?.takeIf { it.isNotBlank() }?.let { add(it) }
+                // White title over busy cover art was unreadable
+                // (owner field report): the same text is drawn
+                // first as a thick black stroke, then filled
+                // white with a soft shadow on top, so every
+                // glyph carries its own dark outline whatever
+                // the artwork behind it looks like.
+                Box {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            drawStyle = Stroke(width = 7f, join = StrokeJoin.Round),
+                        ),
+                        color = Color.Black.copy(alpha = 0.9f),
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.clearAndSetSemantics {},
+                    )
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            shadow = Shadow(
+                                color = Color.Black.copy(alpha = 0.85f),
+                                offset = Offset(0f, 2f),
+                                blurRadius = 6f,
+                            ),
+                        ),
+                        color = Color.White,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
-                if (rating != null || metaParts.isNotEmpty()) {
-                    Spacer(modifier = Modifier.height(VerseSpacing.xs))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        if (rating != null) {
-                            Icon(
-                                imageVector = Icons.Filled.Star,
-                                contentDescription = stringResource(MR.strings.verse_work_average_rating),
-                                tint = verseGoldTextColor(),
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Text(
-                                text = formatWorkRating(rating),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onBackground,
-                                maxLines = 1,
-                            )
-                            if (ratingLabel != null) {
-                                Text(
-                                    text = ratingLabel,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
-                                )
-                            }
-                        }
-                        if (metaParts.isNotEmpty()) {
-                            Text(
-                                text = metaParts.joinToString(" · "),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                }
+                // Rating, year, format, and chapter/episode count
+                // no longer ride on the artwork: callers show them
+                // in the clean WorkStatsRow cards right below the
+                // hero. The parameters stay for call-site
+                // compatibility and as the stats row's data.
             }
         }
     }
@@ -658,12 +652,26 @@ fun WorkGenreChips(
     modifier: Modifier = Modifier,
 ) {
     if (genres.isEmpty()) return
+    // Dedupe by the DISPLAYED label, not the raw source text:
+    // "Action" from the provider and "أكشن" from the source are
+    // different raw strings that render as the same chip twice.
+    val labeled = buildList {
+        for (genre in genres) {
+            val label = VerseGenres.labelResForRaw(genre)
+                ?.let { stringResource(it) }
+                ?: genre.trim()
+            if (label.isNotEmpty()) add(genre to label)
+        }
+    }.distinctBy { (_, label) ->
+        label.trim().lowercase().replace(WHITESPACE_REGEX, " ")
+    }
+    if (labeled.isEmpty()) return
     LazyRow(
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = VerseSpacing.screen),
         horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
     ) {
-        items(genres) { genre ->
+        items(labeled, key = { it.second }) { (genre, label) ->
             // One pill look everywhere; tappable only where a genre search
             // actually runs, so the affordance never lies.
             val chipModifier = Modifier.heightIn(min = 48.dp)
@@ -674,7 +682,7 @@ fun WorkGenreChips(
                     shape = RoundedCornerShape(VerseRadius.pill),
                     modifier = chipModifier,
                 ) {
-                    GenreChipText(genre)
+                    GenreChipText(label)
                 }
             } else {
                 Surface(
@@ -682,7 +690,7 @@ fun WorkGenreChips(
                     shape = RoundedCornerShape(VerseRadius.pill),
                     modifier = chipModifier,
                 ) {
-                    GenreChipText(genre)
+                    GenreChipText(label)
                 }
             }
         }
@@ -690,13 +698,12 @@ fun WorkGenreChips(
 }
 
 @Composable
-private fun GenreChipText(genre: String) {
-    // Known genres label in the UI language whatever language the
-    // source wrote them in; unknown names show as the source wrote.
-    val labelRes = VerseGenres.labelResForRaw(genre)
+private fun GenreChipText(label: String) {
+    // Label already localized/deduped by WorkGenreChips: known
+    // genres show in the UI language, unknown names as written.
     Box(contentAlignment = Alignment.Center) {
         Text(
-            text = labelRes?.let { stringResource(it) } ?: genre,
+            text = label,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
@@ -704,6 +711,177 @@ private fun GenreChipText(genre: String) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = VerseSpacing.md, vertical = VerseSpacing.sm),
         )
+    }
+}
+
+private val WHITESPACE_REGEX = Regex("\\s+")
+
+/**
+ * Clean stat cards directly under the hero (owner-approved
+ * Anime-Witcher-style row): rating, chapter/episode count, and
+ * status/year as equal cards on a calm surface instead of small
+ * text lost on the cover artwork. A card hides when its data is
+ * absent and the row adapts; with no data at all nothing renders.
+ */
+@Composable
+fun WorkStatsRow(
+    rating: Double?,
+    ratingLabel: String?,
+    countValue: String?,
+    countLabel: String?,
+    statusText: String?,
+    year: Int?,
+    formatText: String? = null,
+    modifier: Modifier = Modifier,
+) {
+    val hasRating = rating != null
+    val hasCount = !countValue.isNullOrBlank()
+    val hasStatusYear = year != null || !statusText.isNullOrBlank()
+    if (!hasRating && !hasCount && !hasStatusYear) return
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = VerseSpacing.screen),
+        horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
+    ) {
+        if (hasRating) {
+            WorkStatCard(
+                value = formatWorkRating(rating!!),
+                label = ratingLabel?.takeIf { it.isNotBlank() }
+                    ?: stringResource(MR.strings.verse_work_average_rating),
+                showStar = true,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        if (hasCount) {
+            WorkStatCard(
+                value = countValue!!,
+                label = countLabel.orEmpty(),
+                modifier = Modifier.weight(1f),
+            )
+        }
+        if (hasStatusYear) {
+            // Year is the big value with status/format under it;
+            // without a year the status word itself is the value.
+            val subLabel = listOfNotNull(
+                statusText?.takeIf { it.isNotBlank() && year != null },
+                formatText?.takeIf { it.isNotBlank() },
+            ).joinToString(" · ")
+            WorkStatCard(
+                value = year?.toString() ?: statusText.orEmpty(),
+                label = subLabel.ifBlank {
+                    if (year != null) {
+                        stringResource(MR.strings.verse_work_year)
+                    } else {
+                        stringResource(MR.strings.status)
+                    }
+                },
+                valueIsWord = year == null,
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun WorkStatCard(
+    value: String,
+    label: String,
+    modifier: Modifier = Modifier,
+    showStar: Boolean = false,
+    valueIsWord: Boolean = false,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.heightIn(min = 78.dp),
+    ) {
+        Column(
+            modifier = Modifier.padding(
+                horizontal = VerseSpacing.sm,
+                vertical = VerseSpacing.md,
+            ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                if (showStar) {
+                    Icon(
+                        imageVector = Icons.Filled.Star,
+                        contentDescription = stringResource(
+                            MR.strings.verse_work_average_rating,
+                        ),
+                        tint = verseGoldTextColor(),
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+                Text(
+                    text = value,
+                    style = if (valueIsWord) {
+                        MaterialTheme.typography.titleMedium
+                    } else {
+                        MaterialTheme.typography.titleLarge
+                    },
+                    fontWeight = FontWeight.ExtraBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            if (label.isNotBlank()) {
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Bounded inner-scroll "belt" for the chapter/episode list: about
+ * ten compact rows visible inside a framed container that scrolls
+ * on its own, so a 581-chapter work no longer dumps every row
+ * into the page scroll and the sections below stay reachable.
+ * The belt shrinks to fit short lists instead of leaving a void,
+ * and caps at 62% of the screen (max 640dp) on small phones.
+ * [content] is the caller's own lazy list, which must fill the
+ * belt (Modifier.fillMaxSize()).
+ */
+@Composable
+fun WorkItemsBelt(
+    itemCount: Int,
+    estimatedRowHeight: Dp,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val screenHeightDp = LocalConfiguration.current.screenHeightDp.dp
+    val maxBeltHeight = minOf(640.dp, screenHeightDp * 0.62f)
+    val beltHeight = (estimatedRowHeight * itemCount + VerseSpacing.md)
+        .coerceAtMost(maxBeltHeight)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = VerseSpacing.screen)
+            .height(beltHeight)
+            .clip(RoundedCornerShape(20.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .border(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                shape = RoundedCornerShape(20.dp),
+            ),
+    ) {
+        content()
     }
 }
 

@@ -1561,10 +1561,10 @@ private fun PopularHero(
         } else {
             val manga = row.mangaEntries.first()
             val classified = VerseWorkClassifier.classifyManga(manga.genre, row.sourceLang)
-            val heroType = classified.type.takeIf { classified.contentDerived }
-            // Hoisted: workTypeLabel is @Composable and cannot run
-            // inside a let lambda.
-            val heroTypeLabel = if (heroType != null) workTypeLabel(heroType) else null
+            // Format evidence when present, manga fallback
+            // otherwise: the type chip never goes blank.
+            val heroType = classified.type
+            val heroTypeLabel = workTypeLabel(heroType)
             HeroScaffold(
                 coverData = manga.asMangaCover(),
                 title = manga.title,
@@ -2469,10 +2469,11 @@ private fun CatalogCard(
             onClick = { onOpenAnime(anime.id) },
         )
     } else if (manga != null) {
-        // Classify the work itself, never the source: an Arabic
-        // source serving manhwa must not stamp "Manga" on every
-        // cover. Only a content-derived type badges the card;
-        // otherwise the localized genre carries the subtitle.
+        // Classify the work itself: format tags (manhwa/manhua/
+        // webtoon/Korean...) decide when present. Without format
+        // evidence the card still names a type — the classifier's
+        // fallback (manga for Arabic/English sources) — instead of
+        // leaving the type line blank, which read as missing data.
         val classified = VerseWorkClassifier.classifyManga(
             manga.genre,
             item.sourceLang,
@@ -2480,11 +2481,7 @@ private fun CatalogCard(
         CoverCard(
             coverData = manga.asMangaCover(),
             title = manga.title,
-            badge = if (classified.contentDerived) {
-                workTypeLabel(classified.type)
-            } else {
-                null
-            },
+            badge = workTypeLabel(classified.type),
             subtitle = localizedGenreLabel(
                 VerseGenres.subtitleGenre(manga.genre),
             ),

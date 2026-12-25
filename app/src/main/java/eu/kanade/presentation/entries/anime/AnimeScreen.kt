@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
@@ -26,7 +27,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -101,6 +104,7 @@ import eu.kanade.presentation.work.WorkFactsCard
 import eu.kanade.presentation.work.WorkFranchiseSection
 import eu.kanade.presentation.work.WorkGenreChips
 import eu.kanade.presentation.work.WorkHeroHeader
+import eu.kanade.presentation.work.WorkItemsBelt
 import eu.kanade.presentation.work.WorkItemsFailureState
 import eu.kanade.presentation.work.WorkItemsFetchError
 import eu.kanade.presentation.work.WorkManualMatchPrompt
@@ -108,6 +112,7 @@ import eu.kanade.presentation.work.WorkMenuItem
 import eu.kanade.presentation.work.WorkPrimaryActions
 import eu.kanade.presentation.work.WorkRelatedSection
 import eu.kanade.presentation.work.WorkSectionHeader
+import eu.kanade.presentation.work.WorkStatsRow
 import eu.kanade.presentation.work.WorkSynopsis
 import eu.kanade.presentation.work.rememberShowAdultContent
 import eu.kanade.presentation.work.workFormatLabel
@@ -141,7 +146,9 @@ import tachiyomi.i18n.aniyomi.anime_num_episodes
 import tachiyomi.i18n.aniyomi.anime_num_seasons
 import tachiyomi.i18n.aniyomi.display_mode_episode
 import tachiyomi.i18n.aniyomi.episode_progress
+import tachiyomi.i18n.aniyomi.episodes
 import tachiyomi.i18n.aniyomi.pref_category_intro_skip
+import tachiyomi.i18n.aniyomi.pref_library_season
 import tachiyomi.i18n.artist
 import tachiyomi.i18n.author
 import tachiyomi.i18n.status
@@ -486,7 +493,25 @@ private fun AnimeWorkHeader(
             onCoverClick = onCoverClicked,
             appBarPadding = appBarPadding,
         )
-        // Source pill directly under the hero: the source name lives
+        // Clean stat cards under the hero (rating / episodes or
+        // seasons / status-year); these facts no longer ride on
+        // the artwork.
+        Spacer(modifier = Modifier.height(VerseSpacing.md))
+        WorkStatsRow(
+            rating = heroRating?.first,
+            ratingLabel = heroRating?.second,
+            countValue = totalCount.takeIf { it > 0 }?.toString(),
+            countLabel = stringResource(
+                when (anime.fetchType) {
+                    FetchType.Seasons -> AYMR.strings.pref_library_season
+                    FetchType.Episodes -> AYMR.strings.episodes
+                },
+            ),
+            statusText = statusText,
+            year = identityProviderMetadata?.year,
+            formatText = workFormatLabel(identityProviderMetadata?.format),
+        )
+        // Source pill under the stats: the source name lives
         // here only, never on Home cards. Then the primary action.
         Spacer(modifier = Modifier.height(VerseSpacing.md))
         SourcePill(
@@ -521,6 +546,12 @@ private fun AnimeWorkHeader(
             description = synopsis,
             onRefresh = onRefresh,
         )
+        // Characters directly under the story (owner request),
+        // before details/episodes. Identity claim: confidence 3
+        // only, tier-gated inside the section.
+        if (identityMetadata?.characters.orEmpty().isNotEmpty()) {
+            WorkCharactersSection(metadata = identityMetadata)
+        }
         WorkFactsCard(
             facts = buildList {
                 add(
@@ -1081,7 +1112,11 @@ private fun AnimeScreenSmallImpl(
                     contentPadding = PaddingValues(
                         start = GRID_PADDING + contentPadding.calculateStartPadding(layoutDirection),
                         end = GRID_PADDING + contentPadding.calculateEndPadding(layoutDirection),
-                        bottom = contentPadding.calculateBottomPadding(),
+                        // Clearance for the floating Start pill so
+                        // the ratings card at the page bottom can
+                        // scroll fully above it instead of hiding
+                        // under it.
+                        bottom = contentPadding.calculateBottomPadding() + 96.dp,
                     ),
                 ) {
                     item(
@@ -1113,6 +1148,23 @@ private fun AnimeScreenSmallImpl(
                             onOpenDownloadSheet = onOpenDownloadSheet,
                             onFindInOtherSources = onFindInOtherSources,
                         )
+                    }
+
+                    if (identityMetadata?.related.orEmpty().isNotEmpty()) {
+                        item(
+                            key = "work_franchise_section",
+                            contentType = "work_franchise_section",
+                            span = { GridItemSpan(maxLineSpan) },
+                        ) {
+                            WorkFranchiseSection(
+                                metadata = identityMetadata,
+                                onFranchiseClick = onFranchiseClick,
+                                modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                                selfTitle = state.anime.title,
+                                selfCoverUrl = state.anime.thumbnailUrl,
+                                excludedNormalizedTitles = sourceRelationTitles(state),
+                            )
+                        }
                     }
 
                     item(
@@ -1276,50 +1328,81 @@ private fun AnimeScreenSmallImpl(
                                     )
                                 }
                             } else {
-                                sharedEpisodeItems(
-                                    anime = state.anime,
-                                    episodes = listItem,
-                                    nextUnseenId = state.nextUnseenEpisode?.id,
-                                    isAnyEpisodeSelected = episodes.fastAny { it.selected },
-                                    showSummaries = state.showSummaries,
-                                    showPreviews = state.showPreviews,
-                                    episodeSwipeStartAction = episodeSwipeStartAction,
-                                    episodeSwipeEndAction = episodeSwipeEndAction,
-                                    onEpisodeClicked = onEpisodeClicked,
-                                    onDownloadEpisode = onDownloadEpisode,
-                                    onEpisodeSelected = onEpisodeSelected,
-                                    onEpisodeSwipe = onEpisodeSwipe,
-                                    itemModifier = Modifier.ignorePadding(offsetGridPaddingPx),
-                                )
+                                item(
+                                    key = "episodes_belt",
+                                    contentType = "episodes_belt",
+                                    span = { GridItemSpan(maxLineSpan) },
+                                ) {
+                                    // Bounded inner-scroll belt, same
+                                    // as chapters: about ten rows
+                                    // visible inside the frame, the
+                                    // rest scroll inside it. Starts
+                                    // at the next unseen episode.
+                                    val beltState = rememberLazyGridState()
+                                    var beltPositioned by rememberSaveable {
+                                        mutableStateOf(false)
+                                    }
+                                    val nextUnseenId = state.nextUnseenEpisode?.id
+                                    LaunchedEffect(listItem, nextUnseenId) {
+                                        if (!beltPositioned && listItem.isNotEmpty()) {
+                                            val nextIndex = listItem.indexOfFirst {
+                                                it is EpisodeList.Item && it.id == nextUnseenId
+                                            }
+                                            if (nextIndex > 2) {
+                                                beltState.scrollToItem(nextIndex - 2)
+                                            }
+                                            beltPositioned = true
+                                        }
+                                    }
+                                    WorkItemsBelt(
+                                        itemCount = listItem.size,
+                                        estimatedRowHeight = if (
+                                            state.showPreviews || state.showSummaries
+                                        ) {
+                                            112.dp
+                                        } else {
+                                            72.dp
+                                        },
+                                        modifier = Modifier.ignorePadding(offsetGridPaddingPx),
+                                    ) {
+                                        LazyVerticalGrid(
+                                            columns = GridCells.Fixed(1),
+                                            state = beltState,
+                                            modifier = Modifier.fillMaxSize(),
+                                            contentPadding = PaddingValues(vertical = 6.dp),
+                                        ) {
+                                            sharedEpisodeItems(
+                                                anime = state.anime,
+                                                episodes = listItem,
+                                                nextUnseenId = nextUnseenId,
+                                                isAnyEpisodeSelected = episodes.fastAny {
+                                                    it.selected
+                                                },
+                                                showSummaries = state.showSummaries,
+                                                showPreviews = state.showPreviews,
+                                                episodeSwipeStartAction = episodeSwipeStartAction,
+                                                episodeSwipeEndAction = episodeSwipeEndAction,
+                                                onEpisodeClicked = onEpisodeClicked,
+                                                onDownloadEpisode = onDownloadEpisode,
+                                                onEpisodeSelected = onEpisodeSelected,
+                                                onEpisodeSwipe = onEpisodeSwipe,
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
 
-                    // Below the episode/season list so late-arriving
-                    // metadata never shoves the list around while reading.
-                    // Franchise, characters, and related are identity
+                    // Source relations and related stay below the
+                    // episode belt; franchise sits above it and
+                    // characters ride in the header under the story.
+                    // Franchise and related are identity
                     // claims: they render only for an exact (confidence
                     // 3) match, and each section hides itself for a
                     // proven-adult entry below ALL (see
                     // adultEnrichmentHidden above). Source relations
                     // below are source data and always render.
-                    if (identityMetadata?.related.orEmpty().isNotEmpty()) {
-                        item(
-                            key = "work_franchise_section",
-                            contentType = "work_franchise_section",
-                            span = { GridItemSpan(maxLineSpan) },
-                        ) {
-                            WorkFranchiseSection(
-                                metadata = identityMetadata,
-                                onFranchiseClick = onFranchiseClick,
-                                modifier = Modifier.ignorePadding(offsetGridPaddingPx),
-                                selfTitle = state.anime.title,
-                                selfCoverUrl = state.anime.thumbnailUrl,
-                                excludedNormalizedTitles = sourceRelationTitles(state),
-                            )
-                        }
-                    }
-
                     if (state.relatedAnime.isNotEmpty()) {
                         item(
                             key = "related_on_source",
@@ -1337,19 +1420,6 @@ private fun AnimeScreenSmallImpl(
                                     onRelatedLongClick = onRelatedAnimeLongClicked,
                                 )
                             }
-                        }
-                    }
-
-                    if (identityMetadata?.characters.orEmpty().isNotEmpty()) {
-                        item(
-                            key = "work_characters_section",
-                            contentType = "work_characters_section",
-                            span = { GridItemSpan(maxLineSpan) },
-                        ) {
-                            WorkCharactersSection(
-                                metadata = identityMetadata,
-                                modifier = Modifier.ignorePadding(offsetGridPaddingPx),
-                            )
                         }
                     }
 
@@ -1617,8 +1687,8 @@ fun AnimeScreenLargeImpl(
                                 onFindInOtherSources = onFindInOtherSources,
                             )
                             // Same section order as the phone layout:
-                            // franchise, related on source, characters,
-                            // related, ratings. Identity sections render
+                            // characters ride in the header under the
+                            // story; then franchise, related, ratings. Identity sections render
                             // only at confidence 3 and hide themselves
                             // for a proven-adult entry below ALL.
                             if (identityMetadata?.related.orEmpty().isNotEmpty()) {
@@ -1640,9 +1710,6 @@ fun AnimeScreenLargeImpl(
                                     onRelatedClick = onRelatedAnimeClicked,
                                     onRelatedLongClick = onRelatedAnimeLongClicked,
                                 )
-                            }
-                            if (identityMetadata?.characters.orEmpty().isNotEmpty()) {
-                                WorkCharactersSection(metadata = identityMetadata)
                             }
                             if (identityMetadata?.related.orEmpty().isNotEmpty()) {
                                 WorkRelatedSection(

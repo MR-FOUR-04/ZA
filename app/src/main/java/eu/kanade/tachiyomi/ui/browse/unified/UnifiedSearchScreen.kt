@@ -1968,11 +1968,28 @@ private fun SourceSection(
         SectionStatus.LOADING -> SkeletonRow(announce = announceLoading)
 
         SectionStatus.RESULTS -> Column(modifier = Modifier.fillMaxWidth()) {
+            // The exact-match label belongs to this source, so it
+            // stands above its header — under the cards it read as
+            // the next source's label.
+            val hasExactMatch = section.items.any { it.isExactMatch }
+            if (hasExactMatch) {
+                Text(
+                    text = stringResource(MR.strings.unified_search_exact_match),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = verseGoldTextColor(),
+                    modifier = Modifier.padding(
+                        start = VerseSpacing.screen,
+                        end = VerseSpacing.screen,
+                        top = VerseSpacing.sectionGap,
+                    ),
+                )
+            }
             SectionHeader(
                 title = section.sourceName,
                 subtitle = sectionSubtitle(section, genreSearchedByName),
                 actionLabel = stringResource(MR.strings.unified_search_show_more),
                 onAction = onShowMore,
+                topPadding = if (hasExactMatch) VerseSpacing.xs else VerseSpacing.sectionGap,
             )
             ResultsGrid(section = section, onItemClick = onItemClick)
         }
@@ -2030,9 +2047,9 @@ private fun ResultsGrid(
 }
 
 /**
- * Language, plus the type when the section's type is only a
- * language proxy. Genre sections a text search produced say so:
- * only a real genre filter may present results as genre results.
+ * Language and result count. The type lives on every card, so it
+ * is not repeated here. Genre sections a text search produced say
+ * so: only a real genre filter may present results as genre results.
  */
 @Composable
 private fun sectionSubtitle(
@@ -2040,11 +2057,6 @@ private fun sectionSubtitle(
     genreSearchedByName: Boolean,
 ): String {
     val parts = mutableListOf<String>()
-    if (section.isAnime) {
-        parts += workTypeLabel(WorkType.ANIME)
-    } else if (section.items.none { it.typeContentDerived }) {
-        parts += workTypeLabel(WorkType.fromSourceLanguage(section.sourceLang))
-    }
     parts += LocaleHelper.getLocalizedDisplayName(section.sourceLang)
     if (section.status == SectionStatus.RESULTS) {
         parts += section.items.size.toString()
@@ -2070,11 +2082,9 @@ private fun UnifiedItemCard(
                 onClick = onClick,
                 modifier = Modifier.fillMaxWidth(),
                 width = null,
-                badge = if (item.typeContentDerived && item.anime == null) {
-                    workTypeLabel(item.type)
-                } else {
-                    null
-                },
+                // Every card names its type: anime always, manga
+                // by format evidence with manga as the fallback.
+                badge = workTypeLabel(item.type),
                 // A format tag ("Manhwa") is the badge's job;
                 // the subtitle names a genre or stays empty.
                 subtitle = localizedGenreLabel(VerseGenres.subtitleGenre(item.genres)),
@@ -2092,14 +2102,6 @@ private fun UnifiedItemCard(
                         ),
                 )
             }
-        }
-        if (item.isExactMatch) {
-            Spacer(modifier = Modifier.height(VerseSpacing.xs))
-            Text(
-                text = stringResource(MR.strings.unified_search_exact_match),
-                style = MaterialTheme.typography.titleSmall,
-                color = verseGoldTextColor(),
-            )
         }
     }
 }

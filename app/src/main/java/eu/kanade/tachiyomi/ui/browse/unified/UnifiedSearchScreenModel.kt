@@ -1056,7 +1056,10 @@ class UnifiedSearchScreenModel(
                 anime = null,
             )
         }
-        return SourceResult(narrowToGenre(items, genre, byFilter), byFilter)
+        return SourceResult(
+            narrowToGenre(guardJunkSection(items, genre, query, exactTitles), genre, byFilter),
+            byFilter,
+        )
     }
 
     private suspend fun searchAnimeSource(
@@ -1112,7 +1115,10 @@ class UnifiedSearchScreenModel(
                 anime = anime,
             )
         }
-        return SourceResult(narrowToGenre(items, genre, byFilter), byFilter)
+        return SourceResult(
+            narrowToGenre(guardJunkSection(items, genre, query, exactTitles), genre, byFilter),
+            byFilter,
+        )
     }
 
     /**
@@ -1217,6 +1223,31 @@ class UnifiedSearchScreenModel(
             lastError?.let { throw it }
         }
         return accumulated to exactTitles
+    }
+
+    /**
+     * Junk-fallback guard for text search: a source that answers
+     * a no-match query with its popular/latest list produces a
+     * section where no title overlaps the query or any spelling
+     * actually sent (exactTitles carries the typed query, known
+     * alternate titles and the translated variant). Such a
+     * section is emptied, so it disappears like a failed source
+     * instead of showing unrelated works. Genre searches are
+     * exempt: their titles legitimately share no token with the
+     * genre name.
+     */
+    private fun guardJunkSection(
+        items: List<UnifiedItem>,
+        genre: String?,
+        query: String,
+        exactTitles: List<String>,
+    ): List<UnifiedItem> {
+        if (genre != null || items.isEmpty()) return items
+        val relevant = UnifiedSearchRules.hasRelevantResult(
+            itemTitles = items.map { it.title },
+            queryTitles = exactTitles + query,
+        )
+        return if (relevant) items else emptyList()
     }
 
     /**

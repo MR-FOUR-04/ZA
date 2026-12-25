@@ -133,6 +133,7 @@ fun SectionHeader(
     onAction: (() -> Unit)? = null,
     subtitle: String? = null,
     actionGold: Boolean = true,
+    topPadding: Dp = VerseSpacing.sectionGap,
 ) {
     BoxWithConstraints(
         modifier = modifier
@@ -140,7 +141,7 @@ fun SectionHeader(
             .padding(
                 start = VerseSpacing.screen,
                 end = VerseSpacing.sm,
-                top = VerseSpacing.sectionGap,
+                top = topPadding,
                 bottom = VerseSpacing.md,
             ),
     ) {
@@ -495,6 +496,7 @@ fun CoverCard(
             data = coverData,
             shape = RoundedCornerShape(VerseRadius.cover),
             modifier = Modifier.fillMaxWidth(),
+            title = title,
         )
         Text(
             text = title,

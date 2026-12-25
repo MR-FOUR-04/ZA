@@ -47,6 +47,15 @@ class BasePreferences(
         false,
     )
 
+    /**
+     * Dismissal of the "install all sources in your language" tip
+     * banner at the top of the Sources room. Shown until closed.
+     */
+    fun sourcesLanguageTipDismissed() = preferenceStore.getBoolean(
+        Preference.appStateKey("verse_sources_language_tip_dismissed"),
+        false,
+    )
+
     enum class ExtensionInstaller(val titleRes: StringResource, val requiresSystemPermission: Boolean) {
         LEGACY(MR.strings.ext_installer_legacy, true),
         PACKAGEINSTALLER(MR.strings.ext_installer_packageinstaller, true),

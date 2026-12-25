@@ -48,4 +48,65 @@ class UnifiedSearchRulesTest {
         UnifiedSearchRules.containsArabic("البداية بعد النهاية") shouldBe true
         UnifiedSearchRules.containsArabic("Solo Leveling") shouldBe false
     }
+
+    @Test
+    fun `junk fallback section with no token overlap is not relevant`() {
+        // Field report 2026-12-25: the source answered this query
+        // with unrelated popular works. Stopword overlap ("all",
+        // "the") and a shared prefix ("villainous") prove nothing.
+        val junk = listOf(
+            "Unexpected Romance",
+            "Lord Preston's Secret Tutor",
+            "The Oracle of the Villainous",
+            "All Hail the Sect Leader",
+            "The Last Place Hero's Return",
+        )
+        UnifiedSearchRules.hasRelevantResult(
+            junk,
+            listOf("My Disciples Are All Villains"),
+        ) shouldBe false
+    }
+
+    @Test
+    fun `one relevant result keeps the whole section`() {
+        val mixed = listOf(
+            "Unexpected Romance",
+            "My Disciples Are All Villains",
+            "All Hail the Sect Leader",
+        )
+        UnifiedSearchRules.hasRelevantResult(
+            mixed,
+            listOf("My Disciples Are All Villains"),
+        ) shouldBe true
+        // Apostrophe spelling shares the joined token.
+        UnifiedSearchRules.hasRelevantResult(
+            listOf("Omniscient Reader's Viewpoint"),
+            listOf("omniscient readers viewpoint"),
+        ) shouldBe true
+    }
+
+    @Test
+    fun `arabic title found via translated variant is relevant`() {
+        UnifiedSearchRules.hasRelevantResult(
+            listOf("تلاميذي جميعهم أشرار", "قصة حب وليدة الصدفة"),
+            listOf("My Disciples Are All Villains", "تلاميذي جميعهم أشرار"),
+        ) shouldBe true
+        // Same Arabic junk, judged against the translated variant.
+        UnifiedSearchRules.hasRelevantResult(
+            listOf("قصة حب وليدة الصدفة", "زواج الشاب فيرتر المزيف"),
+            listOf("My Disciples Are All Villains", "تلاميذي جميعهم أشرار"),
+        ) shouldBe false
+    }
+
+    @Test
+    fun `cross-script results without a translated variant are kept`() {
+        // Latin query, all-Arabic titles, no translation sent:
+        // relevance cannot be judged from titles alone.
+        UnifiedSearchRules.hasRelevantResult(
+            listOf("تلاميذي جميعهم أشرار"),
+            listOf("My Disciples Are All Villains"),
+        ) shouldBe true
+        UnifiedSearchRules.hasRelevantResult(emptyList(), listOf("Solo")) shouldBe true
+        UnifiedSearchRules.hasRelevantResult(listOf("Solo Leveling"), emptyList()) shouldBe true
+    }
 }

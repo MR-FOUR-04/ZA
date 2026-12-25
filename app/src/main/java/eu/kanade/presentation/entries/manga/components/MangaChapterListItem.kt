@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.request.ImageRequest
 import coil3.request.crossfade
@@ -94,6 +95,9 @@ fun MangaChapterListItem(
     chapterNumberLabel: String? = null,
     coverUrl: String? = null,
     isNextUnread: Boolean = false,
+    /** Belt mode: shorter row (56dp, 44dp cover, one title line) so
+     * about ten chapters fit the bounded inner-scroll container. */
+    compact: Boolean = false,
 ) {
     val start = getSwipeAction(
         action = chapterSwipeStartAction,
@@ -115,7 +119,10 @@ fun MangaChapterListItem(
     SwipeableActionsBox(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .padding(
+                horizontal = if (compact) 8.dp else 16.dp,
+                vertical = if (compact) 3.dp else 4.dp,
+            )
             .clip(RoundedCornerShape(16.dp))
             .clipToBounds(),
         startActions = listOfNotNull(start),
@@ -126,7 +133,7 @@ fun MangaChapterListItem(
         Row(
             modifier = modifier
                 .fillMaxWidth()
-                .heightIn(min = 76.dp)
+                .heightIn(min = if (compact) 56.dp else 76.dp)
                 .background(
                     when {
                         selected -> MaterialTheme.colorScheme.surfaceContainerHighest
@@ -150,7 +157,12 @@ fun MangaChapterListItem(
                     onClick = onClick,
                     onLongClick = onLongClick,
                 )
-                .padding(start = 12.dp, top = 10.dp, end = 4.dp, bottom = 10.dp),
+                .padding(
+                    start = 12.dp,
+                    top = if (compact) 6.dp else 10.dp,
+                    end = 4.dp,
+                    bottom = if (compact) 6.dp else 10.dp,
+                ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ChapterCoverThumbnail(
@@ -160,8 +172,9 @@ fun MangaChapterListItem(
                 contentDescription = chapterNumberLabel ?: "",
                 isNextUnread = isNextUnread,
                 read = read,
+                size = if (compact) 44.dp else 52.dp,
             )
-            Spacer(modifier = Modifier.width(14.dp))
+            Spacer(modifier = Modifier.width(if (compact) 10.dp else 14.dp))
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -190,7 +203,7 @@ fun MangaChapterListItem(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = if (read) FontWeight.Normal else FontWeight.SemiBold,
-                        maxLines = 2,
+                        maxLines = if (compact) 1 else 2,
                         overflow = TextOverflow.Ellipsis,
                         color = if (read) {
                             MaterialTheme.colorScheme.onSurfaceVariant
@@ -295,11 +308,12 @@ private fun ChapterCoverThumbnail(
     contentDescription: String,
     isNextUnread: Boolean,
     read: Boolean,
+    size: Dp = 52.dp,
 ) {
     val shape = RoundedCornerShape(14.dp)
     Box(
         modifier = Modifier
-            .size(52.dp)
+            .size(size)
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             .border(
@@ -322,7 +336,7 @@ private fun ChapterCoverThumbnail(
                 contentDescription = contentDescription,
                 shape = shape,
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(size)
                     .then(if (read) Modifier.alpha(0.55f) else Modifier),
             )
         } else {

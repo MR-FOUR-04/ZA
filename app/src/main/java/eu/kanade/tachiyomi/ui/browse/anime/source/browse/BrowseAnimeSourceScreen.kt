@@ -127,6 +127,7 @@ import tachiyomi.i18n.verse_discover_filters
 import tachiyomi.i18n.verse_discover_genres
 import tachiyomi.i18n.verse_discover_in_library
 import tachiyomi.i18n.verse_discover_more_genres
+import tachiyomi.i18n.work_type_anime
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
@@ -1130,6 +1131,7 @@ private fun CatalogueGrid(
                                 coverData = anime.asAnimeCover(),
                                 title = anime.title,
                                 onClick = { onAnimeClick(anime) },
+                                badge = stringResource(MR.strings.work_type_anime),
                                 subtitle = if (anime.favorite) {
                                     stringResource(MR.strings.verse_discover_in_library)
                                 } else {

@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LibraryBooks
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -108,6 +109,7 @@ import eu.kanade.tachiyomi.ui.home.HomeScreen
 import eu.kanade.tachiyomi.ui.sources.SourcesScreen
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_sources_language_tip
 import tachiyomi.i18n.verse_tour_browse
 import tachiyomi.i18n.verse_tour_browse_title
 import tachiyomi.i18n.verse_tour_done
@@ -247,6 +249,8 @@ private data class TourStep(
     val textRes: StringResource,
     val titleRes: StringResource? = null,
     val icon: ImageVector,
+    /** Optional short tip shown in a highlighted box under the body. */
+    val tipRes: StringResource? = null,
 )
 
 private val tourSteps = listOf(
@@ -269,6 +273,9 @@ private val tourSteps = listOf(
         MR.strings.verse_tour_sources_hint,
         MR.strings.verse_tour_sources_title,
         Icons.Filled.Download,
+        // Beginner tip: every source in their language means
+        // richer search results and better data everywhere.
+        tipRes = MR.strings.verse_sources_language_tip,
     ),
     TourStep(
         VerseTourController.TARGET_LIBRARY,
@@ -722,6 +729,37 @@ fun VerseTourOverlay(
                                     text = stringResource(animatedStep.textRes),
                                     style = MaterialTheme.typography.bodyLarge,
                                 )
+                                animatedStep.tipRes?.let { tipRes ->
+                                    Surface(
+                                        shape = RoundedCornerShape(VerseRadius.card),
+                                        color = MaterialTheme.colorScheme.primaryContainer,
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(
+                                                MaterialTheme.padding.small,
+                                            ),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(
+                                                MaterialTheme.padding.small,
+                                            ),
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Outlined.Info,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme
+                                                    .onPrimaryContainer,
+                                                modifier = Modifier.size(20.dp),
+                                            )
+                                            Text(
+                                                text = stringResource(tipRes),
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme
+                                                    .onPrimaryContainer,
+                                                modifier = Modifier.weight(1f),
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
