@@ -101,98 +101,97 @@ class UnifiedLibraryLogicTest {
     }
 
     @Test
-    fun `mangaHiddenByTier hides known adult below ALL only`() {
-        // Installed NSFW source: hidden below ALL, shown at ALL.
+    fun `hiddenByTier hides only explicit hentai below ALL`() {
+        // NSFW source alone never hides (mature/ecchi/unknown
+        // works from it stay visible), at any tier below ALL.
         UnifiedLibraryLogic.mangaHiddenByTier(
             MangaContentWarning.NSFW,
             MangaContentTier.SAFE_ONLY,
             null,
-        ) shouldBe true
-        UnifiedLibraryLogic.mangaHiddenByTier(
+        ) shouldBe false
+        UnifiedLibraryLogic.animeHiddenByTier(
             MangaContentWarning.NSFW,
             MangaContentTier.SAFE_AND_MIXED,
             null,
-        ) shouldBe true
-        UnifiedLibraryLogic.mangaHiddenByTier(
-            MangaContentWarning.NSFW,
-            MangaContentTier.ALL,
-            null,
         ) shouldBe false
-        // MIXED stays visible at SAFE_ONLY (2026-12-18 decision).
-        UnifiedLibraryLogic.mangaHiddenByTier(
-            MangaContentWarning.MIXED,
-            MangaContentTier.SAFE_ONLY,
-            null,
-        ) shouldBe false
-        UnifiedLibraryLogic.mangaHiddenByTier(
-            MangaContentWarning.MIXED,
-            MangaContentTier.SAFE_AND_MIXED,
-            null,
-        ) shouldBe false
-        // Unknown provenance (source uninstalled) stays visible.
-        UnifiedLibraryLogic.mangaHiddenByTier(
-            null,
-            MangaContentTier.SAFE_ONLY,
-            null,
-        ) shouldBe false
-        // Conf-3 adult metadata hides even from a safe source.
+        // Conf-3 adult metadata alone never hides either: an
+        // 18+ rating is not literal hentai.
         UnifiedLibraryLogic.mangaHiddenByTier(
             MangaContentWarning.SAFE,
             MangaContentTier.SAFE_ONLY,
             true,
-        ) shouldBe true
+        ) shouldBe false
+        UnifiedLibraryLogic.animeHiddenByTier(
+            MangaContentWarning.MIXED,
+            MangaContentTier.SAFE_ONLY,
+            true,
+        ) shouldBe false
+        // Unknown provenance (uninstalled or pre-init) stays visible.
         UnifiedLibraryLogic.mangaHiddenByTier(
-            MangaContentWarning.SAFE,
+            null,
+            MangaContentTier.SAFE_ONLY,
+            null,
+        ) shouldBe false
+        // Combination arm: conf-3 adult metadata from an
+        // NSFW-declared source hides below ALL, shows at ALL.
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            MangaContentWarning.NSFW,
+            MangaContentTier.SAFE_ONLY,
+            true,
+        ) shouldBe true
+        UnifiedLibraryLogic.animeHiddenByTier(
+            MangaContentWarning.NSFW,
             MangaContentTier.ALL,
             true,
         ) shouldBe false
     }
 
     @Test
-    fun `animeHiddenByTier hides known adult below ALL only`() {
-        // NSFW-warning anime hides below ALL, shows at ALL.
-        UnifiedLibraryLogic.animeHiddenByTier(
-            MangaContentWarning.NSFW,
-            MangaContentTier.SAFE_ONLY,
-            null,
+    fun `hiddenByTier explicit tags hide and mature tags do not`() {
+        // Explicit entry tag hides whatever the source, even
+        // pre-init (unknown warning), but never at ALL.
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            warning = null,
+            tier = MangaContentTier.SAFE_ONLY,
+            entryGenres = listOf("Hentai"),
+            metadataGenres = null,
+            metadataAdult = null,
+            metadataConfidence = null,
         ) shouldBe true
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            warning = MangaContentWarning.SAFE,
+            tier = MangaContentTier.ALL,
+            entryGenres = listOf("Hentai"),
+            metadataGenres = null,
+            metadataAdult = null,
+            metadataConfidence = null,
+        ) shouldBe false
+        // Mature/ecchi/adult entry tags stay visible.
         UnifiedLibraryLogic.animeHiddenByTier(
-            MangaContentWarning.NSFW,
-            MangaContentTier.SAFE_AND_MIXED,
-            null,
+            warning = MangaContentWarning.NSFW,
+            tier = MangaContentTier.SAFE_ONLY,
+            entryGenres = listOf("Ecchi", "Adult", "Gore"),
+            metadataGenres = null,
+            metadataAdult = null,
+            metadataConfidence = null,
+        ) shouldBe false
+        // Conf-3 metadata explicit genre hides from a safe
+        // source; below conf 3 it is not identity and cannot.
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            warning = MangaContentWarning.SAFE,
+            tier = MangaContentTier.SAFE_ONLY,
+            entryGenres = listOf("Romance"),
+            metadataGenres = listOf("Hentai"),
+            metadataAdult = false,
+            metadataConfidence = 3,
         ) shouldBe true
-        UnifiedLibraryLogic.animeHiddenByTier(
-            MangaContentWarning.NSFW,
-            MangaContentTier.ALL,
-            null,
-        ) shouldBe false
-        // MIXED anime stays visible at SAFE_ONLY, like manga.
-        UnifiedLibraryLogic.animeHiddenByTier(
-            MangaContentWarning.MIXED,
-            MangaContentTier.SAFE_ONLY,
-            null,
-        ) shouldBe false
-        UnifiedLibraryLogic.animeHiddenByTier(
-            MangaContentWarning.SAFE,
-            MangaContentTier.SAFE_ONLY,
-            null,
-        ) shouldBe false
-        // Unknown provenance (source uninstalled) stays visible.
-        UnifiedLibraryLogic.animeHiddenByTier(
-            null,
-            MangaContentTier.SAFE_ONLY,
-            null,
-        ) shouldBe false
-        // Conf-3 adult metadata hides even from a MIXED source.
-        UnifiedLibraryLogic.animeHiddenByTier(
-            MangaContentWarning.MIXED,
-            MangaContentTier.SAFE_ONLY,
-            true,
-        ) shouldBe true
-        UnifiedLibraryLogic.animeHiddenByTier(
-            MangaContentWarning.MIXED,
-            MangaContentTier.ALL,
-            true,
+        UnifiedLibraryLogic.mangaHiddenByTier(
+            warning = MangaContentWarning.SAFE,
+            tier = MangaContentTier.SAFE_ONLY,
+            entryGenres = listOf("Romance"),
+            metadataGenres = listOf("Hentai"),
+            metadataAdult = true,
+            metadataConfidence = 2,
         ) shouldBe false
     }
 

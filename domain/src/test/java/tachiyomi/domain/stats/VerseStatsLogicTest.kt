@@ -359,8 +359,11 @@ class VerseStatsLogicTest {
         val oldRun = (20..26).map { today.minusDays(it.toLong()) }.toSet()
         val state = VerseStatsLogic.computeStreak(oldRun + today, today)
         state.current shouldBe 1
-        state.longest shouldBe 7
-        state.longestEnd shouldBe today.minusDays(20)
+        // 7 active days + the freeze-covered missed day after the
+        // run (same counting as the stale/two-missed tests): the
+        // preserved longest is 8, ending on the covered day.
+        state.longest shouldBe 8
+        state.longestEnd shouldBe today.minusDays(19)
     }
 
     @Test
@@ -511,14 +514,15 @@ class VerseStatsLogicTest {
     }
 
     @Test
-    fun `completions and first work carry adult flag once per work`() {
+    fun `completions and first work carry explicit flag once per work`() {
         val monday = LocalDate.of(2026, 12, 21)
         val stats = VerseStatsLogic.aggregate(
             listOf(
-                session(monday, title = "Adult Work", adult = true, workCompleted = true),
+                session(monday, title = "Adult Work", genres = listOf("Hentai"), adult = true, workCompleted = true),
                 session(
                     monday.plusDays(1),
                     title = "Adult Work",
+                    genres = listOf("Hentai"),
                     adult = true,
                     workCompleted = true,
                 ),
@@ -551,7 +555,7 @@ class VerseStatsLogicTest {
     }
 
     @Test
-    fun `adult genres filtered below all and adult portion removed`() {
+    fun `explicit genres filtered below all and mature genres stay`() {
         val monday = LocalDate.of(2026, 12, 21)
         val stats = VerseStatsLogic.aggregate(
             listOf(
@@ -563,28 +567,30 @@ class VerseStatsLogicTest {
                     active = 600,
                     adult = true,
                 ).copy(workKey = "manga:2/2"),
-                // Adult genre tag alone marks the work adult.
+                // Explicit hentai tag alone marks the work adult;
+                // smut/erotica/adult tags alone would not.
                 session(
                     monday.plusDays(2),
                     title = "Tagged",
-                    genres = listOf("Smut"),
+                    genres = listOf("XXX"),
                     active = 300,
                 ).copy(workKey = "manga:3/3"),
             ),
             monday,
             monday.plusDays(6),
         )
-        stats.topWorks.first { it.title == "Tagged" }.isAdult shouldBe true
+        stats.topWorks.first { it.title == "Tagged" }.isAdult shouldBe false
         val action = stats.topGenres.first { it.genre == "Action" }
         action.activeSeconds shouldBe 900L
         action.adultSeconds shouldBe 300L
         stats.topGenres.first { it.genre == "Hentai" }.isAdult shouldBe true
-        // Below ALL: adult tags gone, adult portion of Action removed,
-        // shares renormalize over the remainder.
+        // Below ALL: explicit tags gone, explicit portion of
+        // Action removed, mature Smut stays; shares renormalize.
         val visible = VerseStatsLogic.visibleTopGenres(stats.topGenres, includeAdult = false)
-        visible.map { it.genre } shouldBe listOf("Action")
-        visible.single().activeSeconds shouldBe 600L
-        visible.single().share shouldBe 1.0
+        visible.map { it.genre } shouldBe listOf("Action", "Smut")
+        visible.first().activeSeconds shouldBe 600L
+        visible.first().share shouldBe (600.0 / 900.0)
+        visible.last().activeSeconds shouldBe 300L
         // ALL tier / includeAdult sees everything.
         VerseStatsLogic.visibleTopGenres(stats.topGenres, includeAdult = true)
             .size shouldBe 3
