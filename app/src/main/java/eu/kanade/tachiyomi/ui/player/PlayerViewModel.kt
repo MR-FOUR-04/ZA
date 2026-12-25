@@ -977,6 +977,41 @@ class PlayerViewModel @JvmOverloads constructor(
         MPVLib.command(arrayOf("seek", position.toString(), if (precise) "absolute" else "absolute+keyframes"))
     }
 
+    /**
+     * Party guest follow: fractional-second seek, no Int
+     * truncation. MPV accepts a decimal absolute position;
+     * Locale.US keeps the decimal point ASCII in every locale.
+     */
+    fun seekToSeconds(positionSeconds: Double) {
+        val duration = MPVLib.getPropertyInt("duration") ?: 0
+        if (duration <= 0) return
+        val target = positionSeconds.coerceIn(0.0, duration.toDouble())
+        MPVLib.command(
+            arrayOf(
+                "seek",
+                String.format(java.util.Locale.US, "%.3f", target),
+                "absolute+exact",
+            ),
+        )
+    }
+
+    /**
+     * Party guest follow: switches to the episode with this
+     * number from the current playlist via the host (same path
+     * as next/previous). False when this source's playlist has
+     * no such episode.
+     */
+    fun loadEpisodeByNumber(episodeNumber: Double): Boolean {
+        val target = currentPlaylist.value.firstOrNull {
+            kotlin.math.abs(it.episode_number.toDouble() - episodeNumber) < 0.001
+        } ?: return false
+        if (target.id == currentEpisode.value?.id) return true
+        val episodeId = target.id ?: return false
+        val host = host ?: return false
+        host.changeEpisode(episodeId = episodeId, autoPlay = !paused.value)
+        return true
+    }
+
     fun changeBrightnessTo(
         brightness: Float,
     ) {
@@ -2676,8 +2711,7 @@ class PlayerViewModel @JvmOverloads constructor(
                     workKey = "anime:${anime.source}/${anime.id}",
                     title = anime.title,
                     genres = genres,
-                    isAdult = ActivityRepository.isAdultGenres(genres) ||
-                        ActivityRepository.isAdultAnimeSource(anime.source),
+                    isAdult = ActivityRepository.isAdultGenres(genres),
                     workCompleted = anime.status == 2L &&
                         statsFinalEpisodeNumber(anime.id) >= 0 &&
                         currentEp.episode_number.toDouble() >=

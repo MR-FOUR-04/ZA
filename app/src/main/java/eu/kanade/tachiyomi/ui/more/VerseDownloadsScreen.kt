@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,6 +32,7 @@ import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Pause
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -73,6 +75,7 @@ import androidx.core.net.toUri
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import com.hippo.unifile.UniFile
+import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.more.settings.screen.SettingsDataScreen
@@ -91,6 +94,7 @@ import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import eu.kanade.tachiyomi.util.size
 import eu.kanade.tachiyomi.util.storage.DiskUtil
 import kotlinx.coroutines.CoroutineScope
+import mihon.domain.extension.manga.model.MangaContentTier
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -116,6 +120,7 @@ import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.domain.storage.service.StoragePreferences
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_pause
 import tachiyomi.i18n.action_resume
@@ -150,6 +155,7 @@ import tachiyomi.i18n.verse_downloads_used
 import tachiyomi.i18n.verse_downloads_wifi_only
 import tachiyomi.i18n.verse_downloads_wifi_only_subtitle
 import tachiyomi.i18n.verse_downloads_work_meta
+import tachiyomi.i18n.verse_work_hidden_title
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
@@ -185,6 +191,14 @@ class VerseDownloadsScreen : Screen() {
         val getEpisodesByAnimeId = remember { Injekt.get<GetEpisodesByAnimeId>() }
         val mangaSourceManager = remember { Injekt.get<MangaSourceManager>() }
         val animeSourceManager = remember { Injekt.get<AnimeSourceManager>() }
+        val sourcePreferences = remember { Injekt.get<SourcePreferences>() }
+
+        // Explicit-hentai downloads mask below ALL (title and
+        // cover hidden, opening disabled, delete allowed),
+        // mirroring colored downloads. Mature/18+/NSFW-source
+        // works alone never mask (owner policy 2026-12-25).
+        val contentTier by sourcePreferences.mangaContentTierChanges()
+            .collectFlowAsState(initial = sourcePreferences.mangaContentTier())
 
         val mangaQueue by mangaDownloadManager.queueState.collectFlowAsState()
         val animeQueue by animeDownloadManager.queueState.collectFlowAsState()
@@ -631,6 +645,8 @@ class VerseDownloadsScreen : Screen() {
                     ) { work ->
                         DownloadedWorkRow(
                             item = work,
+                            masked = contentTier != MangaContentTier.ALL &&
+                                AdultPolicy.hasExplicitTag(work.genre),
                             enabled = !isDeleting && !isFreeingSpace,
                             onClick = {
                                 when (work) {
@@ -759,6 +775,16 @@ class VerseDownloadsScreen : Screen() {
         }
 
         pendingDeleteWork?.let { target ->
+            // A masked work stays masked in its delete
+            // confirmation; deleting it is still allowed.
+            val targetTitle = if (
+                contentTier != MangaContentTier.ALL &&
+                AdultPolicy.hasExplicitTag(target.genre)
+            ) {
+                stringResource(MR.strings.verse_work_hidden_title)
+            } else {
+                target.title
+            }
             AlertDialog(
                 onDismissRequest = { pendingDeleteWork = null },
                 text = {
@@ -767,7 +793,7 @@ class VerseDownloadsScreen : Screen() {
                         modifier = Modifier.verticalScroll(rememberScrollState()),
                     ) {
                         Text(
-                            text = target.title,
+                            text = targetTitle,
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.semantics { heading() },
@@ -775,7 +801,7 @@ class VerseDownloadsScreen : Screen() {
                         Text(
                             stringResource(
                                 MR.strings.verse_downloads_delete_work_confirm,
-                                target.title,
+                                targetTitle,
                             ),
                         )
                     }
@@ -1068,6 +1094,7 @@ private fun DownloadsDivider() {
 private sealed interface DownloadedWorkItem {
     val key: String
     val title: String
+    val genre: List<String>?
     val downloadCount: Int
     val sizeBytes: Long
 
@@ -1078,6 +1105,7 @@ private sealed interface DownloadedWorkItem {
     ) : DownloadedWorkItem {
         override val key: String = "manga_${manga.id}"
         override val title: String = manga.title
+        override val genre: List<String>? = manga.genre
     }
 
     data class AnimeWork(
@@ -1087,6 +1115,7 @@ private sealed interface DownloadedWorkItem {
     ) : DownloadedWorkItem {
         override val key: String = "anime_${anime.id}"
         override val title: String = anime.title
+        override val genre: List<String>? = anime.genre
     }
 }
 
@@ -1172,6 +1201,7 @@ private fun ActiveQueueCard(
 @Composable
 private fun DownloadedWorkRow(
     item: DownloadedWorkItem,
+    masked: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
     onDeleteClick: () -> Unit,
@@ -1185,7 +1215,9 @@ private fun DownloadedWorkRow(
         color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = enabled, onClick = onClick),
+            // Masked explicit work: opening disabled, the
+            // delete button below stays enabled.
+            .clickable(enabled = enabled && !masked, onClick = onClick),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -1194,17 +1226,39 @@ private fun DownloadedWorkRow(
                 .fillMaxWidth()
                 .padding(horizontal = VerseSpacing.md, vertical = VerseSpacing.sm),
         ) {
-            ItemCover.Book(
-                data = when (item) {
-                    is DownloadedWorkItem.MangaWork -> item.manga.asMangaCover()
-                    is DownloadedWorkItem.AnimeWork -> item.anime.asAnimeCover()
-                },
-                modifier = Modifier.width(44.dp),
-                shape = RoundedCornerShape(VerseRadius.cover),
-            )
+            if (masked) {
+                Box(
+                    modifier = Modifier
+                        .width(44.dp)
+                        .aspectRatio(2f / 3f)
+                        .clip(RoundedCornerShape(VerseRadius.cover))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.VisibilityOff,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            } else {
+                ItemCover.Book(
+                    data = when (item) {
+                        is DownloadedWorkItem.MangaWork -> item.manga.asMangaCover()
+                        is DownloadedWorkItem.AnimeWork -> item.anime.asAnimeCover()
+                    },
+                    modifier = Modifier.width(44.dp),
+                    shape = RoundedCornerShape(VerseRadius.cover),
+                )
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = item.title,
+                    text = if (masked) {
+                        stringResource(MR.strings.verse_work_hidden_title)
+                    } else {
+                        item.title
+                    },
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
