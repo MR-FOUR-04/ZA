@@ -26,7 +26,8 @@ enum class EnhanceJobState {
  * One chapter queued for on-device enhance/colorize/upscale. The mode
  * flags/style/intensity are a snapshot of the [EnhanceConfig] at enqueue
  * time, so later settings changes never mutate queued work. [isAdult]
- * is the adult signal snapshotted at enqueue, but clearance is NOT:
+ * is the explicit-hentai verdict snapshotted at enqueue (owner
+ * policy: mature/ecchi/unknown are false), but clearance is NOT:
  * the engine rechecks the current content tier at process time (per
  * chapter and per page), so lowering the tier after enqueue blocks the
  * job and raising it allows it. [adultAllowed] is kept only for
@@ -59,6 +60,21 @@ data class EnhanceJob(
     val chargingOnly: Boolean = false,
     val isAdult: Boolean = false,
     val adultAllowed: Boolean = false,
+
+    /**
+     * Entry genres snapshotted at enqueue, so the explicit verdict
+     * can be re-derived on load if the policy/tag list ever changes.
+     * Empty on legacy jobs written before this field existed.
+     */
+    val genres: List<String> = emptyList(),
+
+    /**
+     * True when [isAdult] was snapshotted under the explicit-only
+     * policy. Legacy jobs (false) get their broad/unknown flag
+     * re-derived from [genres] on load; policy jobs keep their
+     * snapshot (it may rest on metadata not stored here).
+     */
+    val explicitPolicy: Boolean = false,
     val state: EnhanceJobState = EnhanceJobState.QUEUED,
     val pagesDone: Int = 0,
     val pagesTotal: Int = 0,
@@ -172,11 +188,18 @@ data class ColoredChapterRecord(
     val modelHash: String = "",
 
     /**
-     * Adult signal copied from the job. Downloads UI masks the title
-     * (and blocks opening) while the content tier is below ALL.
-     * Defaults false so pre-existing registry rows decode unchanged.
+     * Explicit-hentai verdict copied from the job. Downloads UI masks
+     * the title (and blocks opening) while the tier is below ALL;
+     * mature/unknown records stay visible. Defaults false so
+     * pre-existing registry rows decode unchanged.
      */
     val isAdult: Boolean = false,
+
+    /** Entry genres copied from the job; see [EnhanceJob.genres]. */
+    val genres: List<String> = emptyList(),
+
+    /** See [EnhanceJob.explicitPolicy]. */
+    val explicitPolicy: Boolean = false,
 )
 
 @Serializable

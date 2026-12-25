@@ -388,8 +388,7 @@ class ReaderViewModel @JvmOverloads constructor(
                 workKey = "manga:${manga.source}/${manga.id}",
                 title = manga.title,
                 genres = genres,
-                isAdult = ActivityRepository.isAdultGenres(genres) ||
-                    ActivityRepository.isAdultMangaSource(manga.source),
+                isAdult = ActivityRepository.isAdultGenres(genres),
                 workCompleted = manga.status == 2L &&
                     statsFinalChapterNumber >= 0 &&
                     chapter.chapter.chapter_number.toDouble() >=
@@ -740,6 +739,26 @@ class ReaderViewModel @JvmOverloads constructor(
     suspend fun loadPreviousChapter() {
         val prevChapter = state.value.viewerChapters?.prevChapter ?: return
         loadAdjacent(prevChapter)
+    }
+
+    /**
+     * Party guest follow: loads the chapter with this number
+     * from the already-initialized chapter list (same loader
+     * path as adjacent navigation). False when this source has
+     * no such chapter, so the UI can say so instead of jumping
+     * somewhere wrong. Closest match wins within tolerance for
+     * fractional numbering; duplicates keep list order.
+     */
+    fun loadChapterByNumber(chapterNumber: Double): Boolean {
+        if (needsInit()) return false
+        val target = chapterList
+            .filter {
+                kotlin.math.abs(it.chapter.chapter_number.toDouble() - chapterNumber) < 0.001
+            }
+            .firstOrNull() ?: return false
+        if (target.chapter.id == getCurrentChapter()?.chapter?.id) return true
+        viewModelScope.launchIO { loadAdjacent(target) }
+        return true
     }
 
     /**

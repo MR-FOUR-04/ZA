@@ -49,6 +49,7 @@ import tachiyomi.domain.enhance.EnhanceMode
 import tachiyomi.domain.entries.manga.interactor.GetManga
 import tachiyomi.domain.items.chapter.interactor.GetChapter
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.verse_enhance_notification_progress
 import tachiyomi.i18n.verse_enhance_notification_title
@@ -1367,6 +1368,8 @@ class EnhanceQueueManager(
             modelVersion = modelVersion,
             modelHash = enhanceManager.modelHashFor(config) ?: "",
             isAdult = job.isAdult,
+            genres = job.genres,
+            explicitPolicy = job.explicitPolicy,
         )
         // Completion (DONE + registry row) is flushed synchronously:
         // a process death right after must not resurrect the job or
@@ -1638,7 +1641,33 @@ class EnhanceQueueManager(
     private fun loadSnapshot(): EnhanceQueueSnapshot {
         if (!storeFile.isFile) return EnhanceQueueSnapshot()
         return try {
-            json.decodeFromString(EnhanceQueueSnapshot.serializer(), storeFile.readText())
+            val decoded = json.decodeFromString(
+                EnhanceQueueSnapshot.serializer(),
+                storeFile.readText(),
+            )
+            // Re-derive the explicit verdict from stored genres:
+            // legacy jobs/records snapshotted broad/unknown-fail-
+            // closed adult flags, which owner policy no longer
+            // blocks. No stored genres = no explicit evidence =
+            // allowed (unknown verdicts are allowed).
+            decoded.copy(
+                jobs = decoded.jobs.map { job ->
+                    if (job.explicitPolicy) {
+                        job
+                    } else {
+                        job.copy(isAdult = AdultPolicy.hasExplicitTag(job.genres))
+                    }
+                },
+                registry = decoded.registry.map { record ->
+                    if (record.explicitPolicy) {
+                        record
+                    } else {
+                        record.copy(
+                            isAdult = AdultPolicy.hasExplicitTag(record.genres),
+                        )
+                    }
+                },
+            )
         } catch (e: Exception) {
             // Never silently lose the queue: keep the corrupt file for
             // inspection/recovery before starting from an empty snapshot.
@@ -1869,6 +1898,7 @@ class EnhanceQueueManager(
             downloadOffline: Boolean = false,
             isAdult: Boolean = false,
             adultAllowed: Boolean = false,
+            genres: List<String> = emptyList(),
         ): EnhanceJob {
             val now = System.currentTimeMillis()
             return EnhanceJob(
@@ -1891,6 +1921,8 @@ class EnhanceQueueManager(
                 chargingOnly = config.chargingOnly,
                 isAdult = isAdult,
                 adultAllowed = adultAllowed,
+                genres = genres,
+                explicitPolicy = true,
                 createdAt = now,
                 updatedAt = now,
             )

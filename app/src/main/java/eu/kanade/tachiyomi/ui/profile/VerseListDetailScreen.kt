@@ -108,6 +108,7 @@ import tachiyomi.domain.entries.anime.interactor.GetAnime
 import tachiyomi.domain.entries.anime.interactor.GetLibraryAnime
 import tachiyomi.domain.entries.manga.interactor.GetLibraryManga
 import tachiyomi.domain.entries.manga.interactor.GetManga
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.verse_cancel
@@ -144,10 +145,11 @@ data class VerseListDetailItem(
     val libraryMangaId: Long? = null,
     val libraryAnimeId: Long? = null,
     /**
-     * Provider 18+ flag from exact metadata, carried into the work
-     * page's navigation gate. Unknown fails closed.
+     * Explicit-hentai flag from exact metadata genres, carried
+     * into the work page's navigation gate. Unknown is allowed;
+     * the broad provider adult flag alone never marks it.
      */
-    val isAdult: Boolean = true,
+    val isAdult: Boolean = false,
 )
 
 data class VerseListDetailUiState(
@@ -196,7 +198,7 @@ private data class ItemResolution(
     val unresolved: Boolean,
     /** Hidden with settled-adult proof; drives the count. */
     val countedHidden: Boolean,
-    /** Hidden only by drift fail-closed; renders as checking. */
+    /** Hidden by persisted verdict on drift; renders as checking. */
     val checkingPlaceholder: Boolean,
 )
 
@@ -462,20 +464,20 @@ class VerseListDetailScreenModel(
      * Recording is skipped when the proof drifted during
      * the lookup or the caller's generation is no longer
      * current — the reload those events triggered settles
-     * the new identity instead. A drifted verdict also
-     * publishes fail-closed (persisted verdict, else
-     * adult) until that recompute settles: the stale
-     * answer must never publish the new identity visible.
-     * The add-time re-check opts out of the fail-closed
-     * publish flag ([failClosedOnDrift] false) so its
-     * refusal wording stays the uncheckable one.
+     * the new identity instead. A drifted verdict
+     * publishes the persisted verdict if one exists,
+     * else allowed (unknown never hides, owner policy)
+     * until that recompute settles; it still counts as
+     * unresolved, so add-time refusal wording stays the
+     * uncheckable one.
      * Returns the flag to judge by, whether the item
      * counts as unresolved, and whether an adult verdict
      * is settled for the current identity (this lookup's
      * conf-3 answer, or a persisted record under the
      * current fingerprint) — the hidden counts name only
-     * settled-adult titles, so a drifted title stays
-     * unrendered but uncounted until it settles.
+     * settled-adult titles, so a drifted title hidden
+     * only by a persisted verdict stays uncounted
+     * until it settles.
      */
     private fun settledAdultFlag(
         result: WorkMetadataService.MetadataResult,
@@ -485,7 +487,6 @@ class VerseListDetailScreenModel(
         fingerprintBefore: String,
         fingerprintAfter: String,
         generationCurrent: () -> Boolean,
-        failClosedOnDrift: Boolean = true,
     ): Triple<Boolean?, Boolean, Boolean> {
         val exactMetadata = (
             result as?
@@ -510,10 +511,9 @@ class VerseListDetailScreenModel(
                 isAdult = exactMetadata?.isAdult,
             )
         }
-        // Decision (fail-closed by design): an
-        // unreadable verdict store reads as adult here,
-        // so a corrupt store over-hides until each
-        // title's verdict settles again.
+        // Owner policy: unknown/unsettled reads as
+        // allowed (persistedAdultVerdict answers
+        // false), never adult by default.
         val persistedAdult = if (
             entrySourceId != null &&
             entryUrl != null &&
@@ -531,7 +531,7 @@ class VerseListDetailScreenModel(
         val unresolved = drifted ||
             result is WorkMetadataService.MetadataResult.Failure
         val flag = when {
-            drifted && failClosedOnDrift -> persistedAdult ?: true
+            drifted -> persistedAdult ?: false
             settled -> exactMetadata?.isAdult
             else -> persistedAdult
         }
@@ -797,7 +797,7 @@ class VerseListDetailScreenModel(
                             score = exactMetadata?.averageScore,
                             libraryMangaId = libraryMangaId,
                             libraryAnimeId = libraryAnimeId,
-                            isAdult = exactMetadata?.isAdult ?: true,
+                            isAdult = AdultPolicy.hasExplicitTag(exactMetadata?.genres),
                         )
                     }
                     // The hidden count names only
@@ -821,8 +821,8 @@ class VerseListDetailScreenModel(
                     }
                     val countedHidden = hidden &&
                         (sourceHidden || settledAdultProof)
-                    // Hidden only by the drift fail-closed
-                    // rule (the source itself does not
+                    // Hidden only by a persisted verdict
+                    // on drift (the source itself does not
                     // hide it): the grid renders a
                     // checking placeholder for it instead
                     // of dropping it silently.
@@ -1390,11 +1390,8 @@ class VerseListDetailScreenModel(
                 fingerprintBefore = fingerprintBefore,
                 fingerprintAfter = fingerprintAfter,
                 generationCurrent = { true },
-                // Add-time behavior is unchanged: a drifted
-                // candidate is refused as uncheckable below,
-                // not renamed tier-hidden by the publish
-                // fail-closed flag.
-                failClosedOnDrift = false,
+                // Drifted candidate stays unresolved, so the
+                // add-time refusal wording is the uncheckable one.
             )
             val snapshot = tierSnapshot()
             // Tier re-check at add time, on a fresh snapshot:

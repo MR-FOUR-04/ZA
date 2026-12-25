@@ -962,11 +962,9 @@ class VerseProfileScreenModel(
                         // the answer settles: guarded matches
                         // and failures keep the title hidden
                         // below ALL, a settled answer replaces it.
-                        // Decision (fail-closed by design): an
-                        // unreadable verdict store reads as
-                        // adult here, so a corrupt store
-                        // over-hides until each title's
-                        // verdict settles again.
+                        // Owner policy: unknown/unsettled reads as
+                        // allowed (persistedAdultVerdict answers
+                        // false), never adult by default.
                         val persistedAdult = if (
                             entrySourceId != null &&
                             entryUrl != null &&
@@ -981,15 +979,14 @@ class VerseProfileScreenModel(
                         } else {
                             null
                         }
-                        // A drifted verdict publishes
-                        // fail-closed (persisted verdict, else
-                        // adult) until the recompute settles
-                        // the current proof: the stale answer
-                        // must never publish the new identity
-                        // visible. Recording stays skipped on
-                        // drift (above).
+                        // A drifted verdict publishes the persisted
+                        // verdict if one exists, else allowed
+                        // (unknown never hides, owner policy)
+                        // until the recompute settles the
+                        // current proof. Recording stays
+                        // skipped on drift (above).
                         val metadataAdult = when {
-                            drifted -> persistedAdult ?: true
+                            drifted -> persistedAdult ?: false
                             settled -> exactMetadata?.isAdult
                             else -> persistedAdult
                         }
@@ -1013,8 +1010,8 @@ class VerseProfileScreenModel(
                         // current identity (this lookup's
                         // conf-3 answer, or a persisted
                         // record under the current
-                        // fingerprint). A drifted title
-                        // stays unrendered (fail-closed) but
+                        // fingerprint). A drifted title hidden
+                        // only by a persisted verdict stays
                         // uncounted until its recompute
                         // settles — counting it would claim
                         // a proven-adult title the tier may
@@ -1042,8 +1039,8 @@ class VerseProfileScreenModel(
                                     WorkMetadataService.MetadataResult.Failure,
                             countedHidden = hidden &&
                                 (sourceHidden || settledAdultProof),
-                            // Hidden only by the drift
-                            // fail-closed rule (the source
+                            // Hidden only by a persisted verdict
+                            // on drift (the source
                             // itself does not hide it): the
                             // preview names it as checking
                             // instead of dropping it silently.
@@ -1069,7 +1066,7 @@ class VerseProfileScreenModel(
         val unresolved: Boolean,
         /** Hidden with settled-adult proof; drives the count. */
         val countedHidden: Boolean,
-        /** Hidden only by drift fail-closed; named as checking. */
+        /** Hidden by persisted verdict on drift; named as checking. */
         val checking: Boolean,
     )
 

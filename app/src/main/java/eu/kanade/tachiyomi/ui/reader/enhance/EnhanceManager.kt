@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /** Why a page was not (fully) processed; the UI localizes these. */
 enum class EnhanceFailure {
-    /** Adult-content block is on (fail-closed default); nothing was processed. */
+    /** Explicit-hentai gate is on below ALL; nothing was processed. */
     ADULT_BLOCKED,
 
     /** Animated image (GIF / animated WebP): returned untouched. */
@@ -98,8 +98,9 @@ data class EnhanceResult(
  * Reader page enhancement: classical ENHANCE, DDColor COLORIZE and ESRGAN
  * UPSCALE, composed in that order.
  *
- * Safety defaults: [adultBlocked] starts true (fail-closed) and is never
- * persisted — the reader must explicitly clear it for non-adult content.
+ * [adultBlocked] is the reader's explicit-hentai gate: it starts
+ * false (unknown/mature works are allowed per owner policy), is
+ * never persisted, and the reader sets it from its single verdict.
  * The persisted config keeps modes/style/intensity/wifi/charging across
  * restarts, but `enabled` always starts false each process.
  *
@@ -123,9 +124,9 @@ class EnhanceManager(context: Context) {
     private val _config = MutableStateFlow(loadConfig())
     val config: StateFlow<EnhanceConfig> = _config.asStateFlow()
 
-    private val _adultBlocked = MutableStateFlow(true)
+    private val _adultBlocked = MutableStateFlow(false)
 
-    /** Fail-closed: true until the reader confirms the content is not adult. */
+    /** True only for explicit hentai below the ALL tier. */
     val adultBlocked: StateFlow<Boolean> = _adultBlocked.asStateFlow()
 
     private val _benchmarkMs = MutableStateFlow<Long?>(null)
@@ -168,13 +169,13 @@ class EnhanceManager(context: Context) {
     }
 
     /**
-     * Synchronous fail-closed reset for reader entry/exit and work
-     * changes: a stale "not blocked" verdict from the previous work
-     * must never let holders process the next work before its own
-     * verdict lands.
+     * Synchronous gate reset for reader entry/exit: the previous
+     * work's explicit verdict must not leak into the next work.
+     * Composition immediately reapplies the new work's sync verdict
+     * (entry explicit tag); metadata refines it after.
      */
     fun resetAdultBlocked() {
-        _adultBlocked.value = true
+        _adultBlocked.value = false
     }
 
     /**
