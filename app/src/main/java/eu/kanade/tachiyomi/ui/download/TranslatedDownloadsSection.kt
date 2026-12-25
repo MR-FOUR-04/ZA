@@ -24,9 +24,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import eu.kanade.presentation.work.rememberShowAdultContent
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateQueueManager
 import eu.kanade.tachiyomi.ui.reader.translate.TranslatedOfflineReaderActivity
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_panel_adult_gate
 import tachiyomi.i18n.verse_translate_delete_download
 import tachiyomi.i18n.verse_translate_downloaded_empty
 import tachiyomi.presentation.core.i18n.stringResource
@@ -49,6 +51,7 @@ fun TranslatedDownloadsContent(
     val context = LocalContext.current
     val queueManager = remember { Injekt.get<TranslateQueueManager>() }
     val snapshot by queueManager.snapshot.collectAsState()
+    val showAdult = rememberShowAdultContent()
     // Re-derive whenever the queue snapshot changes (e.g. after delete).
     val records = remember(snapshot) { queueManager.downloadedRecords() }
 
@@ -71,11 +74,15 @@ fun TranslatedDownloadsContent(
         contentPadding = contentPadding,
     ) {
         items(records, key = { it.registryKey }) { record ->
+            // Explicit hentai only: masked + unopenable below ALL;
+            // mature/unknown records render and open normally.
+            // Delete stays available either way.
+            val masked = record.isAdult && !showAdult
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable {
+                        .clickable(enabled = !masked) {
                             val dirPath = record.localPath
                             if (!dirPath.isNullOrBlank()) {
                                 context.startActivity(
@@ -93,11 +100,15 @@ fun TranslatedDownloadsContent(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = record.workTitle,
+                            text = if (masked) {
+                                stringResource(MR.strings.verse_panel_adult_gate)
+                            } else {
+                                record.workTitle
+                            },
                             style = MaterialTheme.typography.bodyLarge,
                         )
                         Text(
-                            text = record.chapterName,
+                            text = if (masked) "" else record.chapterName,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

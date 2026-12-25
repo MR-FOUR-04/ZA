@@ -7,6 +7,9 @@ import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 import eu.kanade.tachiyomi.databinding.DownloadItemBinding
 import eu.kanade.tachiyomi.util.view.popupMenu
+import tachiyomi.core.common.i18n.stringResource
+import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_work_hidden_title
 
 /**
  * Class used to hold the data of a download.
@@ -32,13 +35,20 @@ class MangaDownloadHolder(private val view: View, val adapter: MangaDownloadAdap
      *
      * @param category The category to bind.
      */
-    fun bind(download: MangaDownload) {
+    fun bind(download: MangaDownload, masked: Boolean = false) {
         this.download = download
+        // Explicit work below ALL: mask both titles like
+        // colored downloads do. The menu (cancel/delete)
+        // stays enabled; there is no cover or open action
+        // on a queue row.
+        val hiddenTitle = view.context.stringResource(
+            MR.strings.verse_work_hidden_title,
+        )
         // Update the chapter name.
-        binding.chapterTitle.text = download.chapter.name
+        binding.chapterTitle.text = if (masked) hiddenTitle else download.chapter.name
 
         // Update the manga title
-        binding.mangaFullTitle.text = download.manga.title
+        binding.mangaFullTitle.text = if (masked) hiddenTitle else download.manga.title
 
         // Update the progress bar and the number of downloaded pages
         val pages = download.pages

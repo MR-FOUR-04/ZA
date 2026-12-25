@@ -3,6 +3,7 @@ package eu.kanade.tachiyomi.ui.download.anime
 import android.view.MenuItem
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.download.anime.AnimeDownloadManager
 import eu.kanade.tachiyomi.data.download.anime.model.AnimeDownload
@@ -11,15 +12,18 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import mihon.domain.extension.manga.model.MangaContentTier
+import tachiyomi.domain.work.AdultPolicy
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
 class AnimeDownloadQueueScreenModel(
     private val downloadManager: AnimeDownloadManager = Injekt.get(),
+    private val sourcePreferences: SourcePreferences = Injekt.get(),
 ) : ScreenModel {
 
     private val _state = MutableStateFlow(emptyList<AnimeDownloadHeaderItem>())
@@ -114,16 +118,36 @@ class AnimeDownloadQueueScreenModel(
 
     init {
         screenModelScope.launch {
-            downloadManager.queueState
-                .map { downloads ->
-                    downloads
-                        .groupBy { it.source }
-                        .map { entry ->
-                            AnimeDownloadHeaderItem(entry.key.id, entry.key.name, entry.value.size).apply {
-                                addSubItems(0, entry.value.map { AnimeDownloadItem(it, this) })
-                            }
+            // Tier rides the queue derivation so lowering
+            // the tier masks explicit rows live and raising
+            // it unmasks them, without a queue change.
+            // Masking is entry-tag explicit only: an
+            // NSFW-declared source or a mature/18+ work
+            // alone never masks (owner policy 2026-12-25).
+            combine(
+                downloadManager.queueState,
+                sourcePreferences.mangaContentTierChanges(),
+            ) { downloads, tier ->
+                downloads
+                    .groupBy { it.source }
+                    .map { entry ->
+                        AnimeDownloadHeaderItem(entry.key.id, entry.key.name, entry.value.size).apply {
+                            addSubItems(
+                                0,
+                                entry.value.map { download ->
+                                    AnimeDownloadItem(
+                                        download,
+                                        this,
+                                        masked = tier != MangaContentTier.ALL &&
+                                            AdultPolicy.hasExplicitTag(
+                                                download.anime.genre,
+                                            ),
+                                    )
+                                },
+                            )
                         }
-                }
+                    }
+            }
                 .collect { newList -> _state.update { newList } }
         }
     }

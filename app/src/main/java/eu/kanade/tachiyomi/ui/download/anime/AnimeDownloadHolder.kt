@@ -12,6 +12,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.episode_download_progress
 import tachiyomi.i18n.update_check_notification_download_in_progress
+import tachiyomi.i18n.verse_work_hidden_title
 
 /**
  * Class used to hold the data of a download.
@@ -37,13 +38,20 @@ class AnimeDownloadHolder(private val view: View, val adapter: AnimeDownloadAdap
      *
      * @param download the download to bind.
      */
-    fun bind(download: AnimeDownload) {
+    fun bind(download: AnimeDownload, masked: Boolean = false) {
         this.download = download
+        // Explicit work below ALL: mask both titles like
+        // colored downloads do. The menu (cancel/delete)
+        // stays enabled; there is no cover or open action
+        // on a queue row.
+        val hiddenTitle = view.context.stringResource(
+            MR.strings.verse_work_hidden_title,
+        )
         // Update the chapter name.
-        binding.chapterTitle.text = download.episode.name
+        binding.chapterTitle.text = if (masked) hiddenTitle else download.episode.name
 
         // Update the manga title
-        binding.mangaFullTitle.text = download.anime.title
+        binding.mangaFullTitle.text = if (masked) hiddenTitle else download.anime.title
 
         // Update the progress bar and the number of downloaded pages
         val video = download.video

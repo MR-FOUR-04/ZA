@@ -11,6 +11,14 @@ import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
 class MangaDownloadItem(
     val download: MangaDownload,
     header: MangaDownloadHeaderItem,
+    /**
+     * Explicit-hentai work below the ALL tier: titles render
+     * masked (mirroring colored downloads). The row menu
+     * (cancel/delete, reorder) stays available; queue rows
+     * have no open action and render no cover to mask.
+     * Part of equals/hashCode so a tier flip rebinds rows.
+     */
+    val masked: Boolean = false,
 ) : AbstractSectionableItem<MangaDownloadHolder, MangaDownloadHeaderItem>(header) {
 
     override fun getLayoutRes(): Int {
@@ -44,7 +52,7 @@ class MangaDownloadItem(
         position: Int,
         payloads: MutableList<Any>,
     ) {
-        holder.bind(download)
+        holder.bind(download, masked)
     }
 
     /**
@@ -57,12 +65,13 @@ class MangaDownloadItem(
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other is MangaDownloadItem) {
-            return download.chapter.id == other.download.chapter.id
+            return download.chapter.id == other.download.chapter.id &&
+                masked == other.masked
         }
         return false
     }
 
     override fun hashCode(): Int {
-        return download.chapter.id.toInt()
+        return 31 * download.chapter.id.toInt() + masked.hashCode()
     }
 }

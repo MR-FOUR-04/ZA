@@ -129,6 +129,7 @@ class VibeSearchScreenModel(
                     memories = emptyList(),
                     userLanguage = userLanguage,
                     isRecommendationIntent = true,
+                    adultAllowed = sourcePreferences.animeNsfwVisible(),
                 )
                 val result = withTimeoutOrNull(TOTAL_TIMEOUT_MS) {
                     backendApi.aiChat(request)
@@ -184,11 +185,10 @@ class VibeSearchScreenModel(
     }
 
     /**
-     * Drops known-adult candidates from the pool before it reaches
-     * the model, below the ALL content tier: explicit adult genre
-     * tags, and works whose source is declared NSFW. Unknown
-     * provenance stays in the pool — those picks still face the
-     * metadata verdict in the UI before anything renders.
+     * Drops explicit-hentai candidates from the pool before it
+     * reaches the model, below the ALL content tier (explicit tag,
+     * or strong tag on an NSFW source). Mature/ecchi/unknown and
+     * NSFW-source-alone works stay in the pool per owner policy.
      */
     private fun filterKnownAdultCandidates(
         candidates: List<VerseAiCandidate>,
@@ -266,6 +266,7 @@ class VibeSearchScreenModel(
                     memories = emptyList(),
                     userLanguage = userLanguage,
                     isRecommendationIntent = false,
+                    adultAllowed = sourcePreferences.animeNsfwVisible(),
                 )
                 val result = withTimeoutOrNull(TOTAL_TIMEOUT_MS) {
                     backendApi.aiChat(request)

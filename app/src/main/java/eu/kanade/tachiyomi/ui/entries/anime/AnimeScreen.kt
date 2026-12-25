@@ -177,7 +177,6 @@ class AnimeScreen(
                             coverUrl = related.coverUrl,
                             year = related.year,
                             titleVariants = related.titleVariants,
-                            navIsAdult = related.isAdult,
                         ),
                     )
                 } else {
@@ -203,7 +202,6 @@ class AnimeScreen(
                             coverUrl = related.coverUrl,
                             year = related.year,
                             titleVariants = related.titleVariants,
-                            navIsAdult = related.isAdult,
                         ),
                     )
                 } else {

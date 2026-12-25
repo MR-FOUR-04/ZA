@@ -97,6 +97,7 @@ import tachiyomi.domain.ai.VerseAiParser
 import tachiyomi.domain.ai.VerseVibeSearch
 import tachiyomi.domain.entries.anime.model.AnimeCover
 import tachiyomi.domain.entries.manga.model.MangaCover
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.WorkMetadata
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.i18n.MR
@@ -611,7 +612,64 @@ private fun CoverSearchSection(
 
                     VibeSearchScreenModel.CoverPhase.IDENTIFIED -> {
                         val identified = state.identified
-                        if (identified != null) {
+                        // Post-identification explicit gate: a literal
+                        // hentai identification is masked below ALL
+                        // (no title, no open action). Unknown/failed
+                        // metadata renders normally — mature and
+                        // unknown works are allowed.
+                        val coverShowAdult = rememberShowAdultContent()
+                        // null = verdict still out: below ALL the
+                        // title waits, so an explicit identification
+                        // never flashes before the mask lands.
+                        val coverExplicit by produceState<Boolean?>(
+                            initialValue = null,
+                            key1 = identified?.title,
+                            key2 = identified?.type,
+                        ) {
+                            val work = identified ?: return@produceState
+                            val meta = withContext(Dispatchers.IO) {
+                                try {
+                                    Injekt.get<WorkMetadataService>().getMetadata(
+                                        work.title,
+                                        isAnime = work.type.equals(
+                                            "anime",
+                                            ignoreCase = true,
+                                        ),
+                                        anilistId = null,
+                                    )
+                                } catch (e: CancellationException) {
+                                    throw e
+                                } catch (_: Exception) {
+                                    null
+                                }
+                            }
+                            value = meta != null && AdultPolicy.isExplicitHentai(
+                                metadataGenres = meta.genres,
+                                metadataIsAdult = meta.isAdult,
+                                metadataConfidence = meta.matchConfidence,
+                            )
+                        }
+                        if (identified != null && coverExplicit == null &&
+                            !coverShowAdult
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    MR.strings.verse_vibe_cover_loading,
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        } else if (identified != null &&
+                            coverExplicit == true && !coverShowAdult
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    MR.strings.verse_vibe_cover_unknown,
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        } else if (identified != null) {
                             Text(
                                 text = stringResource(
                                     MR.strings.verse_vibe_cover_identified,
@@ -696,12 +754,13 @@ private fun CoverSearchSection(
 private val metadataSemaphore = Semaphore(4)
 
 /**
- * Metadata verdict for one pick. Nothing about the work renders
- * before [Loaded]: a source cover, title or why-line shown while the
- * verdict is still out would leak exactly what the adult gate exists
- * to hide. Enrichment failure stays a neutral placeholder (fail
- * closed), and a confirmed-adult pick below the ALL tier renders
- * nothing at all — no title, no why, no click target.
+ * Metadata verdict for one pick, explicit-hentai only (owner
+ * policy): mature/ecchi/unknown works render below ALL. CARD picks
+ * already passed the explicit pool filter, so they render at once
+ * and metadata only enriches (a confidence-3 explicit verdict
+ * still removes the card below ALL). SEARCH picks have no pool
+ * filter, so they wait for the verdict; a failed lookup renders
+ * (unknown is allowed), a confirmed explicit pick renders nothing.
  */
 private sealed interface VibePickVerdict {
     data object Loading : VibePickVerdict
@@ -713,10 +772,7 @@ private sealed interface VibePickVerdict {
  * One ranked pick. Candidate cards keep their source cover (loaded
  * with source headers via MangaCover/AnimeCover) and every pick is
  * enriched with AniList metadata for rating/year/type and a cover
- * fallback — but only after the metadata verdict clears the adult
- * gate, exactly like work pages (visible only at ALL). Unknown adult
- * flags fail closed in the data layer (WorkMetadata.isAdult defaults
- * true).
+ * fallback when it lands.
  */
 @Composable
 private fun VibePickCard(
@@ -755,24 +811,19 @@ private fun VibePickCard(
         value = meta?.let(VibePickVerdict::Loaded) ?: VibePickVerdict.Failed
     }
 
-    val meta = when (val current = verdict) {
-        // Confirmed adult below ALL: the card leaves the rendered
-        // list entirely.
-        is VibePickVerdict.Loaded -> {
-            // Provider flag plus explicit adult genre tags, in case
-            // the two ever disagree.
-            val confirmedAdult = current.meta.isAdult ||
-                VerseVibeSearch.hasAdultGenreTag(current.meta.genres)
-            if (confirmedAdult && !showAdult) return else current.meta
-        }
-
-        VibePickVerdict.Loading,
-        VibePickVerdict.Failed,
-        -> {
-            VibePickPlaceholder(modifier = modifier)
-            return
-        }
+    val loadedMeta = (verdict as? VibePickVerdict.Loaded)?.meta
+    val explicit = loadedMeta != null && AdultPolicy.isExplicitHentai(
+        metadataGenres = loadedMeta.genres,
+        metadataIsAdult = loadedMeta.isAdult,
+        metadataConfidence = loadedMeta.matchConfidence,
+    )
+    if (explicit && !showAdult) return
+    if (verdict == VibePickVerdict.Loading && card == null) {
+        // SEARCH pick: no pool filter ran, wait for the verdict.
+        VibePickPlaceholder(modifier = modifier)
+        return
     }
+    val meta = loadedMeta
 
     var sourceCoverFailed by remember(pick.key) { mutableStateOf(false) }
     val hasSourceCover = !card?.thumbnailUrl.isNullOrBlank() && !sourceCoverFailed
@@ -833,9 +884,9 @@ private fun VibePickCard(
                         )
                     }
 
-                    !meta.coverUrl.isNullOrBlank() -> {
+                    !meta?.coverUrl.isNullOrBlank() -> {
                         AsyncImage(
-                            model = meta.coverUrl,
+                            model = meta?.coverUrl,
                             contentDescription = pick.title,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
@@ -854,12 +905,15 @@ private fun VibePickCard(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val typeLabel = workTypeLabel(meta.type)
-                val rating = formatVerseRating(meta.averageScore)
+                val typeLabel = meta?.type?.let { workTypeLabel(it) }
+                    ?: WorkType.entries.firstOrNull {
+                        it.name.equals(card?.type, ignoreCase = true)
+                    }?.let { workTypeLabel(it) }
+                val rating = formatVerseRating(meta?.averageScore)
                 val metaLine = listOfNotNull(
                     rating?.let { "★ $it" },
                     typeLabel,
-                    meta.year?.toString(),
+                    meta?.year?.toString(),
                     // Candidate status arrives as raw English
                     // ("Ongoing"); render the localized label.
                     workProviderStatusLabel(card?.status),

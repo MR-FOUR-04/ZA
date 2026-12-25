@@ -137,7 +137,6 @@ class MangaScreen(
                             coverUrl = related.coverUrl,
                             year = related.year,
                             titleVariants = related.titleVariants,
-                            navIsAdult = related.isAdult,
                         ),
                     )
                 } else {
@@ -165,7 +164,6 @@ class MangaScreen(
                             coverUrl = related.coverUrl,
                             year = related.year,
                             titleVariants = related.titleVariants,
-                            navIsAdult = related.isAdult,
                         ),
                     )
                 } else {

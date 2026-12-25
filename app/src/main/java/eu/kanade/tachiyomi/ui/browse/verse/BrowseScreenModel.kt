@@ -37,8 +37,8 @@ import tachiyomi.domain.entries.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.source.anime.service.AnimeSourceManager
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.TrendingWork
-import tachiyomi.domain.work.model.UnifiedSearchRules
 import tachiyomi.domain.work.model.WorkType
 import tachiyomi.source.local.entries.anime.LocalAnimeSource
 import tachiyomi.source.local.entries.manga.LocalMangaSource
@@ -221,23 +221,61 @@ class BrowseScreenModel(
 
     private val sectionLoadSemaphore = Semaphore(MAX_CONCURRENT_SECTION_LOADS)
 
+    // Last ALL-tier value the tier collector acted on: only a
+    // real raise to ALL reloads sections to restore explicit
+    // items dropped below ALL.
+    @Volatile
+    private var lastShowExplicit: Boolean = sourcePreferences.animeNsfwVisible()
+
     init {
-        // Tier changes re-filter retained trending immediately.
-        // Adult-filtered-to-empty is not an error: only a raw
-        // empty fetch is.
+        // Tier changes re-filter immediately. Owner policy:
+        // only literal hentai/pornographic works hide below
+        // ALL; mature/ecchi/18+/adult-tag/unknown stay, and
+        // NSFW-declared sources keep their sections.
+        // Explicit-filtered-to-empty trending is not an
+        // error: only a raw empty fetch is.
         screenModelScope.launchIO {
             try {
-                sourcePreferences.animeNsfwVisibleChanges().collect { showAdult ->
-                    if (rawTrending.isEmpty()) return@collect
-                    val trending = rawTrending.filter { showAdult || !it.isAdult }
-                    mutableState.update {
-                        it.copy(
-                            trending = trending,
-                            trendingError = false,
+                sourcePreferences.animeNsfwVisibleChanges().collect { showExplicit ->
+                    val previous = lastShowExplicit
+                    lastShowExplicit = showExplicit
+                    if (!showExplicit &&
+                        state.value.selectedGenre?.let {
+                            AdultPolicy.hasExplicitTag(listOf(it))
+                        } == true
+                    ) {
+                        selectGenre(null)
+                    }
+                    val trending = rawTrending.filter { work ->
+                        showExplicit || !AdultPolicy.hasExplicitTag(work.genres)
+                    }
+                    mutableState.update { state ->
+                        state.copy(
+                            trending = if (rawTrending.isEmpty()) {
+                                state.trending
+                            } else {
+                                trending
+                            },
+                            trendingError = if (rawTrending.isEmpty()) {
+                                state.trendingError
+                            } else {
+                                false
+                            },
                             // The fetch succeeded and the tier alone
                             // emptied it: said plainly, never silent.
-                            trendingHiddenByTier = trending.isEmpty(),
+                            trendingHiddenByTier = rawTrending.isNotEmpty() &&
+                                trending.isEmpty(),
+                            sections = if (showExplicit) {
+                                state.sections
+                            } else {
+                                state.sections.map { explicitFiltered(it) }
+                            },
                         )
+                    }
+                    // Raising to ALL restores explicit section
+                    // items dropped below ALL.
+                    if (showExplicit && !previous && state.value.sections.isNotEmpty()) {
+                        loadSections(keepContent = true)
                     }
                 }
             } catch (e: CancellationException) {
@@ -249,11 +287,10 @@ class BrowseScreenModel(
         loadTrending()
         screenModelScope.launchIO {
             try {
-                // Until both extension managers finish their first
-                // load, warning lookups can miss sources that are
-                // already registered. The diagnosis below is held
-                // while that is the case, so the banner never flashes
-                // a guessed blocker on incomplete data.
+                // Until both extension managers finish their
+                // first load, the diagnosis below is held so
+                // the banner never flashes a guessed blocker
+                // on incomplete data.
                 val extensionsReady = combine(
                     mangaExtensionManager.isInitialized,
                     animeExtensionManager.isInitialized,
@@ -261,17 +298,14 @@ class BrowseScreenModel(
                 val derivedSources = combine(
                     getEnabledMangaSources.subscribe(),
                     getEnabledAnimeSources.subscribe(),
-                    // Tier changes re-filter the source list at once:
-                    // installed NSFW sources stay hidden below ALL.
-                    sourcePreferences.mangaContentTierChanges(),
-                    // Warnings come from the flows, not a snapshot: a
-                    // source registers a beat before its extension lands
-                    // in the installed map, and fail-closed filtering
-                    // must re-run when the warning arrives instead of
-                    // leaving a safe source missing.
+                    // No tier gate on sources: NSFW-declared and
+                    // unknown-warning sources keep their sections
+                    // at every tier; only explicit items filter
+                    // below ALL. Extension flows still re-derive
+                    // on install/update (fingerprint below).
                     mangaExtensionManager.installedExtensionsFlow,
                     animeExtensionManager.installedExtensionsFlow,
-                ) { mangaSources, animeSources, tier, mangaExtensions, animeExtensions ->
+                ) { mangaSources, animeSources, mangaExtensions, animeExtensions ->
                     // The enabled-sources interactors list the
                     // last-used source twice (the source itself plus
                     // an isUsedLast copy for the sources list's
@@ -283,29 +317,8 @@ class BrowseScreenModel(
                     // single-entry per source.
                     val enabledMangaSources = mangaSources.distinctBy { it.id }
                     val enabledAnimeSources = animeSources.distinctBy { it.id }
-                    val mangaWarnings = mangaExtensions
-                        .flatMap { extension ->
-                            extension.sources.mapNotNull { source ->
-                                runCatching { source.id to extension.contentWarning }.getOrNull()
-                            }
-                        }
-                        .toMap()
-                    val animeWarnings = animeExtensions
-                        .flatMap { extension ->
-                            extension.sources.mapNotNull { source ->
-                                runCatching { source.id to extension.contentWarning }.getOrNull()
-                            }
-                        }
-                        .toMap()
                     val manga = enabledMangaSources
-                        .filter { source ->
-                            source.id != LocalMangaSource.ID &&
-                                UnifiedSearchRules.isMangaSourceVisible(
-                                    warning = mangaWarnings[source.id],
-                                    tier = tier,
-                                    isLocalSource = false,
-                                )
-                        }
+                        .filter { source -> source.id != LocalMangaSource.ID }
                         .mapNotNull { source ->
                             // Language codes are trimmed once, at
                             // storage: a padded code ("ko ") must
@@ -332,12 +345,7 @@ class BrowseScreenModel(
                     val anime = enabledAnimeSources
                         .filter { source ->
                             source.id != LocalAnimeSource.ID &&
-                                !mihon.domain.extension.NonAnimeExtensionFilter.isNonAnimeJunk(source.name) &&
-                                UnifiedSearchRules.isAnimeSourceVisible(
-                                    warning = animeWarnings[source.id],
-                                    tier = tier,
-                                    isLocalSource = false,
-                                )
+                                !mihon.domain.extension.NonAnimeExtensionFilter.isNonAnimeJunk(source.name)
                         }
                         .mapNotNull { source ->
                             runCatching {
@@ -354,50 +362,30 @@ class BrowseScreenModel(
                                 null
                             }
                         }
-                    // Why no extension source can browse matters for
-                    // the banner's honesty: sources the content
-                    // setting hides are not "turned off", and sources
-                    // a language setting hides are not either. The
-                    // built-in local sources are always present and
-                    // always visible, so every diagnosis keys on
-                    // extension sources alone — locals stay sectioned
-                    // in the results, but they never mask a stranded
-                    // user. The tier is blamed only when every
-                    // enabled extension source is known
-                    // tier-hidden: a just-registered source whose
-                    // warning has not landed yet is fail-closed out
-                    // of the list, but one unknown warning keeps
-                    // the diagnosis pending instead of flashing the
-                    // tier banner for a source that may be safe
-                    // (Unified search's all-known rule, mirrored).
+                    // Why no extension source can browse matters
+                    // for the banner's honesty: sources a language
+                    // setting hides are not "turned off". The
+                    // built-in local sources are always present,
+                    // so every diagnosis keys on extension sources
+                    // alone — locals never mask a stranded user.
                     val hasExtensionSources = manga.any { it.id != LocalMangaSource.ID } ||
                         anime.any { it.id != LocalAnimeSource.ID }
                     val hasEnabledExtensionSources =
                         enabledMangaSources.any { it.id != LocalMangaSource.ID } ||
                             enabledAnimeSources.any { it.id != LocalAnimeSource.ID }
-                    val mangaExtensionSources = enabledMangaSources
-                        .filter { it.id != LocalMangaSource.ID }
-                    val animeExtensionSources = enabledAnimeSources
-                        .filter { it.id != LocalAnimeSource.ID }
-                    val allKnownTierHidden = hasEnabledExtensionSources &&
-                        mangaExtensionSources.all { source ->
-                            val warning = mangaWarnings[source.id]
-                            warning != null && warning !in tier.enabledWarnings()
-                        } &&
-                        animeExtensionSources.all { source ->
-                            val warning = animeWarnings[source.id]
-                            warning != null && warning !in tier.enabledWarnings()
-                        }
-                    val hiddenByTier = !hasExtensionSources && allKnownTierHidden
+                    // The tier never hides a source (explicit
+                    // items filter per item instead), so it is
+                    // never the diagnosis.
+                    val hiddenByTier = false
                     val hiddenByLanguage = !hiddenByTier &&
                         !hasExtensionSources &&
                         !hasEnabledExtensionSources &&
                         hasLanguageHiddenSources()
-                    // Enabled extension sources exist but none can
-                    // browse and the tier is not known to be the
-                    // cause: their warnings are still landing. The
-                    // diagnosis waits (bounded by the managers'
-                    // first load) instead of guessing a blocker.
+                    // Enabled extension sources exist but none
+                    // can browse yet: the registration pipeline
+                    // is still landing. The diagnosis waits
+                    // (bounded by the managers' first load)
+                    // instead of guessing a blocker.
                     val diagnosisPending = hasEnabledExtensionSources &&
                         !hasExtensionSources &&
                         !hiddenByTier
@@ -635,6 +623,14 @@ class BrowseScreenModel(
     }
 
     fun selectGenre(genre: String?) {
+        // An explicit genre only opens at the ALL tier;
+        // mature/ecchi genres always open.
+        if (genre != null &&
+            !sourcePreferences.animeNsfwVisible() &&
+            AdultPolicy.hasExplicitTag(listOf(genre))
+        ) {
+            return
+        }
         if (state.value.selectedGenre == genre) return
         mutableState.update { it.copy(selectedGenre = genre) }
         loadSections()
@@ -743,8 +739,10 @@ class BrowseScreenModel(
             // The tier is read at update time, not before the
             // fetch: a tier lowered mid-fetch must win over this
             // completion, never be overwritten by a stale read.
-            val showAdult = sourcePreferences.animeNsfwVisible()
-            val trending = rawTrending.filter { showAdult || !it.isAdult }
+            val showExplicit = sourcePreferences.animeNsfwVisible()
+            val trending = rawTrending.filter {
+                showExplicit || !AdultPolicy.hasExplicitTag(it.genres)
+            }
             mutableState.update { current ->
                 // The selected genre survives a trending refresh:
                 // genre chips offer the standard genre set, not
@@ -753,7 +751,7 @@ class BrowseScreenModel(
                 current.copy(
                     isLoadingTrending = false,
                     trending = trending,
-                    // Only a raw empty fetch is an error; adult
+                    // Only a raw empty fetch is an error; explicit
                     // works filtered out by tier are not a failure.
                     // A kept-previous refresh registers its failed
                     // fetch here while its covers stay on screen.
@@ -888,20 +886,48 @@ class BrowseScreenModel(
             finishRefreshIfDone()
             return
         }
+        // The tier in force when the answer lands wins: a
+        // tier lowered mid-load must not let explicit items
+        // the load fetched at ALL reach the row.
+        val visibleLoaded = explicitFiltered(loaded)
         updateSection(source) { current ->
             // A failed refresh keeps the covers it was
             // refreshing and flags the failure inline, like
             // trending keeps its grid; only a section with
             // nothing on screen becomes the plain error row.
-            if (loaded.status == SectionStatus.ERROR &&
+            if (visibleLoaded.status == SectionStatus.ERROR &&
                 (current.mangaItems.isNotEmpty() || current.animeItems.isNotEmpty())
             ) {
                 current.copy(refreshFailed = true)
             } else {
-                loaded
+                visibleLoaded
             }
         }
         finishRefreshIfDone()
+    }
+
+    /** [section] with explicit items dropped below ALL. */
+    private fun explicitFiltered(section: SourceSection): SourceSection {
+        if (sourcePreferences.animeNsfwVisible()) return section
+        val mangaItems = section.mangaItems.filter {
+            !AdultPolicy.hasExplicitTag(it.genre)
+        }
+        val animeItems = section.animeItems.filter {
+            !AdultPolicy.hasExplicitTag(it.genre)
+        }
+        return section.copy(
+            mangaItems = mangaItems,
+            animeItems = animeItems,
+            status = if (
+                section.status == SectionStatus.RESULTS &&
+                mangaItems.isEmpty() &&
+                animeItems.isEmpty()
+            ) {
+                SectionStatus.EMPTY
+            } else {
+                section.status
+            },
+        )
     }
 
     private fun finishRefreshIfDone() {
@@ -975,7 +1001,12 @@ class BrowseScreenModel(
                 }
             }
         }
+        // Explicit items hide below ALL before conversion, so
+        // they never occupy row slots; mature/ecchi/18+ and
+        // untagged items stay.
+        val showExplicit = sourcePreferences.animeNsfwVisible()
         val entries = networkEntries
+            .filter { showExplicit || !AdultPolicy.hasExplicitTag(it.genres) }
             .distinctBy { it.url }
             .take(SECTION_CONVERT_LIMIT)
             .toLocalManga(source.id)
@@ -1023,7 +1054,9 @@ class BrowseScreenModel(
                 }
             }
         }
+        val showExplicit = sourcePreferences.animeNsfwVisible()
         val entries = networkEntries
+            .filter { showExplicit || !AdultPolicy.hasExplicitTag(it.getGenres()) }
             .distinctBy { it.url }
             .take(SECTION_CONVERT_LIMIT)
             .toLocalAnime(source.id)

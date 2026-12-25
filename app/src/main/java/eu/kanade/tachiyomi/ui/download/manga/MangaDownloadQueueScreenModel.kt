@@ -3,6 +3,7 @@ package eu.kanade.tachiyomi.ui.download.manga
 import android.view.MenuItem
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.download.manga.MangaDownloadManager
 import eu.kanade.tachiyomi.data.download.manga.model.MangaDownload
@@ -17,15 +18,17 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import mihon.domain.extension.manga.model.MangaContentTier
+import tachiyomi.domain.work.AdultPolicy
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
 class MangaDownloadQueueScreenModel(
     private val downloadManager: MangaDownloadManager = Injekt.get(),
+    private val sourcePreferences: SourcePreferences = Injekt.get(),
 ) : ScreenModel {
 
     private val _state = MutableStateFlow(emptyList<MangaDownloadHeaderItem>())
@@ -120,16 +123,36 @@ class MangaDownloadQueueScreenModel(
 
     init {
         screenModelScope.launch {
-            downloadManager.queueState
-                .map { downloads ->
-                    downloads
-                        .groupBy { it.source }
-                        .map { entry ->
-                            MangaDownloadHeaderItem(entry.key.id, entry.key.name, entry.value.size).apply {
-                                addSubItems(0, entry.value.map { MangaDownloadItem(it, this) })
-                            }
+            // Tier rides the queue derivation so lowering
+            // the tier masks explicit rows live and raising
+            // it unmasks them, without a queue change.
+            // Masking is entry-tag explicit only: an
+            // NSFW-declared source or a mature/18+ work
+            // alone never masks (owner policy 2026-12-25).
+            combine(
+                downloadManager.queueState,
+                sourcePreferences.mangaContentTierChanges(),
+            ) { downloads, tier ->
+                downloads
+                    .groupBy { it.source }
+                    .map { entry ->
+                        MangaDownloadHeaderItem(entry.key.id, entry.key.name, entry.value.size).apply {
+                            addSubItems(
+                                0,
+                                entry.value.map { download ->
+                                    MangaDownloadItem(
+                                        download,
+                                        this,
+                                        masked = tier != MangaContentTier.ALL &&
+                                            AdultPolicy.hasExplicitTag(
+                                                download.manga.genre,
+                                            ),
+                                    )
+                                },
+                            )
                         }
-                }
+                    }
+            }
                 .collect { newList -> _state.update { newList } }
         }
     }
