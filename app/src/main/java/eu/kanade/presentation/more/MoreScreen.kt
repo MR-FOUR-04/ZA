@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.outlined.GetApp
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
@@ -51,6 +52,8 @@ import tachiyomi.i18n.pref_category_downloads
 import tachiyomi.i18n.pref_category_theme
 import tachiyomi.i18n.pref_manga_content_tier
 import tachiyomi.i18n.verse_onboard_replay
+import tachiyomi.i18n.verse_party_entry_subtitle
+import tachiyomi.i18n.verse_party_title
 import tachiyomi.i18n.verse_profile_advanced
 import tachiyomi.i18n.verse_profile_advanced_subtitle
 import tachiyomi.i18n.verse_profile_backup_storage
@@ -79,6 +82,7 @@ fun MoreScreen(
     onClickDownloads: () -> Unit,
     onClickBackup: () -> Unit,
     onClickReplayTour: () -> Unit,
+    onClickParty: () -> Unit = {},
     onClickAbout: () -> Unit,
     onClickAdvanced: () -> Unit,
     showBackButton: Boolean = false,
@@ -164,6 +168,14 @@ fun MoreScreen(
                     )
                     Spacer(modifier = Modifier.height(VerseSpacing.sm))
                     SettingsGroupCard {
+                        SettingsEntryRow(
+                            icon = Icons.Filled.Groups,
+                            label = stringResource(MR.strings.verse_party_title),
+                            subtitle = stringResource(
+                                MR.strings.verse_party_entry_subtitle,
+                            ),
+                            onClick = onClickParty,
+                        )
                         SettingsEntryRow(
                             icon = Icons.Outlined.PlayCircleOutline,
                             label = stringResource(MR.strings.verse_onboard_replay),

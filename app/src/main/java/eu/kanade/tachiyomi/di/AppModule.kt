@@ -25,6 +25,7 @@ import eu.kanade.tachiyomi.data.backend.VerseBackendApi
 import eu.kanade.tachiyomi.data.backend.VerseBackendConfig
 import eu.kanade.tachiyomi.data.backend.VerseLocalSocialStore
 import eu.kanade.tachiyomi.data.backend.VersePanelApi
+import eu.kanade.tachiyomi.data.backend.VersePartyApi
 import eu.kanade.tachiyomi.data.backend.VersePushRegistrar
 import eu.kanade.tachiyomi.data.backend.VersePushTokenProvider
 import eu.kanade.tachiyomi.data.backend.VerseSocialRepository
@@ -50,6 +51,7 @@ import eu.kanade.tachiyomi.network.JavaScriptEngine
 import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.source.anime.AndroidAnimeSourceManager
 import eu.kanade.tachiyomi.source.manga.AndroidMangaSourceManager
+import eu.kanade.tachiyomi.ui.party.PartyManager
 import eu.kanade.tachiyomi.ui.player.ExternalIntents
 import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceManager
 import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceQueueManager
@@ -242,6 +244,8 @@ class AppModule(val app: Application) : InjektModule {
         addSingletonFactory { VerseLocalSocialStore(app, get()) }
         addSingletonFactory { VerseBackendApi(get(), get(), get(), get()) }
         addSingletonFactory { VersePanelApi(app, get(), get(), get(), get(), get()) }
+        addSingletonFactory { VersePartyApi(app, get(), get(), get(), get(), get()) }
+        addSingletonFactory { PartyManager(app, get(), get(), get(), get()) }
         addSingletonFactory { ReaderTranslateManager(app, get(), get()) }
         addSingletonFactory { TranslateQueueManager(app, get()) }
         addSingletonFactory { EnhanceManager(app) }

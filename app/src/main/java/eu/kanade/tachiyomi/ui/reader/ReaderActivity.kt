@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -53,7 +54,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView
 import com.google.android.material.elevation.SurfaceColors
 import com.google.android.material.transition.platform.MaterialContainerTransform
@@ -79,6 +83,12 @@ import eu.kanade.tachiyomi.databinding.ReaderActivityBinding
 import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.party.PartyBar
+import eu.kanade.tachiyomi.ui.party.PartyCreateContext
+import eu.kanade.tachiyomi.ui.party.PartyManager
+import eu.kanade.tachiyomi.ui.party.PartyNotice
+import eu.kanade.tachiyomi.ui.party.formatChapter
+import eu.kanade.tachiyomi.ui.party.partyReactionEmoji
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.AddToLibraryFirst
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Error
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Success
@@ -135,10 +145,12 @@ import tachiyomi.core.common.util.lang.launchNonCancellable
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.ai.VerseTranslateBubble
-import tachiyomi.domain.ai.VerseVibeSearch
 import tachiyomi.domain.enhance.EnhanceMode
 import tachiyomi.domain.panel.PanelIdentity
+import tachiyomi.domain.party.PartyLogic
+import tachiyomi.domain.party.PartySyncState
 import tachiyomi.domain.source.manga.service.MangaSourceManager
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_ok
 import tachiyomi.i18n.action_share
@@ -152,6 +164,14 @@ import tachiyomi.i18n.picture_saved
 import tachiyomi.i18n.share_page_info
 import tachiyomi.i18n.verse_enhance_adult_gate
 import tachiyomi.i18n.verse_panel_adult_gate
+import tachiyomi.i18n.verse_party_adult_blocked
+import tachiyomi.i18n.verse_party_chapter_changed
+import tachiyomi.i18n.verse_party_error_generic
+import tachiyomi.i18n.verse_party_notice_ended
+import tachiyomi.i18n.verse_party_notice_expired
+import tachiyomi.i18n.verse_party_notice_host_left
+import tachiyomi.i18n.verse_party_notice_kicked
+import tachiyomi.i18n.verse_party_sync_failed
 import tachiyomi.i18n.verse_reader_mode_tip
 import tachiyomi.i18n.verse_reader_mode_tip_dismiss
 import tachiyomi.i18n.verse_reader_mode_tip_settings
@@ -210,8 +230,18 @@ class ReaderActivity : BaseActivity() {
 
     /** Shared Enhance (enhance/colorize/upscale) singleton; page holders. */
     val enhanceManager: EnhanceManager by lazy { Injekt.get() }
+    private val partyManager: PartyManager by lazy { Injekt.get() }
 
     private val enhanceQueueManager: EnhanceQueueManager by lazy { Injekt.get() }
+
+    /**
+     * Single explicit-hentai verdict for this reader session, mirrored
+     * out of composition for the raw-share and translate-toggle entry
+     * points. True only when the work is explicit AND the tier is
+     * below ALL; mature/ecchi/unknown works never set it.
+     */
+    @Volatile
+    private var readerExplicitAdultBlocked = false
 
     private val mangaSourceManager: MangaSourceManager by lazy { Injekt.get() }
 
@@ -291,11 +321,12 @@ class ReaderActivity : BaseActivity() {
 
         super.onCreate(savedInstanceState)
 
-        // Fail-closed synchronously on reader entry: the shared
-        // Enhance singleton may still carry the previous work's
-        // "not blocked" verdict, and page holders must not process
-        // this work before its own adult verdict lands.
+        // Clear the previous work's explicit-hentai gate on reader
+        // entry; composition reapplies this work's sync verdict
+        // (entry tag) before holders can act, metadata after.
         enhanceManager.resetAdultBlocked()
+        translateManager.resetAdultGate()
+        readerExplicitAdultBlocked = false
 
         binding = ReaderActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -433,10 +464,12 @@ class ReaderActivity : BaseActivity() {
 
     override fun onDestroy() {
         // Shared singleton: never shut it down with the reader, only
-        // stop this session's prefetch warm-up. Adult gate resets
-        // fail-closed so the next work starts blocked until verified.
+        // stop this session's prefetch warm-up and clear this work's
+        // explicit-hentai gate so it cannot leak into the next work.
         enhanceManager.resetAdultBlocked()
+        translateManager.resetAdultGate()
         translateManager.cancelPrefetch()
+        readerExplicitAdultBlocked = false
         super.onDestroy()
         viewModel.state.value.viewer?.destroy()
         config = null
@@ -541,6 +574,9 @@ class ReaderActivity : BaseActivity() {
 
                     TranslateFailKind.UNAVAILABLE ->
                         toast(stringResource(MR.strings.verse_translate_unavailable))
+
+                    TranslateFailKind.ADULT_BLOCKED ->
+                        toast(stringResource(MR.strings.verse_panel_adult_gate))
                 }
             }
             .launchIn(lifecycleScope)
@@ -584,13 +620,13 @@ class ReaderActivity : BaseActivity() {
     }
 
     /**
-     * Synchronous adult signals: explicit genre tag on the work, or
-     * a source from an extension declared NSFW. The metadata
-     * verdict is layered on asynchronously in composition.
+     * True when the work's source comes from an extension declared
+     * NSFW. Per owner policy this alone never blocks anything; it
+     * only feeds [AdultPolicy.isExplicitHentai], where it counts
+     * together with identity-confirmed metadata `isAdult`.
      */
-    private fun isAdultPanelWork(): Boolean {
+    private fun isNsfwPanelSource(): Boolean {
         val manga = viewModel.manga ?: return false
-        if (VerseVibeSearch.hasAdultGenreTag(manga.genre.orEmpty())) return true
         return try {
             Injekt.get<MangaExtensionManager>().installedExtensionsFlow.value.any { extension ->
                 extension.contentWarning == MangaContentWarning.NSFW &&
@@ -742,6 +778,12 @@ class ReaderActivity : BaseActivity() {
 
     private fun toggleTranslate() {
         val enabled = !translateManager.config.value.enabled
+        // Explicit hentai below ALL: translation never turns on.
+        // Mature/ecchi/unknown works are unaffected.
+        if (enabled && (readerExplicitAdultBlocked || translateManager.adultBlocked.value)) {
+            toast(MR.strings.verse_panel_adult_gate)
+            return
+        }
         translateManager.setEnabled(enabled)
         toast(
             if (enabled) MR.strings.verse_translate_enabled else MR.strings.verse_translate_disabled,
@@ -847,47 +889,75 @@ class ReaderActivity : BaseActivity() {
                 panelDialogPage?.index ?: (state.currentPage - 1),
                 dialogPage = panelDialogPage,
             )
-            // Adult verdict, recomputed per work and per tier change:
-            // genre/source signals synchronously, metadata verdict
-            // layered in when it lands.
+            // Single explicit-hentai verdict for panel comments,
+            // share (card + raw), enhance, translation and party,
+            // recomputed per work and per tier change. Owner policy:
+            // mature/ecchi/violence/18+/unknown are ALLOWED; only
+            // literal hentai blocks below ALL (entry explicit tag,
+            // or confidence-3 metadata explicit tag, or confirmed
+            // metadata isAdult + NSFW source). No unknown-fail-closed,
+            // no NSFW-source-alone, no broad adult tags.
             val panelShowAdult = rememberShowAdultContent()
-            // Null = verdict unknown (loading or no metadata):
-            // treated as adult-hidden until a verdict lands.
-            var panelMetadataAdult by remember(state.manga?.id) {
+            var panelMetadataGenres by remember(state.manga?.id) {
+                mutableStateOf<List<String>>(emptyList())
+            }
+            var panelMetadataIsAdult by remember(state.manga?.id) {
                 mutableStateOf<Boolean?>(null)
+            }
+            var panelMetadataConfidence by remember(state.manga?.id) {
+                mutableStateOf<Int?>(null)
             }
             LaunchedEffect(state.manga?.id) {
                 val manga = state.manga ?: return@LaunchedEffect
-                panelMetadataAdult = try {
-                    Injekt.get<WorkMetadataService>().getMetadata(
+                panelMetadataGenres = emptyList()
+                panelMetadataIsAdult = null
+                panelMetadataConfidence = null
+                try {
+                    val meta = Injekt.get<WorkMetadataService>().getMetadata(
                         title = manga.title,
                         isAnime = false,
                         anilistId = manga.anilistId,
                         entrySourceId = manga.source,
                         entryUrl = manga.url,
-                    )?.let { meta ->
-                        meta.isAdult ||
-                            VerseVibeSearch.hasAdultGenreTag(meta.genres)
-                    }
+                    )
+                    panelMetadataGenres = meta?.genres.orEmpty()
+                    panelMetadataIsAdult = meta?.isAdult
+                    panelMetadataConfidence = meta?.matchConfidence
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
-                    null
+                    panelMetadataGenres = emptyList()
+                    panelMetadataIsAdult = null
+                    panelMetadataConfidence = null
                 }
             }
-            // Work changed under the reader: reset fail-closed during
-            // composition, before holders can act on the stale verdict.
-            // The effect below (keyed by manga id too) reapplies the
-            // new work's verdict even if blocked-ness did not change.
+            val panelSourceIsNsfw = isNsfwPanelSource()
+            val panelIsAdult = AdultPolicy.isExplicitHentai(
+                entryGenres = state.manga?.genre,
+                metadataGenres = panelMetadataGenres,
+                metadataIsAdult = panelMetadataIsAdult == true,
+                metadataConfidence = panelMetadataConfidence ?: 0,
+                sourceIsNsfw = panelSourceIsNsfw,
+            )
+            val panelAdultBlocked = panelIsAdult && !panelShowAdult
+            // Work changed under the reader: apply the sync part of
+            // the verdict (entry explicit tag) during composition,
+            // before holders can act on the previous work's gate.
+            // Unknown/mature works start unblocked, per policy.
             remember(state.manga?.id) {
-                enhanceManager.resetAdultBlocked()
+                val syncExplicit = AdultPolicy.isExplicitHentai(
+                    entryGenres = state.manga?.genre,
+                    sourceIsNsfw = panelSourceIsNsfw,
+                )
+                val syncBlocked = syncExplicit && !panelShowAdult
+                enhanceManager.setAdultBlocked(syncBlocked)
+                translateManager.setAdultVerdict(
+                    isAdult = syncExplicit,
+                    adultAllowed = panelShowAdult,
+                )
+                readerExplicitAdultBlocked = syncBlocked
                 state.manga?.id
             }
-            val panelSyncAdult = isAdultPanelWork()
-            val panelIsAdult = panelSyncAdult || panelMetadataAdult == true
-            val panelVerdictKnown = panelSyncAdult || panelMetadataAdult != null
-            val panelAdultBlocked = (panelIsAdult || !panelVerdictKnown) &&
-                !panelShowAdult
             val panelChapterRecognized = panelIdentity?.chapterRecognized ?: true
             val panelController = panelIdentity?.let { identity ->
                 remember(identity.panelKey) {
@@ -895,7 +965,6 @@ class ReaderActivity : BaseActivity() {
                         context = this@ReaderActivity,
                         identity = identity,
                         isAdultWork = panelIsAdult,
-                        adultVerdictKnown = panelVerdictKnown,
                         adultAllowed = panelShowAdult,
                     )
                 }
@@ -907,24 +976,32 @@ class ReaderActivity : BaseActivity() {
                 panelController,
                 panelIsAdult,
                 panelAdultBlocked,
-                panelVerdictKnown,
                 panelShowAdult,
             ) {
                 panelController?.isAdultWork = panelIsAdult
-                panelController?.adultVerdictKnown = panelVerdictKnown
                 panelController?.adultAllowed = panelShowAdult
                 panelController?.adultGateBlocked = panelAdultBlocked
             }
             // Verdict flip to adult-hidden: badge and any open
             // share sheet are rechecked immediately.
-            LaunchedEffect(panelAdultBlocked, state.manga?.id) {
-                // Enhance shares the panel adult gate: holders stop
-                // processing at once and an open sheet closes.
+            LaunchedEffect(panelAdultBlocked, panelIsAdult, panelShowAdult, state.manga?.id) {
+                // Enhance + translation share the single explicit
+                // verdict: holders stop at once, open sheets close,
+                // translation turns off and prefetch is cancelled.
                 enhanceManager.setAdultBlocked(panelAdultBlocked)
+                translateManager.setAdultVerdict(
+                    isAdult = panelIsAdult,
+                    adultAllowed = panelShowAdult,
+                )
+                readerExplicitAdultBlocked = panelAdultBlocked
                 if (panelAdultBlocked) {
                     panelCommentsCount = null
                     panelShareRequest = null
                     showEnhanceSheet = false
+                    showTranslateDialog = false
+                    if (translateManager.config.value.enabled) {
+                        translateManager.setEnabled(false)
+                    }
                 }
             }
             // Current page bytes for the Enhance compare preview,
@@ -1046,6 +1123,209 @@ class ReaderActivity : BaseActivity() {
                 },
             )
 
+            // ---- Read Party overlay (batch 4) ----
+            val partyState by partyManager.state.collectAsState()
+            // Render gate: adult room hidden below ALL tier.
+            val partyRoom = partyState.room?.takeIf {
+                !it.isAdult || panelShowAdult
+            }
+            val partyWorkKey = state.manga?.let {
+                PanelIdentity.workKey(it.anilistId, it.title)
+            }
+            val partyMatchesWork = partyRoom != null &&
+                partyRoom.kind == PartyLogic.KIND_MANGA &&
+                partyRoom.workKey == partyWorkKey
+            val partyChapterNumber =
+                state.currentChapter?.chapter?.chapter_number?.toDouble()
+            // Host: push page/chapter changes as they happen.
+            LaunchedEffect(
+                partyRoom?.code,
+                partyRoom?.syncEnabled,
+                state.currentPage,
+                state.currentChapter?.chapter?.id,
+            ) {
+                if (partyMatchesWork && partyManager.isHost(partyRoom) &&
+                    partyChapterNumber != null && partyChapterNumber >= 0
+                ) {
+                    partyManager.pushHostSync(
+                        PartySyncState(
+                            kind = PartyLogic.KIND_MANGA,
+                            chapter = partyChapterNumber,
+                            page = (state.currentPage - 1).coerceAtLeast(0),
+                        ),
+                    )
+                }
+            }
+            // Guest follow: move page within the chapter; a chapter
+            // change is surfaced, never silently auto-loaded.
+            // Keys include guest chapter id + loaded page count:
+            // after loading the host chapter the effect re-runs
+            // and applies the host page (moveToPageIndex no-ops
+            // until pages exist). Manual page turns do not
+            // retrigger, so the guest can look around between
+            // host ticks.
+            LaunchedEffect(
+                partyRoom?.state,
+                partyState.followHost,
+                partyMatchesWork,
+                state.currentChapter?.chapter?.id,
+                state.currentChapter?.pages?.size,
+            ) {
+                val room = partyRoom ?: return@LaunchedEffect
+                if (!partyState.followHost || !room.syncEnabled ||
+                    partyManager.isHost(room) ||
+                    !partyMatchesWork || partyChapterNumber == null
+                ) {
+                    return@LaunchedEffect
+                }
+                when (
+                    val action = PartyLogic.mangaFollowAction(
+                        host = room.state,
+                        myChapter = partyChapterNumber,
+                        myPage = (state.currentPage - 1).coerceAtLeast(0),
+                    )
+                ) {
+                    is PartyLogic.FollowAction.MoveToPage ->
+                        moveToPageIndex(action.page)
+
+                    else -> Unit
+                }
+            }
+            val partyNoticeKicked = stringResource(MR.strings.verse_party_notice_kicked)
+            val partyNoticeEnded = stringResource(MR.strings.verse_party_notice_ended)
+            val partyNoticeExpired = stringResource(MR.strings.verse_party_notice_expired)
+            val partyNoticeHostLeft = stringResource(MR.strings.verse_party_notice_host_left)
+            val partyNoticeAdult = stringResource(MR.strings.verse_party_adult_blocked)
+            val partyNoticeSyncFailed = stringResource(MR.strings.verse_party_sync_failed)
+            val partyNoticeChapter = stringResource(
+                MR.strings.verse_party_chapter_changed,
+                "%1\$s",
+            )
+            val partyLifecycleOwner = LocalLifecycleOwner.current
+            LaunchedEffect(partyLifecycleOwner) {
+                partyLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    partyManager.notices.collect { event ->
+                        when (event.notice) {
+                            PartyNotice.KICKED -> toast(partyNoticeKicked)
+
+                            PartyNotice.ENDED -> toast(partyNoticeEnded)
+
+                            PartyNotice.EXPIRED -> toast(partyNoticeExpired)
+
+                            PartyNotice.HOST_LEFT -> toast(partyNoticeHostLeft)
+
+                            PartyNotice.REACTION -> toast(
+                                partyReactionEmoji(event.reaction) + " " + event.displayName,
+                            )
+
+                            PartyNotice.CHAPTER_CHANGED -> toast(
+                                partyNoticeChapter.replace(
+                                    "%1\$s",
+                                    formatChapter(event.chapter),
+                                ),
+                            )
+
+                            PartyNotice.ADULT_BLOCKED -> toast(partyNoticeAdult)
+
+                            PartyNotice.SYNC_FAILED -> toast(partyNoticeSyncFailed)
+
+                            else -> Unit
+                        }
+                    }
+                }
+            }
+            if (state.menuVisible || partyRoom != null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 12.dp, vertical = 84.dp),
+                    contentAlignment = Alignment.BottomCenter,
+                ) {
+                    PartyBar(
+                        manager = partyManager,
+                        matchesWork = partyMatchesWork,
+                        onOpenLobby = {
+                            val manga = state.manga
+                            // Resume chip: don't plant a create
+                            // context over the saved room.
+                            if (manga != null && partyChapterNumber != null &&
+                                partyRoom == null &&
+                                partyManager.savedRoomCode == null
+                            ) {
+                                partyManager.pendingCreateContext = PartyCreateContext(
+                                    kind = PartyLogic.KIND_MANGA,
+                                    workKey = PanelIdentity.workKey(
+                                        manga.anilistId,
+                                        manga.title,
+                                    ),
+                                    title = manga.title,
+                                    chapter = partyChapterNumber.coerceAtLeast(0.0),
+                                    page = (state.currentPage - 1).coerceAtLeast(0),
+                                    // Single explicit-hentai
+                                    // verdict (see panelIsAdult):
+                                    // mature/ecchi/unknown allowed,
+                                    // NSFW source alone not adult.
+                                    isAdult = panelIsAdult,
+                                    myChapter = partyChapterNumber,
+                                    myPage = (state.currentPage - 1)
+                                        .coerceAtLeast(0),
+                                    entryGenres = manga.genre.orEmpty(),
+                                    anilistId = manga.anilistId,
+                                    sourceId = manga.source,
+                                    entryUrl = manga.url,
+                                    // Create awaits metadata if
+                                    // the verdict has not landed.
+                                    metadataSettled =
+                                    panelMetadataConfidence != null ||
+                                        panelMetadataIsAdult != null,
+                                    sourceIsNsfw = panelSourceIsNsfw,
+                                    metadataGenres = panelMetadataGenres,
+                                    metadataIsAdult =
+                                    panelMetadataIsAdult == true,
+                                    metadataConfidence =
+                                    panelMetadataConfidence ?: 0,
+                                )
+                            }
+                            startActivity(
+                                android.content.Intent(
+                                    this@ReaderActivity,
+                                    MainActivity::class.java,
+                                ).apply {
+                                    putExtra(MainActivity.EXTRA_PARTY_OPEN, true)
+                                    flags = android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                },
+                            )
+                        },
+                        hostChapterMismatch = partyRoom?.takeIf {
+                            partyMatchesWork && !partyManager.isHost(it) &&
+                                partyState.followHost && it.syncEnabled &&
+                                partyChapterNumber != null &&
+                                it.state.chapter != partyChapterNumber
+                        }?.state?.chapter,
+                        onLoadHostChapter = {
+                            val hostChapter = partyRoom?.state?.chapter
+                            if (hostChapter == null ||
+                                !viewModel.loadChapterByNumber(hostChapter)
+                            ) {
+                                toast(MR.strings.verse_party_error_generic)
+                            }
+                        },
+                        onSearchTitle = { title ->
+                            startActivity(
+                                android.content.Intent(
+                                    this@ReaderActivity,
+                                    MainActivity::class.java,
+                                ).apply {
+                                    action = MainActivity.INTENT_SEARCH
+                                    putExtra(MainActivity.INTENT_SEARCH_QUERY, title)
+                                    flags = android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                },
+                            )
+                        },
+                    )
+                }
+            }
+
             if (showPanelComments && panelController != null) {
                 PanelCommentsSheet(
                     controller = panelController,
@@ -1054,7 +1334,6 @@ class ReaderActivity : BaseActivity() {
                         panelDialogPage = null
                     },
                     isAdultWork = panelIsAdult,
-                    adultVerdictKnown = panelVerdictKnown,
                 )
             }
             if (!panelAdultBlocked) {
@@ -1072,6 +1351,7 @@ class ReaderActivity : BaseActivity() {
                         input = recapInputFromReader(
                             manga = manga,
                             currentChapterNumber = state.currentChapter?.chapter?.chapter_number?.toDouble(),
+                            sourceIsNsfw = panelSourceIsNsfw,
                         ),
                         onDismissRequest = { showRecapSheet = false },
                     )
@@ -1099,8 +1379,8 @@ class ReaderActivity : BaseActivity() {
                         queueManager = enhanceQueueManager,
                         adultBlocked = panelAdultBlocked,
                         isAdultWork = panelIsAdult,
-                        adultVerdictKnown = panelVerdictKnown,
                         adultAllowed = panelShowAdult,
+                        workGenres = (manga.genre.orEmpty() + panelMetadataGenres).distinct(),
                         mangaId = manga.id,
                         sourceId = manga.source,
                         workTitle = manga.title,
@@ -1262,7 +1542,15 @@ class ReaderActivity : BaseActivity() {
                     ReaderPageActionsDialog(
                         onDismissRequest = onDismissRequest,
                         onSetAsCover = viewModel::setAsCover,
-                        onShare = viewModel::shareImage,
+                        onShare = { copyToClipboard ->
+                            // Raw page share/copy follows the same
+                            // single explicit-hentai gate as the card.
+                            if (panelAdultBlocked) {
+                                toast(MR.strings.verse_panel_adult_gate)
+                            } else {
+                                viewModel.shareImage(copyToClipboard)
+                            }
+                        },
                         onSave = viewModel::saveImage,
                         commentsCount = dialogCommentsCount,
                         onSharePanel = {
@@ -1504,6 +1792,11 @@ class ReaderActivity : BaseActivity() {
      * sharing tool.
      */
     private fun onShareImageResult(uri: Uri, page: ReaderPage) {
+        // Verdict may have landed while the image was prepared.
+        if (readerExplicitAdultBlocked) {
+            toast(MR.strings.verse_panel_adult_gate)
+            return
+        }
         val manga = viewModel.manga ?: return
         val chapter = page.chapter.chapter
 
@@ -1515,6 +1808,10 @@ class ReaderActivity : BaseActivity() {
     }
 
     private fun onCopyImageResult(uri: Uri) {
+        if (readerExplicitAdultBlocked) {
+            toast(MR.strings.verse_panel_adult_gate)
+            return
+        }
         val clipboardManager = applicationContext.getSystemService<ClipboardManager>() ?: return
         val clipData = ClipData.newUri(applicationContext.contentResolver, "", uri)
         clipboardManager.setPrimaryClip(clipData)

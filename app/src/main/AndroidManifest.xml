@@ -260,6 +260,27 @@
                     android:scheme="https" />
             </intent-filter>
         </activity>
+        <!-- Party invite links: https://asgardverse.com/party/<code>
+             Forwards the validated code to the party lobby join flow. -->
+        <activity
+            android:name=".ui.party.VersePartyLinkActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <!-- Apex host only: www/subdomain invite links
+                     are rejected by VersePartyLinkActivity. -->
+                <data
+                    android:host="asgardverse.com"
+                    android:pathPattern="/party/.*"
+                    android:scheme="https" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".ui.player.PlayerActivity"
             android:autoRemoveFromRecents="true"

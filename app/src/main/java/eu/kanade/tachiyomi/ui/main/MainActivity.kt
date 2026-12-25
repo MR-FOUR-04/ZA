@@ -66,7 +66,10 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.util.Consumer
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.interpolator.view.animation.LinearOutSlowInInterpolator
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.NavigatorDisposeBehavior
@@ -87,6 +90,8 @@ import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.animesource.model.Hoster
 import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.core.common.Constants
+import eu.kanade.tachiyomi.data.backend.VerseAuthManager
+import eu.kanade.tachiyomi.data.backend.VerseAuthState
 import eu.kanade.tachiyomi.data.backend.VerseUpdateChecker
 import eu.kanade.tachiyomi.data.backend.VerseUpdateState
 import eu.kanade.tachiyomi.data.cache.ChapterCache
@@ -122,6 +127,9 @@ import eu.kanade.tachiyomi.ui.firstrun.VerseTourOverlay
 import eu.kanade.tachiyomi.ui.home.HomeScreen
 import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
 import eu.kanade.tachiyomi.ui.more.VerseRestoreScreen
+import eu.kanade.tachiyomi.ui.party.PartyManager
+import eu.kanade.tachiyomi.ui.party.PartyNotice
+import eu.kanade.tachiyomi.ui.party.PartyScreen
 import eu.kanade.tachiyomi.ui.player.ExternalIntents
 import eu.kanade.tachiyomi.ui.player.PlayerActivity
 import eu.kanade.tachiyomi.ui.stats.verse.WeeklyReportScreen
@@ -170,6 +178,11 @@ import tachiyomi.i18n.verse_copied
 import tachiyomi.i18n.verse_local_import_failed
 import tachiyomi.i18n.verse_local_imported
 import tachiyomi.i18n.verse_local_importing
+import tachiyomi.i18n.verse_party_adult_blocked
+import tachiyomi.i18n.verse_party_notice_ended
+import tachiyomi.i18n.verse_party_notice_expired
+import tachiyomi.i18n.verse_party_notice_host_left
+import tachiyomi.i18n.verse_party_notice_kicked
 import tachiyomi.i18n.verse_storage_full_body
 import tachiyomi.i18n.verse_storage_full_open_settings
 import tachiyomi.i18n.verse_storage_full_title
@@ -384,6 +397,65 @@ class MainActivity : BaseActivity() {
                 }
 
                 HandleOnNewIntent(context = context, navigator = navigator)
+
+                // Party invite deep link: the code is persisted
+                // by PartyManager and consumed only once
+                // onboarding is done and the user is signed in,
+                // so a cold-start / logged-out invite is never
+                // lost or stacked over the tour.
+                val partyManager = remember { Injekt.get<PartyManager>() }
+                val verseAuthManager = remember { Injekt.get<VerseAuthManager>() }
+                val pendingPartyCode by partyManager.pendingJoinCode.collectAsState()
+                val pendingPartyLobby by partyManager.pendingLobbyOpen.collectAsState()
+                LaunchedEffect(pendingPartyLobby, firstRunDone) {
+                    if (pendingPartyLobby && firstRunDone &&
+                        partyManager.consumePendingLobbyOpen()
+                    ) {
+                        navigator.push(PartyScreen())
+                    }
+                }
+                val verseAuthState by verseAuthManager.state.collectAsState()
+                LaunchedEffect(pendingPartyCode, firstRunDone, verseAuthState) {
+                    if (pendingPartyCode != null && firstRunDone &&
+                        verseAuthState is VerseAuthState.SignedIn
+                    ) {
+                        val code = partyManager.consumePendingJoinCode()
+                        if (code != null) {
+                            navigator.push(PartyScreen(code))
+                        }
+                    }
+                }
+                // Terminal party notices toast once here, covering
+                // lobby/detail/More. Lifecycle-gated so reader/
+                // player (their own collectors) never double-toast
+                // while MainActivity is stopped behind them.
+                val partyLifecycleOwner = LocalLifecycleOwner.current
+                LaunchedEffect(partyLifecycleOwner) {
+                    partyLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                        partyManager.notices.collect { event ->
+                            when (event.notice) {
+                                PartyNotice.KICKED ->
+                                    context.toast(MR.strings.verse_party_notice_kicked)
+
+                                PartyNotice.ENDED ->
+                                    context.toast(MR.strings.verse_party_notice_ended)
+
+                                PartyNotice.EXPIRED ->
+                                    context.toast(MR.strings.verse_party_notice_expired)
+
+                                PartyNotice.HOST_LEFT -> context.toast(
+                                    MR.strings.verse_party_notice_host_left,
+                                )
+
+                                PartyNotice.ADULT_BLOCKED -> context.toast(
+                                    MR.strings.verse_party_adult_blocked,
+                                )
+
+                                else -> Unit
+                            }
+                        }
+                    }
+                }
 
                 // Mutual exclusion for the update prompts: a downloaded
                 // update's Install dialog supersedes the soft browser
@@ -1155,6 +1227,27 @@ class MainActivity : BaseActivity() {
                 return true
             }
 
+            // Party invite link: persist the code; composition
+            // consumes it after onboarding + sign-in (cold start
+            // and logged-out invites included). Reader/player
+            // lobby entry opens the lobby directly. Extras
+            // consumed so recreate never reopens.
+            val partyCode = intent.getStringExtra(EXTRA_PARTY_CODE)
+            val partyOpen = intent.getBooleanExtra(EXTRA_PARTY_OPEN, false)
+            if (partyCode != null || partyOpen) {
+                intent.removeExtra(EXTRA_PARTY_CODE)
+                intent.removeExtra(EXTRA_PARTY_OPEN)
+                if (partyCode != null) {
+                    Injekt.get<PartyManager>().setPendingJoinCode(partyCode)
+                } else if (navigator.items.isNotEmpty()) {
+                    navigator.push(PartyScreen())
+                } else {
+                    Injekt.get<PartyManager>().setPendingLobbyOpen()
+                }
+                ready = true
+                return true
+            }
+
             // Release-calendar "Mute this work" action: apply the
             // mute, cancel that work's reminder notification, and
             // re-plan reminders without it. The same intent also
@@ -1376,6 +1469,8 @@ class MainActivity : BaseActivity() {
         const val INTENT_SEARCH_QUERY = "query"
         const val INTENT_SEARCH_FILTER = "filter"
         const val INTENT_SEARCH_TYPE = "type"
+        const val EXTRA_PARTY_CODE = "verse_party_code"
+        const val EXTRA_PARTY_OPEN = "verse_party_open"
 
         const val SAVED_STATE_ANIME_KEY = "saved_state_anime_key"
         const val SAVED_STATE_EPISODE_KEY = "saved_state_episode_key"

@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.ImageSearch
 import androidx.compose.material.icons.filled.ImportExport
@@ -103,6 +104,8 @@ import tachiyomi.i18n.verse_onboard_import_title
 import tachiyomi.i18n.verse_onboard_next
 import tachiyomi.i18n.verse_onboard_notifications
 import tachiyomi.i18n.verse_onboard_notifications_on
+import tachiyomi.i18n.verse_onboard_party_body
+import tachiyomi.i18n.verse_onboard_party_title
 import tachiyomi.i18n.verse_onboard_progress
 import tachiyomi.i18n.verse_onboard_recap_body
 import tachiyomi.i18n.verse_onboard_recap_title
@@ -227,7 +230,7 @@ object VerseOnboardingLogic {
 
     /** Bump when a major feature release deserves a What's New sheet. */
     const val CURRENT_VERSION = 2
-    const val FULL_PAGE_COUNT = 11
+    const val FULL_PAGE_COUNT = 12
     const val WHATS_NEW_PAGE_COUNT = 4
 
     enum class Gate { NONE, FULL_TOUR, WHATS_NEW }
@@ -278,9 +281,6 @@ private data class OnboardPage(
     val bodyRes: StringResource,
 )
 
-// NOTE: the party page returns with batch 4; its strings stay in
-// the locale files unused until then, so no page here may promise
-// read/watch parties yet.
 private val fullPages = listOf(
     OnboardPage(
         Icons.AutoMirrored.Filled.MenuBook,
@@ -331,6 +331,11 @@ private val fullPages = listOf(
         Icons.Filled.Insights,
         MR.strings.verse_onboard_stats_title,
         MR.strings.verse_onboard_stats_body,
+    ),
+    OnboardPage(
+        Icons.Filled.Groups,
+        MR.strings.verse_onboard_party_title,
+        MR.strings.verse_onboard_party_body,
     ),
     OnboardPage(
         Icons.Filled.CheckCircle,

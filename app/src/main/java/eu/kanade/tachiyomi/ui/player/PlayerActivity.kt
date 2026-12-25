@@ -47,6 +47,8 @@ import android.view.WindowManager
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -79,6 +81,9 @@ import eu.kanade.tachiyomi.databinding.PlayerLayoutBinding
 import eu.kanade.tachiyomi.network.HeaderSanitizer
 import eu.kanade.tachiyomi.network.NetworkPreferences
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
+import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.party.PartyManager
+import eu.kanade.tachiyomi.ui.party.PartyPlayerOverlay
 import eu.kanade.tachiyomi.ui.player.controls.PlayerControls
 import eu.kanade.tachiyomi.ui.player.controls.components.sheets.HosterState
 import eu.kanade.tachiyomi.ui.player.settings.AdvancedPlayerPreferences
@@ -139,6 +144,7 @@ import kotlin.time.Duration.Companion.seconds
 class PlayerActivity : BaseActivity(), PlayerHost {
     private val viewModel by viewModels<PlayerViewModel>(factoryProducer = { PlayerViewModelProviderFactory() })
     private val binding by lazy { PlayerLayoutBinding.inflate(layoutInflater) }
+    private val partyManager: PartyManager by lazy { Injekt.get() }
     private val playerObserver by lazy { PlayerObserver(this) }
     val player by lazy { binding.player }
     val windowInsetsController by lazy { WindowCompat.getInsetsController(window, window.decorView) }
@@ -409,27 +415,53 @@ class PlayerActivity : BaseActivity(), PlayerHost {
 
         binding.controls.setContent {
             TachiyomiTheme {
-                PlayerControls(
-                    viewModel = viewModel,
-                    onBackPress = {
-                        if (isPipSupportedAndEnabled && player.paused == false && playerPreferences.pipOnExit().get()) {
-                            enterPictureInPictureMode(createPipParams())
-                        } else {
-                            finish()
-                        }
-                    },
-                    modifier = Modifier.onGloballyPositioned {
-                        pipRect = run {
-                            val boundsInWindow = it.boundsInWindow()
-                            Rect(
-                                boundsInWindow.left.toInt(),
-                                boundsInWindow.top.toInt(),
-                                boundsInWindow.right.toInt(),
-                                boundsInWindow.bottom.toInt(),
+                Box(Modifier.fillMaxSize()) {
+                    PlayerControls(
+                        viewModel = viewModel,
+                        onBackPress = {
+                            if (isPipSupportedAndEnabled && player.paused == false &&
+                                playerPreferences.pipOnExit().get()
+                            ) {
+                                enterPictureInPictureMode(createPipParams())
+                            } else {
+                                finish()
+                            }
+                        },
+                        modifier = Modifier.onGloballyPositioned {
+                            pipRect = run {
+                                val boundsInWindow = it.boundsInWindow()
+                                Rect(
+                                    boundsInWindow.left.toInt(),
+                                    boundsInWindow.top.toInt(),
+                                    boundsInWindow.right.toInt(),
+                                    boundsInWindow.bottom.toInt(),
+                                )
+                            }
+                        },
+                    )
+                    PartyPlayerOverlay(
+                        manager = partyManager,
+                        viewModel = viewModel,
+                        onOpenLobby = { createContext ->
+                            partyManager.pendingCreateContext = createContext
+                            startActivity(
+                                Intent(this@PlayerActivity, MainActivity::class.java).apply {
+                                    putExtra(MainActivity.EXTRA_PARTY_OPEN, true)
+                                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                },
                             )
-                        }
-                    },
-                )
+                        },
+                        onSearchTitle = { title ->
+                            startActivity(
+                                Intent(this@PlayerActivity, MainActivity::class.java).apply {
+                                    action = MainActivity.INTENT_SEARCH
+                                    putExtra(MainActivity.INTENT_SEARCH_QUERY, title)
+                                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                },
+                            )
+                        },
+                    )
+                }
             }
         }
 

@@ -26,6 +26,7 @@ import eu.kanade.presentation.util.Screen
 import eu.kanade.presentation.util.Tab
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.firstrun.replayVerseTour
+import eu.kanade.tachiyomi.ui.party.PartyScreen
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
 import mihon.domain.extension.manga.model.MangaContentTier
 import tachiyomi.core.common.i18n.stringResource
@@ -124,6 +125,7 @@ private fun SettingsHubContent(showBackButton: Boolean) {
         onClickReplayTour = {
             Injekt.get<BasePreferences>().replayVerseTour()
         },
+        onClickParty = { navigator.push(PartyScreen()) },
         onClickAbout = { navigator.push(AboutScreen) },
         onClickAdvanced = { navigator.push(AdvancedSettingsScreen()) },
         showBackButton = showBackButton,
