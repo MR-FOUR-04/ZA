@@ -953,7 +953,7 @@ class ReaderActivity : BaseActivity() {
                     RecapSheet(
                         input = recapInputFromReader(
                             manga = manga,
-                            currentChapter = state.currentChapter?.chapter,
+                            currentChapterNumber = state.currentChapter?.chapter?.chapter_number?.toDouble(),
                         ),
                         onDismissRequest = { showRecapSheet = false },
                     )

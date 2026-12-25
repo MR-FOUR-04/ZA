@@ -153,7 +153,7 @@ fun recapInputFromDetail(
  */
 fun recapInputFromReader(
     manga: Manga,
-    currentChapter: Chapter?,
+    currentChapterNumber: Double?,
     sourceIsNsfw: Boolean = false,
 ): RecapWorkInput =
     RecapWorkInput(
@@ -169,7 +169,7 @@ fun recapInputFromReader(
         readerEntry = true,
         // Raw number, -1 included: filtering it to null here is what
         // used to fall through to furthest-progress boundary.
-        currentChapterNumber = currentChapter?.chapterNumber,
+        currentChapterNumber = currentChapterNumber,
         sourceIsNsfw = sourceIsNsfw,
     )
 

@@ -570,7 +570,7 @@ fun SharePanelSheet(
                 )
             } else if (cropMode == PanelCropMode.DRAG && pageBitmap != null) {
                 DragCropPreview(
-                    bitmap = pageBitmap,
+                    bitmap = pageBitmap!!,
                     rect = dragRect,
                     onRectChange = { dragRect = it },
                 )
