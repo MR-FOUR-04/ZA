@@ -231,6 +231,11 @@
                 android:resource="@xml/s_pen_actions" />
         </activity>
         <activity
+            android:name=".ui.reader.translate.TranslatedOfflineReaderActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|uiMode|fontScale|locale|density|layoutDirection"
+            android:exported="false"
+            android:theme="@style/Theme.Tachiyomi" />
+        <activity
             android:name=".ui.player.PlayerActivity"
             android:autoRemoveFromRecents="true"
             android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|uiMode|fontScale|locale|density|layoutDirection"
@@ -311,6 +316,10 @@
              background limits cannot silently abort it. -->
         <service
             android:name="eu.kanade.presentation.more.settings.screen.browse.DownloadAllService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
+            android:name=".ui.reader.translate.TranslateQueueService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
         <service

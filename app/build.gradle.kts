@@ -247,6 +247,12 @@ dependencies {
     implementation(libs.credentials.core)
     implementation(libs.credentials.play.services)
     implementation(libs.googleid)
+    // On-device OCR for chapter translation (bundled models, offline)
+    implementation(libs.mlkit.text.latin)
+    implementation(libs.mlkit.text.korean)
+    implementation(libs.mlkit.text.japanese)
+    implementation(libs.mlkit.text.chinese)
+    implementation(libs.mlkit.text.devanagari)
 
     // Job scheduling
     implementation(androidx.workmanager)
