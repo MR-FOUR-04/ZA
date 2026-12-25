@@ -12,6 +12,7 @@ import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
+import java.util.Base64
 
 plugins {
     id("mihon.android.application")
@@ -370,7 +371,7 @@ abstract class GenerateLauncherIconTask : DefaultTask() {
     @TaskAction
     fun generate() {
         val encoded = encodedFile.get().asFile.readText().filterNot { it.isWhitespace() }
-        val bytes = java.util.Base64.getDecoder().decode(encoded)
+        val bytes = Base64.getDecoder().decode(encoded)
         outputDir.file("drawable-nodpi/ic_verse_launcher_foreground.png").get().asFile.apply {
             parentFile.mkdirs()
             writeBytes(bytes)
