@@ -1525,4 +1525,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">نکته: برای نتایج غنی‌تر و داده‌های بهتر، همه منابع به زبان خودتان را نصب کنید.</string>
     <string name="verse_home_for_you">برای شما</string>
+    <string name="verse_playback_failed">این قسمت از %1$s پخش نشد. سرور یا منبع دیگری را امتحان کنید.</string>
 </resources>

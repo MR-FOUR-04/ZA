@@ -1542,4 +1542,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">सुझाव: बेहतर परिणामों और बेहतर डेटा के लिए अपनी भाषा के सभी स्रोत इंस्टॉल करें।</string>
     <string name="verse_home_for_you">आपके लिए</string>
+    <string name="verse_playback_failed">%1$s से यह एपिसोड नहीं चल सका। कोई दूसरा सर्वर या स्रोत आज़माएँ।</string>
 </resources>

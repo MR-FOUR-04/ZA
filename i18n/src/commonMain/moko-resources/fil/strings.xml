@@ -1706,4 +1706,5 @@
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Tip: i-install ang lahat ng source sa iyong wika para sa mas mayamang resulta at mas mahusay na data.</string>
     <string name="verse_home_for_you">Para sa iyo</string>
+    <string name="verse_playback_failed">Hindi ma-play ang episode na ito mula sa %1$s. Subukan ang ibang server o source.</string>
 </resources>
