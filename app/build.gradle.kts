@@ -343,6 +343,38 @@ androidComponents {
             outputDir.set(layout.buildDirectory.dir("generated/shortcuts/${variant.name}/res"))
         }
         variant.sources.res?.addGeneratedSourceDirectory(generateShortcuts) { it.outputDir }
+
+        val generateLauncherIcon = tasks.register<GenerateLauncherIconTask>(
+            "generate${variant.name.replaceFirstChar { it.uppercase() }}LauncherIcon",
+        ) {
+            encodedFile.set(
+                layout.projectDirectory.file("icon/ic_verse_launcher_foreground.png.b64"),
+            )
+            outputDir.set(layout.buildDirectory.dir("generated/launcherIcon/${variant.name}/res"))
+        }
+        variant.sources.res?.addGeneratedSourceDirectory(generateLauncherIcon) { it.outputDir }
+    }
+}
+
+// The golden winged-V launcher artwork (owner-chosen design 3, 2026-12-25)
+// is stored base64-encoded because the push channel used for this repo
+// rejects binary files; decode it into a generated drawable at build time.
+abstract class GenerateLauncherIconTask : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val encodedFile: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val encoded = encodedFile.get().asFile.readText().filterNot { it.isWhitespace() }
+        val bytes = java.util.Base64.getDecoder().decode(encoded)
+        outputDir.file("drawable-nodpi/ic_verse_launcher_foreground.png").get().asFile.apply {
+            parentFile.mkdirs()
+            writeBytes(bytes)
+        }
     }
 }
 
