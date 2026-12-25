@@ -1712,4 +1712,14 @@
     <string name="verse_sources_language_tip">Совет: установите все источники на вашем языке для более полных результатов и лучших данных.</string>
     <string name="verse_home_for_you">Для вас</string>
     <string name="verse_playback_failed">Не удалось воспроизвести эту серию из %1$s. Попробуйте другой сервер или источник.</string>
+    <string name="verse_translate_action">Перевести</string>
+    <string name="verse_translate_title">Перевести главу</string>
+    <string name="verse_translate_translating">Перевод…</string>
+    <string name="verse_translate_enabled">Перевод включён</string>
+    <string name="verse_translate_disabled">Перевод выключен</string>
+    <string name="verse_translate_sign_in">Войдите, чтобы переводить главы</string>
+    <string name="verse_translate_daily_limit">Достигнут дневной лимит перевода. Сброс в %1$s.</string>
+    <string name="verse_translate_unavailable">Перевод сейчас недоступен. Попробуйте позже.</string>
+    <string name="verse_translate_style_formal">Формальный арабский</string>
+    <string name="verse_translate_style_dialect">Диалект (дарижа)</string>
 </resources>

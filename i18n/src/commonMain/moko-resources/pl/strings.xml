@@ -1699,4 +1699,14 @@
     <string name="verse_sources_language_tip">Wskazówka: zainstaluj wszystkie źródła w swoim języku, aby uzyskać bogatsze wyniki i lepsze dane.</string>
     <string name="verse_home_for_you">Dla Ciebie</string>
     <string name="verse_playback_failed">Nie udało się odtworzyć tego odcinka z %1$s. Spróbuj innego serwera lub źródła.</string>
+    <string name="verse_translate_action">Tłumacz</string>
+    <string name="verse_translate_title">Tłumacz rozdział</string>
+    <string name="verse_translate_translating">Tłumaczenie…</string>
+    <string name="verse_translate_enabled">Tłumaczenie włączone</string>
+    <string name="verse_translate_disabled">Tłumaczenie wyłączone</string>
+    <string name="verse_translate_sign_in">Zaloguj się, aby tłumaczyć rozdziały</string>
+    <string name="verse_translate_daily_limit">Osiągnięto dzienny limit tłumaczeń. Reset o %1$s.</string>
+    <string name="verse_translate_unavailable">Tłumaczenie jest teraz niedostępne. Spróbuj później.</string>
+    <string name="verse_translate_style_formal">Formalny arabski</string>
+    <string name="verse_translate_style_dialect">Dialekt (darija)</string>
 </resources>

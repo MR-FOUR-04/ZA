@@ -1674,4 +1674,14 @@
     <string name="verse_sources_language_tip">Tip: installeer alle bronnen in je taal voor rijkere resultaten en betere gegevens.</string>
     <string name="verse_home_for_you">Voor jou</string>
     <string name="verse_playback_failed">Kon deze aflevering niet afspelen vanaf %1$s. Probeer een andere server of bron.</string>
+    <string name="verse_translate_action">Vertalen</string>
+    <string name="verse_translate_title">Hoofdstuk vertalen</string>
+    <string name="verse_translate_translating">Vertalen…</string>
+    <string name="verse_translate_enabled">Vertaling aan</string>
+    <string name="verse_translate_disabled">Vertaling uit</string>
+    <string name="verse_translate_sign_in">Log in om hoofdstukken te vertalen</string>
+    <string name="verse_translate_daily_limit">Dagelijkse vertaallimiet bereikt. Reset om %1$s.</string>
+    <string name="verse_translate_unavailable">Vertaling is nu niet beschikbaar. Probeer het later opnieuw.</string>
+    <string name="verse_translate_style_formal">Formeel Arabisch</string>
+    <string name="verse_translate_style_dialect">Dialect (Darija)</string>
 </resources>
