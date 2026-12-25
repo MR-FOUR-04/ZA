@@ -37,6 +37,7 @@ import eu.kanade.tachiyomi.data.backend.VerseAuthManager
 import eu.kanade.tachiyomi.data.backend.VerseAuthState
 import eu.kanade.tachiyomi.data.backend.VerseSyncManager
 import eu.kanade.tachiyomi.data.backup.restore.PendingRestoreResumer
+import eu.kanade.tachiyomi.data.calendar.ReleaseReminderWorker
 import eu.kanade.tachiyomi.data.coil.AnimeCoverKeyer
 import eu.kanade.tachiyomi.data.coil.AnimeImageFetcher
 import eu.kanade.tachiyomi.data.coil.AnimeKeyer
@@ -46,12 +47,14 @@ import eu.kanade.tachiyomi.data.coil.MangaCoverKeyer
 import eu.kanade.tachiyomi.data.coil.MangaKeyer
 import eu.kanade.tachiyomi.data.coil.TachiyomiImageDecoder
 import eu.kanade.tachiyomi.data.notification.Notifications
+import eu.kanade.tachiyomi.data.notification.weekly.WeeklyReportScheduler
 import eu.kanade.tachiyomi.di.AppModule
 import eu.kanade.tachiyomi.di.PreferenceModule
 import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.network.NetworkPreferences
 import eu.kanade.tachiyomi.security.AppSignatureGuard
 import eu.kanade.tachiyomi.ui.base.delegate.SecureActivityDelegate
+import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceQueueManager
 import eu.kanade.tachiyomi.ui.reader.panel.PanelCommentsController
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateQueueManager
 import eu.kanade.tachiyomi.util.system.GLUtil
@@ -129,10 +132,13 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
             return
         }
 
-        // Instantiate the translation queue at app start so persisted
-        // jobs recover/resume without waiting for a detail screen.
+        // Instantiate the translation and enhance queues at app start
+        // so persisted jobs recover/resume without waiting for a
+        // detail screen. Separate runCatching blocks: one queue
+        // failing to start must not block the other.
         ProcessLifecycleOwner.get().lifecycleScope.launchIO {
             runCatching { Injekt.get<TranslateQueueManager>() }
+            runCatching { Injekt.get<EnhanceQueueManager>().resumeIfNeeded() }
         }
 
         // Panel comments cache/drafts/blocks are per account:
@@ -154,6 +160,12 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         }
 
         setupNotificationChannels()
+
+        // Release-calendar reminders and the weekly stats report:
+        // both idempotent (unique work), safe on every app start.
+        // Guarded so a scheduling failure can never block startup.
+        runCatching { ReleaseReminderWorker.setup(applicationContext) }
+        runCatching { WeeklyReportScheduler.schedule(applicationContext) }
 
         // Warm the signing-certificate self-check off the main thread,
         // so the tamper warning and the update gates read a ready

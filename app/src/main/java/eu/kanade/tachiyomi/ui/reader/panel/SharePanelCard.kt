@@ -72,6 +72,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_copy_to_clipboard
 import tachiyomi.i18n.action_save
 import tachiyomi.i18n.action_share
+import tachiyomi.i18n.verse_enhance_ai_colored_tag
 import tachiyomi.i18n.verse_panel_caption
 import tachiyomi.i18n.verse_panel_chapter_page
 import tachiyomi.i18n.verse_panel_copied
@@ -119,6 +120,19 @@ class PanelShareRequest(
     val translatedBytes: ByteArray?,
     val viewportBitmap: Bitmap?,
     val bubbles: List<VerseTranslateBubble>,
+
+    /** Page was AI-colorized by Enhance; card + caption carry the tag. */
+    val aiColored: Boolean = false,
+
+    /**
+     * The [viewportBitmap] capture itself shows the AI-colorized
+     * page. Defaults false: a capture can predate the enhanced
+     * paint (original shows first) or Enhance can fail on screen
+     * while share preparation succeeds, so [aiColored] alone never
+     * proves the viewport is colorized. Only set when the caller
+     * can prove the captured pixels are the colorized rendering.
+     */
+    val viewportAiColored: Boolean = false,
 ) {
     val chapterLabel: String
         get() = if (chapterNumber >= 0) {
@@ -142,6 +156,9 @@ data class PanelCardOptions(
     val style: PanelCardStyle = PanelCardStyle.DARK,
     val title: String = "",
     val chapterPageText: String = "",
+
+    /** Localized AI-colored tag drawn in the footer; empty = none. */
+    val aiColoredTag: String = "",
 )
 
 /**
@@ -286,6 +303,20 @@ object PanelCardRenderer {
                 textSize = 36f
             }
             canvas.drawText(options.chapterPageText, 176f, textY, subPaint)
+        }
+
+        if (options.aiColoredTag.isNotBlank()) {
+            val tagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = subColor
+                textSize = 26f
+                typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            }
+            canvas.drawText(
+                ellipsize(options.aiColoredTag, tagPaint, CARD_WIDTH - 340f),
+                176f,
+                top + FOOTER_HEIGHT - 14f,
+                tagPaint,
+            )
         }
 
         val brandPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -444,6 +475,16 @@ fun SharePanelSheet(
     var style by remember { mutableStateOf(PanelCardStyle.DARK) }
     var busy by remember { mutableStateOf(false) }
 
+    val activeBitmap: Bitmap? = when (cropMode) {
+        PanelCropMode.VIEWPORT -> request.viewportBitmap ?: pageBitmap
+        else -> pageBitmap
+    }
+    val activeCrop: PanelCropRect = when (cropMode) {
+        PanelCropMode.WHOLE, PanelCropMode.VIEWPORT -> PanelCropRect.WHOLE_PAGE
+        PanelCropMode.DRAG -> dragRect
+        PanelCropMode.SMART -> smartCrop ?: PanelCropRect.WHOLE_PAGE
+    }
+
     val chapterPageText = stringResource(
         MR.strings.verse_panel_chapter_page,
         request.chapterLabel.ifBlank { "?" },
@@ -458,11 +499,36 @@ fun SharePanelSheet(
     )
     // Title toggle off or spoiler blur: the caption must not name
     // the work — and neither may the link (slug + ?t= carry it).
-    val caption = if (showTitle && !spoilerBlur) {
+    // Tag only what is actually shared: page modes share the
+    // (possibly colorized) page bitmap, but a viewport capture is
+    // tagged only when the capture itself is proven colorized.
+    // Viewport mode falling back to the page bitmap keeps the
+    // page tag, since that is the bitmap being shared.
+    val sharingViewport = request.viewportBitmap != null &&
+        activeBitmap === request.viewportBitmap
+    val sharedAiColored = if (sharingViewport) {
+        request.viewportAiColored
+    } else {
+        request.aiColored
+    }
+    val aiColoredTag = if (sharedAiColored) {
+        stringResource(MR.strings.verse_enhance_ai_colored_tag)
+    } else {
+        ""
+    }
+    // The AI-colored tag is generic (names no work), so it stays on
+    // the caption even under spoiler blur / hidden title.
+    val baseCaption = if (showTitle && !spoilerBlur) {
         fullCaption
     } else {
         "Verse · asgardverse.com"
     }
+    val caption = if (aiColoredTag.isNotBlank()) {
+        baseCaption + "\n" + aiColoredTag
+    } else {
+        baseCaption
+    }
+
     val imageUnavailable = stringResource(MR.strings.verse_panel_image_unavailable)
     val shareFailed = stringResource(MR.strings.verse_panel_share_failed)
     val savedText = stringResource(MR.strings.verse_panel_saved)
@@ -470,15 +536,6 @@ fun SharePanelSheet(
     val viewportUnavailableText = stringResource(MR.strings.verse_panel_viewport_unavailable)
     val smartUnavailableText = stringResource(MR.strings.verse_panel_smart_unavailable)
 
-    val activeBitmap: Bitmap? = when (cropMode) {
-        PanelCropMode.VIEWPORT -> request.viewportBitmap ?: pageBitmap
-        else -> pageBitmap
-    }
-    val activeCrop: PanelCropRect = when (cropMode) {
-        PanelCropMode.WHOLE, PanelCropMode.VIEWPORT -> PanelCropRect.WHOLE_PAGE
-        PanelCropMode.DRAG -> dragRect
-        PanelCropMode.SMART -> smartCrop ?: PanelCropRect.WHOLE_PAGE
-    }
     val options = PanelCardOptions(
         crop = activeCrop,
         showTitle = showTitle,
@@ -487,6 +544,7 @@ fun SharePanelSheet(
         style = style,
         title = request.title,
         chapterPageText = chapterPageText,
+        aiColoredTag = aiColoredTag,
     )
 
     val preview by produceState<Bitmap?>(null, activeBitmap, options) {

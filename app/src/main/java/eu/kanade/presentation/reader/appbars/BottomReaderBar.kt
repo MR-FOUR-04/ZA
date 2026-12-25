@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Badge
@@ -34,6 +35,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_settings
 import tachiyomi.i18n.pref_crop_borders
 import tachiyomi.i18n.rotation_type
+import tachiyomi.i18n.verse_enhance_action
 import tachiyomi.i18n.verse_panel_comments
 import tachiyomi.i18n.verse_translate_action
 import tachiyomi.i18n.viewer
@@ -55,6 +57,9 @@ fun BottomReaderBar(
     onClickSettings: () -> Unit,
     commentsCount: Int? = null,
     onClickComments: () -> Unit = {},
+    enhanceEnabled: Boolean = false,
+    onClickEnhance: () -> Unit = {},
+    onLongClickEnhance: () -> Unit = {},
 ) {
     Row(
         modifier = Modifier
@@ -110,6 +115,39 @@ fun BottomReaderBar(
                 text = stringResource(MR.strings.verse_translate_action),
                 fontSize = 10.sp,
                 color = if (translateEnabled) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+        }
+
+        // Tap opens the Enhance sheet (enhance / colorize / upscale);
+        // long-press quick-toggles the last used mode.
+        Column(
+            modifier = Modifier
+                .combinedClickable(
+                    role = Role.Button,
+                    onClick = onClickEnhance,
+                    onLongClick = onLongClickEnhance,
+                )
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Palette,
+                contentDescription = stringResource(MR.strings.verse_enhance_action),
+                tint = if (enhanceEnabled) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                modifier = Modifier.size(24.dp),
+            )
+            Text(
+                text = stringResource(MR.strings.verse_enhance_action),
+                fontSize = 10.sp,
+                color = if (enhanceEnabled) {
                     MaterialTheme.colorScheme.primary
                 } else {
                     MaterialTheme.colorScheme.onSurfaceVariant

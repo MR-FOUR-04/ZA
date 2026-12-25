@@ -27,6 +27,7 @@ import eu.kanade.tachiyomi.data.backup.models.BackupManga
 import eu.kanade.tachiyomi.data.backup.models.BackupPreference
 import eu.kanade.tachiyomi.data.backup.models.BackupSource
 import eu.kanade.tachiyomi.data.backup.models.BackupSourcePreferences
+import eu.kanade.tachiyomi.data.stats.ActivityRepository
 import kotlinx.serialization.protobuf.ProtoBuf
 import logcat.LogPriority
 import okio.buffer
@@ -129,6 +130,15 @@ class BackupCreator(
                 backupExtensions = backupExtensions(options),
                 backupAnimeExtensionStores = backupAnimeExtensionStores(options),
                 backupCustomButton = backupCustomButtons(options),
+                // No dedicated stats backup flag exists; stats are
+                // history, so they ride the history option.
+                backupVerseStats = if (options.history) {
+                    runCatching {
+                        ActivityRepository().exportBackupJson()
+                    }.getOrDefault("")
+                } else {
+                    ""
+                },
             )
 
             // Nothing selected / nothing to back up: fail
@@ -144,7 +154,8 @@ class BackupCreator(
                 backup.backupExtensions.isNotEmpty() ||
                 backup.backupCustomButton.isNotEmpty() ||
                 backup.backupMangaExtensionStores.isNotEmpty() ||
-                backup.backupAnimeExtensionStores.isNotEmpty()
+                backup.backupAnimeExtensionStores.isNotEmpty() ||
+                backup.backupVerseStats.isNotEmpty()
             if (!hasContent) {
                 throw IllegalStateException(context.stringResource(MR.strings.empty_backup_error))
             }
@@ -198,6 +209,10 @@ class BackupCreator(
                     backup.backupCustomButton.forEach { writeChunk(Backup(backupCustomButton = listOf(it))) }
                     backup.backupMangaExtensionStores.forEach {
                         writeChunk(Backup(backupMangaExtensionStores = listOf(it)))
+                    }
+                    // Singular field: write once, like isLegacy.
+                    if (backup.backupVerseStats.isNotEmpty()) {
+                        writeChunk(Backup(backupVerseStats = backup.backupVerseStats))
                     }
                 }
             if (writtenBytes == 0L) {

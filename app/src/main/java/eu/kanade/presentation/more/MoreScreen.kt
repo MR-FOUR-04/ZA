@@ -50,6 +50,7 @@ import tachiyomi.i18n.pref_category_about
 import tachiyomi.i18n.pref_category_downloads
 import tachiyomi.i18n.pref_category_theme
 import tachiyomi.i18n.pref_manga_content_tier
+import tachiyomi.i18n.verse_onboard_replay
 import tachiyomi.i18n.verse_profile_advanced
 import tachiyomi.i18n.verse_profile_advanced_subtitle
 import tachiyomi.i18n.verse_profile_backup_storage
@@ -57,7 +58,6 @@ import tachiyomi.i18n.verse_profile_downloads_subtitle
 import tachiyomi.i18n.verse_profile_group_data
 import tachiyomi.i18n.verse_profile_group_help
 import tachiyomi.i18n.verse_profile_group_your_app
-import tachiyomi.i18n.verse_profile_replay_tour
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -166,7 +166,7 @@ fun MoreScreen(
                     SettingsGroupCard {
                         SettingsEntryRow(
                             icon = Icons.Outlined.PlayCircleOutline,
-                            label = stringResource(MR.strings.verse_profile_replay_tour),
+                            label = stringResource(MR.strings.verse_onboard_replay),
                             onClick = onClickReplayTour,
                         )
                         SettingsEntryRow(

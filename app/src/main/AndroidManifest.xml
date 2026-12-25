@@ -15,6 +15,7 @@
     <!-- For background jobs -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- For managing extensions -->
@@ -319,6 +320,16 @@
             android:name=".data.notification.NotificationReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".data.notification.weekly.WeeklyReportRescheduleReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+
         <!-- dataSync, not shortService: an install queue (or a
              Shizuku permission wait) legitimately runs past
              shortService's ~3-minute budget, and the system
@@ -344,6 +355,10 @@
             android:foregroundServiceType="dataSync" />
         <service
             android:name=".ui.reader.translate.TranslateQueueService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
+            android:name=".ui.reader.enhance.EnhanceQueueService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
         <service

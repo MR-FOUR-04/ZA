@@ -48,6 +48,17 @@ class BasePreferences(
     )
 
     /**
+     * Highest Verse onboarding version the user finished or skipped
+     * (see VerseOnboardingLogic.CURRENT_VERSION). 0 = never saw the
+     * pager tour; users who finished the old spotlight tour get the
+     * condensed What's New sheet once, then this is set.
+     */
+    fun onboardingVersion() = preferenceStore.getInt(
+        Preference.appStateKey("verse_onboarding_version"),
+        0,
+    )
+
+    /**
      * Dismissal of the "install all sources in your language" tip
      * banner at the top of the Sources room. Shown until closed.
      */

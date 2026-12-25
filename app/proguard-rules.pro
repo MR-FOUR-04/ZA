@@ -84,3 +84,8 @@
 
 # XmlUtil
 -keep public enum nl.adaptivity.xmlutil.EventType { *; }
+
+# ONNX Runtime (Verse colorize/upscale): the Java API is reached through JNI,
+# so keep its public/protected and native members unrenamed and unshrunk.
+-keep class ai.onnxruntime.** { public protected *; native <methods>; }
+-keepclassmembers class ai.onnxruntime.** { native <methods>; }

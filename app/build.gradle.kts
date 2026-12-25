@@ -253,6 +253,9 @@ dependencies {
     implementation(libs.mlkit.text.japanese)
     implementation(libs.mlkit.text.chinese)
     implementation(libs.mlkit.text.devanagari)
+    // On-device colorize/upscale inference (model pack downloaded separately;
+    // the arm64-only split above keeps other ABIs' native libs out of the APK)
+    implementation(libs.onnxruntime.android)
 
     // Job scheduling
     implementation(androidx.workmanager)

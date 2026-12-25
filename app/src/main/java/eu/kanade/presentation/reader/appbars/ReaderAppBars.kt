@@ -72,6 +72,9 @@ fun ReaderAppBars(
     onClickSettings: () -> Unit,
     commentsCount: Int? = null,
     onClickComments: () -> Unit = {},
+    enhanceEnabled: Boolean = false,
+    onClickEnhance: () -> Unit = {},
+    onLongClickEnhance: () -> Unit = {},
 ) {
     val isRtl = viewer is R2LPagerViewer
     val backgroundColor = MaterialTheme.colorScheme
@@ -186,6 +189,9 @@ fun ReaderAppBars(
                     onClickSettings = onClickSettings,
                     commentsCount = commentsCount,
                     onClickComments = onClickComments,
+                    enhanceEnabled = enhanceEnabled,
+                    onClickEnhance = onClickEnhance,
+                    onLongClickEnhance = onLongClickEnhance,
                 )
             }
         }

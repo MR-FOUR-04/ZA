@@ -1,9 +1,18 @@
 package eu.kanade.presentation.more.settings.screen.about
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
@@ -31,21 +40,57 @@ class OpenSourceLicensesScreen : Screen() {
             },
         ) { contentPadding ->
             val libraries by produceLibraries(R.raw.aboutlibraries)
-            LibrariesContainer(
-                libraries = libraries,
+            val context = LocalContext.current
+            // Model weights are downloaded, not bundled, so AboutLibraries
+            // cannot see them: surface the shipped notice asset here.
+            val enhanceNotice = remember {
+                runCatching {
+                    context.assets.open("licenses/verse-enhance-licenses.txt")
+                        .bufferedReader().use { it.readText() }
+                }.getOrDefault("")
+            }
+            Column(
                 modifier = Modifier
-                    .fillMaxSize(),
-                contentPadding = contentPadding,
-                onLibraryClick = {
-                    navigator.push(
-                        OpenSourceLibraryLicenseScreen(
-                            name = it.name,
-                            license = it.licenses.firstOrNull()?.htmlReadyLicenseContent.orEmpty(),
-                        ),
+                    .fillMaxSize()
+                    .padding(contentPadding),
+            ) {
+                if (enhanceNotice.isNotEmpty()) {
+                    ListItem(
+                        headlineContent = {
+                            Text("Verse Enhance — DDColor / Real-ESRGAN / ONNX Runtime")
+                        },
+                        supportingContent = {
+                            Text("Apache-2.0 / BSD-3-Clause / MIT")
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                navigator.push(
+                                    OpenSourceLibraryLicenseScreen(
+                                        name = "Verse Enhance",
+                                        license = "<pre>" + enhanceNotice + "</pre>",
+                                    ),
+                                )
+                            }
+                            .padding(horizontal = 8.dp),
                     )
-                    true
-                },
-            )
+                }
+                LibrariesContainer(
+                    libraries = libraries,
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    onLibraryClick = {
+                        navigator.push(
+                            OpenSourceLibraryLicenseScreen(
+                                name = it.name,
+                                license = it.licenses.firstOrNull()
+                                    ?.htmlReadyLicenseContent.orEmpty(),
+                            ),
+                        )
+                        true
+                    },
+                )
+            }
         }
     }
 }

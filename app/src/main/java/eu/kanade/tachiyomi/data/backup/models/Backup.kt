@@ -60,4 +60,7 @@ data class Backup(
     @ProtoNumber(505) var backupAnimeExtensionStores: List<BackupExtensionStore> = emptyList(),
     @ProtoNumber(506) var backupCustomButton: List<BackupCustomButtons> = emptyList(),
     @ProtoNumber(507) var backupMangaExtensionStores: List<BackupExtensionStore> = emptyList(),
+    // Verse stats export (opaque JSON: activity sessions + weekly reports).
+    // Optional: older backups decode with the empty default.
+    @ProtoNumber(508) var backupVerseStats: String = "",
 )
