@@ -48,6 +48,7 @@ import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.theme.components.VersePrimaryButton
 import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import eu.kanade.presentation.theme.verseGoldTextColor
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.WorkMatchCandidate
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_retry
@@ -121,8 +122,9 @@ fun WorkManualMatchPrompt(
  * Manual-match picker: AniList candidates for a title automatic
  * matching could not resolve. A candidate is only a suggestion —
  * identity begins at the user's tap, and nothing is stored before
- * it. Adult candidates follow the content tier exactly like every
- * other provider surface: hidden below ALL, fail closed. While a
+ * it. Only literally hentai candidates (explicit genre tag) hide
+ * below ALL; the broad provider adult flag, mature/ecchi works
+ * and unknown verdicts stay visible (owner policy). While a
  * confirm saves, the rows lock, the tapped row shows progress,
  * and the dialog itself cannot be dismissed — back, outside tap,
  * and the dismiss button all wait — so the match is never applied
@@ -153,7 +155,7 @@ fun ManualMatchDialog(
     maskQuery: Boolean = false,
 ) {
     val showAdult = rememberShowAdultContent()
-    val visibleCandidates = candidates?.filter { showAdult || !it.isAdult }
+    val visibleCandidates = candidates?.filter { showAdult || !AdultPolicy.hasExplicitTag(it.genres) }
     // AniList indexes romaji/English/native titles, so a source title
     // in another script (e.g. Arabic) often finds nothing as-is. The
     // field lets the user search the name they know instead.

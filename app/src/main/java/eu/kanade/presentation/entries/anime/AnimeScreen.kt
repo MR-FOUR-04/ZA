@@ -114,6 +114,8 @@ import eu.kanade.presentation.work.WorkRelatedSection
 import eu.kanade.presentation.work.WorkSectionHeader
 import eu.kanade.presentation.work.WorkStatsRow
 import eu.kanade.presentation.work.WorkSynopsis
+import eu.kanade.presentation.work.WorkTierHiddenPage
+import eu.kanade.presentation.work.rememberAnimeSourceIsNsfw
 import eu.kanade.presentation.work.rememberShowAdultContent
 import eu.kanade.presentation.work.workFormatLabel
 import eu.kanade.presentation.work.workHeroRating
@@ -127,13 +129,18 @@ import eu.kanade.tachiyomi.ui.browse.anime.extension.details.AnimeSourcePreferen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreenModel
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeSeasonItem
 import eu.kanade.tachiyomi.ui.entries.anime.EpisodeList
+import eu.kanade.tachiyomi.ui.party.PartyCreateContext
+import eu.kanade.tachiyomi.ui.party.PartyEntryCard
 import eu.kanade.tachiyomi.ui.recap.RecapEntryCard
 import kotlinx.coroutines.delay
+import tachiyomi.domain.backend.model.VerseWorkKey
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.domain.items.episode.service.missingEntriesCount
 import tachiyomi.domain.library.model.LibraryDisplayMode
 import tachiyomi.domain.library.service.LibraryPreferences
+import tachiyomi.domain.party.PartyLogic
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.domain.work.model.TitleNormalizer
 import tachiyomi.domain.work.model.WorkType
@@ -258,6 +265,31 @@ fun AnimeScreen(
         { showDownloadSheet = true }
     } else {
         null
+    }
+
+    // Owner policy page gate: below ALL only an explicit
+    // hentai/pornographic verdict masks this page (neutral title,
+    // no cover, watching blocked — the chapter/episode list and
+    // primary action never compose). The verdict is an explicit
+    // entry genre tag, confidence-3 provider metadata proving
+    // explicit, or AdultPolicy's NSFW-source combination.
+    // Unknown, mature, ecchi, violent, 18+-rated, adult-tagged
+    // and NSFW-source-alone entries stay fully visible and
+    // readable/watchable; metadata landing later can still mask
+    // an entry whose own genres carried no explicit tag.
+    val showAdult = rememberShowAdultContent()
+    val sourceIsNsfw = rememberAnimeSourceIsNsfw(state.source.id)
+    val explicitHidden = !showAdult &&
+        AdultPolicy.isExplicitHentai(
+            entryGenres = state.anime.genre,
+            metadataGenres = state.metadata?.genres,
+            metadataIsAdult = state.metadata?.isAdult ?: false,
+            metadataConfidence = state.metadata?.matchConfidence ?: 0,
+            sourceIsNsfw = sourceIsNsfw,
+        )
+    if (explicitHidden) {
+        WorkTierHiddenPage(navigateUp = navigateUp)
+        return
     }
 
     if (!isTabletUi) {
@@ -403,21 +435,29 @@ private fun AnimeWorkHeader(
     // The opened work's own fields are primary. Metadata fills only
     // what the source left empty, so a guarded (confidence 2) match
     // can never replace this work's synopsis, genres, banner, or
-    // status with a neighboring work's. Provider fill for an adult
-    // work follows the live content tier like the banner below:
-    // below ALL the provider synopsis, genres, and status
-    // disappear, while the source's own fields — the user's shelf
-    // — always stay. Hero counts are totals; the list header shows
+    // status with a neighboring work's. Provider fill follows the
+    // owner policy like the banner below: below ALL only an
+    // explicit hentai/pornographic verdict hides the provider
+    // synopsis, genres, and status; a mature/18+/unknown work
+    // keeps them. Hero counts are totals; the list header shows
     // filtered counts separately.
     val showAdult = rememberShowAdultContent()
-    // Fill keys its tier gate on this metadata's own adult flag. At
-    // confidence 2 that flag is a guarded neighbor's — the only
-    // adult signal available for fill — so it can over-hide fill
-    // for a non-adult work, never surface an adult work's own
-    // provider data (none was proven). Accepted residual:
-    // preferring a confidence-3 flag is impossible here, since
-    // confidence 2 is exactly when no exact metadata exists.
-    val providerMetadata = metadata?.takeIf { !it.isAdult || showAdult }
+    val sourceIsNsfw = rememberAnimeSourceIsNsfw(state.source.id)
+    // Fill keys its gate on AdultPolicy: an explicit entry tag,
+    // confidence-3 metadata proving explicit, or the NSFW-source
+    // combination. A guarded (confidence 2) neighbor's adult flag
+    // or genres never hide fill, and a provider 18+ flag alone is
+    // mature, not hentai, so it never hides fill either.
+    val providerMetadata = metadata?.takeIf {
+        showAdult ||
+            !AdultPolicy.isExplicitHentai(
+                entryGenres = anime.genre,
+                metadataGenres = it.genres,
+                metadataIsAdult = it.isAdult,
+                metadataConfidence = it.matchConfidence,
+                sourceIsNsfw = sourceIsNsfw,
+            )
+    }
     val statusText = workStatusLabel(anime.status, isAnime = true)
         ?: workProviderStatusLabel(providerMetadata?.status)
     val sourceGenres = anime.genre.orEmpty()
@@ -433,11 +473,19 @@ private fun AnimeWorkHeader(
     // either way: the model only loads it for a confidence-3 id.
     val identityMetadata = metadata?.takeIf { it.matchConfidence == 3 }
     // Provider identity facts (year, format, AniList score) follow
-    // the same tier gate as provider fill above: below ALL an
-    // adult work's provider facts hide, exactly like the work
-    // page. The type badge stays — it names the entry's own
-    // manga/anime kind, an honest source-side fact.
-    val identityProviderMetadata = identityMetadata?.takeIf { !it.isAdult || showAdult }
+    // the same explicit-only gate as provider fill above. The type
+    // badge stays — it names the entry's own manga/anime kind, an
+    // honest source-side fact.
+    val identityProviderMetadata = identityMetadata?.takeIf {
+        showAdult ||
+            !AdultPolicy.isExplicitHentai(
+                entryGenres = anime.genre,
+                metadataGenres = it.genres,
+                metadataIsAdult = it.isAdult,
+                metadataConfidence = it.matchConfidence,
+                sourceIsNsfw = sourceIsNsfw,
+            )
+    }
     val heroRating = if (identityMetadata != null && identityProviderMetadata == null) {
         null
     } else {
@@ -465,8 +513,9 @@ private fun AnimeWorkHeader(
             type = identityMetadata?.type ?: WorkType.ANIME,
             coverModel = anime,
             fallbackCoverModel = identityProviderMetadata?.coverUrl,
-            // Provider artwork for an adult work never surfaces below
-            // the ALL tier; the source background (or cover) stays.
+            // Provider artwork hides below ALL only on an explicit
+            // verdict (identityProviderMetadata above); the source
+            // background (or cover) stays.
             bannerModel = anime.backgroundUrl?.takeIf { it.isNotBlank() }
                 ?: identityProviderMetadata?.bannerUrl,
             rating = heroRating?.first,
@@ -951,16 +1000,24 @@ private fun AnimeScreenSmallImpl(
     val itemListState = rememberSaveable(saver = LazyGridState.Saver) { LazyGridState() }
 
     // Provider enrichment gates on the exact (confidence 3)
-    // identity and the live tier: below ALL a proven-adult entry
-    // shows no AniList score, no rating writes, and no related
-    // artwork, exactly like its characters row. The source's own
-    // fields (episodes, synopsis, genres, status) always stay.
+    // identity and the live tier: below ALL an explicit entry
+    // (already page-masked above; this keeps the standalone
+    // layout honest) shows no AniList score, no rating writes,
+    // and no related artwork. Mature/18+/unknown entries keep
+    // every section, episodes included.
     // A Jikan-only identity (exact, but no AniList id) keeps
     // ratings retryable: Retry re-runs identity resolution, which
     // retries AniList once its cooldown has passed.
     val showAdult = rememberShowAdultContent()
     val identityMetadata = state.metadata?.takeIf { it.matchConfidence == 3 }
-    val adultEnrichmentHidden = identityMetadata?.isAdult == true && !showAdult
+    val explicitEnrichmentHidden = !showAdult &&
+        AdultPolicy.isExplicitHentai(
+            entryGenres = state.anime.genre,
+            metadataGenres = identityMetadata?.genres,
+            metadataIsAdult = identityMetadata?.isAdult ?: false,
+            metadataConfidence = identityMetadata?.matchConfidence ?: 0,
+            sourceIsNsfw = rememberAnimeSourceIsNsfw(state.source.id),
+        )
     val jikanOnlyIdentity = identityMetadata != null && identityMetadata.anilistId == null
 
     val seasons = remember(state) { state.processedSeasons }
@@ -1404,6 +1461,51 @@ private fun AnimeScreenSmallImpl(
                             state = state,
                             modifier = Modifier.ignorePadding(offsetGridPaddingPx),
                         )
+                        PartyEntryCard(
+                            createContext = PartyCreateContext(
+                                kind = PartyLogic.KIND_ANIME,
+                                workKey = VerseWorkKey.forWork(
+                                    state.anime.anilistId,
+                                    state.anime.title,
+                                    "anime",
+                                ),
+                                title = state.anime.title,
+                                chapter = 1.0,
+                                // Owner policy: adult only on
+                                // explicit hentai signals;
+                                // mature/ecchi/unknown allowed.
+                                isAdult = PartyLogic
+                                    .explicitHentaiIsAdult(
+                                        genres = state.anime.genre
+                                            .orEmpty(),
+                                        metadataGenres = state
+                                            .metadata?.genres
+                                            .orEmpty(),
+                                        metadataAdult = state
+                                            .metadata?.isAdult,
+                                        metadataConfidence = state
+                                            .metadata
+                                            ?.matchConfidence ?: 0,
+                                        sourceIsNsfw = rememberAnimeSourceIsNsfw(state.source.id),
+                                    ),
+                                myChapter = state.episodes
+                                    .map { it.episode }
+                                    .filter {
+                                        it.seen || it.lastSecondSeen > 0L
+                                    }
+                                    .maxOfOrNull { it.episodeNumber }
+                                    ?.takeIf { it > 0.0 },
+                                entryGenres = state.anime.genre.orEmpty(),
+                                anilistId = state.anime.anilistId,
+                                sourceId = state.anime.source,
+                                entryUrl = state.anime.url,
+                                metadataSettled = state.verseSocialResolved,
+                                sourceIsNsfw = rememberAnimeSourceIsNsfw(state.source.id),
+                                metadataGenres = state.metadata?.genres.orEmpty(),
+                                metadataIsAdult = state.metadata?.isAdult == true,
+                                metadataConfidence = state.metadata?.matchConfidence ?: 0,
+                            ),
+                        )
                     }
 
                     // Source relations and related stay below the
@@ -1412,8 +1514,8 @@ private fun AnimeScreenSmallImpl(
                     // Franchise and related are identity
                     // claims: they render only for an exact (confidence
                     // 3) match, and each section hides itself for a
-                    // proven-adult entry below ALL (see
-                    // adultEnrichmentHidden above). Source relations
+                    // explicit entry below ALL (see
+                    // explicitEnrichmentHidden above). Source relations
                     // below are source data and always render.
                     if (state.relatedAnime.isNotEmpty()) {
                         item(
@@ -1464,9 +1566,9 @@ private fun AnimeScreenSmallImpl(
                     }
 
                     // Ratings are provider enrichment too: a
-                    // proven-adult entry below ALL offers no AniList
+                    // explicit entry below ALL offers no AniList
                     // score display and no rating or list writes.
-                    if (!adultEnrichmentHidden) {
+                    if (!explicitEnrichmentHidden) {
                         item(
                             key = "verse_social_section",
                             contentType = "verse_social_section",
@@ -1594,12 +1696,19 @@ fun AnimeScreenLargeImpl(
     val itemListState = rememberSaveable(saver = LazyGridState.Saver) { LazyGridState() }
 
     // Same provider-enrichment gate as the phone layout: below
-    // ALL a proven-adult entry shows no ratings section and no
+    // ALL a explicit entry shows no ratings section and no
     // related artwork; a Jikan-only identity keeps ratings
     // retryable so AniList is retried after its cooldown.
     val showAdult = rememberShowAdultContent()
     val identityMetadata = state.metadata?.takeIf { it.matchConfidence == 3 }
-    val adultEnrichmentHidden = identityMetadata?.isAdult == true && !showAdult
+    val explicitEnrichmentHidden = !showAdult &&
+        AdultPolicy.isExplicitHentai(
+            entryGenres = state.anime.genre,
+            metadataGenres = identityMetadata?.genres,
+            metadataIsAdult = identityMetadata?.isAdult ?: false,
+            metadataConfidence = identityMetadata?.matchConfidence ?: 0,
+            sourceIsNsfw = rememberAnimeSourceIsNsfw(state.source.id),
+        )
     val jikanOnlyIdentity = identityMetadata != null && identityMetadata.anilistId == null
 
     BackHandler(onBack = {
@@ -1702,7 +1811,7 @@ fun AnimeScreenLargeImpl(
                             // characters ride in the header under the
                             // story; then franchise, related, ratings. Identity sections render
                             // only at confidence 3 and hide themselves
-                            // for a proven-adult entry below ALL.
+                            // for a explicit entry below ALL.
                             if (identityMetadata?.related.orEmpty().isNotEmpty()) {
                                 WorkFranchiseSection(
                                     metadata = identityMetadata,
@@ -1733,7 +1842,7 @@ fun AnimeScreenLargeImpl(
                             if (state.metadataUnmatched) {
                                 WorkManualMatchPrompt(onFindClick = onManualMatchClick)
                             }
-                            if (!adultEnrichmentHidden) {
+                            if (!explicitEnrichmentHidden) {
                                 VerseSocialSection(
                                     ratingState = state.verseRating,
                                     isSignedIn = state.verseSignedIn,
@@ -1752,6 +1861,51 @@ fun AnimeScreenLargeImpl(
                                 )
                             }
                             RecapEntryCard(state = state)
+                            PartyEntryCard(
+                                createContext = PartyCreateContext(
+                                    kind = PartyLogic.KIND_ANIME,
+                                    workKey = VerseWorkKey.forWork(
+                                        state.anime.anilistId,
+                                        state.anime.title,
+                                        "anime",
+                                    ),
+                                    title = state.anime.title,
+                                    chapter = 1.0,
+                                    // Owner policy: adult only on
+                                    // explicit hentai signals;
+                                    // mature/ecchi/unknown allowed.
+                                    isAdult = PartyLogic
+                                        .explicitHentaiIsAdult(
+                                            genres = state.anime.genre
+                                                .orEmpty(),
+                                            metadataGenres = state
+                                                .metadata?.genres
+                                                .orEmpty(),
+                                            metadataAdult = state
+                                                .metadata?.isAdult,
+                                            metadataConfidence = state
+                                                .metadata
+                                                ?.matchConfidence ?: 0,
+                                            sourceIsNsfw = rememberAnimeSourceIsNsfw(state.source.id),
+                                        ),
+                                    myChapter = state.episodes
+                                        .map { it.episode }
+                                        .filter {
+                                            it.seen || it.lastSecondSeen > 0L
+                                        }
+                                        .maxOfOrNull { it.episodeNumber }
+                                        ?.takeIf { it > 0.0 },
+                                    entryGenres = state.anime.genre.orEmpty(),
+                                    anilistId = state.anime.anilistId,
+                                    sourceId = state.anime.source,
+                                    entryUrl = state.anime.url,
+                                    metadataSettled = state.verseSocialResolved,
+                                    sourceIsNsfw = rememberAnimeSourceIsNsfw(state.source.id),
+                                    metadataGenres = state.metadata?.genres.orEmpty(),
+                                    metadataIsAdult = state.metadata?.isAdult == true,
+                                    metadataConfidence = state.metadata?.matchConfidence ?: 0,
+                                ),
+                            )
                             Spacer(modifier = Modifier.height(VerseSpacing.sectionGap))
                         }
                     },

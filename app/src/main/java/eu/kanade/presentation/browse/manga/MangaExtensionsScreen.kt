@@ -69,6 +69,7 @@ import eu.kanade.tachiyomi.util.system.LocaleHelper
 import eu.kanade.tachiyomi.util.system.launchRequestPackageInstallsPermission
 import kotlinx.collections.immutable.persistentListOf
 import mihon.domain.communitystore.model.CommunityStore
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_cancel
 import tachiyomi.i18n.action_retry
@@ -105,6 +106,7 @@ import tachiyomi.i18n.untrusted_store_match_message
 import tachiyomi.i18n.verse_ext_failed_broken
 import tachiyomi.i18n.verse_ext_failed_unsigned
 import tachiyomi.i18n.verse_ext_failed_unsupported_lib
+import tachiyomi.i18n.verse_tier_mixed
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.TextButton
@@ -521,14 +523,30 @@ private fun ExtensionItemContent(
 
                     extension is MangaExtension.Installed && extension.isObsolete -> MR.strings.ext_obsolete
 
-                    extension.isNsfw -> MR.strings.ext_nsfw_short
+                    // Only a declared-NSFW extension wears
+                    // 18+; a MIXED one (mature works beside
+                    // regular ones) is labeled Mixed, never
+                    // 18+ (owner policy 2026-12-25).
+                    extension.contentWarning == MangaContentWarning.NSFW ->
+                        MR.strings.ext_nsfw_short
+
+                    extension.contentWarning == MangaContentWarning.MIXED ->
+                        MR.strings.verse_tier_mixed
 
                     else -> null
                 }
                 if (warning != null) {
                     Text(
                         text = stringResource(warning).uppercase(),
-                        color = MaterialTheme.colorScheme.error,
+                        // Mixed is information, not an error:
+                        // only the 18+ badge takes error color.
+                        color = if (
+                            extension.contentWarning == MangaContentWarning.MIXED
+                        ) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.error
+                        },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

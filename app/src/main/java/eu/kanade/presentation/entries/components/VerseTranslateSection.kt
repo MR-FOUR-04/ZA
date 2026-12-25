@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import eu.kanade.presentation.work.rememberShowAdultContent
+import eu.kanade.tachiyomi.extension.manga.MangaExtensionManager
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreenModel
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateEtaTracker
@@ -40,8 +42,11 @@ import eu.kanade.tachiyomi.ui.reader.translate.TranslateJobState
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateLogic
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateQueueManager
 import kotlinx.coroutines.delay
+import mihon.domain.extension.manga.model.MangaContentWarning
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_cancel
+import tachiyomi.i18n.verse_panel_adult_gate
 import tachiyomi.i18n.verse_translate_already
 import tachiyomi.i18n.verse_translate_animated_unsupported
 import tachiyomi.i18n.verse_translate_cache_missing
@@ -317,6 +322,9 @@ private fun TranslateJobRow(
             TranslateJobState.WAITING_AUTH ->
                 stringResource(MR.strings.verse_translate_waiting_auth)
 
+            TranslateJobState.WAITING_ADULT ->
+                stringResource(MR.strings.verse_panel_adult_gate)
+
             TranslateJobState.FAILED -> if (job.error == "animated_unsupported") {
                 stringResource(MR.strings.verse_translate_animated_unsupported)
             } else {
@@ -392,6 +400,33 @@ private fun TranslateChapterPickerDialog(
     }
     var selectedIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
     var enqueueNone by remember { mutableStateOf(false) }
+    // Single explicit-hentai verdict for enqueue (owner policy:
+    // mature/unknown enqueue freely below ALL).
+    val showAdult = rememberShowAdultContent()
+    val workGenres = remember(state.manga.id, state.metadata) {
+        (state.manga.genre.orEmpty() + state.metadata?.genres.orEmpty()).distinct()
+    }
+    val explicitWork = remember(state.manga.id, state.metadata) {
+        val sourceIsNsfw = try {
+            Injekt.get<MangaExtensionManager>()
+                .installedExtensionsFlow.value.any { extension ->
+                    extension.contentWarning == MangaContentWarning.NSFW &&
+                        extension.sources.any { source ->
+                            runCatching { source.id }.getOrNull() == state.manga.source
+                        }
+                }
+        } catch (_: Exception) {
+            false
+        }
+        AdultPolicy.isExplicitHentai(
+            entryGenres = state.manga.genre,
+            metadataGenres = state.metadata?.genres,
+            metadataIsAdult = state.metadata?.isAdult == true,
+            metadataConfidence = state.metadata?.matchConfidence ?: 0,
+            sourceIsNsfw = sourceIsNsfw,
+        )
+    }
+    val explicitBlocked = explicitWork && !showAdult
     var showDownloadChoice by remember { mutableStateOf(false) }
     val maxBatch = 50
 
@@ -584,6 +619,14 @@ private fun TranslateChapterPickerDialog(
                         modifier = Modifier.padding(top = 8.dp),
                     )
                 }
+                if (explicitBlocked) {
+                    Text(
+                        text = stringResource(MR.strings.verse_panel_adult_gate),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
                 if (enqueueNone) {
                     Text(
                         text = stringResource(MR.strings.verse_translate_enqueue_none),
@@ -596,7 +639,7 @@ private fun TranslateChapterPickerDialog(
         },
         confirmButton = {
             Button(
-                enabled = selectedIds.isNotEmpty(),
+                enabled = selectedIds.isNotEmpty() && !explicitBlocked,
                 onClick = { showDownloadChoice = true },
             ) {
                 Text(
@@ -629,7 +672,10 @@ private fun TranslateChapterPickerDialog(
                         targetLang = targetLang,
                         style = style,
                         sourceLang = state.source.lang,
-                    ).copy(downloadOffline = downloadOffline)
+                        downloadOffline = downloadOffline,
+                        isAdult = explicitWork,
+                        genres = workGenres,
+                    )
                 }
             val added = queueManager.enqueue(jobs)
             showDownloadChoice = false

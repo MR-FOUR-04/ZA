@@ -55,6 +55,7 @@ import eu.kanade.tachiyomi.util.system.LocaleHelper
 import eu.kanade.tachiyomi.util.system.copyToClipboard
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import mihon.domain.extension.manga.model.MangaContentWarning
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_disable_all
 import tachiyomi.i18n.action_enable_all
@@ -232,7 +233,7 @@ private fun DetailsHeader(
                             """
                             Extension name: ${extension.name} (lang: ${extension.lang}; package: ${extension.pkgName})
                             Extension version: ${extension.versionName} (lib: ${extension.libVersion}; version code: ${extension.versionCode})
-                            NSFW: ${extension.isNsfw}
+                            Content warning: ${extension.contentWarning}
                             """.trimIndent(),
                         )
 
@@ -297,12 +298,21 @@ private fun DetailsHeader(
             InfoDivider()
 
             InfoText(
-                modifier = Modifier.weight(if (extension.isNsfw) 1.5f else 1f),
+                modifier = Modifier.weight(
+                    if (extension.contentWarning == MangaContentWarning.NSFW) {
+                        1.5f
+                    } else {
+                        1f
+                    },
+                ),
                 primaryText = LocaleHelper.getSourceDisplayName(extension.lang, context),
                 secondaryText = stringResource(MR.strings.ext_info_language),
             )
 
-            if (extension.isNsfw) {
+            // Age-rating chip is NSFW-only: a MIXED
+            // extension must not wear 18+ (owner policy
+            // 2026-12-25); its list badge reads Mixed.
+            if (extension.contentWarning == MangaContentWarning.NSFW) {
                 InfoDivider()
 
                 InfoText(
