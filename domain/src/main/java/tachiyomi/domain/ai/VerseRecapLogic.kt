@@ -486,9 +486,10 @@ object VerseRecapLogic {
      * set from a confidence-3 metadata identity (callers enforce
      * that), and [genres] is the entry+identity union, so an
      * explicit tag in either list counts. Owner policy: mature,
-     * ecchi, violence, 18+, broad adult tags, an NSFW source alone
-     * and unknown identity are all ALLOWED; only literal hentai
-     * (explicit tag, or confirmed isAdult + NSFW source) blocks.
+     * ecchi, violence, 18+, strong tags alone, an NSFW source
+     * alone and unknown identity are all ALLOWED; only literal
+     * hentai blocks (explicit tag, or confirmed isAdult / strong
+     * tag combined with an NSFW source).
      */
     fun explicitHentai(
         isAdult: Boolean?,

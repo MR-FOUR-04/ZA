@@ -166,7 +166,26 @@ class UnifiedLibraryLogicTest {
             metadataAdult = null,
             metadataConfidence = null,
         ) shouldBe false
-        // Mature/ecchi/adult entry tags stay visible.
+        // Mature/ecchi/violence tags stay visible even from an
+        // NSFW source, and a strong tag alone stays visible;
+        // strong tag + NSFW source is the explicit combination
+        // arm and hides below ALL.
+        UnifiedLibraryLogic.animeHiddenByTier(
+            warning = MangaContentWarning.NSFW,
+            tier = MangaContentTier.SAFE_ONLY,
+            entryGenres = listOf("Ecchi", "Mature", "Gore"),
+            metadataGenres = null,
+            metadataAdult = null,
+            metadataConfidence = null,
+        ) shouldBe false
+        UnifiedLibraryLogic.animeHiddenByTier(
+            warning = MangaContentWarning.SAFE,
+            tier = MangaContentTier.SAFE_ONLY,
+            entryGenres = listOf("Ecchi", "Adult", "Gore"),
+            metadataGenres = null,
+            metadataAdult = null,
+            metadataConfidence = null,
+        ) shouldBe false
         UnifiedLibraryLogic.animeHiddenByTier(
             warning = MangaContentWarning.NSFW,
             tier = MangaContentTier.SAFE_ONLY,
@@ -174,7 +193,7 @@ class UnifiedLibraryLogicTest {
             metadataGenres = null,
             metadataAdult = null,
             metadataConfidence = null,
-        ) shouldBe false
+        ) shouldBe true
         // Conf-3 metadata explicit genre hides from a safe
         // source; below conf 3 it is not identity and cannot.
         UnifiedLibraryLogic.mangaHiddenByTier(

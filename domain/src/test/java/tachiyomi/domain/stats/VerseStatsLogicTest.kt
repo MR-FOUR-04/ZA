@@ -575,15 +575,25 @@ class VerseStatsLogicTest {
                     genres = listOf("XXX"),
                     active = 300,
                 ).copy(workKey = "manga:3/3"),
+                // Mature strong tag alone is not explicit.
+                session(
+                    monday.plusDays(3),
+                    title = "Mature",
+                    genres = listOf("Smut"),
+                    active = 300,
+                ).copy(workKey = "manga:4/4"),
             ),
             monday,
             monday.plusDays(6),
         )
-        stats.topWorks.first { it.title == "Tagged" }.isAdult shouldBe false
+        stats.topWorks.first { it.title == "Tagged" }.isAdult shouldBe true
+        stats.topWorks.first { it.title == "Mature" }.isAdult shouldBe false
         val action = stats.topGenres.first { it.genre == "Action" }
         action.activeSeconds shouldBe 900L
         action.adultSeconds shouldBe 300L
         stats.topGenres.first { it.genre == "Hentai" }.isAdult shouldBe true
+        stats.topGenres.first { it.genre == "XXX" }.isAdult shouldBe true
+        stats.topGenres.first { it.genre == "Smut" }.isAdult shouldBe false
         // Below ALL: explicit tags gone, explicit portion of
         // Action removed, mature Smut stays; shares renormalize.
         val visible = VerseStatsLogic.visibleTopGenres(stats.topGenres, includeAdult = false)
@@ -591,9 +601,10 @@ class VerseStatsLogicTest {
         visible.first().activeSeconds shouldBe 600L
         visible.first().share shouldBe (600.0 / 900.0)
         visible.last().activeSeconds shouldBe 300L
+        visible.last().share shouldBe (300.0 / 900.0)
         // ALL tier / includeAdult sees everything.
         VerseStatsLogic.visibleTopGenres(stats.topGenres, includeAdult = true)
-            .size shouldBe 3
+            .size shouldBe 4
     }
 
     @Test

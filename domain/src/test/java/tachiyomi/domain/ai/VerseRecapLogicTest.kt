@@ -247,13 +247,26 @@ class VerseRecapLogicTest {
             showAdult = true,
             genres = listOf("Hentai"),
         ) shouldBe false
-        // Ecchi/mature/broad tags and NSFW source alone are allowed.
+        // Ecchi/mature/strong tags alone and NSFW source alone
+        // are allowed; strong tag + NSFW source is the explicit
+        // combination arm and blocks below ALL.
+        VerseRecapLogic.adultBlocked(
+            isAdult = false,
+            showAdult = false,
+            genres = listOf("Action", "Ecchi", "Smut", "Adult"),
+        ) shouldBe false
+        VerseRecapLogic.adultBlocked(
+            isAdult = false,
+            showAdult = false,
+            genres = listOf("Action", "Ecchi", "Gore"),
+            sourceIsNsfw = true,
+        ) shouldBe false
         VerseRecapLogic.adultBlocked(
             isAdult = false,
             showAdult = false,
             genres = listOf("Action", "Ecchi", "Smut", "Adult"),
             sourceIsNsfw = true,
-        ) shouldBe false
+        ) shouldBe true
         // Confirmed metadata isAdult + NSFW source is explicit.
         VerseRecapLogic.adultBlocked(
             isAdult = true,
