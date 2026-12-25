@@ -1,6 +1,5 @@
 package tachiyomi.domain.calendar
 
-import mihon.domain.extension.manga.model.MangaContentWarning
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -274,35 +273,66 @@ class ReleaseReminderPlannerTest {
     }
 
     @Test
-    fun `adult verdict fails closed on unknown signals`() {
-        // Any adult signal hides, even against a safe verdict.
-        assertTrue(CalendarAdultVerdict.isAdultHidden(true, false, false))
-        assertTrue(CalendarAdultVerdict.isAdultHidden(false, true, false))
-        assertTrue(CalendarAdultVerdict.isAdultHidden(false, false, true))
-        // Known non-adult passes: AniList false, or a known
-        // SAFE/local source with no adult genre.
-        assertFalse(CalendarAdultVerdict.isAdultHidden(false, null, false))
-        assertFalse(CalendarAdultVerdict.isAdultHidden(false, false, null))
-        assertFalse(CalendarAdultVerdict.isAdultHidden(false, false, false))
-        // Unknown everywhere (AniList null, no genre, extension
-        // unknown) hides below ALL instead of reading as safe.
-        assertTrue(CalendarAdultVerdict.isAdultHidden(false, null, null))
-        assertTrue(CalendarAdultVerdict.isAdultHidden(false, null))
-    }
-
-    @Test
-    fun `mixed extension warning is unknown not safe`() {
-        // Only SAFE proves a source non-adult, only NSFW proves it
-        // adult; MIXED carries both, so it must fail closed.
-        assertEquals(false, CalendarAdultVerdict.sourceNsfw(MangaContentWarning.SAFE))
-        assertEquals(true, CalendarAdultVerdict.sourceNsfw(MangaContentWarning.NSFW))
-        assertNull(CalendarAdultVerdict.sourceNsfw(MangaContentWarning.MIXED))
-        assertNull(CalendarAdultVerdict.sourceNsfw(null))
+    fun `adult verdict hides explicit hentai only`() {
+        // Explicit tag hides, entry-side or AniList-genre-side.
+        assertTrue(
+            CalendarAdultVerdict.isAdultHidden(listOf("Action", "Hentai")),
+        )
         assertTrue(
             CalendarAdultVerdict.isAdultHidden(
-                genreAdult = false,
-                sourceNsfw = CalendarAdultVerdict.sourceNsfw(MangaContentWarning.MIXED),
+                entryGenres = listOf("Romance"),
+                metadataGenres = listOf("Hentai"),
             ),
         )
+        assertTrue(CalendarAdultVerdict.isAdultHidden(listOf("Pornographic")))
+        // Mature/ecchi/violence/+18 tags stay visible (owner
+        // policy): some adult scenes are not hentai.
+        assertFalse(
+            CalendarAdultVerdict.isAdultHidden(
+                listOf("Ecchi", "Mature", "18+", "Smut", "Erotica", "Adult"),
+            ),
+        )
+        assertFalse(
+            CalendarAdultVerdict.isAdultHidden(
+                entryGenres = listOf("Action"),
+                metadataGenres = listOf("Ecchi", "Romance"),
+            ),
+        )
+        // Unknown / absent signals allow: nothing fails closed,
+        // AniList isAdult alone and NSFW/MIXED sources are not
+        // inputs to the verdict at all.
+        // Combination arm: strong tag / confident AniList adult
+        // only hides together with an NSFW source.
+        assertTrue(
+            CalendarAdultVerdict.isAdultHidden(
+                entryGenres = listOf("Smut"),
+                sourceIsNsfw = true,
+            ),
+        )
+        assertTrue(
+            CalendarAdultVerdict.isAdultHidden(
+                entryGenres = listOf("Romance"),
+                metadataIsAdult = true,
+                metadataConfidence = 3,
+                sourceIsNsfw = true,
+            ),
+        )
+        assertFalse(
+            CalendarAdultVerdict.isAdultHidden(
+                entryGenres = listOf("Romance"),
+                metadataIsAdult = true,
+                metadataConfidence = 3,
+                sourceIsNsfw = false,
+            ),
+        )
+        assertFalse(
+            CalendarAdultVerdict.isAdultHidden(
+                entryGenres = listOf("Smut"),
+                sourceIsNsfw = false,
+            ),
+        )
+        assertFalse(CalendarAdultVerdict.isAdultHidden(emptyList()))
+        assertFalse(CalendarAdultVerdict.isAdultHidden(null, null))
+        assertFalse(CalendarAdultVerdict.isAdultHidden(null))
     }
 }

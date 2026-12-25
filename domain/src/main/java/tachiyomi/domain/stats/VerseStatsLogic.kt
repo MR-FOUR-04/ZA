@@ -1,5 +1,6 @@
 package tachiyomi.domain.stats
 
+import tachiyomi.domain.work.AdultPolicy
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -18,7 +19,8 @@ import kotlin.math.roundToInt
  * Honesty rules baked in:
  * - Only live-recorded sessions earn XP or qualify a streak day.
  * - Backfill (estimated) days never grant XP/pages/time.
- * - Adult works are masked/excluded by callers using [VerseTopWork.isAdult].
+ * - Explicit-hentai works are masked/excluded by callers using
+ *   [VerseTopWork.isAdult]; mature/+18 works stay visible.
  */
 object VerseStatsLogic {
 
@@ -463,32 +465,40 @@ object VerseStatsLogic {
 
     // region Adult masking
 
-    /** Genre tags that mark a work adult even without a source signal. */
+    /**
+     * Explicit-hentai genre tokens, per [AdultPolicy] (owner
+     * policy 2026-12-25). Adult/erotica/smut/18+/r18/nsfw tags
+     * alone are allowed works and never mask stats.
+     */
     val ADULT_GENRE_TAGS = setOf(
-        "adult",
         "hentai",
-        "erotica",
-        "smut",
         "pornographic",
-        "18+",
-        "r18",
-        "nsfw",
+        "porn",
+        "xxx",
     )
 
     fun isAdultGenre(genre: String): Boolean =
-        genre.trim().lowercase() in ADULT_GENRE_TAGS
+        AdultPolicy.hasExplicitTag(listOf(genre))
 
-    fun hasAdultGenre(genres: List<String>): Boolean = genres.any { isAdultGenre(it) }
+    fun hasAdultGenre(genres: List<String>): Boolean =
+        AdultPolicy.hasExplicitTag(genres)
 
-    /** Adult by stored flag or by an adult genre tag on the snapshot. */
+    /**
+     * Explicit hentai recomputed from the snapshot genres only.
+     * The stored flag is deliberately ignored: rows recorded
+     * under the old fail-closed policy (mature/NSFW-source/unknown
+     * flagged adult) must unmask under the owner policy without a
+     * data migration.
+     */
     fun sessionIsAdult(session: VerseActivitySession): Boolean =
-        session.isAdult || hasAdultGenre(session.genres)
+        hasAdultGenre(session.genres)
 
     /**
      * Top genres as a viewer may see them. Below the ALL tier (or with
-     * share includeAdult=false) adult-tag genres are dropped and the
-     * adult-work portion of every other genre is removed, then shares
-     * renormalize over what remains.
+     * share includeAdult=false) explicit-hentai genres are dropped
+     * and the explicit-work portion of every other genre is removed,
+     * then shares renormalize over what remains. Mature genres
+     * (ecchi, smut, erotica...) stay.
      */
     fun visibleTopGenres(
         genres: List<VerseTopGenre>,

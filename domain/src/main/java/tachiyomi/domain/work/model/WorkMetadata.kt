@@ -24,10 +24,11 @@ data class WorkMetadata(
     /** Provider average score on a 0-100 scale, when known. */
     val averageScore: Int? = null,
     /**
-     * Provider 18+ flag. Adult works surface only at the ALL
-     * content tier; unknown values fail closed (hidden below ALL).
+     * Provider adult flag (AniList isAdult / Jikan Rx-hentai).
+     * Unknown values are allowed (false) per owner policy:
+     * only literal hentai is hidden below the ALL tier.
      */
-    val isAdult: Boolean = true,
+    val isAdult: Boolean = false,
     /**
      * How confidently this metadata is the queried work (see
      * [TitleNormalizer.confidentScore]): 3 = exact identity, safe to
@@ -60,8 +61,14 @@ data class WorkMatchCandidate(
     val format: String?,
     val year: Int?,
     val coverUrl: String?,
-    /** Provider 18+ flag; unknown values fail closed (hidden below ALL). */
-    val isAdult: Boolean = true,
+    /** Provider adult flag; unknown is allowed (false), only literal hentai hides below ALL. */
+    val isAdult: Boolean = false,
+    /**
+     * Provider genres, carried so the picker can hide only
+     * literally hentai candidates below ALL (explicit tag);
+     * the broad provider adult flag alone never hides.
+     */
+    val genres: List<String> = emptyList(),
 )
 
 data class WorkCharacter(
@@ -81,8 +88,8 @@ data class RelatedWork(
     val year: Int?,
     val coverUrl: String?,
     val relation: RelationKind,
-    /** Provider 18+ flag; unknown values fail closed (hidden below ALL). */
-    val isAdult: Boolean = true,
+    /** Provider adult flag; unknown is allowed (false), only literal hentai hides below ALL. */
+    val isAdult: Boolean = false,
     /** AniList release status (e.g. NOT_YET_RELEASED, RELEASING, FINISHED). */
     val status: String? = null,
 )

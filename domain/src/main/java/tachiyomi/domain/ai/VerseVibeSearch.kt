@@ -1,5 +1,6 @@
 package tachiyomi.domain.ai
 
+import tachiyomi.domain.work.AdultPolicy
 import java.util.Locale
 
 /**
@@ -331,37 +332,26 @@ object VerseVibeSearch {
     }
 
     /**
-     * Genre tags that mark a candidate as known-adult before any
-     * metadata verdict lands. Deliberately explicit-only: suggestive
-     * tags (ecchi, mature, romance) are not adult per provider flags
-     * and stay; the metadata gate in the UI is the final verdict.
+     * Explicit-hentai genre tag, per [AdultPolicy] (owner policy
+     * 2026-12-25): only hentai/pornographic/porn/xxx tags count.
+     * Adult/erotica/smut/18+/NSFW/ecchi/mature tags are allowed
+     * works, not known-adult. Name kept for existing callers;
+     * semantics are explicit-only.
      */
-    private val ADULT_GENRE_TOKENS = listOf(
-        "hentai",
-        "erotica",
-        "smut",
-        "nsfw",
-        "pornographic",
-        "18+",
-    )
-
-    private val ADULT_GENRE_EXACT = setOf("adult", "adults only", "explicit")
-
-    /** True when any genre tag explicitly marks the work adult. */
-    fun hasAdultGenreTag(genres: List<String>): Boolean = genres.any { genre ->
-        val normalized = genre.trim().lowercase(Locale.ROOT)
-        normalized in ADULT_GENRE_EXACT ||
-            ADULT_GENRE_TOKENS.any { token -> token in normalized }
-    }
+    fun hasAdultGenreTag(genres: List<String>): Boolean =
+        AdultPolicy.hasExplicitTag(genres)
 
     /**
-     * Known-adult candidate check for the pool sent to the model:
-     * an explicit genre tag, or a source declared NSFW. Unknown
-     * provenance is not known-adult here; those picks still face the
-     * metadata verdict before anything renders.
+     * Known explicit-hentai candidate for the pool sent to the
+     * model: an explicit genre tag, or an exact
+     * adult/smut/erotica/r18 tag on an NSFW source. An NSFW
+     * source alone and unknown provenance are allowed.
      */
     fun isKnownAdultCandidate(genres: List<String>, sourceIsNsfw: Boolean): Boolean =
-        sourceIsNsfw || hasAdultGenreTag(genres)
+        AdultPolicy.isExplicitHentai(
+            entryGenres = genres,
+            sourceIsNsfw = sourceIsNsfw,
+        )
 
     private fun VerseAiCandidate.toCardRef(): VerseAiCardRef = VerseAiCardRef(
         id = id,

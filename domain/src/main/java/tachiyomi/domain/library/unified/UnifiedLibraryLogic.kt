@@ -6,6 +6,7 @@ import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.library.anime.LibraryAnime
 import tachiyomi.domain.library.manga.LibraryManga
 import tachiyomi.domain.library.manga.model.MangaLibrarySort
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.WorkType
 
 /**
@@ -276,46 +277,105 @@ object UnifiedLibraryLogic {
     }
 
     /**
-     * Known-adult hiding for one manga entry below the ALL tier.
+     * Explicit-hentai hiding for one manga entry below the ALL
+     * tier (owner policy 2026-12-25, see [AdultPolicy]): only a
+     * literally hentai/pornographic work hides. Mature, ecchi,
+     * violent, 18+-rated, adult-tagged and unknown works stay
+     * visible, and an NSFW-declared source alone never hides.
      * [warning] is the installed source's declared warning, or
-     * null when the source is not installed (unknown provenance:
-     * the user's own shelf stays visible). [metadataAdult] is the
-     * conf-3 metadata 18+ flag, or null when no exact metadata
-     * is known. A title is hidden when its source's warning is
-     * not enabled at [tier] (NSFW below ALL; MIXED stays visible
-     * at SAFE_ONLY) or exact metadata marks it adult below ALL.
+     * null when unknown (source not installed, or extension
+     * managers not initialized yet): unknown provenance is not
+     * NSFW evidence, so pre-init entries are never false-hidden
+     * by the source arm. [entryGenres] are the entry's own genre
+     * tags; [metadataGenres], [metadataAdult] and
+     * [metadataConfidence] are the resolved metadata verdict,
+     * which counts only at confidence 3.
+     */
+    fun mangaHiddenByTier(
+        warning: MangaContentWarning?,
+        tier: MangaContentTier,
+        entryGenres: Collection<String>?,
+        metadataGenres: Collection<String>?,
+        metadataAdult: Boolean?,
+        metadataConfidence: Int?,
+    ): Boolean = hiddenByTier(
+        warning,
+        tier,
+        entryGenres,
+        metadataGenres,
+        metadataAdult,
+        metadataConfidence,
+    )
+
+    /** Anime twin of [mangaHiddenByTier]; the same explicit-only rule. */
+    fun animeHiddenByTier(
+        warning: MangaContentWarning?,
+        tier: MangaContentTier,
+        entryGenres: Collection<String>?,
+        metadataGenres: Collection<String>?,
+        metadataAdult: Boolean?,
+        metadataConfidence: Int?,
+    ): Boolean = hiddenByTier(
+        warning,
+        tier,
+        entryGenres,
+        metadataGenres,
+        metadataAdult,
+        metadataConfidence,
+    )
+
+    /**
+     * Genre-less form for callers that only carry the conf-3
+     * metadata adult flag: below ALL the entry hides only on
+     * the combination arm (conf-3 adult metadata from an
+     * NSFW-declared source). NSFW source alone and adult
+     * metadata alone both stay visible.
      */
     fun mangaHiddenByTier(
         warning: MangaContentWarning?,
         tier: MangaContentTier,
         metadataAdult: Boolean?,
-    ): Boolean {
-        if (tier == MangaContentTier.ALL) return false
-        if (metadataAdult == true) return true
-        return warning != null && warning !in tier.enabledWarnings()
-    }
+    ): Boolean = mangaHiddenByTier(
+        warning = warning,
+        tier = tier,
+        entryGenres = null,
+        metadataGenres = null,
+        metadataAdult = metadataAdult,
+        metadataConfidence = if (metadataAdult == null) null else 3,
+    )
 
-    /**
-     * Known-adult hiding for one anime entry below the ALL tier,
-     * warning-aware exactly like [mangaHiddenByTier]: [warning]
-     * is the installed source's declared warning (a declared
-     * MIXED stays visible at SAFE_ONLY, NSFW hides below ALL),
-     * or null when the source is not installed (unknown
-     * provenance stays visible on the user's own shelf;
-     * catalogue/search surfaces fail closed on unknown instead,
-     * see UnifiedSearchRules). [metadataAdult] follows the
-     * manga rule. Callers pass [MangaContentWarning.NSFW] for a
-     * not-yet-loaded warning before the extension managers
-     * initialize, so a just-installed NSFW source never flashes.
-     */
+    /** Anime twin of the genre-less [mangaHiddenByTier]. */
     fun animeHiddenByTier(
         warning: MangaContentWarning?,
         tier: MangaContentTier,
         metadataAdult: Boolean?,
+    ): Boolean = animeHiddenByTier(
+        warning = warning,
+        tier = tier,
+        entryGenres = null,
+        metadataGenres = null,
+        metadataAdult = metadataAdult,
+        metadataConfidence = if (metadataAdult == null) null else 3,
+    )
+
+    private fun hiddenByTier(
+        warning: MangaContentWarning?,
+        tier: MangaContentTier,
+        entryGenres: Collection<String>?,
+        metadataGenres: Collection<String>?,
+        metadataAdult: Boolean?,
+        metadataConfidence: Int?,
     ): Boolean {
         if (tier == MangaContentTier.ALL) return false
-        if (metadataAdult == true) return true
-        return warning != null && warning !in tier.enabledWarnings()
+        return AdultPolicy.isExplicitHentai(
+            entryGenres = entryGenres,
+            metadataGenres = metadataGenres,
+            metadataIsAdult = metadataAdult == true,
+            metadataConfidence = metadataConfidence ?: 0,
+            // Null warning = unknown provenance (uninstalled or
+            // pre-init), never NSFW evidence.
+            sourceIsNsfw = warning == MangaContentWarning.NSFW,
+        )
     }
 
     /**

@@ -1,5 +1,6 @@
 package tachiyomi.domain.ai
 
+import tachiyomi.domain.work.AdultPolicy
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -481,28 +482,37 @@ object VerseRecapLogic {
         "$workKey#${if (boundaryKind == "episode") "episode" else "chapter"}"
 
     /**
-     * Adult gate, fail-closed: below the ALL tier only a proven
-     * non-adult identity (confidence-3 metadata with isAdult=false)
-     * may generate. Unknown or low-confidence identity blocks until it
-     * resolves to that proof. Explicit adult signals — an adult genre
-     * tag or an NSFW-declared source — override even a proven
-     * isAdult=false: providers mislabel, tags on the work itself and
-     * the source declaration are closer to the content.
+     * Explicit-hentai verdict for recap. [isAdult] here is only ever
+     * set from a confidence-3 metadata identity (callers enforce
+     * that), and [genres] is the entry+identity union, so an
+     * explicit tag in either list counts. Owner policy: mature,
+     * ecchi, violence, 18+, broad adult tags, an NSFW source alone
+     * and unknown identity are all ALLOWED; only literal hentai
+     * (explicit tag, or confirmed isAdult + NSFW source) blocks.
      */
+    fun explicitHentai(
+        isAdult: Boolean?,
+        genres: List<String> = emptyList(),
+        sourceIsNsfw: Boolean = false,
+    ): Boolean = AdultPolicy.isExplicitHentai(
+        entryGenres = genres,
+        metadataGenres = emptyList(),
+        metadataIsAdult = isAdult == true,
+        metadataConfidence = if (isAdult != null) 3 else 0,
+        sourceIsNsfw = sourceIsNsfw,
+    )
+
+    /** Adult gate: explicit hentai only, below the ALL tier. */
     fun adultBlocked(
         isAdult: Boolean?,
         showAdult: Boolean,
         genres: List<String> = emptyList(),
         sourceIsNsfw: Boolean = false,
-    ): Boolean {
-        if (showAdult) return false
-        if (sourceIsNsfw || VerseVibeSearch.hasAdultGenreTag(genres)) return true
-        return isAdult != false
-    }
+    ): Boolean = !showAdult && explicitHentai(isAdult, genres, sourceIsNsfw)
 
-    /** True when genre/source signals mark the work adult outright. */
+    /** True only on an explicit hentai/pornographic genre tag. */
     fun hasAdultSignal(genres: List<String>, sourceIsNsfw: Boolean): Boolean =
-        sourceIsNsfw || VerseVibeSearch.hasAdultGenreTag(genres)
+        AdultPolicy.hasExplicitTag(genres)
 
     /** Work title for the wire, capped; blank stays blank. */
     fun capWorkTitle(title: String): String =

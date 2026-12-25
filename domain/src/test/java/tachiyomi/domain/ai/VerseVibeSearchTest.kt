@@ -233,21 +233,30 @@ class VerseVibeSearchTest {
     @Test
     fun `adult genre tags are explicit-only`() {
         VerseVibeSearch.hasAdultGenreTag(listOf("Action", "Hentai")) shouldBe true
+        VerseVibeSearch.hasAdultGenreTag(listOf("Pornographic")) shouldBe true
+        VerseVibeSearch.hasAdultGenreTag(listOf("XXX")) shouldBe true
+        // Owner policy: adult/erotica/smut/18+/nsfw/ecchi/mature
+        // tags are allowed works, not known-adult.
         VerseVibeSearch.hasAdultGenreTag(listOf("Adult Romance")) shouldBe false
-        VerseVibeSearch.hasAdultGenreTag(listOf(" adult ")) shouldBe true
-        VerseVibeSearch.hasAdultGenreTag(listOf("Erotica", "Drama")) shouldBe true
-        VerseVibeSearch.hasAdultGenreTag(listOf("18+")) shouldBe true
-        VerseVibeSearch.hasAdultGenreTag(listOf("NSFW")) shouldBe true
-        // Suggestive is not adult: provider flag decides those.
+        VerseVibeSearch.hasAdultGenreTag(listOf(" adult ")) shouldBe false
+        VerseVibeSearch.hasAdultGenreTag(listOf("Adult Cast")) shouldBe false
+        VerseVibeSearch.hasAdultGenreTag(listOf("Erotica", "Drama")) shouldBe false
+        VerseVibeSearch.hasAdultGenreTag(listOf("18+")) shouldBe false
+        VerseVibeSearch.hasAdultGenreTag(listOf("NSFW")) shouldBe false
         VerseVibeSearch.hasAdultGenreTag(listOf("Ecchi", "Romance")) shouldBe false
         VerseVibeSearch.hasAdultGenreTag(listOf("Mature", "Seinen")) shouldBe false
         VerseVibeSearch.hasAdultGenreTag(emptyList()) shouldBe false
     }
 
     @Test
-    fun `known-adult candidate covers nsfw source or adult tag`() {
-        VerseVibeSearch.isKnownAdultCandidate(listOf("Action"), sourceIsNsfw = true) shouldBe true
-        VerseVibeSearch.isKnownAdultCandidate(listOf("Smut"), sourceIsNsfw = false) shouldBe true
+    fun `known-adult candidate is explicit or strong tag on nsfw source`() {
+        VerseVibeSearch.isKnownAdultCandidate(listOf("Hentai"), sourceIsNsfw = false) shouldBe true
+        VerseVibeSearch.isKnownAdultCandidate(listOf("Smut"), sourceIsNsfw = true) shouldBe true
+        VerseVibeSearch.isKnownAdultCandidate(listOf("Adult"), sourceIsNsfw = true) shouldBe true
+        // NSFW source alone and strong tag alone are allowed.
+        VerseVibeSearch.isKnownAdultCandidate(listOf("Action"), sourceIsNsfw = true) shouldBe false
+        VerseVibeSearch.isKnownAdultCandidate(listOf("Smut"), sourceIsNsfw = false) shouldBe false
+        VerseVibeSearch.isKnownAdultCandidate(listOf("Adult Cast"), sourceIsNsfw = true) shouldBe false
         VerseVibeSearch.isKnownAdultCandidate(listOf("Action"), sourceIsNsfw = false) shouldBe false
         VerseVibeSearch.isKnownAdultCandidate(emptyList(), sourceIsNsfw = false) shouldBe false
     }

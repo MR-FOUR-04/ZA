@@ -17,10 +17,11 @@ data class TrendingWork(
     val averageScore: Int?,
     val genres: List<String>,
     /**
-     * Provider 18+ flag. Adult works surface only at the ALL
-     * content tier; unknown values fail closed (hidden below ALL).
+     * Provider adult flag (AniList isAdult / Jikan Rx-hentai).
+     * Unknown values are allowed (false) per owner policy:
+     * only literal hentai is hidden below the ALL tier.
      */
-    val isAdult: Boolean = true,
+    val isAdult: Boolean = false,
 ) {
     val isAnime: Boolean
         get() = type == WorkType.ANIME

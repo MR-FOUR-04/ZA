@@ -132,9 +132,9 @@ data class VerseTopGenre(
     val activeSeconds: Long,
     /** Share of genre-weighted time, 0..1. */
     val share: Double,
-    /** The genre tag itself is an adult tag (hentai, smut, ...). */
+    /** The genre tag itself is explicit hentai (hentai/porn/xxx). */
     val isAdult: Boolean = false,
-    /** Portion of [activeSeconds] contributed by adult works. */
+    /** Portion of [activeSeconds] contributed by explicit-hentai works. */
     val adultSeconds: Long = 0,
 )
 

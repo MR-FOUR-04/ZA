@@ -1,6 +1,6 @@
 package tachiyomi.domain.calendar
 
-import mihon.domain.extension.manga.model.MangaContentWarning
+import tachiyomi.domain.work.AdultPolicy
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -57,64 +57,51 @@ data class MangaPrediction(
 
 /**
  * One future episode from AniList's airing schedule. [isAdult] is
- * nullable on purpose: AniList may omit it, and "unknown" must not
- * silently read as "safe" (see [CalendarAdultVerdict]).
+ * AniList's own flag: under the owner policy it never hides a work
+ * by itself (mature/ecchi/+18 works stay visible); only an
+ * explicit hentai tag in [genres] (AniList's genre list, e.g.
+ * "Hentai") or in the entry's own genres hides below ALL. See
+ * [CalendarAdultVerdict].
  */
 data class AiringEntry(
     val anilistId: Long,
     val episode: Int,
     val airingAtSec: Long,
     val isAdult: Boolean?,
+    val genres: List<String> = emptyList(),
 )
 
 /**
- * Fail-closed adult verdict for calendar rows and reminders.
- *
- * A work is hidden below the ALL content tier when any signal says
- * adult (explicit genre tag, NSFW-declared source extension, or
- * AniList `isAdult=true`) OR when no signal can prove it is not:
- * AniList verdict missing, no genre verdict, and the source
- * extension unknown (uninstalled, unloaded, or undeclared). Only a
- * known non-adult verdict passes: AniList `isAdult=false`, or a
- * source from an installed SAFE extension (or the local source)
- * with no adult genre tag. A MIXED extension proves nothing about
- * this particular work, so it stays unknown and fails closed.
- * Mirrors the reader panel gate's signals.
+ * Explicit-hentai verdict for calendar rows and reminders
+ * (owner policy 2026-12-25): only literally hentai/pornographic
+ * works hide below the ALL tier. Mature themes, ecchi, excess
+ * violence, a +18 rating, AniList `isAdult=true` alone, an
+ * NSFW/MIXED/unknown source extension and unknown verdicts all
+ * stay visible — nothing here fails closed. Signals: an explicit
+ * hentai tag on the entry itself or in AniList's genre list for
+ * the exact AniList id, plus [AdultPolicy]'s combination arm
+ * (confident AniList isAdult, or a strong entry tag such as
+ * adult/smut/erotica/r18, together with an NSFW source).
  */
 object CalendarAdultVerdict {
 
-    /**
-     * Extension warning as a source verdict: only SAFE proves a
-     * source non-adult and only NSFW proves it adult. MIXED (the
-     * extension carries both) and a missing warning are unknown.
-     */
-    fun sourceNsfw(warning: MangaContentWarning?): Boolean? = when (warning) {
-        MangaContentWarning.SAFE -> false
-        MangaContentWarning.NSFW -> true
-        MangaContentWarning.MIXED, null -> null
-    }
-
-    /**
-     * @param genreAdult explicit adult genre tag on the work.
-     * @param sourceNsfw true = NSFW extension, false = installed
-     *   SAFE (or local) source, null = MIXED or extension unknown.
-     * @param anilistAdult AniList verdict, null when absent/unknown
-     *   (always null for manga, which has no AniList fetch here).
-     */
     fun isAdultHidden(
-        genreAdult: Boolean,
-        sourceNsfw: Boolean?,
-        anilistAdult: Boolean? = null,
-    ): Boolean = when {
-        genreAdult || sourceNsfw == true || anilistAdult == true -> true
-
-        anilistAdult == false -> false
-
-        sourceNsfw == false -> false
-
-        // Nothing proves this work is not adult: fail closed.
-        else -> true
-    }
+        entryGenres: Collection<String>?,
+        metadataGenres: Collection<String>? = null,
+        metadataIsAdult: Boolean = false,
+        metadataConfidence: Int = 0,
+        sourceIsNsfw: Boolean = false,
+    ): Boolean = AdultPolicy.hasExplicitTag(entryGenres) ||
+        // AniList genres here come from the exact tracked id,
+        // so an explicit tag there is identity-grade evidence.
+        AdultPolicy.hasExplicitTag(metadataGenres) ||
+        AdultPolicy.isExplicitHentai(
+            entryGenres = entryGenres,
+            metadataGenres = metadataGenres,
+            metadataIsAdult = metadataIsAdult,
+            metadataConfidence = metadataConfidence,
+            sourceIsNsfw = sourceIsNsfw,
+        )
 }
 
 /**
@@ -135,8 +122,9 @@ data class CalendarItem(
     val exact: Boolean,
     val confidence: PredictionConfidence?,
     /**
-     * Adult or adult-unknown (fail-closed, [CalendarAdultVerdict]):
-     * hidden below the ALL tier and title-masked in notifications.
+     * Explicit hentai only ([CalendarAdultVerdict]): hidden below
+     * the ALL tier and title-masked in notifications. Mature/+18
+     * works carry false and stay visible.
      */
     val isAdult: Boolean,
     val muted: Boolean,

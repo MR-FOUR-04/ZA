@@ -230,35 +230,36 @@ class VerseRecapLogicTest {
     }
 
     @Test
-    fun `adult gate fails closed below ALL, wire key separates kinds`() {
-        VerseRecapLogic.adultBlocked(isAdult = null, showAdult = false) shouldBe true
-        VerseRecapLogic.adultBlocked(isAdult = true, showAdult = false) shouldBe true
+    fun `adult gate blocks explicit hentai only below ALL, wire key separates kinds`() {
+        // Unknown / mature / provider-adult alone are allowed.
+        VerseRecapLogic.adultBlocked(isAdult = null, showAdult = false) shouldBe false
+        VerseRecapLogic.adultBlocked(isAdult = true, showAdult = false) shouldBe false
         VerseRecapLogic.adultBlocked(isAdult = false, showAdult = false) shouldBe false
         VerseRecapLogic.adultBlocked(isAdult = null, showAdult = true) shouldBe false
-        VerseRecapLogic.adultBlocked(isAdult = true, showAdult = true) shouldBe false
-        // Explicit adult genre tag overrides proven non-adult below ALL.
+        // Explicit hentai tag blocks below ALL, passes at ALL.
         VerseRecapLogic.adultBlocked(
             isAdult = false,
             showAdult = false,
             genres = listOf("Action", "Hentai"),
         ) shouldBe true
         VerseRecapLogic.adultBlocked(
-            isAdult = false,
-            showAdult = false,
-            genres = listOf("Action", "Ecchi"),
+            isAdult = null,
+            showAdult = true,
+            genres = listOf("Hentai"),
         ) shouldBe false
-        // NSFW-declared source overrides too; ALL tier still passes.
+        // Ecchi/mature/broad tags and NSFW source alone are allowed.
         VerseRecapLogic.adultBlocked(
             isAdult = false,
+            showAdult = false,
+            genres = listOf("Action", "Ecchi", "Smut", "Adult"),
+            sourceIsNsfw = true,
+        ) shouldBe false
+        // Confirmed metadata isAdult + NSFW source is explicit.
+        VerseRecapLogic.adultBlocked(
+            isAdult = true,
             showAdult = false,
             sourceIsNsfw = true,
         ) shouldBe true
-        VerseRecapLogic.adultBlocked(
-            isAdult = false,
-            showAdult = true,
-            genres = listOf("Hentai"),
-            sourceIsNsfw = true,
-        ) shouldBe false
         VerseRecapLogic.wireWorkKey("7/42", "chapter") shouldBe "7/42#chapter"
         VerseRecapLogic.wireWorkKey("7/42", "episode") shouldBe "7/42#episode"
     }

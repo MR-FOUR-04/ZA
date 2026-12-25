@@ -11,8 +11,9 @@ import kotlinx.serialization.Serializable
  * (or boundary.chapter/episode), lang, length (short|standard|detailed),
  * tier (A|B|C), chapterTitles [{n,title}], dialogue (one string),
  * synopsis, plus question/history [{role,content}] for ask-work.
- * Adult gate fields [VerseRecapRequest.isAdult] (fail-closed true when
- * identity is unknown) and [VerseRecapRequest.adultAllowed] (true only
+ * Adult gate fields [VerseRecapRequest.isAdult] (explicit-hentai
+ * verdict only; mature/unknown send false) and
+ * [VerseRecapRequest.adultAllowed] (true only
  * at the ALL content tier) ARE read server-side: isAdult && !adultAllowed
  * is rejected with `adult_blocked`. Other client-only evidence
  * (characters, genres, title variants) is never sent.

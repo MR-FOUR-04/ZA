@@ -47,6 +47,16 @@ data class VerseTranslatePageRequest(
     val chapterKey: String,
     val pageIndex: Int,
     val pagesTotal: Int,
+    /**
+     * Explicit-hentai verdict only (owner policy: mature/unknown
+     * send false). No defaults on purpose: with encodeDefaults off
+     * a defaulted false would be dropped from the JSON. The backend
+     * gate is isAdult && !adultAllowed -> adult_blocked; older
+     * backends ignore both fields.
+     */
+    val isAdult: Boolean,
+    /** True only at the ALL content tier. */
+    val adultAllowed: Boolean,
 )
 
 @Serializable
