@@ -1712,4 +1712,14 @@
     <string name="verse_sources_language_tip">İpucu: daha zengin sonuçlar ve daha iyi veriler için dilinizdeki tüm kaynakları kurun.</string>
     <string name="verse_home_for_you">Senin için</string>
     <string name="verse_playback_failed">Bu bölüm %1$s kaynağından oynatılamadı. Başka bir sunucu veya kaynak deneyin.</string>
+    <string name="verse_translate_action">Çevir</string>
+    <string name="verse_translate_title">Bölümü çevir</string>
+    <string name="verse_translate_translating">Çevriliyor…</string>
+    <string name="verse_translate_enabled">Çeviri açık</string>
+    <string name="verse_translate_disabled">Çeviri kapalı</string>
+    <string name="verse_translate_sign_in">Bölümleri çevirmek için giriş yapın</string>
+    <string name="verse_translate_daily_limit">Günlük çeviri sınırına ulaşıldı. %1$s saatinde sıfırlanır.</string>
+    <string name="verse_translate_unavailable">Çeviri şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
+    <string name="verse_translate_style_formal">Resmî Arapça</string>
+    <string name="verse_translate_style_dialect">Lehçe (Darija)</string>
 </resources>

@@ -1697,4 +1697,14 @@
     <string name="verse_sources_language_tip">提示：安裝您語言的所有來源，以獲得更豐富的結果和更好的資料。</string>
     <string name="verse_home_for_you">為你推薦</string>
     <string name="verse_playback_failed">無法從 %1$s 播放此集。請嘗試其他伺服器或來源。</string>
+    <string name="verse_translate_action">翻譯</string>
+    <string name="verse_translate_title">翻譯章節</string>
+    <string name="verse_translate_translating">翻譯中…</string>
+    <string name="verse_translate_enabled">翻譯已開啟</string>
+    <string name="verse_translate_disabled">翻譯已關閉</string>
+    <string name="verse_translate_sign_in">登入後即可翻譯章節</string>
+    <string name="verse_translate_daily_limit">已達到每日翻譯上限，將於 %1$s 重置。</string>
+    <string name="verse_translate_unavailable">翻譯暫時無法使用，請稍後再試。</string>
+    <string name="verse_translate_style_formal">正式阿拉伯語</string>
+    <string name="verse_translate_style_dialect">方言（達里賈）</string>
 </resources>

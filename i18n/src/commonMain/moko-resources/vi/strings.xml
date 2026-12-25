@@ -1696,4 +1696,14 @@
     <string name="verse_sources_language_tip">Mẹo: cài đặt tất cả nguồn bằng ngôn ngữ của bạn để có kết quả phong phú và dữ liệu tốt hơn.</string>
     <string name="verse_home_for_you">Dành cho bạn</string>
     <string name="verse_playback_failed">Không thể phát tập này từ %1$s. Hãy thử máy chủ hoặc nguồn khác.</string>
+    <string name="verse_translate_action">Dịch</string>
+    <string name="verse_translate_title">Dịch chương</string>
+    <string name="verse_translate_translating">Đang dịch…</string>
+    <string name="verse_translate_enabled">Đã bật dịch</string>
+    <string name="verse_translate_disabled">Đã tắt dịch</string>
+    <string name="verse_translate_sign_in">Đăng nhập để dịch chương</string>
+    <string name="verse_translate_daily_limit">Đã đạt giới hạn dịch hằng ngày. Đặt lại lúc %1$s.</string>
+    <string name="verse_translate_unavailable">Bản dịch hiện không khả dụng. Hãy thử lại sau.</string>
+    <string name="verse_translate_style_formal">Tiếng Ả Rập trang trọng</string>
+    <string name="verse_translate_style_dialect">Phương ngữ (Darija)</string>
 </resources>

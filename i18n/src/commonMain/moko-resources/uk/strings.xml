@@ -1677,4 +1677,14 @@
     <string name="verse_sources_language_tip">Порада: встановіть усі джерела вашою мовою для повніших результатів і кращих даних.</string>
     <string name="verse_home_for_you">Для вас</string>
     <string name="verse_playback_failed">Не вдалося відтворити цю серію з %1$s. Спробуйте інший сервер або джерело.</string>
+    <string name="verse_translate_action">Перекласти</string>
+    <string name="verse_translate_title">Перекласти розділ</string>
+    <string name="verse_translate_translating">Переклад…</string>
+    <string name="verse_translate_enabled">Переклад увімкнено</string>
+    <string name="verse_translate_disabled">Переклад вимкнено</string>
+    <string name="verse_translate_sign_in">Увійдіть, щоб перекладати розділи</string>
+    <string name="verse_translate_daily_limit">Досягнуто денного ліміту перекладу. Скидання о %1$s.</string>
+    <string name="verse_translate_unavailable">Переклад зараз недоступний. Спробуйте пізніше.</string>
+    <string name="verse_translate_style_formal">Формальна арабська</string>
+    <string name="verse_translate_style_dialect">Діалект (даріджа)</string>
 </resources>
