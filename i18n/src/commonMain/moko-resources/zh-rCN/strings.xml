@@ -852,8 +852,8 @@
 
     
     <string name="pref_manga_content_tier">内容级别</string>
-    <string name="pref_manga_content_tier_safe_only">隐藏 18+</string>
-    <string name="pref_manga_content_tier_all">全部，包括 NSFW (18+)</string>
+    <string name="pref_manga_content_tier_safe_only">仅隐藏里番</string>
+    <string name="pref_manga_content_tier_all">全部，包括里番</string>
     <string name="unified_search_title">统一搜索</string>
     <string name="unified_search_hint">搜索你的所有源…</string>
     <string name="unified_search_tab_all">全部</string>
@@ -1089,7 +1089,7 @@
     <string name="verse_profile_group_help">帮助与关于</string>
     <string name="verse_profile_advanced">高级</string>
     <string name="verse_profile_advanced_subtitle">阅读器、播放器等</string>
-    <string name="verse_profile_content_tier_message">隐藏 18+ 会隐藏 18+ 标题和成人来源。混合来源仍会显示。显示全部内容需要设备确认。</string>
+    <string name="verse_profile_content_tier_message">隐藏里番只会隐藏明确的里番标题。成人向、卖肉和暴力18+作品仍会显示。显示全部需要设备确认。</string>
 
     
     <string name="verse_first_run_title">选择你的语言</string>
@@ -1977,7 +1977,7 @@
     <string name="verse_onboard_welcome_title">欢迎来到 Verse</string>
     <string name="verse_onboard_welcome_body">韩漫、漫画和动漫汇集在一个书库中。只需一次搜索，就能在一个地方阅读和观看所有内容。</string>
     <string name="verse_onboard_sources_title">添加你的来源</string>
-    <string name="verse_onboard_sources_body">Verse 没有内置目录：由你添加喜欢的来源。英文和阿拉伯文来源已默认准备好，搜索会将你所有来源的结果混合在一起，界面简洁不杂乱。</string>
+    <string name="verse_onboard_sources_body">Verse 没有内置目录：由你添加喜欢的来源。英文和阿拉伯文来源已默认准备好，搜索会将你所有来源的结果混合在一起，界面简洁不杂乱。内容设置只隐藏明确的里番；成人向作品仍会显示。</string>
     <string name="verse_onboard_translate_title">翻译任意章节</string>
     <string name="verse_onboard_translate_body">用你的语言阅读章节，新文字会直接显示在对话框中。最多可排队 50 章，并可选择离线下载或仅在线阅读。每台设备每天最多翻译 50 章，因为 AI 翻译需要消耗服务器时间。</string>
     <string name="verse_onboard_import_title">导入你的书库</string>
@@ -2008,8 +2008,8 @@
     <string name="verse_onboard_wn2_body">分享分镜卡片，在有防剧透保护的情况下评论页面，回到作品时获取无剧透回顾。</string>
     <string name="verse_onboard_wn3_title">日历与上色</string>
     <string name="verse_onboard_wn3_body">带智能通知的更新日历，以及在设备上为黑白页面上色和增强（可选下载，约 70 MB）。</string>
-    <string name="verse_onboard_wn4_title">统计与周报</string>
-    <string name="verse_onboard_wn4_body">带连续天数的阅读统计和周报通知。</string>
+    <string name="verse_onboard_wn4_title">统计、周报、派对</string>
+    <string name="verse_onboard_wn4_body">阅读统计与连续记录、每周报告通知，以及同步一起阅读或观看的派对。</string>
     <string name="verse_calendar_airing_body">第 %1$s 集将在约 1 小时后播出，时间 %2$s</string>
     <string name="verse_calendar_airing_reminders">播出提醒</string>
     <string name="verse_calendar_airing_reminders_body">新一集播出前约 1 小时发送一条通知。仅适用于你已开始观看的动漫。</string>
@@ -2030,8 +2030,8 @@
     <string name="verse_calendar_filter_anime">动漫</string>
     <string name="verse_calendar_filter_manga">漫画</string>
     <string name="verse_calendar_generic_work">书库中的一部作品</string>
-    <string name="verse_calendar_hide_adult_titles">在通知中隐藏成人作品标题</string>
-    <string name="verse_calendar_hide_adult_titles_body">成人作品将以通用标签显示，而不显示其标题。</string>
+    <string name="verse_calendar_hide_adult_titles">在通知中隐藏里番标题</string>
+    <string name="verse_calendar_hide_adult_titles_body">明确的里番作品会以通用标签代替标题显示。成人向作品保留标题。</string>
     <string name="verse_calendar_insufficient_hint">章节历史不足，暂时无法预测你书库中 %1$d 部漫画的更新日期。</string>
     <string name="verse_calendar_irregular">更新不定期</string>
     <string name="verse_calendar_load_failed">无法加载日历。请检查网络连接后重试。</string>
@@ -2138,7 +2138,7 @@
     <string name="verse_stats_active_days">活跃天数</string>
     <string name="verse_stats_active_time">活跃时长</string>
     <string name="verse_stats_activity_heatmap">活跃度</string>
-    <string name="verse_stats_adult_work_hidden">成人作品已隐藏</string>
+    <string name="verse_stats_adult_work_hidden">里番作品已隐藏</string>
     <string name="verse_stats_avg_session">平均每次时长</string>
     <string name="verse_stats_best_day">最佳一天</string>
     <string name="verse_stats_chapters_read">已读章节</string>
@@ -2156,7 +2156,7 @@
     <string name="verse_stats_hide_genres">隐藏类型</string>
     <string name="verse_stats_hide_time">隐藏时长</string>
     <string name="verse_stats_hide_titles">隐藏标题</string>
-    <string name="verse_stats_include_adult_titles">包含成人作品标题</string>
+    <string name="verse_stats_include_adult_titles">包含里番标题</string>
     <string name="verse_stats_level">等级 %1$d</string>
     <string name="verse_stats_level_label">等级</string>
     <string name="verse_stats_level_title_1">新读者</string>
@@ -2223,4 +2223,67 @@
     <string name="verse_wrapped_persona_verse_reader">Verse 读者</string>
     <string name="verse_wrapped_warming_up">你的 Wrapped 正在预热。再多读一点就会解锁。</string>
     <string name="verse_wrapped_year">年</string>
+    <string name="verse_party_adult_blocked">这个派对是明确的里番作品，已被你的内容设置隐藏。成人向作品不会被屏蔽。</string>
+    <string name="verse_party_bar_create">开启派对</string>
+    <string name="verse_party_bar_host_syncing">你是房主，正在同步</string>
+    <string name="verse_party_bar_members">%1$d 人在线，共 %2$d 人</string>
+    <string name="verse_party_bar_search_title">查找此作品</string>
+    <string name="verse_party_bar_wrong_work">派对正在看《%1$s》</string>
+    <string name="verse_party_chat_hint">给派对发消息…</string>
+    <string name="verse_party_chat_title">派对聊天</string>
+    <string name="verse_party_code_hint">例如 ABC234</string>
+    <string name="verse_party_code_label">派对代码</string>
+    <string name="verse_party_create">创建派对</string>
+    <string name="verse_party_create_body">打开一部作品、章节或剧集，然后从那里创建派对。朋友可用你的代码加入。</string>
+    <string name="verse_party_create_from_work">为《%1$s》开启派对。朋友可用你的代码加入，并跟随你的页码或剧集。</string>
+    <string name="verse_party_create_title">创建派对</string>
+    <string name="verse_party_end">结束派对</string>
+    <string name="verse_party_end_confirm">为所有人结束此派对？</string>
+    <string name="verse_party_entry_subtitle">同步一起阅读或观看</string>
+    <string name="verse_party_error_generic">出错了。请重试。</string>
+    <string name="verse_party_follow_host">跟随房主</string>
+    <string name="verse_party_follow_host_body">自动同步到房主的章节、页码或剧集。</string>
+    <string name="verse_party_full">此派对已满员。</string>
+    <string name="verse_party_held_message">消息已保留，等待审核。</string>
+    <string name="verse_party_host_badge">房主</string>
+    <string name="verse_party_invalid_code">该代码无效。请检查后重试。</string>
+    <string name="verse_party_invite_share_text">加入我为《%1$s》创建的 Verse 派对。代码：%2$s\n%3$s</string>
+    <string name="verse_party_join">加入</string>
+    <string name="verse_party_join_title">加入派对</string>
+    <string name="verse_party_kick">移除</string>
+    <string name="verse_party_kick_confirm">将 %1$s 从此派对移除？</string>
+    <string name="verse_party_leave">离开派对</string>
+    <string name="verse_party_members_count">成员 · %1$d 人在线，共 %2$d 人</string>
+    <string name="verse_party_not_found">未找到使用该代码的派对。它可能已结束。</string>
+    <string name="verse_party_notice_ended">房主已结束派对。</string>
+    <string name="verse_party_notice_expired">派对已过期。</string>
+    <string name="verse_party_notice_host_left">房主已离开。派对已结束。</string>
+    <string name="verse_party_notice_kicked">你已被移出派对。</string>
+    <string name="verse_party_offline_member">离线</string>
+    <string name="verse_party_online_member">在线</string>
+    <string name="verse_party_own_source_note">每个人都从自己的来源打开作品。Verse 不分享章节或剧集。</string>
+    <string name="verse_party_position_anime">第 %1$s 集 · %2$s</string>
+    <string name="verse_party_position_manga">第 %1$s 章 · 第 %2$d 页</string>
+    <string name="verse_party_preview_host">房主：%1$s · 成员 %2$d/%3$d</string>
+    <string name="verse_party_reconnecting">正在重新连接…</string>
+    <string name="verse_party_sign_in_required">登录后才能创建或加入派对。</string>
+    <string name="verse_party_spoiler_body">房主已看到章节/剧集 %1$s。加入可能会剧透前面的内容。</string>
+    <string name="verse_party_spoiler_join_anyway">仍要加入</string>
+    <string name="verse_party_spoiler_title">剧透警告</string>
+    <string name="verse_party_sync_toggle">房主同步</string>
+    <string name="verse_party_sync_toggle_body">开启后，跟随你的成员会同步到你的章节、页码或剧集。</string>
+    <string name="verse_party_title">派对</string>
+    <string name="verse_party_kicked_blocked">You were removed from this party and cannot rejoin it.</string>
+    <string name="verse_party_chat_banned">You are temporarily banned from commenting.</string>
+    <string name="verse_party_chat_duplicate">That message was already sent.</string>
+    <string name="verse_party_chat_daily_limit">Daily party chat limit reached. Try again tomorrow.</string>
+    <string name="verse_party_preview_chapter">Host is at chapter/episode %1$s</string>
+    <string name="verse_party_chapter_changed">Host moved to chapter/episode %1$s</string>
+    <string name="verse_party_load_host_chapter">Load it</string>
+    <string name="verse_party_leave_confirm">Leave this party?</string>
+    <string name="verse_party_host_leave_confirm">You are the host. Leaving ends the party for everyone.</string>
+    <string name="verse_party_switch_confirm">Leave your current party and join %1$s?</string>
+    <string name="verse_party_resume">Resume party %1$s</string>
+    <string name="verse_party_sync_failed">Party sync is failing. Guests may not see your position.</string>
+    <string name="verse_party_leave_failed">Could not leave the party. Check your connection and try again.</string>
 </resources>

@@ -840,8 +840,8 @@
 
     
     <string name="pref_manga_content_tier">Mức nội dung</string>
-    <string name="pref_manga_content_tier_safe_only">Ẩn 18+</string>
-    <string name="pref_manga_content_tier_all">Tất cả, gồm NSFW (18+)</string>
+    <string name="pref_manga_content_tier_safe_only">Chỉ ẩn hentai</string>
+    <string name="pref_manga_content_tier_all">Tất cả, gồm cả hentai</string>
     <string name="unified_search_title">Tìm kiếm thống nhất</string>
     <string name="unified_search_hint">Tìm trong mọi nguồn của bạn…</string>
     <string name="unified_search_tab_all">Tất cả</string>
@@ -1077,7 +1077,7 @@
     <string name="verse_profile_group_help">Trợ giúp và giới thiệu</string>
     <string name="verse_profile_advanced">Nâng cao</string>
     <string name="verse_profile_advanced_subtitle">Trình đọc, trình phát và hơn nữa</string>
-    <string name="verse_profile_content_tier_message">Ẩn 18+ sẽ ẩn các tiêu đề 18+ và nguồn người lớn. Nguồn hỗn hợp vẫn hiển thị. Hiển thị mọi thứ cần xác nhận trên thiết bị của bạn.</string>
+    <string name="verse_profile_content_tier_message">Ẩn hentai chỉ ẩn các tựa hentai rõ ràng. Tác phẩm trưởng thành, ecchi và bạo lực 18+ vẫn hiển thị. Hiển thị tất cả cần xác nhận trên thiết bị.</string>
 
     
     <string name="verse_first_run_title">Chọn ngôn ngữ của bạn</string>
@@ -1965,7 +1965,7 @@
     <string name="verse_onboard_welcome_title">Chào mừng đến với Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga và anime trong cùng một thư viện. Đọc và xem mọi thứ ở một nơi, chỉ với một lần tìm kiếm.</string>
     <string name="verse_onboard_sources_title">Thêm nguồn của bạn</string>
-    <string name="verse_onboard_sources_body">Verse không có danh mục tích hợp sẵn: bạn tự thêm các nguồn mình thích. Tiếng Anh và tiếng Ả Rập đã sẵn sàng theo mặc định, và tìm kiếm trộn lẫn tất cả các nguồn của bạn, không gây rối mắt.</string>
+    <string name="verse_onboard_sources_body">Verse không có danh mục tích hợp sẵn: bạn tự thêm các nguồn mình thích. Tiếng Anh và tiếng Ả Rập đã sẵn sàng theo mặc định, và tìm kiếm trộn lẫn tất cả các nguồn của bạn, không gây rối mắt. Cài đặt nội dung chỉ ẩn hentai rõ ràng; tác phẩm trưởng thành vẫn hiển thị.</string>
     <string name="verse_onboard_translate_title">Dịch bất kỳ chương nào</string>
     <string name="verse_onboard_translate_body">Đọc chương bằng ngôn ngữ của bạn, với chữ mới nằm ngay trong bong bóng thoại. Xếp hàng tối đa 50 chương và chọn tải xuống ngoại tuyến hoặc chỉ đọc trực tuyến. Giới hạn: 50 chương đã dịch mỗi ngày cho mỗi thiết bị, vì dịch bằng AI tốn thời gian máy chủ.</string>
     <string name="verse_onboard_import_title">Mang theo thư viện của bạn</string>
@@ -1996,8 +1996,8 @@
     <string name="verse_onboard_wn2_body">Chia sẻ thẻ khung truyện, bình luận trên các trang với lớp bảo vệ chống lộ nội dung, và nhận bản tóm tắt an toàn khi bạn quay lại một tác phẩm.</string>
     <string name="verse_onboard_wn3_title">Lịch phát hành và tô màu</string>
     <string name="verse_onboard_wn3_body">Lịch phát hành với thông báo thông minh, cùng tính năng tô màu và nâng cao chất lượng ngay trên thiết bị cho các trang đen trắng (tải xuống tùy chọn khoảng 70 MB).</string>
-    <string name="verse_onboard_wn4_title">Thống kê, báo cáo tuần</string>
-    <string name="verse_onboard_wn4_body">Thống kê đọc truyện với chuỗi ngày và thông báo báo cáo hằng tuần.</string>
+    <string name="verse_onboard_wn4_title">Thống kê, báo cáo tuần, phòng chung</string>
+    <string name="verse_onboard_wn4_body">Thống kê đọc với chuỗi ngày, thông báo báo cáo tuần và phòng chung để đọc hoặc xem cùng nhau đồng bộ.</string>
     <string name="verse_calendar_airing_body">Tập %1$s phát sóng trong khoảng một giờ nữa, lúc %2$s</string>
     <string name="verse_calendar_airing_reminders">Nhắc phát sóng</string>
     <string name="verse_calendar_airing_reminders_body">Một thông báo khoảng một giờ trước khi tập mới phát sóng. Chỉ cho anime đã bắt đầu xem.</string>
@@ -2018,8 +2018,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Một tác phẩm trong thư viện</string>
-    <string name="verse_calendar_hide_adult_titles">Ẩn tiêu đề người lớn trong thông báo</string>
-    <string name="verse_calendar_hide_adult_titles_body">Tác phẩm người lớn được hiển thị bằng nhãn chung thay vì tiêu đề.</string>
+    <string name="verse_calendar_hide_adult_titles">Ẩn tựa hentai trong thông báo</string>
+    <string name="verse_calendar_hide_adult_titles_body">Tác phẩm hentai rõ ràng hiển thị nhãn chung thay vì tựa. Tác phẩm trưởng thành giữ nguyên tựa.</string>
     <string name="verse_calendar_insufficient_hint">Chưa đủ lịch sử chương để dự đoán ngày cho %1$d manga trong thư viện.</string>
     <string name="verse_calendar_irregular">lịch không đều</string>
     <string name="verse_calendar_load_failed">Không tải được lịch. Kiểm tra kết nối và thử lại.</string>
@@ -2126,7 +2126,7 @@
     <string name="verse_stats_active_days">Ngày hoạt động</string>
     <string name="verse_stats_active_time">Thời gian hoạt động</string>
     <string name="verse_stats_activity_heatmap">Hoạt động</string>
-    <string name="verse_stats_adult_work_hidden">Tác phẩm người lớn đã ẩn</string>
+    <string name="verse_stats_adult_work_hidden">Tác phẩm hentai đã ẩn</string>
     <string name="verse_stats_avg_session">Phiên trung bình</string>
     <string name="verse_stats_best_day">Ngày tốt nhất</string>
     <string name="verse_stats_chapters_read">Chương đã đọc</string>
@@ -2144,7 +2144,7 @@
     <string name="verse_stats_hide_genres">Ẩn thể loại</string>
     <string name="verse_stats_hide_time">Ẩn thời gian</string>
     <string name="verse_stats_hide_titles">Ẩn tiêu đề</string>
-    <string name="verse_stats_include_adult_titles">Bao gồm tiêu đề người lớn</string>
+    <string name="verse_stats_include_adult_titles">Bao gồm tựa hentai</string>
     <string name="verse_stats_level">Cấp %1$d</string>
     <string name="verse_stats_level_label">Cấp</string>
     <string name="verse_stats_level_title_1">Người đọc mới</string>
@@ -2211,4 +2211,67 @@
     <string name="verse_wrapped_persona_verse_reader">Người đọc Verse</string>
     <string name="verse_wrapped_warming_up">Wrapped đang khởi động. Đọc thêm một chút và sẽ mở khóa.</string>
     <string name="verse_wrapped_year">Năm</string>
+    <string name="verse_party_adult_blocked">Phòng này dành cho tác phẩm hentai rõ ràng và bị ẩn bởi cài đặt nội dung của bạn. Tác phẩm trưởng thành không bị chặn.</string>
+    <string name="verse_party_bar_create">Bắt đầu phòng chung</string>
+    <string name="verse_party_bar_host_syncing">Bạn là chủ phòng và đang đồng bộ</string>
+    <string name="verse_party_bar_members">%1$d đang trực tuyến trên %2$d</string>
+    <string name="verse_party_bar_search_title">Tìm tác phẩm này</string>
+    <string name="verse_party_bar_wrong_work">Phòng chung đang ở %1$s</string>
+    <string name="verse_party_chat_hint">Nhắn tin cho phòng chung…</string>
+    <string name="verse_party_chat_title">Trò chuyện phòng chung</string>
+    <string name="verse_party_code_hint">vd. ABC234</string>
+    <string name="verse_party_code_label">Mã phòng chung</string>
+    <string name="verse_party_create">Tạo phòng chung</string>
+    <string name="verse_party_create_body">Mở một tác phẩm, chương hoặc tập, rồi tạo phòng chung từ đó. Bạn bè tham gia bằng mã của bạn.</string>
+    <string name="verse_party_create_from_work">Bắt đầu phòng chung cho %1$s. Bạn bè có thể tham gia bằng mã của bạn và theo trang hoặc tập của bạn.</string>
+    <string name="verse_party_create_title">Tạo phòng chung</string>
+    <string name="verse_party_end">Kết thúc phòng chung</string>
+    <string name="verse_party_end_confirm">Kết thúc phòng chung này cho mọi người?</string>
+    <string name="verse_party_entry_subtitle">Đọc hoặc xem cùng nhau đồng bộ</string>
+    <string name="verse_party_error_generic">Đã xảy ra lỗi. Vui lòng thử lại.</string>
+    <string name="verse_party_follow_host">Theo chủ phòng</string>
+    <string name="verse_party_follow_host_body">Tự động chuyển đến chương, trang hoặc tập của chủ phòng.</string>
+    <string name="verse_party_full">Phòng chung này đã đầy.</string>
+    <string name="verse_party_held_message">Tin nhắn đang chờ kiểm duyệt.</string>
+    <string name="verse_party_host_badge">Chủ phòng</string>
+    <string name="verse_party_invalid_code">Mã đó không hợp lệ. Hãy kiểm tra và thử lại.</string>
+    <string name="verse_party_invite_share_text">Tham gia phòng chung Verse của tôi cho %1$s. Mã: %2$s\n%3$s</string>
+    <string name="verse_party_join">Tham gia</string>
+    <string name="verse_party_join_title">Tham gia phòng chung</string>
+    <string name="verse_party_kick">Loại bỏ</string>
+    <string name="verse_party_kick_confirm">Loại %1$s khỏi phòng chung này?</string>
+    <string name="verse_party_leave">Rời phòng chung</string>
+    <string name="verse_party_members_count">Thành viên · %1$d đang trực tuyến trên %2$d</string>
+    <string name="verse_party_not_found">Không tìm thấy phòng chung với mã đó. Phòng có thể đã kết thúc.</string>
+    <string name="verse_party_notice_ended">Chủ phòng đã kết thúc phòng chung.</string>
+    <string name="verse_party_notice_expired">Phòng chung đã hết hạn.</string>
+    <string name="verse_party_notice_host_left">Chủ phòng đã rời đi. Phòng chung đã kết thúc.</string>
+    <string name="verse_party_notice_kicked">Bạn đã bị loại khỏi phòng chung.</string>
+    <string name="verse_party_offline_member">Ngoại tuyến</string>
+    <string name="verse_party_online_member">Trực tuyến</string>
+    <string name="verse_party_own_source_note">Mỗi người mở tác phẩm từ nguồn của riêng mình. Verse không chia sẻ chương hay tập.</string>
+    <string name="verse_party_position_anime">Tập %1$s · %2$s</string>
+    <string name="verse_party_position_manga">Chương %1$s · Trang %2$d</string>
+    <string name="verse_party_preview_host">Chủ phòng: %1$s · %2$d/%3$d thành viên</string>
+    <string name="verse_party_reconnecting">Đang kết nối lại…</string>
+    <string name="verse_party_sign_in_required">Đăng nhập để tạo hoặc tham gia phòng chung.</string>
+    <string name="verse_party_spoiler_body">Chủ phòng đã ở chương/tập %1$s. Tham gia có thể làm lộ nội dung trước đó.</string>
+    <string name="verse_party_spoiler_join_anyway">Vẫn tham gia</string>
+    <string name="verse_party_spoiler_title">Cảnh báo tiết lộ nội dung</string>
+    <string name="verse_party_sync_toggle">Đồng bộ với chủ phòng</string>
+    <string name="verse_party_sync_toggle_body">Khi bật, các thành viên theo bạn sẽ chuyển đến chương, trang hoặc tập của bạn.</string>
+    <string name="verse_party_title">Phòng chung</string>
+    <string name="verse_party_kicked_blocked">You were removed from this party and cannot rejoin it.</string>
+    <string name="verse_party_chat_banned">You are temporarily banned from commenting.</string>
+    <string name="verse_party_chat_duplicate">That message was already sent.</string>
+    <string name="verse_party_chat_daily_limit">Daily party chat limit reached. Try again tomorrow.</string>
+    <string name="verse_party_preview_chapter">Host is at chapter/episode %1$s</string>
+    <string name="verse_party_chapter_changed">Host moved to chapter/episode %1$s</string>
+    <string name="verse_party_load_host_chapter">Load it</string>
+    <string name="verse_party_leave_confirm">Leave this party?</string>
+    <string name="verse_party_host_leave_confirm">You are the host. Leaving ends the party for everyone.</string>
+    <string name="verse_party_switch_confirm">Leave your current party and join %1$s?</string>
+    <string name="verse_party_resume">Resume party %1$s</string>
+    <string name="verse_party_sync_failed">Party sync is failing. Guests may not see your position.</string>
+    <string name="verse_party_leave_failed">Could not leave the party. Check your connection and try again.</string>
 </resources>

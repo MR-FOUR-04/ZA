@@ -856,8 +856,8 @@
 
     
     <string name="pref_manga_content_tier">İçerik düzeyi</string>
-    <string name="pref_manga_content_tier_safe_only">18+ gizle</string>
-    <string name="pref_manga_content_tier_all">Tümü, NSFW dahil (18+)</string>
+    <string name="pref_manga_content_tier_safe_only">Yalnızca hentaiyi gizle</string>
+    <string name="pref_manga_content_tier_all">Hentai dahil her şey</string>
     <string name="unified_search_title">Birleşik arama</string>
     <string name="unified_search_hint">Tüm kaynaklarında ara…</string>
     <string name="unified_search_tab_all">Tümü</string>
@@ -1093,7 +1093,7 @@
     <string name="verse_profile_group_help">Yardım ve hakkında</string>
     <string name="verse_profile_advanced">Gelişmiş</string>
     <string name="verse_profile_advanced_subtitle">Okuyucu, oynatıcı ve daha fazlası</string>
-    <string name="verse_profile_content_tier_message">18+ gizlemek, 18+ başlıkları ve yetişkin kaynaklarını gizler. Karma kaynaklar görünür kalır. Her şeyi göstermek cihaz onayı ister.</string>
+    <string name="verse_profile_content_tier_message">Hentaiyi gizlemek yalnızca açık hentai başlıklarını gizler. Olgun, ecchi ve şiddet içeren 18+ eserler görünür kalır. Her şeyi göstermek cihaz onayı ister.</string>
 
     
     <string name="verse_first_run_title">Dilinizi seçin</string>
@@ -1981,7 +1981,7 @@
     <string name="verse_onboard_welcome_title">Verse\'a hoş geldin</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga ve anime tek bir kütüphanede. Her şeyi tek yerde, tek aramayla oku ve izle.</string>
     <string name="verse_onboard_sources_title">Kaynaklarını ekle</string>
-    <string name="verse_onboard_sources_body">Verse\'un yerleşik bir kataloğu yok: sevdiğin kaynakları sen eklersin. İngilizce ve Arapça varsayılan olarak hazır ve arama tüm kaynaklarını karıştırır, ortalık karışmadan.</string>
+    <string name="verse_onboard_sources_body">Verse\'un yerleşik bir kataloğu yok: sevdiğin kaynakları sen eklersin. İngilizce ve Arapça varsayılan olarak hazır ve arama tüm kaynaklarını karıştırır, ortalık karışmadan. İçerik ayarı yalnızca açık hentaiyi gizler; olgun eserler görünür kalır.</string>
     <string name="verse_onboard_translate_title">Her bölümü çevir</string>
     <string name="verse_onboard_translate_body">Bir bölümü kendi dilinde, yeni metin baloncukların içindeyken oku. 50 bölüme kadar kuyruğa al ve çevrimdışı indirme ya da yalnızca çevrimiçi seçeneğini seç. Sınır: cihaz başına günde 50 çevrilmiş bölüm, çünkü yapay zekâ çevirisi sunucu zamanı gerektirir.</string>
     <string name="verse_onboard_import_title">Kütüphaneni getir</string>
@@ -2012,8 +2012,8 @@
     <string name="verse_onboard_wn2_body">Panel kartlarını paylaş, spoiler kalkanıyla sayfalara yorum yap ve bir esere döndüğünde spoilersiz bir özet al.</string>
     <string name="verse_onboard_wn3_title">Takvim ve renklendirme</string>
     <string name="verse_onboard_wn3_body">Akıllı bildirimlerle bir yayın takvimi; ayrıca siyah-beyaz sayfalar için cihazda renklendirme ve iyileştirme (yaklaşık 70 MB isteğe bağlı indirme).</string>
-    <string name="verse_onboard_wn4_title">İstatistikler, haftalık rapor</string>
-    <string name="verse_onboard_wn4_body">Seriler ve haftalık rapor bildirimiyle okuma istatistikleri.</string>
+    <string name="verse_onboard_wn4_title">İstatistikler, haftalık rapor, grup</string>
+    <string name="verse_onboard_wn4_body">Günlük serilerle okuma istatistikleri, haftalık rapor bildirimi ve senkron şekilde birlikte okumak veya izlemek için gruplar.</string>
     <string name="verse_calendar_airing_body">%1$s bölümü yaklaşık bir saat içinde, saat %2$s'de yayınlanıyor</string>
     <string name="verse_calendar_airing_reminders">Yayın hatırlatıcıları</string>
     <string name="verse_calendar_airing_reminders_body">Yeni bir bölüm yayınlanmadan yaklaşık bir saat önce bir bildirim. Yalnızca başladığın animeler için.</string>
@@ -2034,8 +2034,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Kitaplığındaki bir eser</string>
-    <string name="verse_calendar_hide_adult_titles">Bildirimlerde yetişkin başlıklarını gizle</string>
-    <string name="verse_calendar_hide_adult_titles_body">Yetişkin eserleri, başlıkları yerine genel bir etiketle gösterilir.</string>
+    <string name="verse_calendar_hide_adult_titles">Bildirimlerde hentai başlıklarını gizle</string>
+    <string name="verse_calendar_hide_adult_titles_body">Açık hentai eserler başlığı yerine genel bir etiketle gösterilir. Olgun eserler başlığını korur.</string>
     <string name="verse_calendar_insufficient_hint">Kitaplığındaki %1$d manga için tarih tahmin etmeye yetecek bölüm geçmişi henüz yok.</string>
     <string name="verse_calendar_irregular">düzensiz program</string>
     <string name="verse_calendar_load_failed">Takvim yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
@@ -2142,7 +2142,7 @@
     <string name="verse_stats_active_days">Aktif günler</string>
     <string name="verse_stats_active_time">Aktif süre</string>
     <string name="verse_stats_activity_heatmap">Aktivite</string>
-    <string name="verse_stats_adult_work_hidden">Yetişkin eseri gizlendi</string>
+    <string name="verse_stats_adult_work_hidden">Hentai eseri gizli</string>
     <string name="verse_stats_avg_session">Ortalama oturum</string>
     <string name="verse_stats_best_day">En iyi gün</string>
     <string name="verse_stats_chapters_read">Okunan bölümler</string>
@@ -2160,7 +2160,7 @@
     <string name="verse_stats_hide_genres">Türleri gizle</string>
     <string name="verse_stats_hide_time">Süreyi gizle</string>
     <string name="verse_stats_hide_titles">Başlıkları gizle</string>
-    <string name="verse_stats_include_adult_titles">Yetişkin başlıklarını dahil et</string>
+    <string name="verse_stats_include_adult_titles">Hentai başlıklarını dahil et</string>
     <string name="verse_stats_level">Seviye %1$d</string>
     <string name="verse_stats_level_label">Seviye</string>
     <string name="verse_stats_level_title_1">Yeni Okur</string>
@@ -2227,4 +2227,67 @@
     <string name="verse_wrapped_persona_verse_reader">Verse Okuru</string>
     <string name="verse_wrapped_warming_up">Wrapped'in ısınıyor. Biraz daha oku, kilidi açılsın.</string>
     <string name="verse_wrapped_year">Yıl</string>
+    <string name="verse_party_adult_blocked">Bu oturum açık bir hentai eseri için ve içerik ayarınızla gizli. Olgun eserler engellenmez.</string>
+    <string name="verse_party_bar_create">Grup başlat</string>
+    <string name="verse_party_bar_host_syncing">Ev sahibisiniz ve senkronize ediyorsunuz</string>
+    <string name="verse_party_bar_members">%1$d/%2$d çevrimiçi</string>
+    <string name="verse_party_bar_search_title">Bu eseri bulun</string>
+    <string name="verse_party_bar_wrong_work">Grup şu eserde: %1$s</string>
+    <string name="verse_party_chat_hint">Gruba mesaj yazın…</string>
+    <string name="verse_party_chat_title">Grup sohbeti</string>
+    <string name="verse_party_code_hint">örn. ABC234</string>
+    <string name="verse_party_code_label">Grup kodu</string>
+    <string name="verse_party_create">Grup oluştur</string>
+    <string name="verse_party_create_body">Bir eserin bölümünü veya kısmını açın, ardından oradan bir grup oluşturun. Arkadaşlarınız kodunuzla katılır.</string>
+    <string name="verse_party_create_from_work">%1$s için bir grup başlatın. Arkadaşlarınız kodunuzla katılıp sayfanızı ya da bölümünüzü takip edebilir.</string>
+    <string name="verse_party_create_title">Grup oluştur</string>
+    <string name="verse_party_end">Grubu bitir</string>
+    <string name="verse_party_end_confirm">Bu grup herkes için bitirilsin mi?</string>
+    <string name="verse_party_entry_subtitle">Senkron şekilde birlikte okuyun veya izleyin</string>
+    <string name="verse_party_error_generic">Bir şeyler ters gitti. Lütfen tekrar deneyin.</string>
+    <string name="verse_party_follow_host">Ev sahibini takip edin</string>
+    <string name="verse_party_follow_host_body">Otomatik olarak ev sahibinin bölümüne, sayfasına veya kısmına geçin.</string>
+    <string name="verse_party_full">Bu grup dolu.</string>
+    <string name="verse_party_held_message">Mesaj inceleme için bekletiliyor.</string>
+    <string name="verse_party_host_badge">Ev sahibi</string>
+    <string name="verse_party_invalid_code">Bu kod geçerli değil. Kontrol edip tekrar deneyin.</string>
+    <string name="verse_party_invite_share_text">%1$s için Verse grubuma katılın. Kod: %2$s\n%3$s</string>
+    <string name="verse_party_join">Katıl</string>
+    <string name="verse_party_join_title">Bir gruba katılın</string>
+    <string name="verse_party_kick">Kaldır</string>
+    <string name="verse_party_kick_confirm">%1$s bu gruptan kaldırılsın mı?</string>
+    <string name="verse_party_leave">Gruptan ayrıl</string>
+    <string name="verse_party_members_count">Üyeler · %1$d/%2$d çevrimiçi</string>
+    <string name="verse_party_not_found">Bu kodla bir grup bulunamadı. Grup sona ermiş olabilir.</string>
+    <string name="verse_party_notice_ended">Ev sahibi grubu bitirdi.</string>
+    <string name="verse_party_notice_expired">Grubun süresi doldu.</string>
+    <string name="verse_party_notice_host_left">Ev sahibi ayrıldı. Grup sona erdi.</string>
+    <string name="verse_party_notice_kicked">Gruptan çıkarıldınız.</string>
+    <string name="verse_party_offline_member">Çevrimdışı</string>
+    <string name="verse_party_online_member">Çevrimiçi</string>
+    <string name="verse_party_own_source_note">Herkes eseri kendi kaynaklarından açar. Verse bölüm veya kısım paylaşmaz.</string>
+    <string name="verse_party_position_anime">Bölüm %1$s · %2$s</string>
+    <string name="verse_party_position_manga">Bölüm %1$s · Sayfa %2$d</string>
+    <string name="verse_party_preview_host">Ev sahibi: %1$s · %2$d/%3$d üye</string>
+    <string name="verse_party_reconnecting">Yeniden bağlanılıyor…</string>
+    <string name="verse_party_sign_in_required">Grup oluşturmak veya bir gruba katılmak için giriş yapın.</string>
+    <string name="verse_party_spoiler_body">Ev sahibi zaten bölüm/kısım %1$s konumunda. Katılmanız önceki kısımlar hakkında spoiler verebilir.</string>
+    <string name="verse_party_spoiler_join_anyway">Yine de katılın</string>
+    <string name="verse_party_spoiler_title">Spoiler uyarısı</string>
+    <string name="verse_party_sync_toggle">Ev sahibi senkronizasyonu</string>
+    <string name="verse_party_sync_toggle_body">Açık olduğunda, sizi takip eden üyeler bölümünüze, sayfanıza veya kısmınıza geçer.</string>
+    <string name="verse_party_title">Grup</string>
+    <string name="verse_party_kicked_blocked">You were removed from this party and cannot rejoin it.</string>
+    <string name="verse_party_chat_banned">You are temporarily banned from commenting.</string>
+    <string name="verse_party_chat_duplicate">That message was already sent.</string>
+    <string name="verse_party_chat_daily_limit">Daily party chat limit reached. Try again tomorrow.</string>
+    <string name="verse_party_preview_chapter">Host is at chapter/episode %1$s</string>
+    <string name="verse_party_chapter_changed">Host moved to chapter/episode %1$s</string>
+    <string name="verse_party_load_host_chapter">Load it</string>
+    <string name="verse_party_leave_confirm">Leave this party?</string>
+    <string name="verse_party_host_leave_confirm">You are the host. Leaving ends the party for everyone.</string>
+    <string name="verse_party_switch_confirm">Leave your current party and join %1$s?</string>
+    <string name="verse_party_resume">Resume party %1$s</string>
+    <string name="verse_party_sync_failed">Party sync is failing. Guests may not see your position.</string>
+    <string name="verse_party_leave_failed">Could not leave the party. Check your connection and try again.</string>
 </resources>
