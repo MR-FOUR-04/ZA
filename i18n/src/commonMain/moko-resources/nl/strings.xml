@@ -1672,4 +1672,5 @@
     <string name="verse_local_imported">Added to your local library</string>
     <string name="verse_local_import_failed">Could not import this file. Check storage permission and try again.</string>
     <string name="verse_sources_language_tip">Tip: installeer alle bronnen in je taal voor rijkere resultaten en betere gegevens.</string>
+    <string name="verse_home_for_you">Voor jou</string>
 </resources>
