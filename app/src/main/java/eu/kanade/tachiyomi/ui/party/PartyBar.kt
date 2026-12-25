@@ -3,6 +3,7 @@ package eu.kanade.tachiyomi.ui.party
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -42,8 +43,10 @@ import tachiyomi.i18n.verse_party_follow_host
 import tachiyomi.i18n.verse_party_load_host_chapter
 import tachiyomi.i18n.verse_party_reconnecting
 import tachiyomi.i18n.verse_party_resume
+import tachiyomi.i18n.verse_party_resync
 import tachiyomi.i18n.verse_party_sync_failed
 import tachiyomi.i18n.verse_party_title
+import tachiyomi.i18n.verse_party_transport_live
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -136,6 +139,14 @@ fun PartyBar(
                             state.connection == PartyConnection.RECONNECTING ->
                                 stringResource(MR.strings.verse_party_reconnecting)
 
+                            state.transport == PartyTransport.WEBSOCKET &&
+                                manager.isHost(room) ->
+                                stringResource(
+                                    MR.strings.verse_party_transport_live,
+                                ) + " · " + stringResource(
+                                    MR.strings.verse_party_bar_host_syncing,
+                                )
+
                             !matchesWork -> stringResource(
                                 MR.strings.verse_party_bar_wrong_work,
                                 room.title,
@@ -166,11 +177,37 @@ fun PartyBar(
                             .padding(8.dp),
                     )
                 }
-                IconButton(onClick = { showChat = true }) {
-                    Icon(
-                        Icons.Outlined.ChatBubbleOutline,
-                        contentDescription = null,
+                if (!manager.isHost(room) && matchesWork) {
+                    Text(
+                        text = stringResource(MR.strings.verse_party_resync),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .clickable { manager.requestResync() }
+                            .padding(8.dp),
                     )
+                }
+                Box {
+                    IconButton(onClick = { showChat = true }) {
+                        Icon(
+                            Icons.Outlined.ChatBubbleOutline,
+                            contentDescription = null,
+                        )
+                    }
+                    if (state.unreadCount > 0) {
+                        Text(
+                            text = state.unreadCount.coerceAtMost(99).toString(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onError,
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .background(
+                                    MaterialTheme.colorScheme.error,
+                                    RoundedCornerShape(10.dp),
+                                )
+                                .padding(horizontal = 5.dp, vertical = 1.dp),
+                        )
+                    }
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

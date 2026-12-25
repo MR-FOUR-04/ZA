@@ -85,6 +85,7 @@ import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.party.PartyBar
 import eu.kanade.tachiyomi.ui.party.PartyCreateContext
+import eu.kanade.tachiyomi.ui.party.PartyFloatingOverlay
 import eu.kanade.tachiyomi.ui.party.PartyManager
 import eu.kanade.tachiyomi.ui.party.PartyNotice
 import eu.kanade.tachiyomi.ui.party.formatChapter
@@ -1144,7 +1145,7 @@ class ReaderActivity : BaseActivity() {
                 state.currentPage,
                 state.currentChapter?.chapter?.id,
             ) {
-                if (partyMatchesWork && partyManager.isHost(partyRoom) &&
+                if (partyMatchesWork && partyManager.canControl(partyRoom) &&
                     partyChapterNumber != null && partyChapterNumber >= 0
                 ) {
                     partyManager.pushHostSync(
@@ -1170,13 +1171,23 @@ class ReaderActivity : BaseActivity() {
                 partyMatchesWork,
                 state.currentChapter?.chapter?.id,
                 state.currentChapter?.pages?.size,
+                partyState.resyncCounter,
             ) {
                 val room = partyRoom ?: return@LaunchedEffect
                 if (!partyState.followHost || !room.syncEnabled ||
-                    partyManager.isHost(room) ||
+                    partyManager.canControl(room) ||
                     !partyMatchesWork || partyChapterNumber == null
                 ) {
                     return@LaunchedEffect
+                }
+                // Countdown sync applies at executeAt (server time).
+                val executeAt = room.state.executeAt
+                val serverNowEst = System.currentTimeMillis() +
+                    partyState.clockOffsetMs
+                if (executeAt > serverNowEst) {
+                    kotlinx.coroutines.delay(
+                        (executeAt - serverNowEst).coerceAtMost(5_000L),
+                    )
                 }
                 when (
                     val action = PartyLogic.mangaFollowAction(
@@ -1187,6 +1198,11 @@ class ReaderActivity : BaseActivity() {
                 ) {
                     is PartyLogic.FollowAction.MoveToPage ->
                         moveToPageIndex(action.page)
+
+                    is PartyLogic.FollowAction.ChapterChanged ->
+                        if (room.autoChapterFollow) {
+                            viewModel.loadChapterByNumber(action.chapter)
+                        }
 
                     else -> Unit
                 }
@@ -1241,6 +1257,7 @@ class ReaderActivity : BaseActivity() {
                         .padding(horizontal = 12.dp, vertical = 84.dp),
                     contentAlignment = Alignment.BottomCenter,
                 ) {
+                    PartyFloatingOverlay(manager = partyManager)
                     PartyBar(
                         manager = partyManager,
                         matchesWork = partyMatchesWork,

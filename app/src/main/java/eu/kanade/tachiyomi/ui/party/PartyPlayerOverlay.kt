@@ -21,6 +21,7 @@ import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
 import eu.kanade.tachiyomi.data.stats.ActivityRepository
 import eu.kanade.tachiyomi.ui.player.PlayerViewModel
 import eu.kanade.tachiyomi.util.system.toast
+import `is`.xyz.mpv.MPVLib
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import tachiyomi.domain.backend.model.VerseWorkKey
@@ -180,7 +181,7 @@ fun PartyPlayerOverlay(
             ) > 3.0
         lastHostPosition = position
         lastHostTickMs = nowMs
-        if (matchesWork && manager.isHost(room) &&
+        if (matchesWork && manager.canControl(room) &&
             episodeNumber != null && episodeNumber >= 0
         ) {
             manager.pushHostSync(
@@ -201,12 +202,24 @@ fun PartyPlayerOverlay(
     // pause/play or drift away from a static host state is
     // corrected while follow + sync are on. Reads the latest
     // manager state each tick, never a stale closure.
+    // Base speed captured when follow engages; rate nudges are
+    // relative to it and restored when drift closes / follow ends.
+    var baseSpeed by remember(room?.code) { mutableStateOf<Float?>(null) }
+    var rateNudged by remember(room?.code) { mutableStateOf(false) }
+    fun restoreRate() {
+        if (rateNudged) {
+            baseSpeed?.let { MPVLib.setPropertyDouble("speed", it.toDouble()) }
+            rateNudged = false
+        }
+    }
     LaunchedEffect(
         room?.code,
         partyState.followHost,
         matchesWork,
         episode?.id,
+        partyState.resyncCounter,
     ) {
+        var resyncPending = partyState.resyncCounter > 0
         while (true) {
             val currentState = manager.state.value
             val currentRoom = currentState.room
@@ -215,28 +228,39 @@ fun PartyPlayerOverlay(
                 ?.episode_number?.toDouble()
             if (currentRoom != null && currentState.followHost &&
                 currentRoom.syncEnabled &&
-                !manager.isHost(currentRoom) &&
+                !manager.canControl(currentRoom) &&
                 currentRoom.kind == PartyLogic.KIND_ANIME &&
                 currentRoom.workKey == workKey &&
                 currentEpisode != null
             ) {
+                // Countdown sync: hold application until executeAt
+                // (server time via clock offset).
+                val executeAt = currentRoom.state.executeAt
+                val serverNowEst = System.currentTimeMillis() +
+                    currentState.clockOffsetMs
+                if (executeAt > serverNowEst) {
+                    delay((executeAt - serverNowEst).coerceAtMost(1_000L))
+                    continue
+                }
+                if (baseSpeed == null) {
+                    baseSpeed = viewModel.playbackSpeed.value
+                }
                 when (
-                    val action = PartyLogic.animeFollowAction(
+                    val action = PartyLogic.animeFollowActionV2(
                         host = currentRoom.state,
                         myEpisode = currentEpisode,
                         myPositionSeconds = viewModel.pos.value.toDouble(),
                         myPlaying = !viewModel.paused.value,
-                        nowMs = System.currentTimeMillis(),
-                        serverNowMs = currentState.serverNow,
-                        serverNowReceivedAtMs =
-                        currentState.serverNowReceivedAtMs,
+                        deviceNowMs = System.currentTimeMillis(),
+                        clockOffsetMs = currentState.clockOffsetMs,
+                        force = resyncPending,
                     )
                 ) {
                     is PartyLogic.FollowAction.SeekTo -> {
-                        // seekToSeconds no-ops at duration 0;
-                        // the loop retries next tick.
+                        restoreRate()
                         if (viewModel.duration.value > 0f) {
                             viewModel.seekToSeconds(action.positionSeconds)
+                            resyncPending = false
                         }
                         if (action.playing) {
                             viewModel.unpause()
@@ -245,17 +269,37 @@ fun PartyPlayerOverlay(
                         }
                     }
 
-                    is PartyLogic.FollowAction.SetPlaying ->
+                    is PartyLogic.FollowAction.SetPlaying -> {
+                        restoreRate()
                         if (action.playing) {
                             viewModel.unpause()
                         } else {
                             viewModel.pause()
                         }
+                    }
 
-                    else -> Unit
+                    is PartyLogic.FollowAction.AdjustRate -> {
+                        val base = baseSpeed ?: viewModel.playbackSpeed.value
+                        MPVLib.setPropertyDouble(
+                            "speed",
+                            (base * action.rateFactor).toDouble(),
+                        )
+                        rateNudged = true
+                    }
+
+                    is PartyLogic.FollowAction.ChapterChanged -> {
+                        restoreRate()
+                        if (currentRoom.autoChapterFollow) {
+                            viewModel.loadEpisodeByNumber(action.chapter)
+                        }
+                    }
+
+                    else -> restoreRate()
                 }
+            } else {
+                restoreRate()
             }
-            delay(1_000L)
+            delay(250L)
         }
     }
 
@@ -266,6 +310,7 @@ fun PartyPlayerOverlay(
                 .padding(horizontal = 12.dp, vertical = 84.dp),
             contentAlignment = Alignment.BottomCenter,
         ) {
+            PartyFloatingOverlay(manager = manager)
             PartyBar(
                 manager = manager,
                 matchesWork = matchesWork,

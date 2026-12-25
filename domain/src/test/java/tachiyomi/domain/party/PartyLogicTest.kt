@@ -285,4 +285,39 @@ class PartyLogicTest {
             0.001,
         )
     }
+
+    @Test
+    fun `anime follow v2 drift bands`() {
+        // Host at 100s at server t=1_000_000, playing; device
+        // clock 500ms behind server (offset +500).
+        val host = PartySyncState(
+            kind = "anime",
+            chapter = 3.0,
+            positionSeconds = 100.0,
+            playing = true,
+            updatedAt = 1_000_000L,
+        )
+        fun action(myPos: Double, force: Boolean = false) =
+            PartyLogic.animeFollowActionV2(
+                host = host,
+                myEpisode = 3.0,
+                myPositionSeconds = myPos,
+                myPlaying = true,
+                deviceNowMs = 999_500L,
+                clockOffsetMs = 500L,
+                force = force,
+            )
+        // Expected host position = 100.0 exactly.
+        assertEquals(PartyLogic.FollowAction.None, action(99.95))
+        assertEquals(
+            PartyLogic.FollowAction.AdjustRate(PartyLogic.ANIME_RATE_CATCH_UP),
+            action(99.7),
+        )
+        assertEquals(
+            PartyLogic.FollowAction.AdjustRate(PartyLogic.ANIME_RATE_SLOW_DOWN),
+            action(100.3),
+        )
+        assertTrue(action(99.0) is PartyLogic.FollowAction.SeekTo)
+        assertTrue(action(99.99, force = true) is PartyLogic.FollowAction.SeekTo)
+    }
 }

@@ -92,6 +92,8 @@ import tachiyomi.i18n.verse_party_chat_banned
 import tachiyomi.i18n.verse_party_chat_daily_limit
 import tachiyomi.i18n.verse_party_chat_duplicate
 import tachiyomi.i18n.verse_party_chat_hint
+import tachiyomi.i18n.verse_party_chat_muted
+import tachiyomi.i18n.verse_party_chat_slow
 import tachiyomi.i18n.verse_party_chat_title
 import tachiyomi.i18n.verse_party_code_hint
 import tachiyomi.i18n.verse_party_code_label
@@ -108,6 +110,7 @@ import tachiyomi.i18n.verse_party_full
 import tachiyomi.i18n.verse_party_held_message
 import tachiyomi.i18n.verse_party_host_badge
 import tachiyomi.i18n.verse_party_host_leave_confirm
+import tachiyomi.i18n.verse_party_host_settings
 import tachiyomi.i18n.verse_party_invalid_code
 import tachiyomi.i18n.verse_party_invite_share_text
 import tachiyomi.i18n.verse_party_join
@@ -139,6 +142,7 @@ import tachiyomi.i18n.verse_party_sync_failed
 import tachiyomi.i18n.verse_party_sync_toggle
 import tachiyomi.i18n.verse_party_sync_toggle_body
 import tachiyomi.i18n.verse_party_title
+import tachiyomi.i18n.verse_party_transport_live
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -174,6 +178,7 @@ class PartyScreen(
         var showEndConfirm by remember { mutableStateOf(false) }
         var showLeaveConfirm by remember { mutableStateOf(false) }
         var showSwitchCreate by remember { mutableStateOf(false) }
+        var showSettings by remember { mutableStateOf(false) }
 
         // Own progress for the previewed work, when the entry
         // point (detail/reader/player) handed it over. A bare
@@ -605,6 +610,55 @@ class PartyScreen(
                             onCheckedChange = manager::setFollowHost,
                         )
                     }
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        if (state.transport == PartyTransport.WEBSOCKET) {
+                            Text(
+                                text = "● " + stringResource(
+                                    MR.strings.verse_party_transport_live,
+                                ) + (state.rttMs?.let { " · ${it}ms" } ?: ""),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.weight(1f),
+                            )
+                        } else {
+                            Spacer(Modifier.weight(1f))
+                        }
+                        TextButton(onClick = { showSettings = true }) {
+                            Text(
+                                stringResource(
+                                    MR.strings.verse_party_host_settings,
+                                ),
+                            )
+                        }
+                    }
+                    PartyVoteBanner(
+                        manager = manager,
+                        onError = { localError = partyErrorText(it) },
+                    )
+                    PartyReadyRow(
+                        manager = manager,
+                        onError = { localError = partyErrorText(it) },
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    PartyQueueSection(
+                        manager = manager,
+                        onPropose = manager.pendingCreateContext?.let { pending ->
+                            {
+                                scope.launch {
+                                    runCatching {
+                                        manager.proposeQueue(pending)
+                                    }.onFailure {
+                                        localError = partyErrorText(it)
+                                    }
+                                }
+                            }
+                        },
+                        onError = { localError = partyErrorText(it) },
+                    )
                     Spacer(Modifier.height(12.dp))
 
                     Text(
@@ -689,38 +743,13 @@ class PartyScreen(
                     })
                     Spacer(Modifier.height(8.dp))
 
-                    PartyChatList(
-                        messages = state.messages,
+                    PartyChatPro(
+                        manager = manager,
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f),
-                        myUserId = manager.myUserId,
-                        blockedUserIds = state.blockedUserIds,
-                        onBlock = { userId ->
-                            scope.launch {
-                                runCatching { manager.blockUser(userId) }
-                                    .onSuccess {
-                                        context.toast(MR.strings.verse_panel_blocked)
-                                    }
-                                    .onFailure { localError = partyErrorText(it) }
-                            }
-                        },
-                        onReport = { message, reason ->
-                            scope.launch {
-                                runCatching { manager.reportMessage(message, reason) }
-                                    .onSuccess {
-                                        context.toast(MR.strings.verse_panel_reported)
-                                    }
-                                    .onFailure { localError = partyErrorText(it) }
-                            }
-                        },
+                        onError = { localError = partyErrorText(it) },
                     )
-                    PartyChatComposer(onSend = { body ->
-                        scope.launch {
-                            runCatching { manager.sendChat(body) }
-                                .onFailure { localError = partyErrorText(it) }
-                        }
-                    })
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(
@@ -989,6 +1018,13 @@ class PartyScreen(
             )
         }
 
+        if (showSettings) {
+            PartyHostSettingsSheet(
+                manager = manager,
+                onDismissRequest = { showSettings = false },
+                onError = { localError = partyErrorText(it) },
+            )
+        }
         kickTarget?.let { (userId, name) ->
             AlertDialog(
                 onDismissRequest = { kickTarget = null },
@@ -1311,6 +1347,14 @@ internal fun PartyChatSheet(
 
                 "party_chat_daily_limit" -> MR.strings.verse_party_chat_daily_limit
 
+                "party_muted", "party_chat_muted" ->
+                    MR.strings.verse_party_chat_muted
+
+                "party_slow_mode", "party_chat_slow" ->
+                    MR.strings.verse_party_chat_slow
+
+                "chat_blocked" -> MR.strings.verse_party_error_generic
+
                 "party_kicked", "party_kicked_local" ->
                     MR.strings.verse_party_kicked_blocked
 
@@ -1336,38 +1380,13 @@ internal fun PartyChatSheet(
                         .onFailure { toastError(it) }
                 }
             })
-            PartyChatList(
-                messages = state.messages,
+            PartyChatPro(
+                manager = manager,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
-                myUserId = manager.myUserId,
-                blockedUserIds = state.blockedUserIds,
-                onBlock = { userId ->
-                    scope.launch {
-                        runCatching { manager.blockUser(userId) }
-                            .onSuccess {
-                                context.toast(MR.strings.verse_panel_blocked)
-                            }
-                            .onFailure { toastError(it) }
-                    }
-                },
-                onReport = { message, reason ->
-                    scope.launch {
-                        runCatching { manager.reportMessage(message, reason) }
-                            .onSuccess {
-                                context.toast(MR.strings.verse_panel_reported)
-                            }
-                            .onFailure { toastError(it) }
-                    }
-                },
+                onError = { toastError(it) },
             )
-            PartyChatComposer(onSend = { body ->
-                scope.launch {
-                    runCatching { manager.sendChat(body) }
-                        .onFailure { toastError(it) }
-                }
-            })
             Spacer(Modifier.height(16.dp))
         }
     }

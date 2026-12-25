@@ -1,6 +1,8 @@
 package tachiyomi.domain.party
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import tachiyomi.domain.work.AdultPolicy
 import kotlin.math.abs
 
@@ -22,6 +24,18 @@ object PartyLogic {
 
     /** Anime drift beyond this (seconds) triggers a corrective seek. */
     const val ANIME_DRIFT_TOLERANCE_SECONDS = 2.5
+
+    /** Sub-second sync bands (WS transport): below ignore, mid
+     * band nudges playback rate, above hard-seeks. */
+    const val ANIME_DRIFT_IGNORE_SECONDS = 0.120
+    const val ANIME_DRIFT_SEEK_SECONDS = 0.600
+    const val ANIME_RATE_CATCH_UP = 1.05f
+    const val ANIME_RATE_SLOW_DOWN = 0.95f
+
+    /** Who may drive sync: host only, everyone, or by vote. */
+    const val CONTROL_HOST = "host"
+    const val CONTROL_ALL = "all"
+    const val CONTROL_VOTE = "vote"
 
     /** Normalizes user-typed/pasted codes; null when invalid. */
     fun normalizeCode(raw: String?): String? {
@@ -154,6 +168,10 @@ object PartyLogic {
         data class ChapterChanged(val chapter: Double) : FollowAction
         data class SeekTo(val positionSeconds: Double, val playing: Boolean) : FollowAction
         data class SetPlaying(val playing: Boolean) : FollowAction
+
+        /** Temporary rate multiplier (relative to guest base
+         * speed) to close a 120-600ms gap without a seek. */
+        data class AdjustRate(val rateFactor: Float) : FollowAction
     }
 
     /**
@@ -221,6 +239,57 @@ object PartyLogic {
         return host.positionSeconds + (serverAgeMs + sincePollMs) / 1000.0
     }
 
+    /**
+     * WS-era anime follow: host position extrapolated with the
+     * RTT clock offset (serverNowEst = deviceNow + offset), then
+     * banded correction — <120ms ignore, 120-600ms rate nudge
+     * (guest behind host speeds up, ahead slows down; only while
+     * both play), >600ms seek. Play/pause mismatch always wins.
+     * [force] is the guest resync button: seek regardless of band.
+     */
+    fun animeFollowActionV2(
+        host: PartySyncState,
+        myEpisode: Double,
+        myPositionSeconds: Double,
+        myPlaying: Boolean,
+        deviceNowMs: Long,
+        clockOffsetMs: Long,
+        force: Boolean = false,
+    ): FollowAction {
+        if (host.chapter != myEpisode) return FollowAction.ChapterChanged(host.chapter)
+        val serverNowEst = deviceNowMs + clockOffsetMs
+        val expected = if (!host.playing) {
+            host.positionSeconds
+        } else {
+            host.positionSeconds +
+                (serverNowEst - host.updatedAt).coerceAtLeast(0L) / 1000.0
+        }
+        if (host.playing != myPlaying) {
+            val drift = abs(expected - myPositionSeconds)
+            return if (force || drift > ANIME_DRIFT_SEEK_SECONDS) {
+                FollowAction.SeekTo(expected, host.playing)
+            } else {
+                FollowAction.SetPlaying(host.playing)
+            }
+        }
+        val signedDrift = expected - myPositionSeconds
+        val drift = abs(signedDrift)
+        return when {
+            force -> FollowAction.SeekTo(expected, host.playing)
+
+            drift < ANIME_DRIFT_IGNORE_SECONDS -> FollowAction.None
+
+            drift > ANIME_DRIFT_SEEK_SECONDS ->
+                FollowAction.SeekTo(expected, host.playing)
+
+            !host.playing -> FollowAction.SeekTo(expected, host.playing)
+
+            signedDrift > 0 -> FollowAction.AdjustRate(ANIME_RATE_CATCH_UP)
+
+            else -> FollowAction.AdjustRate(ANIME_RATE_SLOW_DOWN)
+        }
+    }
+
     const val KIND_MANGA = "manga"
     const val KIND_ANIME = "anime"
     val REACTION_CODES = listOf("love", "laugh", "shock", "sad", "angry", "fire")
@@ -235,6 +304,9 @@ data class PartySyncState(
     val positionSeconds: Double = 0.0,
     val playing: Boolean = false,
     val updatedAt: Long = 0L,
+    /** Server-clock instant this state takes effect (countdown
+     * sync); 0 = apply immediately on receipt. */
+    val executeAt: Long = 0L,
 )
 
 @Serializable
@@ -252,6 +324,21 @@ data class PartyRoom(
     val lastActivityAt: Long = 0L,
     val ended: Boolean = false,
     val inviteUrl: String = "",
+    /** host | all | vote (PartyLogic.CONTROL_*). */
+    val controlMode: String = PartyLogic.CONTROL_HOST,
+    /** Guests auto-load host chapter/episode changes. */
+    val autoChapterFollow: Boolean = false,
+    /** Chat slow mode: min seconds between own messages.
+     * Wire name is slowModeSeconds (backend room view). */
+    @SerialName("slowModeSeconds")
+    val chatSlowSeconds: Int = 0,
+    /** User ids the host muted in chat. Not a wire field:
+     * derived client-side from members' mutedUntil. */
+    @Transient
+    val chatMutedUserIds: List<String> = emptyList(),
+    val pinnedMessageSeq: Long? = null,
+    /** Pending countdown, nested in the room view. */
+    val countdown: PartyCountdown? = null,
 )
 
 @Serializable
@@ -262,6 +349,10 @@ data class PartyMember(
     val avatarUrl: String? = null,
     val joinedAt: Long = 0L,
     val online: Boolean = false,
+    val ready: Boolean = false,
+    /** Chat mute expiry (server ms); 0 = not muted. */
+    val mutedUntil: Long = 0L,
+    val lastReadSeq: Long = 0L,
 )
 
 @Serializable
@@ -281,6 +372,32 @@ data class PartyEventPayload(
     val syncEnabled: Boolean? = null,
     val userId: String? = null,
     val reason: String? = null,
+    val controlMode: String? = null,
+    val autoChapterFollow: Boolean? = null,
+    val chatSlowSeconds: Int? = null,
+    val ready: Boolean? = null,
+    val queueItemId: Long? = null,
+    val messageSeq: Long? = null,
+    val pinnedMessageSeq: Long? = null,
+    val mutedUntil: Long? = null,
+    val action: String? = null,
+    val executeAt: Long? = null,
+)
+
+@Serializable
+data class PartyMessageReaction(
+    val reaction: String,
+    val count: Int = 0,
+    val mine: Boolean = false,
+)
+
+@Serializable
+data class PartyReplyQuote(
+    val seq: Long = 0L,
+    val userId: String? = null,
+    val displayName: String = "",
+    val body: String = "",
+    val deleted: Boolean = false,
 )
 
 @Serializable
@@ -296,6 +413,63 @@ data class PartyMessage(
     val held: Boolean = false,
     val mine: Boolean = false,
     val createdAt: Long = 0L,
+    /** Reply-quote target seq + denormalized quote for render. */
+    val replyToSeq: Long? = null,
+    val replyTo: PartyReplyQuote? = null,
+    /** Wire reactions: [{reaction, count, mine}]. Generic WS
+     * broadcasts carry mine=false for everyone; the manager
+     * re-derives own reactions from the actor. */
+    val reactions: List<PartyMessageReaction> = emptyList(),
+    val mentions: List<String> = emptyList(),
+    val mentioned: Boolean = false,
+    val editedAt: Long? = null,
+    val deleted: Boolean = false,
+    val pinned: Boolean = false,
+) {
+    val replyDisplayName: String? get() = replyTo?.displayName
+    val replyBody: String? get() = replyTo?.body?.takeIf { it.isNotEmpty() }
+    val reactionCounts: Map<String, Int>
+        get() = reactions.associate { it.reaction to it.count }
+    val myReactions: List<String>
+        get() = reactions.filter { it.mine }.map { it.reaction }
+}
+
+@Serializable
+data class PartyQueueItem(
+    val id: Long,
+    val kind: String = PartyLogic.KIND_MANGA,
+    val workKey: String = "",
+    val title: String = "",
+    val chapter: Double = 0.0,
+    val proposedBy: String = "",
+    val proposedByUsername: String? = null,
+    val proposedByDisplayName: String = "",
+    /** Explicit-hentai verdict of the proposed work (local
+     * only; the backend gates proposals, never echoes it). */
+    @Transient
+    val isAdult: Boolean = false,
+    @SerialName("voteCount")
+    val votes: Int = 0,
+    /** Null in generic WS broadcasts; manager preserves own. */
+    val myVote: Boolean? = null,
+    val pinned: Boolean = false,
+    val createdAt: Long = 0L,
+) {
+    val proposedByName: String
+        get() = proposedByDisplayName.ifBlank { proposedByUsername.orEmpty() }
+    val votedByMe: Boolean get() = myVote == true
+}
+
+/** Pending countdown (queue next / ready start / sync apply). */
+@Serializable
+data class PartyCountdown(
+    /** start | next (backend countdown actions). */
+    val action: String = "",
+    /** Server-clock instant it fires. */
+    val executeAt: Long = 0L,
+    val queueItemId: String? = null,
+    val title: String? = null,
+    val startedBy: String? = null,
 )
 
 @Serializable
@@ -310,6 +484,22 @@ data class PartyStateResponse(
     val lastEventSeq: Long = 0L,
     val lastMessageSeq: Long = 0L,
     val serverNow: Long = 0L,
+    val queue: List<PartyQueueItem> = emptyList(),
+    val unreadCount: Int = 0,
+    val lastReadSeq: Long = 0L,
+    val pinnedMessage: PartyMessage? = null,
+    val controlVotes: List<PartyControlVote> = emptyList(),
+)
+
+/** Open control vote (vote mode), from state polls. */
+@Serializable
+data class PartyControlVote(
+    val actionKey: String = "",
+    val votes: Int = 0,
+    val needed: Int = 1,
+    val expiresAt: Long = 0L,
+    val voters: List<String> = emptyList(),
+    val state: PartySyncState = PartySyncState(),
 )
 
 @Serializable
@@ -364,18 +554,143 @@ data class PartySyncRequest(
     val page: Int = 0,
     val positionSeconds: Double = 0.0,
     val playing: Boolean = false,
+    val executeAt: Long = 0L,
 )
 
 @Serializable
 data class PartySettingsRequest(
     val adultAllowed: Boolean,
-    val syncEnabled: Boolean,
+    val syncEnabled: Boolean? = null,
+    val controlMode: String? = null,
+    val autoChapterFollow: Boolean? = null,
+    @SerialName("slowModeSeconds")
+    val chatSlowSeconds: Int? = null,
+)
+
+@Serializable
+data class PartyChatMuteRequest(
+    val adultAllowed: Boolean,
+    val userId: String,
+    /** 0 unmutes; backend allows 300 / 3600 / 21600. */
+    val seconds: Int,
+)
+
+@Serializable
+data class PartyCountdownRequest(
+    val adultAllowed: Boolean,
+    val seconds: Int? = null,
+    /** start | next */
+    val action: String? = null,
+    val cancel: Boolean? = null,
+)
+
+@Serializable
+data class PartyReadRequest(
+    val adultAllowed: Boolean,
+    val seq: Long,
 )
 
 @Serializable
 data class PartyChatRequest(
     val adultAllowed: Boolean,
     val body: String,
+    val replyToSeq: Long? = null,
+)
+
+@Serializable
+data class PartyChatEditRequest(
+    val adultAllowed: Boolean,
+    val seq: Long,
+    val body: String,
+)
+
+@Serializable
+data class PartyChatSeqRequest(
+    val adultAllowed: Boolean,
+    /** Null only for chat-pin unpin. */
+    val seq: Long?,
+    val reaction: String? = null,
+)
+
+@Serializable
+data class PartyChatHistoryResponse(
+    val messages: List<PartyMessage> = emptyList(),
+    val hasMore: Boolean = false,
+    val nextBefore: Long? = null,
+    val pinnedMessageSeq: Long? = null,
+    val serverNow: Long = 0L,
+)
+
+@Serializable
+data class PartyChatReactResponse(
+    val ok: Boolean = true,
+    val messageSeq: Long = 0L,
+    val reaction: String = "",
+    val added: Boolean = false,
+    val reactions: List<PartyMessageReaction> = emptyList(),
+)
+
+@Serializable
+data class PartyQueueRequest(
+    val adultAllowed: Boolean,
+    val kind: String,
+    val workKey: String,
+    val title: String,
+    val chapter: Double = 0.0,
+    val isAdult: Boolean = false,
+)
+
+@Serializable
+data class PartyQueueItemRequest(
+    val adultAllowed: Boolean,
+    /** Null only for queue-pin unpin-all. */
+    val itemId: Long?,
+)
+
+@Serializable
+data class PartyQueueResponse(
+    val ok: Boolean = true,
+    val queue: List<PartyQueueItem> = emptyList(),
+    val item: PartyQueueItem? = null,
+    val voted: Boolean? = null,
+    val pinnedItemId: Long? = null,
+    val room: PartyRoom? = null,
+    val countdown: PartyCountdown? = null,
+)
+
+@Serializable
+data class PartyReadyRequest(
+    val adultAllowed: Boolean,
+    val ready: Boolean,
+)
+
+@Serializable
+data class PartyVoteRequest(
+    val adultAllowed: Boolean,
+    /** pause | play | seek (backend control-vote actions). */
+    val action: String,
+    val chapter: Double? = null,
+    val page: Int? = null,
+    val positionSeconds: Double? = null,
+    val playing: Boolean? = null,
+)
+
+@Serializable
+data class PartyVoteTally(
+    val actionKey: String = "",
+    val votes: Int = 0,
+    val needed: Int = 1,
+    val expiresAt: Long = 0L,
+    val executed: Boolean = false,
+)
+
+/** Sync reply: room when applied, vote tally when a guest
+ * proposal is still collecting votes (HTTP 202). */
+@Serializable
+data class PartySyncResponse(
+    val room: PartyRoom? = null,
+    val vote: PartyVoteTally? = null,
+    val serverNow: Long = 0L,
 )
 
 @Serializable
@@ -401,6 +716,14 @@ data class PartyOkResponse(
     val ok: Boolean = true,
     val ended: Boolean = false,
     val members: List<PartyMember> = emptyList(),
+    val ready: Boolean? = null,
+    val userId: String? = null,
+    val pinnedMessageSeq: Long? = null,
+    val pinnedMessage: PartyMessage? = null,
+    val room: PartyRoom? = null,
+    val countdown: PartyCountdown? = null,
+    val unreadCount: Int? = null,
+    val lastReadSeq: Long? = null,
 )
 
 @Serializable
