@@ -805,6 +805,14 @@ data object HomeTab : Tab {
                                         CoverCard(
                                             coverData = recommendation.coverUrl,
                                             title = recommendation.title,
+                                            badge = when (recommendation.type) {
+                                                "anime" -> workTypeLabel(WorkType.ANIME)
+                                                "manga" -> workTypeLabel(WorkType.MANGA)
+                                                "manhwa" -> workTypeLabel(WorkType.MANHWA)
+                                                "manhua" -> workTypeLabel(WorkType.MANHUA)
+                                                "novel" -> workTypeLabel(WorkType.NOVEL)
+                                                else -> null
+                                            },
                                             width = null,
                                             onClick = {
                                                 navigator.push(

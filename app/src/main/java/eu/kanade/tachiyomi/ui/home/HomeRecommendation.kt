@@ -15,7 +15,7 @@ import okhttp3.Request
  * owner can change the recommendations tab without an app update.
  *
  * Server format (https://asgardverse.com/recommendations.json):
- * {"items":[{"title":"...","cover":"https://...","query":"..."}]}
+ * {"items":[{"title":"...","cover":"https://...","query":"...","type":"manhwa"}]}
  *
  * [query] is what tapping the pick searches in the user's own
  * sources (unified search); it falls back to [title] when absent.
@@ -25,6 +25,8 @@ data class HomeRecommendation(
     val title: String,
     val coverUrl: String?,
     val query: String,
+    /** Raw server type ("anime"/"manga"/"manhwa"/"manhua"/"novel"), if set. */
+    val type: String? = null,
 )
 
 private const val RECOMMENDATIONS_URL = "https://asgardverse.com/recommendations.json"
@@ -66,6 +68,7 @@ private fun parseHomeRecommendations(
             title = title,
             coverUrl = field("cover"),
             query = field("query") ?: title,
+            type = field("type")?.lowercase(),
         )
     }.distinctBy { it.title.lowercase() }
 }
