@@ -209,6 +209,14 @@ class HomeScreenModel(
     @Volatile
     private var catalogFetchGeneration: Int = 0
 
+    // For You / catalog mix seed: drawn once per app process
+    // (companion init, in-memory only, never persisted) so
+    // leaving and re-entering the app reshuffles, and redrawn
+    // on pull-refresh. Returning from a work detail within the
+    // session reuses it, keeping the grid order stable.
+    @Volatile
+    private var catalogSeed: Long = processCatalogSeed
+
     @Volatile
     private var catalogLoadingMore: Boolean = false
 
@@ -1653,6 +1661,11 @@ class HomeScreenModel(
      * trending cache TTL; the initial load may serve the cache.
      */
     fun refresh(forceRefresh: Boolean = false) {
+        if (forceRefresh) {
+            // Pull-refresh (or Retry) reshuffles For You: a fresh
+            // seed before the reload publishes new rows.
+            catalogSeed = kotlin.random.Random.nextLong()
+        }
         // Server-driven Asgard Verse picks: refetched on every
         // refresh so the owner can change them without an app
         // update; failures keep the last good list.
@@ -2099,8 +2112,9 @@ class HomeScreenModel(
             mutableState.update { state ->
                 val writeTier = sourcePreferences.mangaContentTier()
                 val visible = snapshot.mapNotNull { candidate ->
-                    // No shuffle: the catalog tabs (Latest /
-                    // Most viewed / Most popular) present the
+                    // No shuffle here: the catalog tabs (For You /
+                    // Most viewed / Most popular) order rows in
+                    // the UI; publishing presents the
                     // sources' own ranking, so entry order is
                     // meaningful and must survive publishing.
                     visiblePopularRow(candidate, writeTier, mangaWarnings(), animeWarnings())
@@ -2449,7 +2463,8 @@ class HomeScreenModel(
         // other language stay out of the catalog. Each selected
         // source is asked for BOTH feeds the tabs need: POPULAR
         // (Most viewed / Most popular / Top rated fallback) and
-        // LATEST (Latest tab). Page cursors are recorded per
+        // LATEST (with POPULAR, the For You shuffle pool). Page
+        // cursors are recorded per
         // source so infinite scroll can append further pages.
         fun baseLanguage(lang: String): String =
             lang.trim().lowercase().substringBefore('-').substringBefore('_')
@@ -2467,7 +2482,7 @@ class HomeScreenModel(
             it.copy(
                 catalogLoadingMoreFeed = null,
                 catalogExhaustedFeeds = emptySet(),
-                catalogMixSeed = generation.toLong(),
+                catalogMixSeed = catalogSeed,
             )
         }
         fun recordCursor(key: CatalogCursorKey, fetch: CatalogPageFetch) {
@@ -2927,10 +2942,12 @@ class HomeScreenModel(
         val becauseRows: List<BecauseRow> = emptyList(),
         val popularRows: List<PopularRow> = emptyList(),
         /**
-         * Seed for the catalog's random mixing, bumped once per
-         * catalog fetch (refresh). Stable across recomposition
-         * and pagination appends within one fetch, so the grid
-         * never reshuffles under the user's finger.
+         * Seed for the catalog's random mixing (For You weighted
+         * shuffle + tab mixing): drawn once per app process and
+         * redrawn on pull-refresh, in-memory only. Stable across
+         * recomposition, pagination appends, and returning from
+         * a work detail, so the grid never reshuffles under the
+         * user's finger within a session.
          */
         val catalogMixSeed: Long = 0L,
         /** Feed currently appending a page for infinite scroll, if any. */
@@ -3009,6 +3026,14 @@ class HomeScreenModel(
     )
 
     private companion object {
+        /**
+         * One random catalog seed per app process. Companion
+         * init runs on first model creation after process
+         * start; nothing is persisted, so a fresh app entry
+         * always reshuffles For You.
+         */
+        val processCatalogSeed: Long = kotlin.random.Random.nextLong()
+
         const val POPULAR_TIMEOUT_MS = 6_000L
         const val POPULAR_PAGE2_TIMEOUT_MS = 4_000L
         const val POPULAR_ROW_SIZE = 15

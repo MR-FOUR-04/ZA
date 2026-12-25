@@ -158,11 +158,11 @@ import tachiyomi.i18n.home_new_chapters_title
 import tachiyomi.i18n.home_trending_title
 import tachiyomi.i18n.label_home
 import tachiyomi.i18n.label_library
-import tachiyomi.i18n.latest
 import tachiyomi.i18n.verse_discover_change_content_setting
 import tachiyomi.i18n.verse_home_empty_message
 import tachiyomi.i18n.verse_home_error_message
 import tachiyomi.i18n.verse_home_featured_page
+import tachiyomi.i18n.verse_home_for_you
 import tachiyomi.i18n.verse_home_hero_view
 import tachiyomi.i18n.verse_home_offline_note
 import tachiyomi.i18n.verse_home_picks_empty
@@ -179,6 +179,7 @@ import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.injectLazy
+import kotlin.math.pow
 
 /**
  * Verse Home (UI rebuild): a premium, beginner-first front page.
@@ -192,7 +193,7 @@ import uy.kohesive.injekt.injectLazy
  * -> Because you read (when seeded) -> Top 10 trending (numbered
  * climax last). When AniList trending is unavailable, one unified
  * catalog mixes English and Arabic works from all fetched
- * sources into one tabbed grid (Latest / Most viewed / Most
+ * sources into one tabbed grid (For You / Most viewed / Most
  * popular / Top rated / Asgard Verse picks); source names never
  * show on Home.
  */
@@ -234,7 +235,9 @@ data object HomeTab : Tab {
         var showTierDialog by rememberSaveable { mutableStateOf(false) }
         // Unified catalog: English and Arabic works mixed in one
         // tabbed grid, no language toggle. Tab data mapping:
-        // Latest = sources' latest-updates feed; Most popular =
+        // For You = smart weighted shuffle of the popular +
+        // latest pools from the user's own sources, reseeded
+        // every app start and pull-refresh; Most popular =
         // sources' popular feed in source ranking order; Most
         // viewed = the same popular feed re-ranked by how many
         // sources carry the work (cross-source presence is the
@@ -247,22 +250,20 @@ data object HomeTab : Tab {
         val popularFeedRows = remember(state.popularRows) {
             state.popularRows.filter { it.feed == HomeScreenModel.CatalogFeed.POPULAR }
         }
-        val latestFeedRows = remember(state.popularRows) {
-            state.popularRows.filter { it.feed == HomeScreenModel.CatalogFeed.LATEST }
-        }
-        // Seeded random mixing: the seed changes once per
-        // catalog fetch (refresh), never on recomposition or
-        // pagination append, so the grid is stable on screen
-        // while every refresh reshuffles the mix. Latest keeps
-        // each source's recency order; Popular shuffles within
-        // each source. Both round-robin across sources and
-        // strictly alternate sides, so the first screen always
-        // mixes manhwa/manga and anime when both are installed.
+        // Seeded random mixing: the seed is drawn once per
+        // app process and redrawn on pull-refresh (model side),
+        // never on recomposition or pagination append, so the
+        // grid is stable on screen within a session while every
+        // app entry and pull reshuffles. For You weighted-
+        // shuffles the combined popular + latest pool; Popular
+        // shuffles within each source. Sides strictly
+        // alternate, so the first screen always mixes
+        // manhwa/manga and anime when both are installed.
         val mixSeed = state.catalogMixSeed
-        val latestItems = remember(latestFeedRows, mixSeed) {
+        val forYouItems = remember(state.popularRows, mixSeed) {
             interleaveCatalogItems(
-                catalogItems(latestFeedRows, isAnime = false, seed = mixSeed, shuffleItems = false),
-                catalogItems(latestFeedRows, isAnime = true, seed = mixSeed, shuffleItems = false),
+                forYouCatalogItems(state.popularRows, isAnime = false, seed = mixSeed),
+                forYouCatalogItems(state.popularRows, isAnime = true, seed = mixSeed),
                 seed = mixSeed,
             )
         }
@@ -289,15 +290,19 @@ data object HomeTab : Tab {
             state.trending.sortedByDescending { it.averageScore ?: -1 }
         }
         val catalogItemsForTab = when (catalogTab) {
-            HomeCatalogTab.LATEST -> latestItems
+            HomeCatalogTab.FOR_YOU -> forYouItems
             HomeCatalogTab.MOST_VIEWED -> mostViewedItems
             HomeCatalogTab.MOST_POPULAR -> mostPopularItems
             HomeCatalogTab.TOP_RATED -> mostViewedItems
             HomeCatalogTab.PICKS -> emptyList()
         }
         val catalogFeedForTab = when (catalogTab) {
-            HomeCatalogTab.LATEST -> HomeScreenModel.CatalogFeed.LATEST
+            // For You pages both pools; the scroll effect below
+            // also appends LATEST alongside this POPULAR feed.
+            HomeCatalogTab.FOR_YOU -> HomeScreenModel.CatalogFeed.POPULAR
+
             HomeCatalogTab.PICKS -> null
+
             else -> HomeScreenModel.CatalogFeed.POPULAR
         }
 
@@ -400,7 +405,7 @@ data object HomeTab : Tab {
         // Infinite scroll: near the grid end, append the next
         // page of the selected tab's feed from the same sources.
         // The model guards concurrent loads and exhausted feeds.
-        LaunchedEffect(gridState, catalogFeedForTab) {
+        LaunchedEffect(gridState, catalogFeedForTab, catalogTab) {
             val feed = catalogFeedForTab ?: return@LaunchedEffect
             snapshotFlow { gridState.layoutInfo }
                 .collect { info ->
@@ -408,6 +413,16 @@ data object HomeTab : Tab {
                     val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: 0
                     if (total > 0 && lastVisible >= total - CATALOG_PREFETCH_THRESHOLD) {
                         screenModel.loadMoreCatalog(feed)
+                        if (catalogTab == HomeCatalogTab.FOR_YOU) {
+                            // For You draws on both pools. The model
+                            // serializes appends, so a call landing
+                            // during the POPULAR append is dropped
+                            // and retried on the next layout change
+                            // near the end; exhausted feeds no-op.
+                            screenModel.loadMoreCatalog(
+                                HomeScreenModel.CatalogFeed.LATEST,
+                            )
+                        }
                     }
                 }
         }
@@ -2377,6 +2392,127 @@ private fun catalogItems(
     return byKey.values.toList()
 }
 
+/** Mutable aggregation state for one For You candidate work. */
+private class ForYouCandidate(
+    var item: CatalogItem,
+) {
+    var bestPopularRank: Int = Int.MAX_VALUE
+    var bestLatestRank: Int = Int.MAX_VALUE
+    val sourceIds: MutableSet<Long> = mutableSetOf()
+}
+
+/**
+ * For You pool for one side: every work from the popular AND
+ * latest rows of the user's installed sources, deduplicated by
+ * normalized title, ordered by a smart weighted shuffle
+ * (Efraimidis-Spirakis: key = u^(1/weight), u seeded per work).
+ * Weight favors quality signals the sources already expose —
+ * popular-feed rank, latest-feed recency rank, presence in both
+ * feeds, cross-source presence, library favorite — while the
+ * seeded u keeps strong randomness, so each app entry surfaces
+ * a different mix and good works tend to land early without a
+ * fixed ranking. Deterministic for a given [seed]: u depends
+ * only on seed + normalized title, and appended pages cannot
+ * improve an existing work's best rank (rows append at the
+ * end), so existing works keep their relative order while new
+ * page works insert throughout; no duplicates by construction.
+ */
+private fun forYouCatalogItems(
+    rows: List<HomeScreenModel.PopularRow>,
+    isAnime: Boolean,
+    seed: Long,
+): List<CatalogItem> {
+    val byKey = LinkedHashMap<String, ForYouCandidate>()
+    for (row in rows) {
+        if (row.isAnime != isAnime) continue
+        val entries: List<CatalogItem> = if (isAnime) {
+            row.animeEntries.map {
+                CatalogItem(
+                    manga = null,
+                    anime = it,
+                    sourceLang = row.sourceLang,
+                    sourceId = row.sourceId,
+                )
+            }
+        } else {
+            row.mangaEntries.map {
+                CatalogItem(
+                    manga = it,
+                    anime = null,
+                    sourceLang = row.sourceLang,
+                    sourceId = row.sourceId,
+                )
+            }
+        }
+        entries.forEachIndexed { rank, item ->
+            val normalized = TitleNormalizer.normalize(item.title)
+            val key = if (normalized.isBlank()) {
+                "${if (isAnime) "a" else "m"}-id-${item.entryId}"
+            } else {
+                "${if (isAnime) "a" else "m"}-$normalized"
+            }
+            val candidate = byKey.getOrPut(key) { ForYouCandidate(item) }
+            if (!candidate.item.favorite && item.favorite) {
+                candidate.item = item
+            }
+            candidate.sourceIds += row.sourceId
+            when (row.feed) {
+                HomeScreenModel.CatalogFeed.POPULAR ->
+                    candidate.bestPopularRank = minOf(candidate.bestPopularRank, rank)
+
+                HomeScreenModel.CatalogFeed.LATEST ->
+                    candidate.bestLatestRank = minOf(candidate.bestLatestRank, rank)
+            }
+        }
+    }
+    val sideSalt = if (isAnime) 0x5DEECE66DL else 0x2545F491L
+    val scored = byKey.entries.map { (key, candidate) ->
+        val popularQuality = if (candidate.bestPopularRank == Int.MAX_VALUE) {
+            0.0
+        } else {
+            1.0 / (1.0 + candidate.bestPopularRank * 0.18)
+        }
+        val latestQuality = if (candidate.bestLatestRank == Int.MAX_VALUE) {
+            0.0
+        } else {
+            1.0 / (1.0 + candidate.bestLatestRank * 0.28)
+        }
+        val inBothFeeds = candidate.bestPopularRank != Int.MAX_VALUE &&
+            candidate.bestLatestRank != Int.MAX_VALUE
+        val weight = 1.0 +
+            1.5 * popularQuality +
+            0.9 * latestQuality +
+            (if (inBothFeeds) 0.45 else 0.0) +
+            0.18 * minOf(candidate.sourceIds.size - 1, 3).coerceAtLeast(0) +
+            (if (candidate.item.favorite) 0.25 else 0.0)
+        // Seeded uniform in (0, 1] from the top 53 hash bits.
+        val hash = catalogMixKey(seed xor sideSalt, key.hashCode().toLong())
+        val uniform = ((hash ushr 11).toDouble() + 1.0) / 9007199254740993.0
+        val score = uniform.pow(1.0 / weight)
+        candidate.item.copy(sourceCount = candidate.sourceIds.size) to score
+    }
+    val shuffled = scored
+        .sortedWith(compareByDescending<Pair<CatalogItem, Double>> { it.second }.thenBy { it.first.title })
+        .map { it.first }
+        .toMutableList()
+    // Break same-source streaks within the side: swap a repeat
+    // with the next different-source work in a small window.
+    // (Side alternation in the grid already prevents most
+    // back-to-back repeats; this covers one-side catalogs.)
+    for (index in 1 until shuffled.size) {
+        if (shuffled[index].sourceId == shuffled[index - 1].sourceId) {
+            val swapIndex = (index + 1..minOf(index + 4, shuffled.lastIndex))
+                .firstOrNull { shuffled[it].sourceId != shuffled[index - 1].sourceId }
+            if (swapIndex != null) {
+                val held = shuffled[index]
+                shuffled[index] = shuffled[swapIndex]
+                shuffled[swapIndex] = held
+            }
+        }
+    }
+    return shuffled
+}
+
 /**
  * Strictly alternates reading and anime works (starting side
  * chosen by [seed]) until one side runs out, so neither side
@@ -2404,7 +2540,7 @@ private fun interleaveCatalogItems(
 
 /** Home catalog tabs, in display order. */
 private enum class HomeCatalogTab {
-    LATEST,
+    FOR_YOU,
     MOST_VIEWED,
     MOST_POPULAR,
     TOP_RATED,
@@ -2412,7 +2548,7 @@ private enum class HomeCatalogTab {
 }
 
 /**
- * Scrollable catalog tab row (Latest / Most viewed / Most
+ * Scrollable catalog tab row (For You / Most viewed / Most
  * popular / Top rated / Asgard Verse picks). Only these five
  * tabs exist; there is no language toggle — English and Arabic
  * works are mixed in every tab.
@@ -2423,7 +2559,7 @@ private fun HomeCatalogTabs(
     onSelect: (Int) -> Unit,
 ) {
     val labels = listOf(
-        stringResource(MR.strings.latest),
+        stringResource(MR.strings.verse_home_for_you),
         stringResource(MR.strings.verse_home_tab_most_viewed),
         stringResource(MR.strings.verse_home_tab_most_popular),
         stringResource(MR.strings.verse_home_tab_top_rated),
