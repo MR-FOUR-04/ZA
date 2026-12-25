@@ -31,6 +31,13 @@ data class VerseAiChatRequest(
     val memories: List<String>,
     val userLanguage: String,
     val isRecommendationIntent: Boolean,
+    /**
+     * True only at the ALL content tier. Optional backend field:
+     * below ALL the client already drops explicit-hentai candidates
+     * and gates SEARCH picks, mature/unknown works stay allowed.
+     * Default false is omitted on the wire (encodeDefaults off).
+     */
+    val adultAllowed: Boolean = false,
 )
 
 @Serializable

@@ -56,7 +56,6 @@ import tachiyomi.i18n.verse_discover_change_content_setting
 import tachiyomi.i18n.verse_library_tier_hidden_count
 import tachiyomi.i18n.verse_library_tier_hidden_one
 import tachiyomi.presentation.core.i18n.stringResource
-import tachiyomi.presentation.core.screens.LoadingScreen
 
 @Composable
 fun Screen.mangaUpdatesTab(
@@ -88,8 +87,11 @@ fun Screen.mangaUpdatesTab(
             // All-hidden in the shown day scope is a tier
             // state, not "no recent updates": the tier copy
             // leads and the notice steps aside.
-            val tierAllHidden = state.extensionsReady &&
-                !state.isLoading &&
+            // No extensionsReady gate: unknown warnings
+            // never hide a title, so all-hidden already
+            // means every title is proven explicit, even
+            // before the extension managers load.
+            val tierAllHidden = !state.isLoading &&
                 state.hiddenAdultCount > 0 &&
                 state.shownScopeEmpty
             // The inner screen owns a Scaffold (selection bar +
@@ -108,20 +110,7 @@ fun Screen.mangaUpdatesTab(
                     onSelect = screenModel::setDayFilter,
                 )
                 Box(modifier = Modifier.weight(1f)) {
-                    if (!state.extensionsReady &&
-                        !state.isLoading &&
-                        state.shownScopeEmpty
-                    ) {
-                        // Pre-init the filter runs fail-closed:
-                        // an empty scope here is not "no
-                        // recent updates" yet, so show loading
-                        // until the counts settle.
-                        LoadingScreen(modifier = Modifier.fillMaxSize())
-                        SnackbarHost(
-                            hostState = screenModel.snackbarHostState,
-                            modifier = Modifier.align(Alignment.BottomCenter),
-                        )
-                    } else if (tierAllHidden) {
+                    if (tierAllHidden) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center,

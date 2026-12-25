@@ -61,7 +61,7 @@ class VerseOnboardingLogicTest {
         VerseOnboardingLogic.pageCount(
             VerseTourController.Mode.FULL,
         ) shouldBe VerseOnboardingLogic.FULL_PAGE_COUNT
-        VerseOnboardingLogic.FULL_PAGE_COUNT shouldBe 11
+        VerseOnboardingLogic.FULL_PAGE_COUNT shouldBe 12
         VerseOnboardingLogic.WHATS_NEW_PAGE_COUNT shouldBe 4
     }
 }

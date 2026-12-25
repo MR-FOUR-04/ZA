@@ -64,6 +64,7 @@ import tachiyomi.source.local.entries.anime.LocalAnimeSource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.time.ZonedDateTime
+import tachiyomi.domain.work.AdultPolicy
 
 class AnimeUpdatesScreenModel(
     private val sourceManager: AnimeSourceManager = Injekt.get(),
@@ -85,6 +86,23 @@ class AnimeUpdatesScreenModel(
 
     /** Anime ids exact metadata marks 18+; guarded by [adultLock]. */
     private val adultAnimeIds = mutableSetOf<Long>()
+
+    /**
+     * Entry genre tags by entry id, refreshed by
+     * prepareAdultState from the DB row before each publish.
+     * The explicit-hentai policy hides an entry whose own
+     * tags literally mark it hentai/pornographic. Guarded by
+     * [adultLock].
+     */
+    private val entryGenresById = mutableMapOf<Long, List<String>>()
+
+    /**
+     * Conf-3 metadata genres by entry id, landed beside
+     * [adultAnimeIds]. Only an explicit hentai/pornographic
+     * genre hides; mature/ecchi/adult genres do not.
+     * Guarded by [adultLock].
+     */
+    private val metadataGenresById = mutableMapOf<Long, List<String>>()
 
     /**
      * Terminally attempted identities by entry id, fingerprinted
@@ -243,10 +261,17 @@ class AnimeUpdatesScreenModel(
                 val effectiveReady = extensionsReady && !anyIdFailure
                 // Seed persisted verdicts and detect
                 // identity changes before anything
-                // publishes, so a known-adult title never
+                // publishes, so a proven-explicit title never
                 // flashes visible on a cold start.
                 prepareAdultState(updates)
-                val adultSnapshot = synchronized(adultLock) { adultAnimeIds.toSet() }
+                val (adultSnapshot, entryGenresSnapshot, metadataGenresSnapshot) =
+                    synchronized(adultLock) {
+                        Triple(
+                            adultAnimeIds.toSet(),
+                            entryGenresById.toMap(),
+                            metadataGenresById.toMap(),
+                        )
+                    }
                 val hiddenUpdates = updates.filter { update ->
                     val warning = when {
                         update.sourceId == LocalAnimeSource.ID -> MangaContentWarning.SAFE
@@ -254,14 +279,28 @@ class AnimeUpdatesScreenModel(
                         warningsBySource.containsKey(update.sourceId) ->
                             warningsBySource[update.sourceId]
 
-                        !effectiveReady -> MangaContentWarning.NSFW
+                        // Unknown/pre-init warning is not
+                        // NSFW evidence: never false-hide.
 
                         else -> null
                     }
                     UnifiedLibraryLogic.animeHiddenByTier(
                         warning = warning,
                         tier = tier,
+                        entryGenres = entryGenresSnapshot[update.animeId],
+                        metadataGenres = metadataGenresSnapshot[update.animeId],
                         metadataAdult = if (update.animeId in adultSnapshot) true else null,
+                        // Snapshot verdicts only land at conf 3
+                        // (or retained/persisted conf-3); absent
+                        // is unknown and cannot hide.
+                        metadataConfidence = if (
+                            update.animeId in adultSnapshot ||
+                            metadataGenresSnapshot.containsKey(update.animeId)
+                        ) {
+                            3
+                        } else {
+                            null
+                        },
                     )
                 }
                 val hiddenEpisodeIds = hiddenUpdates.map { it.episodeId }.toSet()
@@ -375,6 +414,8 @@ class AnimeUpdatesScreenModel(
         synchronized(adultLock) {
             priorityIds.retainAll(itemsById.keys)
             knownAnime.keys.retainAll(itemsById.keys)
+            entryGenresById.keys.retainAll(itemsById.keys)
+            metadataGenresById.keys.retainAll(itemsById.keys)
         }
         // Entry rows re-read in parallel (bounded): the
         // relations item carries no AniList id or url, so
@@ -410,6 +451,13 @@ class AnimeUpdatesScreenModel(
             }
             val anime = fetched ?: synchronized(adultLock) { knownAnime[animeId] }
             if (anime == null) return@forEach
+            // The entry's own genre tags are known before
+            // publish, so an explicit-tagged title hides
+            // below ALL without waiting for metadata, and a
+            // mature/ecchi/adult-tagged one never does.
+            synchronized(adultLock) {
+                entryGenresById[animeId] = anime.genre.orEmpty()
+            }
             val fingerprint = animeFingerprint(anime)
             val settled = synchronized(adultLock) {
                 val attempted = attemptedAdultFingerprints[animeId]
@@ -434,12 +482,12 @@ class AnimeUpdatesScreenModel(
                 }
                 attempted == fingerprint
             }
-            // Decision (fail-closed by design): an
-            // unreadable verdict store seeds every
-            // unsettled title as adult, so a corrupt
-            // store over-hides across restarts until each
-            // title's verdict settles again — hiding is
-            // the safe side.
+            // An unreadable verdict store seeds every
+            // unsettled title as adult; under the
+            // explicit-only policy that flag alone hides
+            // nothing — it only completes the combination
+            // arm for NSFW-source titles until each
+            // title's verdict settles again.
             val persistedAdult = !settled &&
                 workMetadataService.persistedAdultVerdict(
                     isAnime = true,
@@ -467,6 +515,7 @@ class AnimeUpdatesScreenModel(
                         ?.contains(currentFingerprint) == true
                 ) {
                     adultAnimeIds -= animeId
+                    metadataGenresById.remove(animeId)
                 } else {
                     // Same-fingerprint re-check,
                     // belt-and-braces: this model's own
@@ -782,6 +831,11 @@ class AnimeUpdatesScreenModel(
                     // NoMatch, null when the answer settles
                     // nothing (guarded match, failure).
                     var adultAfterSettlement: Boolean? = null
+
+                    // Conf-3 metadata genres for the explicit
+                    // arm; null when the answer settles
+                    // nothing (guarded match, failure).
+                    var settledMetadataGenres: List<String>? = null
                     when (result) {
                         is WorkMetadataService.MetadataResult.Success -> {
                             val metadata = result.metadata
@@ -789,6 +843,7 @@ class AnimeUpdatesScreenModel(
                                 settled = true
                                 settledAdult = metadata.isAdult
                                 adultAfterSettlement = metadata.isAdult
+                                settledMetadataGenres = metadata.genres
                             }
                         }
 
@@ -918,6 +973,20 @@ class AnimeUpdatesScreenModel(
                                 is WorkMetadataService.MetadataResult.Success -> {
                                     attemptedAdultFingerprints[animeId] = fingerprint
                                     priorityIds -= animeId
+                                    settledMetadataGenres?.let { genres ->
+                                        val wasExplicit = AdultPolicy.hasExplicitTag(
+                                            metadataGenresById[animeId],
+                                        )
+                                        metadataGenresById[animeId] = genres
+                                        if (wasExplicit !=
+                                            AdultPolicy.hasExplicitTag(genres)
+                                        ) {
+                                            // The explicit-genre verdict
+                                            // flips visibility on its
+                                            // own; publish it now.
+                                            landingChanged = true
+                                        }
+                                    }
                                     if (adultAfterSettlement == true) {
                                         settledNonAdultFingerprints[animeId]
                                             ?.remove(fingerprint)
@@ -944,6 +1013,12 @@ class AnimeUpdatesScreenModel(
                                     settledNonAdultFingerprints
                                         .getOrPut(animeId) { mutableSetOf() } += fingerprint
                                     if (adultAnimeIds.remove(animeId)) {
+                                        landingChanged = true
+                                    }
+                                    if (AdultPolicy.hasExplicitTag(
+                                            metadataGenresById.remove(animeId),
+                                        )
+                                    ) {
                                         landingChanged = true
                                     }
                                 }

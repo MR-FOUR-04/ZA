@@ -265,8 +265,8 @@ fun Screen.CalendarScreen(contentPadding: PaddingValues) {
                 }
             }
         }
-        // Below ALL the hints count only provably non-adult works:
-        // the total would leak how many adult-hidden works exist.
+        // Below ALL the hints count only not-explicit works:
+        // the total would leak how many hentai-hidden works exist.
         val unlinkedHint = if (adultVisible) {
             state.unlinkedAnime
         } else {

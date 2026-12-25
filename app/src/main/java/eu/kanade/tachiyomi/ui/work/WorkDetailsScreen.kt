@@ -82,6 +82,7 @@ import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import tachiyomi.domain.backend.model.VerseListResponse
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.domain.work.model.WorkMatchCandidate
 import tachiyomi.domain.work.model.WorkMetadata
@@ -130,16 +131,14 @@ data class WorkDetailsScreen(
     val description: String? = null,
     val genres: List<String> = emptyList(),
     /**
-     * The adult flag the caller already knows (TrendingWork and
-     * RelatedWork carry it, fail-closed). It gates the navigation
-     * enrichment — cover, genres, year, rating — from the first
-     * frame, before metadata loads, and keeps gating it when the
-     * load fails or finds no match. Exact metadata then decides:
-     * a work it proves non-adult shows in full even when this flag
-     * was pessimistic. Callers without a trustworthy flag keep
-     * the fail-closed default.
+     * Legacy caller hint, retained for call-site compatibility and
+     * deliberately never a gate input: callers historically pass a
+     * provider 18+ flag here, and mature/ecchi/violent works are
+     * allowed below ALL. Unknown is allowed — the default is
+     * false, never fail-closed. The page masks only on an explicit
+     * verdict from [genres] or confidence-3 metadata.
      */
-    val navIsAdult: Boolean = true,
+    val navIsAdult: Boolean = false,
 ) : Screen() {
 
     @Composable
@@ -625,32 +624,35 @@ data class WorkDetailsScreen(
         // or AniList's own for trending) is primary. Metadata replaces
         // or fills it only on exact identity, and the opened cover
         // stays — it is the cover the user tapped — except for an
-        // adult work below the ALL tier, gated just below.
+        // explicit hentai/pornographic work below the ALL tier,
+        // gated just below.
         val arabicUi = rememberArabicUiLocale()
-        // Provider enrichment for an adult work never surfaces below
-        // the ALL tier — cover, banner, synopsis, genres, and the
-        // provider facts all follow the live tier flow, so lowering
-        // the tier with this page in the back stack replaces the
-        // enrichment with the tier-hidden state instead of leaving
-        // the opened-at-ALL page on screen. Metadata lives in plain
-        // remember, so returning from the back stack (or rotating)
-        // reloads it: the navigation flag gates that whole window —
-        // and a Failure/NoMatch window indefinitely — from frame
-        // one, cover cache included. Once exact metadata lands it
-        // decides instead, so a pessimistic navigation flag on a
-        // non-adult work only gates until the load completes.
+        // Owner policy: only literally hentai/pornographic works
+        // mask below ALL. Mature themes, ecchi, violence, an 18+
+        // provider flag, an adult tag, and an unknown verdict all
+        // show in full — including while metadata loads, after a
+        // failed load, and on no match. The mask needs positive
+        // explicit evidence: an explicit navigation genre tag or
+        // confidence-3 metadata
+        // proving explicit via AdultPolicy (no source context on
+        // this page, so the NSFW-source combination cannot fire).
+        // The verdict follows the live tier flow, so lowering the
+        // tier with this page in the back stack masks it instead
+        // of leaving the opened-at-ALL page on screen.
         val showAdult = rememberShowAdultContent()
-        val adultHidden = !showAdult && (trustedMetadata?.isAdult ?: navIsAdult)
-        // Two kinds of hidden: proven (exact metadata says adult)
-        // and navigation-flag-only (adult status unproven — the
-        // load failed, found no match, or matched only guardedly).
-        // Recovery actions stay available in the flag-only case:
-        // Retry only reloads and the gate recomputes from landed
-        // metadata, and the manual picker already filters its
-        // candidates by tier, so neither can leak adult enrichment.
-        // Proven-adult keeps the full suppression below.
-        val provenAdultHidden = !showAdult && trustedMetadata?.isAdult == true
-        val flagOnlyHidden = adultHidden && !provenAdultHidden
+        val explicitVerdict = AdultPolicy.isExplicitHentai(
+            entryGenres = genres,
+            metadataGenres = trustedMetadata?.genres,
+            metadataIsAdult = trustedMetadata?.isAdult ?: false,
+            metadataConfidence = trustedMetadata?.matchConfidence ?: 0,
+            sourceIsNsfw = false,
+        )
+        val adultHidden = !showAdult && explicitVerdict
+        // An explicit verdict is proven by construction, so the
+        // masked state is always the terminal one below; there is
+        // no flag-only/unchecked hidden state anymore.
+        val provenAdultHidden = adultHidden
+        val flagOnlyHidden = false
         // The manual prompt is the recovery when the check finished
         // without an exact match (no match at all, or a guarded
         // one whose enrichment stays hidden).
@@ -714,7 +716,6 @@ data class WorkDetailsScreen(
             null
         } else {
             bannerUrl ?: trustedMetadata?.bannerUrl
-                ?.takeIf { !trustedMetadata.isAdult || showAdult }
         }
         val displayStatus = workProviderStatusLabel(trustedMetadata?.status)
             .takeIf { !adultHidden }
@@ -745,7 +746,10 @@ data class WorkDetailsScreen(
                         coverUrl = related.coverUrl,
                         year = related.year,
                         titleVariants = related.titleVariants,
-                        navIsAdult = related.isAdult,
+                        // RelatedWork carries no genres, so no
+                        // explicit hint exists; the work page
+                        // masks only if its metadata proves
+                        // explicit. Its 18+ flag alone is mature.
                     ),
                 )
             } else {
@@ -2094,7 +2098,6 @@ data class WorkDetailsScreen(
                                             titleVariants = work.titleVariants,
                                             bannerUrl = work.bannerUrl,
                                             genres = work.genres,
-                                            navIsAdult = work.isAdult,
                                         ),
                                     )
                                 },
@@ -2123,7 +2126,6 @@ data class WorkDetailsScreen(
                             coverUrl = candidate.coverUrl,
                             year = candidate.year,
                             titleVariants = candidate.titleVariants,
-                            navIsAdult = candidate.isAdult,
                         ),
                     )
                 },

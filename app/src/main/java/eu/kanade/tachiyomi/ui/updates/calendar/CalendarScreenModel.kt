@@ -37,10 +37,10 @@ class CalendarScreenModel(
         val items: List<CalendarItem> = emptyList(),
         val onBreak: List<CalendarItem> = emptyList(),
         val unlinkedAnime: Int = 0,
-        /** Non-adult subset shown in the hint below the ALL tier. */
+        /** Not-explicit-hentai subset shown in the hint below ALL. */
         val unlinkedAnimeNonAdult: Int = 0,
         val insufficientManga: Int = 0,
-        /** Non-adult subset shown in the hint below the ALL tier. */
+        /** Not-explicit-hentai subset shown in the hint below ALL. */
         val insufficientMangaNonAdult: Int = 0,
         val airingStale: Boolean = false,
         val filter: CalendarFilter = CalendarFilter.ALL,
