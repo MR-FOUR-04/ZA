@@ -61,6 +61,7 @@ import eu.kanade.tachiyomi.animesource.model.TileInfo
 import eu.kanade.tachiyomi.animesource.model.TimeStamp
 import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
+import eu.kanade.tachiyomi.crash.CrashReporter
 import eu.kanade.tachiyomi.data.database.models.anime.Episode
 import eu.kanade.tachiyomi.data.database.models.anime.isRecognizedNumber
 import eu.kanade.tachiyomi.data.database.models.anime.toDomainEpisode
@@ -148,6 +149,7 @@ import tachiyomi.i18n.aniyomi.select_hoster_from_empty_list
 import tachiyomi.i18n.aniyomi.toast_sleep_timer_ended
 import tachiyomi.i18n.error_saving_picture
 import tachiyomi.i18n.off
+import tachiyomi.i18n.verse_playback_failed
 import tachiyomi.source.local.entries.anime.isLocal
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -1282,6 +1284,8 @@ class PlayerViewModel @JvmOverloads constructor(
         _selectedHosterVideoIndex.update { _ -> Pair(-1, -1) }
         selectionClaimOwner.set(0)
         streamRetriedVideos.clear()
+        streamTriedVideos.clear()
+        streamAttemptedHosters.clear()
         thumbnailInfo.update { null }
         thumbnailTileCache.clear()
         thumbnailFetchJob?.cancel()
@@ -2043,7 +2047,7 @@ class PlayerViewModel @JvmOverloads constructor(
         // below, including setVideo with the old episode's video.
         if (!isCurrentGeneration(generation)) return false
 
-        if (resolvedVideo == null || resolvedVideo.videoUrl.isEmpty()) {
+        if (resolvedVideo == null || resolvedVideo.videoUrl.isEmpty() || resolvedVideo.videoUrl == "null") {
             if (currentVideo.value == null) {
                 updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
                     (current as? HosterState.Ready)?.getChangedAt(videoIndex, video, Video.State.ERROR)
@@ -2151,6 +2155,9 @@ class PlayerViewModel @JvmOverloads constructor(
         // the automatic stream-failure retry budget below.
         if (videoState == Video.State.ERROR) {
             streamRetriedVideos.remove(Pair(hosterIndex, videoIndex))
+            // Manual retry re-arms the whole fallback chain.
+            streamTriedVideos.clear()
+            streamAttemptedHosters.clear()
         }
 
         viewModelScope.launchIO {
@@ -2178,61 +2185,169 @@ class PlayerViewModel @JvmOverloads constructor(
     private val streamRetriedVideos: MutableSet<Pair<Int, Int>> =
         ConcurrentHashMap.newKeySet()
 
+    // Every video the automatic fallback has consumed this
+    // episode, and lazy/error hosters it already force-loaded.
+    // Together they bound the chain: each failure consumes one
+    // video or one hoster, so it always terminates.
+    private val streamTriedVideos: MutableSet<Pair<Int, Int>> =
+        ConcurrentHashMap.newKeySet()
+    private val streamAttemptedHosters: MutableSet<Int> =
+        ConcurrentHashMap.newKeySet()
+    private val streamFallbackRunning = AtomicBoolean(false)
+
+    private val maxStreamFallbackAttempts = 10
+
     /**
-     * The playing stream died (premature EOF / load watchdog):
-     * retry the same server once — expired tokens and hiccups
-     * are common — then mark it ERROR and fall back to the next
-     * best ready video, preserving position via the mid-playback
-     * switch path in the activity. With nothing left, say so in
-     * plain localized words and show controls instead of leaving
-     * a silent black screen. Each failure consumes one video,
-     * so the fallback chain always terminates.
+     * The stream failed to load or died (mpv end-file error,
+     * premature EOF, load watchdog). The user tapped the episode
+     * and picked nothing, so recovery is fully automatic across
+     * ALL servers of the source:
+     *  1. re-resolve the same server once (expired token/hiccup);
+     *  2. then try untried videos from every hoster in turn
+     *     (preferred first, then across hosters), force-loading
+     *     lazy/error hosters when no ready candidate remains;
+     *  3. bounded at 10 video loads.
+     * A load that reaches mpv returns here; if that stream also
+     * fails, mpv's next error event re-enters and the tried-set
+     * advances the chain. Only on exhaustion does the user see a
+     * localized failure naming the source, with the server picker
+     * open — never a stuck spinner or raw mpv English.
      */
     fun onPlaybackStreamFailed() {
+        if (!streamFallbackRunning.compareAndSet(false, true)) return
         val generation = hosterGeneration.get()
         val source = currentSource.value
-        val (hosterIndex, videoIndex) = selectedHosterVideoIndex.value
-        val ready = _hosterState.value.getOrNull(hosterIndex) as? HosterState.Ready
-        val video = ready?.videoList?.getOrNull(videoIndex)
-        if (ready == null || video == null) {
-            _isLoadingEpisode.update { _ -> false }
-            showControls()
-            showToast(localizedString(AYMR.strings.no_available_videos))
-            return
-        }
         viewModelScope.launchIO {
-            if (streamRetriedVideos.add(Pair(hosterIndex, videoIndex))) {
-                // Force re-resolve: a READY entry would replay the
-                // same dead URL; ERROR makes loadVideo resolve a
-                // fresh link from the source first.
-                updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
-                    (current as? HosterState.Ready)
-                        ?.getChangedAt(videoIndex, video, Video.State.ERROR)
+            try {
+                var attempts = 0
+                while (attempts < maxStreamFallbackAttempts) {
+                    if (!isCurrentGeneration(generation)) return@launchIO
+                    val (hosterIndex, videoIndex) = selectedHosterVideoIndex.value
+                    val ready = _hosterState.value.getOrNull(hosterIndex) as? HosterState.Ready
+                    val video = ready?.videoList?.getOrNull(videoIndex)
+
+                    // 1) Same-server re-resolve once.
+                    if (video != null && streamRetriedVideos.add(Pair(hosterIndex, videoIndex))) {
+                        updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
+                            (current as? HosterState.Ready)
+                                ?.getChangedAt(videoIndex, video, Video.State.ERROR)
+                        }
+                        attempts++
+                        if (loadVideo(source, video, hosterIndex, videoIndex, generation)) {
+                            return@launchIO
+                        }
+                        streamTriedVideos.add(Pair(hosterIndex, videoIndex))
+                        continue
+                    }
+
+                    // Consume the failed selection.
+                    if (video != null) {
+                        streamTriedVideos.add(Pair(hosterIndex, videoIndex))
+                        updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
+                            (current as? HosterState.Ready)
+                                ?.getChangedAt(videoIndex, video, Video.State.ERROR)
+                        }
+                    }
+                    if (!isCurrentGeneration(generation)) return@launchIO
+
+                    // 2) Next untried candidate across all hosters:
+                    // preferred first, then first videos of each
+                    // hoster before second videos of one hoster.
+                    val candidate = _hosterState.value.withIndex()
+                        .flatMap { (hIdx, state) ->
+                            if (state !is HosterState.Ready) {
+                                emptyList()
+                            } else {
+                                state.videoList.withIndex().mapNotNull { (vIdx, candidateVideo) ->
+                                    val stateAt = state.videoState.getOrNull(vIdx)
+                                    val usable = stateAt == Video.State.READY ||
+                                        stateAt == Video.State.QUEUE
+                                    if (!usable || Pair(hIdx, vIdx) in streamTriedVideos) {
+                                        null
+                                    } else {
+                                        Triple(hIdx, vIdx, candidateVideo)
+                                    }
+                                }
+                            }
+                        }
+                        .sortedWith(
+                            compareByDescending<Triple<Int, Int, Video>> { it.third.preferred }
+                                .thenBy { it.second }
+                                .thenBy { it.first },
+                        )
+                        .firstOrNull()
+                    if (candidate != null) {
+                        val (nextHoster, nextVideo, next) = candidate
+                        streamTriedVideos.add(Pair(nextHoster, nextVideo))
+                        attempts++
+                        if (loadVideo(source, next, nextHoster, nextVideo, generation)) {
+                            return@launchIO
+                        }
+                        updateHosterStateAtIfCurrent(generation, nextHoster) { current ->
+                            (current as? HosterState.Ready)
+                                ?.getChangedAt(nextVideo, next, Video.State.ERROR)
+                        }
+                        continue
+                    }
+
+                    // 3) No ready candidate: force-load a lazy or
+                    // errored hoster the chain has not touched yet.
+                    val lazyIndex = _hosterState.value.withIndex()
+                        .firstOrNull { (hIdx, state) ->
+                            (state is HosterState.Idle || state is HosterState.Error) &&
+                                hIdx !in streamAttemptedHosters &&
+                                _hosterList.value.getOrNull(hIdx) != null
+                        }?.index
+                    if (lazyIndex != null && source != null) {
+                        streamAttemptedHosters.add(lazyIndex)
+                        val hoster = _hosterList.value[lazyIndex]
+                        updateHosterStateAtIfCurrent(generation, lazyIndex) {
+                            HosterState.Loading(hoster.hosterName)
+                        }
+                        val loaded = EpisodeLoader.loadHosterVideos(
+                            source = source,
+                            hoster = hoster,
+                            force = true,
+                        )
+                        if (!isCurrentGeneration(generation)) return@launchIO
+                        updateHosterStateAtIfCurrent(generation, lazyIndex) { loaded }
+                        continue
+                    }
+
+                    break
                 }
-                if (loadVideo(source, video, hosterIndex, videoIndex, generation)) {
-                    return@launchIO
+
+                // Exhausted: plain localized failure naming the
+                // source, spinner off, server picker open so retry /
+                // another server / back are all one tap away.
+                if (!isCurrentGeneration(generation)) return@launchIO
+                _isLoadingEpisode.updateIfCurrent(generation) { _ -> false }
+                isLoading.update { _ -> false }
+                CrashReporter.recordPlaybackFailure(
+                    application,
+                    listOf(
+                        "summary: fallback exhausted",
+                        "anime: ${currentAnime.value?.title ?: "?"}",
+                        "episode: ${currentEpisode.value?.name ?: "?"}",
+                        "source: ${source?.name ?: "?"} (id=${source?.id ?: "?"})",
+                        "videosTried: ${streamTriedVideos.size}",
+                        "hosters: " + _hosterState.value.joinToString(", ") { it.name },
+                    ),
+                )
+                showToast(
+                    localizedString(
+                        MR.strings.verse_playback_failed,
+                        source?.name ?: "",
+                    ),
+                )
+                if (_hosterState.value.isNotEmpty()) {
+                    showSheet(Sheets.QualityTracks)
+                } else {
+                    showControls()
                 }
+            } finally {
+                streamFallbackRunning.set(false)
             }
-            if (!isCurrentGeneration(generation)) return@launchIO
-            updateHosterStateAtIfCurrent(generation, hosterIndex) { current ->
-                (current as? HosterState.Ready)
-                    ?.getChangedAt(videoIndex, video, Video.State.ERROR)
-            }
-            if (!isCurrentGeneration(generation)) return@launchIO
-            val states = hosterState.value
-            val (nextHoster, nextVideo) = HosterLoader.selectBestVideo(states)
-            val next = (states.getOrNull(nextHoster) as? HosterState.Ready)
-                ?.videoList?.getOrNull(nextVideo)
-            if (next != null &&
-                loadVideo(source, next, nextHoster, nextVideo, generation)
-            ) {
-                return@launchIO
-            }
-            if (!isCurrentGeneration(generation)) return@launchIO
-            _isLoadingEpisode.updateIfCurrent(generation) { _ -> false }
-            isLoading.update { _ -> false }
-            showControls()
-            showToast(localizedString(AYMR.strings.no_available_videos))
         }
     }
 

@@ -75,6 +75,54 @@ object CrashReporter {
         uploadPendingAsync(context)
     }
 
+    private const val PLAYBACK_LOG_NAME = "playback-failures.log"
+    private const val MAX_PLAYBACK_LOG_CHARS = 64 * 1024
+
+    /** Synthetic marker so playback failures group under one fingerprint. */
+    class PlaybackLoadFailure : Exception()
+
+    /**
+     * Record a final playback failure (mpv could not load/play the
+     * stream). Two sinks, both honoring the opt-out:
+     *  - a local structured log ([playbackFailureLogText]) the user can
+     *    share via Settings > Advanced > Dump crash logs; [lines] are
+     *    built by the caller with host-only URLs (no signed query).
+     *  - the usual sanitized server report (exception class + frames
+     *    only; titles/source/host never leave the device).
+     */
+    fun recordPlaybackFailure(context: Context, lines: List<String>) {
+        runCatching {
+            if (!isEnabled(context)) return
+            val dir = File(context.filesDir, DIR_NAME).apply { mkdirs() }
+            val file = File(dir, PLAYBACK_LOG_NAME)
+            val entry = buildString {
+                append("---- playback failure ")
+                append(java.time.OffsetDateTime.now().toString())
+                append('\n')
+                lines.forEach { append(it.take(300)).append('\n') }
+            }
+            val existing = if (file.exists()) file.readText() else ""
+            val combined = existing + entry
+            file.writeText(
+                if (combined.length <= MAX_PLAYBACK_LOG_CHARS) {
+                    combined
+                } else {
+                    combined.takeLast(MAX_PLAYBACK_LOG_CHARS)
+                },
+            )
+        }
+        reportError(context, "player-playback", PlaybackLoadFailure())
+    }
+
+    /** Local playback-failure log for the shareable crash-log dump. */
+    fun playbackFailureLogText(context: Context): String? {
+        return runCatching {
+            File(File(context.filesDir, DIR_NAME), PLAYBACK_LOG_NAME)
+                .takeIf { it.exists() && it.length() > 0 }
+                ?.readText()
+        }.getOrNull()
+    }
+
     private fun writeReport(context: Context, type: String, tag: String, throwable: Throwable, isFatal: Boolean) {
         runCatching {
             if (!isEnabled(context)) return

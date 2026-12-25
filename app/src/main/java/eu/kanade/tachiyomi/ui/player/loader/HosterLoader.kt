@@ -46,9 +46,12 @@ class HosterLoader {
                 return availableHosters[prefHosterIdx].index to prefVideoIdx
             }
 
-            // Check for first video with non-empty url
+            // Check for first video with non-empty url. The literal
+            // "null" is the ext-lib placeholder for an unresolved
+            // video page URL, never a playable stream.
             val firstValid: (Pair<Video, Video.State>) -> Boolean = { (v, s) ->
-                v.videoUrl.isNotEmpty() && (s == Video.State.READY || s == Video.State.QUEUE)
+                v.videoUrl.isNotEmpty() && v.videoUrl != "null" &&
+                    (s == Video.State.READY || s == Video.State.QUEUE)
             }
             val firstAvailableHosterIdx = availableHosters.indexOfFirst {
                 (it.value as HosterState.Ready).let { hoster ->
@@ -61,6 +64,29 @@ class HosterLoader {
                 }
                 val firstVideoIdx = videoList.indexOfFirst(firstValid)
                 return availableHosters[firstAvailableHosterIdx].index to firstVideoIdx
+            }
+
+            // Unresolved QUEUE videos (empty url until resolveVideo
+            // runs in loadVideo) are still real candidates: the
+            // fallback chain must be able to reach servers whose
+            // links were never resolved because another server was
+            // picked first. Without this pass, one dead preferred
+            // server exhausted playback while playable servers sat
+            // untouched in the list.
+            val unresolved: (Pair<Video, Video.State>) -> Boolean = { (_, s) ->
+                s == Video.State.QUEUE
+            }
+            val unresolvedHosterIdx = availableHosters.indexOfFirst {
+                (it.value as HosterState.Ready).let { hoster ->
+                    hoster.videoList zip hoster.videoState
+                }.any(unresolved)
+            }
+            if (unresolvedHosterIdx != -1) {
+                val videoList = (availableHosters[unresolvedHosterIdx].value as HosterState.Ready).let { hoster ->
+                    hoster.videoList zip hoster.videoState
+                }
+                val videoIdx = videoList.indexOfFirst(unresolved)
+                return availableHosters[unresolvedHosterIdx].index to videoIdx
             }
 
             // No success
@@ -230,7 +256,15 @@ class HosterLoader {
                 video
             }
 
-            return resolvedVideo?.copy(initialized = true)
+            // Resolved links bypassed EpisodeLoader.sanitizeVideo
+            // (only list-time videos were sanitized): an Arabic /
+            // spaced stream URL or Referer from resolveVideo reached
+            // mpv raw and failed as "loading failed". Sanitize here
+            // too, and treat the "null" placeholder as no video.
+            val sanitized = resolvedVideo?.let { EpisodeLoader.sanitizeVideo(it) }
+            return sanitized
+                ?.takeIf { it.videoUrl.isNotEmpty() && it.videoUrl != "null" }
+                ?.copy(initialized = true)
         }
     }
 }

@@ -40,6 +40,7 @@ import tachiyomi.presentation.core.components.material.padding
 fun TopLeftPlayerControls(
     animeTitle: String,
     mediaTitle: String,
+    sourceName: String? = null,
     onTitleClick: () -> Unit,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -66,6 +67,16 @@ fun TopLeftPlayerControls(
                 color = Color.White,
                 style = MaterialTheme.typography.bodyLarge,
             )
+            if (!sourceName.isNullOrBlank()) {
+                Text(
+                    sourceName,
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = Color.White.copy(alpha = 0.5f),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
             Text(
                 mediaTitle,
                 fontSize = 14.sp,

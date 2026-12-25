@@ -126,7 +126,7 @@ class EpisodeLoader {
          * headers sanitized, so mpv/ffmpeg/external players never
          * receive a value they (or OkHttp) reject.
          */
-        private fun sanitizeVideo(video: Video): Video {
+        internal fun sanitizeVideo(video: Video): Video {
             return video.copy(
                 videoUrl = if (video.videoUrl.startsWith("http")) {
                     HeaderSanitizer.sanitizeUrl(video.videoUrl)

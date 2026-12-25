@@ -80,6 +80,7 @@ import eu.kanade.tachiyomi.network.HeaderSanitizer
 import eu.kanade.tachiyomi.network.NetworkPreferences
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.player.controls.PlayerControls
+import eu.kanade.tachiyomi.ui.player.controls.components.sheets.HosterState
 import eu.kanade.tachiyomi.ui.player.settings.AdvancedPlayerPreferences
 import eu.kanade.tachiyomi.ui.player.settings.AudioPreferences
 import eu.kanade.tachiyomi.ui.player.settings.GesturePreferences
@@ -170,6 +171,16 @@ class PlayerActivity : BaseActivity(), PlayerHost {
     // generation) is still distinguishable from a dead load.
     @Volatile
     private var fileLoadedCount: Int = 0
+
+    // Incremented on every setVideo; an mpv end-file error is
+    // handled once per load serial, so duplicate error events for
+    // the same dead stream cannot burn the fallback chain, while
+    // the next server's own failure (new serial) still advances it.
+    @Volatile
+    private var loadSerial: Int = 0
+
+    @Volatile
+    private var handledFailureSerial: Int = -1
     private var pipRect: Rect? = null
     val isPipSupportedAndEnabled by lazy {
         packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE) &&
@@ -1443,6 +1454,7 @@ class PlayerActivity : BaseActivity(), PlayerHost {
 
         val isMidPlaybackStreamSwitch = generation != -1 && loadedEpisodeGeneration == generation
         pendingVideoGeneration = generation
+        loadSerial++
 
         // Load watchdog: a server that never delivers a file
         // (dead host, hard 403, hung connection) otherwise
@@ -1894,6 +1906,47 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         )
 
         MPVLib.setPropertyString("force-media-title", title)
+    }
+
+    /**
+     * mpv reported end-file with an error ("loading failed" for a
+     * dead/403/unparseable stream URL). Record the attempt naming
+     * source + hoster + host (the user tapped the episode and
+     * cannot know these), then run the view model's cross-server
+     * fallback immediately. Normal end reasons (eof/stop/quit/
+     * redirect, null) are not failures: eof-reached handles them.
+     */
+    internal fun onEndFileError(err: String?, httpError: String?) {
+        if (player.isExiting) return
+        val reason = err?.trim()?.lowercase()
+        if (reason.isNullOrEmpty() || reason in setOf("eof", "stop", "quit", "redirect")) return
+        // Finished (or nearly): a late error after the credits is
+        // not a playback failure to recover from.
+        val durationSec = viewModel.duration.value
+        val posSec = viewModel.pos.value
+        if (durationSec > 60f && posSec >= durationSec * 0.92f) return
+        if (handledFailureSerial == loadSerial) return
+        handledFailureSerial = loadSerial
+
+        val source = viewModel.currentSource.value
+        val (hosterIndex, videoIndex) = viewModel.selectedHosterVideoIndex.value
+        val hoster = viewModel.hosterState.value.getOrNull(hosterIndex) as? HosterState.Ready
+        val video = hoster?.videoList?.getOrNull(videoIndex) ?: viewModel.currentVideo.value
+        val httpCode = httpError?.let { Regex("HTTP error (\\d+)").find(it)?.groupValues?.get(1) }
+        CrashReporter.recordPlaybackFailure(
+            applicationContext,
+            listOf(
+                "anime: ${viewModel.currentAnime.value?.title ?: "?"}",
+                "episode: ${viewModel.currentEpisode.value?.name ?: "?"}",
+                "source: ${source?.name ?: "?"} (id=${source?.id ?: "?"})",
+                "hoster: ${hoster?.name ?: "?"}",
+                "video: ${video?.videoTitle?.ifBlank { "?" } ?: "?"}",
+                "host: ${video?.videoUrl?.let { runCatching { java.net.URI(it).host }.getOrNull() } ?: "?"}",
+                "error: $err" + (httpCode?.let { " (HTTP $it)" } ?: ""),
+                "positionSec: ${posSec.toInt()} durationSec: ${durationSec.toInt()}",
+            ),
+        )
+        viewModel.onPlaybackStreamFailed()
     }
 
     private fun endFile(eofReached: Boolean) {
