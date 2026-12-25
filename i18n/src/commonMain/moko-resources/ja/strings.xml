@@ -1695,4 +1695,14 @@
     <string name="verse_sources_language_tip">ヒント：より豊富な結果と良いデータのために、あなたの言語のソースをすべてインストールしてください。</string>
     <string name="verse_home_for_you">あなたへ</string>
     <string name="verse_playback_failed">%1$s からこのエピソードを再生できませんでした。別のサーバーまたはソースをお試しください。</string>
+    <string name="verse_translate_action">翻訳</string>
+    <string name="verse_translate_title">話を翻訳</string>
+    <string name="verse_translate_translating">翻訳中…</string>
+    <string name="verse_translate_enabled">翻訳オン</string>
+    <string name="verse_translate_disabled">翻訳オフ</string>
+    <string name="verse_translate_sign_in">話を翻訳するにはログインしてください</string>
+    <string name="verse_translate_daily_limit">1日の翻訳上限に達しました。%1$sにリセットされます。</string>
+    <string name="verse_translate_unavailable">現在翻訳を利用できません。後でもう一度お試しください。</string>
+    <string name="verse_translate_style_formal">フォーマルなアラビア語</string>
+    <string name="verse_translate_style_dialect">方言（ダリジャ）</string>
 </resources>
