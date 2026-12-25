@@ -300,7 +300,6 @@ class PanelCommentsController(
      */
     private var flatComments: List<PanelCommentDto> = emptyList()
 
-
     /** Cancels every in-flight panel request; call on dispose. */
     fun close() {
         scope.cancel()
