@@ -2435,4 +2435,6 @@
     <string name="verse_admin_failed">فشل الإجراء</string>
     <string name="verse_admin_amount">كمية XP</string>
     <string name="verse_admin_reason">السبب (اختياري)</string>
+    <string name="verse_system_rank_up_title">ارتفاع الرتبة</string>
+    <string name="verse_system_rank_up_subtitle">النظام يعترف بتطورك. اضغط للمتابعة.</string>
 </resources>
