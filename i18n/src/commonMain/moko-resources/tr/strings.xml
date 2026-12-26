@@ -856,8 +856,8 @@
 
     
     <string name="pref_manga_content_tier">İçerik düzeyi</string>
-    <string name="pref_manga_content_tier_safe_only">Yalnızca hentaiyi gizle</string>
-    <string name="pref_manga_content_tier_all">Hentai dahil her şey</string>
+    <string name="pref_manga_content_tier_safe_only">Hentai, yuri ve yaoi\'yi gizle</string>
+    <string name="pref_manga_content_tier_all">Hentai, yuri ve yaoi dahil her şey</string>
     <string name="unified_search_title">Birleşik arama</string>
     <string name="unified_search_hint">Tüm kaynaklarında ara…</string>
     <string name="unified_search_tab_all">Tümü</string>
@@ -1093,7 +1093,7 @@
     <string name="verse_profile_group_help">Yardım ve hakkında</string>
     <string name="verse_profile_advanced">Gelişmiş</string>
     <string name="verse_profile_advanced_subtitle">Okuyucu, oynatıcı ve daha fazlası</string>
-    <string name="verse_profile_content_tier_message">Hentaiyi gizlemek yalnızca açık hentai başlıklarını gizler. Olgun, ecchi ve şiddet içeren 18+ eserler görünür kalır. Her şeyi göstermek cihaz onayı ister.</string>
+    <string name="verse_profile_content_tier_message">Gizleme yalnızca açık hentai, yuri ve yaoi başlıklarını saklar. Olgun, ecchi ve şiddet içeren 18+ eserler görünür kalır. Her şeyi göstermek cihaz onayı ister.</string>
 
     
     <string name="verse_first_run_title">Dilinizi seçin</string>
@@ -1981,7 +1981,7 @@
     <string name="verse_onboard_welcome_title">Verse\'a hoş geldin</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga ve anime tek bir kütüphanede. Her şeyi tek yerde, tek aramayla oku ve izle.</string>
     <string name="verse_onboard_sources_title">Kaynaklarını ekle</string>
-    <string name="verse_onboard_sources_body">Verse\'un yerleşik bir kataloğu yok: sevdiğin kaynakları sen eklersin. İngilizce ve Arapça varsayılan olarak hazır ve arama tüm kaynaklarını karıştırır, ortalık karışmadan. İçerik ayarı yalnızca açık hentaiyi gizler; olgun eserler görünür kalır.</string>
+    <string name="verse_onboard_sources_body">Verse\'in yerleşik kataloğu yoktur: sevdiğiniz kaynakları siz eklersiniz. İngilizce ve Arapça varsayılan olarak hazırdır ve arama tüm kaynaklarınızı karışıklık olmadan birleştirir. İçerik ayarı yalnızca açık hentai, yuri ve yaoi\'yi gizler; olgun eserler görünür kalır.</string>
     <string name="verse_onboard_translate_title">Her bölümü çevir</string>
     <string name="verse_onboard_translate_body">Bir bölümü kendi dilinde, yeni metin baloncukların içindeyken oku. 50 bölüme kadar kuyruğa al ve çevrimdışı indirme ya da yalnızca çevrimiçi seçeneğini seç. Sınır: cihaz başına günde 50 çevrilmiş bölüm, çünkü yapay zekâ çevirisi sunucu zamanı gerektirir.</string>
     <string name="verse_onboard_import_title">Kütüphaneni getir</string>
@@ -2034,8 +2034,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Kitaplığındaki bir eser</string>
-    <string name="verse_calendar_hide_adult_titles">Bildirimlerde hentai başlıklarını gizle</string>
-    <string name="verse_calendar_hide_adult_titles_body">Açık hentai eserler başlığı yerine genel bir etiketle gösterilir. Olgun eserler başlığını korur.</string>
+    <string name="verse_calendar_hide_adult_titles">Bildirimlerde hentai, yuri ve yaoi başlıklarını gizle</string>
+    <string name="verse_calendar_hide_adult_titles_body">Açık hentai, yuri ve yaoi eserleri başlıkları yerine genel bir etiketle gösterilir. Olgun eserler başlığını korur.</string>
     <string name="verse_calendar_insufficient_hint">Kitaplığındaki %1$d manga için tarih tahmin etmeye yetecek bölüm geçmişi henüz yok.</string>
     <string name="verse_calendar_irregular">düzensiz program</string>
     <string name="verse_calendar_load_failed">Takvim yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
@@ -2142,7 +2142,7 @@
     <string name="verse_stats_active_days">Aktif günler</string>
     <string name="verse_stats_active_time">Aktif süre</string>
     <string name="verse_stats_activity_heatmap">Aktivite</string>
-    <string name="verse_stats_adult_work_hidden">Hentai eseri gizli</string>
+    <string name="verse_stats_adult_work_hidden">Gizli eser (hentai/yuri/yaoi)</string>
     <string name="verse_stats_avg_session">Ortalama oturum</string>
     <string name="verse_stats_best_day">En iyi gün</string>
     <string name="verse_stats_chapters_read">Okunan bölümler</string>
@@ -2160,7 +2160,7 @@
     <string name="verse_stats_hide_genres">Türleri gizle</string>
     <string name="verse_stats_hide_time">Süreyi gizle</string>
     <string name="verse_stats_hide_titles">Başlıkları gizle</string>
-    <string name="verse_stats_include_adult_titles">Hentai başlıklarını dahil et</string>
+    <string name="verse_stats_include_adult_titles">Hentai, yuri ve yaoi başlıklarını dahil et</string>
     <string name="verse_stats_level">Seviye %1$d</string>
     <string name="verse_stats_level_label">Seviye</string>
     <string name="verse_stats_level_title_1">Yeni Okur</string>
@@ -2227,7 +2227,7 @@
     <string name="verse_wrapped_persona_verse_reader">Verse Okuru</string>
     <string name="verse_wrapped_warming_up">Wrapped'in ısınıyor. Biraz daha oku, kilidi açılsın.</string>
     <string name="verse_wrapped_year">Yıl</string>
-    <string name="verse_party_adult_blocked">Bu oturum açık bir hentai eseri için ve içerik ayarınızla gizli. Olgun eserler engellenmez.</string>
+    <string name="verse_party_adult_blocked">Bu oturum bir hentai, yuri veya yaoi eseri içindir ve içerik ayarınızla gizlenmiştir. Olgun eserler engellenmez.</string>
     <string name="verse_party_bar_create">Grup başlat</string>
     <string name="verse_party_bar_host_syncing">Ev sahibisiniz ve senkronize ediyorsunuz</string>
     <string name="verse_party_bar_members">%1$d/%2$d çevrimiçi</string>

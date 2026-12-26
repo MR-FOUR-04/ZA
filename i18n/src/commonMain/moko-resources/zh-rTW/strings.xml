@@ -841,8 +841,8 @@
 
     
     <string name="pref_manga_content_tier">內容級別</string>
-    <string name="pref_manga_content_tier_safe_only">僅隱藏裏番</string>
-    <string name="pref_manga_content_tier_all">全部，包括裏番</string>
+    <string name="pref_manga_content_tier_safe_only">隱藏裏番、百合和耽美</string>
+    <string name="pref_manga_content_tier_all">全部，包括裏番、百合和耽美</string>
     <string name="unified_search_title">統一搜尋</string>
     <string name="unified_search_hint">搜尋你的所有來源…</string>
     <string name="unified_search_tab_all">全部</string>
@@ -1078,7 +1078,7 @@
     <string name="verse_profile_group_help">說明與關於</string>
     <string name="verse_profile_advanced">進階</string>
     <string name="verse_profile_advanced_subtitle">閱讀器、播放器等</string>
-    <string name="verse_profile_content_tier_message">隱藏裏番只會隱藏明確的裏番標題。成人向、賣肉和暴力18+作品仍會顯示。顯示全部需要裝置確認。</string>
+    <string name="verse_profile_content_tier_message">隱藏僅遮住明確的裏番、百合和耽美標題。成熟、色氣和暴力18+作品仍會顯示。顯示全部需要裝置確認。</string>
 
     
     <string name="verse_first_run_title">選擇你的語言</string>
@@ -1966,7 +1966,7 @@
     <string name="verse_onboard_welcome_title">歡迎來到 Verse</string>
     <string name="verse_onboard_welcome_body">韓漫、漫畫和動畫匯集在同一個書庫中。只需一次搜尋，就能在一個地方閱讀和觀看所有內容。</string>
     <string name="verse_onboard_sources_title">加入你的來源</string>
-    <string name="verse_onboard_sources_body">Verse 沒有內建目錄：由你加入喜歡的來源。英文和阿拉伯文來源已預設準備好，搜尋會將你所有來源的結果混合在一起，介面簡潔不雜亂。內容設定只隱藏明確的裏番；成人向作品仍會顯示。</string>
+    <string name="verse_onboard_sources_body">Verse沒有內建目錄：由你加入喜歡的來源。英語和阿拉伯語預設就緒，搜尋會混合所有來源且不雜亂。內容設定僅隱藏明確的裏番、百合和耽美；成熟作品仍會顯示。</string>
     <string name="verse_onboard_translate_title">翻譯任意章節</string>
     <string name="verse_onboard_translate_body">用你的語言閱讀章節，新文字會直接顯示在對話框中。最多可排入 50 章，並可選擇離線下載或僅線上閱讀。每台裝置每天最多翻譯 50 章，因為 AI 翻譯需要耗用伺服器時間。</string>
     <string name="verse_onboard_import_title">匯入你的書庫</string>
@@ -2019,8 +2019,8 @@
     <string name="verse_calendar_filter_anime">動畫</string>
     <string name="verse_calendar_filter_manga">漫畫</string>
     <string name="verse_calendar_generic_work">收藏庫中的一部作品</string>
-    <string name="verse_calendar_hide_adult_titles">在通知中隱藏裏番標題</string>
-    <string name="verse_calendar_hide_adult_titles_body">明確的裏番作品會以通用標籤代替標題顯示。成人向作品保留標題。</string>
+    <string name="verse_calendar_hide_adult_titles">在通知中隱藏裏番、百合和耽美標題</string>
+    <string name="verse_calendar_hide_adult_titles_body">明確的裏番、百合和耽美作品以通用標籤代替標題顯示。成熟作品保留標題。</string>
     <string name="verse_calendar_insufficient_hint">章節紀錄不足，暫時無法預測收藏庫中 %1$d 部漫畫的更新日期。</string>
     <string name="verse_calendar_irregular">更新時間不固定</string>
     <string name="verse_calendar_load_failed">無法載入行事曆。請檢查網路連線後再試一次。</string>
@@ -2127,7 +2127,7 @@
     <string name="verse_stats_active_days">活躍天數</string>
     <string name="verse_stats_active_time">活躍時長</string>
     <string name="verse_stats_activity_heatmap">活躍度</string>
-    <string name="verse_stats_adult_work_hidden">裏番作品已隱藏</string>
+    <string name="verse_stats_adult_work_hidden">已隱藏作品（裏番/百合/耽美）</string>
     <string name="verse_stats_avg_session">平均每次使用時長</string>
     <string name="verse_stats_best_day">最佳一天</string>
     <string name="verse_stats_chapters_read">已讀章節</string>
@@ -2145,7 +2145,7 @@
     <string name="verse_stats_hide_genres">隱藏類型</string>
     <string name="verse_stats_hide_time">隱藏時長</string>
     <string name="verse_stats_hide_titles">隱藏標題</string>
-    <string name="verse_stats_include_adult_titles">包含裏番標題</string>
+    <string name="verse_stats_include_adult_titles">包含裏番、百合和耽美標題</string>
     <string name="verse_stats_level">等級 %1$d</string>
     <string name="verse_stats_level_label">等級</string>
     <string name="verse_stats_level_title_1">新手讀者</string>
@@ -2212,7 +2212,7 @@
     <string name="verse_wrapped_persona_verse_reader">Verse 讀者</string>
     <string name="verse_wrapped_warming_up">你的 Wrapped 正在暖身。再多讀一點就會解鎖。</string>
     <string name="verse_wrapped_year">年</string>
-    <string name="verse_party_adult_blocked">這個派對是明確的裏番作品，已被你的內容設定隱藏。成人向作品不會被封鎖。</string>
+    <string name="verse_party_adult_blocked">此工作階段是裏番、百合或耽美作品，已被你的內容設定隱藏。成熟作品不會被封鎖。</string>
     <string name="verse_party_bar_create">開啟派對</string>
     <string name="verse_party_bar_host_syncing">你是房主，正在同步</string>
     <string name="verse_party_bar_members">%1$d 人在線，共 %2$d 人</string>

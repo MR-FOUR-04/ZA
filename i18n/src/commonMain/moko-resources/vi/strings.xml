@@ -840,8 +840,8 @@
 
     
     <string name="pref_manga_content_tier">Mức nội dung</string>
-    <string name="pref_manga_content_tier_safe_only">Chỉ ẩn hentai</string>
-    <string name="pref_manga_content_tier_all">Tất cả, gồm cả hentai</string>
+    <string name="pref_manga_content_tier_safe_only">Ẩn hentai, yuri và yaoi</string>
+    <string name="pref_manga_content_tier_all">Tất cả, gồm hentai, yuri và yaoi</string>
     <string name="unified_search_title">Tìm kiếm thống nhất</string>
     <string name="unified_search_hint">Tìm trong mọi nguồn của bạn…</string>
     <string name="unified_search_tab_all">Tất cả</string>
@@ -1077,7 +1077,7 @@
     <string name="verse_profile_group_help">Trợ giúp và giới thiệu</string>
     <string name="verse_profile_advanced">Nâng cao</string>
     <string name="verse_profile_advanced_subtitle">Trình đọc, trình phát và hơn nữa</string>
-    <string name="verse_profile_content_tier_message">Ẩn hentai chỉ ẩn các tựa hentai rõ ràng. Tác phẩm trưởng thành, ecchi và bạo lực 18+ vẫn hiển thị. Hiển thị tất cả cần xác nhận trên thiết bị.</string>
+    <string name="verse_profile_content_tier_message">Ẩn chỉ giấu các tựa hentai, yuri và yaoi rõ ràng. Tác phẩm trưởng thành, ecchi và bạo lực 18+ vẫn hiển thị. Hiển thị tất cả cần xác nhận thiết bị.</string>
 
     
     <string name="verse_first_run_title">Chọn ngôn ngữ của bạn</string>
@@ -1965,7 +1965,7 @@
     <string name="verse_onboard_welcome_title">Chào mừng đến với Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga và anime trong cùng một thư viện. Đọc và xem mọi thứ ở một nơi, chỉ với một lần tìm kiếm.</string>
     <string name="verse_onboard_sources_title">Thêm nguồn của bạn</string>
-    <string name="verse_onboard_sources_body">Verse không có danh mục tích hợp sẵn: bạn tự thêm các nguồn mình thích. Tiếng Anh và tiếng Ả Rập đã sẵn sàng theo mặc định, và tìm kiếm trộn lẫn tất cả các nguồn của bạn, không gây rối mắt. Cài đặt nội dung chỉ ẩn hentai rõ ràng; tác phẩm trưởng thành vẫn hiển thị.</string>
+    <string name="verse_onboard_sources_body">Verse không có danh mục tích hợp: bạn thêm các nguồn mình thích. Tiếng Anh và tiếng Ả Rập sẵn sàng mặc định, tìm kiếm trộn mọi nguồn mà không rối. Chỉ hentai, yuri và yaoi rõ ràng bị ẩn bởi cài đặt nội dung; tác phẩm trưởng thành vẫn hiển thị.</string>
     <string name="verse_onboard_translate_title">Dịch bất kỳ chương nào</string>
     <string name="verse_onboard_translate_body">Đọc chương bằng ngôn ngữ của bạn, với chữ mới nằm ngay trong bong bóng thoại. Xếp hàng tối đa 50 chương và chọn tải xuống ngoại tuyến hoặc chỉ đọc trực tuyến. Giới hạn: 50 chương đã dịch mỗi ngày cho mỗi thiết bị, vì dịch bằng AI tốn thời gian máy chủ.</string>
     <string name="verse_onboard_import_title">Mang theo thư viện của bạn</string>
@@ -2018,8 +2018,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Một tác phẩm trong thư viện</string>
-    <string name="verse_calendar_hide_adult_titles">Ẩn tựa hentai trong thông báo</string>
-    <string name="verse_calendar_hide_adult_titles_body">Tác phẩm hentai rõ ràng hiển thị nhãn chung thay vì tựa. Tác phẩm trưởng thành giữ nguyên tựa.</string>
+    <string name="verse_calendar_hide_adult_titles">Ẩn tựa hentai, yuri và yaoi trong thông báo</string>
+    <string name="verse_calendar_hide_adult_titles_body">Tác phẩm hentai, yuri và yaoi rõ ràng hiển thị nhãn chung thay vì tựa. Tác phẩm trưởng thành giữ nguyên tựa.</string>
     <string name="verse_calendar_insufficient_hint">Chưa đủ lịch sử chương để dự đoán ngày cho %1$d manga trong thư viện.</string>
     <string name="verse_calendar_irregular">lịch không đều</string>
     <string name="verse_calendar_load_failed">Không tải được lịch. Kiểm tra kết nối và thử lại.</string>
@@ -2126,7 +2126,7 @@
     <string name="verse_stats_active_days">Ngày hoạt động</string>
     <string name="verse_stats_active_time">Thời gian hoạt động</string>
     <string name="verse_stats_activity_heatmap">Hoạt động</string>
-    <string name="verse_stats_adult_work_hidden">Tác phẩm hentai đã ẩn</string>
+    <string name="verse_stats_adult_work_hidden">Tác phẩm đã ẩn (hentai/yuri/yaoi)</string>
     <string name="verse_stats_avg_session">Phiên trung bình</string>
     <string name="verse_stats_best_day">Ngày tốt nhất</string>
     <string name="verse_stats_chapters_read">Chương đã đọc</string>
@@ -2144,7 +2144,7 @@
     <string name="verse_stats_hide_genres">Ẩn thể loại</string>
     <string name="verse_stats_hide_time">Ẩn thời gian</string>
     <string name="verse_stats_hide_titles">Ẩn tiêu đề</string>
-    <string name="verse_stats_include_adult_titles">Bao gồm tựa hentai</string>
+    <string name="verse_stats_include_adult_titles">Bao gồm tựa hentai, yuri và yaoi</string>
     <string name="verse_stats_level">Cấp %1$d</string>
     <string name="verse_stats_level_label">Cấp</string>
     <string name="verse_stats_level_title_1">Người đọc mới</string>
@@ -2211,7 +2211,7 @@
     <string name="verse_wrapped_persona_verse_reader">Người đọc Verse</string>
     <string name="verse_wrapped_warming_up">Wrapped đang khởi động. Đọc thêm một chút và sẽ mở khóa.</string>
     <string name="verse_wrapped_year">Năm</string>
-    <string name="verse_party_adult_blocked">Phòng này dành cho tác phẩm hentai rõ ràng và bị ẩn bởi cài đặt nội dung của bạn. Tác phẩm trưởng thành không bị chặn.</string>
+    <string name="verse_party_adult_blocked">Phiên này dành cho tác phẩm hentai, yuri hoặc yaoi và bị ẩn bởi cài đặt nội dung của bạn. Tác phẩm trưởng thành không bị chặn.</string>
     <string name="verse_party_bar_create">Bắt đầu phòng chung</string>
     <string name="verse_party_bar_host_syncing">Bạn là chủ phòng và đang đồng bộ</string>
     <string name="verse_party_bar_members">%1$d đang trực tuyến trên %2$d</string>
