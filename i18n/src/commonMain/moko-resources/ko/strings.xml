@@ -2409,4 +2409,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">탭하여 아래로 스크롤</string>
+    <string name="verse_tour_system_body">이 황금 엠블럼이 시스템을 엽니다. 일일 퀘스트, XP, 랭크, 칭호, 읽기와 시청 보상입니다. 언제든 눌러 진행 상황을 확인하세요.</string>
+    <string name="verse_tour_downloads_title">오프라인 다운로드</string>
+    <string name="verse_tour_downloads_body">다운로드한 챕터와 에피소드가 여기에 있어 인터넷 없이 볼 수 있습니다. 번역된 챕터와 컬러 챕터는 위에 전용 탭이 있습니다.</string>
+    <string name="verse_tour_updates_title">새 챕터와 에피소드</string>
+    <string name="verse_tour_updates_body">라이브러리의 새 소식은 여기에 먼저 도착합니다. 옆의 캘린더 탭에서 다음에 올 것을 볼 수 있습니다.</string>
+    <string name="verse_tour_finish_body">투어는 여기까지입니다. 알림으로 새 소식과 주간 리포트를 받을 수 있고, 이 투어는 설정에서 언제든 다시 볼 수 있습니다.</string>
+    <string name="verse_tour_gate_sign_in_hint">강조된 버튼을 눌러 로그인하세요. 사용자 이름을 선택하면 투어가 바로 이어집니다.</string>
+    <string name="verse_tour_gate_username_hint">강조된 상자에서 사용자 이름을 선택하고 저장을 누르세요. 투어가 바로 이어집니다.</string>
+    <string name="verse_tour_hint_translate">작품 페이지에서 시작하세요. 번역할 챕터를 선택하면 완성된 챕터가 이 번역됨 탭에서 기다립니다.</string>
+    <string name="verse_tour_colorize_body">흑백 만화를 컬러로 바꾸고 약한 페이지를 정리하세요. 휴대폰에서 바로 됩니다. 컬러화는 약 70 MB의 일회성 다운로드를 사용합니다. AI 색상은 추측이며 공식 색상이 아닙니다. 컬러 챕터는 이 컬러 탭에 있습니다.</string>
+    <string name="verse_tour_hint_reader">챕터를 열고 페이지를 길게 누르세요. 패널 카드로 공유하거나 댓글과 반응을 열 수 있습니다.</string>
+    <string name="verse_tour_hint_recap">이미 시작한 작품은 그 페이지에 요약 카드가 있습니다. 여기서는 Verse AI가 읽고 본 것에 대한 질문에 답합니다.</string>
 </resources>

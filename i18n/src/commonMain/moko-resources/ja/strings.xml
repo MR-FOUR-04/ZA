@@ -2456,4 +2456,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">タップで下へスクロール</string>
+    <string name="verse_tour_system_body">この金色のエンブレムがシステムを開きます。毎日のクエスト、XP、ランク、称号、読書と視聴の報酬です。いつでもタップして進捗を確認できます。</string>
+    <string name="verse_tour_downloads_title">オフライン用ダウンロード</string>
+    <string name="verse_tour_downloads_body">ダウンロードした章やエピソードはここにあり、インターネットなしで楽しめます。翻訳済みとカラー化済みの章には上部に専用タブがあります。</string>
+    <string name="verse_tour_updates_title">新しい章とエピソード</string>
+    <string name="verse_tour_updates_body">ライブラリの新着はまずここに届きます。隣のカレンダータブで次に来るものを確認できます。</string>
+    <string name="verse_tour_finish_body">ツアーは以上です。通知で新着や週間レポートを受け取れます。このツアーは設定からいつでも再生できます。</string>
+    <string name="verse_tour_gate_sign_in_hint">ハイライトされたボタンをタップしてサインインしてください。ユーザー名を選ぶとツアーが続きます。</string>
+    <string name="verse_tour_gate_username_hint">ハイライトされたボックスでユーザー名を選び、保存をタップしてください。ツアーがすぐに続きます。</string>
+    <string name="verse_tour_hint_translate">作品ページから始めます。翻訳する章を選んでください。完成した章はこの翻訳済みタブで待っています。</string>
+    <string name="verse_tour_colorize_body">白黒マンガをカラーにし、弱いページをきれいにします。スマホ上で完結します。カラー化には約70 MBの一回限りのダウンロードを使います。AIの色は推測で公式ではありません。カラーの章はこのカラータブにあります。</string>
+    <string name="verse_tour_hint_reader">章を開いてページを長押ししてください。パネルカードとして共有したり、コメントやリアクションを開いたりできます。</string>
+    <string name="verse_tour_hint_recap">すでに始めた作品では、要約カードがそのページにあります。ここではVerse AIが読んだもの・見たものについての質問に答えます。</string>
 </resources>
