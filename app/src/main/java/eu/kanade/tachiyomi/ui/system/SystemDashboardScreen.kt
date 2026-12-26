@@ -311,7 +311,10 @@ class SystemDashboardScreen : Screen() {
         val context = LocalContext.current
         val screenModel = rememberScreenModel { SystemDashboardScreenModel() }
         val state by screenModel.state.collectAsState()
-        LaunchedEffect(Unit) { screenModel.load(context) }
+        LaunchedEffect(Unit) {
+            screenModel.load(context)
+            StartIoRewarded.preload(context)
+        }
         val snackbar = remember { SnackbarHostState() }
         var pendingWatchKind by remember { mutableStateOf<String?>(null) }
         var showConsentSettings by remember { mutableStateOf(false) }

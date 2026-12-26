@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,13 +15,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -29,7 +30,6 @@ import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -46,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -56,6 +57,10 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.entries.components.ItemCover
+import eu.kanade.presentation.theme.VerseRadius
+import eu.kanade.presentation.theme.VerseSpacing
+import eu.kanade.presentation.theme.components.EmptyState
+import eu.kanade.presentation.theme.components.VerseFilterChip
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
 import tachiyomi.domain.calendar.CalendarItem
@@ -158,9 +163,8 @@ fun Screen.CalendarScreen(contentPadding: PaddingValues) {
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item {
-            ReminderSettingsCard(state, screenModel)
-        }
+        // Content first: releases lead, reminder settings sit at
+        // the bottom where a settings block belongs.
         if (state.loadFailed) {
             item {
                 NoticeCard(
@@ -179,28 +183,43 @@ fun Screen.CalendarScreen(contentPadding: PaddingValues) {
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = state.filter == CalendarFilter.ALL,
-                    onClick = { screenModel.setFilter(CalendarFilter.ALL) },
-                    label = { Text(stringResource(MR.strings.verse_calendar_filter_all)) },
-                )
-                FilterChip(
-                    selected = state.filter == CalendarFilter.ANIME,
-                    onClick = { screenModel.setFilter(CalendarFilter.ANIME) },
-                    label = { Text(stringResource(MR.strings.verse_calendar_filter_anime)) },
-                )
-                FilterChip(
-                    selected = state.filter == CalendarFilter.MANGA,
-                    onClick = { screenModel.setFilter(CalendarFilter.MANGA) },
-                    label = { Text(stringResource(MR.strings.verse_calendar_filter_manga)) },
-                )
-                Spacer(Modifier.weight(1f))
-                IconButton(onClick = { screenModel.load(forceRefresh = true) }) {
-                    Icon(
-                        Icons.Outlined.Refresh,
-                        contentDescription = stringResource(MR.strings.verse_calendar_refresh),
+            // One chip system app-wide; the row scrolls rather than
+            // squeezing long localized labels beside the refresh
+            // button, and reverses with layout direction.
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                item {
+                    VerseFilterChip(
+                        label = stringResource(MR.strings.verse_calendar_filter_all),
+                        selected = state.filter == CalendarFilter.ALL,
+                        onClick = { screenModel.setFilter(CalendarFilter.ALL) },
                     )
+                }
+                item {
+                    VerseFilterChip(
+                        label = stringResource(MR.strings.verse_calendar_filter_anime),
+                        selected = state.filter == CalendarFilter.ANIME,
+                        onClick = { screenModel.setFilter(CalendarFilter.ANIME) },
+                    )
+                }
+                item {
+                    VerseFilterChip(
+                        label = stringResource(MR.strings.verse_calendar_filter_manga),
+                        selected = state.filter == CalendarFilter.MANGA,
+                        onClick = { screenModel.setFilter(CalendarFilter.MANGA) },
+                    )
+                }
+                item {
+                    IconButton(onClick = { screenModel.load(forceRefresh = true) }) {
+                        Icon(
+                            Icons.Outlined.Refresh,
+                            contentDescription = stringResource(
+                                MR.strings.verse_calendar_refresh,
+                            ),
+                        )
+                    }
                 }
             }
         }
@@ -250,19 +269,13 @@ fun Screen.CalendarScreen(contentPadding: PaddingValues) {
         }
         if (visible.isEmpty() && onBreak.isEmpty() && !state.loadFailed) {
             item {
-                Column(Modifier.fillMaxWidth().padding(vertical = 24.dp)) {
-                    Text(
-                        text = stringResource(MR.strings.verse_calendar_empty_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(MR.strings.verse_calendar_empty_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                EmptyState(
+                    title = stringResource(MR.strings.verse_calendar_empty_title),
+                    message = stringResource(MR.strings.verse_calendar_empty_body),
+                    actionLabel = stringResource(MR.strings.verse_calendar_refresh),
+                    onAction = { screenModel.load(forceRefresh = true) },
+                    actionIcon = Icons.Outlined.Refresh,
+                )
             }
         }
         // Below ALL the hints count only not-explicit works:
@@ -296,6 +309,9 @@ fun Screen.CalendarScreen(contentPadding: PaddingValues) {
                     ),
                 )
             }
+        }
+        item {
+            ReminderSettingsCard(state, screenModel)
         }
     }
 
@@ -369,11 +385,14 @@ private fun ReminderSettingsCard(
     }
 
     Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(VerseRadius.card),
+        color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier.padding(VerseSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(VerseSpacing.md),
+        ) {
             Text(
                 text = stringResource(MR.strings.verse_calendar_settings_title),
                 style = MaterialTheme.typography.titleMedium,
@@ -590,7 +609,7 @@ private fun DayColumn(
     onToggleMute: (CalendarItem) -> Unit,
 ) {
     Surface(
-        shape = MaterialTheme.shapes.medium,
+        shape = RoundedCornerShape(VerseRadius.card),
         color = if (isToday) {
             MaterialTheme.colorScheme.primaryContainer
         } else {
@@ -648,8 +667,22 @@ private fun CalendarItemRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            // Full-width rows are cards like Downloads; compact rows
+            // already sit inside a day card, so they stay flat.
+            .then(
+                if (compact) {
+                    Modifier
+                } else {
+                    Modifier
+                        .clip(RoundedCornerShape(VerseRadius.card))
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                },
+            )
             .combinedClickable(onClick = onOpen, onLongClick = onMuteRequest)
-            .padding(vertical = 4.dp),
+            .padding(
+                horizontal = if (compact) VerseSpacing.xs else VerseSpacing.md,
+                vertical = if (compact) VerseSpacing.xs else VerseSpacing.sm,
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ItemCover.Book(
@@ -764,7 +797,7 @@ private fun HintText(text: String) {
 @Composable
 private fun NoticeCard(text: String, actionLabel: String, onAction: () -> Unit) {
     Surface(
-        shape = MaterialTheme.shapes.medium,
+        shape = RoundedCornerShape(VerseRadius.card),
         color = MaterialTheme.colorScheme.errorContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {

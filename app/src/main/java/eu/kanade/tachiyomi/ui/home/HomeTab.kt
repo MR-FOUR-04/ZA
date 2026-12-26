@@ -125,6 +125,8 @@ import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
 import eu.kanade.tachiyomi.ui.browse.verse.VerseWorkClassifier
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
+import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
+import eu.kanade.tachiyomi.ui.firstrun.tourTarget
 import eu.kanade.tachiyomi.ui.library.unified.UnifiedLibraryTab
 import eu.kanade.tachiyomi.ui.library.unified.VerseLibraryCard
 import eu.kanade.tachiyomi.ui.main.MainActivity
@@ -998,7 +1000,8 @@ private fun HomeTopBar(
                 modifier =
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 48.dp),
+                    .heightIn(min = 48.dp)
+                    .tourTarget(VerseTourController.TARGET_HOME_SEARCH),
             ) {
                 Row(
                     modifier =
@@ -1037,7 +1040,8 @@ private fun HomeTopBar(
                 modifier =
                 Modifier
                     .size(48.dp)
-                    .border(1.5.dp, verseGoldTextColor(), RoundedCornerShape(14.dp)),
+                    .border(1.5.dp, verseGoldTextColor(), RoundedCornerShape(14.dp))
+                    .tourTarget(VerseTourController.TARGET_SYSTEM),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     SystemEmblemIcon(Modifier.size(38.dp))

@@ -57,11 +57,80 @@ class VerseOnboardingLogicTest {
     }
 
     @Test
-    fun `page counts match the shipped page lists`() {
-        VerseOnboardingLogic.pageCount(
+    fun `stop counts match the shipped stop lists`() {
+        VerseOnboardingLogic.stopCount(
             VerseTourController.Mode.FULL,
-        ) shouldBe VerseOnboardingLogic.FULL_PAGE_COUNT
-        VerseOnboardingLogic.FULL_PAGE_COUNT shouldBe 12
-        VerseOnboardingLogic.WHATS_NEW_PAGE_COUNT shouldBe 4
+        ) shouldBe VerseOnboardingLogic.FULL_STOP_COUNT
+        VerseOnboardingLogic.FULL_STOP_COUNT shouldBe 16
+        VerseOnboardingLogic.WHATS_NEW_STOP_COUNT shouldBe 4
+    }
+
+    @Test
+    fun `gate passes only signed in with a username`() {
+        VerseOnboardingLogic.gatePassed(
+            signedIn = false,
+            needsUsername = false,
+            signInConfigured = true,
+        ) shouldBe false
+        VerseOnboardingLogic.gatePassed(
+            signedIn = true,
+            needsUsername = true,
+            signInConfigured = true,
+        ) shouldBe false
+        VerseOnboardingLogic.gatePassed(
+            signedIn = true,
+            needsUsername = false,
+            signInConfigured = true,
+        ) shouldBe true
+    }
+
+    @Test
+    fun `gate never wedges a build without sign-in configured`() {
+        VerseOnboardingLogic.gatePassed(
+            signedIn = false,
+            needsUsername = false,
+            signInConfigured = false,
+        ) shouldBe true
+    }
+
+    @Test
+    fun `no skip and no advance past the gate until it is passed`() {
+        VerseOnboardingLogic.canSkip(
+            VerseTourController.Mode.FULL,
+            gatePassed = false,
+        ) shouldBe false
+        VerseOnboardingLogic.canSkip(
+            VerseTourController.Mode.FULL,
+            gatePassed = true,
+        ) shouldBe true
+        VerseOnboardingLogic.canAdvance(
+            VerseTourController.Mode.FULL,
+            VerseOnboardingLogic.GATE_STEP,
+            gatePassed = false,
+        ) shouldBe false
+        VerseOnboardingLogic.canAdvance(
+            VerseTourController.Mode.FULL,
+            VerseOnboardingLogic.GATE_STEP,
+            gatePassed = true,
+        ) shouldBe true
+        // Stops before the gate can still move toward it.
+        VerseOnboardingLogic.canAdvance(
+            VerseTourController.Mode.FULL,
+            0,
+            gatePassed = false,
+        ) shouldBe true
+    }
+
+    @Test
+    fun `whats new never gates existing users`() {
+        VerseOnboardingLogic.canSkip(
+            VerseTourController.Mode.WHATS_NEW,
+            gatePassed = false,
+        ) shouldBe true
+        VerseOnboardingLogic.canAdvance(
+            VerseTourController.Mode.WHATS_NEW,
+            VerseOnboardingLogic.GATE_STEP,
+            gatePassed = false,
+        ) shouldBe true
     }
 }

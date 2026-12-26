@@ -94,6 +94,8 @@ import eu.kanade.presentation.util.Screen
 import eu.kanade.presentation.work.workTypeLabel
 import eu.kanade.tachiyomi.data.backend.VerseSyncState
 import eu.kanade.tachiyomi.ui.download.DownloadsTab
+import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
+import eu.kanade.tachiyomi.ui.firstrun.tourTarget
 import eu.kanade.tachiyomi.ui.history.HistoriesTab
 import eu.kanade.tachiyomi.ui.home.HomeScreen
 import eu.kanade.tachiyomi.ui.more.SettingsHubScreen
@@ -981,7 +983,9 @@ private fun SignedOutHeader(
                     text = stringResource(MR.strings.verse_sign_in_google),
                     onClick = onSignIn,
                     enabled = !isWorking,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .tourTarget(VerseTourController.TARGET_SIGN_IN),
                 )
             } else {
                 VersePrimaryButton(
@@ -1005,7 +1009,9 @@ private fun SignedInHeader(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .tourTarget(VerseTourController.TARGET_PROFILE_HEADER),
     ) {
         // Equipped System banner + frame + rank/title identity.
         Box(
@@ -1760,7 +1766,9 @@ private fun ChooseUsernameContent(onSave: (String) -> Unit) {
     Surface(
         shape = RoundedCornerShape(VerseRadius.card),
         color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .tourTarget(VerseTourController.TARGET_USERNAME),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(VerseSpacing.md),

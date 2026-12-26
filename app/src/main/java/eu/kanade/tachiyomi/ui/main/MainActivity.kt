@@ -84,6 +84,8 @@ import eu.kanade.presentation.components.AppStateBanners
 import eu.kanade.presentation.components.DownloadedOnlyBannerBackgroundColor
 import eu.kanade.presentation.components.IncognitoModeBannerBackgroundColor
 import eu.kanade.presentation.components.IndexingBannerBackgroundColor
+import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
+import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.AssistContentScreen
 import eu.kanade.presentation.util.DefaultNavigatorScreenTransition
@@ -484,10 +486,14 @@ class MainActivity : BaseActivity() {
                 ShowFirstRun()
                 // System quest: anywhere in the app, animated red
                 // glowing edges, claim/postpone with next time.
-                SystemQuestHost(
-                    onOpenDashboard = { VerseDestinations.openSystem(navigator) },
-                    modifier = Modifier.fillMaxSize(),
-                )
+                // Paused while the guided tour owns the screen, so a
+                // quest popup never stacks under the tour scrim.
+                if (!VerseTourController.active) {
+                    SystemQuestHost(
+                        onOpenDashboard = { VerseDestinations.openSystem(navigator) },
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
                 VerseTourOverlay(
                     navigator = navigator,
                     onFinished = {
@@ -1135,7 +1141,7 @@ class MainActivity : BaseActivity() {
         }
         // Once the tour finishes (seen version persisted), forget
         // the saved step: a later What's New or replay must start
-        // at page 1, not resume mid-tour from a stale step. The
+        // at the first stop, not resume mid-tour from a stale step. The
         // seen-version check keeps a mid-tour process death (not
         // yet persisted) resuming where it left off.
         LaunchedEffect(VerseTourController.active) {
@@ -1153,7 +1159,7 @@ class MainActivity : BaseActivity() {
                     navigator.push(LanguagePickerScreen())
                 }
             } else {
-                // New users get the full 11-page tour; users who
+                // New users get the full guided tour; users who
                 // finished the old tour get What's New once. The
                 // seen version is only persisted on finish/skip, so
                 // process death resumes instead of losing the tour.
@@ -1441,12 +1447,26 @@ class MainActivity : BaseActivity() {
                         navigator.popUntilRoot()
                         navigator.push(VerseRestoreScreen(data.toString()))
                     }
-                    // External add-repo deep links are disabled: sources are curated exclusively by Asgard Verse.
-                    else if (
-                        intent.isAddAnimeExtensionStoreIntent() ||
-                        (intent.scheme == "tachiyomi" && intent.data?.host == "add-repo")
-                    ) {
-                        // Intentionally ignored.
+                    // Deep link to add anime extension repo.
+                    // Only https repo URLs: a plain-http (or
+                    // file/javascript) repo index would let a
+                    // network attacker or another app feed
+                    // extension code into the confirm flow.
+                    else if (intent.isAddAnimeExtensionStoreIntent()) {
+                        intent.data?.getQueryParameter("url")
+                            ?.takeIf { it.startsWith("https://", ignoreCase = true) }
+                            ?.let { repoUrl ->
+                                navigator.popUntilRoot()
+                                navigator.push(AnimeExtensionStoresScreen(repoUrl))
+                            }
+                    } // Deep link to add extension repo
+                    else if (intent.scheme == "tachiyomi" && intent.data?.host == "add-repo") {
+                        intent.data?.getQueryParameter("url")
+                            ?.takeIf { it.startsWith("https://", ignoreCase = true) }
+                            ?.let { repoUrl ->
+                                navigator.popUntilRoot()
+                                navigator.push(MangaExtensionStoresScreen(repoUrl))
+                            }
                     }
                     // A cbz/epub/video file opened from another
                     // app: copy it into the local source, then

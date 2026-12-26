@@ -136,7 +136,7 @@ import uy.kohesive.injekt.injectLazy
 object HomeScreen : Screen() {
 
     private val librarySearchEvent = Channel<String>()
-    private val openTabEvent = Channel<Tab>()
+    private val openTabEvent = Channel<Tab>(Channel.BUFFERED)
     private val showBottomNavEvent = Channel<Boolean>()
 
     // Pull-refresh signal for the Library badge's adult pass:
@@ -513,6 +513,8 @@ object HomeScreen : Screen() {
             HomeTab::class.isInstance(tab) -> Modifier.tourTarget(VerseTourController.TARGET_HOME)
             BrowseTab::class.isInstance(tab) -> Modifier.tourTarget(VerseTourController.TARGET_BROWSE)
             UnifiedLibraryTab::class.isInstance(tab) -> Modifier.tourTarget(VerseTourController.TARGET_LIBRARY)
+            VerseAiTab::class.isInstance(tab) -> Modifier.tourTarget(VerseTourController.TARGET_AI)
+            VerseProfileTab::class.isInstance(tab) -> Modifier.tourTarget(VerseTourController.TARGET_PROFILE)
             else -> Modifier
         }
     }
@@ -1260,6 +1262,11 @@ object HomeScreen : Screen() {
 
     suspend fun openTab(tab: Tab) {
         openTabEvent.send(tab)
+    }
+
+    /** Fire-and-forget [openTab] for callers about to leave composition. */
+    fun openTabNow(tab: Tab) {
+        openTabEvent.trySend(tab)
     }
 
     suspend fun showBottomNav(show: Boolean) {

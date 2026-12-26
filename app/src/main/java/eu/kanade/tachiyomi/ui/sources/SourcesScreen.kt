@@ -314,20 +314,26 @@ data class SourcesScreen(
                             val isSyncing = success.enablingIds.isNotEmpty() ||
                                 success.fetchingStoreIds.isNotEmpty() ||
                                 success.loadingStoreIds.isNotEmpty()
-                            LanguageSourcePickerCard(
-                                sources = success.catalogSources,
-                                isSyncing = isSyncing,
-                                installingPkgs = success.allInstallingPkgs,
-                                failedPkgs = success.failedExtensionPkgs,
-                                onInstall = { item ->
-                                    storesModel.installExtension(item.store, item.pkgName)
-                                },
-                                onUpdate = storesModel::updateExtension,
-                                onUpdateAll = storesModel::updateAllOutdatedSources,
-                                onCancelInstall = storesModel::cancelExtensionInstall,
-                                onUninstall = { item -> uninstallPickerItem = item },
-                                onRetrySync = storesModel::retry,
-                            )
+                            Box(
+                                Modifier.tourTarget(
+                                    VerseTourController.TARGET_SOURCES,
+                                ),
+                            ) {
+                                LanguageSourcePickerCard(
+                                    sources = success.catalogSources,
+                                    isSyncing = isSyncing,
+                                    installingPkgs = success.allInstallingPkgs,
+                                    failedPkgs = success.failedExtensionPkgs,
+                                    onInstall = { item ->
+                                        storesModel.installExtension(item.store, item.pkgName)
+                                    },
+                                    onUpdate = storesModel::updateExtension,
+                                    onUpdateAll = storesModel::updateAllOutdatedSources,
+                                    onCancelInstall = storesModel::cancelExtensionInstall,
+                                    onUninstall = { item -> uninstallPickerItem = item },
+                                    onRetrySync = storesModel::retry,
+                                )
+                            }
                         }
                     }
                 }

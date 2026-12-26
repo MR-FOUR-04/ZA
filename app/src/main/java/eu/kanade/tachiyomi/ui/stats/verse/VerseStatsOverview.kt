@@ -50,6 +50,8 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.components.TabContent
+import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
+import eu.kanade.tachiyomi.ui.firstrun.tourTarget
 import tachiyomi.domain.stats.VerseActivityDay
 import tachiyomi.domain.stats.VerseStatsLogic
 import tachiyomi.i18n.MR
@@ -157,7 +159,11 @@ private fun VerseStatsOverviewContent(
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { HeroCard(state) }
+        item {
+            Box(Modifier.tourTarget(VerseTourController.TARGET_STATS)) {
+                HeroCard(state)
+            }
+        }
         if (totals == null || totals.isEmpty) {
             item {
                 Card(Modifier.fillMaxWidth()) {

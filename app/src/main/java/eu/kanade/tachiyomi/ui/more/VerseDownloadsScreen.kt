@@ -81,6 +81,8 @@ import eu.kanade.presentation.entries.components.ItemCover
 import eu.kanade.presentation.more.settings.screen.SettingsDataScreen
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseSpacing
+import eu.kanade.presentation.theme.components.EmptyState
+import eu.kanade.presentation.theme.components.SectionHeader
 import eu.kanade.presentation.theme.components.VerseSecondaryButton
 import eu.kanade.presentation.theme.verseAccentTextColor
 import eu.kanade.presentation.util.Screen
@@ -125,6 +127,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.action_pause
 import tachiyomi.i18n.action_resume
 import tachiyomi.i18n.file_picker_error
+import tachiyomi.i18n.information_no_downloads
 import tachiyomi.i18n.pref_category_downloads
 import tachiyomi.i18n.verse_cancel
 import tachiyomi.i18n.verse_delete
@@ -559,35 +562,40 @@ class VerseDownloadsScreen : Screen() {
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(contentPadding)
-                    .padding(horizontal = VerseSpacing.screen),
+                    .padding(contentPadding),
                 verticalArrangement = Arrangement.spacedBy(VerseSpacing.sectionGap),
             ) {
                 item { Spacer(modifier = Modifier.height(VerseSpacing.xs)) }
                 if (activeQueueCount > 0) {
                     item(key = "active_queue_card") {
-                        ActiveQueueCard(
-                            queueCount = activeQueueCount,
-                            isDownloading = isAnyDownloading,
-                            speedBytesPerSec = combinedSpeedBytesPerSec,
-                            onTogglePause = {
-                                if (isAnyDownloading) {
-                                    if (mangaRunning) mangaDownloadManager.pauseDownloads()
-                                    if (animeRunning) animeDownloadManager.pauseDownloads()
-                                } else {
-                                    if (mangaQueue.isNotEmpty()) mangaDownloadManager.startDownloads()
-                                    if (animeQueue.isNotEmpty()) animeDownloadManager.startDownloads()
-                                }
-                            },
-                            onOpenQueue = { navigator.push(DownloadsTab) },
-                        )
+                        Box(
+                            modifier = Modifier.padding(horizontal = VerseSpacing.screen),
+                        ) {
+                            ActiveQueueCard(
+                                queueCount = activeQueueCount,
+                                isDownloading = isAnyDownloading,
+                                speedBytesPerSec = combinedSpeedBytesPerSec,
+                                onTogglePause = {
+                                    if (isAnyDownloading) {
+                                        if (mangaRunning) mangaDownloadManager.pauseDownloads()
+                                        if (animeRunning) animeDownloadManager.pauseDownloads()
+                                    } else {
+                                        if (mangaQueue.isNotEmpty()) mangaDownloadManager.startDownloads()
+                                        if (animeQueue.isNotEmpty()) animeDownloadManager.startDownloads()
+                                    }
+                                },
+                                onOpenQueue = { navigator.push(DownloadsTab) },
+                            )
+                        }
                     }
                 }
                 item {
                     Surface(
                         shape = RoundedCornerShape(VerseRadius.card),
                         color = MaterialTheme.colorScheme.surfaceContainer,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .padding(horizontal = VerseSpacing.screen)
+                            .fillMaxWidth(),
                     ) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -619,47 +627,69 @@ class VerseDownloadsScreen : Screen() {
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            VerseSecondaryButton(
-                                text = stringResource(MR.strings.verse_downloads_see_titles),
-                                onClick = { navigator.push(DownloadsTab) },
-                                modifier = Modifier.fillMaxWidth(),
-                            )
+                            // When nothing is downloaded the empty
+                            // state below owns this action; showing
+                            // it here too would duplicate the button.
+                            if (downloadBytes != 0L || downloadedWorks.isNotEmpty()) {
+                                VerseSecondaryButton(
+                                    text = stringResource(
+                                        MR.strings.verse_downloads_see_titles,
+                                    ),
+                                    onClick = { navigator.push(DownloadsTab) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
                         }
                     }
                 }
                 if (downloadedWorks.isNotEmpty()) {
                     item(key = "downloaded_works_header") {
-                        Text(
-                            text = stringResource(MR.strings.verse_downloads_downloaded_titles),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier
-                                .padding(horizontal = VerseSpacing.xs)
-                                .semantics { heading() },
+                        SectionHeader(
+                            title = stringResource(
+                                MR.strings.verse_downloads_downloaded_titles,
+                            ),
+                            topPadding = VerseSpacing.xs,
                         )
                     }
                     items(
                         items = downloadedWorks,
                         key = { it.key },
                     ) { work ->
-                        DownloadedWorkRow(
-                            item = work,
-                            masked = contentTier != MangaContentTier.ALL &&
-                                AdultPolicy.hasExplicitTag(work.genre),
-                            enabled = !isDeleting && !isFreeingSpace,
-                            onClick = {
-                                when (work) {
-                                    is DownloadedWorkItem.MangaWork -> {
-                                        navigator.push(MangaScreen(work.manga.id))
-                                    }
+                        Box(
+                            modifier = Modifier.padding(horizontal = VerseSpacing.screen),
+                        ) {
+                            DownloadedWorkRow(
+                                item = work,
+                                masked = contentTier != MangaContentTier.ALL &&
+                                    AdultPolicy.hasExplicitTag(work.genre),
+                                enabled = !isDeleting && !isFreeingSpace,
+                                onClick = {
+                                    when (work) {
+                                        is DownloadedWorkItem.MangaWork -> {
+                                            navigator.push(MangaScreen(work.manga.id))
+                                        }
 
-                                    is DownloadedWorkItem.AnimeWork -> {
-                                        navigator.push(AnimeScreen(work.anime.id))
+                                        is DownloadedWorkItem.AnimeWork -> {
+                                            navigator.push(AnimeScreen(work.anime.id))
+                                        }
                                     }
-                                }
-                            },
-                            onDeleteClick = { pendingDeleteWork = work },
+                                },
+                                onDeleteClick = { pendingDeleteWork = work },
+                            )
+                        }
+                    }
+                } else if (downloadBytes == 0L && activeQueueCount == 0) {
+                    // Loaded and truly empty (orphaned bytes with no
+                    // library titles keep the old silent layout, since
+                    // "No downloads" would contradict the size above).
+                    item(key = "downloaded_works_empty") {
+                        EmptyState(
+                            message = stringResource(MR.strings.information_no_downloads),
+                            actionLabel = stringResource(
+                                MR.strings.verse_downloads_see_titles,
+                            ),
+                            onAction = { navigator.push(DownloadsTab) },
+                            icon = Icons.Outlined.Download,
                         )
                     }
                 }
@@ -667,7 +697,9 @@ class VerseDownloadsScreen : Screen() {
                     Surface(
                         shape = RoundedCornerShape(VerseRadius.card),
                         color = MaterialTheme.colorScheme.surfaceContainer,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .padding(horizontal = VerseSpacing.screen)
+                            .fillMaxWidth(),
                     ) {
                         Column {
                             DownloadsSwitchRow(
@@ -703,7 +735,9 @@ class VerseDownloadsScreen : Screen() {
                     Surface(
                         shape = RoundedCornerShape(VerseRadius.card),
                         color = MaterialTheme.colorScheme.surfaceContainer,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .padding(horizontal = VerseSpacing.screen)
+                            .fillMaxWidth(),
                     ) {
                         Column {
                             DownloadsEntryRow(

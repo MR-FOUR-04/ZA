@@ -31,6 +31,8 @@ import eu.kanade.presentation.components.TabbedScreen
 import eu.kanade.presentation.util.Tab
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.download.DownloadsTab
+import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
+import eu.kanade.tachiyomi.ui.firstrun.tourTarget
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.updates.anime.animeUpdatesTab
 import eu.kanade.tachiyomi.ui.updates.calendar.CalendarScreen
@@ -55,6 +57,11 @@ data object UpdatesTab : Tab {
     /** Land on the Calendar segment next time this tab shows. */
     fun requestCalendar() {
         requestedSegment = SEGMENT_CALENDAR
+    }
+
+    /** Land on the Updates segment next time this tab shows. */
+    fun requestUpdates() {
+        requestedSegment = SEGMENT_UPDATES
     }
 
     override val options: TabOptions
@@ -100,7 +107,8 @@ data object UpdatesTab : Tab {
             SingleChoiceSegmentedButtonRow(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .tourTarget(VerseTourController.TARGET_UPDATES),
             ) {
                 SegmentedButton(
                     selected = segment == SEGMENT_UPDATES,
@@ -121,8 +129,12 @@ data object UpdatesTab : Tab {
                 if (segment == SEGMENT_CALENDAR) {
                     CalendarScreen(contentPadding = PaddingValues(0.dp))
                 } else {
+                    // The Updates/Calendar segment already names this
+                    // screen; the app bar keeps back + refresh actions
+                    // without repeating "Recent updates" under it.
                     TabbedScreen(
                         titleRes = MR.strings.label_recent_updates,
+                        showTitle = false,
                         tabs = persistentListOf(
                             animeUpdatesTab(context, fromMore),
                             mangaUpdatesTab(context, fromMore),
