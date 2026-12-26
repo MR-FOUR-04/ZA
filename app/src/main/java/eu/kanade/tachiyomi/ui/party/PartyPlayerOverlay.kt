@@ -1,8 +1,24 @@
 package eu.kanade.tachiyomi.ui.party
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -12,13 +28,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import eu.kanade.tachiyomi.data.metadata.WorkMetadataService
 import eu.kanade.tachiyomi.data.stats.ActivityRepository
+import eu.kanade.tachiyomi.ui.coachmark.coachTargetHere
 import eu.kanade.tachiyomi.ui.player.PlayerViewModel
 import eu.kanade.tachiyomi.util.system.toast
 import `is`.xyz.mpv.MPVLib
@@ -29,13 +52,16 @@ import tachiyomi.domain.party.PartyLogic
 import tachiyomi.domain.party.PartySyncState
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.verse_party_adult_blocked
+import tachiyomi.i18n.verse_party_bar_create
 import tachiyomi.i18n.verse_party_chapter_changed
 import tachiyomi.i18n.verse_party_error_generic
 import tachiyomi.i18n.verse_party_notice_ended
 import tachiyomi.i18n.verse_party_notice_expired
 import tachiyomi.i18n.verse_party_notice_host_left
 import tachiyomi.i18n.verse_party_notice_kicked
+import tachiyomi.i18n.verse_party_resume
 import tachiyomi.i18n.verse_party_sync_failed
+import tachiyomi.i18n.verse_player_party_watch_together
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -303,6 +329,126 @@ fun PartyPlayerOverlay(
         }
     }
 
+    // Opening the lobby carries this episode as the create
+    // context (only when not already in / resuming a room).
+    val openLobby: () -> Unit = {
+        val currentAnime = anime
+        val context = if (currentAnime != null && episodeNumber != null &&
+            room == null && manager.savedRoomCode == null
+        ) {
+            PartyCreateContext(
+                kind = PartyLogic.KIND_ANIME,
+                workKey = VerseWorkKey.forWork(
+                    currentAnime.anilistId,
+                    currentAnime.title,
+                    "anime",
+                ),
+                title = currentAnime.title,
+                chapter = episodeNumber.coerceAtLeast(0.0),
+                positionSeconds = position.toDouble(),
+                playing = !paused,
+                // Owner policy: explicit hentai only (entry tag
+                // or metadata signal above).
+                isAdult = PartyLogic
+                    .hasExplicitHentaiTag(
+                        currentAnime.genre.orEmpty(),
+                    ) || metadataExplicit,
+                myChapter = episodeNumber,
+                myPositionSeconds = position.toDouble(),
+                entryGenres = currentAnime.genre.orEmpty(),
+                anilistId = currentAnime.anilistId,
+                sourceId = currentAnime.source,
+                entryUrl = currentAnime.url,
+                metadataSettled = metadataSettled,
+                sourceIsNsfw = ActivityRepository
+                    .isAdultAnimeSource(currentAnime.source),
+            )
+        } else {
+            null
+        }
+        onOpenLobby(context)
+    }
+
+    if (room == null) {
+        // Party create lives at the TOP of the player, under the
+        // title bar: a gold-rimmed gradient pill, localized, that
+        // follows the layout direction (RTL mirrors naturally).
+        // It rides with the controls so it never covers playback.
+        if (controlsShown) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(top = 76.dp, start = 16.dp, end = 16.dp),
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .coachTargetHere("player_party")
+                        .widthIn(max = 420.dp)
+                        .shadow(10.dp, RoundedCornerShape(50))
+                        .clip(RoundedCornerShape(50))
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(Color(0xFF1B2A52), Color(0xFF3B1D5E)),
+                            ),
+                        )
+                        .border(
+                            1.dp,
+                            Brush.horizontalGradient(
+                                listOf(Color(0xFFF2C94C), Color(0xFF9B6DFF)),
+                            ),
+                            RoundedCornerShape(50),
+                        )
+                        .clickable(onClick = openLobby)
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(
+                                Brush.linearGradient(
+                                    listOf(Color(0xFFF2C94C), Color(0xFFE08A2E)),
+                                ),
+                            ),
+                    ) {
+                        Icon(
+                            Icons.Filled.Groups,
+                            contentDescription = null,
+                            tint = Color(0xFF1B2A52),
+                            modifier = Modifier.size(21.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text(
+                            text = manager.savedRoomCode?.let { code ->
+                                stringResource(MR.strings.verse_party_resume, code)
+                            } ?: stringResource(MR.strings.verse_party_bar_create),
+                            color = Color.White,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = stringResource(
+                                MR.strings.verse_player_party_watch_together,
+                            ),
+                            color = Color.White.copy(alpha = 0.75f),
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+        }
+        return
+    }
+
     if (controlsShown || room != null) {
         Box(
             modifier = Modifier
@@ -314,53 +460,16 @@ fun PartyPlayerOverlay(
             PartyBar(
                 manager = manager,
                 matchesWork = matchesWork,
-                onOpenLobby = {
-                    val currentAnime = anime
-                    val context = if (currentAnime != null && episodeNumber != null &&
-                        room == null && manager.savedRoomCode == null
-                    ) {
-                        PartyCreateContext(
-                            kind = PartyLogic.KIND_ANIME,
-                            workKey = VerseWorkKey.forWork(
-                                currentAnime.anilistId,
-                                currentAnime.title,
-                                "anime",
-                            ),
-                            title = currentAnime.title,
-                            chapter = episodeNumber.coerceAtLeast(0.0),
-                            positionSeconds = position.toDouble(),
-                            playing = !paused,
-                            // Owner policy: explicit hentai
-                            // only (entry tag or metadata
-                            // signal above).
-                            isAdult = PartyLogic
-                                .hasExplicitHentaiTag(
-                                    currentAnime.genre.orEmpty(),
-                                ) || metadataExplicit,
-                            myChapter = episodeNumber,
-                            myPositionSeconds = position.toDouble(),
-                            entryGenres = currentAnime.genre.orEmpty(),
-                            anilistId = currentAnime.anilistId,
-                            sourceId = currentAnime.source,
-                            entryUrl = currentAnime.url,
-                            metadataSettled = metadataSettled,
-                            sourceIsNsfw = ActivityRepository
-                                .isAdultAnimeSource(currentAnime.source),
-                        )
-                    } else {
-                        null
-                    }
-                    onOpenLobby(context)
-                },
+                onOpenLobby = openLobby,
                 onSearchTitle = onSearchTitle,
-                hostChapterMismatch = room?.takeIf {
+                hostChapterMismatch = room.takeIf {
                     matchesWork && !manager.isHost(it) &&
                         partyState.followHost && it.syncEnabled &&
                         episodeNumber != null &&
                         it.state.chapter != episodeNumber
                 }?.state?.chapter,
                 onLoadHostChapter = {
-                    val hostChapter = room?.state?.chapter
+                    val hostChapter = room.state.chapter
                     if (hostChapter == null ||
                         !viewModel.loadEpisodeByNumber(hostChapter)
                     ) {

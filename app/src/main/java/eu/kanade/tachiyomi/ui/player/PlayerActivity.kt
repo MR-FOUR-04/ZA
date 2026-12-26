@@ -81,6 +81,8 @@ import eu.kanade.tachiyomi.databinding.PlayerLayoutBinding
 import eu.kanade.tachiyomi.network.HeaderSanitizer
 import eu.kanade.tachiyomi.network.NetworkPreferences
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
+import eu.kanade.tachiyomi.ui.coachmark.CoachStep
+import eu.kanade.tachiyomi.ui.coachmark.FeatureCoachMarkHost
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.party.PartyManager
 import eu.kanade.tachiyomi.ui.party.PartyPlayerOverlay
@@ -124,8 +126,6 @@ import tachiyomi.i18n.aniyomi.background_updated
 import tachiyomi.i18n.aniyomi.http_server_start_failure
 import tachiyomi.i18n.aniyomi.mpv_media_title
 import tachiyomi.i18n.aniyomi.no_available_videos
-import tachiyomi.i18n.aniyomi.no_hosters
-import tachiyomi.i18n.aniyomi.no_next_episode
 import tachiyomi.i18n.aniyomi.share_screenshot_info
 import tachiyomi.i18n.aniyomi.thumbnail_updated
 import tachiyomi.i18n.cover_updated
@@ -133,6 +133,22 @@ import tachiyomi.i18n.notification_cover_update_failed
 import tachiyomi.i18n.notification_first_add_to_library
 import tachiyomi.i18n.picture_saved
 import tachiyomi.i18n.unknown_error
+import tachiyomi.i18n.verse_player_coach_bottom_body
+import tachiyomi.i18n.verse_player_coach_bottom_title
+import tachiyomi.i18n.verse_player_coach_episode_body
+import tachiyomi.i18n.verse_player_coach_episode_title
+import tachiyomi.i18n.verse_player_coach_more_body
+import tachiyomi.i18n.verse_player_coach_more_title
+import tachiyomi.i18n.verse_player_coach_party_body
+import tachiyomi.i18n.verse_player_coach_party_title
+import tachiyomi.i18n.verse_player_coach_play_body
+import tachiyomi.i18n.verse_player_coach_play_title
+import tachiyomi.i18n.verse_player_coach_quality_body
+import tachiyomi.i18n.verse_player_coach_quality_title
+import tachiyomi.i18n.verse_player_coach_seek_body
+import tachiyomi.i18n.verse_player_coach_seek_title
+import tachiyomi.i18n.verse_player_coach_tracks_body
+import tachiyomi.i18n.verse_player_coach_tracks_title
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.io.IOException
@@ -166,6 +182,11 @@ class PlayerActivity : BaseActivity(), PlayerHost {
     private var restoreAudioFocus: () -> Unit = {}
 
     private var hostRegistered = false
+
+    // Whether playback was running when the System quest popup
+    // paused it. "Later" resumes only then, so a user who had
+    // already paused stays paused exactly where they were.
+    private var systemQuestResumeOnLater = false
 
     @Volatile
     private var pendingVideoGeneration: Int = Int.MIN_VALUE
@@ -359,9 +380,22 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         super.onCreate(savedInstanceState)
         onBackPressedDispatcher.addCallback(this, pipBackCallback)
         setContentView(binding.root)
-        attachSystemQuestOverlay(this) {
-            runCatching { viewModel.pause() }
-        }
+        // Quest popup over the player: pause while it is up, and
+        // "Later" dismisses it and resumes directly where the user
+        // was — no dashboard, no navigation away from the episode.
+        attachSystemQuestOverlay(
+            this,
+            onVisible = {
+                systemQuestResumeOnLater = !viewModel.paused.value
+                runCatching { viewModel.pause() }
+            },
+            onLater = {
+                if (systemQuestResumeOnLater) {
+                    runCatching { viewModel.unpause() }
+                }
+                systemQuestResumeOnLater = false
+            },
+        )
 
         if (!setupPlayerMPV()) return
         // Register after setupPlayerMPV: creating the ViewModel starts
@@ -419,52 +453,102 @@ class PlayerActivity : BaseActivity(), PlayerHost {
 
         binding.controls.setContent {
             TachiyomiTheme {
-                Box(Modifier.fillMaxSize()) {
-                    PlayerControls(
-                        viewModel = viewModel,
-                        onBackPress = {
-                            if (isPipSupportedAndEnabled && player.paused == false &&
-                                playerPreferences.pipOnExit().get()
-                            ) {
-                                enterPictureInPictureMode(createPipParams())
-                            } else {
-                                finish()
-                            }
-                        },
-                        modifier = Modifier.onGloballyPositioned {
-                            pipRect = run {
-                                val boundsInWindow = it.boundsInWindow()
-                                Rect(
-                                    boundsInWindow.left.toInt(),
-                                    boundsInWindow.top.toInt(),
-                                    boundsInWindow.right.toInt(),
-                                    boundsInWindow.bottom.toInt(),
+                // First player open: quick coach tour spotlighting
+                // every control group once (Skip/Back/Next, missing
+                // conditional targets auto-skip).
+                FeatureCoachMarkHost(
+                    featureId = "player_controls",
+                    version = 1,
+                    steps = listOf(
+                        CoachStep(
+                            "player_episode",
+                            MR.strings.verse_player_coach_episode_title,
+                            MR.strings.verse_player_coach_episode_body,
+                        ),
+                        CoachStep(
+                            "player_party",
+                            MR.strings.verse_player_coach_party_title,
+                            MR.strings.verse_player_coach_party_body,
+                        ),
+                        CoachStep(
+                            "player_tracks",
+                            MR.strings.verse_player_coach_tracks_title,
+                            MR.strings.verse_player_coach_tracks_body,
+                        ),
+                        CoachStep(
+                            "player_quality",
+                            MR.strings.verse_player_coach_quality_title,
+                            MR.strings.verse_player_coach_quality_body,
+                        ),
+                        CoachStep(
+                            "player_more",
+                            MR.strings.verse_player_coach_more_title,
+                            MR.strings.verse_player_coach_more_body,
+                        ),
+                        CoachStep(
+                            "player_play",
+                            MR.strings.verse_player_coach_play_title,
+                            MR.strings.verse_player_coach_play_body,
+                        ),
+                        CoachStep(
+                            "player_seek",
+                            MR.strings.verse_player_coach_seek_title,
+                            MR.strings.verse_player_coach_seek_body,
+                        ),
+                        CoachStep(
+                            "player_bottom",
+                            MR.strings.verse_player_coach_bottom_title,
+                            MR.strings.verse_player_coach_bottom_body,
+                        ),
+                    ),
+                ) {
+                    Box(Modifier.fillMaxSize()) {
+                        PlayerControls(
+                            viewModel = viewModel,
+                            onBackPress = {
+                                if (isPipSupportedAndEnabled && player.paused == false &&
+                                    playerPreferences.pipOnExit().get()
+                                ) {
+                                    enterPictureInPictureMode(createPipParams())
+                                } else {
+                                    finish()
+                                }
+                            },
+                            modifier = Modifier.onGloballyPositioned {
+                                pipRect = run {
+                                    val boundsInWindow = it.boundsInWindow()
+                                    Rect(
+                                        boundsInWindow.left.toInt(),
+                                        boundsInWindow.top.toInt(),
+                                        boundsInWindow.right.toInt(),
+                                        boundsInWindow.bottom.toInt(),
+                                    )
+                                }
+                            },
+                        )
+                        PartyPlayerOverlay(
+                            manager = partyManager,
+                            viewModel = viewModel,
+                            onOpenLobby = { createContext ->
+                                partyManager.pendingCreateContext = createContext
+                                startActivity(
+                                    Intent(this@PlayerActivity, MainActivity::class.java).apply {
+                                        putExtra(MainActivity.EXTRA_PARTY_OPEN, true)
+                                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                    },
                                 )
-                            }
-                        },
-                    )
-                    PartyPlayerOverlay(
-                        manager = partyManager,
-                        viewModel = viewModel,
-                        onOpenLobby = { createContext ->
-                            partyManager.pendingCreateContext = createContext
-                            startActivity(
-                                Intent(this@PlayerActivity, MainActivity::class.java).apply {
-                                    putExtra(MainActivity.EXTRA_PARTY_OPEN, true)
-                                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                                },
-                            )
-                        },
-                        onSearchTitle = { title ->
-                            startActivity(
-                                Intent(this@PlayerActivity, MainActivity::class.java).apply {
-                                    action = MainActivity.INTENT_SEARCH
-                                    putExtra(MainActivity.INTENT_SEARCH_QUERY, title)
-                                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                                },
-                            )
-                        },
-                    )
+                            },
+                            onSearchTitle = { title ->
+                                startActivity(
+                                    Intent(this@PlayerActivity, MainActivity::class.java).apply {
+                                        action = MainActivity.INTENT_SEARCH
+                                        putExtra(MainActivity.INTENT_SEARCH_QUERY, title)
+                                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                    },
+                                )
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -1073,7 +1157,7 @@ class PlayerActivity : BaseActivity(), PlayerHost {
     internal fun onObserverEvent(property: String, value: Double) {
         if (player.isExiting) return
         when (property) {
-            "speed" -> viewModel.playbackSpeed.update { value.toFloat() }
+            "speed" -> viewModel.updatePlaybackSpeed(value.toFloat())
             "video-params/aspect" -> if (isPipSupportedAndEnabled) createPipParams()
         }
     }
@@ -1359,21 +1443,45 @@ class PlayerActivity : BaseActivity(), PlayerHost {
      * @param episodeId id of the episode to switch the player to
      * @param autoPlay whether the episode is switching due to auto play
      */
-    internal fun switchEpisode(episodeId: Long?, autoPlay: Boolean = false) {
+    internal fun switchEpisode(episodeId: Long?, autoPlay: Boolean = true) {
+        // Never tear down a playing episode for a target that
+        // does not exist: pausing + clearing state first and
+        // only then discovering there is no such episode is how
+        // Next on the last episode killed playback. The caller
+        // (changeEpisode) already showed the finished / first
+        // episode message.
+        val playlist = viewModel.currentPlaylist.value
+        val targetIndex = playlist.indexOfFirst { it.id == episodeId }
+        if (episodeId == null || episodeId == -1L ||
+            (playlist.isNotEmpty() && targetIndex == -1)
+        ) {
+            return
+        }
         viewModel.sheetShown.update { _ -> Sheets.None }
         viewModel.panelShown.update { _ -> Panels.None }
         viewModel.pause()
+        // Loading state synchronously, before dispatching: the
+        // spinner and the disabled Next/Previous must be up in
+        // the same frame as the tap, not when the coroutine runs.
         viewModel.isLoading.update { _ -> true }
+        viewModel.updateIsLoadingEpisode(true)
+        viewModel.updateIsLoadingHosters(true)
         // Capture this change's generation synchronously, right
         // after resetState's bump and before dispatching: the
         // launch below runs later, and a second change landing
         // in between must not re-tag this load with its
-        // generation.
-        val episodeGeneration = viewModel.resetState()
+        // generation. autoPlay is the intent the new episode
+        // lands with (explicit next/previous and EOF autoplay
+        // play; a paused party follow stays paused).
+        val episodeGeneration = viewModel.resetState(autoPlay)
+        // Availability follows the TARGET episode immediately;
+        // loadEpisode re-asserts it from the playlist as well.
+        if (targetIndex != -1) {
+            viewModel.updateHasPreviousEpisode(targetIndex != 0)
+            viewModel.updateHasNextEpisode(targetIndex != playlist.lastIndex)
+        }
 
         lifecycleScope.launch {
-            viewModel.updateIsLoadingEpisode(true)
-            viewModel.updateIsLoadingHosters(true)
             viewModel.cancelHosterVideoLinksJob()
 
             val pipEpisodeToasts = playerPreferences.pipEpisodeToasts().get()
@@ -1389,29 +1497,29 @@ class PlayerActivity : BaseActivity(), PlayerHost {
 
             when (switchMethod) {
                 null -> {
-                    if (viewModel.currentAnime.value != null && !autoPlay) {
-                        launchUI { toast(AYMR.strings.no_next_episode) }
+                    // Target vanished between the guard and the
+                    // load: clear every loading flag so the player
+                    // is usable again instead of spinning forever.
+                    if (viewModel.isCurrentHosterGeneration(episodeGeneration)) {
+                        viewModel.updateIsLoadingEpisode(false)
+                        viewModel.isLoading.update { _ -> false }
+                        viewModel.showControls()
                     }
-                    viewModel.isLoading.update { _ -> false }
                 }
 
                 else -> {
                     if (switchMethod.hosterList != null) {
                         when {
                             switchMethod.hosterList.isEmpty() -> {
-                                // loadEpisode suspended; an episode
-                                // change since then makes this empty
-                                // result stale, and finishing here
-                                // would kill the new episode's
-                                // player.
-                                if (viewModel.isCurrentHosterGeneration(switchMethod.generation)) {
-                                    setInitialEpisodeError(
-                                        PlayerViewModel.ExceptionWithStringResource(
-                                            "Hoster list is empty",
-                                            AYMR.strings.no_hosters,
-                                        ),
-                                    )
-                                }
+                                // No servers for the new episode:
+                                // report it in place (localized,
+                                // loading cleared, controls up)
+                                // instead of finishing the whole
+                                // player over a next-episode tap.
+                                viewModel.onEpisodeLoadFailed(
+                                    switchMethod.source.name,
+                                    switchMethod.generation,
+                                )
                             }
 
                             else -> {
@@ -1425,7 +1533,14 @@ class PlayerActivity : BaseActivity(), PlayerHost {
                             }
                         }
                     } else {
+                        // Fetch failed (after loadEpisode's retry):
+                        // same in-place failure, never a stuck
+                        // spinner under the new episode's title.
                         logcat(LogPriority.ERROR) { "Error getting links" }
+                        viewModel.onEpisodeLoadFailed(
+                            switchMethod.source.name,
+                            switchMethod.generation,
+                        )
                     }
 
                     if (isInPictureInPictureMode && pipEpisodeToasts) {
@@ -1443,13 +1558,6 @@ class PlayerActivity : BaseActivity(), PlayerHost {
                 }
             }
         }
-
-        viewModel.updateHasPreviousEpisode(
-            viewModel.getCurrentEpisodeIndex() != 0,
-        )
-        viewModel.updateHasNextEpisode(
-            viewModel.getCurrentEpisodeIndex() != viewModel.currentPlaylist.value.size - 1,
-        )
     }
 
     /**
@@ -1842,6 +1950,12 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         setupPlayerOrientation()
         setupChapters()
         setupTracks()
+        // Playback starts here, deterministically: loading off,
+        // speed restored, autoplay intent applied. Track loading
+        // finishing is no longer the only path that unpauses --
+        // a dropped track-list event left the next episode
+        // titled, paused and spinning.
+        viewModel.onPlaybackFileLoaded(generation)
 
         // aniSkip stuff
         viewModel.waitingSkipIntro = playerPreferences.waitingTimeIntroSkip().get()
@@ -1914,6 +2028,11 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         }
 
         viewModel.isLoadingTracks.update { _ -> false }
+        // Read the track list explicitly instead of waiting for
+        // a track-list observer event that may already have
+        // fired (and been dropped) while tracks were marked
+        // loading; later events still refresh the lists.
+        viewModel.loadTracks()
     }
 
     private fun setupChapters() {
@@ -2017,8 +2136,15 @@ class PlayerActivity : BaseActivity(), PlayerHost {
             viewModel.onPlaybackStreamFailed()
             return
         }
-        if (playerPreferences.autoplayEnabled().get()) {
+        if (!viewModel.hasNextEpisode.value) {
+            // Last episode finished: clear localized message +
+            // controls, Next stays disabled. Shown whether or
+            // not autoplay is on -- the user is at the end.
+            viewModel.onEpisodesFinished()
+        } else if (playerPreferences.autoplayEnabled().get()) {
             viewModel.changeEpisode(previous = false, autoPlay = true)
+        } else {
+            viewModel.showControls()
         }
     }
 }

@@ -56,8 +56,10 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
+import eu.kanade.domain.base.BasePreferences
 import eu.kanade.presentation.more.settings.screen.player.custombutton.getButtons
 import eu.kanade.presentation.theme.playerRippleConfiguration
+import eu.kanade.tachiyomi.ui.coachmark.coachTargetHere
 import eu.kanade.tachiyomi.ui.player.Dialogs
 import eu.kanade.tachiyomi.ui.player.Panels
 import eu.kanade.tachiyomi.ui.player.PlayerActivity
@@ -131,6 +133,12 @@ fun PlayerControls(
         indexedChapters.map { it.toSegment() }.toImmutableList()
     }
 
+    // First player open runs the quick coach tour over the real
+    // controls: keep them on screen until it is finished/skipped.
+    val coachPreferences = remember { Injekt.get<BasePreferences>() }
+    val coachPending = remember {
+        coachPreferences.coachMarkSeenVersion("player_controls").get() < 1
+    }
     LaunchedEffect(
         controlsShown,
         paused,
@@ -138,9 +146,17 @@ fun PlayerControls(
         resetControls,
     ) {
         if (controlsShown && !paused && !isSeeking) {
+            if (coachPending) {
+                while (coachPreferences.coachMarkSeenVersion("player_controls").get() < 1) {
+                    delay(1_000)
+                }
+            }
             delay(playerTimeToDisappear.toLong())
             viewModel.hideControls()
         }
+    }
+    LaunchedEffect(coachPending) {
+        if (coachPending) viewModel.showControls()
     }
 
     val transparentOverlay by animateFloatAsState(
@@ -343,7 +359,7 @@ fun PlayerControls(
                         isLoadingEpisode,
                     enter = fadeIn(playerControlsEnterAnimationSpec()),
                     exit = fadeOut(playerControlsExitAnimationSpec()),
-                    modifier = Modifier.constrainAs(centerControls) {
+                    modifier = Modifier.coachTargetHere("player_play").constrainAs(centerControls) {
                         end.linkTo(parent.absoluteRight)
                         start.linkTo(parent.absoluteLeft)
                         top.linkTo(parent.top)
@@ -383,7 +399,7 @@ fun PlayerControls(
                     } else {
                         fadeOut(playerControlsExitAnimationSpec())
                     },
-                    modifier = Modifier.constrainAs(seekbar) {
+                    modifier = Modifier.coachTargetHere("player_seek").constrainAs(seekbar) {
                         bottom.linkTo(parent.bottom, spacing.medium)
                     },
                 ) {
@@ -467,6 +483,7 @@ fun PlayerControls(
                         end.linkTo(parent.end)
                     },
                 ) {
+                    val currentVideo by viewModel.currentVideo.collectAsState()
                     TopRightPlayerControls(
                         autoPlayEnabled = autoPlayEnabled,
                         onToggleAutoPlay = { viewModel.setAutoPlay(it) },
@@ -474,7 +491,9 @@ fun PlayerControls(
                         onSubtitlesLongClick = { viewModel.showPanel(Panels.SubtitleSettings) },
                         onAudioClick = { viewModel.showSheet(Sheets.AudioTracks) },
                         onAudioLongClick = { viewModel.showPanel(Panels.AudioDelay) },
-                        onQualityClick = { viewModel.showSheet(Sheets.QualityTracks) },
+                        qualityLabel = currentVideo?.let { viewModel.currentQualityLabel() },
+                        onQualityClick = { viewModel.cycleQuality() },
+                        onQualityLongClick = { viewModel.showSheet(Sheets.QualityTracks) },
                         isEpisodeOnline = isEpisodeOnline,
                         onMoreClick = { viewModel.showSheet(Sheets.More) },
                         onMoreLongClick = { viewModel.showPanel(Panels.VideoFilters) },

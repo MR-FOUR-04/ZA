@@ -10,6 +10,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,8 +35,10 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.player.controls.components.ControlsButton
 import `is`.xyz.mpv.Utils
+import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.player_gesture_seek_indicator
+import tachiyomi.i18n.verse_player_loading_episode
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import kotlin.math.abs
@@ -79,7 +82,9 @@ fun MiddlePlayerControls(
                     Icons.Filled.SkipPrevious,
                     onClick = onSkipPrevious,
                     iconSize = 48.dp,
-                    enabled = hasPrevious,
+                    // Dimmed/disabled on the first episode and
+                    // while a switch is already loading.
+                    enabled = hasPrevious && !isLoadingEpisode,
                 )
             }
         }
@@ -103,7 +108,21 @@ fun MiddlePlayerControls(
                 )
             }
 
-            (isLoading || isLoadingEpisode) && showLoadingCircle -> CircularProgressIndicator(Modifier.size(96.dp))
+            isLoadingEpisode || (isLoading && showLoadingCircle) -> Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                CircularProgressIndicator(Modifier.size(96.dp))
+                if (isLoadingEpisode) {
+                    Text(
+                        stringResource(MR.strings.verse_player_loading_episode),
+                        color = Color.White,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            shadow = Shadow(Color.Black, blurRadius = 5f),
+                        ),
+                    )
+                }
+            }
 
             else -> {
                 AnimatedVisibility(
@@ -138,7 +157,9 @@ fun MiddlePlayerControls(
                     Icons.Filled.SkipNext,
                     onClick = onSkipNext,
                     iconSize = 48.dp,
-                    enabled = hasNext,
+                    // Dimmed/disabled on the last episode and
+                    // while a switch is already loading.
+                    enabled = hasNext && !isLoadingEpisode,
                 )
             }
         }

@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import dev.vivvvek.seeker.Segment
+import eu.kanade.tachiyomi.ui.coachmark.coachTargetHere
 import eu.kanade.tachiyomi.ui.player.Sheets
 import eu.kanade.tachiyomi.ui.player.controls.components.ControlsButton
 import eu.kanade.tachiyomi.ui.player.controls.components.CurrentChapter
@@ -53,7 +54,7 @@ fun BottomLeftPlayerControls(
     val playerPreferences = remember { Injekt.get<PlayerPreferences>() }
 
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().coachTargetHere("player_bottom"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ControlsButton(

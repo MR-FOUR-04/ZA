@@ -488,9 +488,12 @@ class MainActivity : BaseActivity() {
                 // glowing edges, claim/postpone with next time.
                 // Paused while the guided tour owns the screen, so a
                 // quest popup never stacks under the tour scrim.
+                // Outside the reader/player, "Later" opens the
+                // System dashboard pushed on this navigator, so Back
+                // returns to the exact screen the user was on.
                 if (!VerseTourController.active) {
                     SystemQuestHost(
-                        onOpenDashboard = { VerseDestinations.openSystem(navigator) },
+                        onLater = { VerseDestinations.openSystem(navigator) },
                         modifier = Modifier.fillMaxSize(),
                     )
                 }

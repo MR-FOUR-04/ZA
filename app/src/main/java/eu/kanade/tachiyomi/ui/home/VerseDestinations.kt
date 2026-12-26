@@ -50,7 +50,15 @@ object VerseDestinations {
         navigator.push(UnifiedSearchScreen())
     }
 
+    /**
+     * Push (never replace or pop to root) so Back from the dashboard
+     * returns to the exact screen, tab and scroll state the user
+     * came from. The guard keeps a quest popup shown over the
+     * dashboard itself, or a double tap, from stacking a second
+     * dashboard that Back would land on instead.
+     */
     fun openSystem(navigator: Navigator) {
+        if (navigator.lastItem is SystemDashboardScreen) return
         navigator.push(SystemDashboardScreen())
     }
 }

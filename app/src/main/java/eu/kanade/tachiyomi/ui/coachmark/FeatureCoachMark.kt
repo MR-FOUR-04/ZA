@@ -154,7 +154,7 @@ fun CoachSpotlight(
     // appears in place (no flight from a corner), and reduced
     // motion snaps.
     var lastHole by remember { mutableStateOf<Rect?>(null) }
-    val glide = if (reducedMotion) tween(0) else tween(450)
+    val glide = if (reducedMotion) tween<Float>(0) else tween<Float>(450)
     val animatedLeft by animateFloatAsState(
         targetValue = hole?.left ?: lastHole?.left ?: 0f,
         animationSpec = glide,

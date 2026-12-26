@@ -135,10 +135,19 @@ class AniyomiMPVView(context: Context, attributes: AttributeSet) : BaseMPVView(c
         MPVLib.setOptionString("tls-verify", "yes")
         MPVLib.setOptionString("tls-ca-file", "${context.filesDir.path}/${PlayerActivity.MPV_DIR}/cacert.pem")
 
-        // Limit demuxer cache since the defaults are too high for mobile devices
-        val cacheMegs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 64 else 32
+        // Limit demuxer cache since the defaults are too high for mobile devices.
+        // Forward cache is what makes start/seek feel instant, so it
+        // gets the larger share; the back cache only serves rewinds.
+        val cacheMegs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 96 else 48
+        MPVLib.setOptionString("cache", "yes")
         MPVLib.setOptionString("demuxer-max-bytes", "${cacheMegs * 1024 * 1024}")
-        MPVLib.setOptionString("demuxer-max-back-bytes", "${cacheMegs * 1024 * 1024}")
+        MPVLib.setOptionString("demuxer-max-back-bytes", "${cacheMegs / 2 * 1024 * 1024}")
+        // Prefetch ahead while playing and never hold the first
+        // frame waiting to fill the cache: start as soon as the
+        // first data lands, buffer behind playback.
+        MPVLib.setOptionString("demuxer-readahead-secs", "20")
+        MPVLib.setOptionString("cache-pause-initial", "no")
+        MPVLib.setOptionString("network-timeout", "15")
         //
         // App-specific Pictures: the public Pictures path is not
         // writable under scoped storage (API 29+), so MPV screenshots
