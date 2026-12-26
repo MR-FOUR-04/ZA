@@ -856,8 +856,8 @@
 
     
     <string name="pref_manga_content_tier">Уровень контента</string>
-    <string name="pref_manga_content_tier_safe_only">Скрывать только хентай</string>
-    <string name="pref_manga_content_tier_all">Всё, включая хентай</string>
+    <string name="pref_manga_content_tier_safe_only">Скрывать хентай, юри и яой</string>
+    <string name="pref_manga_content_tier_all">Всё, включая хентай, юри и яой</string>
     <string name="unified_search_title">Единый поиск</string>
     <string name="unified_search_hint">Поиск по всем вашим источникам…</string>
     <string name="unified_search_tab_all">Все</string>
@@ -1093,7 +1093,7 @@
     <string name="verse_profile_group_help">Справка и о приложении</string>
     <string name="verse_profile_advanced">Дополнительно</string>
     <string name="verse_profile_advanced_subtitle">Читалка, плеер и другое</string>
-    <string name="verse_profile_content_tier_message">Скрытие хентая скрывает только явные хентай-тайтлы. Зрелые, этти и жестокие произведения 18+ остаются видимыми. Показ всего требует подтверждения на устройстве.</string>
+    <string name="verse_profile_content_tier_message">Скрытие прячет только явные названия хентая, юри и яоя. Зрелые, этти и жестокие работы 18+ остаются видимыми. Показ всего требует подтверждения устройства.</string>
 
     
     <string name="verse_first_run_title">Выберите язык</string>
@@ -1981,7 +1981,7 @@
     <string name="verse_onboard_welcome_title">Добро пожаловать в Verse</string>
     <string name="verse_onboard_welcome_body">Манхва, манга и аниме в одной библиотеке. Читайте и смотрите всё в одном месте, с одним поиском.</string>
     <string name="verse_onboard_sources_title">Добавьте свои источники</string>
-    <string name="verse_onboard_sources_body">В Verse нет встроенного каталога: вы добавляете источники, которые вам нравятся. Английский и арабский готовы по умолчанию, а поиск смешивает все ваши источники вместе, без лишнего беспорядка. Настройка контента скрывает только явный хентай; зрелые произведения остаются видимыми.</string>
+    <string name="verse_onboard_sources_body">У Verse нет встроенного каталога: вы добавляете источники, которые вам нравятся. Английский и арабский готовы по умолчанию, а поиск смешивает все ваши источники без беспорядка. Настройка контента скрывает только явные хентай, юри и яой; зрелые работы остаются видимыми.</string>
     <string name="verse_onboard_translate_title">Переводите любую главу</string>
     <string name="verse_onboard_translate_body">Читайте главу на своём языке, с новым текстом прямо в пузырях. Ставьте в очередь до 50 глав и выбирайте загрузку для офлайн или только онлайн. Лимит: 50 переведённых глав в день на устройство, потому что ИИ-перевод требует времени сервера.</string>
     <string name="verse_onboard_import_title">Перенесите свою библиотеку</string>
@@ -2034,8 +2034,8 @@
     <string name="verse_calendar_filter_anime">Аниме</string>
     <string name="verse_calendar_filter_manga">Манга</string>
     <string name="verse_calendar_generic_work">Произведение из вашей библиотеки</string>
-    <string name="verse_calendar_hide_adult_titles">Скрывать хентай-тайтлы в уведомлениях</string>
-    <string name="verse_calendar_hide_adult_titles_body">Явные хентай-произведения показываются с общей подписью вместо названия. Зрелые произведения сохраняют название.</string>
+    <string name="verse_calendar_hide_adult_titles">Скрывать названия хентая, юри и яоя в уведомлениях</string>
+    <string name="verse_calendar_hide_adult_titles_body">Явные работы хентая, юри и яоя показываются с общей подписью вместо названия. Зрелые работы сохраняют название.</string>
     <string name="verse_calendar_insufficient_hint">Пока недостаточно истории глав, чтобы прогнозировать даты. Произведений манги без прогноза: %1$d</string>
     <string name="verse_calendar_irregular">нерегулярный график</string>
     <string name="verse_calendar_load_failed">Не удалось загрузить календарь. Проверьте подключение и попробуйте ещё раз.</string>
@@ -2142,7 +2142,7 @@
     <string name="verse_stats_active_days">Активные дни</string>
     <string name="verse_stats_active_time">Активное время</string>
     <string name="verse_stats_activity_heatmap">Активность</string>
-    <string name="verse_stats_adult_work_hidden">Хентай-произведение скрыто</string>
+    <string name="verse_stats_adult_work_hidden">Скрытая работа (хентай/юри/яой)</string>
     <string name="verse_stats_avg_session">Средняя сессия</string>
     <string name="verse_stats_best_day">Лучший день</string>
     <string name="verse_stats_chapters_read">Прочитано глав</string>
@@ -2160,7 +2160,7 @@
     <string name="verse_stats_hide_genres">Скрыть жанры</string>
     <string name="verse_stats_hide_time">Скрыть время</string>
     <string name="verse_stats_hide_titles">Скрыть названия</string>
-    <string name="verse_stats_include_adult_titles">Включать хентай-тайтлы</string>
+    <string name="verse_stats_include_adult_titles">Включать названия хентая, юри и яоя</string>
     <string name="verse_stats_level">Уровень %1$d</string>
     <string name="verse_stats_level_label">Уровень</string>
     <string name="verse_stats_level_title_1">Новый читатель</string>
@@ -2227,7 +2227,7 @@
     <string name="verse_wrapped_persona_verse_reader">Читатель Verse</string>
     <string name="verse_wrapped_warming_up">Ваш Wrapped готовится. Почитайте ещё немного, и он откроется.</string>
     <string name="verse_wrapped_year">Год</string>
-    <string name="verse_party_adult_blocked">Эта сессия для явного хентай-произведения и скрыта вашей настройкой контента. Зрелые произведения не блокируются.</string>
+    <string name="verse_party_adult_blocked">Эта сессия для работы хентай, юри или яой и скрыта вашей настройкой контента. Зрелые работы не блокируются.</string>
     <string name="verse_party_bar_create">Создать группу</string>
     <string name="verse_party_bar_host_syncing">Вы ведущий, синхронизация включена</string>
     <string name="verse_party_bar_members">%1$d из %2$d в сети</string>
