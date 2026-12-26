@@ -1600,6 +1600,7 @@
     <string name="verse_ai_sign_in_body">Inicia sessió amb Google per demanar a Verse IA recomanacions d\'anime, manga i manhwa o xerrar sobre qualsevol tema.</string>
     <string name="verse_ai_ready_body">El teu assistent d\'IA ha iniciat sessió i està llest. El xat complet connectat a les teves fonts arribarà aviat.</string>
     <string name="verse_about_support">Suport</string>
+    <string name="verse_support_us">Support Verse</string>
     <string name="verse_about_partnerships">Col·laboracions</string>
     <string name="verse_dl_sheet_all">Tot</string>
     <string name="verse_dl_sheet_auto_quality">Auto</string>
