@@ -136,7 +136,9 @@ import tachiyomi.i18n.verse_list_title_hint
 import tachiyomi.i18n.verse_my_lists
 import tachiyomi.i18n.verse_profile
 import tachiyomi.i18n.verse_profile_account
+import tachiyomi.i18n.verse_profile_avatar_sign_in
 import tachiyomi.i18n.verse_profile_avatar_too_large
+import tachiyomi.i18n.verse_profile_avatar_type_invalid
 import tachiyomi.i18n.verse_profile_creating_list
 import tachiyomi.i18n.verse_profile_deleting_account
 import tachiyomi.i18n.verse_profile_error_no_google_account
@@ -628,7 +630,7 @@ internal fun VerseProfileContent(
                     }
                 }
 
-                "avatar_upload_failed", "avatar_too_large" -> {
+                "avatar_upload_failed", "avatar_too_large", "avatar_type_invalid", "avatar_sign_in_required" -> {
                     {
                         screenModel.dismissError()
                         launchAvatarPicker()
@@ -702,6 +704,14 @@ internal fun VerseProfileContent(
                             when (errorCode) {
                                 "avatar_too_large" -> {
                                     MR.strings.verse_profile_avatar_too_large
+                                }
+
+                                "avatar_type_invalid" -> {
+                                    MR.strings.verse_profile_avatar_type_invalid
+                                }
+
+                                "avatar_sign_in_required" -> {
+                                    MR.strings.verse_profile_avatar_sign_in
                                 }
 
                                 "no_google_account" -> {

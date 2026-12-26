@@ -92,6 +92,7 @@ data class SystemEquipResult(
 data class SystemLeaderboardEntry(
     val position: Int = 0,
     val username: String = "",
+    val avatarUrl: String? = null,
     val xp: Long = 0,
     val rank: String = "E",
     val grade: Int = 1,

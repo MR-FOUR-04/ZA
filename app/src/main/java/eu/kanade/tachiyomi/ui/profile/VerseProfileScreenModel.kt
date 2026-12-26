@@ -3,6 +3,8 @@ package eu.kanade.tachiyomi.ui.profile
 import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
@@ -1241,8 +1243,9 @@ class VerseProfileScreenModel(
         workingJob = screenModelScope.launchIO {
             if (workingGeneration.get() != generation) return@launchIO
             try {
-                val contentType = appContext.contentResolver.getType(uri) ?: "image/jpeg"
-                val bytes = readAvatarBytes(appContext, uri)
+                val raw = readAvatarBytes(appContext, uri)
+                val bytes = raw?.let { normalizeAvatar(it) }
+                val contentType = "image/jpeg"
                 when {
                     bytes == null -> publishWorking(generation) {
                         it.copy(
@@ -1269,12 +1272,26 @@ class VerseProfileScreenModel(
                 }
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: VerseBackendException) {
+                publishWorking(generation) {
+                    it.copy(
+                        isWorking = false,
+                        workingOp = null,
+                        error =
+                        when {
+                            e.statusCode == 413 -> "avatar_too_large"
+                            e.statusCode == 415 -> "avatar_type_invalid"
+                            e.statusCode == 401 -> "avatar_sign_in_required"
+                            else -> "avatar_upload_failed"
+                        },
+                    )
+                }
             } catch (_: Exception) {
                 publishWorking(generation) {
                     it.copy(
                         isWorking = false,
                         workingOp = null,
-                        error = "avatar_upload_failed",
+                        error = "network_error",
                     )
                 }
             }
@@ -1391,7 +1408,7 @@ class VerseProfileScreenModel(
 }
 
 /** Largest avatar the upload accepts; bigger picks are refused plainly. */
-private const val MAX_AVATAR_BYTES = 5 * 1024 * 1024
+private const val MAX_AVATAR_BYTES = 25 * 1024 * 1024
 
 /**
  * Reads an avatar pick with a hard size cap: the stream is read
@@ -1417,4 +1434,39 @@ private fun readAvatarBytes(context: Context, uri: Uri): ByteArray? {
         // A genuinely empty pick is unreadable, not too large.
         return bytes.takeIf { it.isNotEmpty() }
     }
+}
+
+/**
+ * Normalize any picked image (PNG/WebP/HEIC-decoded/huge camera photo)
+ * to a center-cropped 512x512 JPEG under the server cap, so format
+ * and size can never make the upload fail. Null = undecodable image.
+ */
+private fun normalizeAvatar(raw: ByteArray): ByteArray? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(raw, 0, raw.size, bounds)
+    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+    var sample = 1
+    while (bounds.outWidth / (sample * 2) >= 512 && bounds.outHeight / (sample * 2) >= 512) {
+        sample *= 2
+    }
+    val bitmap =
+        BitmapFactory.decodeByteArray(
+            raw,
+            0,
+            raw.size,
+            BitmapFactory.Options().apply { inSampleSize = sample },
+        ) ?: return null
+    val side = minOf(bitmap.width, bitmap.height)
+    val cropped =
+        Bitmap.createBitmap(
+            bitmap,
+            (bitmap.width - side) / 2,
+            (bitmap.height - side) / 2,
+            side,
+            side,
+        )
+    val scaled = Bitmap.createScaledBitmap(cropped, 512, 512, true)
+    val out = ByteArrayOutputStream()
+    scaled.compress(Bitmap.CompressFormat.JPEG, 85, out)
+    return out.toByteArray().takeIf { it.isNotEmpty() }
 }

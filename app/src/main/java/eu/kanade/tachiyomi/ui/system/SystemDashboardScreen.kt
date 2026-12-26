@@ -803,6 +803,7 @@ private fun SystemDashboardContent(
                             ) {
                                 SystemProfilePreview(
                                     username = entry.username,
+                                    avatarUrl = entry.avatarUrl,
                                     rank = entry.rank,
                                     grade = entry.grade,
                                     titleName = systemItemName(entry.equipped.title),

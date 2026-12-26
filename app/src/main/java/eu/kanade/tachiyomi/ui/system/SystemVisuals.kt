@@ -27,9 +27,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -324,6 +326,7 @@ fun SystemBannerArt(
 fun SystemAvatarFrame(
     visual: SystemVisual,
     initial: String,
+    avatarUrl: String? = null,
     modifier: Modifier = Modifier,
     reducedMotion: Boolean = false,
 ) {
@@ -407,12 +410,22 @@ fun SystemAvatarFrame(
                 .background(Brush.radialGradient(listOf(visual.secondary, visual.background))),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = initial.take(1).uppercase(),
-                color = SystemVisuals.textPrimary,
-                fontWeight = FontWeight.Black,
-                fontSize = 22.sp,
-            )
+            if (avatarUrl != null) {
+                AsyncImage(
+                    model = avatarUrl,
+                    contentDescription = initial,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().clip(CircleShape),
+                )
+            }
+            if (avatarUrl == null) {
+                Text(
+                    text = initial.take(1).uppercase(),
+                    color = SystemVisuals.textPrimary,
+                    fontWeight = FontWeight.Black,
+                    fontSize = 22.sp,
+                )
+            }
         }
     }
 }
@@ -588,6 +601,7 @@ fun SystemTitlePlaque(
 @Composable
 fun SystemProfilePreview(
     username: String,
+    avatarUrl: String? = null,
     rank: String,
     grade: Int,
     titleName: String,
@@ -617,7 +631,7 @@ fun SystemProfilePreview(
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SystemAvatarFrame(frame, username, Modifier.size(56.dp))
+            SystemAvatarFrame(frame, username, avatarUrl, Modifier.size(56.dp))
             Spacer(Modifier.size(10.dp))
             androidx.compose.foundation.layout.Column {
                 Text(
