@@ -30,6 +30,7 @@ import eu.kanade.tachiyomi.data.backend.VersePushRegistrar
 import eu.kanade.tachiyomi.data.backend.VersePushTokenProvider
 import eu.kanade.tachiyomi.data.backend.VerseSocialRepository
 import eu.kanade.tachiyomi.data.backend.VerseSyncManager
+import eu.kanade.tachiyomi.data.backend.VerseSystemApi
 import eu.kanade.tachiyomi.data.backend.VerseTokenStore
 import eu.kanade.tachiyomi.data.backend.VerseUpdateChecker
 import eu.kanade.tachiyomi.data.cache.AnimeBackgroundCache
@@ -92,93 +93,114 @@ import uy.kohesive.injekt.api.addSingleton
 import uy.kohesive.injekt.api.addSingletonFactory
 import uy.kohesive.injekt.api.get
 
-class AppModule(val app: Application) : InjektModule {
-
+class AppModule(
+    val app: Application,
+) : InjektModule {
     override fun InjektRegistrar.registerInjectables() {
         addSingleton(app)
 
-        val sqlDriverManga = AndroidSqliteDriver(
-            schema = Database.Schema,
-            context = app,
-            name = "tachiyomi.db",
-            factory = if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                // Support database inspector in Android Studio
-                FrameworkSQLiteOpenHelperFactory()
-            } else {
-                RequerySQLiteOpenHelperFactory()
-            },
-            callback = object : AndroidSqliteDriver.Callback(Database.Schema) {
-                override fun onOpen(db: SupportSQLiteDatabase) {
-                    super.onOpen(db)
-                    setPragma(db, "foreign_keys = ON")
-                    setPragma(db, "journal_mode = WAL")
-                    setPragma(db, "synchronous = NORMAL")
-                }
-                private fun setPragma(db: SupportSQLiteDatabase, pragma: String) {
-                    val cursor = db.query("PRAGMA $pragma")
-                    cursor.moveToFirst()
-                    cursor.close()
-                }
-            },
-        )
+        val sqlDriverManga =
+            AndroidSqliteDriver(
+                schema = Database.Schema,
+                context = app,
+                name = "tachiyomi.db",
+                factory =
+                    if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        // Support database inspector in Android Studio
+                        FrameworkSQLiteOpenHelperFactory()
+                    } else {
+                        RequerySQLiteOpenHelperFactory()
+                    },
+                callback =
+                    object : AndroidSqliteDriver.Callback(Database.Schema) {
+                        override fun onOpen(db: SupportSQLiteDatabase) {
+                            super.onOpen(db)
+                            setPragma(db, "foreign_keys = ON")
+                            setPragma(db, "journal_mode = WAL")
+                            setPragma(db, "synchronous = NORMAL")
+                        }
 
-        val sqlDriverAnime = AndroidSqliteDriver(
-            schema = AnimeDatabase.Schema,
-            context = app,
-            name = "tachiyomi.animedb",
-            factory = if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                // Support database inspector in Android Studio
-                FrameworkSQLiteOpenHelperFactory()
-            } else {
-                RequerySQLiteOpenHelperFactory()
-            },
-            callback = object : AndroidSqliteDriver.Callback(AnimeDatabase.Schema) {
-                override fun onOpen(db: SupportSQLiteDatabase) {
-                    super.onOpen(db)
-                    setPragma(db, "foreign_keys = ON")
-                    setPragma(db, "journal_mode = WAL")
-                    setPragma(db, "synchronous = NORMAL")
-                }
-                private fun setPragma(db: SupportSQLiteDatabase, pragma: String) {
-                    val cursor = db.query("PRAGMA $pragma")
-                    cursor.moveToFirst()
-                    cursor.close()
-                }
-            },
-        )
+                        private fun setPragma(
+                            db: SupportSQLiteDatabase,
+                            pragma: String,
+                        ) {
+                            val cursor = db.query("PRAGMA $pragma")
+                            cursor.moveToFirst()
+                            cursor.close()
+                        }
+                    },
+            )
+
+        val sqlDriverAnime =
+            AndroidSqliteDriver(
+                schema = AnimeDatabase.Schema,
+                context = app,
+                name = "tachiyomi.animedb",
+                factory =
+                    if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        // Support database inspector in Android Studio
+                        FrameworkSQLiteOpenHelperFactory()
+                    } else {
+                        RequerySQLiteOpenHelperFactory()
+                    },
+                callback =
+                    object : AndroidSqliteDriver.Callback(AnimeDatabase.Schema) {
+                        override fun onOpen(db: SupportSQLiteDatabase) {
+                            super.onOpen(db)
+                            setPragma(db, "foreign_keys = ON")
+                            setPragma(db, "journal_mode = WAL")
+                            setPragma(db, "synchronous = NORMAL")
+                        }
+
+                        private fun setPragma(
+                            db: SupportSQLiteDatabase,
+                            pragma: String,
+                        ) {
+                            val cursor = db.query("PRAGMA $pragma")
+                            cursor.moveToFirst()
+                            cursor.close()
+                        }
+                    },
+            )
 
         addSingletonFactory {
             Database(
                 driver = sqlDriverManga,
-                historyAdapter = History.Adapter(
-                    last_readAdapter = DateColumnAdapter,
-                ),
-                mangasAdapter = Mangas.Adapter(
-                    genreAdapter = StringListColumnAdapter,
-                    update_strategyAdapter = MangaUpdateStrategyColumnAdapter,
-                    memoAdapter = MemoColumnAdapter,
-                ),
-                chaptersAdapter = Chapters.Adapter(
-                    memoAdapter = MemoColumnAdapter,
-                ),
+                historyAdapter =
+                    History.Adapter(
+                        last_readAdapter = DateColumnAdapter,
+                    ),
+                mangasAdapter =
+                    Mangas.Adapter(
+                        genreAdapter = StringListColumnAdapter,
+                        update_strategyAdapter = MangaUpdateStrategyColumnAdapter,
+                        memoAdapter = MemoColumnAdapter,
+                    ),
+                chaptersAdapter =
+                    Chapters.Adapter(
+                        memoAdapter = MemoColumnAdapter,
+                    ),
             )
         }
 
         addSingletonFactory {
             AnimeDatabase(
                 driver = sqlDriverAnime,
-                animehistoryAdapter = Animehistory.Adapter(
-                    last_seenAdapter = DateColumnAdapter,
-                ),
-                animesAdapter = Animes.Adapter(
-                    genreAdapter = StringListColumnAdapter,
-                    update_strategyAdapter = AnimeUpdateStrategyColumnAdapter,
-                    fetch_typeAdapter = FetchTypeColumnAdapter,
-                    memoAdapter = MemoColumnAdapter,
-                ),
-                episodesAdapter = Episodes.Adapter(
-                    memoAdapter = MemoColumnAdapter,
-                ),
+                animehistoryAdapter =
+                    Animehistory.Adapter(
+                        last_seenAdapter = DateColumnAdapter,
+                    ),
+                animesAdapter =
+                    Animes.Adapter(
+                        genreAdapter = StringListColumnAdapter,
+                        update_strategyAdapter = AnimeUpdateStrategyColumnAdapter,
+                        fetch_typeAdapter = FetchTypeColumnAdapter,
+                        memoAdapter = MemoColumnAdapter,
+                    ),
+                episodesAdapter =
+                    Episodes.Adapter(
+                        memoAdapter = MemoColumnAdapter,
+                    ),
             )
         }
 
@@ -244,6 +266,7 @@ class AppModule(val app: Application) : InjektModule {
         addSingletonFactory { VerseLocalSocialStore(app, get()) }
         addSingletonFactory { VerseBackendApi(get(), get(), get(), get()) }
         addSingletonFactory { VersePanelApi(app, get(), get(), get(), get(), get()) }
+        addSingletonFactory { VerseSystemApi(app, get(), get(), get(), get(), get()) }
         addSingletonFactory { VersePartyApi(app, get(), get(), get(), get(), get()) }
         addSingletonFactory { PartyManager(app, get(), get(), get(), get()) }
         addSingletonFactory { ReaderTranslateManager(app, get(), get()) }

@@ -80,6 +80,7 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import coil3.compose.AsyncImage
 import eu.kanade.presentation.components.AppBar
+import eu.kanade.presentation.theme.SystemEquippedStore
 import eu.kanade.presentation.theme.VerseRadius
 import eu.kanade.presentation.theme.VerseShimmerProvider
 import eu.kanade.presentation.theme.VerseSpacing
@@ -97,6 +98,11 @@ import eu.kanade.tachiyomi.ui.history.HistoriesTab
 import eu.kanade.tachiyomi.ui.home.HomeScreen
 import eu.kanade.tachiyomi.ui.more.SettingsHubScreen
 import eu.kanade.tachiyomi.ui.sources.SourcesScreen
+import eu.kanade.tachiyomi.ui.system.SystemAvatarFrame
+import eu.kanade.tachiyomi.ui.system.SystemBannerArt
+import eu.kanade.tachiyomi.ui.system.SystemRankEmblem
+import eu.kanade.tachiyomi.ui.system.SystemVisuals
+import eu.kanade.tachiyomi.ui.system.systemItemName
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -183,7 +189,6 @@ import java.util.Date
 class VerseProfileScreen(
     private val openEditProfile: Boolean = false,
 ) : Screen() {
-
     @Composable
     override fun Content() {
         val screenModel = rememberScreenModel { VerseProfileScreenModel() }
@@ -231,11 +236,13 @@ internal fun VerseTextField(
             supportingText = supportingText?.let { text -> { Text(text = text) } },
             singleLine = singleLine,
             shape = RoundedCornerShape(VerseRadius.card),
-            colors = OutlinedTextFieldDefaults.colors(
+            colors =
+            OutlinedTextFieldDefaults.colors(
                 unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
                 focusedBorderColor = verseGoldTextColor(),
             ),
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .semantics { contentDescription = label },
         )
@@ -324,13 +331,14 @@ internal fun VerseProfileContent(
 
     // The read and upload run in the screen-model scope, so
     // rotation mid-read cannot drop the pick.
-    val avatarPicker = rememberLauncherForActivityResult(
-        ActivityResultContracts.GetContent(),
-    ) { uri ->
-        if (uri != null) {
-            screenModel.onAvatarPicked(context, uri)
+    val avatarPicker =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.GetContent(),
+        ) { uri ->
+            if (uri != null) {
+                screenModel.onAvatarPicked(context, uri)
+            }
         }
-    }
     val launchAvatarPicker: () -> Unit = {
         try {
             avatarPicker.launch("image/*")
@@ -378,14 +386,16 @@ internal fun VerseProfileContent(
     ) { paddingValues ->
         if (state.isLoading) {
             ProfileSkeleton(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .fillMaxSize()
                     .padding(paddingValues),
             )
             return@Scaffold
         }
         LazyColumn(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
                 .padding(horizontal = VerseSpacing.screen),
@@ -482,10 +492,12 @@ internal fun VerseProfileContent(
                             LoadErrorRow(onRetry = screenModel::retrySignedInData)
                         } else if (state.following.isEmpty()) {
                             EmptyState(
-                                message = stringResource(
+                                message =
+                                stringResource(
                                     MR.strings.verse_profile_following_empty,
                                 ),
-                                actionLabel = stringResource(
+                                actionLabel =
+                                stringResource(
                                     MR.strings.verse_profile_open_reader,
                                 ),
                                 onAction = { findPeopleVisible = true },
@@ -562,7 +574,8 @@ internal fun VerseProfileContent(
             confirmButton = {
                 TextButton(
                     onClick = { screenModel.cancelWorking() },
-                    colors = ButtonDefaults.textButtonColors(
+                    colors =
+                    ButtonDefaults.textButtonColors(
                         contentColor = verseGoldTextColor(),
                     ),
                 ) {
@@ -605,62 +618,68 @@ internal fun VerseProfileContent(
     }
 
     state.error?.let { errorCode ->
-        val retryAction: (() -> Unit)? = when (errorCode) {
-            "profile_update_failed", "username_unavailable" -> {
-                {
-                    screenModel.dismissError()
-                    openEditProfileDialog()
+        val retryAction: (() -> Unit)? =
+            when (errorCode) {
+                "profile_update_failed", "username_unavailable" -> {
+                    {
+                        screenModel.dismissError()
+                        openEditProfileDialog()
+                    }
                 }
-            }
 
-            "avatar_upload_failed", "avatar_too_large" -> {
-                {
-                    screenModel.dismissError()
-                    launchAvatarPicker()
+                "avatar_upload_failed", "avatar_too_large" -> {
+                    {
+                        screenModel.dismissError()
+                        launchAvatarPicker()
+                    }
                 }
-            }
 
-            "list_create_failed" -> {
-                {
-                    screenModel.dismissError()
-                    openCreateListDialog()
+                "list_create_failed" -> {
+                    {
+                        screenModel.dismissError()
+                        openCreateListDialog()
+                    }
                 }
-            }
 
-            "delete_failed" -> {
-                {
-                    screenModel.dismissError()
-                    screenModel.setShowDeleteConfirm(true)
+                "delete_failed" -> {
+                    {
+                        screenModel.dismissError()
+                        screenModel.setShowDeleteConfirm(true)
+                    }
                 }
-            }
 
-            else -> if (state.user == null) {
-                {
-                    screenModel.dismissError()
-                    (context as? Activity)?.let { screenModel.signIn(it) }
+                else -> {
+                    if (state.user == null) {
+                        {
+                            screenModel.dismissError()
+                            (context as? Activity)?.let { screenModel.signIn(it) }
+                        }
+                    } else {
+                        null
+                    }
                 }
-            } else {
-                null
             }
-        }
         AlertDialog(
             onDismissRequest = screenModel::dismissError,
             confirmButton = {
                 // OK stays neutral: Retry is the one gold action.
                 TextButton(
                     onClick = screenModel::dismissError,
-                    colors = ButtonDefaults.textButtonColors(
+                    colors =
+                    ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 ) {
                     Text(stringResource(MR.strings.action_ok))
                 }
             },
-            dismissButton = if (retryAction != null) {
+            dismissButton =
+            if (retryAction != null) {
                 {
                     TextButton(
                         onClick = retryAction,
-                        colors = ButtonDefaults.textButtonColors(
+                        colors =
+                        ButtonDefaults.textButtonColors(
                             contentColor = verseGoldTextColor(),
                         ),
                     ) {
@@ -680,22 +699,29 @@ internal fun VerseProfileContent(
                     Text(
                         stringResource(
                             when (errorCode) {
-                                "avatar_too_large" ->
+                                "avatar_too_large" -> {
                                     MR.strings.verse_profile_avatar_too_large
+                                }
 
-                                "no_google_account" ->
+                                "no_google_account" -> {
                                     MR.strings.verse_profile_error_no_google_account
+                                }
 
-                                "network_error" ->
+                                "network_error" -> {
                                     MR.strings.verse_discover_offline_banner
+                                }
 
-                                "sign_in_not_configured" ->
+                                "sign_in_not_configured" -> {
                                     MR.strings.verse_profile_sign_in_unavailable
+                                }
 
-                                "username_unavailable" ->
+                                "username_unavailable" -> {
                                     MR.strings.verse_profile_error_username_unavailable
+                                }
 
-                                else -> MR.strings.verse_generic_error
+                                else -> {
+                                    MR.strings.verse_generic_error
+                                }
                             },
                         ),
                     )
@@ -736,7 +762,8 @@ internal fun VerseProfileContent(
                         showSignOutConfirm = false
                         screenModel.signOut()
                     },
-                    colors = ButtonDefaults.textButtonColors(
+                    colors =
+                    ButtonDefaults.textButtonColors(
                         contentColor = verseGoldTextColor(),
                     ),
                 ) {
@@ -746,7 +773,8 @@ internal fun VerseProfileContent(
             dismissButton = {
                 TextButton(
                     onClick = { showSignOutConfirm = false },
-                    colors = ButtonDefaults.textButtonColors(
+                    colors =
+                    ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 ) {
@@ -785,7 +813,8 @@ internal fun VerseProfileContent(
             confirmButton = {
                 TextButton(
                     onClick = screenModel::deleteAccount,
-                    colors = ButtonDefaults.textButtonColors(
+                    colors =
+                    ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ),
                 ) {
@@ -795,7 +824,8 @@ internal fun VerseProfileContent(
             dismissButton = {
                 TextButton(
                     onClick = { screenModel.setShowDeleteConfirm(false) },
-                    colors = ButtonDefaults.textButtonColors(
+                    colors =
+                    ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 ) {
@@ -838,26 +868,30 @@ private fun ProfileSkeletonContent(modifier: Modifier = Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(VerseSpacing.md),
-        modifier = modifier.padding(
+        modifier =
+        modifier.padding(
             horizontal = VerseSpacing.screen,
             vertical = VerseSpacing.xl,
         ),
     ) {
         Box(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .size(88.dp)
                 .clip(CircleShape)
                 .verseShimmer(),
         )
         Box(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth(0.5f)
                 .height(20.dp)
                 .clip(RoundedCornerShape(6.dp))
                 .verseShimmer(),
         )
         Box(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth(0.35f)
                 .height(14.dp)
                 .clip(RoundedCornerShape(6.dp))
@@ -865,14 +899,16 @@ private fun ProfileSkeletonContent(modifier: Modifier = Modifier) {
         )
         Spacer(modifier = Modifier.height(VerseSpacing.sm))
         Box(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .height(76.dp)
                 .clip(RoundedCornerShape(VerseRadius.card))
                 .verseShimmer(),
         )
         Box(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .height(220.dp)
                 .clip(RoundedCornerShape(VerseRadius.card))
@@ -896,13 +932,15 @@ private fun SignedOutHeader(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(VerseSpacing.md),
-            modifier = Modifier.padding(
+            modifier =
+            Modifier.padding(
                 horizontal = VerseSpacing.xl,
                 vertical = VerseSpacing.xl,
             ),
         ) {
             Box(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .size(88.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -916,7 +954,8 @@ private fun SignedOutHeader(
                 )
             }
             Text(
-                text = stringResource(
+                text =
+                stringResource(
                     if (signInConfigured) {
                         MR.strings.verse_profile_sign_in_sentence
                     } else {
@@ -949,18 +988,70 @@ private fun SignedInHeader(
     user: VerseUser,
     onChangeAvatar: () -> Unit,
 ) {
+    val context = LocalContext.current
+    SystemEquippedStore.load(context)
+    val equipped by SystemEquippedStore.state.collectAsState()
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        AvatarImage(
-            avatarUrl = user.avatarUrl,
-            displayName = user.displayName,
-            size = 88.dp,
-        )
+        // Equipped System banner + frame + rank/title identity.
+        Box(
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp)),
+        ) {
+            SystemBannerArt(
+                SystemVisuals.of(equipped.banner),
+                Modifier.fillMaxWidth().height(120.dp),
+            )
+            Row(
+                modifier =
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    SystemAvatarFrame(
+                        SystemVisuals.of(equipped.frame),
+                        user.displayName.ifBlank { user.username.orEmpty() }.ifBlank { "V" },
+                        Modifier.size(72.dp),
+                    )
+                    if (user.avatarUrl != null) {
+                        AvatarImage(
+                            avatarUrl = user.avatarUrl,
+                            displayName = user.displayName,
+                            size = 58.dp,
+                        )
+                    }
+                }
+                Column {
+                    Text(
+                        text = systemItemName(equipped.title),
+                        color = SystemVisuals.of(equipped.title).primary,
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                    Text(
+                        text = equipped.rank,
+                        color = SystemVisuals.textPrimary,
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
+            }
+            SystemRankEmblem(
+                equipped.rank,
+                equipped.grade,
+                Modifier.align(Alignment.TopEnd).padding(10.dp),
+            )
+        }
         Text(
-            text = user.displayName.ifBlank { user.username.orEmpty() }
+            text =
+            user.displayName
+                .ifBlank { user.username.orEmpty() }
                 .ifBlank { stringResource(MR.strings.verse_profile_unnamed_reader) },
             style = MaterialTheme.typography.headlineMedium,
             maxLines = 1,
@@ -983,7 +1074,8 @@ private fun SignedInHeader(
         }
         TextButton(
             onClick = onChangeAvatar,
-            colors = ButtonDefaults.textButtonColors(
+            colors =
+            ButtonDefaults.textButtonColors(
                 contentColor = verseGoldTextColor(),
             ),
         ) {
@@ -1003,13 +1095,15 @@ internal fun AvatarImage(
             model = avatarUrl,
             contentDescription = displayName,
             contentScale = ContentScale.Crop,
-            modifier = Modifier
+            modifier =
+            Modifier
                 .size(size)
                 .clip(CircleShape),
         )
     } else {
         Box(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .size(size)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -1037,7 +1131,8 @@ private fun StatsCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .padding(vertical = VerseSpacing.lg),
         ) {
@@ -1072,13 +1167,13 @@ internal fun StatItem(
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier
+        modifier =
+        modifier
             .heightIn(min = 48.dp)
             .semantics { contentDescription = "$value $label" }
             .then(
                 if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier,
-            )
-            .padding(vertical = VerseSpacing.xs),
+            ).padding(vertical = VerseSpacing.xs),
     ) {
         Text(
             text = value,
@@ -1106,9 +1201,7 @@ internal fun SectionHeader(text: String) {
 }
 
 @Composable
-internal fun EntryListCard(
-    content: @Composable () -> Unit,
-) {
+internal fun EntryListCard(content: @Composable () -> Unit) {
     Surface(
         shape = RoundedCornerShape(VerseRadius.card),
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -1128,26 +1221,28 @@ internal fun ProfileEntryRow(
     showDivider: Boolean = true,
     chevronRotated: Boolean = false,
 ) {
-    val contentColor = if (isDestructive) {
-        MaterialTheme.colorScheme.error
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
+    val contentColor =
+        if (isDestructive) {
+            MaterialTheme.colorScheme.error
+        } else {
+            MaterialTheme.colorScheme.onSurface
+        }
     Column(modifier = modifier) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .semantics(mergeDescendants = true) {
                     contentDescription = label
                     role = Role.Button
-                }
-                .clickable(onClick = onClick)
+                }.clickable(onClick = onClick)
                 .padding(horizontal = VerseSpacing.lg, vertical = VerseSpacing.md),
         ) {
             Box(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .size(40.dp)
                     .clip(CircleShape)
                     .background(
@@ -1162,7 +1257,8 @@ internal fun ProfileEntryRow(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = if (isDestructive) {
+                    tint =
+                    if (isDestructive) {
                         MaterialTheme.colorScheme.onErrorContainer
                     } else {
                         MaterialTheme.colorScheme.onSurface
@@ -1191,13 +1287,13 @@ internal fun ProfileEntryRow(
         }
         if (showDivider) {
             Box(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .fillMaxWidth()
                     .padding(
                         start = VerseSpacing.lg + 40.dp + VerseSpacing.md,
                         end = VerseSpacing.lg,
-                    )
-                    .height(1.dp)
+                    ).height(1.dp)
                     .background(MaterialTheme.colorScheme.outlineVariant),
             )
         }
@@ -1234,7 +1330,8 @@ private fun MyListsSection(
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
-        modifier = Modifier.padding(
+        modifier =
+        Modifier.padding(
             horizontal = VerseSpacing.lg,
             vertical = VerseSpacing.md,
         ),
@@ -1256,103 +1353,144 @@ private fun MyListsSection(
                 // instead of titles, and while previews are
                 // resolving no titles show at all.
                 val listPreview = state.listPreviews[listResponse.list.id]
-                val tierHiddenText = when {
-                    listPreview == null -> null
+                val tierHiddenText =
+                    when {
+                        listPreview == null -> {
+                            null
+                        }
 
-                    // Pre-init counts spike against fail-closed
-                    // warnings: show no count until ready.
-                    !listPreview.extensionsReady -> null
+                        // Pre-init counts spike against fail-closed
+                        // warnings: show no count until ready.
+                        !listPreview.extensionsReady -> {
+                            null
+                        }
 
-                    listPreview.hiddenCount == 1 -> stringResource(
-                        MR.strings.verse_library_tier_hidden_one,
-                    )
+                        listPreview.hiddenCount == 1 -> {
+                            stringResource(
+                                MR.strings.verse_library_tier_hidden_one,
+                            )
+                        }
 
-                    listPreview.hiddenCount > 1 -> stringResource(
-                        MR.strings.verse_library_tier_hidden_count,
-                        listPreview.hiddenCount,
-                    )
+                        listPreview.hiddenCount > 1 -> {
+                            stringResource(
+                                MR.strings.verse_library_tier_hidden_count,
+                                listPreview.hiddenCount,
+                            )
+                        }
 
-                    else -> null
-                }
+                        else -> {
+                            null
+                        }
+                    }
                 // Titles hidden only while their identity is
                 // being re-checked are named as checking, so
                 // a list never silently loses a title the
                 // tier has not proven adult.
-                val checkingText = when {
-                    listPreview == null -> null
+                val checkingText =
+                    when {
+                        listPreview == null -> {
+                            null
+                        }
 
-                    !listPreview.extensionsReady -> null
+                        !listPreview.extensionsReady -> {
+                            null
+                        }
 
-                    listPreview.checkingCount == 1 -> stringResource(
-                        MR.strings.verse_profile_list_checking_one,
-                    )
+                        listPreview.checkingCount == 1 -> {
+                            stringResource(
+                                MR.strings.verse_profile_list_checking_one,
+                            )
+                        }
 
-                    listPreview.checkingCount > 1 -> stringResource(
-                        MR.strings.verse_profile_list_checking_count,
-                        listPreview.checkingCount,
-                    )
+                        listPreview.checkingCount > 1 -> {
+                            stringResource(
+                                MR.strings.verse_profile_list_checking_count,
+                                listPreview.checkingCount,
+                            )
+                        }
 
-                    else -> null
-                }
+                        else -> {
+                            null
+                        }
+                    }
                 // Cap the spoken titles at three plus a count:
                 // a long list must not read every title aloud.
-                val moreTitlesText = when {
-                    listPreview == null -> null
+                val moreTitlesText =
+                    when {
+                        listPreview == null -> {
+                            null
+                        }
 
-                    listPreview.visibleTitles.size == 4 -> stringResource(
-                        MR.strings.verse_profile_list_more_title_one,
-                    )
+                        listPreview.visibleTitles.size == 4 -> {
+                            stringResource(
+                                MR.strings.verse_profile_list_more_title_one,
+                            )
+                        }
 
-                    listPreview.visibleTitles.size > 4 -> stringResource(
-                        MR.strings.verse_profile_list_more_titles,
-                        listPreview.visibleTitles.size - 3,
-                    )
+                        listPreview.visibleTitles.size > 4 -> {
+                            stringResource(
+                                MR.strings.verse_profile_list_more_titles,
+                                listPreview.visibleTitles.size - 3,
+                            )
+                        }
 
-                    else -> null
-                }
-                val preview = when {
-                    listPreview == null -> ""
+                        else -> {
+                            null
+                        }
+                    }
+                val preview =
+                    when {
+                        listPreview == null -> {
+                            ""
+                        }
 
-                    listPreview.visibleTitles.isNotEmpty() -> listOfNotNull(
-                        (
-                            listPreview.visibleTitles.take(3) +
-                                listOfNotNull(moreTitlesText)
-                            ).joinToString(),
-                        checkingText,
-                    ).joinToString(" · ")
+                        listPreview.visibleTitles.isNotEmpty() -> {
+                            listOfNotNull(
+                                (
+                                    listPreview.visibleTitles.take(3) +
+                                        listOfNotNull(moreTitlesText)
+                                    ).joinToString(),
+                                checkingText,
+                            ).joinToString(" · ")
+                        }
 
-                    listPreview.totalCount > 0 -> listOfNotNull(
-                        tierHiddenText,
-                        checkingText,
-                    ).joinToString(" · ")
+                        listPreview.totalCount > 0 -> {
+                            listOfNotNull(
+                                tierHiddenText,
+                                checkingText,
+                            ).joinToString(" · ")
+                        }
 
-                    else -> listResponse.list.description
-                }
+                        else -> {
+                            listResponse.list.description
+                        }
+                    }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
                         .semantics(mergeDescendants = true) {
-                            contentDescription = listOf(
-                                listResponse.list.title,
-                                preview,
-                                // A mixed list names its hidden
-                                // count aloud too, not only when
-                                // every title is hidden.
-                                if (listPreview?.visibleTitles?.isNotEmpty() == true) {
-                                    tierHiddenText
-                                } else {
-                                    null
-                                },
-                            ).filterNotNull()
-                                .filter { it.isNotBlank() }.joinToString(". ")
+                            contentDescription =
+                                listOf(
+                                    listResponse.list.title,
+                                    preview,
+                                    // A mixed list names its hidden
+                                    // count aloud too, not only when
+                                    // every title is hidden.
+                                    if (listPreview?.visibleTitles?.isNotEmpty() == true) {
+                                        tierHiddenText
+                                    } else {
+                                        null
+                                    },
+                                ).filterNotNull()
+                                    .filter { it.isNotBlank() }
+                                    .joinToString(". ")
                             role = Role.Button
-                        }
-                        .clickable {
+                        }.clickable {
                             onOpenList(listResponse.list.id, listResponse.list.title)
-                        }
-                        .padding(vertical = VerseSpacing.sm),
+                        }.padding(vertical = VerseSpacing.sm),
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -1393,30 +1531,32 @@ private fun FollowedUserRow(
     showDivider: Boolean,
     onClick: () -> Unit,
 ) {
-    val displayName = user.displayName.ifBlank { user.username.orEmpty() }
-        .ifBlank { stringResource(MR.strings.verse_profile_unnamed_reader) }
+    val displayName =
+        user.displayName
+            .ifBlank { user.username.orEmpty() }
+            .ifBlank { stringResource(MR.strings.verse_profile_unnamed_reader) }
     Column {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .semantics(mergeDescendants = true) {
-                    contentDescription = listOfNotNull(
-                        displayName,
-                        user.username?.let { "@$it" },
-                    ).joinToString(". ")
+                    contentDescription =
+                        listOfNotNull(
+                            displayName,
+                            user.username?.let { "@$it" },
+                        ).joinToString(". ")
                     if (user.username != null) {
                         role = Role.Button
                     }
-                }
-                .then(
+                }.then(
                     if (user.username != null) {
                         Modifier.clickable(onClick = onClick)
                     } else {
                         Modifier
                     },
-                )
-                .padding(horizontal = VerseSpacing.lg, vertical = VerseSpacing.md),
+                ).padding(horizontal = VerseSpacing.lg, vertical = VerseSpacing.md),
         ) {
             AvatarImage(
                 avatarUrl = user.avatarUrl,
@@ -1450,13 +1590,13 @@ private fun FollowedUserRow(
         }
         if (showDivider) {
             Box(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .fillMaxWidth()
                     .padding(
                         start = VerseSpacing.lg + 48.dp + VerseSpacing.md,
                         end = VerseSpacing.lg,
-                    )
-                    .height(1.dp)
+                    ).height(1.dp)
                     .background(MaterialTheme.colorScheme.outlineVariant),
             )
         }
@@ -1482,7 +1622,8 @@ private fun SyncEntryRow(
 ) {
     Column {
         BoxWithConstraints(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .padding(horizontal = VerseSpacing.lg, vertical = VerseSpacing.md),
         ) {
@@ -1519,13 +1660,13 @@ private fun SyncEntryRow(
             }
         }
         Box(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .padding(
                     start = VerseSpacing.lg + 40.dp + VerseSpacing.md,
                     end = VerseSpacing.lg,
-                )
-                .height(1.dp)
+                ).height(1.dp)
                 .background(MaterialTheme.colorScheme.outlineVariant),
         )
     }
@@ -1534,7 +1675,8 @@ private fun SyncEntryRow(
 @Composable
 private fun SyncEntryIcon() {
     Box(
-        modifier = Modifier
+        modifier =
+        Modifier
             .size(40.dp)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -1556,16 +1698,25 @@ private fun SyncStatusColumn(
 ) {
     Column(modifier = modifier) {
         Text(
-            text = when (syncState) {
-                VerseSyncState.Syncing -> stringResource(MR.strings.verse_syncing)
+            text =
+            when (syncState) {
+                VerseSyncState.Syncing -> {
+                    stringResource(MR.strings.verse_syncing)
+                }
 
-                is VerseSyncState.Synced -> stringResource(MR.strings.verse_synced)
+                is VerseSyncState.Synced -> {
+                    stringResource(MR.strings.verse_synced)
+                }
 
-                VerseSyncState.Failed -> stringResource(MR.strings.verse_sync_failed)
+                VerseSyncState.Failed -> {
+                    stringResource(MR.strings.verse_sync_failed)
+                }
 
-                VerseSyncState.Idle -> stringResource(
-                    MR.strings.verse_profile_not_synced_yet,
-                )
+                VerseSyncState.Idle -> {
+                    stringResource(
+                        MR.strings.verse_profile_not_synced_yet,
+                    )
+                }
             },
             style = MaterialTheme.typography.bodyLarge,
             maxLines = 3,
@@ -1573,12 +1724,14 @@ private fun SyncStatusColumn(
         )
         if (syncState is VerseSyncState.Synced) {
             Text(
-                text = stringResource(
+                text =
+                stringResource(
                     MR.strings.verse_profile_last_synced,
-                    DateFormat.getDateTimeInstance(
-                        DateFormat.SHORT,
-                        DateFormat.SHORT,
-                    ).format(Date(syncState.atMs)),
+                    DateFormat
+                        .getDateTimeInstance(
+                            DateFormat.SHORT,
+                            DateFormat.SHORT,
+                        ).format(Date(syncState.atMs)),
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1782,7 +1935,8 @@ private fun EditProfileDialog(
         confirmButton = {
             TextButton(
                 onClick = { onSave(cleanedUsername, displayName, bio) },
-                colors = ButtonDefaults.textButtonColors(
+                colors =
+                ButtonDefaults.textButtonColors(
                     contentColor = verseGoldTextColor(),
                 ),
             ) {
@@ -1794,7 +1948,8 @@ private fun EditProfileDialog(
             // primary in this dialog.
             TextButton(
                 onClick = onDismiss,
-                colors = ButtonDefaults.textButtonColors(
+                colors =
+                ButtonDefaults.textButtonColors(
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
             ) {
@@ -1845,7 +2000,8 @@ private fun CreateListDialog(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
-                        text = stringResource(
+                        text =
+                        stringResource(
                             if (isPublic) MR.strings.verse_list_public else MR.strings.verse_list_private,
                         ),
                         modifier = Modifier.weight(1f),
@@ -1861,7 +2017,8 @@ private fun CreateListDialog(
             TextButton(
                 onClick = { onCreate(title, isPublic) },
                 enabled = title.isNotBlank(),
-                colors = ButtonDefaults.textButtonColors(
+                colors =
+                ButtonDefaults.textButtonColors(
                     contentColor = verseGoldTextColor(),
                 ),
             ) {
@@ -1873,7 +2030,8 @@ private fun CreateListDialog(
             // primary in this dialog.
             TextButton(
                 onClick = onDismiss,
-                colors = ButtonDefaults.textButtonColors(
+                colors =
+                ButtonDefaults.textButtonColors(
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
             ) {

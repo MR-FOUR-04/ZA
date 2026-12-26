@@ -6,6 +6,7 @@ import eu.kanade.tachiyomi.ui.download.DownloadsTab
 import eu.kanade.tachiyomi.ui.history.HistoriesTab
 import eu.kanade.tachiyomi.ui.more.SettingsHubScreen
 import eu.kanade.tachiyomi.ui.sources.SourcesScreen
+import eu.kanade.tachiyomi.ui.system.SystemDashboardScreen
 import eu.kanade.tachiyomi.ui.updates.UpdatesTab
 
 /**
@@ -25,7 +26,6 @@ import eu.kanade.tachiyomi.ui.updates.UpdatesTab
  *   builder b may swap the internals behind this intent)
  */
 object VerseDestinations {
-
     fun openUpdates(navigator: Navigator) {
         navigator.push(UpdatesTab)
     }
@@ -48,5 +48,9 @@ object VerseDestinations {
 
     fun openSearch(navigator: Navigator) {
         navigator.push(UnifiedSearchScreen())
+    }
+
+    fun openSystem(navigator: Navigator) {
+        navigator.push(SystemDashboardScreen())
     }
 }

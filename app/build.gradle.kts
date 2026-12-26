@@ -312,6 +312,7 @@ dependencies {
 
     // Logging
     implementation(libs.logcat)
+    implementation(libs.startapp)
 
     // Shizuku
     implementation(libs.bundles.shizuku)

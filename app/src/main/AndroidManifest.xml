@@ -7,6 +7,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
+    <!-- Start.io rewarded ads only (voluntary, user-initiated) -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+
     <!-- Storage -->
     <uses-permission
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
@@ -49,6 +52,16 @@
         android:roundIcon="@mipmap/ic_launcher_verse_v2_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Tachiyomi">
+        <!-- Start.io: rewarded video only; splash/return/autostitial off -->
+        <meta-data
+            android:name="com.startapp.sdk.APPLICATION_ID"
+            android:value="211482305" />
+        <meta-data
+            android:name="com.startapp.sdk.RETURN_ADS_ENABLED"
+            android:value="false" />
+        <meta-data
+            android:name="com.startapp.sdk.SPLASH_ADS_ENABLED"
+            android:value="false" />
 
         <activity
             android:name=".ui.main.MainActivity"

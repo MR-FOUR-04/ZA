@@ -7,6 +7,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RippleConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.SoundEffectOnInteraction
@@ -63,8 +65,34 @@ private fun BaseTachiyomiTheme(
     isAmoled: Boolean,
     content: @Composable () -> Unit,
 ) {
+    // Equipped System theme recolors the whole app: accents, surfaces
+    // and background follow the collectible the user equipped.
+    val context = LocalContext.current
+    SystemEquippedStore.load(context)
+    val equipped by SystemEquippedStore.state.collectAsState()
+    val palette = SystemThemePalette.of(equipped.theme)
+    val baseScheme = getThemeColorScheme(appTheme, isAmoled)
+    val scheme =
+        if (equipped.theme == "theme_verse_gold") {
+            baseScheme
+        } else {
+            baseScheme.copy(
+                primary = palette.primary,
+                onPrimary = Color.Black,
+                secondary = palette.secondary,
+                tertiary = palette.primary,
+                background = palette.background,
+                surface = palette.background,
+                surfaceVariant = palette.secondary.copy(alpha = 0.35f),
+                surfaceContainer = palette.background,
+                surfaceContainerHigh = palette.secondary.copy(alpha = 0.45f),
+                surfaceContainerHighest = palette.secondary.copy(alpha = 0.55f),
+                outline = palette.primary.copy(alpha = 0.6f),
+                surfaceTint = palette.primary,
+            )
+        }
     MaterialTheme(
-        colorScheme = getThemeColorScheme(appTheme, isAmoled),
+        colorScheme = scheme,
         // Verse type scale and shapes always apply, so the design
         // system holds even if a legacy palette is somehow active.
         typography = VerseTypography,
@@ -85,15 +113,17 @@ private fun getThemeColorScheme(
     isAmoled: Boolean,
 ): ColorScheme {
     val uiPreferences = Injekt.get<UiPreferences>()
-    val colorScheme = if (appTheme == AppTheme.MONET) {
-        MonetColorScheme(LocalContext.current)
-    } else {
-        colorSchemes.getOrDefault(appTheme, TachiyomiColorScheme)
-    }
-    val scheme = colorScheme.getColorScheme(
-        isSystemInDarkTheme(),
-        isAmoled,
-    )
+    val colorScheme =
+        if (appTheme == AppTheme.MONET) {
+            MonetColorScheme(LocalContext.current)
+        } else {
+            colorSchemes.getOrDefault(appTheme, TachiyomiColorScheme)
+        }
+    val scheme =
+        colorScheme.getColorScheme(
+            isSystemInDarkTheme(),
+            isAmoled,
+        )
     // Legacy palettes stay available under Advanced, but their
     // tonal-elevation tint must never wash gold over Verse surfaces:
     // non-Verse schemes tint with their own surface color.
@@ -110,34 +140,37 @@ private const val RIPPLE_HOVERED_ALPHA = .1f
 private const val RIPPLE_PRESSED_ALPHA = .1f
 
 val playerRippleConfiguration
-    @Composable get() = RippleConfiguration(
-        color = if (isSystemInDarkTheme()) Color.White else Color.Black,
-        rippleAlpha = RippleAlpha(
-            draggedAlpha = RIPPLE_DRAGGED_ALPHA,
-            focusedAlpha = RIPPLE_FOCUSED_ALPHA,
-            hoveredAlpha = RIPPLE_HOVERED_ALPHA,
-            pressedAlpha = RIPPLE_PRESSED_ALPHA,
-        ),
-    )
+    @Composable get() =
+        RippleConfiguration(
+            color = if (isSystemInDarkTheme()) Color.White else Color.Black,
+            rippleAlpha =
+            RippleAlpha(
+                draggedAlpha = RIPPLE_DRAGGED_ALPHA,
+                focusedAlpha = RIPPLE_FOCUSED_ALPHA,
+                hoveredAlpha = RIPPLE_HOVERED_ALPHA,
+                pressedAlpha = RIPPLE_PRESSED_ALPHA,
+            ),
+        )
 
-private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
-    AppTheme.VERSE to VerseColorScheme,
-    AppTheme.DEFAULT to TachiyomiColorScheme,
-    AppTheme.CLOUDFLARE to CloudflareColorScheme,
-    AppTheme.COTTONCANDY to CottoncandyColorScheme,
-    AppTheme.DOOM to DoomColorScheme,
-    AppTheme.GREEN_APPLE to GreenAppleColorScheme,
-    AppTheme.LAVENDER to LavenderColorScheme,
-    AppTheme.MATRIX to MatrixColorScheme,
-    AppTheme.MIDNIGHT_DUSK to MidnightDuskColorScheme,
-    AppTheme.MONOCHROME to MonochromeColorScheme,
-    AppTheme.MOCHA to MochaColorScheme,
-    AppTheme.SAPPHIRE to SapphireColorScheme,
-    AppTheme.NORD to NordColorScheme,
-    AppTheme.STRAWBERRY_DAIQUIRI to StrawberryColorScheme,
-    AppTheme.TAKO to TakoColorScheme,
-    AppTheme.TEALTURQUOISE to TealTurqoiseColorScheme,
-    AppTheme.TIDAL_WAVE to TidalWaveColorScheme,
-    AppTheme.YINYANG to YinYangColorScheme,
-    AppTheme.YOTSUBA to YotsubaColorScheme,
-)
+private val colorSchemes: Map<AppTheme, BaseColorScheme> =
+    mapOf(
+        AppTheme.VERSE to VerseColorScheme,
+        AppTheme.DEFAULT to TachiyomiColorScheme,
+        AppTheme.CLOUDFLARE to CloudflareColorScheme,
+        AppTheme.COTTONCANDY to CottoncandyColorScheme,
+        AppTheme.DOOM to DoomColorScheme,
+        AppTheme.GREEN_APPLE to GreenAppleColorScheme,
+        AppTheme.LAVENDER to LavenderColorScheme,
+        AppTheme.MATRIX to MatrixColorScheme,
+        AppTheme.MIDNIGHT_DUSK to MidnightDuskColorScheme,
+        AppTheme.MONOCHROME to MonochromeColorScheme,
+        AppTheme.MOCHA to MochaColorScheme,
+        AppTheme.SAPPHIRE to SapphireColorScheme,
+        AppTheme.NORD to NordColorScheme,
+        AppTheme.STRAWBERRY_DAIQUIRI to StrawberryColorScheme,
+        AppTheme.TAKO to TakoColorScheme,
+        AppTheme.TEALTURQUOISE to TealTurqoiseColorScheme,
+        AppTheme.TIDAL_WAVE to TidalWaveColorScheme,
+        AppTheme.YINYANG to YinYangColorScheme,
+        AppTheme.YOTSUBA to YotsubaColorScheme,
+    )

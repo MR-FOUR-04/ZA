@@ -137,6 +137,8 @@ voyager-transitions = { module = "cafe.adriel.voyager:voyager-transitions", vers
 spotless-gradle = { group = "com.diffplug.spotless", name = "spotless-plugin-gradle", version.ref = "spotless" }
 ktlint-core = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint-core" }
 
+startapp = { group = "com.startapp", name = "inapp-sdk", version = "6.0.0" }
+
 [plugins]
 # AboutLibraries 13 split the plugin: the .android variant auto-registers the
 # Android generation tasks (v11 behavior); the main plugin only registers

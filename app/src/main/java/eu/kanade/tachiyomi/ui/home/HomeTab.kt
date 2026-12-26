@@ -36,6 +36,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
@@ -131,6 +132,7 @@ import eu.kanade.tachiyomi.ui.player.settings.PlayerPreferences
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
 import eu.kanade.tachiyomi.ui.sources.SourcesScreen
+import eu.kanade.tachiyomi.ui.system.SystemQuestHost
 import eu.kanade.tachiyomi.ui.work.WorkDetailsScreen
 import eu.kanade.tachiyomi.util.system.animatorDurationScale
 import eu.kanade.tachiyomi.util.system.isOnline
@@ -204,12 +206,12 @@ import kotlin.math.pow
  * show on Home.
  */
 data object HomeTab : Tab {
-
     private val playerPreferences: PlayerPreferences by injectLazy()
 
-    private val requestScrollTopEvent = kotlinx.coroutines.channels.Channel<Unit>(
-        kotlinx.coroutines.channels.Channel.CONFLATED,
-    )
+    private val requestScrollTopEvent =
+        kotlinx.coroutines.channels.Channel<Unit>(
+            kotlinx.coroutines.channels.Channel.CONFLATED,
+        )
 
     override suspend fun onReselect(navigator: Navigator) {
         requestScrollTopEvent.send(Unit)
@@ -217,11 +219,12 @@ data object HomeTab : Tab {
 
     override val options: TabOptions
         @Composable
-        get() = TabOptions(
-            index = 0u,
-            title = stringResource(MR.strings.label_home),
-            icon = rememberVectorPainter(Icons.Filled.Home),
-        )
+        get() =
+            TabOptions(
+                index = 0u,
+                title = stringResource(MR.strings.label_home),
+                icon = rememberVectorPainter(Icons.Filled.Home),
+            )
 
     @Composable
     override fun Content() {
@@ -253,9 +256,10 @@ data object HomeTab : Tab {
         // server-driven Asgard Verse recommendations.
         var catalogTabIndex by rememberSaveable { mutableStateOf(0) }
         val catalogTab = HomeCatalogTab.entries[catalogTabIndex]
-        val popularFeedRows = remember(state.popularRows) {
-            state.popularRows.filter { it.feed == HomeScreenModel.CatalogFeed.POPULAR }
-        }
+        val popularFeedRows =
+            remember(state.popularRows) {
+                state.popularRows.filter { it.feed == HomeScreenModel.CatalogFeed.POPULAR }
+            }
         // Seeded random mixing: the seed is drawn once per
         // app process and redrawn on pull-refresh (model side),
         // never on recomposition or pagination append, so the
@@ -275,62 +279,70 @@ data object HomeTab : Tab {
         // ones. A pull-refresh redraws the seed, which resets
         // the holder and reshuffles exactly once.
         val stableOrder = remember(mixSeed) { StableCatalogOrder() }
-        val forYouItems = remember(state.popularRows, mixSeed) {
-            stableOrder.merge(
-                "forYou",
-                interleaveCatalogItems(
-                    forYouCatalogItems(state.popularRows, isAnime = false, seed = mixSeed),
-                    forYouCatalogItems(state.popularRows, isAnime = true, seed = mixSeed),
-                    seed = mixSeed,
-                ),
-            )
-        }
-        val popularMangaItems = remember(popularFeedRows, mixSeed) {
-            catalogItems(popularFeedRows, isAnime = false, seed = mixSeed, shuffleItems = true)
-        }
-        val popularAnimeItems = remember(popularFeedRows, mixSeed) {
-            catalogItems(popularFeedRows, isAnime = true, seed = mixSeed, shuffleItems = true)
-        }
-        val mostPopularItems = remember(popularMangaItems, popularAnimeItems, mixSeed) {
-            stableOrder.merge(
-                "mostPopular",
-                interleaveCatalogItems(popularMangaItems, popularAnimeItems, seed = mixSeed),
-            )
-        }
+        val forYouItems =
+            remember(state.popularRows, mixSeed) {
+                stableOrder.merge(
+                    "forYou",
+                    interleaveCatalogItems(
+                        forYouCatalogItems(state.popularRows, isAnime = false, seed = mixSeed),
+                        forYouCatalogItems(state.popularRows, isAnime = true, seed = mixSeed),
+                        seed = mixSeed,
+                    ),
+                )
+            }
+        val popularMangaItems =
+            remember(popularFeedRows, mixSeed) {
+                catalogItems(popularFeedRows, isAnime = false, seed = mixSeed, shuffleItems = true)
+            }
+        val popularAnimeItems =
+            remember(popularFeedRows, mixSeed) {
+                catalogItems(popularFeedRows, isAnime = true, seed = mixSeed, shuffleItems = true)
+            }
+        val mostPopularItems =
+            remember(popularMangaItems, popularAnimeItems, mixSeed) {
+                stableOrder.merge(
+                    "mostPopular",
+                    interleaveCatalogItems(popularMangaItems, popularAnimeItems, seed = mixSeed),
+                )
+            }
         // Most viewed / Top rated fallback: re-rank each side by
         // cross-source presence, then re-interleave so the
         // ranking can never push one side off the first screen.
         // Stabilized like the rest: sourceCount grows as sources
         // land, and that must not re-rank works on screen.
-        val mostViewedItems = remember(popularMangaItems, popularAnimeItems, mixSeed) {
-            stableOrder.merge(
-                "mostViewed",
-                interleaveCatalogItems(
-                    popularMangaItems.sortedByDescending { it.sourceCount },
-                    popularAnimeItems.sortedByDescending { it.sourceCount },
-                    seed = mixSeed,
-                ),
-            )
-        }
-        val topRatedWorks = remember(state.trending) {
-            state.trending.sortedByDescending { it.averageScore ?: -1 }
-        }
-        val catalogItemsForTab = when (catalogTab) {
-            HomeCatalogTab.FOR_YOU -> forYouItems
-            HomeCatalogTab.MOST_VIEWED -> mostViewedItems
-            HomeCatalogTab.MOST_POPULAR -> mostPopularItems
-            HomeCatalogTab.TOP_RATED -> mostViewedItems
-            HomeCatalogTab.PICKS -> emptyList()
-        }
-        val catalogFeedForTab = when (catalogTab) {
-            // For You pages both pools; the scroll effect below
-            // also appends LATEST alongside this POPULAR feed.
-            HomeCatalogTab.FOR_YOU -> HomeScreenModel.CatalogFeed.POPULAR
+        val mostViewedItems =
+            remember(popularMangaItems, popularAnimeItems, mixSeed) {
+                stableOrder.merge(
+                    "mostViewed",
+                    interleaveCatalogItems(
+                        popularMangaItems.sortedByDescending { it.sourceCount },
+                        popularAnimeItems.sortedByDescending { it.sourceCount },
+                        seed = mixSeed,
+                    ),
+                )
+            }
+        val topRatedWorks =
+            remember(state.trending) {
+                state.trending.sortedByDescending { it.averageScore ?: -1 }
+            }
+        val catalogItemsForTab =
+            when (catalogTab) {
+                HomeCatalogTab.FOR_YOU -> forYouItems
+                HomeCatalogTab.MOST_VIEWED -> mostViewedItems
+                HomeCatalogTab.MOST_POPULAR -> mostPopularItems
+                HomeCatalogTab.TOP_RATED -> mostViewedItems
+                HomeCatalogTab.PICKS -> emptyList()
+            }
+        val catalogFeedForTab =
+            when (catalogTab) {
+                // For You pages both pools; the scroll effect below
+                // also appends LATEST alongside this POPULAR feed.
+                HomeCatalogTab.FOR_YOU -> HomeScreenModel.CatalogFeed.POPULAR
 
-            HomeCatalogTab.PICKS -> null
+                HomeCatalogTab.PICKS -> null
 
-            else -> HomeScreenModel.CatalogFeed.POPULAR
-        }
+                else -> HomeScreenModel.CatalogFeed.POPULAR
+            }
 
         val openEntry: (UnifiedLibraryLogic.Entry) -> Unit = { entry ->
             entry.anime?.let { navigator.push(AnimeScreen(it.anime.id)) }
@@ -362,9 +374,10 @@ data object HomeTab : Tab {
                 // having just completed and the entry page
                 // itself re-gating on open.
                 if (anime != null) {
-                    val episode = withContext(Dispatchers.IO) {
-                        screenModel.getNextUnseenEpisode(anime)
-                    }
+                    val episode =
+                        withContext(Dispatchers.IO) {
+                            screenModel.getNextUnseenEpisode(anime)
+                        }
                     if (!screenModel.isEntryVisibleNow(entry.key)) return@launch
                     if (episode != null) {
                         MainActivity.startPlayerActivity(
@@ -377,9 +390,10 @@ data object HomeTab : Tab {
                         openEntry(entry)
                     }
                 } else if (manga != null) {
-                    val chapter = withContext(Dispatchers.IO) {
-                        screenModel.getNextUnreadChapter(manga)
-                    }
+                    val chapter =
+                        withContext(Dispatchers.IO) {
+                            screenModel.getNextUnreadChapter(manga)
+                        }
                     if (!screenModel.isEntryVisibleNow(entry.key)) return@launch
                     if (chapter != null) {
                         context.startActivity(
@@ -506,10 +520,16 @@ data object HomeTab : Tab {
             ContentTierDialog(onDismiss = { showTierDialog = false })
         }
 
+        SystemQuestHost(
+            onOpenDashboard = { VerseDestinations.openSystem(navigator) },
+            modifier = Modifier.fillMaxSize(),
+        )
+
         Scaffold(
             topBar = {
                 HomeTopBar(
                     onSearchClick = { VerseDestinations.openSearch(navigator) },
+                    onSystemClick = { VerseDestinations.openSystem(navigator) },
                 )
             },
         ) { paddingValues ->
@@ -527,7 +547,8 @@ data object HomeTab : Tab {
                     // library emission.
                     HomeScreen.requestBadgeAdultRetry()
                 },
-                modifier = Modifier
+                modifier =
+                Modifier
                     .fillMaxSize()
                     .padding(paddingValues),
             ) {
@@ -537,7 +558,8 @@ data object HomeTab : Tab {
                         columns = GridCells.Adaptive(112.dp),
                         state = gridState,
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(
+                        contentPadding =
+                        PaddingValues(
                             start = VerseSpacing.screen,
                             end = VerseSpacing.screen,
                             bottom = VerseSpacing.xl,
@@ -621,7 +643,8 @@ data object HomeTab : Tab {
                                         ) {
                                             if (state.loadFailed && hasCatalogSources == true) {
                                                 ErrorState(
-                                                    message = stringResource(
+                                                    message =
+                                                    stringResource(
                                                         MR.strings.verse_home_error_message,
                                                     ),
                                                     onRetry = {
@@ -631,13 +654,16 @@ data object HomeTab : Tab {
                                                 )
                                             } else if (hasCatalogSources == false || noStoresEnabled == true) {
                                                 EmptyState(
-                                                    title = stringResource(
+                                                    title =
+                                                    stringResource(
                                                         MR.strings.home_empty_title,
                                                     ),
-                                                    message = stringResource(
+                                                    message =
+                                                    stringResource(
                                                         MR.strings.verse_home_empty_message,
                                                     ),
-                                                    actionLabel = stringResource(
+                                                    actionLabel =
+                                                    stringResource(
                                                         MR.strings.home_empty_add_sources,
                                                     ),
                                                     onAction = {
@@ -654,17 +680,20 @@ data object HomeTab : Tab {
                                     },
                                     modifier = Modifier.fillMaxWidth(),
                                 ) { measurables, constraints ->
-                                    val notePlaceable = measurables[0].measure(
-                                        constraints.copy(minHeight = 0),
-                                    )
+                                    val notePlaceable =
+                                        measurables[0].measure(
+                                            constraints.copy(minHeight = 0),
+                                        )
                                     val viewportMinHeight =
                                         (viewportHeight - VerseSpacing.xl).roundToPx()
-                                    val statePlaceable = measurables[1].measure(
-                                        constraints.copy(
-                                            minHeight = (viewportMinHeight - notePlaceable.height)
-                                                .coerceAtLeast(0),
-                                        ),
-                                    )
+                                    val statePlaceable =
+                                        measurables[1].measure(
+                                            constraints.copy(
+                                                minHeight =
+                                                (viewportMinHeight - notePlaceable.height)
+                                                    .coerceAtLeast(0),
+                                            ),
+                                        )
                                     layout(
                                         width = constraints.maxWidth,
                                         height = notePlaceable.height + statePlaceable.height,
@@ -790,7 +819,8 @@ data object HomeTab : Tab {
                             state.becauseRows.forEach { row ->
                                 item(key = "because-${row.seedKey}", span = { GridItemSpan(maxLineSpan) }) {
                                     SectionHeader(
-                                        title = stringResource(
+                                        title =
+                                        stringResource(
                                             MR.strings.home_because_title,
                                             row.seedTitle,
                                         ),
@@ -815,18 +845,21 @@ data object HomeTab : Tab {
                                     ) {
                                         if (state.recommendationsLoaded) {
                                             Text(
-                                                text = stringResource(
+                                                text =
+                                                stringResource(
                                                     MR.strings.verse_home_picks_empty,
                                                 ),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier
+                                                modifier =
+                                                Modifier
                                                     .fillMaxWidth()
                                                     .padding(vertical = VerseSpacing.xl),
                                             )
                                         } else {
                                             Box(
-                                                modifier = Modifier
+                                                modifier =
+                                                Modifier
                                                     .fillMaxWidth()
                                                     .padding(vertical = VerseSpacing.xl),
                                                 contentAlignment = Alignment.Center,
@@ -846,7 +879,8 @@ data object HomeTab : Tab {
                                         CoverCard(
                                             coverData = recommendation.coverUrl,
                                             title = recommendation.title,
-                                            badge = when (recommendation.type) {
+                                            badge =
+                                            when (recommendation.type) {
                                                 "anime" -> workTypeLabel(WorkType.ANIME)
                                                 "manga" -> workTypeLabel(WorkType.MANGA)
                                                 "manhwa" -> workTypeLabel(WorkType.MANHWA)
@@ -859,7 +893,8 @@ data object HomeTab : Tab {
                                                 navigator.push(
                                                     UnifiedSearchScreen(
                                                         initialQuery = recommendation.query,
-                                                        highlightTitles = listOf(
+                                                        highlightTitles =
+                                                        listOf(
                                                             recommendation.title,
                                                         ),
                                                         autoOpenSingleExact = true,
@@ -913,7 +948,8 @@ data object HomeTab : Tab {
                                         span = { GridItemSpan(maxLineSpan) },
                                     ) {
                                         Box(
-                                            modifier = Modifier
+                                            modifier =
+                                            Modifier
                                                 .fillMaxWidth()
                                                 .padding(vertical = VerseSpacing.md),
                                             contentAlignment = Alignment.Center,
@@ -940,11 +976,13 @@ data object HomeTab : Tab {
 @Composable
 private fun HomeTopBar(
     onSearchClick: () -> Unit,
+    onSystemClick: () -> Unit,
 ) {
     val searchHint = stringResource(MR.strings.verse_home_search_hint)
     Surface(color = MaterialTheme.colorScheme.background) {
         Row(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 // Edge-to-edge shell: the top bar owns the status-bar inset
                 // so the wordmark never sits under the clock/battery icons.
@@ -962,12 +1000,14 @@ private fun HomeTopBar(
                 onClick = onSearchClick,
                 shape = RoundedCornerShape(VerseRadius.pill),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                modifier = Modifier
+                modifier =
+                Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp),
             ) {
                 Row(
-                    modifier = Modifier.padding(
+                    modifier =
+                    Modifier.padding(
                         horizontal = VerseSpacing.lg,
                         vertical = 14.dp,
                     ),
@@ -989,6 +1029,34 @@ private fun HomeTopBar(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+                }
+            }
+            // System dashboard entry beside Support: gold, eye-catching,
+            // logical end so it flips with RTL/LTR automatically.
+            Surface(
+                onClick = onSystemClick,
+                shape = RoundedCornerShape(VerseRadius.pill),
+                color = verseGoldTextColor(),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.AutoAwesome,
+                        contentDescription = stringResource(MR.strings.verse_system_entry),
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Text(
+                        text = stringResource(MR.strings.verse_system_entry),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
                 }
             }
             // Support button at the logical end of the row:
@@ -1032,7 +1100,10 @@ private val SEARCH_HINT_SEGMENT_REGEX = Regex("(?<=[\\s\\-/])")
  * pixels. TalkBack still reads the same hint text.
  */
 @Composable
-private fun searchHintStyle(hint: String, availableWidth: Dp): TextStyle {
+private fun searchHintStyle(
+    hint: String,
+    availableWidth: Dp,
+): TextStyle {
     val baseStyle = MaterialTheme.typography.bodyMedium
     val density = LocalDensity.current
     val layoutDirection = LocalLayoutDirection.current
@@ -1047,30 +1118,34 @@ private fun searchHintStyle(hint: String, availableWidth: Dp): TextStyle {
         baseStyle,
     ) {
         val availPx = with(density) { availableWidth.coerceAtLeast(1.dp).roundToPx() }
+
         fun fitsAt(fontSizeSp: Float): Boolean {
-            val style = baseStyle.copy(
-                fontSize = fontSizeSp.sp,
-                lineHeight = (fontSizeSp * 21f / 15f).sp,
-            )
-            val layout = measurer.measure(
-                text = AnnotatedString(hint),
-                style = style,
-                maxLines = Int.MAX_VALUE,
-                constraints = Constraints(maxWidth = availPx),
-                layoutDirection = layoutDirection,
-                density = density,
-            )
+            val style =
+                baseStyle.copy(
+                    fontSize = fontSizeSp.sp,
+                    lineHeight = (fontSizeSp * 21f / 15f).sp,
+                )
+            val layout =
+                measurer.measure(
+                    text = AnnotatedString(hint),
+                    style = style,
+                    maxLines = Int.MAX_VALUE,
+                    constraints = Constraints(maxWidth = availPx),
+                    layoutDirection = layoutDirection,
+                    density = density,
+                )
             return layout.lineCount <= 2 &&
                 hint.split(SEARCH_HINT_SEGMENT_REGEX).all { segment ->
                     val word = segment.trimEnd()
                     word.isEmpty() ||
-                        measurer.measure(
-                            text = AnnotatedString(word),
-                            style = style,
-                            softWrap = false,
-                            layoutDirection = layoutDirection,
-                            density = density,
-                        ).size.width <= availPx
+                        measurer
+                            .measure(
+                                text = AnnotatedString(word),
+                                style = style,
+                                softWrap = false,
+                                layoutDirection = layoutDirection,
+                                density = density,
+                            ).size.width <= availPx
                 }
         }
         // The floor is an effective 10sp on screen: the
@@ -1101,20 +1176,24 @@ private fun HomeHeroCarousel(
 ) {
     if (featured.isEmpty()) {
         when {
-            continueEntry != null -> ContinueHero(
-                entry = continueEntry,
-                onContinue = { onContinue(continueEntry) },
-                onDetails = { onOpenEntry(continueEntry) },
-            )
+            continueEntry != null -> {
+                ContinueHero(
+                    entry = continueEntry,
+                    onContinue = { onContinue(continueEntry) },
+                    onDetails = { onOpenEntry(continueEntry) },
+                )
+            }
 
             // Cinematic fallback: AniList being down must not
             // flatten Home into bare rows. The top work from the
             // user's own sources takes the hero slot instead.
-            else -> PopularHero(
-                rows = popularRows,
-                onOpenManga = onOpenManga,
-                onOpenAnime = onOpenAnime,
-            )
+            else -> {
+                PopularHero(
+                    rows = popularRows,
+                    onOpenManga = onOpenManga,
+                    onOpenAnime = onOpenAnime,
+                )
+            }
         }
         return
     }
@@ -1265,11 +1344,12 @@ private fun HomeHeroCarousel(
             // sits in the future) would otherwise stretch the
             // remaining delay without bound and wedge rotation
             // off. The pause never exceeds its own length.
-            val remainingMs = (
-                settleMs +
-                    HERO_RESUME_AFTER_DRAG_MS -
-                    System.currentTimeMillis()
-                ).coerceAtMost(HERO_RESUME_AFTER_DRAG_MS)
+            val remainingMs =
+                (
+                    settleMs +
+                        HERO_RESUME_AFTER_DRAG_MS -
+                        System.currentTimeMillis()
+                    ).coerceAtMost(HERO_RESUME_AFTER_DRAG_MS)
             if (remainingMs > 0L) delay(remainingMs)
             lastDragSettleMs = 0L
         }
@@ -1286,11 +1366,12 @@ private fun HomeHeroCarousel(
         if (settleMs != 0L) {
             // Same backward-clock clamp as the drag resume:
             // the pause never exceeds its own length.
-            val remainingMs = (
-                settleMs +
-                    HERO_RESUME_AFTER_KEYBOARD_MS -
-                    System.currentTimeMillis()
-                ).coerceAtMost(HERO_RESUME_AFTER_KEYBOARD_MS)
+            val remainingMs =
+                (
+                    settleMs +
+                        HERO_RESUME_AFTER_KEYBOARD_MS -
+                        System.currentTimeMillis()
+                    ).coerceAtMost(HERO_RESUME_AFTER_KEYBOARD_MS)
             if (remainingMs > 0L) delay(remainingMs)
             lastKeyboardSettleMs = 0L
         }
@@ -1309,16 +1390,20 @@ private fun HomeHeroCarousel(
         // On remount, start on the work the user was viewing
         // (nearest: the first work when it left the set) instead
         // of always restarting at the first featured work.
-        val preservedIndex = featured.indexOfFirst { it.anilistId == currentFeaturedId }
-            .takeIf { it >= 0 } ?: 0
-        val pagerState = rememberPagerState(
-            initialPage = if (singlePage) {
-                0
-            } else {
-                featured.size * HERO_START_MULTIPLIER + preservedIndex
-            },
-            pageCount = { if (singlePage) 1 else Int.MAX_VALUE },
-        )
+        val preservedIndex =
+            featured
+                .indexOfFirst { it.anilistId == currentFeaturedId }
+                .takeIf { it >= 0 } ?: 0
+        val pagerState =
+            rememberPagerState(
+                initialPage =
+                if (singlePage) {
+                    0
+                } else {
+                    featured.size * HERO_START_MULTIPLIER + preservedIndex
+                },
+                pageCount = { if (singlePage) 1 else Int.MAX_VALUE },
+            )
         val currentIndex = pagerState.currentPage % featured.size
         LaunchedEffect(currentIndex) {
             currentFeaturedId = featured[currentIndex].anilistId
@@ -1404,13 +1489,14 @@ private fun HomeHeroCarousel(
                 }
             }
         }
-        val autoRotate = featured.size > 1 &&
-            !accessibilityStopped &&
-            lastDragSettleMs == 0L &&
-            lastKeyboardSettleMs == 0L &&
-            !pagerHasFocus &&
-            !accessibilityActive &&
-            !reducedMotion
+        val autoRotate =
+            featured.size > 1 &&
+                !accessibilityStopped &&
+                lastDragSettleMs == 0L &&
+                lastKeyboardSettleMs == 0L &&
+                !pagerHasFocus &&
+                !accessibilityActive &&
+                !reducedMotion
         // Keyed on the page and the last interaction, so any page
         // change or touch restarts the full 7s delay before the
         // next automatic advance.
@@ -1427,8 +1513,9 @@ private fun HomeHeroCarousel(
                 // toggling reduced motion stop rotation at the
                 // next tick instead of whenever Home happens
                 // to recompose.
-                val blocked = accessibilityRotationBlocked(context) ||
-                    context.animatorDurationScale == 0f
+                val blocked =
+                    accessibilityRotationBlocked(context) ||
+                        context.animatorDurationScale == 0f
                 if (!pagerState.isScrollInProgress && !blocked) {
                     val startPage = pagerState.currentPage
                     expectedAutoPage = startPage + 1
@@ -1463,16 +1550,18 @@ private fun HomeHeroCarousel(
             }
         }
 
-        val pageDescription = stringResource(
-            MR.strings.verse_home_featured_page,
-            currentIndex + 1,
-            featured.size,
-        )
+        val pageDescription =
+            stringResource(
+                MR.strings.verse_home_featured_page,
+                currentIndex + 1,
+                featured.size,
+            )
         Column {
             HorizontalPager(
                 state = pagerState,
                 userScrollEnabled = !singlePage,
-                modifier = Modifier
+                modifier =
+                Modifier
                     .fillMaxWidth()
                     .padding(top = VerseSpacing.md)
                     .onFocusChanged { pagerHasFocus = it.hasFocus }
@@ -1480,7 +1569,8 @@ private fun HomeHeroCarousel(
             ) { page ->
                 val work = featured[page % featured.size]
                 Box(
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .fillMaxWidth()
                         .padding(horizontal = VerseSpacing.screen),
                     contentAlignment = Alignment.Center,
@@ -1492,7 +1582,8 @@ private fun HomeHeroCarousel(
                         posterData = work.coverUrl,
                         title = work.title,
                         type = work.type,
-                        metaText = buildString {
+                        metaText =
+                        buildString {
                             formatVerseRating(work.averageScore)?.let { append(it) }
                             work.year?.let {
                                 if (isNotEmpty()) append(" · ")
@@ -1516,7 +1607,8 @@ private fun HomeHeroCarousel(
             }
             if (featured.size > 1) {
                 Row(
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .fillMaxWidth()
                         .padding(top = VerseSpacing.md),
                     horizontalArrangement = Arrangement.Center,
@@ -1524,13 +1616,13 @@ private fun HomeHeroCarousel(
                     featured.indices.forEach { index ->
                         val selected = index == currentIndex
                         Box(
-                            modifier = Modifier
+                            modifier =
+                            Modifier
                                 .padding(horizontal = 3.dp)
                                 .size(
                                     width = if (selected) 20.dp else 6.dp,
                                     height = 6.dp,
-                                )
-                                .clip(CircleShape)
+                                ).clip(CircleShape)
                                 .background(
                                     if (selected) {
                                         MaterialTheme.colorScheme.primary
@@ -1553,20 +1645,23 @@ private fun ContinueHero(
     onDetails: () -> Unit,
 ) {
     Box(
-        modifier = Modifier
+        modifier =
+        Modifier
             .fillMaxWidth()
             .padding(horizontal = VerseSpacing.screen)
             .padding(top = VerseSpacing.md),
         contentAlignment = Alignment.Center,
     ) {
         HeroScaffold(
-            coverData = entry.anime?.anime?.asAnimeCover()
+            coverData =
+            entry.anime?.anime?.asAnimeCover()
                 ?: entry.manga?.manga?.asMangaCover(),
             title = entry.title,
             // An unresolved manga title shows no type word, the
             // same rule as the library cards: never a guess.
             type = entry.type.takeIf { entry.typeResolved },
-            metaText = stringResource(
+            metaText =
+            stringResource(
                 if (entry.isAnime) {
                     MR.strings.verse_home_progress_episodes
                 } else {
@@ -1598,11 +1693,13 @@ private fun PopularHero(
     onOpenManga: (Long) -> Unit,
     onOpenAnime: (Long) -> Unit,
 ) {
-    val row = rows.firstOrNull {
-        if (it.isAnime) it.animeEntries.isNotEmpty() else it.mangaEntries.isNotEmpty()
-    } ?: return
+    val row =
+        rows.firstOrNull {
+            if (it.isAnime) it.animeEntries.isNotEmpty() else it.mangaEntries.isNotEmpty()
+        } ?: return
     Box(
-        modifier = Modifier
+        modifier =
+        Modifier
             .fillMaxWidth()
             .padding(horizontal = VerseSpacing.screen)
             .padding(top = VerseSpacing.md),
@@ -1615,7 +1712,8 @@ private fun PopularHero(
                 title = anime.title,
                 type = WorkType.ANIME,
                 // Genre/type only: source names never show on Home.
-                metaText = localizedGenreLabel(VerseGenres.subtitleGenre(anime.genre))
+                metaText =
+                localizedGenreLabel(VerseGenres.subtitleGenre(anime.genre))
                     ?: workTypeLabel(WorkType.ANIME),
                 showStar = false,
                 progress = 0f,
@@ -1635,7 +1733,8 @@ private fun PopularHero(
                 title = manga.title,
                 type = heroType,
                 // Genre/type only: source names never show on Home.
-                metaText = localizedGenreLabel(VerseGenres.subtitleGenre(manga.genre))
+                metaText =
+                localizedGenreLabel(VerseGenres.subtitleGenre(manga.genre))
                     ?: heroTypeLabel
                     ?: stringResource(MR.strings.verse_home_tab_most_popular),
                 showStar = false,
@@ -1665,7 +1764,8 @@ private fun HeroScaffold(
     posterData: Any? = coverData,
 ) {
     BoxWithConstraints(
-        modifier = Modifier
+        modifier =
+        Modifier
             // Full content width on the 16dp grid; tablets cap at
             // ~720dp, centered by the parent Box.
             .widthIn(max = HERO_MAX_WIDTH)
@@ -1685,11 +1785,13 @@ private fun HeroScaffold(
         // for the derivation): side by side, the unweighted
         // secondary is measured first and starves the weighted
         // primary into mid-word breaks and ellipsis.
-        val stackedButtons = maxWidth - VerseSpacing.lg * 2 <
-            HERO_BUTTON_STACK_ROW_WIDTH ||
-            LocalDensity.current.fontScale > 1f
+        val stackedButtons =
+            maxWidth - VerseSpacing.lg * 2 <
+                HERO_BUTTON_STACK_ROW_WIDTH ||
+                LocalDensity.current.fontScale > 1f
         Box(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .heightIn(min = heroHeight)
                 .clip(RoundedCornerShape(VerseRadius.hero))
@@ -1707,11 +1809,13 @@ private fun HeroScaffold(
                 )
             }
             Box(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .matchParentSize()
                     .background(
                         Brush.verticalGradient(
-                            colorStops = arrayOf(
+                            colorStops =
+                            arrayOf(
                                 0f to Color(0xFF0B1226).copy(alpha = 0.76f),
                                 0.55f to Color(0xFF0B1226).copy(alpha = 0.88f),
                                 1f to Color(0xFF0B1226).copy(alpha = 0.96f),
@@ -1720,7 +1824,8 @@ private fun HeroScaffold(
                     ),
             )
             Column(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .fillMaxWidth()
                     .padding(VerseSpacing.lg),
             ) {
@@ -1732,7 +1837,8 @@ private fun HeroScaffold(
                     // Full uncropped 2:3 vertical poster artwork so faces, logos, and
                     // characters are always completely visible.
                     Box(
-                        modifier = Modifier
+                        modifier =
+                        Modifier
                             .width(104.dp)
                             .aspectRatio(VerseCover.ASPECT_RATIO)
                             .clip(RoundedCornerShape(VerseRadius.cover))
@@ -1804,7 +1910,8 @@ private fun HeroScaffold(
                 if (progress > 0f) {
                     LinearProgressIndicator(
                         progress = { progress },
-                        modifier = Modifier
+                        modifier =
+                        Modifier
                             .fillMaxWidth()
                             .padding(top = VerseSpacing.md)
                             .height(4.dp)
@@ -1861,7 +1968,8 @@ private fun HeroScaffold(
 @Composable
 private fun HeroTypeChip(type: WorkType) {
     Box(
-        modifier = Modifier
+        modifier =
+        Modifier
             .clip(RoundedCornerShape(6.dp))
             .background(Color.Black.copy(alpha = 0.65f))
             .padding(horizontal = 6.dp, vertical = 2.dp),
@@ -1880,7 +1988,8 @@ private fun HeroTypeChip(type: WorkType) {
 @Composable
 private fun OfflineNoteRow() {
     Row(
-        modifier = Modifier
+        modifier =
+        Modifier
             .fillMaxWidth()
             .padding(
                 start = VerseSpacing.screen,
@@ -1950,10 +2059,14 @@ private fun OfflineNoteRow() {
  * count <= 0 (twin parity); call-site guards stay harmless.
  */
 @Composable
-private fun HiddenByTierNoteRow(count: Int, onClick: () -> Unit) {
+private fun HiddenByTierNoteRow(
+    count: Int,
+    onClick: () -> Unit,
+) {
     if (count <= 0) return
     BoxWithConstraints(
-        modifier = Modifier
+        modifier =
+        Modifier
             .fillMaxWidth()
             .padding(
                 start = VerseSpacing.screen,
@@ -1989,7 +2102,10 @@ private fun HiddenByTierNoteRow(count: Int, onClick: () -> Unit) {
 
 /** The note's icon + count line; the count wraps unbounded. */
 @Composable
-private fun HiddenByTierCountLine(count: Int, modifier: Modifier = Modifier) {
+private fun HiddenByTierCountLine(
+    count: Int,
+    modifier: Modifier = Modifier,
+) {
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
@@ -2002,7 +2118,8 @@ private fun HiddenByTierCountLine(count: Int, modifier: Modifier = Modifier) {
             modifier = Modifier.size(18.dp),
         )
         Text(
-            text = if (count == 1) {
+            text =
+            if (count == 1) {
                 stringResource(MR.strings.verse_library_tier_hidden_one)
             } else {
                 stringResource(MR.strings.verse_library_tier_hidden_count, count)
@@ -2036,12 +2153,13 @@ private fun heroMeasuredTextHeight(
     maxLines: Int,
 ): Dp {
     val maxWidthPx = with(density) { availableWidth.coerceAtLeast(1.dp).roundToPx() }
-    val layout = textMeasurer.measure(
-        text = text,
-        style = style,
-        maxLines = maxLines,
-        constraints = Constraints(maxWidth = maxWidthPx),
-    )
+    val layout =
+        textMeasurer.measure(
+            text = text,
+            style = style,
+            maxLines = maxLines,
+            constraints = Constraints(maxWidth = maxWidthPx),
+        )
     return with(density) { layout.size.height.toDp() }
 }
 
@@ -2060,9 +2178,10 @@ private fun heroChipHeight(heroWidth: Dp): Dp {
     val density = LocalDensity.current
     val textMeasurer = rememberTextMeasurer()
     val labels = WorkType.entries.map { workTypeLabel(it) }
-    val textHeight = labels.maxOf { label ->
-        heroMeasuredTextHeight(textMeasurer, density, label, style, rowWidth - 12.dp, 1)
-    }
+    val textHeight =
+        labels.maxOf { label ->
+            heroMeasuredTextHeight(textMeasurer, density, label, style, rowWidth - 12.dp, 1)
+        }
     return textHeight + 4.dp
 }
 
@@ -2106,16 +2225,18 @@ private fun heroMetaHeight(heroWidth: Dp): Dp {
     val textMeasurer = rememberTextMeasurer()
     val chaptersProbe = stringResource(MR.strings.verse_home_progress_chapters, 9999, 9999)
     val episodesProbe = stringResource(MR.strings.verse_home_progress_episodes, 9999, 9999)
-    val progressHeight = maxOf(
-        heroMeasuredTextHeight(textMeasurer, density, chaptersProbe, style, rowWidth, Int.MAX_VALUE),
-        heroMeasuredTextHeight(textMeasurer, density, episodesProbe, style, rowWidth, Int.MAX_VALUE),
-    )
+    val progressHeight =
+        maxOf(
+            heroMeasuredTextHeight(textMeasurer, density, chaptersProbe, style, rowWidth, Int.MAX_VALUE),
+            heroMeasuredTextHeight(textMeasurer, density, episodesProbe, style, rowWidth, Int.MAX_VALUE),
+        )
     // Featured meta: star (16dp) plus gap, then "10.0 · 2024"
     // at its widest (top rating, four-digit year).
-    val featuredHeight = maxOf(
-        16.dp,
-        heroMeasuredTextHeight(textMeasurer, density, "10.0 · 2024", style, rowWidth - 20.dp, Int.MAX_VALUE),
-    )
+    val featuredHeight =
+        maxOf(
+            16.dp,
+            heroMeasuredTextHeight(textMeasurer, density, "10.0 · 2024", style, rowWidth - 20.dp, Int.MAX_VALUE),
+        )
     return maxOf(progressHeight, featuredHeight)
 }
 
@@ -2143,17 +2264,19 @@ private fun heroMetaHeight(heroWidth: Dp): Dp {
  */
 @Composable
 private fun heroMinHeight(heroWidth: Dp): Dp {
-    val textHeight = heroChipHeight(heroWidth) +
-        heroTitleHeight(heroWidth) +
-        heroMetaHeight(heroWidth)
-    val fixedHeight = VerseSpacing.lg *
-        2 +
-        VerseSpacing.sm +
-        VerseSpacing.xs +
-        VerseSpacing.md +
-        4.dp +
-        VerseSpacing.lg +
-        heroButtonBlockHeight(heroWidth)
+    val textHeight =
+        heroChipHeight(heroWidth) +
+            heroTitleHeight(heroWidth) +
+            heroMetaHeight(heroWidth)
+    val fixedHeight =
+        VerseSpacing.lg *
+            2 +
+            VerseSpacing.sm +
+            VerseSpacing.xs +
+            VerseSpacing.md +
+            4.dp +
+            VerseSpacing.lg +
+            heroButtonBlockHeight(heroWidth)
     return maxOf(HERO_MIN_HEIGHT, textHeight + fixedHeight)
 }
 
@@ -2186,44 +2309,56 @@ private fun heroButtonBlockHeight(heroWidth: Dp): Dp {
     val rowWidth = heroWidth - VerseSpacing.lg * 2
     val stacked = rowWidth < HERO_BUTTON_STACK_ROW_WIDTH || density.fontScale > 1f
 
-    fun buttonHeight(text: String, availableWidth: Dp, floor: Dp): Dp {
+    fun buttonHeight(
+        text: String,
+        availableWidth: Dp,
+        floor: Dp,
+    ): Dp {
         // Unbounded, matching the Verse buttons' label cap:
         // the budget must predict every line the button will
         // render, or the skeleton-to-hero jump reopens.
-        val textHeight = heroMeasuredTextHeight(
-            textMeasurer,
-            density,
-            text,
-            labelStyle,
-            availableWidth,
-            Int.MAX_VALUE,
-        )
+        val textHeight =
+            heroMeasuredTextHeight(
+                textMeasurer,
+                density,
+                text,
+                labelStyle,
+                availableWidth,
+                Int.MAX_VALUE,
+            )
         return maxOf(floor, textHeight + 16.dp)
     }
 
     val buttonPadding = 48.dp
     val primaryIconSpace = 28.dp
-    val detailsTextWidth = with(density) {
-        textMeasurer.measure(detailsLabel, labelStyle).size.width.toDp()
-    }
+    val detailsTextWidth =
+        with(density) {
+            textMeasurer
+                .measure(detailsLabel, labelStyle)
+                .size.width
+                .toDp()
+        }
     // The M3 button's 58dp minimum width floors the
     // secondary beside the primary, so the primary's
     // remainder is budgeted against the floored width.
     val detailsWidth = maxOf(58.dp, detailsTextWidth + buttonPadding).coerceAtMost(rowWidth)
-    val primaryAvailable = if (stacked) {
-        rowWidth - buttonPadding - primaryIconSpace
-    } else {
-        rowWidth - VerseSpacing.md - detailsWidth - buttonPadding - primaryIconSpace
-    }
-    val primaryHeight = maxOf(
-        buttonHeight(continueLabel, primaryAvailable, 52.dp),
-        buttonHeight(viewLabel, rowWidth - buttonPadding - primaryIconSpace, 52.dp),
-    )
-    val secondaryAvailable = if (stacked) {
-        rowWidth - buttonPadding
-    } else {
-        detailsWidth - buttonPadding
-    }
+    val primaryAvailable =
+        if (stacked) {
+            rowWidth - buttonPadding - primaryIconSpace
+        } else {
+            rowWidth - VerseSpacing.md - detailsWidth - buttonPadding - primaryIconSpace
+        }
+    val primaryHeight =
+        maxOf(
+            buttonHeight(continueLabel, primaryAvailable, 52.dp),
+            buttonHeight(viewLabel, rowWidth - buttonPadding - primaryIconSpace, 52.dp),
+        )
+    val secondaryAvailable =
+        if (stacked) {
+            rowWidth - buttonPadding
+        } else {
+            detailsWidth - buttonPadding
+        }
     val secondaryHeight = buttonHeight(detailsLabel, secondaryAvailable, 48.dp)
     return if (stacked) {
         primaryHeight + VerseSpacing.sm + secondaryHeight
@@ -2242,8 +2377,9 @@ private fun heroButtonBlockHeight(heroWidth: Dp): Dp {
  * gate is service presence rather than pager-subtree focus.
  */
 private fun accessibilityRotationBlocked(context: Context): Boolean {
-    val manager = context.getSystemService(AccessibilityManager::class.java)
-        ?: return false
+    val manager =
+        context.getSystemService(AccessibilityManager::class.java)
+            ?: return false
     if (manager.isTouchExplorationEnabled) return true
     if (!manager.isEnabled) return false
     return manager
@@ -2255,19 +2391,22 @@ private fun accessibilityRotationBlocked(context: Context): Boolean {
 @Composable
 private fun HeroSkeleton() {
     Box(
-        modifier = Modifier
+        modifier =
+        Modifier
             .fillMaxWidth()
             .padding(horizontal = VerseSpacing.screen)
             .padding(top = VerseSpacing.md),
         contentAlignment = Alignment.Center,
     ) {
         BoxWithConstraints(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .widthIn(max = HERO_MAX_WIDTH)
                 .fillMaxWidth(),
         ) {
             Box(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .fillMaxWidth()
                     // Same reserved minimum as the real hero, so
                     // the skeleton-to-hero swap never jumps at
@@ -2355,12 +2494,16 @@ private fun catalogItemKey(item: CatalogItem): String {
 private class StableCatalogOrder {
     private val orders = mutableMapOf<String, List<String>>()
 
-    fun merge(tab: String, items: List<CatalogItem>): List<CatalogItem> {
-        val merged = HomeSectionLogic.stableAppend(
-            orders[tab].orEmpty(),
-            items,
-            ::catalogItemKey,
-        )
+    fun merge(
+        tab: String,
+        items: List<CatalogItem>,
+    ): List<CatalogItem> {
+        val merged =
+            HomeSectionLogic.stableAppend(
+                orders[tab].orEmpty(),
+                items,
+                ::catalogItemKey,
+            )
         orders[tab] = merged.map(::catalogItemKey)
         return merged
     }
@@ -2388,7 +2531,10 @@ private data class CatalogItem(
  * page items insert throughout the grid instead of clumping
  * at the end.
  */
-private fun catalogMixKey(seed: Long, id: Long): Long {
+private fun catalogMixKey(
+    seed: Long,
+    id: Long,
+): Long {
     var z = seed + id * -7046029254386353131L
     z = (z xor (z ushr 30)) * -4658895280553007687L
     z = (z xor (z ushr 27)) * -7723592293110705685L
@@ -2411,54 +2557,65 @@ private fun catalogItems(
     seed: Long,
     shuffleItems: Boolean,
 ): List<CatalogItem> {
-    val sideRows = rows.filter { it.isAnime == isAnime }
-        .sortedBy { catalogMixKey(seed, it.sourceId) }
-    val queues = sideRows.map { row ->
-        val items = if (isAnime) {
-            row.animeEntries.map {
-                CatalogItem(
-                    manga = null,
-                    anime = it,
-                    sourceLang = row.sourceLang,
-                    sourceId = row.sourceId,
-                )
-            }
-        } else {
-            row.mangaEntries.map {
-                CatalogItem(
-                    manga = it,
-                    anime = null,
-                    sourceLang = row.sourceLang,
-                    sourceId = row.sourceId,
-                )
+    val sideRows =
+        rows
+            .filter { it.isAnime == isAnime }
+            .sortedBy { catalogMixKey(seed, it.sourceId) }
+    val queues =
+        sideRows.map { row ->
+            val items =
+                if (isAnime) {
+                    row.animeEntries.map {
+                        CatalogItem(
+                            manga = null,
+                            anime = it,
+                            sourceLang = row.sourceLang,
+                            sourceId = row.sourceId,
+                        )
+                    }
+                } else {
+                    row.mangaEntries.map {
+                        CatalogItem(
+                            manga = it,
+                            anime = null,
+                            sourceLang = row.sourceLang,
+                            sourceId = row.sourceId,
+                        )
+                    }
+                }
+            if (shuffleItems) {
+                items.sortedBy { catalogMixKey(seed xor row.sourceId, it.entryId) }
+            } else {
+                items
             }
         }
-        if (shuffleItems) {
-            items.sortedBy { catalogMixKey(seed xor row.sourceId, it.entryId) }
-        } else {
-            items
-        }
-    }
     val maxRank = queues.maxOfOrNull { it.size } ?: 0
     val byKey = LinkedHashMap<String, CatalogItem>()
     for (rank in 0 until maxRank) {
         for (queue in queues) {
             val item = queue.getOrNull(rank) ?: continue
             val normalized = TitleNormalizer.normalize(item.title)
-            val key = if (normalized.isBlank()) {
-                "${if (isAnime) "a" else "m"}-id-${item.entryId}"
-            } else {
-                "${if (isAnime) "a" else "m"}-$normalized"
-            }
+            val key =
+                if (normalized.isBlank()) {
+                    "${if (isAnime) "a" else "m"}-id-${item.entryId}"
+                } else {
+                    "${if (isAnime) "a" else "m"}-$normalized"
+                }
             val existing = byKey[key]
-            byKey[key] = when {
-                existing == null -> item
+            byKey[key] =
+                when {
+                    existing == null -> {
+                        item
+                    }
 
-                !existing.favorite && item.favorite ->
-                    item.copy(sourceCount = existing.sourceCount + 1)
+                    !existing.favorite && item.favorite -> {
+                        item.copy(sourceCount = existing.sourceCount + 1)
+                    }
 
-                else -> existing.copy(sourceCount = existing.sourceCount + 1)
-            }
+                    else -> {
+                        existing.copy(sourceCount = existing.sourceCount + 1)
+                    }
+                }
         }
     }
     return byKey.values.toList()
@@ -2497,84 +2654,95 @@ private fun forYouCatalogItems(
     val byKey = LinkedHashMap<String, ForYouCandidate>()
     for (row in rows) {
         if (row.isAnime != isAnime) continue
-        val entries: List<CatalogItem> = if (isAnime) {
-            row.animeEntries.map {
-                CatalogItem(
-                    manga = null,
-                    anime = it,
-                    sourceLang = row.sourceLang,
-                    sourceId = row.sourceId,
-                )
+        val entries: List<CatalogItem> =
+            if (isAnime) {
+                row.animeEntries.map {
+                    CatalogItem(
+                        manga = null,
+                        anime = it,
+                        sourceLang = row.sourceLang,
+                        sourceId = row.sourceId,
+                    )
+                }
+            } else {
+                row.mangaEntries.map {
+                    CatalogItem(
+                        manga = it,
+                        anime = null,
+                        sourceLang = row.sourceLang,
+                        sourceId = row.sourceId,
+                    )
+                }
             }
-        } else {
-            row.mangaEntries.map {
-                CatalogItem(
-                    manga = it,
-                    anime = null,
-                    sourceLang = row.sourceLang,
-                    sourceId = row.sourceId,
-                )
-            }
-        }
         entries.forEachIndexed { rank, item ->
             val normalized = TitleNormalizer.normalize(item.title)
-            val key = if (normalized.isBlank()) {
-                "${if (isAnime) "a" else "m"}-id-${item.entryId}"
-            } else {
-                "${if (isAnime) "a" else "m"}-$normalized"
-            }
+            val key =
+                if (normalized.isBlank()) {
+                    "${if (isAnime) "a" else "m"}-id-${item.entryId}"
+                } else {
+                    "${if (isAnime) "a" else "m"}-$normalized"
+                }
             val candidate = byKey.getOrPut(key) { ForYouCandidate(item) }
             if (!candidate.item.favorite && item.favorite) {
                 candidate.item = item
             }
             candidate.sourceIds += row.sourceId
             when (row.feed) {
-                HomeScreenModel.CatalogFeed.POPULAR ->
+                HomeScreenModel.CatalogFeed.POPULAR -> {
                     candidate.bestPopularRank = minOf(candidate.bestPopularRank, rank)
+                }
 
-                HomeScreenModel.CatalogFeed.LATEST ->
+                HomeScreenModel.CatalogFeed.LATEST -> {
                     candidate.bestLatestRank = minOf(candidate.bestLatestRank, rank)
+                }
             }
         }
     }
     val sideSalt = if (isAnime) 0x5DEECE66DL else 0x2545F491L
-    val scored = byKey.entries.map { (key, candidate) ->
-        val popularQuality = if (candidate.bestPopularRank == Int.MAX_VALUE) {
-            0.0
-        } else {
-            1.0 / (1.0 + candidate.bestPopularRank * 0.18)
+    val scored =
+        byKey.entries.map { (key, candidate) ->
+            val popularQuality =
+                if (candidate.bestPopularRank == Int.MAX_VALUE) {
+                    0.0
+                } else {
+                    1.0 / (1.0 + candidate.bestPopularRank * 0.18)
+                }
+            val latestQuality =
+                if (candidate.bestLatestRank == Int.MAX_VALUE) {
+                    0.0
+                } else {
+                    1.0 / (1.0 + candidate.bestLatestRank * 0.28)
+                }
+            val inBothFeeds =
+                candidate.bestPopularRank != Int.MAX_VALUE &&
+                    candidate.bestLatestRank != Int.MAX_VALUE
+            val weight =
+                1.0 +
+                    1.5 * popularQuality +
+                    0.9 * latestQuality +
+                    (if (inBothFeeds) 0.45 else 0.0) +
+                    0.18 * minOf(candidate.sourceIds.size - 1, 3).coerceAtLeast(0) +
+                    (if (candidate.item.favorite) 0.25 else 0.0)
+            // Seeded uniform in (0, 1] from the top 53 hash bits.
+            val hash = catalogMixKey(seed xor sideSalt, key.hashCode().toLong())
+            val uniform = ((hash ushr 11).toDouble() + 1.0) / 9007199254740993.0
+            val score = uniform.pow(1.0 / weight)
+            candidate.item.copy(sourceCount = candidate.sourceIds.size) to score
         }
-        val latestQuality = if (candidate.bestLatestRank == Int.MAX_VALUE) {
-            0.0
-        } else {
-            1.0 / (1.0 + candidate.bestLatestRank * 0.28)
-        }
-        val inBothFeeds = candidate.bestPopularRank != Int.MAX_VALUE &&
-            candidate.bestLatestRank != Int.MAX_VALUE
-        val weight = 1.0 +
-            1.5 * popularQuality +
-            0.9 * latestQuality +
-            (if (inBothFeeds) 0.45 else 0.0) +
-            0.18 * minOf(candidate.sourceIds.size - 1, 3).coerceAtLeast(0) +
-            (if (candidate.item.favorite) 0.25 else 0.0)
-        // Seeded uniform in (0, 1] from the top 53 hash bits.
-        val hash = catalogMixKey(seed xor sideSalt, key.hashCode().toLong())
-        val uniform = ((hash ushr 11).toDouble() + 1.0) / 9007199254740993.0
-        val score = uniform.pow(1.0 / weight)
-        candidate.item.copy(sourceCount = candidate.sourceIds.size) to score
-    }
-    val shuffled = scored
-        .sortedWith(compareByDescending<Pair<CatalogItem, Double>> { it.second }.thenBy { it.first.title })
-        .map { it.first }
-        .toMutableList()
+    val shuffled =
+        scored
+            .sortedWith(compareByDescending<Pair<CatalogItem, Double>> { it.second }.thenBy { it.first.title })
+            .map { it.first }
+            .toMutableList()
     // Break same-source streaks within the side: swap a repeat
     // with the next different-source work in a small window.
     // (Side alternation in the grid already prevents most
     // back-to-back repeats; this covers one-side catalogs.)
     for (index in 1 until shuffled.size) {
         if (shuffled[index].sourceId == shuffled[index - 1].sourceId) {
-            val swapIndex = (index + 1..minOf(index + 4, shuffled.lastIndex))
-                .firstOrNull { shuffled[it].sourceId != shuffled[index - 1].sourceId }
+            val swapIndex =
+                (index + 1..minOf(index + 4, shuffled.lastIndex))
+                    .firstOrNull { shuffled[it].sourceId != shuffled[index - 1].sourceId }
             if (swapIndex != null) {
                 val held = shuffled[index]
                 shuffled[index] = shuffled[swapIndex]
@@ -2635,18 +2803,20 @@ private fun HomeCatalogTabs(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
 ) {
-    val labels = listOf(
-        stringResource(MR.strings.verse_home_for_you),
-        stringResource(MR.strings.verse_home_tab_most_viewed),
-        stringResource(MR.strings.verse_home_tab_most_popular),
-        stringResource(MR.strings.verse_home_tab_top_rated),
-        stringResource(MR.strings.verse_home_tab_picks),
-    )
+    val labels =
+        listOf(
+            stringResource(MR.strings.verse_home_for_you),
+            stringResource(MR.strings.verse_home_tab_most_viewed),
+            stringResource(MR.strings.verse_home_tab_most_popular),
+            stringResource(MR.strings.verse_home_tab_top_rated),
+            stringResource(MR.strings.verse_home_tab_picks),
+        )
     Row(modifier = Modifier.fillMaxWidth()) {
         labels.forEachIndexed { index, label ->
             val selected = selectedIndex == index
             Column(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .weight(1f)
                     .selectable(
                         selected = selected,
@@ -2657,7 +2827,8 @@ private fun HomeCatalogTabs(
             ) {
                 CatalogTabLabel(
                     label = label,
-                    color = if (selected) {
+                    color =
+                    if (selected) {
                         MaterialTheme.colorScheme.primary
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant
@@ -2665,7 +2836,8 @@ private fun HomeCatalogTabs(
                 )
                 Spacer(modifier = Modifier.height(5.dp))
                 Box(
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .width(36.dp)
                         .height(3.dp)
                         .clip(RoundedCornerShape(2.dp))
@@ -2689,14 +2861,18 @@ private fun HomeCatalogTabs(
  * loses its second line.
  */
 @Composable
-private fun CatalogTabLabel(label: String, color: Color) {
+private fun CatalogTabLabel(
+    label: String,
+    color: Color,
+) {
     var fontSize by remember(label) { mutableStateOf(14.sp) }
     Text(
         text = label,
         color = color,
         maxLines = 2,
         textAlign = TextAlign.Center,
-        style = MaterialTheme.typography.labelMedium.copy(
+        style =
+        MaterialTheme.typography.labelMedium.copy(
             fontSize = fontSize,
             lineHeight = fontSize * 1.2f,
         ),
@@ -2722,7 +2898,8 @@ private fun CatalogCard(
             coverData = anime.asAnimeCover(),
             title = anime.title,
             badge = workTypeLabel(WorkType.ANIME),
-            subtitle = localizedGenreLabel(
+            subtitle =
+            localizedGenreLabel(
                 VerseGenres.subtitleGenre(anime.genre),
             ),
             width = null,
@@ -2734,15 +2911,17 @@ private fun CatalogCard(
         // evidence the card still names a type — the classifier's
         // fallback (manga for Arabic/English sources) — instead of
         // leaving the type line blank, which read as missing data.
-        val classified = VerseWorkClassifier.classifyManga(
-            manga.genre,
-            item.sourceLang,
-        )
+        val classified =
+            VerseWorkClassifier.classifyManga(
+                manga.genre,
+                item.sourceLang,
+            )
         CoverCard(
             coverData = manga.asMangaCover(),
             title = manga.title,
             badge = workTypeLabel(classified.type),
-            subtitle = localizedGenreLabel(
+            subtitle =
+            localizedGenreLabel(
                 VerseGenres.subtitleGenre(manga.genre),
             ),
             width = null,
@@ -2802,30 +2981,31 @@ private val HERO_MIN_HEIGHT = 272.dp
  * the device will use for a work title, instead of the
  * UI locale's font alone.
  */
-private val HERO_TITLE_SCRIPT_PROBES = listOf(
-    "Ag",
-    "اب",
-    "אב",
-    "अआ",
-    "অআ",
-    "அஆ",
-    "అఆ",
-    "ಅಆ",
-    "അആ",
-    "กข",
-    "កខ",
-    "ကက",
-    "ກຂ",
-    "አአ",
-    "აბ",
-    "աբ",
-    "ਅਆ",
-    "અઆ",
-    "ଅଆ",
-    "අආ",
-    "漢字",
-    "한글",
-)
+private val HERO_TITLE_SCRIPT_PROBES =
+    listOf(
+        "Ag",
+        "اب",
+        "אב",
+        "अआ",
+        "অআ",
+        "அஆ",
+        "అఆ",
+        "ಅಆ",
+        "അആ",
+        "กข",
+        "កខ",
+        "ကက",
+        "ກຂ",
+        "አአ",
+        "აბ",
+        "աբ",
+        "ਅਆ",
+        "અઆ",
+        "ଅଆ",
+        "අආ",
+        "漢字",
+        "한글",
+    )
 
 /**
  * Button-row width below which the hero buttons stack (the
