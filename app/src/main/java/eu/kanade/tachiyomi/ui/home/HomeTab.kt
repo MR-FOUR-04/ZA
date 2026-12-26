@@ -3,6 +3,7 @@ package eu.kanade.tachiyomi.ui.home
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.view.accessibility.AccessibilityManager
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -36,7 +37,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
@@ -1020,7 +1020,8 @@ private fun HomeTopBar(
                             text = searchHint,
                             style = searchHintStyle(searchHint, maxWidth),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
+                            maxLines = 1,
+                            softWrap = false,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -1028,30 +1029,18 @@ private fun HomeTopBar(
             }
             // System dashboard entry beside Support: gold, eye-catching,
             // logical end so it flips with RTL/LTR automatically.
+            // System entry: custom drawn emblem only, no word, no emoji.
             Surface(
                 onClick = onSystemClick,
-                shape = RoundedCornerShape(VerseRadius.pill),
-                color = verseGoldTextColor(),
-                modifier = Modifier.heightIn(min = 48.dp),
+                shape = RoundedCornerShape(14.dp),
+                color = Color(0xFF0B1220),
+                modifier =
+                Modifier
+                    .size(48.dp)
+                    .border(1.5.dp, verseGoldTextColor(), RoundedCornerShape(14.dp)),
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.AutoAwesome,
-                        contentDescription = stringResource(MR.strings.verse_system_entry),
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Text(
-                        text = stringResource(MR.strings.verse_system_entry),
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
+                Box(contentAlignment = Alignment.Center) {
+                    SystemEmblemIcon(Modifier.size(38.dp))
                 }
             }
             // Support button at the logical end of the row:
@@ -1129,7 +1118,7 @@ private fun searchHintStyle(
                     layoutDirection = layoutDirection,
                     density = density,
                 )
-            return layout.lineCount <= 2 &&
+            return layout.lineCount <= 1 &&
                 hint.split(SEARCH_HINT_SEGMENT_REGEX).all { segment ->
                     val word = segment.trimEnd()
                     word.isEmpty() ||
@@ -3020,3 +3009,88 @@ private val HERO_TITLE_SCRIPT_PROBES =
  */
 private val HERO_BUTTON_STACK_ROW_WIDTH = 368.dp
 private val HERO_MAX_WIDTH = 720.dp
+
+/**
+ * Custom System emblem drawn in Canvas: dark shield, golden winged V,
+ * red core gem and rune ring. No emoji, no stock icon, no word.
+ */
+@Composable
+private fun SystemEmblemIcon(modifier: Modifier = Modifier) {
+    val gold = Color(0xFFD8A93B)
+    val goldBright = Color(0xFFFFD36A)
+    val red = Color(0xFFFF2E3E)
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val cx = w / 2f
+        // Shield
+        val shield =
+            androidx.compose.ui.graphics.Path().apply {
+                moveTo(cx, h * 0.04f)
+                lineTo(w * 0.86f, h * 0.16f)
+                lineTo(w * 0.86f, h * 0.52f)
+                quadraticTo(w * 0.86f, h * 0.84f, cx, h * 0.97f)
+                quadraticTo(w * 0.14f, h * 0.84f, w * 0.14f, h * 0.52f)
+                lineTo(w * 0.14f, h * 0.16f)
+                close()
+            }
+        drawPath(
+            shield,
+            androidx.compose.ui.graphics.Brush.verticalGradient(
+                listOf(Color(0xFF1B2742), Color(0xFF05070D)),
+            ),
+        )
+        drawPath(shield, gold, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.2f))
+        // Feathered wings
+        for (side in listOf(-1f, 1f)) {
+            for (i in 0 until 3) {
+                val t = i / 3f
+                val root = androidx.compose.ui.geometry.Offset(cx + side * w * 0.08f, h * (0.58f - t * 0.14f))
+                val tip = androidx.compose.ui.geometry.Offset(cx + side * w * 0.36f, h * (0.3f - t * 0.14f))
+                val wing =
+                    androidx.compose.ui.graphics.Path().apply {
+                        moveTo(root.x, root.y)
+                        quadraticTo(cx + side * w * 0.3f, root.y - h * 0.16f, tip.x, tip.y)
+                        quadraticTo(cx + side * w * 0.24f, root.y + h * 0.02f, root.x, root.y + h * 0.09f)
+                        close()
+                    }
+                drawPath(wing, gold.copy(alpha = 0.9f - t * 0.25f))
+            }
+        }
+        // Winged V
+        val v =
+            androidx.compose.ui.graphics.Path().apply {
+                moveTo(cx - w * 0.17f, h * 0.3f)
+                lineTo(cx - w * 0.055f, h * 0.3f)
+                lineTo(cx, h * 0.58f)
+                lineTo(cx + w * 0.055f, h * 0.3f)
+                lineTo(cx + w * 0.17f, h * 0.3f)
+                lineTo(cx, h * 0.76f)
+                close()
+            }
+        drawPath(
+            v,
+            androidx.compose.ui.graphics.Brush.verticalGradient(listOf(goldBright, gold)),
+        )
+        // Red core gem
+        drawCircle(red, radius = w * 0.045f, center = androidx.compose.ui.geometry.Offset(cx, h * 0.24f))
+        drawCircle(
+            Color.White.copy(alpha = 0.85f),
+            radius = w * 0.016f,
+            center = androidx.compose.ui.geometry.Offset(cx - w * 0.014f, h * 0.225f),
+        )
+        // Rune ticks on shield edge
+        for (i in 0 until 8) {
+            val a = i * 3.14159f / 4f
+            drawCircle(
+                goldBright.copy(alpha = 0.8f),
+                radius = 1.5f,
+                center =
+                androidx.compose.ui.geometry.Offset(
+                    cx + kotlin.math.cos(a) * w * 0.33f,
+                    h * 0.5f + kotlin.math.sin(a) * h * 0.36f,
+                ),
+            )
+        }
+    }
+}

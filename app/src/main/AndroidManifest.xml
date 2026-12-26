@@ -62,6 +62,13 @@
         <meta-data
             android:name="com.startapp.sdk.SPLASH_ADS_ENABLED"
             android:value="false" />
+        <!-- No auto-init: SDK starts only when the user chooses to
+             watch a rewarded video, after our own localized consent
+             sheet. This keeps the SDK consent box off app entry. -->
+        <provider
+            android:name="com.startapp.sdk.adsbase.StartAppInitProvider"
+            android:authorities="${applicationId}.startappinitprovider"
+            tools:node="remove" />
 
         <activity
             android:name=".ui.main.MainActivity"

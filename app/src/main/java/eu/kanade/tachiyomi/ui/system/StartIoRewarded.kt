@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import com.startapp.sdk.adsbase.Ad
 import com.startapp.sdk.adsbase.StartAppAd
+import com.startapp.sdk.adsbase.StartAppSDK
 import com.startapp.sdk.adsbase.adlisteners.AdDisplayListener
 import com.startapp.sdk.adsbase.adlisteners.AdEventListener
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -18,6 +19,63 @@ import kotlin.coroutines.resume
  * SDK callback; XP itself is granted by the backend nonce flow.
  */
 object StartIoRewarded {
+    private const val PREFS = "verse_system_ads"
+    private const val KEY_CONSENT = "advanced_data_consent"
+    private var initialized = false
+
+    /** Null until the user answers our consent sheet once. */
+    fun consentChoice(context: Context): Boolean? {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return if (prefs.contains(KEY_CONSENT)) prefs.getBoolean(KEY_CONSENT, false) else null
+    }
+
+    fun saveConsentChoice(
+        context: Context,
+        advancedData: Boolean,
+    ) {
+        context
+            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_CONSENT, advancedData)
+            .apply()
+        applyConsent(context, advancedData)
+    }
+
+    private fun applyConsent(
+        context: Context,
+        advancedData: Boolean,
+    ) {
+        if (!initialized) return
+        runCatching {
+            StartAppSDK.setUserConsent(
+                context,
+                "pas",
+                System.currentTimeMillis(),
+                advancedData,
+            )
+        }
+    }
+
+    /**
+     * Lazy init: the SDK (and any consent box it owns) can only appear
+     * after the user deliberately taps Watch, never on app entry.
+     * Our own localized sheet runs first and the choice is passed via
+     * setUserConsent; wording of the SDK box itself is fixed by
+     * Start.io and cannot be edited.
+     */
+    private fun ensureInitialized(context: Context) {
+        if (initialized) return
+        initialized = true
+        runCatching {
+            StartAppSDK
+                .initParams(context.applicationContext, "211482305")
+                .setReturnAdsEnabled(false)
+                .setCallback { }
+                .init()
+        }
+        consentChoice(context)?.let { applyConsent(context, it) }
+    }
+
     sealed interface Result {
         data object Completed : Result
 
@@ -28,6 +86,7 @@ object StartIoRewarded {
 
     suspend fun show(context: Context): Result {
         val activity = context.findActivity() ?: return Result.Unavailable
+        ensureInitialized(activity)
         val ad = StartAppAd(activity)
         val loaded =
             suspendCancellableCoroutine { cont ->

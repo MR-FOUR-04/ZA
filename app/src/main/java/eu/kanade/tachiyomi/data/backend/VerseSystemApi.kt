@@ -89,6 +89,25 @@ data class SystemEquipResult(
 )
 
 @Serializable
+data class SystemLeaderboardEntry(
+    val position: Int = 0,
+    val username: String = "",
+    val xp: Long = 0,
+    val rank: String = "E",
+    val grade: Int = 1,
+    val equipped: SystemEquipped = SystemEquipped(),
+    val isMe: Boolean = false,
+)
+
+@Serializable
+data class SystemLeaderboard(
+    val top: List<SystemLeaderboardEntry> = emptyList(),
+    val me: SystemLeaderboardEntry? = null,
+    val updatedAtMs: Long = 0,
+    val nextUpdateMs: Long = 0,
+)
+
+@Serializable
 private data class SystemKindRequest(
     val kind: String,
 )
@@ -142,6 +161,9 @@ class VerseSystemApi(
     val isSignedIn: Boolean get() = tokenStore.load() != null
 
     suspend fun state(): SystemState = decode(execute("GET", "/system/me", null))
+
+    suspend fun leaderboard(): SystemLeaderboard =
+        decode(execute("GET", "/system/leaderboard", null))
 
     suspend fun adStart(kind: String): SystemAdStart =
         decode(

@@ -34,6 +34,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -55,6 +56,7 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.theme.SystemEquippedState
 import eu.kanade.presentation.theme.SystemEquippedStore
 import eu.kanade.presentation.util.Screen
+import eu.kanade.tachiyomi.data.backend.SystemLeaderboard
 import eu.kanade.tachiyomi.data.backend.SystemState
 import eu.kanade.tachiyomi.data.backend.VerseSystemApi
 import eu.kanade.tachiyomi.data.backend.VerseSystemException
@@ -119,6 +121,10 @@ import tachiyomi.i18n.verse_system_item_title_seeker
 import tachiyomi.i18n.verse_system_item_title_shadow
 import tachiyomi.i18n.verse_system_item_title_sovereign
 import tachiyomi.i18n.verse_system_item_title_vanguard
+import tachiyomi.i18n.verse_system_leaderboard
+import tachiyomi.i18n.verse_system_leaderboard_position
+import tachiyomi.i18n.verse_system_leaderboard_updates
+import tachiyomi.i18n.verse_system_leaderboard_you
 import tachiyomi.i18n.verse_system_loading_error
 import tachiyomi.i18n.verse_system_locked_xp
 import tachiyomi.i18n.verse_system_next_rank
@@ -147,6 +153,7 @@ class SystemDashboardScreenModel(
         val signInRequired: Boolean = false,
         val error: Boolean = false,
         val busyKind: String? = null,
+        val leaderboard: SystemLeaderboard? = null,
         val message: Message? = null,
     )
 
@@ -172,7 +179,15 @@ class SystemDashboardScreenModel(
             try {
                 val system = api.state()
                 if (context != null) syncEquipped(context, system)
-                _state.update { it.copy(loading = false, system = system, signInRequired = false) }
+                val board = runCatching { api.leaderboard() }.getOrNull()
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        system = system,
+                        signInRequired = false,
+                        leaderboard = board,
+                    )
+                }
             } catch (e: VerseSystemException) {
                 _state.update {
                     it.copy(
@@ -295,6 +310,14 @@ class SystemDashboardScreen : Screen() {
         val state by screenModel.state.collectAsState()
         LaunchedEffect(Unit) { screenModel.load(context) }
         val snackbar = remember { SnackbarHostState() }
+        var pendingWatchKind by remember { mutableStateOf<String?>(null) }
+        if (pendingWatchKind != null) {
+            SystemAdConsentSheet { choice ->
+                val kind = pendingWatchKind
+                pendingWatchKind = null
+                if (choice != null && kind != null) screenModel.watchAd(context, kind)
+            }
+        }
 
         val xpGainedText =
             state.message?.let { msg ->
@@ -366,8 +389,15 @@ class SystemDashboardScreen : Screen() {
                     else -> {
                         SystemDashboardContent(
                             system = state.system!!,
+                            leaderboard = state.leaderboard,
                             busyKind = state.busyKind,
-                            onWatch = { kind -> screenModel.watchAd(context, kind) },
+                            onWatch = { kind ->
+                                if (StartIoRewarded.consentChoice(context) == null) {
+                                    pendingWatchKind = kind
+                                } else {
+                                    screenModel.watchAd(context, kind)
+                                }
+                            },
                             onEquip = { screenModel.equip(context, it) },
                             onSupport = {
                                 context.startActivity(
@@ -426,6 +456,7 @@ private fun SystemPanel(content: @Composable () -> Unit) {
 @Composable
 private fun SystemDashboardContent(
     system: SystemState,
+    leaderboard: SystemLeaderboard?,
     busyKind: String?,
     onWatch: (String) -> Unit,
     onEquip: (String) -> Unit,
@@ -645,36 +676,50 @@ private fun SystemDashboardContent(
                             ).clickable(enabled = item.unlocked && !equipped) { onEquip(item.id) }
                             .padding(10.dp),
                     ) {
+                        // Real previews: theme paints a mini Verse phone,
+                        // banner/frame/title sit on a real profile card.
                         when (item.slot) {
                             "banner" -> {
-                                SystemBannerArt(
-                                    visual,
-                                    Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(4.dp)),
+                                SystemProfilePreview(
+                                    username = system.username ?: "Verse",
+                                    rank = system.rank,
+                                    grade = system.grade,
+                                    titleName = systemItemName(system.equipped.title),
+                                    banner = visual,
+                                    frame = frameVisual,
+                                    title = SystemVisuals.of(system.equipped.title),
+                                    modifier = Modifier.fillMaxWidth().height(104.dp),
                                 )
                             }
 
                             "frame" -> {
-                                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                                    SystemAvatarFrame(visual, system.username ?: "V", Modifier.size(64.dp))
-                                }
+                                SystemProfilePreview(
+                                    username = system.username ?: "Verse",
+                                    rank = system.rank,
+                                    grade = system.grade,
+                                    titleName = systemItemName(system.equipped.title),
+                                    banner = bannerVisual,
+                                    frame = visual,
+                                    title = SystemVisuals.of(system.equipped.title),
+                                    modifier = Modifier.fillMaxWidth().height(104.dp),
+                                )
                             }
 
                             "title" -> {
-                                Box(
-                                    Modifier.fillMaxWidth().height(64.dp),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Text(
-                                        systemItemName(item.id),
-                                        color = visual.primary,
-                                        fontWeight = FontWeight.Bold,
-                                        textAlign = TextAlign.Center,
-                                    )
-                                }
+                                SystemProfilePreview(
+                                    username = system.username ?: "Verse",
+                                    rank = system.rank,
+                                    grade = system.grade,
+                                    titleName = systemItemName(item.id),
+                                    banner = bannerVisual,
+                                    frame = frameVisual,
+                                    title = visual,
+                                    modifier = Modifier.fillMaxWidth().height(104.dp),
+                                )
                             }
 
                             else -> {
-                                SystemThemeArt(visual, Modifier.fillMaxWidth().height(64.dp))
+                                SystemThemeArt(visual, Modifier.fillMaxWidth().height(104.dp))
                             }
                         }
                         Spacer(Modifier.height(8.dp))
@@ -711,6 +756,100 @@ private fun SystemDashboardContent(
             }
         }
 
+        if (leaderboard != null && leaderboard.top.isNotEmpty()) {
+            item {
+                SystemPanel {
+                    Column {
+                        Text(
+                            stringResource(MR.strings.verse_system_leaderboard),
+                            color = SystemVisuals.goldBright,
+                            fontWeight = FontWeight.Black,
+                            fontSize = 17.sp,
+                        )
+                        val minsLeft =
+                            ((leaderboard.nextUpdateMs - System.currentTimeMillis()) / 60_000)
+                                .coerceIn(0, 60)
+                        Text(
+                            stringResource(
+                                MR.strings.verse_system_leaderboard_updates,
+                                minsLeft.toInt(),
+                            ),
+                            color = SystemVisuals.textSecondary,
+                            fontSize = 12.sp,
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        leaderboard.top.forEach { entry ->
+                            val medal =
+                                when (entry.position) {
+                                    1 -> Color(0xFFFFD36A)
+                                    2 -> Color(0xFFCFD8DC)
+                                    3 -> Color(0xFFCD7F32)
+                                    else -> SystemVisuals.textSecondary
+                                }
+                            Box(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .border(
+                                        if (entry.isMe) 1.5.dp else 1.dp,
+                                        if (entry.isMe) {
+                                            SystemVisuals.goldBright
+                                        } else {
+                                            Color.White.copy(alpha = 0.1f)
+                                        },
+                                        RoundedCornerShape(10.dp),
+                                    ),
+                            ) {
+                                SystemProfilePreview(
+                                    username = entry.username,
+                                    rank = entry.rank,
+                                    grade = entry.grade,
+                                    titleName = systemItemName(entry.equipped.title),
+                                    banner = SystemVisuals.of(entry.equipped.banner),
+                                    frame = SystemVisuals.of(entry.equipped.frame),
+                                    title = SystemVisuals.of(entry.equipped.title),
+                                    modifier = Modifier.fillMaxWidth().height(86.dp),
+                                )
+                                Text(
+                                    "#${entry.position}",
+                                    color = medal,
+                                    fontWeight = FontWeight.Black,
+                                    fontSize = 18.sp,
+                                    modifier = Modifier.align(Alignment.TopStart).padding(10.dp),
+                                )
+                                Text(
+                                    "${entry.xp} XP" +
+                                        if (entry.isMe) {
+                                            " · " + stringResource(MR.strings.verse_system_leaderboard_you)
+                                        } else {
+                                            ""
+                                        },
+                                    color = SystemVisuals.goldBright,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 13.sp,
+                                    modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp),
+                                )
+                            }
+                        }
+                        val me = leaderboard.me
+                        if (me != null && leaderboard.top.none { it.isMe }) {
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                stringResource(
+                                    MR.strings.verse_system_leaderboard_position,
+                                    me.position,
+                                ) + " · ${me.xp} XP",
+                                color = SystemVisuals.goldBright,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         item {
             SystemPanel {
                 Column {
@@ -727,33 +866,16 @@ private fun SystemDashboardContent(
                         fontSize = 13.sp,
                     )
                     Spacer(Modifier.height(12.dp))
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(6.dp))
-                            .border(1.dp, frameVisual.primary.copy(alpha = 0.6f), RoundedCornerShape(6.dp)),
-                    ) {
-                        SystemBannerArt(bannerVisual, Modifier.fillMaxWidth().height(84.dp))
-                        Row(
-                            Modifier.padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            SystemAvatarFrame(frameVisual, system.username ?: "V", Modifier.size(48.dp))
-                            Spacer(Modifier.size(10.dp))
-                            Column {
-                                Text(
-                                    system.username ?: "Verse",
-                                    color = SystemVisuals.textPrimary,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                Text(
-                                    "${system.rank} · ${systemItemName(system.equipped.title)}",
-                                    color = SystemVisuals.of(system.equipped.title).primary,
-                                    fontSize = 12.sp,
-                                )
-                            }
-                        }
-                    }
+                    SystemProfilePreview(
+                        username = system.username ?: "Verse",
+                        rank = system.rank,
+                        grade = system.grade,
+                        titleName = systemItemName(system.equipped.title),
+                        banner = bannerVisual,
+                        frame = frameVisual,
+                        title = SystemVisuals.of(system.equipped.title),
+                        modifier = Modifier.fillMaxWidth().height(110.dp),
+                    )
                 }
             }
         }
