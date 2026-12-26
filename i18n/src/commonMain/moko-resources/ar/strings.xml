@@ -2395,4 +2395,13 @@
     <string name="verse_party_coach_chat_title">دردش وتفاعل</string>
     <string name="verse_party_coach_chat_body">تحدث وردّ وأرسل ردود فعل دون مغادرة الغرفة.</string>
     <string name="verse_work_chapter_search_hint">رقم الفصل</string>
+    <string name="verse_onboard_identity_title">اختر اسمك</string>
+    <string name="verse_onboard_identity_body">سجّل دخولك واختر يوزرك. به يتحفظ تقدمك ورتبتك ومكافآتك، وبه يعرفك باقي القراء.</string>
+    <string name="verse_username_rules">من 3 إلى 20 حرفًا: حروف وأرقام و_ فقط. هذا يوزرك للـ XP والدعم والدردشة.</string>
+    <string name="verse_about_version">الإصدار</string>
+    <string name="verse_about_built_on">مبني على</string>
+    <string name="verse_onboard_profile_title">بروفايلك</string>
+    <string name="verse_onboard_profile_body">بروفايلك فيه رتبتك ومكافآتك وهويتك.</string>
+    <string name="verse_profile_title">البروفايل</string>
+    <string name="verse_profile_body">بروفايلك فيه رتبتك ومكافآتك وهويتك.</string>
 </resources>
