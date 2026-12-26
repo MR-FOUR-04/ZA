@@ -347,514 +347,514 @@ class PartyScreen(
                 ),
             ),
         ) {
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = { Text(stringResource(MR.strings.verse_party_title)) },
-                    navigationIcon = {
-                        IconButton(onClick = navigator::pop) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-                        }
-                    },
-                )
-            },
-        ) { padding ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .padding(horizontal = 16.dp),
-            ) {
-                if (!manager.isSignedIn) {
-                    PartyInfoCard(
-                        title = stringResource(MR.strings.verse_party_title),
-                        body = stringResource(MR.strings.verse_party_sign_in_required),
+            Scaffold(
+                topBar = {
+                    TopAppBar(
+                        title = { Text(stringResource(MR.strings.verse_party_title)) },
+                        navigationIcon = {
+                            IconButton(onClick = navigator::pop) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                            }
+                        },
                     )
-                    return@Column
-                }
-
-                // Render gate: never show an adult room below
-                // the ALL tier, even offline / before exit lands.
-                val room = state.room?.takeIf { !it.isAdult || adultAllowed }
-                if (room == null) {
-                    state.terminal?.let { terminal ->
+                },
+            ) { padding ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .padding(horizontal = 16.dp),
+                ) {
+                    if (!manager.isSignedIn) {
                         PartyInfoCard(
                             title = stringResource(MR.strings.verse_party_title),
-                            body = stringResource(
-                                when (terminal) {
-                                    PartyTerminal.SIGN_IN_REQUIRED ->
-                                        MR.strings.verse_party_sign_in_required
-
-                                    PartyTerminal.KICKED ->
-                                        MR.strings.verse_party_notice_kicked
-
-                                    PartyTerminal.ADULT_BLOCKED ->
-                                        MR.strings.verse_party_adult_blocked
-
-                                    PartyTerminal.ROOM_ENDED ->
-                                        MR.strings.verse_party_notice_ended
-                                },
-                            ),
+                            body = stringResource(MR.strings.verse_party_sign_in_required),
                         )
-                        Spacer(Modifier.height(8.dp))
-                        OutlinedButton(
-                            onClick = { manager.clearTerminal() },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(stringResource(MR.strings.action_ok))
-                        }
-                        Spacer(Modifier.height(16.dp))
+                        return@Column
                     }
-                    // ---- Create / join ----
-                    val pending = manager.pendingCreateContext
-                    if (pending != null) {
-                        PartyInfoCard(
-                            title = stringResource(MR.strings.verse_party_create_title),
-                            body = stringResource(
-                                MR.strings.verse_party_create_from_work,
-                                pending.title,
-                            ) + if (pending.isAdult && !adultAllowed) {
-                                "\n" + stringResource(
-                                    MR.strings.verse_party_adult_blocked,
-                                )
-                            } else {
-                                ""
-                            },
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        Button(
-                            onClick = {
-                                scope.launch {
-                                    runCatching { manager.create(pending) }
-                                        .onFailure { localError = partyErrorText(it) }
-                                }
-                            },
-                            enabled = !state.busy,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(stringResource(MR.strings.verse_party_create))
+
+                    // Render gate: never show an adult room below
+                    // the ALL tier, even offline / before exit lands.
+                    val room = state.room?.takeIf { !it.isAdult || adultAllowed }
+                    if (room == null) {
+                        state.terminal?.let { terminal ->
+                            PartyInfoCard(
+                                title = stringResource(MR.strings.verse_party_title),
+                                body = stringResource(
+                                    when (terminal) {
+                                        PartyTerminal.SIGN_IN_REQUIRED ->
+                                            MR.strings.verse_party_sign_in_required
+
+                                        PartyTerminal.KICKED ->
+                                            MR.strings.verse_party_notice_kicked
+
+                                        PartyTerminal.ADULT_BLOCKED ->
+                                            MR.strings.verse_party_adult_blocked
+
+                                        PartyTerminal.ROOM_ENDED ->
+                                            MR.strings.verse_party_notice_ended
+                                    },
+                                ),
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedButton(
+                                onClick = { manager.clearTerminal() },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(stringResource(MR.strings.action_ok))
+                            }
+                            Spacer(Modifier.height(16.dp))
                         }
-                        Spacer(Modifier.height(16.dp))
-                    } else {
-                        Box(Modifier.coachTargetHere("party_create")) {
+                        // ---- Create / join ----
+                        val pending = manager.pendingCreateContext
+                        if (pending != null) {
                             PartyInfoCard(
                                 title = stringResource(MR.strings.verse_party_create_title),
-                                body = stringResource(MR.strings.verse_party_create_body),
-                            )
-                        }
-                        Spacer(Modifier.height(16.dp))
-                    }
-
-                    Text(
-                        text = stringResource(MR.strings.verse_party_join_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = codeInput,
-                        onValueChange = { codeInput = it.uppercase().take(80) },
-                        label = { Text(stringResource(MR.strings.verse_party_code_label)) },
-                        placeholder = { Text(stringResource(MR.strings.verse_party_code_hint)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth().coachTargetHere("party_code"),
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            onClick = {
-                                val code = PartyLogic.normalizeCode(codeInput)
-                                if (code == null) {
-                                    localError = "invalid"
+                                body = stringResource(
+                                    MR.strings.verse_party_create_from_work,
+                                    pending.title,
+                                ) + if (pending.isAdult && !adultAllowed) {
+                                    "\n" + stringResource(
+                                        MR.strings.verse_party_adult_blocked,
+                                    )
                                 } else {
+                                    ""
+                                },
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Button(
+                                onClick = {
                                     scope.launch {
-                                        runCatching { preview = manager.preview(code) }
+                                        runCatching { manager.create(pending) }
                                             .onFailure { localError = partyErrorText(it) }
                                     }
-                                }
-                            },
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Text(stringResource(MR.strings.verse_party_join_title))
+                                },
+                                enabled = !state.busy,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(stringResource(MR.strings.verse_party_create))
+                            }
+                            Spacer(Modifier.height(16.dp))
+                        } else {
+                            Box(Modifier.coachTargetHere("party_create")) {
+                                PartyInfoCard(
+                                    title = stringResource(MR.strings.verse_party_create_title),
+                                    body = stringResource(MR.strings.verse_party_create_body),
+                                )
+                            }
+                            Spacer(Modifier.height(16.dp))
                         }
-                        Button(
-                            onClick = { doJoinFlow(codeInput) },
-                            enabled = !state.busy,
-                            modifier = Modifier.weight(1f).coachTargetHere("party_join"),
-                        ) {
-                            Text(stringResource(MR.strings.verse_party_join))
-                        }
-                    }
 
-                    preview?.let { p ->
-                        Spacer(Modifier.height(12.dp))
-                        if (p.isAdult && !adultAllowed) {
-                            // Explicit room below ALL: title, host
-                            // and chapter all masked — the code
-                            // holder learns only that it is
-                            // blocked, nothing about the work.
+                        Text(
+                            text = stringResource(MR.strings.verse_party_join_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedTextField(
+                            value = codeInput,
+                            onValueChange = { codeInput = it.uppercase().take(80) },
+                            label = { Text(stringResource(MR.strings.verse_party_code_label)) },
+                            placeholder = { Text(stringResource(MR.strings.verse_party_code_hint)) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth().coachTargetHere("party_code"),
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(
+                                onClick = {
+                                    val code = PartyLogic.normalizeCode(codeInput)
+                                    if (code == null) {
+                                        localError = "invalid"
+                                    } else {
+                                        scope.launch {
+                                            runCatching { preview = manager.preview(code) }
+                                                .onFailure { localError = partyErrorText(it) }
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Text(stringResource(MR.strings.verse_party_join_title))
+                            }
+                            Button(
+                                onClick = { doJoinFlow(codeInput) },
+                                enabled = !state.busy,
+                                modifier = Modifier.weight(1f).coachTargetHere("party_join"),
+                            ) {
+                                Text(stringResource(MR.strings.verse_party_join))
+                            }
+                        }
+
+                        preview?.let { p ->
+                            Spacer(Modifier.height(12.dp))
+                            if (p.isAdult && !adultAllowed) {
+                                // Explicit room below ALL: title, host
+                                // and chapter all masked — the code
+                                // holder learns only that it is
+                                // blocked, nothing about the work.
+                                PartyInfoCard(
+                                    title = stringResource(
+                                        MR.strings.verse_party_title,
+                                    ),
+                                    body = stringResource(
+                                        MR.strings.verse_party_adult_blocked,
+                                    ),
+                                )
+                            } else {
+                                // Preview never shows exact
+                                // page/position (redacted
+                                // server-side): host chapter only,
+                                // for the spoiler decision.
+                                PartyInfoCard(
+                                    title = p.title,
+                                    body = stringResource(
+                                        MR.strings.verse_party_preview_host,
+                                        p.hostName,
+                                        p.memberCount,
+                                        p.maxMembers,
+                                    ) + "\n" + stringResource(
+                                        MR.strings.verse_party_preview_chapter,
+                                        formatChapter(p.effectiveHostChapter),
+                                    ),
+                                )
+                            }
+                        }
+                    } else {
+                        // ---- In room ----
+                        if (state.connection == PartyConnection.RECONNECTING) {
+                            PartyInfoCard(
+                                title = stringResource(MR.strings.verse_party_reconnecting),
+                                body = "",
+                            )
+                            Spacer(Modifier.height(8.dp))
+                        }
+                        if (state.syncFailed) {
+                            PartyInfoCard(
+                                title = stringResource(MR.strings.verse_party_sync_failed),
+                                body = "",
+                            )
+                            Spacer(Modifier.height(8.dp))
+                        }
+                        chapterBanner?.takeIf {
+                            !manager.isHost(room) && state.followHost && room.syncEnabled
+                        }?.let { hostChapter ->
                             PartyInfoCard(
                                 title = stringResource(
-                                    MR.strings.verse_party_title,
+                                    MR.strings.verse_party_chapter_changed,
+                                    formatChapter(hostChapter),
                                 ),
-                                body = stringResource(
-                                    MR.strings.verse_party_adult_blocked,
-                                ),
+                                body = "",
                             )
-                        } else {
-                            // Preview never shows exact
-                            // page/position (redacted
-                            // server-side): host chapter only,
-                            // for the spoiler decision.
+                            Spacer(Modifier.height(8.dp))
+                            Button(
+                                onClick = {
+                                    chapterBanner = null
+                                    navigator.push(UnifiedSearchScreen(room.title))
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(
+                                    stringResource(MR.strings.verse_party_bar_search_title),
+                                )
+                            }
+                            Spacer(Modifier.height(8.dp))
+                        }
+                        manager.pendingCreateContext?.takeIf {
+                            it.workKey != room.workKey
+                        }?.let { pending ->
                             PartyInfoCard(
-                                title = p.title,
+                                title = stringResource(
+                                    MR.strings.verse_party_create_title,
+                                ),
                                 body = stringResource(
-                                    MR.strings.verse_party_preview_host,
-                                    p.hostName,
-                                    p.memberCount,
-                                    p.maxMembers,
-                                ) + "\n" + stringResource(
-                                    MR.strings.verse_party_preview_chapter,
-                                    formatChapter(p.effectiveHostChapter),
+                                    MR.strings.verse_party_create_from_work,
+                                    pending.title,
                                 ),
                             )
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedButton(
+                                onClick = { showSwitchCreate = true },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(stringResource(MR.strings.verse_party_create))
+                            }
+                            Spacer(Modifier.height(8.dp))
                         }
-                    }
-                } else {
-                    // ---- In room ----
-                    if (state.connection == PartyConnection.RECONNECTING) {
                         PartyInfoCard(
-                            title = stringResource(MR.strings.verse_party_reconnecting),
-                            body = "",
+                            title = room.title,
+                            body = partyPositionText(
+                                room.kind,
+                                room.state.chapter,
+                                room.state.page,
+                                room.state.positionSeconds,
+                            ) + "\n" + stringResource(MR.strings.verse_party_own_source_note),
                         )
-                        Spacer(Modifier.height(8.dp))
-                    }
-                    if (state.syncFailed) {
-                        PartyInfoCard(
-                            title = stringResource(MR.strings.verse_party_sync_failed),
-                            body = "",
-                        )
-                        Spacer(Modifier.height(8.dp))
-                    }
-                    chapterBanner?.takeIf {
-                        !manager.isHost(room) && state.followHost && room.syncEnabled
-                    }?.let { hostChapter ->
-                        PartyInfoCard(
-                            title = stringResource(
-                                MR.strings.verse_party_chapter_changed,
-                                formatChapter(hostChapter),
-                            ),
-                            body = "",
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        Button(
-                            onClick = {
-                                chapterBanner = null
-                                navigator.push(UnifiedSearchScreen(room.title))
-                            },
+                        Spacer(Modifier.height(12.dp))
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text(
-                                stringResource(MR.strings.verse_party_bar_search_title),
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(MR.strings.verse_party_code_label),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Text(
+                                    text = room.code,
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                            IconButton(onClick = { copyToClipboard(context, room.code) }) {
+                                Icon(Icons.Filled.ContentCopy, contentDescription = null)
+                            }
+                            val inviteText = stringResource(
+                                MR.strings.verse_party_invite_share_text,
+                                room.title,
+                                room.code,
+                                PartyLogic.inviteUrl(room.code),
                             )
+                            IconButton(onClick = { shareInvite(context, inviteText) }) {
+                                Icon(Icons.Filled.Share, contentDescription = null)
+                            }
                         }
-                        Spacer(Modifier.height(8.dp))
-                    }
-                    manager.pendingCreateContext?.takeIf {
-                        it.workKey != room.workKey
-                    }?.let { pending ->
-                        PartyInfoCard(
-                            title = stringResource(
-                                MR.strings.verse_party_create_title,
-                            ),
-                            body = stringResource(
-                                MR.strings.verse_party_create_from_work,
-                                pending.title,
-                            ),
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        OutlinedButton(
-                            onClick = { showSwitchCreate = true },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(stringResource(MR.strings.verse_party_create))
-                        }
-                        Spacer(Modifier.height(8.dp))
-                    }
-                    PartyInfoCard(
-                        title = room.title,
-                        body = partyPositionText(
-                            room.kind,
-                            room.state.chapter,
-                            room.state.page,
-                            room.state.positionSeconds,
-                        ) + "\n" + stringResource(MR.strings.verse_party_own_source_note),
-                    )
-                    Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(12.dp))
 
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(MR.strings.verse_party_code_label),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                text = room.code,
-                                style = MaterialTheme.typography.headlineMedium,
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
-                        IconButton(onClick = { copyToClipboard(context, room.code) }) {
-                            Icon(Icons.Filled.ContentCopy, contentDescription = null)
-                        }
-                        val inviteText = stringResource(
-                            MR.strings.verse_party_invite_share_text,
-                            room.title,
-                            room.code,
-                            PartyLogic.inviteUrl(room.code),
-                        )
-                        IconButton(onClick = { shareInvite(context, inviteText) }) {
-                            Icon(Icons.Filled.Share, contentDescription = null)
-                        }
-                    }
-                    Spacer(Modifier.height(12.dp))
-
-                    if (manager.isHost(room)) {
-                        PartyToggleRow(
-                            title = stringResource(MR.strings.verse_party_sync_toggle),
-                            body = stringResource(MR.strings.verse_party_sync_toggle_body),
-                            checked = room.syncEnabled,
-                            onCheckedChange = { enabled ->
-                                scope.launch {
-                                    runCatching { manager.setSyncEnabled(enabled) }
-                                        .onFailure { localError = partyErrorText(it) }
-                                }
-                            },
-                        )
-                    } else {
-                        PartyToggleRow(
-                            title = stringResource(MR.strings.verse_party_follow_host),
-                            body = stringResource(MR.strings.verse_party_follow_host_body),
-                            checked = state.followHost,
-                            onCheckedChange = manager::setFollowHost,
-                        )
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        if (state.transport == PartyTransport.WEBSOCKET) {
-                            Text(
-                                text = "● " + stringResource(
-                                    MR.strings.verse_party_transport_live,
-                                ) + (state.rttMs?.let { " · ${it}ms" } ?: ""),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.weight(1f),
+                        if (manager.isHost(room)) {
+                            PartyToggleRow(
+                                title = stringResource(MR.strings.verse_party_sync_toggle),
+                                body = stringResource(MR.strings.verse_party_sync_toggle_body),
+                                checked = room.syncEnabled,
+                                onCheckedChange = { enabled ->
+                                    scope.launch {
+                                        runCatching { manager.setSyncEnabled(enabled) }
+                                            .onFailure { localError = partyErrorText(it) }
+                                    }
+                                },
                             )
                         } else {
-                            Spacer(Modifier.weight(1f))
-                        }
-                        TextButton(onClick = { showSettings = true }) {
-                            Text(
-                                stringResource(
-                                    MR.strings.verse_party_host_settings,
-                                ),
+                            PartyToggleRow(
+                                title = stringResource(MR.strings.verse_party_follow_host),
+                                body = stringResource(MR.strings.verse_party_follow_host_body),
+                                checked = state.followHost,
+                                onCheckedChange = manager::setFollowHost,
                             )
                         }
-                    }
-                    PartyVoteBanner(
-                        manager = manager,
-                        onError = { localError = partyErrorText(it) },
-                    )
-                    PartyReadyRow(
-                        manager = manager,
-                        onError = { localError = partyErrorText(it) },
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    PartyQueueSection(
-                        manager = manager,
-                        onPropose = manager.pendingCreateContext?.let { pending ->
-                            {
-                                scope.launch {
-                                    runCatching {
-                                        manager.proposeQueue(pending)
-                                    }.onFailure {
-                                        localError = partyErrorText(it)
+                        Spacer(Modifier.height(8.dp))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            if (state.transport == PartyTransport.WEBSOCKET) {
+                                Text(
+                                    text = "● " + stringResource(
+                                        MR.strings.verse_party_transport_live,
+                                    ) + (state.rttMs?.let { " · ${it}ms" } ?: ""),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            } else {
+                                Spacer(Modifier.weight(1f))
+                            }
+                            TextButton(onClick = { showSettings = true }) {
+                                Text(
+                                    stringResource(
+                                        MR.strings.verse_party_host_settings,
+                                    ),
+                                )
+                            }
+                        }
+                        PartyVoteBanner(
+                            manager = manager,
+                            onError = { localError = partyErrorText(it) },
+                        )
+                        PartyReadyRow(
+                            manager = manager,
+                            onError = { localError = partyErrorText(it) },
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        PartyQueueSection(
+                            manager = manager,
+                            onPropose = manager.pendingCreateContext?.let { pending ->
+                                {
+                                    scope.launch {
+                                        runCatching {
+                                            manager.proposeQueue(pending)
+                                        }.onFailure {
+                                            localError = partyErrorText(it)
+                                        }
                                     }
                                 }
-                            }
-                        },
-                        onError = { localError = partyErrorText(it) },
-                    )
-                    Spacer(Modifier.height(12.dp))
+                            },
+                            onError = { localError = partyErrorText(it) },
+                        )
+                        Spacer(Modifier.height(12.dp))
 
-                    Text(
-                        text = stringResource(
-                            MR.strings.verse_party_members_count,
-                            state.onlineCount,
-                            state.members.size,
-                        ),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = 220.dp),
-                    ) {
-                        items(state.members, key = { it.userId }) { member ->
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 6.dp),
-                            ) {
-                                Box(
+                        Text(
+                            text = stringResource(
+                                MR.strings.verse_party_members_count,
+                                state.onlineCount,
+                                state.members.size,
+                            ),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 220.dp),
+                        ) {
+                            items(state.members, key = { it.userId }) { member ->
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
                                     modifier = Modifier
-                                        .size(10.dp)
-                                        .clip(CircleShape)
-                                        .background(
-                                            if (member.online) {
-                                                MaterialTheme.colorScheme.primary
-                                            } else {
-                                                MaterialTheme.colorScheme.outline
-                                            },
-                                        ),
-                                )
-                                Spacer(Modifier.width(10.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text(
-                                        text = member.displayName.ifBlank {
-                                            member.username.orEmpty()
-                                        } + if (member.userId == room.hostId) {
-                                            " · " + stringResource(MR.strings.verse_party_host_badge)
-                                        } else {
-                                            ""
-                                        },
-                                        style = MaterialTheme.typography.bodyLarge,
-                                    )
-                                    Text(
-                                        text = stringResource(
-                                            if (member.online) {
-                                                MR.strings.verse_party_online_member
-                                            } else {
-                                                MR.strings.verse_party_offline_member
-                                            },
-                                        ),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                                if (manager.isHost(room) && member.userId != room.hostId) {
-                                    IconButton(
-                                        onClick = {
-                                            kickTarget = member.userId to member.displayName
-                                        },
-                                    ) {
-                                        Icon(
-                                            Icons.Filled.PersonRemove,
-                                            contentDescription = stringResource(
-                                                MR.strings.verse_party_kick,
+                                        .fillMaxWidth()
+                                        .padding(vertical = 6.dp),
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(10.dp)
+                                            .clip(CircleShape)
+                                            .background(
+                                                if (member.online) {
+                                                    MaterialTheme.colorScheme.primary
+                                                } else {
+                                                    MaterialTheme.colorScheme.outline
+                                                },
                                             ),
+                                    )
+                                    Spacer(Modifier.width(10.dp))
+                                    Column(Modifier.weight(1f)) {
+                                        Text(
+                                            text = member.displayName.ifBlank {
+                                                member.username.orEmpty()
+                                            } + if (member.userId == room.hostId) {
+                                                " · " + stringResource(MR.strings.verse_party_host_badge)
+                                            } else {
+                                                ""
+                                            },
+                                            style = MaterialTheme.typography.bodyLarge,
+                                        )
+                                        Text(
+                                            text = stringResource(
+                                                if (member.online) {
+                                                    MR.strings.verse_party_online_member
+                                                } else {
+                                                    MR.strings.verse_party_offline_member
+                                                },
+                                            ),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                     }
+                                    if (manager.isHost(room) && member.userId != room.hostId) {
+                                        IconButton(
+                                            onClick = {
+                                                kickTarget = member.userId to member.displayName
+                                            },
+                                        ) {
+                                            Icon(
+                                                Icons.Filled.PersonRemove,
+                                                contentDescription = stringResource(
+                                                    MR.strings.verse_party_kick,
+                                                ),
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
-                    }
-                    Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(8.dp))
 
-                    PartyReactionRow(onReact = { reaction ->
-                        scope.launch { runCatching { manager.react(reaction) } }
-                    })
-                    Spacer(Modifier.height(8.dp))
+                        PartyReactionRow(onReact = { reaction ->
+                            scope.launch { runCatching { manager.react(reaction) } }
+                        })
+                        Spacer(Modifier.height(8.dp))
 
-                    PartyChatPro(
-                        manager = manager,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
-                        onError = { localError = partyErrorText(it) },
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            onClick = { showLeaveConfirm = true },
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Text(stringResource(MR.strings.verse_party_leave))
-                        }
-                        if (manager.isHost(room)) {
-                            Button(
-                                onClick = { showEndConfirm = true },
+                        PartyChatPro(
+                            manager = manager,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f),
+                            onError = { localError = partyErrorText(it) },
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(
+                                onClick = { showLeaveConfirm = true },
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Text(stringResource(MR.strings.verse_party_end))
+                                Text(stringResource(MR.strings.verse_party_leave))
+                            }
+                            if (manager.isHost(room)) {
+                                Button(
+                                    onClick = { showEndConfirm = true },
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Text(stringResource(MR.strings.verse_party_end))
+                                }
                             }
                         }
+                        Spacer(Modifier.height(12.dp))
                     }
-                    Spacer(Modifier.height(12.dp))
-                }
 
-                if (state.busy) {
-                    Spacer(Modifier.height(12.dp))
-                    CircularProgressIndicator()
-                }
-                localError?.let { error ->
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = when (error) {
-                            "invalid" -> stringResource(MR.strings.verse_party_invalid_code)
+                    if (state.busy) {
+                        Spacer(Modifier.height(12.dp))
+                        CircularProgressIndicator()
+                    }
+                    localError?.let { error ->
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            text = when (error) {
+                                "invalid" -> stringResource(MR.strings.verse_party_invalid_code)
 
-                            "adult_blocked" -> stringResource(
-                                MR.strings.verse_party_adult_blocked,
-                            )
+                                "adult_blocked" -> stringResource(
+                                    MR.strings.verse_party_adult_blocked,
+                                )
 
-                            "party_not_found" -> stringResource(
-                                MR.strings.verse_party_not_found,
-                            )
+                                "party_not_found" -> stringResource(
+                                    MR.strings.verse_party_not_found,
+                                )
 
-                            "party_full" -> stringResource(MR.strings.verse_party_full)
+                                "party_full" -> stringResource(MR.strings.verse_party_full)
 
-                            "party_kicked", "party_kicked_local" -> stringResource(
-                                MR.strings.verse_party_kicked_blocked,
-                            )
+                                "party_kicked", "party_kicked_local" -> stringResource(
+                                    MR.strings.verse_party_kicked_blocked,
+                                )
 
-                            "comment_banned" -> stringResource(
-                                MR.strings.verse_party_chat_banned,
-                            )
+                                "comment_banned" -> stringResource(
+                                    MR.strings.verse_party_chat_banned,
+                                )
 
-                            "party_chat_duplicate" -> stringResource(
-                                MR.strings.verse_party_chat_duplicate,
-                            )
+                                "party_chat_duplicate" -> stringResource(
+                                    MR.strings.verse_party_chat_duplicate,
+                                )
 
-                            "party_chat_daily_limit" -> stringResource(
-                                MR.strings.verse_party_chat_daily_limit,
-                            )
+                                "party_chat_daily_limit" -> stringResource(
+                                    MR.strings.verse_party_chat_daily_limit,
+                                )
 
-                            "party_leave_failed" -> stringResource(
-                                MR.strings.verse_party_leave_failed,
-                            )
+                                "party_leave_failed" -> stringResource(
+                                    MR.strings.verse_party_leave_failed,
+                                )
 
-                            "sign_in_required", "unauthorized" -> stringResource(
-                                MR.strings.verse_party_sign_in_required,
-                            )
+                                "sign_in_required", "unauthorized" -> stringResource(
+                                    MR.strings.verse_party_sign_in_required,
+                                )
 
-                            else -> stringResource(MR.strings.verse_party_error_generic)
-                        },
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                                else -> stringResource(MR.strings.verse_party_error_generic)
+                            },
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
                 }
             }
-        }
         }
 
         spoilerTarget?.let { (code, hostChapter) ->
