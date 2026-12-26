@@ -1602,6 +1602,7 @@
     <string name="verse_ai_sign_in_body">使用 Google 登入，向 Verse AI 詢問動畫、漫畫與韓漫推薦，或暢聊任何主題。</string>
     <string name="verse_ai_ready_body">您的 AI 助理已登入並準備就緒。完整支援已安裝來源的對話將在下次更新推出。</string>
     <string name="verse_about_support">支援</string>
+    <string name="verse_support_us">支持 Verse</string>
     <string name="verse_about_partnerships">商務合作</string>
     <string name="verse_dl_sheet_all">全部</string>
     <string name="verse_dl_sheet_auto_quality">自動</string>

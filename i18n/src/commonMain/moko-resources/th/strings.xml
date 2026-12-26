@@ -1596,6 +1596,7 @@
     <string name="verse_ai_sign_in_body">ลงชื่อเข้าใช้ด้วย Google เพื่อขอคำแนะนำอนิเมะ มังงะ และมันฮวาจาก Verse AI หรือคุยได้ทุกเรื่อง</string>
     <string name="verse_ai_ready_body">ผู้ช่วย AI ของคุณลงชื่อเข้าใช้และพร้อมแล้ว แชตเต็มรูปแบบที่เชื่อมกับแหล่งข้อมูลจะมาในอัปเดตถัดไป</string>
     <string name="verse_about_support">การสนับสนุน</string>
+    <string name="verse_support_us">สนับสนุน Verse</string>
     <string name="verse_about_partnerships">พันธมิตร</string>
     <string name="verse_dl_sheet_all">ทั้งหมด</string>
     <string name="verse_dl_sheet_auto_quality">อัตโนมัติ</string>

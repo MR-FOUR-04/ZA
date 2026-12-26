@@ -1563,6 +1563,7 @@
     <string name="verse_ai_sign_in_body">Пријавите се преко Google налога да бисте питали Verse ВИ за препоруке анимеа, манге и манхве или разговарали о било којој теми.</string>
     <string name="verse_ai_ready_body">Ваш ВИ асистент је пријављен и спреман. Потпуни чет повезан са изворима стиже у следећем ажурирању.</string>
     <string name="verse_about_support">Подршка</string>
+    <string name="verse_support_us">Support Verse</string>
     <string name="verse_about_partnerships">Партнерства</string>
     <string name="verse_dl_sheet_all">Све</string>
     <string name="verse_dl_sheet_auto_quality">Ауто</string>

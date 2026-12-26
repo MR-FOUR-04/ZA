@@ -1582,6 +1582,7 @@
     <string name="verse_ai_sign_in_body">Увійдіть через Google, щоб запитувати у Verse ШІ рекомендації щодо аніме, манґи та манхви або спілкуватися на будь-яку тему.</string>
     <string name="verse_ai_ready_body">Ваш ШІ-помічник увійшов і готовий до роботи. Повний чат із прив\'язкою до джерел з\'явиться в наступному оновленні.</string>
     <string name="verse_about_support">Підтримка</string>
+    <string name="verse_support_us">Підтримати Verse</string>
     <string name="verse_about_partnerships">Партнерство</string>
     <string name="verse_dl_sheet_all">Усі</string>
     <string name="verse_dl_sheet_auto_quality">Авто</string>

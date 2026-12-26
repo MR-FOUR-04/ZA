@@ -1613,6 +1613,7 @@
     <string name="verse_ai_sign_in_body">使用 Google 登录，向 Verse AI 获取动漫、漫画和韩漫推荐，或畅聊任何话题。</string>
     <string name="verse_ai_ready_body">您的 AI 助手已登录并准备就绪。完整支持已安装源的对话将在下次更新推出。</string>
     <string name="verse_about_support">支持</string>
+    <string name="verse_support_us">支持 Verse</string>
     <string name="verse_about_partnerships">商务合作</string>
     <string name="verse_dl_sheet_all">全部</string>
     <string name="verse_dl_sheet_auto_quality">自动</string>
