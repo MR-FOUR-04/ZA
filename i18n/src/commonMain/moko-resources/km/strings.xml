@@ -1840,4 +1840,25 @@
     <string name="verse_tour_colorize_body">Turn black-and-white manga into color and clean up weak pages, right on your phone. Colorize uses a one-time download of about 70 MB. AI colors are a guess, not the official ones. Colored chapters live in this Colored tab.</string>
     <string name="verse_tour_hint_reader">Open any chapter and long-press a page: share it as a panel card, or open its comments and reactions.</string>
     <string name="verse_tour_hint_recap">On a work you already started, the recap card sits on its page. Here, Verse AI answers questions about what you read and watch.</string>
+    <string name="verse_player_quality_hint">Tap to switch quality · Long-press for all servers</string>
+    <string name="verse_player_party_watch_together">Watch together with friends</string>
+    <string name="verse_player_coach_episode_title">Your episode</string>
+    <string name="verse_player_coach_episode_body">Back, title and source are here. Tap the title to open the episode list.</string>
+    <string name="verse_player_coach_party_title">Watch party</string>
+    <string name="verse_player_coach_party_body">Start a party from the top. Friends join with your code and watch in sync with you.</string>
+    <string name="verse_player_coach_tracks_title">Subtitles, audio &amp; autoplay</string>
+    <string name="verse_player_coach_tracks_body">Tap for subtitle or audio tracks, long-press for their settings. The switch auto-plays the next episode.</string>
+    <string name="verse_player_coach_quality_title">Quality</string>
+    <string name="verse_player_coach_quality_body">The pill shows the current quality. Tap to cycle 360p, 480p, 720p, 1080p. Long-press for every server.</string>
+    <string name="verse_player_coach_more_title">More options</string>
+    <string name="verse_player_coach_more_body">Chapters, speed, sleep timer and screenshots live here. Long-press for video filters.</string>
+    <string name="verse_player_coach_play_title">Play &amp; gestures</string>
+    <string name="verse_player_coach_play_body">Play, pause and skip episodes in the center. Double-tap the sides to seek, swipe them for brightness and volume.</string>
+    <string name="verse_player_coach_seek_title">Seek bar</string>
+    <string name="verse_player_coach_seek_body">Drag to seek. The bar shows buffering and chapter marks. Tap the time to switch remaining and total.</string>
+    <string name="verse_player_coach_bottom_title">Lock, rotate &amp; screen</string>
+    <string name="verse_player_coach_bottom_body">Lock controls, rotate, playback speed, picture-in-picture and aspect ratio are along the bottom.</string>
+    <string name="verse_player_episodes_finished">No next episode — you\'ve finished all episodes.</string>
+    <string name="verse_player_first_episode">This is the first episode — no previous episode.</string>
+    <string name="verse_player_loading_episode">Loading episode…</string>
 </resources>

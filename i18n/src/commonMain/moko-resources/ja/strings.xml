@@ -2468,4 +2468,25 @@
     <string name="verse_tour_colorize_body">白黒マンガをカラーにし、弱いページをきれいにします。スマホ上で完結します。カラー化には約70 MBの一回限りのダウンロードを使います。AIの色は推測で公式ではありません。カラーの章はこのカラータブにあります。</string>
     <string name="verse_tour_hint_reader">章を開いてページを長押ししてください。パネルカードとして共有したり、コメントやリアクションを開いたりできます。</string>
     <string name="verse_tour_hint_recap">すでに始めた作品では、要約カードがそのページにあります。ここではVerse AIが読んだもの・見たものについての質問に答えます。</string>
+    <string name="verse_player_quality_hint">タップで画質切替 · 長押しで全サーバー</string>
+    <string name="verse_player_party_watch_together">友達と一緒に観よう</string>
+    <string name="verse_player_coach_episode_title">あなたのエピソード</string>
+    <string name="verse_player_coach_episode_body">戻る、タイトル、ソースはここ。タイトルをタップでエピソード一覧。</string>
+    <string name="verse_player_coach_party_title">ウォッチパーティー</string>
+    <string name="verse_player_coach_party_body">上からパーティーを開始。友達はコードで参加し同期して観ます。</string>
+    <string name="verse_player_coach_tracks_title">字幕・音声・自動再生</string>
+    <string name="verse_player_coach_tracks_body">タップで字幕/音声、長押しで設定。スイッチで次の話を自動再生。</string>
+    <string name="verse_player_coach_quality_title">画質</string>
+    <string name="verse_player_coach_quality_body">ピルが現在の画質を表示。タップで360p、480p、720p、1080pを切替。長押しで全サーバー。</string>
+    <string name="verse_player_coach_more_title">その他のオプション</string>
+    <string name="verse_player_coach_more_body">チャプター、速度、スリープタイマー、スクショはここ。長押しでビデオフィルター。</string>
+    <string name="verse_player_coach_play_title">再生とジェスチャー</string>
+    <string name="verse_player_coach_play_body">中央で再生/一時停止/話スキップ。端をダブルタップで早送り、スワイプで明るさと音量。</string>
+    <string name="verse_player_coach_seek_title">シークバー</string>
+    <string name="verse_player_coach_seek_body">ドラッグでシーク。バーはバッファとチャプターを表示。時間をタップで残り/合計切替。</string>
+    <string name="verse_player_coach_bottom_title">ロック・回転・画面</string>
+    <string name="verse_player_coach_bottom_body">ロック、回転、速度、ピクチャーインピクチャー、アスペクト比は下部に。</string>
+    <string name="verse_player_episodes_finished">次のエピソードはありません — すべてのエピソードを見終わりました。</string>
+    <string name="verse_player_first_episode">これは最初のエピソードです — 前のエピソードはありません。</string>
+    <string name="verse_player_loading_episode">エピソードを読み込み中…</string>
 </resources>

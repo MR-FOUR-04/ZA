@@ -2421,4 +2421,25 @@
     <string name="verse_tour_colorize_body">흑백 만화를 컬러로 바꾸고 약한 페이지를 정리하세요. 휴대폰에서 바로 됩니다. 컬러화는 약 70 MB의 일회성 다운로드를 사용합니다. AI 색상은 추측이며 공식 색상이 아닙니다. 컬러 챕터는 이 컬러 탭에 있습니다.</string>
     <string name="verse_tour_hint_reader">챕터를 열고 페이지를 길게 누르세요. 패널 카드로 공유하거나 댓글과 반응을 열 수 있습니다.</string>
     <string name="verse_tour_hint_recap">이미 시작한 작품은 그 페이지에 요약 카드가 있습니다. 여기서는 Verse AI가 읽고 본 것에 대한 질문에 답합니다.</string>
+    <string name="verse_player_quality_hint">탭하여 화질 전환 · 길게 눌러 모든 서버</string>
+    <string name="verse_player_party_watch_together">친구와 함께 보기</string>
+    <string name="verse_player_coach_episode_title">내 에피소드</string>
+    <string name="verse_player_coach_episode_body">뒤로, 제목, 소스가 여기 있습니다. 제목을 탭하면 에피소드 목록이 열립니다.</string>
+    <string name="verse_player_coach_party_title">워치 파티</string>
+    <string name="verse_player_coach_party_body">위에서 파티를 시작하세요. 친구가 코드로 참여해 동기화하여 봅니다.</string>
+    <string name="verse_player_coach_tracks_title">자막, 오디오, 자동 재생</string>
+    <string name="verse_player_coach_tracks_body">탭하면 자막/오디오, 길게 누르면 설정. 스위치는 다음 에피소드를 자동 재생합니다.</string>
+    <string name="verse_player_coach_quality_title">화질</string>
+    <string name="verse_player_coach_quality_body">알약이 현재 화질을 표시합니다. 탭하여 360p, 480p, 720p, 1080p 전환. 길게 눌러 모든 서버.</string>
+    <string name="verse_player_coach_more_title">추가 옵션</string>
+    <string name="verse_player_coach_more_body">챕터, 속도, 취침 타이머, 스크린샷이 여기 있습니다. 길게 눌러 비디오 필터.</string>
+    <string name="verse_player_coach_play_title">재생과 제스처</string>
+    <string name="verse_player_coach_play_body">중앙에서 재생/일시정지/에피소드 건너뛰기. 가장자리를 두 번 탭해 이동, 스와이프해 밝기와 볼륨.</string>
+    <string name="verse_player_coach_seek_title">탐색 바</string>
+    <string name="verse_player_coach_seek_body">드래그하여 탐색. 바는 버퍼와 챕터를 표시합니다. 시간을 탭해 남은/전체 전환.</string>
+    <string name="verse_player_coach_bottom_title">잠금, 회전, 화면</string>
+    <string name="verse_player_coach_bottom_body">컨트롤 잠금, 회전, 속도, PIP, 화면 비율이 하단에 있습니다.</string>
+    <string name="verse_player_episodes_finished">다음 에피소드가 없습니다 — 모든 에피소드를 다 봤습니다.</string>
+    <string name="verse_player_first_episode">첫 번째 에피소드입니다 — 이전 에피소드가 없습니다.</string>
+    <string name="verse_player_loading_episode">에피소드 로딩 중…</string>
 </resources>
