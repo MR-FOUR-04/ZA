@@ -1030,12 +1030,10 @@ private fun SignedInHeader(
                     SystemAvatarFrame(
                         SystemVisuals.of(equipped.frame),
                         user.displayName.ifBlank { user.username.orEmpty() }.ifBlank { "V" },
-                        avatarUrl = user.avatarUrl,
                         modifier = Modifier.size(72.dp),
                     )
                     if (user.avatarUrl != null) {
                         AvatarImage(
-                            avatarUrl = user.avatarUrl,
                             displayName = user.displayName,
                             size = 58.dp,
                         )
@@ -1571,7 +1569,6 @@ private fun FollowedUserRow(
                 ).padding(horizontal = VerseSpacing.lg, vertical = VerseSpacing.md),
         ) {
             AvatarImage(
-                avatarUrl = user.avatarUrl,
                 displayName = user.displayName,
                 size = 48.dp,
             )
