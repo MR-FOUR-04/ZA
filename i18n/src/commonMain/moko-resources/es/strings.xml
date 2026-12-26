@@ -2424,4 +2424,13 @@
     <string name="verse_party_coach_chat_title">Chat and react</string>
     <string name="verse_party_coach_chat_body">Talk, reply and send reactions without leaving the room.</string>
     <string name="verse_work_chapter_search_hint">Chapter no.</string>
+    <string name="verse_onboard_identity_title">Claim your name</string>
+    <string name="verse_onboard_identity_body">Sign in and choose your username. It saves your progress, your rank and your rewards, and it is how other readers will know you.</string>
+    <string name="verse_username_rules">3-20 characters: letters, numbers and _ only. This is your identity for XP, support and chat.</string>
+    <string name="verse_about_version">Version</string>
+    <string name="verse_about_built_on">Built on</string>
+    <string name="verse_onboard_profile_title">Your profile</string>
+    <string name="verse_onboard_profile_body">Your profile holds your rank, rewards and identity.</string>
+    <string name="verse_profile_title">Profile</string>
+    <string name="verse_profile_body">Your profile holds your rank, rewards and identity.</string>
 </resources>
