@@ -100,6 +100,8 @@ import tachiyomi.i18n.verse_onboard_colorize_title
 import tachiyomi.i18n.verse_onboard_finish_body
 import tachiyomi.i18n.verse_onboard_finish_title
 import tachiyomi.i18n.verse_onboard_got_it
+import tachiyomi.i18n.verse_onboard_identity_body
+import tachiyomi.i18n.verse_onboard_identity_title
 import tachiyomi.i18n.verse_onboard_import_body
 import tachiyomi.i18n.verse_onboard_import_title
 import tachiyomi.i18n.verse_onboard_next

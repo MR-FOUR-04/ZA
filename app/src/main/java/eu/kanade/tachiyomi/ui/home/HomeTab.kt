@@ -183,6 +183,7 @@ import tachiyomi.i18n.verse_home_tab_top_rated
 import tachiyomi.i18n.verse_library_tier_hidden_count
 import tachiyomi.i18n.verse_library_tier_hidden_one
 import tachiyomi.i18n.verse_support_us
+import tachiyomi.i18n.verse_system_entry
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource

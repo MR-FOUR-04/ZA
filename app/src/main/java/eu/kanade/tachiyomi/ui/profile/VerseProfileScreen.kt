@@ -175,6 +175,7 @@ import tachiyomi.i18n.verse_synced
 import tachiyomi.i18n.verse_syncing
 import tachiyomi.i18n.verse_username_hint
 import tachiyomi.i18n.verse_username_label
+import tachiyomi.i18n.verse_username_rules
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource

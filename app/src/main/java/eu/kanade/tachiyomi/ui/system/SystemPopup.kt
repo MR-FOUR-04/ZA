@@ -50,6 +50,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_system_ad_not_completed
+import tachiyomi.i18n.verse_system_ad_unavailable
+import tachiyomi.i18n.verse_system_claim
+import tachiyomi.i18n.verse_system_later
+import tachiyomi.i18n.verse_system_next_in
+import tachiyomi.i18n.verse_system_popup_body
+import tachiyomi.i18n.verse_system_popup_title
+import tachiyomi.i18n.verse_system_quest_complete
+import tachiyomi.i18n.verse_system_support_later
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
