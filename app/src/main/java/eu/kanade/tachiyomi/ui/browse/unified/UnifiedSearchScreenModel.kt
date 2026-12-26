@@ -1273,11 +1273,14 @@ class UnifiedSearchScreenModel(
         exactTitles: List<String>,
     ): List<UnifiedItem> {
         if (genre != null || items.isEmpty()) return items
-        val relevant = UnifiedSearchRules.hasRelevantResult(
+        // Per-item relevance: one shared token no longer keeps a
+        // whole popular-list section; unrelated items are dropped
+        // and real matches rank first, for every source.
+        val keep = UnifiedSearchRules.filterAndRankIndices(
             itemTitles = items.map { it.title },
             queryTitles = exactTitles + query,
         )
-        return if (relevant) items else emptyList()
+        return keep.map { items[it] }
     }
 
     /**

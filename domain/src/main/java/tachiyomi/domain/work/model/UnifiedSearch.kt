@@ -208,6 +208,80 @@ object UnifiedSearchRules {
         }
     }
 
+    /**
+     * Per-item relevance 0..100 with Arabic<->Latin transliteration,
+     * so an Arabic query can judge English titles (and vice versa)
+     * instead of keeping a source's popular-list junk unjudged.
+     */
+    fun relevanceScore(itemTitle: String, queryTitles: List<String>): Int {
+        val itemTokens = relevanceTokens(itemTitle) +
+            relevanceTokens(transliterate(itemTitle))
+        var best = 0
+        for (query in queryTitles) {
+            for (variant in listOf(query, transliterate(query))) {
+                val queryTokens = relevanceTokens(variant)
+                    .filter { it.length >= 2 && it !in RELEVANCE_STOPWORDS }
+                if (queryTokens.isEmpty()) continue
+                val queryTitle = queryTokens.joinToString(" ")
+                val itemTitleJoined = itemTokens.joinToString(" ")
+                if (itemTitleJoined == queryTitle) return 100
+                var score = 0
+                if (itemTitleJoined.contains(queryTitle)) score = maxOf(score, 85)
+                val matched = queryTokens.count { qt ->
+                    itemTokens.any { token ->
+                        token == qt || isGluedNumeralVariant(token, qt) ||
+                            isGluedNumeralVariant(qt, token) ||
+                            (
+                                qt.length >= 4 && token.startsWith(qt.take(4)) &&
+                                    kotlin.math.abs(token.length - qt.length) <= 2
+                                )
+                    }
+                }
+                if (matched > 0) {
+                    score = maxOf(score, matched * 70 / queryTokens.size)
+                    if (matched == queryTokens.size) score = maxOf(score, 75)
+                }
+                best = maxOf(best, score)
+            }
+        }
+        return best
+    }
+
+    /** Indices of items to keep, best first; empty = junk section. */
+    fun filterAndRankIndices(itemTitles: List<String>, queryTitles: List<String>): List<Int> {
+        if (itemTitles.isEmpty()) return emptyList()
+        val scored = itemTitles.mapIndexed { index, title ->
+            index to relevanceScore(title, queryTitles)
+        }
+        val best = scored.maxOf { it.second }
+        return when {
+            best >= 45 -> scored.filter { it.second >= 25 }
+                .sortedByDescending { it.second }.map { it.first }
+
+            best >= 10 -> scored.filter { it.second >= 10 }
+                .sortedByDescending { it.second }.take(8).map { it.first }
+
+            // Unjudgeable script mix: keep capped, never whole junk list.
+            !hasRelevantResult(itemTitles, queryTitles) -> emptyList()
+
+            else -> scored.take(10).map { it.first }
+        }
+    }
+
+    private fun transliterate(text: String): String {
+        val map = mapOf(
+            'ا' to "a", 'ب' to "b", 'ت' to "t", 'ث' to "th", 'ج' to "j",
+            'ح' to "h", 'خ' to "kh", 'د' to "d", 'ذ' to "z", 'ر' to "r",
+            'ز' to "z", 'س' to "s", 'ش' to "sh", 'ص' to "s", 'ض' to "d",
+            'ط' to "t", 'ظ' to "z", 'ع' to "a", 'غ' to "gh", 'ف' to "f",
+            'ق' to "q", 'ك' to "k", 'ل' to "l", 'م' to "m", 'ن' to "n",
+            'ه' to "h", 'و' to "o", 'ي' to "i", 'ة' to "a", 'ى' to "a",
+            'إ' to "i", 'أ' to "a", 'آ' to "a", 'ؤ' to "o", 'ئ' to "i",
+            'ء' to "", 'پ' to "p", 'چ' to "ch", 'گ' to "g", 'ڤ' to "v",
+        )
+        return text.map { map[it] ?: it.toString() }.joinToString("")
+    }
+
     /** Normalized title tokens; apostrophes join instead of splitting. */
     private fun relevanceTokens(title: String): List<String> {
         val joined = title.replace("'", "").replace("\u2019", "").replace("`", "")
