@@ -2473,4 +2473,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Нажатие — вниз</string>
+    <string name="verse_tour_system_body">Эта золотая эмблема открывает Систему: ежедневные задания, XP, ранги, титулы и награды за чтение и просмотр. Нажимайте в любое время, чтобы увидеть прогресс.</string>
+    <string name="verse_tour_downloads_title">Загрузки для офлайна</string>
+    <string name="verse_tour_downloads_body">Главы и эпизоды, которые вы скачиваете, живут здесь и готовы без интернета. У переведённых и раскрашенных глав свои вкладки выше.</string>
+    <string name="verse_tour_updates_title">Новые главы и эпизоды</string>
+    <string name="verse_tour_updates_body">Всё новое из вашей библиотеки сначала попадает сюда. Вкладка Календарь рядом показывает, что выйдет дальше.</string>
+    <string name="verse_tour_finish_body">Тур окончен. Уведомления могут сообщать о новинках и еженедельном отчёте, а этот тур можно повторить в любой момент в Настройках.</string>
+    <string name="verse_tour_gate_sign_in_hint">Нажмите выделенную кнопку, чтобы войти. Тур продолжится сразу после выбора имени пользователя.</string>
+    <string name="verse_tour_gate_username_hint">Выберите имя пользователя в выделенном поле и нажмите Сохранить. Тур продолжится сразу после этого.</string>
+    <string name="verse_tour_hint_translate">Начните на странице произведения: выберите главы для перевода. Готовые главы ждут вас на этой вкладке Переведённые.</string>
+    <string name="verse_tour_colorize_body">Превращайте чёрно-белую мангу в цветную и очищайте слабые страницы прямо на телефоне. Раскрашивание использует разовую загрузку около 70 MB. Цвета ИИ — предположение, а не официальные. Раскрашенные главы живут на этой вкладке Раскрашенные.</string>
+    <string name="verse_tour_hint_reader">Откройте любую главу и долго нажмите на страницу: поделитесь ею как карточкой панели или откройте комментарии и реакции.</string>
+    <string name="verse_tour_hint_recap">У произведения, которое вы уже начали, карточка пересказа находится на его странице. Здесь Verse AI отвечает на вопросы о том, что вы читаете и смотрите.</string>
 </resources>

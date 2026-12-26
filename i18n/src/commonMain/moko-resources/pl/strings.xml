@@ -2461,4 +2461,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Tap to scroll down</string>
+    <string name="verse_tour_system_body">Ten złoty emblemat otwiera System: codzienne zadania, XP, rangi, tytuły i nagrody za czytanie i oglądanie. Dotknij go w każdej chwili, aby zobaczyć postępy.</string>
+    <string name="verse_tour_downloads_title">Pobrane offline</string>
+    <string name="verse_tour_downloads_body">Rozdziały i odcinki, które pobierzesz, mieszkają tutaj, gotowe bez internetu. Przetłumaczone i pokolorowane rozdziały mają własne karty u góry.</string>
+    <string name="verse_tour_updates_title">Nowe rozdziały i odcinki</string>
+    <string name="verse_tour_updates_body">Wszystko nowe z Twojej biblioteki trafia najpierw tutaj. Karta Kalendarz obok pokazuje, co będzie następne.</string>
+    <string name="verse_tour_finish_body">To koniec wycieczki. Powiadomienia mogą informować o nowościach i raporcie tygodniowym, a tę wycieczkę możesz powtórzyć w każdej chwili w Ustawieniach.</string>
+    <string name="verse_tour_gate_sign_in_hint">Dotknij podświetlonego przycisku, aby się zalogować. Wycieczka ruszy dalej zaraz po wyborze nazwy użytkownika.</string>
+    <string name="verse_tour_gate_username_hint">Wybierz nazwę użytkownika w podświetlonym polu i dotknij Zapisz. Wycieczka ruszy dalej zaraz potem.</string>
+    <string name="verse_tour_hint_translate">Zacznij na stronie dzieła: wybierz rozdziały do przetłumaczenia. Gotowe rozdziały czekają w tej karcie Przetłumaczone.</string>
+    <string name="verse_tour_colorize_body">Zamieniaj czarno-białą mangę w kolor i czyść słabe strony, prosto na telefonie. Kolorowanie używa jednorazowego pobrania około 70 MB. Kolory AI to zgadywanie, nie oficjalne kolory. Pokolorowane rozdziały mieszkają w tej karcie Pokolorowane.</string>
+    <string name="verse_tour_hint_reader">Otwórz dowolny rozdział i przytrzymaj stronę: udostępnij ją jako kartę panelu albo otwórz jej komentarze i reakcje.</string>
+    <string name="verse_tour_hint_recap">W dziele, które już zacząłeś, karta streszczenia jest na jego stronie. Tutaj Verse AI odpowiada na pytania o to, co czytasz i oglądasz.</string>
 </resources>

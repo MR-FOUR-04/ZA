@@ -2446,4 +2446,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Toque para descer</string>
+    <string name="verse_tour_system_body">Este emblema dourado abre o Sistema: missões diárias, XP, ranks, títulos e recompensas por ler e assistir. Toque nele a qualquer momento para ver seu progresso.</string>
+    <string name="verse_tour_downloads_title">Downloads offline</string>
+    <string name="verse_tour_downloads_body">Os capítulos e episódios que você baixar ficam aqui, prontos sem internet. Capítulos traduzidos e coloridos têm suas próprias abas acima.</string>
+    <string name="verse_tour_updates_title">Capítulos e episódios novos</string>
+    <string name="verse_tour_updates_body">Tudo de novo da sua biblioteca chega aqui primeiro. A aba Calendário ao lado mostra o que vem a seguir.</string>
+    <string name="verse_tour_finish_body">Esse é o tour. As notificações podem avisar sobre novidades e seu relatório semanal, e você pode repetir este tour a qualquer momento nas Configurações.</string>
+    <string name="verse_tour_gate_sign_in_hint">Toque no botão destacado para entrar. O tour continua logo depois de escolher seu nome de usuário.</string>
+    <string name="verse_tour_gate_username_hint">Escolha seu nome de usuário na caixa destacada e toque em Salvar. O tour continua logo depois.</string>
+    <string name="verse_tour_hint_translate">Comece na página de uma obra: escolha os capítulos para traduzir. Os capítulos prontos esperam por você nesta aba Traduzidos.</string>
+    <string name="verse_tour_colorize_body">Transforme mangá em preto e branco em cores e limpe páginas fracas, no seu celular. Colorir usa um download único de cerca de 70 MB. As cores da IA são uma estimativa, não as oficiais. Os capítulos coloridos ficam nesta aba Coloridos.</string>
+    <string name="verse_tour_hint_reader">Abra qualquer capítulo e pressione e segure uma página: compartilhe como cartão de painel ou abra seus comentários e reações.</string>
+    <string name="verse_tour_hint_recap">Numa obra que você já começou, o cartão de resumo fica na página dela. Aqui, o Verse AI responde perguntas sobre o que você lê e assiste.</string>
 </resources>
