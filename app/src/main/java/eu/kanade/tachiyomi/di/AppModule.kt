@@ -105,30 +105,30 @@ class AppModule(
                 context = app,
                 name = "tachiyomi.db",
                 factory =
-                    if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        // Support database inspector in Android Studio
-                        FrameworkSQLiteOpenHelperFactory()
-                    } else {
-                        RequerySQLiteOpenHelperFactory()
-                    },
+                if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    // Support database inspector in Android Studio
+                    FrameworkSQLiteOpenHelperFactory()
+                } else {
+                    RequerySQLiteOpenHelperFactory()
+                },
                 callback =
-                    object : AndroidSqliteDriver.Callback(Database.Schema) {
-                        override fun onOpen(db: SupportSQLiteDatabase) {
-                            super.onOpen(db)
-                            setPragma(db, "foreign_keys = ON")
-                            setPragma(db, "journal_mode = WAL")
-                            setPragma(db, "synchronous = NORMAL")
-                        }
+                object : AndroidSqliteDriver.Callback(Database.Schema) {
+                    override fun onOpen(db: SupportSQLiteDatabase) {
+                        super.onOpen(db)
+                        setPragma(db, "foreign_keys = ON")
+                        setPragma(db, "journal_mode = WAL")
+                        setPragma(db, "synchronous = NORMAL")
+                    }
 
-                        private fun setPragma(
-                            db: SupportSQLiteDatabase,
-                            pragma: String,
-                        ) {
-                            val cursor = db.query("PRAGMA $pragma")
-                            cursor.moveToFirst()
-                            cursor.close()
-                        }
-                    },
+                    private fun setPragma(
+                        db: SupportSQLiteDatabase,
+                        pragma: String,
+                    ) {
+                        val cursor = db.query("PRAGMA $pragma")
+                        cursor.moveToFirst()
+                        cursor.close()
+                    }
+                },
             )
 
         val sqlDriverAnime =
@@ -137,49 +137,49 @@ class AppModule(
                 context = app,
                 name = "tachiyomi.animedb",
                 factory =
-                    if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        // Support database inspector in Android Studio
-                        FrameworkSQLiteOpenHelperFactory()
-                    } else {
-                        RequerySQLiteOpenHelperFactory()
-                    },
+                if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    // Support database inspector in Android Studio
+                    FrameworkSQLiteOpenHelperFactory()
+                } else {
+                    RequerySQLiteOpenHelperFactory()
+                },
                 callback =
-                    object : AndroidSqliteDriver.Callback(AnimeDatabase.Schema) {
-                        override fun onOpen(db: SupportSQLiteDatabase) {
-                            super.onOpen(db)
-                            setPragma(db, "foreign_keys = ON")
-                            setPragma(db, "journal_mode = WAL")
-                            setPragma(db, "synchronous = NORMAL")
-                        }
+                object : AndroidSqliteDriver.Callback(AnimeDatabase.Schema) {
+                    override fun onOpen(db: SupportSQLiteDatabase) {
+                        super.onOpen(db)
+                        setPragma(db, "foreign_keys = ON")
+                        setPragma(db, "journal_mode = WAL")
+                        setPragma(db, "synchronous = NORMAL")
+                    }
 
-                        private fun setPragma(
-                            db: SupportSQLiteDatabase,
-                            pragma: String,
-                        ) {
-                            val cursor = db.query("PRAGMA $pragma")
-                            cursor.moveToFirst()
-                            cursor.close()
-                        }
-                    },
+                    private fun setPragma(
+                        db: SupportSQLiteDatabase,
+                        pragma: String,
+                    ) {
+                        val cursor = db.query("PRAGMA $pragma")
+                        cursor.moveToFirst()
+                        cursor.close()
+                    }
+                },
             )
 
         addSingletonFactory {
             Database(
                 driver = sqlDriverManga,
                 historyAdapter =
-                    History.Adapter(
-                        last_readAdapter = DateColumnAdapter,
-                    ),
+                History.Adapter(
+                    last_readAdapter = DateColumnAdapter,
+                ),
                 mangasAdapter =
-                    Mangas.Adapter(
-                        genreAdapter = StringListColumnAdapter,
-                        update_strategyAdapter = MangaUpdateStrategyColumnAdapter,
-                        memoAdapter = MemoColumnAdapter,
-                    ),
+                Mangas.Adapter(
+                    genreAdapter = StringListColumnAdapter,
+                    update_strategyAdapter = MangaUpdateStrategyColumnAdapter,
+                    memoAdapter = MemoColumnAdapter,
+                ),
                 chaptersAdapter =
-                    Chapters.Adapter(
-                        memoAdapter = MemoColumnAdapter,
-                    ),
+                Chapters.Adapter(
+                    memoAdapter = MemoColumnAdapter,
+                ),
             )
         }
 
@@ -187,20 +187,20 @@ class AppModule(
             AnimeDatabase(
                 driver = sqlDriverAnime,
                 animehistoryAdapter =
-                    Animehistory.Adapter(
-                        last_seenAdapter = DateColumnAdapter,
-                    ),
+                Animehistory.Adapter(
+                    last_seenAdapter = DateColumnAdapter,
+                ),
                 animesAdapter =
-                    Animes.Adapter(
-                        genreAdapter = StringListColumnAdapter,
-                        update_strategyAdapter = AnimeUpdateStrategyColumnAdapter,
-                        fetch_typeAdapter = FetchTypeColumnAdapter,
-                        memoAdapter = MemoColumnAdapter,
-                    ),
+                Animes.Adapter(
+                    genreAdapter = StringListColumnAdapter,
+                    update_strategyAdapter = AnimeUpdateStrategyColumnAdapter,
+                    fetch_typeAdapter = FetchTypeColumnAdapter,
+                    memoAdapter = MemoColumnAdapter,
+                ),
                 episodesAdapter =
-                    Episodes.Adapter(
-                        memoAdapter = MemoColumnAdapter,
-                    ),
+                Episodes.Adapter(
+                    memoAdapter = MemoColumnAdapter,
+                ),
             )
         }
 
