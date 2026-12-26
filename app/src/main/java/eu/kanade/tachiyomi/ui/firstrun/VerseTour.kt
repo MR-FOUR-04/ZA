@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Extension
@@ -286,6 +287,13 @@ private val fullPages = listOf(
         Icons.AutoMirrored.Filled.MenuBook,
         MR.strings.verse_onboard_welcome_title,
         MR.strings.verse_onboard_welcome_body,
+    ),
+    // Identity first: sign in and claim a username so progress, rank
+    // and rewards are saved to the user from the start.
+    OnboardPage(
+        Icons.Filled.Badge,
+        MR.strings.verse_onboard_identity_title,
+        MR.strings.verse_onboard_identity_body,
     ),
     OnboardPage(
         Icons.Filled.Extension,
@@ -551,6 +559,12 @@ fun VerseTourOverlay(
                         lineHeight = 25.sp,
                         textAlign = TextAlign.Center,
                     )
+                    if (!isWhatsNew && pageIndex == 1) {
+                        Spacer(Modifier.height(28.dp))
+                        FinishActions(
+                            onSignIn = { finish(openProfile = true) },
+                        )
+                    }
                     if (!isWhatsNew && pageIndex == pages.lastIndex) {
                         Spacer(Modifier.height(28.dp))
                         FinishActions(

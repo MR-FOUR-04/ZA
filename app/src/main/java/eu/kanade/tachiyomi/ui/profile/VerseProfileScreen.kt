@@ -1761,16 +1761,24 @@ private fun ChooseUsernameContent(onSave: (String) -> Unit) {
             )
             VerseTextField(
                 value = username,
-                onValueChange = { username = it.trimStart().removePrefix("@").take(30) },
+                // Letters, digits and underscore only.
+                onValueChange = { input ->
+                    username = input.removePrefix("@")
+                        .filter { it.isLetterOrDigit() && it.code < 128 || it == '_' }
+                        .take(20)
+                },
                 label = stringResource(MR.strings.verse_username_label),
-                supportingText = stringResource(MR.strings.verse_username_hint),
+                supportingText = stringResource(MR.strings.verse_username_rules),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             VersePrimaryButton(
                 text = stringResource(MR.strings.verse_save),
                 onClick = { onSave(cleaned) },
-                enabled = cleaned.length >= 3,
+                enabled = cleaned.matches(Regex("^[A-Za-z0-9_]{3,20}$")) &&
+                    cleaned.any { it.isLetter() } &&
+                    !cleaned.startsWith("_") && !cleaned.endsWith("_") &&
+                    !cleaned.contains("__"),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
