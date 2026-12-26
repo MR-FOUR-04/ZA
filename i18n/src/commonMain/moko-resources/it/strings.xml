@@ -2460,4 +2460,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Tocca per scorrere in giù</string>
+    <string name="verse_tour_system_body">Questo emblema dorato apre il Sistema: missioni giornaliere, XP, ranghi, titoli e ricompense per leggere e guardare. Toccalo in qualsiasi momento per vedere i tuoi progressi.</string>
+    <string name="verse_tour_downloads_title">Download offline</string>
+    <string name="verse_tour_downloads_body">I capitoli e gli episodi che scarichi vivono qui, pronti senza internet. I capitoli tradotti e colorati hanno le loro schede qui sopra.</string>
+    <string name="verse_tour_updates_title">Nuovi capitoli ed episodi</string>
+    <string name="verse_tour_updates_body">Tutto ciò che è nuovo nella tua libreria arriva qui per primo. La scheda Calendario accanto mostra cosa arriverà dopo.</string>
+    <string name="verse_tour_finish_body">La visita è finita. Le notifiche possono avvisarti delle novità e del rapporto settimanale, e puoi ripetere questa visita in qualsiasi momento dalle Impostazioni.</string>
+    <string name="verse_tour_gate_sign_in_hint">Tocca il pulsante evidenziato per accedere. La visita continua subito dopo la scelta del nome utente.</string>
+    <string name="verse_tour_gate_username_hint">Scegli il nome utente nella casella evidenziata, poi tocca Salva. La visita continua subito dopo.</string>
+    <string name="verse_tour_hint_translate">Inizia dalla pagina di un\'opera: scegli i capitoli da tradurre. I capitoli finiti ti aspettano in questa scheda Tradotti.</string>
+    <string name="verse_tour_colorize_body">Trasforma i manga in bianco e nero a colori e ripulisci le pagine deboli, sul tuo telefono. La colorazione usa un download unico di circa 70 MB. I colori dell\'IA sono una stima, non quelli ufficiali. I capitoli colorati vivono in questa scheda Colorati.</string>
+    <string name="verse_tour_hint_reader">Apri un capitolo e tieni premuta una pagina: condividila come carta pannello o apri i suoi commenti e le reazioni.</string>
+    <string name="verse_tour_hint_recap">In un\'opera che hai già iniziato, la carta di riepilogo è nella sua pagina. Qui Verse AI risponde alle domande su ciò che leggi e guardi.</string>
 </resources>

@@ -2288,4 +2288,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Tap to scroll down</string>
+    <string name="verse_tour_system_body">این نشان طلایی سیستم را باز می‌کند: مأموریت‌های روزانه، XP، رتبه‌ها، عنوان‌ها و پاداش خواندن و تماشا. هر وقت خواستید برای دیدن پیشرفتتان روی آن بزنید.</string>
+    <string name="verse_tour_downloads_title">دانلودهای آفلاین</string>
+    <string name="verse_tour_downloads_body">فصل‌ها و قسمت‌هایی که دانلود می‌کنید اینجا هستند، بدون اینترنت آماده‌اند. فصل‌های ترجمه‌شده و رنگی‌شده برگه‌های خودشان را در بالا دارند.</string>
+    <string name="verse_tour_updates_title">فصل‌ها و قسمت‌های جدید</string>
+    <string name="verse_tour_updates_body">هر چیز تازه از کتابخانه شما اول اینجا می‌رسد. برگه تقویم کنار آن نشان می‌دهد چه چیزی در راه است.</string>
+    <string name="verse_tour_finish_body">تور تمام شد. اعلان‌ها می‌توانند انتشارهای تازه و گزارش هفتگی را خبر دهند و می‌توانید این تور را هر وقت از تنظیمات دوباره ببینید.</string>
+    <string name="verse_tour_gate_sign_in_hint">برای ورود روی دکمه برجسته بزنید. تور بلافاصله پس از انتخاب نام کاربری ادامه پیدا می‌کند.</string>
+    <string name="verse_tour_gate_username_hint">نام کاربری را در کادر برجسته انتخاب کنید و روی ذخیره بزنید. تور بلافاصله بعد از آن ادامه پیدا می‌کند.</string>
+    <string name="verse_tour_hint_translate">از صفحه اثر شروع کنید: فصل‌های ترجمه را انتخاب کنید. فصل‌های آماده در همین برگه ترجمه‌شده منتظر شما هستند.</string>
+    <string name="verse_tour_colorize_body">مانگای سیاه‌وسفید را رنگی کنید و صفحه‌های ضعیف را روی گوشی خودتان پاک‌سازی کنید. رنگی‌سازی یک دانلود یک‌باره حدود 70 MB دارد. رنگ‌های هوش مصنوعی حدس‌اند، رسمی نیستند. فصل‌های رنگی در همین برگه رنگی هستند.</string>
+    <string name="verse_tour_hint_reader">هر فصلی را باز کنید و روی یک صفحه نگه دارید: آن را به‌صورت کارت پنل به اشتراک بگذارید یا دیدگاه‌ها و واکنش‌هایش را باز کنید.</string>
+    <string name="verse_tour_hint_recap">در اثری که شروع کرده‌اید، کارت خلاصه در صفحه آن است. اینجا Verse AI به پرسش‌های شما درباره خوانده‌ها و دیده‌ها پاسخ می‌دهد.</string>
 </resources>

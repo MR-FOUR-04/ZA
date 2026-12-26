@@ -2468,4 +2468,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Ketuk untuk gulir ke bawah</string>
+    <string name="verse_tour_system_body">Lambang emas ini membuka Sistem: misi harian, XP, peringkat, gelar, dan hadiah untuk membaca dan menonton. Ketuk kapan saja untuk melihat progresmu.</string>
+    <string name="verse_tour_downloads_title">Unduhan offline</string>
+    <string name="verse_tour_downloads_body">Bab dan episode yang kamu unduh tinggal di sini, siap tanpa internet. Bab terjemahan dan berwarna punya tab sendiri di atas.</string>
+    <string name="verse_tour_updates_title">Bab dan episode baru</string>
+    <string name="verse_tour_updates_body">Semua yang baru dari perpustakaanmu tiba di sini dulu. Tab Kalender di sampingnya menunjukkan yang akan datang.</string>
+    <string name="verse_tour_finish_body">Itu turnya. Notifikasi bisa memberi tahu rilis baru dan laporan mingguanmu, dan kamu bisa mengulang tur ini kapan saja dari Pengaturan.</string>
+    <string name="verse_tour_gate_sign_in_hint">Ketuk tombol yang disorot untuk masuk. Tur berlanjut tepat setelah kamu memilih nama pengguna.</string>
+    <string name="verse_tour_gate_username_hint">Pilih nama penggunamu di kotak yang disorot, lalu ketuk Simpan. Tur berlanjut tepat setelahnya.</string>
+    <string name="verse_tour_hint_translate">Mulai di halaman karya: pilih bab yang akan diterjemahkan. Bab yang selesai menunggumu di tab Terjemahan ini.</string>
+    <string name="verse_tour_colorize_body">Ubah manga hitam-putih menjadi berwarna dan bersihkan halaman yang lemah, langsung di ponselmu. Pewarnaan memakai unduhan sekali sekitar 70 MB. Warna AI adalah tebakan, bukan warna resmi. Bab berwarna tinggal di tab Berwarna ini.</string>
+    <string name="verse_tour_hint_reader">Buka bab apa pun dan tekan lama sebuah halaman: bagikan sebagai kartu panel, atau buka komentar dan reaksinya.</string>
+    <string name="verse_tour_hint_recap">Pada karya yang sudah kamu mulai, kartu ringkasan ada di halamannya. Di sini, Verse AI menjawab pertanyaan tentang yang kamu baca dan tonton.</string>
 </resources>

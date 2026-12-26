@@ -2304,4 +2304,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">नीचे स्क्रॉल करने के लिए टैप करें</string>
+    <string name="verse_tour_system_body">यह सुनहरा प्रतीक सिस्टम खोलता है: रोज़ के क्वेस्ट, XP, रैंक, उपाधियाँ और पढ़ने-देखने के इनाम। अपनी प्रगति देखने के लिए कभी भी टैप करें।</string>
+    <string name="verse_tour_downloads_title">ऑफ़लाइन डाउनलोड</string>
+    <string name="verse_tour_downloads_body">जो अध्याय और एपिसोड आप डाउनलोड करते हैं, वे यहाँ रहते हैं, बिना इंटरनेट तैयार। अनुवादित और रंगीन अध्यायों के अपने टैब ऊपर हैं।</string>
+    <string name="verse_tour_updates_title">नए अध्याय और एपिसोड</string>
+    <string name="verse_tour_updates_body">आपकी लाइब्रेरी की हर नई चीज़ पहले यहाँ आती है। बगल का कैलेंडर टैब दिखाता है कि आगे क्या आने वाला है।</string>
+    <string name="verse_tour_finish_body">यही टूर था। सूचनाएँ आपको नई रिलीज़ और साप्ताहिक रिपोर्ट बता सकती हैं, और आप यह टूर सेटिंग्स से कभी भी फिर चला सकते हैं।</string>
+    <string name="verse_tour_gate_sign_in_hint">साइन इन करने के लिए हाइलाइट किया बटन टैप करें। उपयोगकर्ता नाम चुनते ही टूर आगे बढ़ेगा।</string>
+    <string name="verse_tour_gate_username_hint">हाइलाइट किए बॉक्स में अपना उपयोगकर्ता नाम चुनें, फिर सेव टैप करें। टूर तुरंत आगे बढ़ेगा।</string>
+    <string name="verse_tour_hint_translate">किसी कृति के पेज से शुरू करें: अनुवाद के अध्याय चुनें। तैयार अध्याय इस अनुवादित टैब में आपका इंतज़ार करते हैं।</string>
+    <string name="verse_tour_colorize_body">काले-सफ़ेद मंगा को रंगीन बनाएँ और कमज़ोर पेज साफ़ करें, अपने फ़ोन पर ही। रंग भरने में लगभग 70 MB का एक बार का डाउनलोड लगता है। AI रंग अनुमान हैं, आधिकारिक नहीं। रंगीन अध्याय इस रंगीन टैब में रहते हैं।</string>
+    <string name="verse_tour_hint_reader">कोई अध्याय खोलें और किसी पेज को देर तक दबाएँ: उसे पैनल कार्ड के रूप में साझा करें, या उसकी टिप्पणियाँ और प्रतिक्रियाएँ खोलें।</string>
+    <string name="verse_tour_hint_recap">जो कृति आप शुरू कर चुके हैं, उसका सार कार्ड उसके पेज पर है। यहाँ Verse AI आपके पढ़े-देखे पर सवालों के जवाब देता है।</string>
 </resources>

@@ -2467,4 +2467,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Tocar para bajar</string>
+    <string name="verse_tour_system_body">Este emblema dorado abre el Sistema: misiones diarias, XP, rangos, títulos y recompensas por leer y ver. Tócalo cuando quieras para ver tu progreso.</string>
+    <string name="verse_tour_downloads_title">Descargas sin conexión</string>
+    <string name="verse_tour_downloads_body">Los capítulos y episodios que descargues viven aquí, listos sin internet. Los capítulos traducidos y coloreados tienen sus propias pestañas arriba.</string>
+    <string name="verse_tour_updates_title">Capítulos y episodios nuevos</string>
+    <string name="verse_tour_updates_body">Todo lo nuevo de tu biblioteca llega aquí primero. La pestaña Calendario, a su lado, muestra lo que viene después.</string>
+    <string name="verse_tour_finish_body">Eso es todo. Las notificaciones pueden avisarte de novedades y de tu informe semanal, y puedes repetir esta visita cuando quieras desde Ajustes.</string>
+    <string name="verse_tour_gate_sign_in_hint">Toca el botón destacado para iniciar sesión. La visita continúa justo después de elegir tu nombre de usuario.</string>
+    <string name="verse_tour_gate_username_hint">Elige tu nombre de usuario en el cuadro destacado y toca Guardar. La visita continúa justo después.</string>
+    <string name="verse_tour_hint_translate">Empieza en la página de una obra: elige los capítulos a traducir. Los capítulos terminados te esperan en esta pestaña Traducidos.</string>
+    <string name="verse_tour_colorize_body">Convierte el manga en blanco y negro a color y limpia las páginas débiles, en tu teléfono. Colorear usa una descarga única de unos 70 MB. Los colores de la IA son una estimación, no los oficiales. Los capítulos coloreados viven en esta pestaña Coloreados.</string>
+    <string name="verse_tour_hint_reader">Abre cualquier capítulo y mantén pulsada una página: compártela como tarjeta de panel o abre sus comentarios y reacciones.</string>
+    <string name="verse_tour_hint_recap">En una obra que ya empezaste, la tarjeta de resumen está en su página. Aquí, Verse AI responde preguntas sobre lo que lees y ves.</string>
 </resources>

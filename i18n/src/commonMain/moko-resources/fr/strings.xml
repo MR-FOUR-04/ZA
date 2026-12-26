@@ -2456,4 +2456,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Toucher pour descendre</string>
+    <string name="verse_tour_system_body">Cet emblème doré ouvre le Système : quêtes quotidiennes, XP, rangs, titres et récompenses pour vos lectures et visionnages. Touchez-le à tout moment pour voir votre progression.</string>
+    <string name="verse_tour_downloads_title">Téléchargements hors ligne</string>
+    <string name="verse_tour_downloads_body">Les chapitres et épisodes téléchargés vivent ici, prêts sans internet. Les chapitres traduits et colorisés ont leurs propres onglets ci-dessus.</string>
+    <string name="verse_tour_updates_title">Nouveaux chapitres et épisodes</string>
+    <string name="verse_tour_updates_body">Toutes les nouveautés de votre bibliothèque arrivent ici d\'abord. L\'onglet Calendrier, à côté, montre ce qui arrive ensuite.</string>
+    <string name="verse_tour_finish_body">Voilà pour la visite. Les notifications peuvent vous signaler les nouveautés et votre rapport hebdomadaire, et vous pouvez relancer cette visite à tout moment depuis les Paramètres.</string>
+    <string name="verse_tour_gate_sign_in_hint">Touchez le bouton mis en évidence pour vous connecter. La visite continue juste après le choix de votre nom d\'utilisateur.</string>
+    <string name="verse_tour_gate_username_hint">Choisissez votre nom d\'utilisateur dans le cadre mis en évidence, puis touchez Enregistrer. La visite continue juste après.</string>
+    <string name="verse_tour_hint_translate">Commencez sur la page d\'une œuvre : choisissez les chapitres à traduire. Les chapitres terminés vous attendent dans cet onglet Traduits.</string>
+    <string name="verse_tour_colorize_body">Transformez le manga noir et blanc en couleur et nettoyez les pages faibles, sur votre téléphone. La colorisation utilise un téléchargement unique d\'environ 70 MB. Les couleurs de l\'IA sont une estimation, pas les officielles. Les chapitres colorisés vivent dans cet onglet Colorisés.</string>
+    <string name="verse_tour_hint_reader">Ouvrez un chapitre et appuyez longuement sur une page : partagez-la en carte de panneau, ou ouvrez ses commentaires et réactions.</string>
+    <string name="verse_tour_hint_recap">Sur une œuvre déjà commencée, la carte de résumé se trouve sur sa page. Ici, Verse AI répond à vos questions sur vos lectures et visionnages.</string>
 </resources>
