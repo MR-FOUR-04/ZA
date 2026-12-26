@@ -2381,4 +2381,17 @@
     <string name="verse_system_item_title_shadow">ظل</string>
     <string name="verse_system_item_title_monarch">ملك</string>
     <string name="verse_system_item_title_asgard">Asgard</string>
+    <string name="verse_work_source_incompatible">غيّر هذا المصدر طريقة حماية صفحاته والمصدر المثبت لا يستطيع قراءتها بعد. حدّث المصدر من المصادر، أو ابحث عن هذا العمل في مصدر آخر.</string>
+    <string name="verse_party_coach_create_title">أنشئ جلسة</string>
+    <string name="verse_party_coach_create_body">افتح عملًا تقرأه أو تشاهده ثم ابدأ جلسة منه ليتابع أصدقاؤك صفحتك أو حلقتك.</string>
+    <string name="verse_party_coach_code_title">عندك رمز؟</string>
+    <string name="verse_party_coach_code_body">الصق هنا الرمز المكوّن من 6 أحرف الذي أرسله صديقك.</string>
+    <string name="verse_party_coach_join_title">انضموا معًا</string>
+    <string name="verse_party_coach_join_body">اضغط انضمام وستتحرك مع المضيف. الدردشة وردود الفعل داخل الغرفة.</string>
+    <string name="verse_party_coach_invite_title">ادعُ أصدقاءك</string>
+    <string name="verse_party_coach_invite_body">شارك هذا الرمز أو الرابط. أي شخص عنده يستطيع الانضمام لغرفتك.</string>
+    <string name="verse_party_coach_ready_title">جاهز؟</string>
+    <string name="verse_party_coach_ready_body">اضغط «جاهز» عندما تكون مستعدًا ليبدأ الجميع معًا.</string>
+    <string name="verse_party_coach_chat_title">دردش وتفاعل</string>
+    <string name="verse_party_coach_chat_body">تحدث وردّ وأرسل ردود فعل دون مغادرة الغرفة.</string>
 </resources>
