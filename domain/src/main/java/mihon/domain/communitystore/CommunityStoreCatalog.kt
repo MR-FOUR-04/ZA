@@ -32,8 +32,31 @@ object CommunityStoreCatalog {
         selfHosted = true,
     )
 
+    val verseAnime = CommunityStore(
+        id = "verse-anime",
+        side = Side.ANIME,
+        name = "Asgard Verse Anime",
+        storeUrl = "https://verse-backend.priyasharma123150.workers.dev/repo/anime/index.min.json",
+        signingKeyFingerprint = "cbec121aa82ebb02aaa73806992e0368a97d47b5451ed6524816d03084c45905",
+        languages = listOf("en", "ar"),
+        hasVerifiedArabic = true,
+        contentTier = ContentTier.SAFE,
+    )
+
+    val verseManga = CommunityStore(
+        id = "verse-manga",
+        side = Side.MANGA,
+        name = "Asgard Verse Manga",
+        storeUrl = "https://verse-backend.priyasharma123150.workers.dev/repo/manga/index.min.json",
+        signingKeyFingerprint = "9add655a78e96c4ec7a53ef89dccb557cb5d767489fac5e785d671a5a75d4da2",
+        languages = listOf("en", "ar", "ko"),
+        hasVerifiedArabic = true,
+        contentTier = ContentTier.SAFE,
+    )
+
     val entries: List<CommunityStore> = listOf(
         // ---- Anime ----
+        verseAnime,
         CommunityStore(
             id = "yuzono-anime",
             side = Side.ANIME,
@@ -98,6 +121,7 @@ object CommunityStoreCatalog {
         ),
 
         // ---- Manga / manhwa / manhua ----
+        verseManga,
         CommunityStore(
             id = "keiyoushi",
             side = Side.MANGA,

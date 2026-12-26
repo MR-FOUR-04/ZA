@@ -11,7 +11,7 @@ import java.util.Locale
  */
 object SourceLanguagePolicy {
 
-    val allowedLanguages: List<String> = listOf("en", "ar")
+    val allowedLanguages: List<String> = listOf("en", "ar", "ko")
 
     fun normalize(language: String?): String {
         return language

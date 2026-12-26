@@ -18,9 +18,9 @@ class CommunityStoreMatcherTest {
 
     @Test
     fun `catalog has curated stores per side with unique ids`() {
-        CommunityStoreCatalog.bySide(CommunityStore.Side.ANIME).size shouldBe 6
-        CommunityStoreCatalog.bySide(CommunityStore.Side.MANGA).size shouldBe 5
-        CommunityStoreCatalog.entries.map { it.id }.distinct().size shouldBe 11
+        CommunityStoreCatalog.bySide(CommunityStore.Side.ANIME).size shouldBe 7
+        CommunityStoreCatalog.bySide(CommunityStore.Side.MANGA).size shouldBe 6
+        CommunityStoreCatalog.entries.map { it.id }.distinct().size shouldBe 13
     }
 
     @Test
@@ -100,7 +100,13 @@ class CommunityStoreMatcherTest {
     fun `enable all plan skips enabled entries and dedupes`() {
         val entries = CommunityStoreCatalog.bySide(CommunityStore.Side.ANIME) + secozzi
         val plan = CommunityStoreMatcher.planEnableAll(entries, setOf(secozzi.id, yuzono.id))
-        plan.map { it.id } shouldBe listOf("kholbi-anime", "salmanbappi-anime", "project-nox-anime", "amrkmn-x-anime")
+        plan.map { it.id } shouldBe listOf(
+            "verse-anime",
+            "kholbi-anime",
+            "salmanbappi-anime",
+            "project-nox-anime",
+            "amrkmn-x-anime",
+        )
     }
 
     @Test

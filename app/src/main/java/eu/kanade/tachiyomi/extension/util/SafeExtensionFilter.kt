@@ -157,7 +157,16 @@ object SafeExtensionFilter {
         }
     }
 
+    private const val CURATED_WORKER_HOST = "verse-backend.priyasharma123150.workers.dev"
+
     fun filterMangaList(extensions: List<MangaExtension.Available>): List<MangaExtension.Available> {
+        val fromCurated = extensions
+            .filter { !it.isNsfw && it.store.indexUrl.contains(CURATED_WORKER_HOST) }
+            .distinctBy { it.pkgName }
+        if (fromCurated.isNotEmpty()) {
+            return fromCurated
+        }
+
         val safe = extensions
             .filter { filterMangaExtensions(it.pkgName, it.lang, it.isNsfw) }
             .distinctBy { it.pkgName }
@@ -176,6 +185,13 @@ object SafeExtensionFilter {
     }
 
     fun filterAnimeList(extensions: List<AnimeExtension.Available>): List<AnimeExtension.Available> {
+        val fromCurated = extensions
+            .filter { !it.isNsfw && it.store.indexUrl.contains(CURATED_WORKER_HOST) }
+            .distinctBy { it.pkgName }
+        if (fromCurated.isNotEmpty()) {
+            return fromCurated
+        }
+
         val safe = extensions
             .filter { filterAnimeExtensions(it.pkgName, it.lang, it.isNsfw, it.name) }
             .distinctBy { it.pkgName }

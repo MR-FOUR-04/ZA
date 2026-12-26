@@ -216,6 +216,7 @@ data class SourcesScreen(
         LaunchedEffect(storesSuccess != null) {
             if (storesSuccess != null) {
                 storesModel.ensureCoreCatalogsSynced()
+                storesModel.refreshCuratedCatalog()
             }
         }
 

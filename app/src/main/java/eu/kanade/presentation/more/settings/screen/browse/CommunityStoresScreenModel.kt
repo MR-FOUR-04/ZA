@@ -42,6 +42,8 @@ class CommunityStoresScreenModel(
     private val sourcePreferences: SourcePreferences = Injekt.get(),
 ) : StateScreenModel<CommunityStoresState>(CommunityStoresState.Loading) {
 
+    private val backendApi: eu.kanade.tachiyomi.data.backend.VerseBackendApi = Injekt.get()
+
     // Latest snapshots from the managers, used to derive the per-store
     // extension lists and installed flags whenever any input changes.
     private var mangaAvailable: List<MangaExtension.Available> = emptyList()
@@ -49,12 +51,14 @@ class CommunityStoresScreenModel(
     private var animeAvailable: List<AnimeExtension.Available> = emptyList()
     private var animeInstalledPkgs: Set<String> = emptySet()
     private var enabledIdsSnapshot: Set<String> = emptySet()
+    private var liveCuratedCatalog: List<eu.kanade.tachiyomi.data.backend.CuratedSourceDto> = emptyList()
 
     private var observeJobs: List<Job> = emptyList()
     private var countJob: Job? = null
 
     init {
         observe()
+        refreshCuratedCatalog()
     }
 
     fun retry() {
@@ -63,6 +67,7 @@ class CommunityStoresScreenModel(
         observeJobs = emptyList()
         DownloadAllManager.clearFetchedSides()
         observe()
+        refreshCuratedCatalog()
     }
 
     private fun observe() {
@@ -254,14 +259,13 @@ class CommunityStoresScreenModel(
     private var coreCatalogsSynced = false
 
     /**
-     * Silently enables the healthy core Manga & Anime catalogs (without bulk
-     * downloading any APKs) so the Language-First Source Picker immediately
-     * populates with real sources users can install one by one.
+     * Auto-registers ONLY our two curated Worker repos (verse-manga & verse-anime)
+     * so users never receive thousands of unfiltered third-party extensions.
      */
     fun ensureCoreCatalogsSynced() {
         if (coreCatalogsSynced) return
         coreCatalogsSynced = true
-        val coreIds = setOf("keiyoushi", "bilalmesk", "kholbi-anime", "yuzono-anime", "project-nox-anime")
+        val coreIds = setOf(CommunityStoreCatalog.verseManga.id, CommunityStoreCatalog.verseAnime.id)
         screenModelScope.launchIO {
             try {
                 CommunityStoreCatalog.entries
@@ -273,6 +277,28 @@ class CommunityStoresScreenModel(
                 throw e
             } catch (_: Exception) {
                 // Non-fatal: already-enabled stores still populate the picker.
+            }
+        }
+    }
+
+    /**
+     * Fetches GET /api/sources/catalog fresh (no stale cache) and triggers a background
+     * repo index sync so admin panel edits are immediately visible and installable.
+     */
+    fun refreshCuratedCatalog() {
+        screenModelScope.launchIO {
+            try {
+                val fresh = backendApi.getCuratedSourcesCatalog()
+                if (!fresh.isNullOrEmpty()) {
+                    liveCuratedCatalog = fresh
+                    refreshDerived()
+                }
+                DownloadAllManager.fetchSide(CommunityStore.Side.MANGA)
+                DownloadAllManager.fetchSide(CommunityStore.Side.ANIME)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Keep existing catalog if offline.
             }
         }
     }
@@ -363,6 +389,29 @@ class CommunityStoresScreenModel(
     }
 
     private fun buildCatalogSources(): List<LanguageSourceItem> {
+        val curated = liveCuratedCatalog
+        if (curated.isNotEmpty()) {
+            return curated.mapNotNull { dto ->
+                val isAnime = dto.mediaType.equals("anime", ignoreCase = true)
+                val lang = dto.displayLang.trim().lowercase()
+                // Rule: Korean is strictly for manga (manhwa) ONLY
+                if (lang == "ko" && isAnime) return@mapNotNull null
+                val side = if (isAnime) CommunityStore.Side.ANIME else CommunityStore.Side.MANGA
+                val store = if (isAnime) CommunityStoreCatalog.verseAnime else CommunityStoreCatalog.verseManga
+                val installed = if (isAnime) dto.pkg in animeInstalledPkgs else dto.pkg in mangaInstalledPkgs
+                LanguageSourceItem(
+                    pkgName = dto.pkg,
+                    name = dto.name,
+                    iconUrl = dto.iconUrl,
+                    lang = lang,
+                    side = side,
+                    store = store,
+                    installed = installed,
+                    sortOrder = dto.sortOrder,
+                )
+            }
+        }
+
         val seenPkgs = mutableSetOf<String>()
         val items = mutableListOf<LanguageSourceItem>()
         val publicStores = CommunityStoreCatalog.entries.filter { !it.selfHosted }
@@ -728,6 +777,7 @@ data class LanguageSourceItem(
     val side: CommunityStore.Side,
     val store: CommunityStore,
     val installed: Boolean,
+    val sortOrder: Int = 100,
 )
 
 sealed class CommunityStoresState {

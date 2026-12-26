@@ -140,45 +140,39 @@ internal fun LanguageSourcePickerCard(
     // other) UI language must not open the picker on a
     // language no source can browse in, which showed an
     // empty list. English is the default then.
-    val defaultLang = if (appLangBase in listOf("en", "ar")) appLangBase else "en"
+    val defaultLang = if (appLangBase in listOf("en", "ar", "ko")) appLangBase else "en"
     var selectedLang by rememberSaveable { mutableStateOf(defaultLang) }
     var selectedSide by rememberSaveable { mutableStateOf(PICKER_SIDE_ALL) }
     var query by rememberSaveable { mutableStateOf("") }
     var expandedAll by rememberSaveable { mutableStateOf(false) }
 
     val availableLangs = remember(sources, defaultLang) {
-        // Only the policy languages get pills, English
-        // first and Arabic beside it (the app language
-        // first when it is one of them): offering another
-        // language here installed sources the catalog then
-        // hid. Multilingual sources appear under both.
         val present = sources
             .map { it.lang.trim().lowercase(Locale.ROOT).substringBefore('-') }
             .toSet()
-        val ordered = listOf(defaultLang, "en", "ar")
+        val ordered = listOf(defaultLang, "en", "ar", "ko")
             .distinct()
-            .filter { it in present || "all" in present }
+            .filter { it in present || sources.isEmpty() }
             .toMutableList()
         if (ordered.isEmpty()) ordered.add(defaultLang)
         ordered.add(PICKER_ALL_LANG)
         ordered
     }
 
-    // If the remembered/default language has no sources
-    // (e.g. only Arabic sources loaded for an English UI),
-    // fall back to the first pill that does instead of
-    // showing an empty picker.
     val effectiveLang = if (selectedLang in availableLangs || sources.isEmpty()) {
         selectedLang
     } else {
         availableLangs.first()
     }
 
-    val filtered = remember(sources, effectiveLang, selectedSide, query) {
+    val isKorean = effectiveLang == "ko"
+    val effectiveSide = if (isKorean) PICKER_SIDE_MANGA else selectedSide
+
+    val filtered = remember(sources, effectiveLang, effectiveSide, query) {
         val q = query.trim().lowercase(Locale.ROOT)
         sources
             .filter { item ->
-                val sideOk = when (selectedSide) {
+                val sideOk = when (effectiveSide) {
                     PICKER_SIDE_MANGA -> item.side == CommunityStore.Side.MANGA
                     PICKER_SIDE_ANIME -> item.side == CommunityStore.Side.ANIME
                     else -> true
@@ -187,24 +181,16 @@ internal fun LanguageSourcePickerCard(
 
                 val base = item.lang.trim().lowercase(Locale.ROOT).substringBefore('-')
                 val langOk = when (effectiveLang) {
-                    // "All languages" still means every source
-                    // the catalog can actually browse.
-                    PICKER_ALL_LANG -> base in listOf("en", "ar", "all", "")
-
-                    // Multilingual sources serve Arabic too;
-                    // they used to vanish under the Arabic pill.
-                    else -> base == effectiveLang || base == "all" || base.isEmpty()
+                    PICKER_ALL_LANG -> base in listOf("en", "ar", "ko")
+                    // Strict display_lang match: never mix English or "all" into Arabic or Korean!
+                    else -> base == effectiveLang
                 }
                 if (!langOk) return@filter false
 
                 q.isEmpty() || item.name.lowercase(Locale.ROOT).contains(q)
             }
             .sortedWith(
-                compareByDescending<LanguageSourceItem> { item ->
-                    effectiveLang != PICKER_ALL_LANG &&
-                        item.lang.trim().lowercase(Locale.ROOT)
-                            .substringBefore('-') == effectiveLang
-                }
+                compareBy<LanguageSourceItem> { it.sortOrder }
                     .thenBy { popularSourceRank(it) }
                     .thenByDescending { it.installed }
                     .thenBy { it.name.lowercase(Locale.ROOT) },
@@ -246,7 +232,7 @@ internal fun LanguageSourcePickerCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            // Step 1: Language pills
+            // Step 1: Language pills (Arabic, English, Korean, All)
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(vertical = 2.dp),
@@ -261,6 +247,9 @@ internal fun LanguageSourcePickerCard(
                         selected = effectiveLang == code,
                         onClick = {
                             selectedLang = code
+                            if (code == "ko") {
+                                selectedSide = PICKER_SIDE_MANGA
+                            }
                             expandedAll = false
                         },
                         label = { Text(text = label) },
@@ -272,18 +261,23 @@ internal fun LanguageSourcePickerCard(
                 }
             }
 
-            // Step 2: Type filter (All / Manga & Manhwa / Anime)
+            // Step 2: Type filter (Korean is strictly Manga/Manhwa only, so Anime chip is hidden)
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                listOf(
-                    PICKER_SIDE_ALL to stringResource(MR.strings.verse_picker_all_languages),
-                    PICKER_SIDE_MANGA to stringResource(MR.strings.work_type_manga),
-                    PICKER_SIDE_ANIME to stringResource(MR.strings.work_type_anime),
-                ).forEach { (sideKey, sideLabel) ->
+                val sideOptions = if (isKorean) {
+                    listOf(PICKER_SIDE_MANGA to stringResource(MR.strings.work_type_manga))
+                } else {
+                    listOf(
+                        PICKER_SIDE_ALL to stringResource(MR.strings.verse_picker_all_languages),
+                        PICKER_SIDE_MANGA to stringResource(MR.strings.work_type_manga),
+                        PICKER_SIDE_ANIME to stringResource(MR.strings.work_type_anime),
+                    )
+                }
+                sideOptions.forEach { (sideKey, sideLabel) ->
                     FilterChip(
-                        selected = selectedSide == sideKey,
+                        selected = effectiveSide == sideKey,
                         onClick = {
                             selectedSide = sideKey
                             expandedAll = false

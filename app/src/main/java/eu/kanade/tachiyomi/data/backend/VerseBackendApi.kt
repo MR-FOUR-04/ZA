@@ -921,8 +921,52 @@ class VerseBackendApi(
         return URLEncoder.encode(segment, Charsets.UTF_8.name()).replace("+", "%20")
     }
 
+    suspend fun getCuratedSourcesCatalog(): List<CuratedSourceDto>? {
+        return try {
+            val request = Request.Builder()
+                .url(config.baseUrl + "/api/sources/catalog")
+                .header("Accept", JSON_MEDIA_TYPE)
+                .header("Cache-Control", "no-cache")
+                .cacheControl(okhttp3.CacheControl.FORCE_NETWORK)
+                .get()
+                .build()
+            client.newCall(request).await().use { response ->
+                if (!response.isSuccessful) return null
+                val body = response.body.string()
+                json.decodeFromString<CuratedSourcesCatalogResponse>(body).sources
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     private companion object {
         const val JSON_MEDIA_TYPE = "application/json"
         val EMPTY_BODY = ByteArray(0).toRequestBody(JSON_MEDIA_TYPE.toMediaType())
     }
 }
+
+@kotlinx.serialization.Serializable
+data class CuratedSourcesCatalogResponse(
+    val ok: Boolean = false,
+    val count: Int = 0,
+    val sources: List<CuratedSourceDto> = emptyList(),
+)
+
+@kotlinx.serialization.Serializable
+data class CuratedSourceDto(
+    val pkg: String,
+    val name: String,
+    @kotlinx.serialization.SerialName("media_type")
+    val mediaType: String,
+    @kotlinx.serialization.SerialName("display_lang")
+    val displayLang: String,
+    val version: String = "",
+    val code: Long = 0,
+    val apk: String = "",
+    val iconUrl: String = "",
+    @kotlinx.serialization.SerialName("sort_order")
+    val sortOrder: Int = 100,
+)
