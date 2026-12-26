@@ -336,7 +336,8 @@ fun FeatureCoachMarkHost(
     LaunchedEffect(show, stepIndex) {
         if (!show) return@LaunchedEffect
         delay(700)
-        if (steps.getOrNull(stepIndex)?.targetId !in targets) {
+        val targetId = steps.getOrNull(stepIndex)?.targetId
+        if (targetId == null || targetId !in targets) {
             advance()
         }
     }

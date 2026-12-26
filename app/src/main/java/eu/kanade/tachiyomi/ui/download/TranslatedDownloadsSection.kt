@@ -149,6 +149,7 @@ fun TranslatedDownloadsContent(
                             Pill(
                                 text = languageDisplayName(record.targetLang),
                                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
                                 text = Formatter.formatShortFileSize(

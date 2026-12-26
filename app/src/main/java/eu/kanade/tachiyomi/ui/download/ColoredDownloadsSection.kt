@@ -352,6 +352,7 @@ private fun ColoredRecordRow(
                             },
                         ),
                         color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
                         text = Formatter.formatShortFileSize(

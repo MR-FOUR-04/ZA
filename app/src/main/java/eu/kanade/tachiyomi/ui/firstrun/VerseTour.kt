@@ -584,7 +584,7 @@ fun VerseTourOverlay(
         if (shownDestination == destination.name) return@LaunchedEffect
         // Updates and Calendar are one screen with two segments:
         // flip the segment in place instead of re-pushing the screen.
-        val updatesPair = setOf(Destination.UPDATES.name, Destination.CALENDAR.name)
+        val updatesPair = setOf<String?>(Destination.UPDATES.name, Destination.CALENDAR.name)
         if (shownDestination in updatesPair && destination.name in updatesPair) {
             shownDestination = destination.name
             if (destination == Destination.CALENDAR) {
