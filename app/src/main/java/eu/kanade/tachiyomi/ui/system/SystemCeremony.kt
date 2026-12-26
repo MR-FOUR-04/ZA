@@ -37,7 +37,7 @@ import kotlin.math.sin
  * Rank-up ceremony: the signature System moment. Screen darkens,
  * light rays burst from the emblem, particles rise, the new rank
  * slams in with a shockwave ring, then settles with a slow glow.
- * Tap anywhere to dismiss. No sound, no chance, no FOMO — pure
+ * Tap anywhere to continue. No sound, no chance, no FOMO — pure
  * earned celebration, Solo Leveling style.
  */
 @Composable
