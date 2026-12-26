@@ -46,13 +46,9 @@ object HeaderSanitizer {
      * Structural characters (`:/?#[]@!$&'()*+,;=-._~%`) are preserved.
      */
 
-    /**
-     * Join a source-relative work URL to its base URL safely.
-     * Some sources store a bare numeric id as the work URL;
-     * naive concatenation produced "https://site.com31342"
-     * (ERR_NAME_NOT_RESOLVED). Bare ids open the source root,
-     * where the user can still complete verification.
-     */
+    // Join a source-relative work URL to its base URL safely.
+    // Bare numeric ids open the source root instead of producing
+    // malformed "https://site.com31342" links.
     fun resolveSourceUrl(baseUrl: String, url: String): String {
         val trimmed = url.trim()
         if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
