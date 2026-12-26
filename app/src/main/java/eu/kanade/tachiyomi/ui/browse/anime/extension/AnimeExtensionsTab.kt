@@ -15,7 +15,6 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.browse.anime.AnimeExtensionScreen
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabContent
-import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
 import eu.kanade.tachiyomi.ui.browse.anime.extension.details.AnimeExtensionDetailsScreen
@@ -28,7 +27,6 @@ import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.label_anime_extensions
 import tachiyomi.i18n.ext_confirm_remove
 import tachiyomi.i18n.ext_remove
-import tachiyomi.i18n.extensionStores
 import tachiyomi.i18n.remove_private_extension_message
 import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
@@ -55,10 +53,6 @@ fun animeExtensionsTab(
                         AnimeExtensionFilterScreen(),
                     )
                 },
-            ),
-            AppBar.OverflowAction(
-                title = stringResource(MR.strings.extensionStores),
-                onClick = { navigator.push(AnimeExtensionStoresScreen()) },
             ),
         ),
         content = { contentPadding, _ ->

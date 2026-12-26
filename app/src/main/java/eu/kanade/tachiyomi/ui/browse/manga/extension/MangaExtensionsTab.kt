@@ -15,7 +15,6 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.browse.manga.MangaExtensionScreen
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabContent
-import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.tachiyomi.extension.manga.model.MangaExtension
 import eu.kanade.tachiyomi.ui.browse.manga.extension.details.MangaExtensionDetailsScreen
@@ -28,7 +27,6 @@ import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.i18n.aniyomi.label_manga_extensions
 import tachiyomi.i18n.ext_confirm_remove
 import tachiyomi.i18n.ext_remove
-import tachiyomi.i18n.label_extension_repos
 import tachiyomi.i18n.remove_private_extension_message
 import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.i18n.stringResource
@@ -51,10 +49,6 @@ fun mangaExtensionsTab(
             AppBar.OverflowAction(
                 title = stringResource(MR.strings.action_filter),
                 onClick = { navigator.push(MangaExtensionFilterScreen()) },
-            ),
-            AppBar.OverflowAction(
-                title = stringResource(MR.strings.label_extension_repos),
-                onClick = { navigator.push(MangaExtensionStoresScreen()) },
             ),
         ),
         content = { contentPadding, _ ->

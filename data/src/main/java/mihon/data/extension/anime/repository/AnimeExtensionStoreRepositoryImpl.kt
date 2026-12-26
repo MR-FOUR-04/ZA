@@ -7,6 +7,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import logcat.LogPriority
@@ -29,36 +30,40 @@ class AnimeExtensionStoreRepositoryImpl(
     init {
         repoScope.launch {
             try {
+                purgeExternalStores()
                 val existingStores = handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }
                 if (existingStores.isEmpty()) {
-                    // Verse ships clean: only the legal self-hosted store is enabled
-                    // by default. Community catalogs (Yuzono, SalmanBappi, ...) are
-                    // never pre-seeded; the user adds them explicitly from the
-                    // community-store directory. Secozzi verified live 2026-12-17:
-                    // repo.json carries index_v2 -> index.pb, which
-                    // AnimeExtensionStoreService.fetch follows from the legacy URL.
-                    val defaultAnimeRepos = listOf(
-                        CommunityStoreCatalog.secozzi.storeUrl,
-                    )
-                    defaultAnimeRepos.forEach { repoUrl ->
-                        insert(repoUrl).onFailure {
-                            logcat(LogPriority.ERROR, it) {
-                                "Failed to pre-populate default anime extension store '$repoUrl'"
-                            }
+                    // Only Asgard Verse curated Worker repo is ever seeded.
+                    insert(CommunityStoreCatalog.verseAnime.storeUrl).onFailure {
+                        logcat(LogPriority.ERROR, it) {
+                            "Failed to pre-populate curated anime extension store"
                         }
                     }
                 }
             } catch (e: Exception) {
-                logcat(LogPriority.ERROR, e) { "Failed to pre-populate default anime extension stores" }
+                logcat(LogPriority.ERROR, e) { "Failed to sync curated anime extension store" }
             }
         }
     }
 
+    private suspend fun purgeExternalStores() {
+        val existing = handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }
+        existing
+            .filterNot { CommunityStoreCatalog.isCuratedRepoUrl(it.indexUrl) }
+            .forEach { store ->
+                handler.await { extension_storeQueries.delete(store.indexUrl) }
+            }
+    }
+
     override suspend fun insert(indexUrl: String): Result<Unit> {
+        if (!CommunityStoreCatalog.isCuratedRepoUrl(indexUrl)) {
+            return Result.failure(SecurityException("External extension repositories are disabled."))
+        }
         return service.fetch(indexUrl).mapCatching { upsert(it) }
     }
 
     override suspend fun insertFromPreference(indexUrl: String, name: String) {
+        if (!CommunityStoreCatalog.isCuratedRepoUrl(indexUrl)) return
         handler.await {
             extension_storeQueries.upsert(
                 indexUrl = indexUrl,
@@ -75,21 +80,25 @@ class AnimeExtensionStoreRepositoryImpl(
 
     override suspend fun refreshAll() {
         try {
-            handler.awaitList { extension_storeQueries.getAll() }.forEach { store ->
-                service.fetch(store.index_url)
-                    .mapCatching { upsert(it) }
-                    .onFailure {
-                        logcat(LogPriority.ERROR, it) {
-                            "Failed to refresh extension store '${store.name} (${store.index_url})'"
+            purgeExternalStores()
+            handler.awaitList { extension_storeQueries.getAll() }
+                .filter { CommunityStoreCatalog.isCuratedRepoUrl(it.index_url) }
+                .forEach { store ->
+                    service.fetch(store.index_url)
+                        .mapCatching { upsert(it) }
+                        .onFailure {
+                            logcat(LogPriority.ERROR, it) {
+                                "Failed to refresh extension store '${store.name} (${store.index_url})'"
+                            }
                         }
-                    }
-            }
+                }
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
         }
     }
 
     private suspend fun upsert(store: AnimeExtensionStore) {
+        if (!CommunityStoreCatalog.isCuratedRepoUrl(store.indexUrl)) return
         handler.await {
             extension_storeQueries.upsert(
                 indexUrl = store.indexUrl,
@@ -109,13 +118,11 @@ class AnimeExtensionStoreRepositoryImpl(
     }
 
     override suspend fun fetchExtensionsWithReport(): StoreFetchReport<AnimeExtension.Available> {
-        // Return the full catalog. NSFW visibility is preference-controlled in
-        // GetAnimeExtensionsByType, so manually installed extensions keep
-        // updates. Per-store failures are reported so the UI can show them
-        // with a retry instead of a silently empty list.
         return try {
+            purgeExternalStores()
             supervisorScope {
                 val results = handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }
+                    .filter { CommunityStoreCatalog.isCuratedRepoUrl(it.indexUrl) }
                     .map { store ->
                         async {
                             store to service.getExtensions(store).onFailure {
@@ -156,14 +163,16 @@ class AnimeExtensionStoreRepositoryImpl(
 
     override suspend fun getAll(): List<AnimeExtensionStore> {
         return handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }
+            .filter { CommunityStoreCatalog.isCuratedRepoUrl(it.indexUrl) }
     }
 
     override fun getAllAsFlow(): Flow<List<AnimeExtensionStore>> {
         return handler.subscribeToList { extension_storeQueries.getAll(::extensionStoreMapper) }
+            .map { list -> list.filter { CommunityStoreCatalog.isCuratedRepoUrl(it.indexUrl) } }
     }
 
     override fun getCountAsFlow(): Flow<Long> {
-        return handler.subscribeToOne { extension_storeQueries.getCount() }
+        return getAllAsFlow().map { it.size.toLong() }
     }
 
     override suspend fun remove(indexUrl: String) {

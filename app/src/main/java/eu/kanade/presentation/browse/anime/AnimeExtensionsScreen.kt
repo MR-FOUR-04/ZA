@@ -56,7 +56,6 @@ import eu.kanade.presentation.browse.manga.StoreMatchBanner
 import eu.kanade.presentation.components.WarningBanner
 import eu.kanade.presentation.entries.components.DotSeparatorNoSpaceText
 import eu.kanade.presentation.more.settings.screen.SettingsBrowseScreen
-import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
 import eu.kanade.presentation.more.settings.screen.browse.CommunityStoresScreen
 import eu.kanade.presentation.util.animateItemFastScroll
 import eu.kanade.presentation.util.rememberRequestPackageInstallsPermissionState
@@ -88,7 +87,6 @@ import tachiyomi.i18n.ext_untrusted
 import tachiyomi.i18n.ext_update
 import tachiyomi.i18n.ext_update_all
 import tachiyomi.i18n.ext_updates_pending
-import tachiyomi.i18n.extensionStores
 import tachiyomi.i18n.no_results_found
 import tachiyomi.i18n.store_fetch_failed_title
 import tachiyomi.i18n.verse_ext_failed_broken
@@ -166,11 +164,6 @@ fun AnimeExtensionScreen(
                                     stringRes = MR.strings.communityStores_title,
                                     icon = Icons.Outlined.Public,
                                     onClick = { navigator.push(CommunityStoresScreen()) },
-                                ),
-                                EmptyScreenAction(
-                                    stringRes = MR.strings.extensionStores,
-                                    icon = Icons.Outlined.Settings,
-                                    onClick = { navigator.push(AnimeExtensionStoresScreen()) },
                                 ),
                             ),
                         )

@@ -2,29 +2,18 @@ package eu.kanade.presentation.more.settings.screen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.more.settings.Preference
-import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
-import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
 import kotlinx.collections.immutable.persistentListOf
-import mihon.domain.extension.anime.interactor.GetAnimeExtensionStoreCountAsFlow
-import mihon.domain.extension.manga.interactor.GetMangaExtensionStoreCountAsFlow
-import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
-import tachiyomi.i18n.aniyomi.label_anime_extension_repos
-import tachiyomi.i18n.aniyomi.label_manga_extension_repos
 import tachiyomi.i18n.aniyomi.pref_hide_in_anime_library_items
 import tachiyomi.i18n.aniyomi.pref_hide_in_manga_library_items
 import tachiyomi.i18n.browse
 import tachiyomi.i18n.label_sources
-import tachiyomi.i18n.num_repos
-import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
@@ -37,14 +26,9 @@ object SettingsBrowseScreen : SearchableSettings {
 
     @Composable
     override fun getPreferences(): List<Preference> {
-        val navigator = LocalNavigator.currentOrThrow
+        LocalNavigator.currentOrThrow
 
         val sourcePreferences = remember { Injekt.get<SourcePreferences>() }
-        val getMangaExtensionStoreCountAsFlow = remember { Injekt.get<GetMangaExtensionStoreCountAsFlow>() }
-        val getExtensionStoreCountAsFlow = remember { Injekt.get<GetAnimeExtensionStoreCountAsFlow>() }
-
-        val mangaReposCount by getMangaExtensionStoreCountAsFlow().collectAsState(0)
-        val animeReposCount by getExtensionStoreCountAsFlow().collectAsState(0)
 
         return listOf(
             Preference.PreferenceGroup(
@@ -58,30 +42,7 @@ object SettingsBrowseScreen : SearchableSettings {
                         preference = sourcePreferences.hideInMangaLibraryItems(),
                         title = stringResource(AYMR.strings.pref_hide_in_manga_library_items),
                     ),
-                    Preference.PreferenceItem.TextPreference(
-                        title = stringResource(AYMR.strings.label_anime_extension_repos),
-                        subtitle = pluralStringResource(
-                            MR.plurals.num_repos,
-                            animeReposCount.toInt(),
-                            animeReposCount,
-                        ),
-                        onClick = {
-                            navigator.push(AnimeExtensionStoresScreen())
-                        },
-                    ),
-                    Preference.PreferenceItem.TextPreference(
-                        title = stringResource(AYMR.strings.label_manga_extension_repos),
-                        subtitle = pluralStringResource(
-                            MR.plurals.num_repos,
-                            mangaReposCount.toInt(),
-                            mangaReposCount,
-                        ),
-                        onClick = {
-                            navigator.push(MangaExtensionStoresScreen())
-                        },
-                    ),
-                    // Community stores live in the Sources room; no
-                    // second entry point here (it only looped back).
+                    // Extension repositories are managed exclusively by Asgard Verse.
                 ),
             ),
 

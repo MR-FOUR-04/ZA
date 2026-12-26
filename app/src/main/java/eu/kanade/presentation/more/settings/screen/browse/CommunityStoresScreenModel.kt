@@ -428,7 +428,7 @@ class CommunityStoresScreenModel(
 
         val seenPkgs = mutableSetOf<String>()
         val items = mutableListOf<LanguageSourceItem>()
-        val publicStores = CommunityStoreCatalog.entries.filter { !it.selfHosted }
+        val publicStores = listOf(CommunityStoreCatalog.verseManga, CommunityStoreCatalog.verseAnime)
 
         // Manga / Manhwa / Manhua sources (strictly safe, curated AR 10 / EN 20)
         val filteredManga = eu.kanade.tachiyomi.extension.util.SafeExtensionFilter.filterMangaList(

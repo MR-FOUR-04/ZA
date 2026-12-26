@@ -84,8 +84,6 @@ import eu.kanade.presentation.components.AppStateBanners
 import eu.kanade.presentation.components.DownloadedOnlyBannerBackgroundColor
 import eu.kanade.presentation.components.IncognitoModeBannerBackgroundColor
 import eu.kanade.presentation.components.IndexingBannerBackgroundColor
-import eu.kanade.presentation.more.settings.screen.browse.AnimeExtensionStoresScreen
-import eu.kanade.presentation.more.settings.screen.browse.MangaExtensionStoresScreen
 import eu.kanade.presentation.theme.verseGoldTextColor
 import eu.kanade.presentation.util.AssistContentScreen
 import eu.kanade.presentation.util.DefaultNavigatorScreenTransition
@@ -1443,26 +1441,12 @@ class MainActivity : BaseActivity() {
                         navigator.popUntilRoot()
                         navigator.push(VerseRestoreScreen(data.toString()))
                     }
-                    // Deep link to add anime extension repo.
-                    // Only https repo URLs: a plain-http (or
-                    // file/javascript) repo index would let a
-                    // network attacker or another app feed
-                    // extension code into the confirm flow.
-                    else if (intent.isAddAnimeExtensionStoreIntent()) {
-                        intent.data?.getQueryParameter("url")
-                            ?.takeIf { it.startsWith("https://", ignoreCase = true) }
-                            ?.let { repoUrl ->
-                                navigator.popUntilRoot()
-                                navigator.push(AnimeExtensionStoresScreen(repoUrl))
-                            }
-                    } // Deep link to add extension repo
-                    else if (intent.scheme == "tachiyomi" && intent.data?.host == "add-repo") {
-                        intent.data?.getQueryParameter("url")
-                            ?.takeIf { it.startsWith("https://", ignoreCase = true) }
-                            ?.let { repoUrl ->
-                                navigator.popUntilRoot()
-                                navigator.push(MangaExtensionStoresScreen(repoUrl))
-                            }
+                    // External add-repo deep links are disabled: sources are curated exclusively by Asgard Verse.
+                    else if (
+                        intent.isAddAnimeExtensionStoreIntent() ||
+                        (intent.scheme == "tachiyomi" && intent.data?.host == "add-repo")
+                    ) {
+                        // Intentionally ignored.
                     }
                     // A cbz/epub/video file opened from another
                     // app: copy it into the local source, then

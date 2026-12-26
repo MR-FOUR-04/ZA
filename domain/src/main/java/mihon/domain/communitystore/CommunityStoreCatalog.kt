@@ -17,6 +17,13 @@ import mihon.domain.communitystore.model.CommunityStore.Side
  */
 object CommunityStoreCatalog {
 
+    const val CURATED_REPO_HOST = "verse-backend.priyasharma123150.workers.dev"
+
+    fun isCuratedRepoUrl(url: String): Boolean {
+        val trimmed = url.trim().lowercase()
+        return trimmed.startsWith("https://$CURATED_REPO_HOST/repo/")
+    }
+
     val secozzi = CommunityStore(
         id = "secozzi",
         side = Side.ANIME,

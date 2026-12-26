@@ -160,57 +160,14 @@ object SafeExtensionFilter {
     private const val CURATED_WORKER_HOST = "verse-backend.priyasharma123150.workers.dev"
 
     fun filterMangaList(extensions: List<MangaExtension.Available>): List<MangaExtension.Available> {
-        val fromCurated = extensions
+        return extensions
             .filter { !it.isNsfw && it.store.indexUrl.contains(CURATED_WORKER_HOST) }
             .distinctBy { it.pkgName }
-        if (fromCurated.isNotEmpty()) {
-            return fromCurated
-        }
-
-        val safe = extensions
-            .filter { filterMangaExtensions(it.pkgName, it.lang, it.isNsfw) }
-            .distinctBy { it.pkgName }
-
-        val arList = safe
-            .filter { baseLang(it.lang) == "ar" }
-            .sortedBy { rankInGroups(it.pkgName, ALLOWED_AR_MANGA_GROUPS) }
-            .take(MAX_AR_MANGA)
-
-        val enList = safe
-            .filter { baseLang(it.lang) != "ar" }
-            .sortedBy { rankInGroups(it.pkgName, ALLOWED_EN_MANGA_GROUPS) }
-            .take(MAX_EN_MANGA)
-
-        return enList + arList
     }
 
     fun filterAnimeList(extensions: List<AnimeExtension.Available>): List<AnimeExtension.Available> {
-        val fromCurated = extensions
+        return extensions
             .filter { !it.isNsfw && it.store.indexUrl.contains(CURATED_WORKER_HOST) }
             .distinctBy { it.pkgName }
-        if (fromCurated.isNotEmpty()) {
-            return fromCurated
-        }
-
-        val safe = extensions
-            .filter { filterAnimeExtensions(it.pkgName, it.lang, it.isNsfw, it.name) }
-            .distinctBy { it.pkgName }
-
-        val arList = safe
-            .filter { baseLang(it.lang) == "ar" }
-            .sortedWith(
-                compareBy<AnimeExtension.Available> {
-                    val rank = rankInGroups(it.pkgName, ALLOWED_AR_ANIME_GROUPS)
-                    if (rank >= 0) rank else Int.MAX_VALUE
-                }.thenBy { it.name.lowercase(Locale.ROOT) },
-            )
-            .take(MAX_AR_ANIME)
-
-        val enList = safe
-            .filter { baseLang(it.lang) != "ar" }
-            .sortedBy { rankInGroups(it.pkgName, ALLOWED_EN_ANIME_GROUPS) }
-            .take(MAX_EN_ANIME)
-
-        return enList + arList
     }
 }
