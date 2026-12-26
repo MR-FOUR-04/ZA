@@ -174,6 +174,7 @@ fun SystemQuestHost(
                             SystemVisuals.alertRed.copy(alpha = glow),
                         ),
                     ),
+                    shape = RoundedCornerShape(0.dp),
                 ).padding(20.dp),
             contentAlignment = Alignment.Center,
         ) {
