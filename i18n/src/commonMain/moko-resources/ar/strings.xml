@@ -432,8 +432,8 @@
     <string name="pref_category_nsfw_content">محتوى +18</string>
     <string name="pref_show_nsfw_source">اعرض في قوائم المصادر والامتدادات</string>
     <string name="pref_manga_content_tier">مستوى المحتوى</string>
-    <string name="pref_manga_content_tier_safe_only">إخفاء الهنتاي فقط</string>
-    <string name="pref_manga_content_tier_all">الكل بما فيه الهنتاي</string>
+    <string name="pref_manga_content_tier_safe_only">إخفاء الهنتاي واليوري والياوي</string>
+    <string name="pref_manga_content_tier_all">الكل بما فيه الهنتاي واليوري والياوي</string>
     <string name="unified_search_title">بحث موحّد</string>
     <string name="unified_search_hint">ابحث في كل مصادرك…</string>
     <string name="unified_search_tab_all">الكل</string>
@@ -1057,7 +1057,7 @@
     <string name="verse_profile_group_help">المساعدة وحول</string>
     <string name="verse_profile_advanced">متقدم</string>
     <string name="verse_profile_advanced_subtitle">القارئ والمشغّل والمزيد</string>
-    <string name="verse_profile_content_tier_message">إخفاء الهنتاي يخفي فقط عناوين الهنتاي الصريحة. الأعمال الناضجة والإيتشي والعنيفة +18 تبقى ظاهرة. إظهار كل شيء يطلب تأكيد جهازك.</string>
+    <string name="verse_profile_content_tier_message">الإخفاء يخفي فقط عناوين الهنتاي واليوري والياوي الصريحة. الأعمال الناضجة والإيتشي والعنيفة +18 تبقى ظاهرة. إظهار كل شيء يطلب تأكيد جهازك.</string>
 
     
     <string name="verse_first_run_title">اختر لغتك</string>
@@ -1946,7 +1946,7 @@
     <string name="verse_onboard_welcome_title">مرحبًا بك في Verse</string>
     <string name="verse_onboard_welcome_body">مانهوا ومانغا وأنمي في مكتبة واحدة. اقرأ وشاهد كل شيء في مكان واحد وببحث واحد.</string>
     <string name="verse_onboard_sources_title">أضف مصادرك</string>
-    <string name="verse_onboard_sources_body">لا يحتوي Verse على كتالوج مدمج: أنت تضيف المصادر التي تحبها. الإنجليزية والعربية جاهزتان افتراضيًا، والبحث يخلط كل مصادرك معًا دون فوضى في طريقك. إعداد المحتوى يخفي الهنتاي الصريح فقط؛ الأعمال الناضجة تبقى ظاهرة.</string>
+    <string name="verse_onboard_sources_body">لا يحتوي Verse على كتالوج مدمج: أنت تضيف المصادر التي تحبها. الإنجليزية والعربية جاهزتان افتراضيًا، والبحث يخلط كل مصادرك معًا دون فوضى في طريقك. إعداد المحتوى يخفي الهنتاي واليوري والياوي الصريح فقط؛ الأعمال الناضجة تبقى ظاهرة.</string>
     <string name="verse_onboard_translate_title">ترجم أي فصل</string>
     <string name="verse_onboard_translate_body">اقرأ الفصل بلغتك، مع النص الجديد داخل الفقاعات. ضع حتى 50 فصلًا في القائمة واختر التحميل للقراءة دون إنترنت أو الأونلاين فقط. الحد: 50 فصلًا مترجمًا في اليوم لكل جهاز، لأن الترجمة بالذكاء الاصطناعي تكلف وقت خوادم.</string>
     <string name="verse_onboard_import_title">اجلب مكتبتك</string>
@@ -1999,8 +1999,8 @@
     <string name="verse_calendar_filter_anime">أنمي</string>
     <string name="verse_calendar_filter_manga">مانغا</string>
     <string name="verse_calendar_generic_work">عمل في مكتبتك</string>
-    <string name="verse_calendar_hide_adult_titles">إخفاء عناوين الهنتاي في الإشعارات</string>
-    <string name="verse_calendar_hide_adult_titles_body">تظهر أعمال الهنتاي الصريحة بتسمية عامة بدل عنوانها. الأعمال الناضجة تحتفظ بعنوانها.</string>
+    <string name="verse_calendar_hide_adult_titles">إخفاء عناوين الهنتاي واليوري والياوي في الإشعارات</string>
+    <string name="verse_calendar_hide_adult_titles_body">تظهر أعمال الهنتاي واليوري والياوي الصريحة بتسمية عامة بدل عنوانها. الأعمال الناضجة تحتفظ بعنوانها.</string>
     <string name="verse_calendar_insufficient_hint">سجل الفصول غير كافٍ بعد للتنبؤ بتواريخ %1$d من أعمال المانغا في مكتبتك.</string>
     <string name="verse_calendar_irregular">جدول غير منتظم</string>
     <string name="verse_calendar_load_failed">تعذّر تحميل التقويم. تحقق من الاتصال وحاول مجددًا.</string>
@@ -2107,7 +2107,7 @@
     <string name="verse_stats_active_days">الأيام النشطة</string>
     <string name="verse_stats_active_time">وقت النشاط</string>
     <string name="verse_stats_activity_heatmap">النشاط</string>
-    <string name="verse_stats_adult_work_hidden">عمل هنتاي مخفي</string>
+    <string name="verse_stats_adult_work_hidden">عمل مخفي (هنتاي/يوري/ياوي)</string>
     <string name="verse_stats_avg_session">متوسط الجلسة</string>
     <string name="verse_stats_best_day">أفضل يوم</string>
     <string name="verse_stats_chapters_read">الفصول المقروءة</string>
@@ -2125,7 +2125,7 @@
     <string name="verse_stats_hide_genres">إخفاء الأنواع</string>
     <string name="verse_stats_hide_time">إخفاء الوقت</string>
     <string name="verse_stats_hide_titles">إخفاء العناوين</string>
-    <string name="verse_stats_include_adult_titles">تضمين عناوين الهنتاي</string>
+    <string name="verse_stats_include_adult_titles">تضمين عناوين الهنتاي واليوري والياوي</string>
     <string name="verse_stats_level">المستوى %1$d</string>
     <string name="verse_stats_level_label">المستوى</string>
     <string name="verse_stats_level_title_1">قارئ جديد</string>
@@ -2192,7 +2192,7 @@
     <string name="verse_wrapped_persona_verse_reader">قارئ Verse</string>
     <string name="verse_wrapped_warming_up">Wrapped الخاص بك يستعد. اقرأ قليلًا بعد وسيُفتح.</string>
     <string name="verse_wrapped_year">السنة</string>
-    <string name="verse_party_adult_blocked">هذه الجلسة لعمل هنتاي صريح ومخفية بإعداد المحتوى عندك. الأعمال الناضجة ليست محجوبة.</string>
+    <string name="verse_party_adult_blocked">هذه الجلسة لعمل هنتاي أو يوري أو ياوي ومخفية بإعداد المحتوى عندك. الأعمال الناضجة ليست محجوبة.</string>
     <string name="verse_party_bar_create">بدء جلسة</string>
     <string name="verse_party_bar_host_syncing">أنت المضيف وتقوم بالمزامنة</string>
     <string name="verse_party_bar_members">%1$d متصل من %2$d</string>

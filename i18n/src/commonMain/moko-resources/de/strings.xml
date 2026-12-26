@@ -856,8 +856,8 @@
 
     
     <string name="pref_manga_content_tier">Inhaltsstufe</string>
-    <string name="pref_manga_content_tier_safe_only">Nur Hentai ausblenden</string>
-    <string name="pref_manga_content_tier_all">Alles, einschließlich Hentai</string>
+    <string name="pref_manga_content_tier_safe_only">Hentai, Yuri und Yaoi ausblenden</string>
+    <string name="pref_manga_content_tier_all">Alles, einschließlich Hentai, Yuri und Yaoi</string>
     <string name="unified_search_title">Einheitliche Suche</string>
     <string name="unified_search_hint">Alle Quellen durchsuchen…</string>
     <string name="unified_search_tab_all">Alle</string>
@@ -1093,7 +1093,7 @@
     <string name="verse_profile_group_help">Hilfe und Info</string>
     <string name="verse_profile_advanced">Erweitert</string>
     <string name="verse_profile_advanced_subtitle">Reader, Player und mehr</string>
-    <string name="verse_profile_content_tier_message">Hentai auszublenden blendet nur explizite Hentai-Titel aus. Reife, Ecchi- und gewalttätige 18+-Werke bleiben sichtbar. Alles anzuzeigen erfordert eine Bestätigung auf deinem Gerät.</string>
+    <string name="verse_profile_content_tier_message">Ausblenden versteckt nur explizite Hentai-, Yuri- und Yaoi-Titel. Reife, Ecchi- und gewalttätige 18+-Werke bleiben sichtbar. Alles anzuzeigen erfordert die Bestätigung Ihres Geräts.</string>
 
     
     <string name="verse_first_run_title">Wähle deine Sprache</string>
@@ -1981,7 +1981,7 @@
     <string name="verse_onboard_welcome_title">Willkommen bei Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, Manga und Anime in einer Bibliothek. Lies und schau alles an einem Ort, mit einer einzigen Suche.</string>
     <string name="verse_onboard_sources_title">Füge deine Quellen hinzu</string>
-    <string name="verse_onboard_sources_body">Verse hat keinen eingebauten Katalog: Du fügst die Quellen hinzu, die du magst. Englisch und Arabisch sind standardmäßig bereit, und die Suche mischt alle deine Quellen zusammen, ganz ohne Durcheinander. Die Inhaltseinstellung blendet nur explizites Hentai aus; reife Werke bleiben sichtbar.</string>
+    <string name="verse_onboard_sources_body">Verse hat keinen eingebauten Katalog: Sie fügen die Quellen hinzu, die Sie mögen. Englisch und Arabisch sind standardmäßig bereit, und die Suche mischt alle Ihre Quellen ohne Durcheinander. Nur explizites Hentai, Yuri und Yaoi wird durch die Inhaltseinstellung ausgeblendet; reife Werke bleiben sichtbar.</string>
     <string name="verse_onboard_translate_title">Übersetze jedes Kapitel</string>
     <string name="verse_onboard_translate_body">Lies ein Kapitel in deiner Sprache, mit dem neuen Text direkt in den Sprechblasen. Stelle bis zu 50 Kapitel in die Warteschlange und wähle Offline-Download oder nur online. Limit: 50 übersetzte Kapitel pro Tag und Gerät, weil KI-Übersetzung Serverzeit kostet.</string>
     <string name="verse_onboard_import_title">Bring deine Bibliothek mit</string>
@@ -2034,8 +2034,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Ein Werk in deiner Bibliothek</string>
-    <string name="verse_calendar_hide_adult_titles">Hentai-Titel in Benachrichtigungen ausblenden</string>
-    <string name="verse_calendar_hide_adult_titles_body">Explizite Hentai-Werke erscheinen mit einer allgemeinen Bezeichnung statt ihres Titels. Reife Werke behalten ihren Titel.</string>
+    <string name="verse_calendar_hide_adult_titles">Hentai-, Yuri- und Yaoi-Titel in Benachrichtigungen ausblenden</string>
+    <string name="verse_calendar_hide_adult_titles_body">Explizite Hentai-, Yuri- und Yaoi-Werke werden mit einer allgemeinen Bezeichnung statt ihres Titels angezeigt. Reife Werke behalten ihren Titel.</string>
     <string name="verse_calendar_insufficient_hint">Noch nicht genug Kapitelverlauf, um Termine für %1$d Manga in deiner Bibliothek vorherzusagen.</string>
     <string name="verse_calendar_irregular">unregelmäßiger Zeitplan</string>
     <string name="verse_calendar_load_failed">Der Kalender konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
@@ -2142,7 +2142,7 @@
     <string name="verse_stats_active_days">Aktive Tage</string>
     <string name="verse_stats_active_time">Aktive Zeit</string>
     <string name="verse_stats_activity_heatmap">Aktivität</string>
-    <string name="verse_stats_adult_work_hidden">Hentai-Werk ausgeblendet</string>
+    <string name="verse_stats_adult_work_hidden">Ausgeblendetes Werk (Hentai/Yuri/Yaoi)</string>
     <string name="verse_stats_avg_session">Durchschnittliche Sitzung</string>
     <string name="verse_stats_best_day">Bester Tag</string>
     <string name="verse_stats_chapters_read">Gelesene Kapitel</string>
@@ -2160,7 +2160,7 @@
     <string name="verse_stats_hide_genres">Genres ausblenden</string>
     <string name="verse_stats_hide_time">Zeit ausblenden</string>
     <string name="verse_stats_hide_titles">Titel ausblenden</string>
-    <string name="verse_stats_include_adult_titles">Hentai-Titel einbeziehen</string>
+    <string name="verse_stats_include_adult_titles">Hentai-, Yuri- und Yaoi-Titel einbeziehen</string>
     <string name="verse_stats_level">Stufe %1$d</string>
     <string name="verse_stats_level_label">Stufe</string>
     <string name="verse_stats_level_title_1">Leseneuling</string>
@@ -2227,7 +2227,7 @@
     <string name="verse_wrapped_persona_verse_reader">Verse-Leser</string>
     <string name="verse_wrapped_warming_up">Dein Wrapped wärmt sich auf. Lies noch ein wenig mehr, und es wird freigeschaltet.</string>
     <string name="verse_wrapped_year">Jahr</string>
-    <string name="verse_party_adult_blocked">Diese Party ist für ein explizites Hentai-Werk und durch deine Inhaltseinstellung ausgeblendet. Reife Werke sind nicht blockiert.</string>
+    <string name="verse_party_adult_blocked">Diese Sitzung ist für ein Hentai-, Yuri- oder Yaoi-Werk und durch Ihre Inhaltseinstellung ausgeblendet. Reife Werke werden nicht blockiert.</string>
     <string name="verse_party_bar_create">Party starten</string>
     <string name="verse_party_bar_host_syncing">Du bist Host und synchronisierst</string>
     <string name="verse_party_bar_members">%1$d von %2$d online</string>
