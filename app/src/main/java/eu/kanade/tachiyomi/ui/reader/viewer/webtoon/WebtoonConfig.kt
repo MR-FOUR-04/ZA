@@ -8,7 +8,6 @@ import eu.kanade.tachiyomi.ui.reader.viewer.navigation.EdgeNavigation
 import eu.kanade.tachiyomi.ui.reader.viewer.navigation.KindlishNavigation
 import eu.kanade.tachiyomi.ui.reader.viewer.navigation.LNavigation
 import eu.kanade.tachiyomi.ui.reader.viewer.navigation.RightAndLeftNavigation
-import eu.kanade.tachiyomi.ui.reader.viewer.navigation.TapDownNavigation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -105,20 +104,12 @@ class WebtoonConfig(
     }
 
     override fun defaultNavigation(): ViewerNavigation {
-        return LNavigation()
+        return DisabledNavigation()
     }
 
     override fun updateNavigation(navigationMode: Int) {
-        this.navigator = when (navigationMode) {
-            0 -> defaultNavigation()
-            1 -> LNavigation()
-            2 -> KindlishNavigation()
-            3 -> EdgeNavigation()
-            4 -> RightAndLeftNavigation()
-            5 -> DisabledNavigation()
-            6 -> TapDownNavigation()
-            else -> defaultNavigation()
-        }
+        // Tap-to-scroll removed entirely: taps only toggle the UI.
+        navigator = DisabledNavigation()
         navigationModeChangedListener?.invoke()
     }
 }
