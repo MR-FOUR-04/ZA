@@ -812,6 +812,7 @@ class ReaderViewModel @JvmOverloads constructor(
      * vertical continuous scrolling ([ReadingMode.WEBTOON]) instead of paged mode.
      */
     fun getMangaReadingMode(resolveDefault: Boolean = true): Int {
+        readerPreferences.applyVerseReaderDefaultsOnce()
         val default = readerPreferences.defaultReadingMode().get()
         val readingMode = ReadingMode.fromPreference(manga?.readingMode?.toInt())
         return when {

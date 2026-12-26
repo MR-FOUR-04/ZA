@@ -54,6 +54,22 @@ class ReaderPreferences(
 
     fun showReadingMode() = preferenceStore.getBoolean("pref_show_reading_mode", true)
 
+    /**
+     * Owner default for everyone: pages full screen width, vertical
+     * scroll down only. Applied once (existing installs included);
+     * afterwards the user's own settings choices persist.
+     */
+    fun applyVerseReaderDefaultsOnce() {
+        val applied = preferenceStore.getBoolean("pref_verse_reader_defaults_v2", false)
+        if (!applied.get()) {
+            defaultReadingMode().set(ReadingMode.WEBTOON.flagValue)
+            imageScaleType().set(2) // Fit width
+            webtoonSidePadding().set(WEBTOON_PADDING_MIN)
+            cropBordersWebtoon().set(true)
+            applied.set(true)
+        }
+    }
+
     fun readerModeHintSeen() = preferenceStore.getBoolean("pref_verse_reader_mode_hint_seen", false)
 
     /** Target language for AI chapter translation; empty means follow the app language. */
@@ -70,7 +86,7 @@ class ReaderPreferences(
 
     fun defaultReadingMode() = preferenceStore.getInt(
         "pref_default_reading_mode_key",
-        ReadingMode.RIGHT_TO_LEFT.flagValue,
+        ReadingMode.WEBTOON.flagValue,
     )
 
     fun defaultOrientationType() = preferenceStore.getInt(
@@ -83,7 +99,7 @@ class ReaderPreferences(
         true,
     )
 
-    fun imageScaleType() = preferenceStore.getInt("pref_image_scale_type_key", 1)
+    fun imageScaleType() = preferenceStore.getInt("pref_image_scale_type_key", 2)
 
     fun zoomStart() = preferenceStore.getInt("pref_zoom_start_key", 1)
 

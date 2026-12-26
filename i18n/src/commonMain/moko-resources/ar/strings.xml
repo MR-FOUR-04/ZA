@@ -1645,7 +1645,7 @@
     <string name="verse_picker_loading">جارٍ تحميل المصادر المتاحة...</string>
     <string name="verse_picker_empty_lang">لم يتم العثور على مصادر لهذه اللغة حالياً. جرّب لغة أخرى أو أعد المحاولة.</string>
     <string name="verse_sources_advanced_stores">المتاجر المتقدمة والإضافات</string>
-    <string name="verse_reader_mode_tip">تفتح المانهوا تلقائياً بوضع التمرير العمودي المتواصل. يمكنك تغيير نمط القراءة أو الإعدادات في أي وقت من زر الإعدادات.</string>
+    <string name="verse_reader_mode_tip">تفتح الصفحات بعرض الشاشة كاملًا مع تمرير عمودي للأسفل. غيّر نمط القراءة أو التكبير أو التخطيط في أي وقت من إعدادات القارئ — يظهر هذا الشرح مرة واحدة فقط.</string>
     <string name="verse_reader_mode_tip_settings">الإعدادات</string>
     <string name="verse_reader_mode_tip_dismiss">فهمت</string>
     <string name="verse_search_more_sources_title">مصادر أخرى متاحة للتثبيت</string>
@@ -2381,7 +2381,17 @@
     <string name="verse_system_item_title_shadow">ظل</string>
     <string name="verse_system_item_title_monarch">ملك</string>
     <string name="verse_system_item_title_asgard">Asgard</string>
-    <string name="verse_onboard_identity_title">اختر اسمك</string>
-    <string name="verse_onboard_identity_body">سجّل دخولك واختر يوزرك. به يتحفظ تقدمك ورتبتك ومكافآتك، وبه يعرفك باقي القراء.</string>
-    <string name="verse_username_rules">من 3 إلى 20 حرفًا: حروف وأرقام و_ فقط. هذا يوزرك للـ XP والدعم والدردشة.</string>
+    <string name="verse_work_source_incompatible">غيّر هذا المصدر طريقة حماية صفحاته والمصدر المثبت لا يستطيع قراءتها بعد. حدّث المصدر من المصادر، أو ابحث عن هذا العمل في مصدر آخر.</string>
+    <string name="verse_party_coach_create_title">أنشئ جلسة</string>
+    <string name="verse_party_coach_create_body">افتح عملًا تقرأه أو تشاهده ثم ابدأ جلسة منه ليتابع أصدقاؤك صفحتك أو حلقتك.</string>
+    <string name="verse_party_coach_code_title">عندك رمز؟</string>
+    <string name="verse_party_coach_code_body">الصق هنا الرمز المكوّن من 6 أحرف الذي أرسله صديقك.</string>
+    <string name="verse_party_coach_join_title">انضموا معًا</string>
+    <string name="verse_party_coach_join_body">اضغط انضمام وستتحرك مع المضيف. الدردشة وردود الفعل داخل الغرفة.</string>
+    <string name="verse_party_coach_invite_title">ادعُ أصدقاءك</string>
+    <string name="verse_party_coach_invite_body">شارك هذا الرمز أو الرابط. أي شخص عنده يستطيع الانضمام لغرفتك.</string>
+    <string name="verse_party_coach_ready_title">جاهز؟</string>
+    <string name="verse_party_coach_ready_body">اضغط «جاهز» عندما تكون مستعدًا ليبدأ الجميع معًا.</string>
+    <string name="verse_party_coach_chat_title">دردش وتفاعل</string>
+    <string name="verse_party_coach_chat_body">تحدث وردّ وأرسل ردود فعل دون مغادرة الغرفة.</string>
 </resources>
