@@ -2415,4 +2415,24 @@
     <string name="verse_system_leaderboard_position">ترتيبك: %1$d</string>
     <string name="verse_profile_avatar_type_invalid">صيغة هذه الصورة غير مدعومة. اختر صورة JPG أو PNG أو WebP.</string>
     <string name="verse_profile_avatar_sign_in">انتهت جلستك. سجل الدخول من جديد ثم اختر صورتك.</string>
+    <string name="verse_admin_title">لوحة الإدارة</string>
+    <string name="verse_admin_overview">نظرة عامة</string>
+    <string name="verse_admin_users">المستخدمون</string>
+    <string name="verse_admin_search_user">ابحث باليوزر أو الإيميل</string>
+    <string name="verse_admin_grant_xp">منح XP</string>
+    <string name="verse_admin_revoke_xp">سحب XP</string>
+    <string name="verse_admin_unlock_all">فتح الكل للمستخدم</string>
+    <string name="verse_admin_ban">حظر</string>
+    <string name="verse_admin_unban">رفع الحظر</string>
+    <string name="verse_admin_donations">طلبات الدعم</string>
+    <string name="verse_admin_approve">موافقة</string>
+    <string name="verse_admin_reject">رفض</string>
+    <string name="verse_admin_announcement">إعلان</string>
+    <string name="verse_admin_publish">نشر</string>
+    <string name="verse_admin_audit">سجل الإجراءات</string>
+    <string name="verse_admin_confirm">تأكيد هذا الإجراء؟</string>
+    <string name="verse_admin_done">تم</string>
+    <string name="verse_admin_failed">فشل الإجراء</string>
+    <string name="verse_admin_amount">كمية XP</string>
+    <string name="verse_admin_reason">السبب (اختياري)</string>
 </resources>
