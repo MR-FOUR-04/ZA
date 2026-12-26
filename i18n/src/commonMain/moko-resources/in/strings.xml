@@ -852,8 +852,8 @@
 
     
     <string name="pref_manga_content_tier">Tingkat konten</string>
-    <string name="pref_manga_content_tier_safe_only">Sembunyikan hentai saja</string>
-    <string name="pref_manga_content_tier_all">Semua, termasuk hentai</string>
+    <string name="pref_manga_content_tier_safe_only">Sembunyikan hentai, yuri, dan yaoi</string>
+    <string name="pref_manga_content_tier_all">Semua, termasuk hentai, yuri, dan yaoi</string>
     <string name="unified_search_title">Pencarian terpadu</string>
     <string name="unified_search_hint">Cari di semua sumber Anda…</string>
     <string name="unified_search_tab_all">Semua</string>
@@ -1089,7 +1089,7 @@
     <string name="verse_profile_group_help">Bantuan dan tentang</string>
     <string name="verse_profile_advanced">Lanjutan</string>
     <string name="verse_profile_advanced_subtitle">Pembaca, pemutar, dan lainnya</string>
-    <string name="verse_profile_content_tier_message">Menyembunyikan hentai hanya menyembunyikan judul hentai eksplisit. Karya dewasa, ecchi, dan kekerasan 18+ tetap terlihat. Menampilkan semua meminta konfirmasi perangkat Anda.</string>
+    <string name="verse_profile_content_tier_message">Menyembunyikan hanya menyembunyikan judul hentai, yuri, dan yaoi yang eksplisit. Karya dewasa, ecchi, dan kekerasan 18+ tetap terlihat. Menampilkan semuanya meminta konfirmasi perangkat Anda.</string>
 
     
     <string name="verse_first_run_title">Pilih bahasa Anda</string>
@@ -1976,7 +1976,7 @@
     <string name="verse_onboard_welcome_title">Selamat datang di Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga, dan anime dalam satu perpustakaan. Baca dan tonton semuanya di satu tempat, dengan satu pencarian.</string>
     <string name="verse_onboard_sources_title">Tambahkan sumbermu</string>
-    <string name="verse_onboard_sources_body">Verse tidak punya katalog bawaan: kamu yang menambahkan sumber yang kamu suka. Bahasa Inggris dan Arab sudah siap secara default, dan pencarian mencampur semua sumbermu, tanpa tampilan yang berantakan. Pengaturan konten hanya menyembunyikan hentai eksplisit; karya dewasa tetap terlihat.</string>
+    <string name="verse_onboard_sources_body">Verse tidak memiliki katalog bawaan: Anda menambahkan sumber yang Anda sukai. Bahasa Inggris dan Arab siap secara default, dan pencarian mencampur semua sumber Anda tanpa kekacauan. Hanya hentai, yuri, dan yaoi eksplisit yang disembunyikan oleh pengaturan konten; karya dewasa tetap terlihat.</string>
     <string name="verse_onboard_translate_title">Terjemahkan chapter apa pun</string>
     <string name="verse_onboard_translate_body">Baca chapter dalam bahasamu, dengan teks baru di dalam balon kata. Antrekan hingga 50 chapter dan pilih unduh untuk offline atau online saja. Batas: 50 chapter terjemahan per hari per perangkat, karena terjemahan AI memakai waktu server.</string>
     <string name="verse_onboard_import_title">Bawa perpustakaanmu</string>
@@ -2029,8 +2029,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Karya di perpustakaan Anda</string>
-    <string name="verse_calendar_hide_adult_titles">Sembunyikan judul hentai di notifikasi</string>
-    <string name="verse_calendar_hide_adult_titles_body">Karya hentai eksplisit ditampilkan dengan label umum, bukan judulnya. Karya dewasa tetap memakai judulnya.</string>
+    <string name="verse_calendar_hide_adult_titles">Sembunyikan judul hentai, yuri, dan yaoi di notifikasi</string>
+    <string name="verse_calendar_hide_adult_titles_body">Karya hentai, yuri, dan yaoi eksplisit ditampilkan dengan label umum, bukan judulnya. Karya dewasa mempertahankan judulnya.</string>
     <string name="verse_calendar_insufficient_hint">Riwayat bab belum cukup untuk memperkirakan tanggal. Manga di perpustakaan tanpa perkiraan: %1$d</string>
     <string name="verse_calendar_irregular">jadwal tidak teratur</string>
     <string name="verse_calendar_load_failed">Tidak dapat memuat kalender. Periksa koneksi Anda dan coba lagi.</string>
@@ -2137,7 +2137,7 @@
     <string name="verse_stats_active_days">Hari aktif</string>
     <string name="verse_stats_active_time">Waktu aktif</string>
     <string name="verse_stats_activity_heatmap">Aktivitas</string>
-    <string name="verse_stats_adult_work_hidden">Karya hentai disembunyikan</string>
+    <string name="verse_stats_adult_work_hidden">Karya tersembunyi (hentai/yuri/yaoi)</string>
     <string name="verse_stats_avg_session">Rata-rata sesi</string>
     <string name="verse_stats_best_day">Hari terbaik</string>
     <string name="verse_stats_chapters_read">Bab yang dibaca</string>
@@ -2155,7 +2155,7 @@
     <string name="verse_stats_hide_genres">Sembunyikan genre</string>
     <string name="verse_stats_hide_time">Sembunyikan waktu</string>
     <string name="verse_stats_hide_titles">Sembunyikan judul</string>
-    <string name="verse_stats_include_adult_titles">Sertakan judul hentai</string>
+    <string name="verse_stats_include_adult_titles">Sertakan judul hentai, yuri, dan yaoi</string>
     <string name="verse_stats_level">Level %1$d</string>
     <string name="verse_stats_level_label">Level</string>
     <string name="verse_stats_level_title_1">Pembaca Baru</string>
@@ -2222,7 +2222,7 @@
     <string name="verse_wrapped_persona_verse_reader">Pembaca Verse</string>
     <string name="verse_wrapped_warming_up">Wrapped Anda sedang disiapkan. Baca sedikit lagi dan akan terbuka.</string>
     <string name="verse_wrapped_year">Tahun</string>
-    <string name="verse_party_adult_blocked">Sesi ini untuk karya hentai eksplisit dan disembunyikan oleh pengaturan konten Anda. Karya dewasa tidak diblokir.</string>
+    <string name="verse_party_adult_blocked">Sesi ini untuk karya hentai, yuri, atau yaoi dan disembunyikan oleh pengaturan konten Anda. Karya dewasa tidak diblokir.</string>
     <string name="verse_party_bar_create">Mulai party</string>
     <string name="verse_party_bar_host_syncing">Kamu menjadi host dan menyinkronkan</string>
     <string name="verse_party_bar_members">%1$d online dari %2$d</string>

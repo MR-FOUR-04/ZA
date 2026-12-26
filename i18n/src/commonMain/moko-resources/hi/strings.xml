@@ -686,8 +686,8 @@
 
     
     <string name="pref_manga_content_tier">सामग्री स्तर</string>
-    <string name="pref_manga_content_tier_safe_only">केवल हेंटाई छिपाएँ</string>
-    <string name="pref_manga_content_tier_all">सब कुछ, हेंटाई सहित</string>
+    <string name="pref_manga_content_tier_safe_only">हेंटाई, यूरी और याओई छिपाएँ</string>
+    <string name="pref_manga_content_tier_all">सब कुछ, हेंटाई, यूरी और याओई सहित</string>
     <string name="unified_search_title">एकीकृत खोज</string>
     <string name="unified_search_hint">अपने सभी स्रोतों में खोजें…</string>
     <string name="unified_search_tab_all">सभी</string>
@@ -923,7 +923,7 @@
     <string name="verse_profile_group_help">सहायता और जानकारी</string>
     <string name="verse_profile_advanced">उन्नत</string>
     <string name="verse_profile_advanced_subtitle">रीडर, प्लेयर और अधिक</string>
-    <string name="verse_profile_content_tier_message">हेंटाई छिपाने से केवल स्पष्ट हेंटाई शीर्षक छिपते हैं। परिपक्व, एचि और हिंसक 18+ कृतियाँ दिखती रहती हैं। सब दिखाने के लिए डिवाइस की पुष्टि चाहिए।</string>
+    <string name="verse_profile_content_tier_message">छिपाना केवल स्पष्ट हेंटाई, यूरी और याओई शीर्षक छिपाता है। परिपक्व, एचि और हिंसक 18+ कृतियाँ दिखती रहती हैं। सब दिखाने के लिए डिवाइस की पुष्टि चाहिए।</string>
 
     
     <string name="verse_first_run_title">अपनी भाषा चुनें</string>
@@ -1812,7 +1812,7 @@
     <string name="verse_onboard_welcome_title">Verse में आपका स्वागत है</string>
     <string name="verse_onboard_welcome_body">मैनह्वा, मंगा और एनीमे एक ही लाइब्रेरी में। एक ही खोज से सब कुछ एक जगह पढ़ें और देखें।</string>
     <string name="verse_onboard_sources_title">अपने सोर्स जोड़ें</string>
-    <string name="verse_onboard_sources_body">Verse में कोई बना-बनाया कैटलॉग नहीं है: आप अपनी पसंद के सोर्स जोड़ते हैं। अंग्रेज़ी और अरबी डिफ़ॉल्ट रूप से तैयार हैं, और खोज आपके सभी सोर्स को एक साथ मिला देती है, बिना किसी अव्यवस्था के। सामग्री सेटिंग केवल स्पष्ट हेंटाई छिपाती है; परिपक्व कृतियाँ दिखती रहती हैं।</string>
+    <string name="verse_onboard_sources_body">Verse में अंतर्निहित कैटलॉग नहीं है: आप अपने पसंदीदा स्रोत जोड़ते हैं। अंग्रेज़ी और अरबी डिफ़ॉल्ट रूप से तैयार हैं, और खोज आपके सभी स्रोतों को बिना अव्यवस्था के मिलाती है। सामग्री सेटिंग केवल स्पष्ट हेंटाई, यूरी और याओई छिपाती है; परिपक्व कृतियाँ दिखती रहती हैं।</string>
     <string name="verse_onboard_translate_title">किसी भी चैप्टर का अनुवाद करें</string>
     <string name="verse_onboard_translate_body">चैप्टर अपनी भाषा में पढ़ें, बबल के अंदर नए टेक्स्ट के साथ। 50 चैप्टर तक कतार में लगाएँ और ऑफ़लाइन डाउनलोड या केवल ऑनलाइन चुनें। सीमा: प्रति डिवाइस रोज़ 50 अनुवादित चैप्टर, क्योंकि AI अनुवाद में सर्वर का समय लगता है।</string>
     <string name="verse_onboard_import_title">अपनी लाइब्रेरी लाएँ</string>
@@ -1865,8 +1865,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">लाइब्रेरी की एक रचना</string>
-    <string name="verse_calendar_hide_adult_titles">सूचनाओं में हेंटाई शीर्षक छिपाएँ</string>
-    <string name="verse_calendar_hide_adult_titles_body">स्पष्ट हेंटाई कृतियाँ शीर्षक के बजाय सामान्य लेबल से दिखती हैं। परिपक्व कृतियों का शीर्षक बना रहता है।</string>
+    <string name="verse_calendar_hide_adult_titles">सूचनाओं में हेंटाई, यूरी और याओई शीर्षक छिपाएँ</string>
+    <string name="verse_calendar_hide_adult_titles_body">स्पष्ट हेंटाई, यूरी और याओई कृतियाँ शीर्षक के बजाय सामान्य लेबल के साथ दिखती हैं। परिपक्व कृतियाँ अपना शीर्षक रखती हैं।</string>
     <string name="verse_calendar_insufficient_hint">लाइब्रेरी के %1$d manga के लिए तिथियों का अनुमान लगाने हेतु अभी पर्याप्त अध्याय इतिहास नहीं है।</string>
     <string name="verse_calendar_irregular">अनियमित कार्यक्रम</string>
     <string name="verse_calendar_load_failed">कैलेंडर लोड नहीं हो सका। कनेक्शन जाँचकर फिर प्रयास करें।</string>
@@ -1973,7 +1973,7 @@
     <string name="verse_stats_active_days">सक्रिय दिन</string>
     <string name="verse_stats_active_time">सक्रिय समय</string>
     <string name="verse_stats_activity_heatmap">गतिविधि</string>
-    <string name="verse_stats_adult_work_hidden">हेंटाई कृति छिपी है</string>
+    <string name="verse_stats_adult_work_hidden">छिपी कृति (हेंटाई/यूरी/याओई)</string>
     <string name="verse_stats_avg_session">औसत सत्र</string>
     <string name="verse_stats_best_day">सर्वश्रेष्ठ दिन</string>
     <string name="verse_stats_chapters_read">पढ़े गए अध्याय</string>
@@ -1991,7 +1991,7 @@
     <string name="verse_stats_hide_genres">शैलियाँ छिपाएँ</string>
     <string name="verse_stats_hide_time">समय छिपाएँ</string>
     <string name="verse_stats_hide_titles">शीर्षक छिपाएँ</string>
-    <string name="verse_stats_include_adult_titles">हेंटाई शीर्षक शामिल करें</string>
+    <string name="verse_stats_include_adult_titles">हेंटाई, यूरी और याओई शीर्षक शामिल करें</string>
     <string name="verse_stats_level">स्तर %1$d</string>
     <string name="verse_stats_level_label">स्तर</string>
     <string name="verse_stats_level_title_1">नया पाठक</string>
@@ -2058,7 +2058,7 @@
     <string name="verse_wrapped_persona_verse_reader">Verse पाठक</string>
     <string name="verse_wrapped_warming_up">Wrapped तैयार हो रहा है। थोड़ा और पढ़ें और यह खुल जाएगा।</string>
     <string name="verse_wrapped_year">वर्ष</string>
-    <string name="verse_party_adult_blocked">यह पार्टी स्पष्ट हेंटाई कृति के लिए है और आपकी सामग्री सेटिंग से छिपी है। परिपक्व कृतियाँ अवरुद्ध नहीं हैं।</string>
+    <string name="verse_party_adult_blocked">यह सत्र हेंटाई, यूरी या याओई कृति के लिए है और आपकी सामग्री सेटिंग से छिपा है। परिपक्व कृतियाँ अवरुद्ध नहीं होतीं।</string>
     <string name="verse_party_bar_create">पार्टी शुरू करें</string>
     <string name="verse_party_bar_host_syncing">आप होस्ट हैं और सिंक कर रहे हैं</string>
     <string name="verse_party_bar_members">ऑनलाइन %1$d/%2$d</string>

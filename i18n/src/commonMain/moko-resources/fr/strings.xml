@@ -839,8 +839,8 @@
 
     
     <string name="pref_manga_content_tier">Niveau de contenu</string>
-    <string name="pref_manga_content_tier_safe_only">Masquer le hentai uniquement</string>
-    <string name="pref_manga_content_tier_all">Tout, y compris le hentai</string>
+    <string name="pref_manga_content_tier_safe_only">Masquer le hentai, le yuri et le yaoi</string>
+    <string name="pref_manga_content_tier_all">Tout, y compris hentai, yuri et yaoi</string>
     <string name="unified_search_title">Recherche unifiée</string>
     <string name="unified_search_hint">Rechercher dans toutes vos sources…</string>
     <string name="unified_search_tab_all">Tout</string>
@@ -1076,7 +1076,7 @@
     <string name="verse_profile_group_help">Aide et à propos</string>
     <string name="verse_profile_advanced">Avancé</string>
     <string name="verse_profile_advanced_subtitle">Lecteur, lecteur vidéo et plus</string>
-    <string name="verse_profile_content_tier_message">Masquer le hentai ne masque que les titres hentai explicites. Les œuvres matures, ecchi et violentes 18+ restent visibles. Tout afficher demande la confirmation de votre appareil.</string>
+    <string name="verse_profile_content_tier_message">Le masquage ne cache que les titres hentai, yuri et yaoi explicites. Les œuvres matures, ecchi et violentes 18+ restent visibles. Tout afficher demande la confirmation de votre appareil.</string>
 
     
     <string name="verse_first_run_title">Choisissez votre langue</string>
@@ -1964,7 +1964,7 @@
     <string name="verse_onboard_welcome_title">Bienvenue dans Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga et anime dans une seule bibliothèque. Lisez et regardez tout au même endroit, avec une seule recherche.</string>
     <string name="verse_onboard_sources_title">Ajoutez vos sources</string>
-    <string name="verse_onboard_sources_body">Verse n\'a pas de catalogue intégré : vous ajoutez les sources que vous aimez. L\'anglais et l\'arabe sont prêts par défaut, et la recherche mélange toutes vos sources, sans encombrement. Le réglage de contenu ne masque que le hentai explicite ; les œuvres matures restent visibles.</string>
+    <string name="verse_onboard_sources_body">Verse n\'a pas de catalogue intégré : vous ajoutez les sources que vous aimez. L\'anglais et l\'arabe sont prêts par défaut, et la recherche mélange toutes vos sources sans encombrement. Seuls le hentai, le yuri et le yaoi explicites sont masqués par le réglage de contenu ; les œuvres matures restent visibles.</string>
     <string name="verse_onboard_translate_title">Traduisez n\'importe quel chapitre</string>
     <string name="verse_onboard_translate_body">Lisez un chapitre dans votre langue, avec le nouveau texte dans les bulles. Mettez jusqu\'à 50 chapitres en file et choisissez le téléchargement hors ligne ou en ligne uniquement. Limite : 50 chapitres traduits par jour et par appareil, car la traduction IA coûte du temps serveur.</string>
     <string name="verse_onboard_import_title">Apportez votre bibliothèque</string>
@@ -2017,8 +2017,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Une œuvre de votre bibliothèque</string>
-    <string name="verse_calendar_hide_adult_titles">Masquer les titres hentai dans les notifications</string>
-    <string name="verse_calendar_hide_adult_titles_body">Les œuvres hentai explicites s\'affichent avec un libellé générique au lieu de leur titre. Les œuvres matures gardent leur titre.</string>
+    <string name="verse_calendar_hide_adult_titles">Masquer les titres hentai, yuri et yaoi dans les notifications</string>
+    <string name="verse_calendar_hide_adult_titles_body">Les œuvres hentai, yuri et yaoi explicites s\'affichent avec un libellé générique au lieu de leur titre. Les œuvres matures gardent leur titre.</string>
     <string name="verse_calendar_insufficient_hint">Historique de chapitres insuffisant pour prédire les dates de %1$d manga de votre bibliothèque.</string>
     <string name="verse_calendar_irregular">rythme irrégulier</string>
     <string name="verse_calendar_load_failed">Impossible de charger le calendrier. Vérifiez votre connexion et réessayez.</string>
@@ -2125,7 +2125,7 @@
     <string name="verse_stats_active_days">Jours actifs</string>
     <string name="verse_stats_active_time">Temps actif</string>
     <string name="verse_stats_activity_heatmap">Activité</string>
-    <string name="verse_stats_adult_work_hidden">Œuvre hentai masquée</string>
+    <string name="verse_stats_adult_work_hidden">Œuvre masquée (hentai/yuri/yaoi)</string>
     <string name="verse_stats_avg_session">Session moyenne</string>
     <string name="verse_stats_best_day">Meilleur jour</string>
     <string name="verse_stats_chapters_read">Chapitres lus</string>
@@ -2143,7 +2143,7 @@
     <string name="verse_stats_hide_genres">Masquer les genres</string>
     <string name="verse_stats_hide_time">Masquer le temps</string>
     <string name="verse_stats_hide_titles">Masquer les titres</string>
-    <string name="verse_stats_include_adult_titles">Inclure les titres hentai</string>
+    <string name="verse_stats_include_adult_titles">Inclure les titres hentai, yuri et yaoi</string>
     <string name="verse_stats_level">Niveau %1$d</string>
     <string name="verse_stats_level_label">Niveau</string>
     <string name="verse_stats_level_title_1">Nouveau lecteur</string>
@@ -2210,7 +2210,7 @@
     <string name="verse_wrapped_persona_verse_reader">Lecteur Verse</string>
     <string name="verse_wrapped_warming_up">Votre Wrapped se prépare. Lisez encore un peu et il se débloquera.</string>
     <string name="verse_wrapped_year">Année</string>
-    <string name="verse_party_adult_blocked">Cette partie concerne une œuvre hentai explicite et est masquée par votre réglage de contenu. Les œuvres matures ne sont pas bloquées.</string>
+    <string name="verse_party_adult_blocked">Cette session concerne une œuvre hentai, yuri ou yaoi et est masquée par votre réglage de contenu. Les œuvres matures ne sont pas bloquées.</string>
     <string name="verse_party_bar_create">Lancer un groupe</string>
     <string name="verse_party_bar_host_syncing">Vous êtes l\'hôte et synchronisez</string>
     <string name="verse_party_bar_members">%1$d en ligne sur %2$d</string>

@@ -843,8 +843,8 @@
 
 
     <string name="pref_manga_content_tier">Livello dei contenuti</string>
-    <string name="pref_manga_content_tier_safe_only">Nascondi solo hentai</string>
-    <string name="pref_manga_content_tier_all">Tutto, incluso hentai</string>
+    <string name="pref_manga_content_tier_safe_only">Nascondi hentai, yuri e yaoi</string>
+    <string name="pref_manga_content_tier_all">Tutto, inclusi hentai, yuri e yaoi</string>
     <string name="unified_search_title">Ricerca unificata</string>
     <string name="unified_search_hint">Cerca in tutte le tue fonti…</string>
     <string name="unified_search_tab_all">Tutto</string>
@@ -1080,7 +1080,7 @@
     <string name="verse_profile_group_help">Aiuto e informazioni</string>
     <string name="verse_profile_advanced">Avanzate</string>
     <string name="verse_profile_advanced_subtitle">Lettore, player e altro</string>
-    <string name="verse_profile_content_tier_message">Nascondere hentai nasconde solo i titoli hentai espliciti. Le opere mature, ecchi e violente 18+ restano visibili. Mostrare tutto richiede la conferma del dispositivo.</string>
+    <string name="verse_profile_content_tier_message">Nascondere cela solo i titoli espliciti hentai, yuri e yaoi. Le opere mature, ecchi e violente 18+ restano visibili. Mostrare tutto richiede la conferma del dispositivo.</string>
 
 
     <string name="verse_first_run_title">Scegli la tua lingua</string>
@@ -1968,7 +1968,7 @@
     <string name="verse_onboard_welcome_title">Benvenuto su Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga e anime in un\'unica libreria. Leggi e guarda tutto in un solo posto, con un\'unica ricerca.</string>
     <string name="verse_onboard_sources_title">Aggiungi le tue fonti</string>
-    <string name="verse_onboard_sources_body">Verse non ha un catalogo integrato: aggiungi tu le fonti che preferisci. Inglese e arabo sono pronti di default, e la ricerca mescola tutte le tue fonti insieme, senza confusione. L\'impostazione dei contenuti nasconde solo hentai esplicito; le opere mature restano visibili.</string>
+    <string name="verse_onboard_sources_body">Verse non ha un catalogo integrato: aggiungi le fonti che ti piacciono. Inglese e arabo sono pronti di default e la ricerca mescola tutte le tue fonti senza confusione. Solo hentai, yuri e yaoi espliciti sono nascosti dall\'impostazione contenuti; le opere mature restano visibili.</string>
     <string name="verse_onboard_translate_title">Traduci qualsiasi capitolo</string>
     <string name="verse_onboard_translate_body">Leggi un capitolo nella tua lingua, con il nuovo testo dentro i fumetti. Metti in coda fino a 50 capitoli e scegli tra download offline o solo online. Limite: 50 capitoli tradotti al giorno per dispositivo, perché la traduzione IA richiede tempo del server.</string>
     <string name="verse_onboard_import_title">Porta la tua libreria</string>
@@ -2021,8 +2021,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">Un'opera nella tua libreria</string>
-    <string name="verse_calendar_hide_adult_titles">Nascondi i titoli hentai nelle notifiche</string>
-    <string name="verse_calendar_hide_adult_titles_body">Le opere hentai esplicite mostrano un\'etichetta generica invece del titolo. Le opere mature mantengono il titolo.</string>
+    <string name="verse_calendar_hide_adult_titles">Nascondi i titoli hentai, yuri e yaoi nelle notifiche</string>
+    <string name="verse_calendar_hide_adult_titles_body">Le opere esplicite hentai, yuri e yaoi sono mostrate con un\'etichetta generica invece del titolo. Le opere mature mantengono il titolo.</string>
     <string name="verse_calendar_insufficient_hint">Non c'è ancora abbastanza cronologia dei capitoli per prevedere le date di %1$d manga nella tua libreria.</string>
     <string name="verse_calendar_irregular">programma irregolare</string>
     <string name="verse_calendar_load_failed">Impossibile caricare il calendario. Controlla la connessione e riprova.</string>
@@ -2129,7 +2129,7 @@
     <string name="verse_stats_active_days">Giorni attivi</string>
     <string name="verse_stats_active_time">Tempo attivo</string>
     <string name="verse_stats_activity_heatmap">Attività</string>
-    <string name="verse_stats_adult_work_hidden">Opera hentai nascosta</string>
+    <string name="verse_stats_adult_work_hidden">Opera nascosta (hentai/yuri/yaoi)</string>
     <string name="verse_stats_avg_session">Sessione media</string>
     <string name="verse_stats_best_day">Giorno migliore</string>
     <string name="verse_stats_chapters_read">Capitoli letti</string>
@@ -2147,7 +2147,7 @@
     <string name="verse_stats_hide_genres">Nascondi i generi</string>
     <string name="verse_stats_hide_time">Nascondi il tempo</string>
     <string name="verse_stats_hide_titles">Nascondi i titoli</string>
-    <string name="verse_stats_include_adult_titles">Includi titoli hentai</string>
+    <string name="verse_stats_include_adult_titles">Includi i titoli hentai, yuri e yaoi</string>
     <string name="verse_stats_level">Livello %1$d</string>
     <string name="verse_stats_level_label">Livello</string>
     <string name="verse_stats_level_title_1">Nuovo lettore</string>
@@ -2214,7 +2214,7 @@
     <string name="verse_wrapped_persona_verse_reader">Lettore Verse</string>
     <string name="verse_wrapped_warming_up">Il tuo Wrapped si sta scaldando. Leggi ancora un po' e si sbloccherà.</string>
     <string name="verse_wrapped_year">Anno</string>
-    <string name="verse_party_adult_blocked">Questa sessione è per un\'opera hentai esplicita ed è nascosta dalla tua impostazione dei contenuti. Le opere mature non sono bloccate.</string>
+    <string name="verse_party_adult_blocked">Questa sessione è per un\'opera hentai, yuri o yaoi ed è nascosta dalla tua impostazione contenuti. Le opere mature non sono bloccate.</string>
     <string name="verse_party_bar_create">Avvia party</string>
     <string name="verse_party_bar_host_syncing">Sei l\'host e stai sincronizzando</string>
     <string name="verse_party_bar_members">%1$d online su %2$d</string>

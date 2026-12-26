@@ -839,8 +839,8 @@
 
     
     <string name="pref_manga_content_tier">Razina sadržaja</string>
-    <string name="pref_manga_content_tier_safe_only">Hide hentai only</string>
-    <string name="pref_manga_content_tier_all">All, including hentai</string>
+    <string name="pref_manga_content_tier_safe_only">Hide hentai, yuri and yaoi</string>
+    <string name="pref_manga_content_tier_all">All, including hentai, yuri and yaoi</string>
     <string name="unified_search_title">Objedinjena pretraga</string>
     <string name="unified_search_hint">Pretražite sve svoje izvore…</string>
     <string name="unified_search_tab_all">Sve</string>
@@ -1076,7 +1076,7 @@
     <string name="verse_profile_group_help">Pomoć i o aplikaciji</string>
     <string name="verse_profile_advanced">Napredno</string>
     <string name="verse_profile_advanced_subtitle">Čitač, reproduktor i više</string>
-    <string name="verse_profile_content_tier_message">Hiding hentai hides only explicit hentai titles. Mature, ecchi and violent 18+ works stay visible. Showing everything asks for your device confirmation.</string>
+    <string name="verse_profile_content_tier_message">Hiding hides only explicit hentai, yuri and yaoi titles. Mature, ecchi and violent 18+ works stay visible. Showing everything asks for your device confirmation.</string>
 
     
     <string name="verse_first_run_title">Odaberite svoj jezik</string>
@@ -1964,7 +1964,7 @@
     <string name="verse_onboard_welcome_title">Welcome to Verse</string>
     <string name="verse_onboard_welcome_body">Manhwa, manga and anime in one library. Read and watch everything in one place, with one search.</string>
     <string name="verse_onboard_sources_title">Add your sources</string>
-    <string name="verse_onboard_sources_body">Verse has no built-in catalog: you add the sources you like. English and Arabic are ready by default, and search mixes all your sources together, with no clutter in your way. Only explicit hentai is hidden by the content setting; mature works stay visible.</string>
+    <string name="verse_onboard_sources_body">Verse has no built-in catalog: you add the sources you like. English and Arabic are ready by default, and search mixes all your sources together, with no clutter in your way. Only explicit hentai, yuri and yaoi are hidden by the content setting; mature works stay visible.</string>
     <string name="verse_onboard_translate_title">Translate any chapter</string>
     <string name="verse_onboard_translate_body">Read a chapter in your language, with the new text inside the bubbles. Queue up to 50 chapters and choose offline download or online only. Limit: 50 translated chapters a day per device, because AI translation costs server time.</string>
     <string name="verse_onboard_import_title">Bring your library</string>
@@ -2017,8 +2017,8 @@
     <string name="verse_calendar_filter_anime">Anime</string>
     <string name="verse_calendar_filter_manga">Manga</string>
     <string name="verse_calendar_generic_work">A work in your library</string>
-    <string name="verse_calendar_hide_adult_titles">Hide hentai titles in notifications</string>
-    <string name="verse_calendar_hide_adult_titles_body">Explicit hentai works are shown with a generic label instead of their title. Mature works keep their title.</string>
+    <string name="verse_calendar_hide_adult_titles">Hide hentai, yuri and yaoi titles in notifications</string>
+    <string name="verse_calendar_hide_adult_titles_body">Explicit hentai, yuri and yaoi works are shown with a generic label instead of their title. Mature works keep their title.</string>
     <string name="verse_calendar_insufficient_hint">Not enough chapter history to predict dates for %1$d manga in your library yet.</string>
     <string name="verse_calendar_irregular">irregular schedule</string>
     <string name="verse_calendar_load_failed">Could not load the calendar. Check your connection and try again.</string>
@@ -2125,7 +2125,7 @@
     <string name="verse_stats_active_days">Active days</string>
     <string name="verse_stats_active_time">Active time</string>
     <string name="verse_stats_activity_heatmap">Activity</string>
-    <string name="verse_stats_adult_work_hidden">Hentai work hidden</string>
+    <string name="verse_stats_adult_work_hidden">Hidden work (hentai/yuri/yaoi)</string>
     <string name="verse_stats_avg_session">Average session</string>
     <string name="verse_stats_best_day">Best day</string>
     <string name="verse_stats_chapters_read">Chapters read</string>
@@ -2143,7 +2143,7 @@
     <string name="verse_stats_hide_genres">Hide genres</string>
     <string name="verse_stats_hide_time">Hide time</string>
     <string name="verse_stats_hide_titles">Hide titles</string>
-    <string name="verse_stats_include_adult_titles">Include hentai titles</string>
+    <string name="verse_stats_include_adult_titles">Include hentai, yuri and yaoi titles</string>
     <string name="verse_stats_level">Level %1$d</string>
     <string name="verse_stats_level_label">Level</string>
     <string name="verse_stats_level_title_1">New Reader</string>
@@ -2210,7 +2210,7 @@
     <string name="verse_wrapped_persona_verse_reader">Verse Reader</string>
     <string name="verse_wrapped_warming_up">Your Wrapped is warming up. Read a little more and it will unlock.</string>
     <string name="verse_wrapped_year">Year</string>
-    <string name="verse_party_adult_blocked">This party is for an explicit hentai work and is hidden by your content setting. Mature works are not blocked.</string>
+    <string name="verse_party_adult_blocked">This party is for a hentai, yuri or yaoi work and is hidden by your content setting. Mature works are not blocked.</string>
     <string name="verse_party_bar_create">Start party</string>
     <string name="verse_party_bar_host_syncing">You are hosting and syncing</string>
     <string name="verse_party_bar_members">%1$d online of %2$d</string>
