@@ -48,8 +48,12 @@ class CommunityStoresScreenModel(
     // extension lists and installed flags whenever any input changes.
     private var mangaAvailable: List<MangaExtension.Available> = emptyList()
     private var mangaInstalledPkgs: Set<String> = emptySet()
+    private var mangaInstalledByPkg: Map<String, eu.kanade.tachiyomi.extension.manga.model.MangaExtension.Installed> =
+        emptyMap()
     private var animeAvailable: List<AnimeExtension.Available> = emptyList()
     private var animeInstalledPkgs: Set<String> = emptySet()
+    private var animeInstalledByPkg: Map<String, eu.kanade.tachiyomi.extension.anime.model.AnimeExtension.Installed> =
+        emptyMap()
     private var enabledIdsSnapshot: Set<String> = emptySet()
     private var liveCuratedCatalog: List<eu.kanade.tachiyomi.data.backend.CuratedSourceDto> = emptyList()
 
@@ -106,8 +110,10 @@ class CommunityStoresScreenModel(
                     ) { mangaAvail, mangaInstalled, animeAvail, animeInstalled ->
                         mangaAvailable = mangaAvail
                         mangaInstalledPkgs = mangaInstalled.map { it.pkgName }.toSet()
+                        mangaInstalledByPkg = mangaInstalled.associateBy { it.pkgName }
                         animeAvailable = animeAvail
                         animeInstalledPkgs = animeInstalled.map { it.pkgName }.toSet()
+                        animeInstalledByPkg = animeInstalled.associateBy { it.pkgName }
                     }.collect { refreshDerived() }
                 } catch (e: CancellationException) {
                     throw e
@@ -399,6 +405,13 @@ class CommunityStoresScreenModel(
                 val side = if (isAnime) CommunityStore.Side.ANIME else CommunityStore.Side.MANGA
                 val store = if (isAnime) CommunityStoreCatalog.verseAnime else CommunityStoreCatalog.verseManga
                 val installed = if (isAnime) dto.pkg in animeInstalledPkgs else dto.pkg in mangaInstalledPkgs
+                val hasUpdate = if (isAnime) {
+                    val inst = animeInstalledByPkg[dto.pkg]
+                    inst != null && (inst.hasUpdate || (dto.code > 0L && dto.code > inst.versionCode))
+                } else {
+                    val inst = mangaInstalledByPkg[dto.pkg]
+                    inst != null && (inst.hasUpdate || (dto.code > 0L && dto.code > inst.versionCode))
+                }
                 LanguageSourceItem(
                     pkgName = dto.pkg,
                     name = dto.name,
@@ -407,6 +420,7 @@ class CommunityStoresScreenModel(
                     side = side,
                     store = store,
                     installed = installed,
+                    hasUpdate = hasUpdate,
                     sortOrder = dto.sortOrder,
                 )
             }
@@ -422,6 +436,8 @@ class CommunityStoresScreenModel(
         )
         for (extension in filteredManga) {
             val installed = extension.pkgName in mangaInstalledPkgs
+            val inst = mangaInstalledByPkg[extension.pkgName]
+            val hasUpdate = inst != null && (inst.hasUpdate || extension.versionCode > inst.versionCode)
             val store = publicStores.firstOrNull {
                 it.side == CommunityStore.Side.MANGA && belongsTo(extension, it)
             } ?: continue
@@ -435,6 +451,7 @@ class CommunityStoresScreenModel(
                     side = CommunityStore.Side.MANGA,
                     store = store,
                     installed = installed,
+                    hasUpdate = hasUpdate,
                 ),
             )
         }
@@ -445,6 +462,8 @@ class CommunityStoresScreenModel(
         )
         for (extension in filteredAnime) {
             val installed = extension.pkgName in animeInstalledPkgs
+            val inst = animeInstalledByPkg[extension.pkgName]
+            val hasUpdate = inst != null && (inst.hasUpdate || extension.versionCode > inst.versionCode)
             val store = publicStores.firstOrNull {
                 it.side == CommunityStore.Side.ANIME && belongsTo(extension, it)
             } ?: continue
@@ -458,6 +477,7 @@ class CommunityStoresScreenModel(
                     side = CommunityStore.Side.ANIME,
                     store = store,
                     installed = installed,
+                    hasUpdate = hasUpdate,
                 ),
             )
         }
@@ -672,6 +692,41 @@ class CommunityStoresScreenModel(
         DownloadAllManager.installExtension(entry, pkgName, enabledIdsSnapshot)
     }
 
+    fun updateExtension(item: LanguageSourceItem) {
+        if (state.value !is CommunityStoresState.Success) return
+        if (DownloadAllManager.installPermissionMissing()) {
+            updateSuccessState { it.copy(installPermissionNeeded = true) }
+            return
+        }
+        updateSuccessState { it.copy(installPermissionNeeded = false) }
+        if (item.side == CommunityStore.Side.ANIME) {
+            val inst = animeInstalledByPkg[item.pkgName]
+            if (inst != null && inst.hasUpdate) {
+                animeExtensionManager.updateExtension(inst)
+                return
+            }
+        } else {
+            val inst = mangaInstalledByPkg[item.pkgName]
+            if (inst != null && inst.hasUpdate) {
+                mangaExtensionManager.updateExtension(inst)
+                return
+            }
+        }
+        DownloadAllManager.installExtension(item.store, item.pkgName, enabledIdsSnapshot)
+    }
+
+    fun updateAllOutdatedSources() {
+        val current = state.value as? CommunityStoresState.Success ?: return
+        if (DownloadAllManager.installPermissionMissing()) {
+            updateSuccessState { it.copy(installPermissionNeeded = true) }
+            return
+        }
+        updateSuccessState { it.copy(installPermissionNeeded = false) }
+        current.catalogSources
+            .filter { it.hasUpdate }
+            .forEach { item -> updateExtension(item) }
+    }
+
     /**
      * Cancel one in-flight extension install from its row;
      * see [DownloadAllManager.cancelExtensionInstall].
@@ -777,6 +832,7 @@ data class LanguageSourceItem(
     val side: CommunityStore.Side,
     val store: CommunityStore,
     val installed: Boolean,
+    val hasUpdate: Boolean = false,
     val sortOrder: Int = 100,
 )
 

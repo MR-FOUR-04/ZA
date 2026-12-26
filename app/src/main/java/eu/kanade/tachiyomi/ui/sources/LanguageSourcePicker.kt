@@ -24,6 +24,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -64,6 +65,8 @@ import tachiyomi.i18n.action_retry
 import tachiyomi.i18n.ext_install
 import tachiyomi.i18n.ext_installed
 import tachiyomi.i18n.ext_uninstall
+import tachiyomi.i18n.ext_update
+import tachiyomi.i18n.ext_update_all
 import tachiyomi.i18n.sources_search_hint
 import tachiyomi.i18n.verse_picker_all_languages
 import tachiyomi.i18n.verse_picker_empty_lang
@@ -123,6 +126,8 @@ internal fun LanguageSourcePickerCard(
     installingPkgs: Set<String>,
     failedPkgs: Set<String>,
     onInstall: (LanguageSourceItem) -> Unit,
+    onUpdate: (LanguageSourceItem) -> Unit,
+    onUpdateAll: () -> Unit,
     onCancelInstall: (String) -> Unit,
     onUninstall: (LanguageSourceItem) -> Unit,
     onRetrySync: () -> Unit,
@@ -221,12 +226,36 @@ internal fun LanguageSourcePickerCard(
             modifier = Modifier.padding(MaterialTheme.padding.medium),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
         ) {
-            Text(
-                text = stringResource(MR.strings.verse_picker_title),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            val outdatedCount = remember(sources) { sources.count { it.hasUpdate } }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = stringResource(MR.strings.verse_picker_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f),
+                )
+                if (outdatedCount > 0) {
+                    FilledTonalButton(
+                        onClick = onUpdateAll,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        ),
+                    ) {
+                        Text(
+                            text = "${stringResource(MR.strings.ext_update_all)} ($outdatedCount)",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+            }
             Text(
                 text = stringResource(MR.strings.verse_picker_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
@@ -360,6 +389,7 @@ internal fun LanguageSourcePickerCard(
                                 isInstalling = item.pkgName in installingPkgs,
                                 isFailed = item.pkgName in failedPkgs,
                                 onInstall = { onInstall(item) },
+                                onUpdate = { onUpdate(item) },
                                 onCancel = { onCancelInstall(item.pkgName) },
                                 onUninstall = { onUninstall(item) },
                             )
@@ -385,6 +415,7 @@ private fun LanguageSourceRow(
     isInstalling: Boolean,
     isFailed: Boolean,
     onInstall: () -> Unit,
+    onUpdate: () -> Unit,
     onCancel: () -> Unit,
     onUninstall: () -> Unit,
 ) {
@@ -447,12 +478,60 @@ private fun LanguageSourceRow(
         }
 
         when {
+            isInstalling -> {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        strokeWidth = 2.dp,
+                    )
+                    TextButton(
+                        onClick = onCancel,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            text = stringResource(MR.strings.action_cancel),
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    }
+                }
+            }
+
+            item.installed && item.hasUpdate -> {
+                Column(horizontalAlignment = Alignment.End) {
+                    FilledTonalButton(
+                        onClick = onUpdate,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
+                    ) {
+                        Text(
+                            text = stringResource(MR.strings.ext_update),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                    TextButton(
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error,
+                        ),
+                        onClick = onUninstall,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.heightIn(min = 40.dp),
+                    ) {
+                        Text(
+                            text = stringResource(MR.strings.ext_uninstall),
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    }
+                }
+            }
+
             item.installed -> {
-                // Installed is a state, not a dead end: the chip
-                // says so, and Uninstall right under it removes
-                // the extension (the caller confirms first). The
-                // row then flips back to Install from the same
-                // flows, so re-adding later is one tap here.
                 Column(horizontalAlignment = Alignment.End) {
                     Surface(
                         shape = RoundedCornerShape(VerseRadius.pill),
@@ -466,13 +545,13 @@ private fun LanguageSourceRow(
                             Icon(
                                 imageVector = Icons.Filled.Check,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp),
                             )
                             Text(
                                 text = stringResource(MR.strings.ext_installed),
                                 style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
@@ -482,30 +561,11 @@ private fun LanguageSourceRow(
                         ),
                         onClick = onUninstall,
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                        modifier = Modifier.heightIn(min = 48.dp),
+                        modifier = Modifier.heightIn(min = 40.dp),
                     ) {
                         Text(
                             text = stringResource(MR.strings.ext_uninstall),
                             style = MaterialTheme.typography.labelMedium,
-                        )
-                    }
-                }
-            }
-
-            isInstalling -> {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                    )
-                    IconButton(onClick = onCancel, modifier = Modifier.size(36.dp)) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(MR.strings.action_cancel),
-                            modifier = Modifier.size(18.dp),
                         )
                     }
                 }

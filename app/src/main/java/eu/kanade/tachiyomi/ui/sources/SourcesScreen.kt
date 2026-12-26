@@ -322,6 +322,8 @@ data class SourcesScreen(
                                 onInstall = { item ->
                                     storesModel.installExtension(item.store, item.pkgName)
                                 },
+                                onUpdate = storesModel::updateExtension,
+                                onUpdateAll = storesModel::updateAllOutdatedSources,
                                 onCancelInstall = storesModel::cancelExtensionInstall,
                                 onUninstall = { item -> uninstallPickerItem = item },
                                 onRetrySync = storesModel::retry,
