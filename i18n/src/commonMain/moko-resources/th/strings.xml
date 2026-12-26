@@ -2464,4 +2464,25 @@
     <string name="verse_tour_colorize_body">เปลี่ยนมังงะขาวดำเป็นสีและทำความสะอาดหน้าที่คุณภาพต่ำ บนโทรศัพท์ของคุณ การลงสีใช้การดาวน์โหลดครั้งเดียวประมาณ 70 MB สีของ AI เป็นการเดา ไม่ใช่สีทางการ ตอนที่ลงสีอยู่ในแท็บสีนี้</string>
     <string name="verse_tour_hint_reader">เปิดตอนใดก็ได้แล้วกดค้างที่หน้า: แชร์เป็นบัตรแผง หรือเปิดความคิดเห็นและปฏิกิริยาของมัน</string>
     <string name="verse_tour_hint_recap">เรื่องที่คุณเริ่มแล้ว บัตรสรุปอยู่บนหน้าของมัน ที่นี่ Verse AI ตอบคำถามเกี่ยวกับสิ่งที่คุณอ่านและดู</string>
+    <string name="verse_player_quality_hint">แตะเพื่อเปลี่ยนคุณภาพ · กดค้างสำหรับทุกเซิร์ฟเวอร์</string>
+    <string name="verse_player_party_watch_together">ดูพร้อมเพื่อน</string>
+    <string name="verse_player_coach_episode_title">ตอนของคุณ</string>
+    <string name="verse_player_coach_episode_body">ย้อนกลับ ชื่อ และแหล่งอยู่ที่นี่ แตะชื่อเพื่อเปิดรายการตอน</string>
+    <string name="verse_player_coach_party_title">ดูพร้อมกัน</string>
+    <string name="verse_player_coach_party_body">เริ่มปาร์ตี้จากด้านบน เพื่อนเข้าร่วมด้วยรหัสและดูซิงก์กัน</string>
+    <string name="verse_player_coach_tracks_title">คำบรรยาย เสียง และเล่นอัตโนมัติ</string>
+    <string name="verse_player_coach_tracks_body">แตะสำหรับคำบรรยายหรือเสียง กดค้างสำหรับการตั้งค่า สวิตช์เล่นตอนต่อไป</string>
+    <string name="verse_player_coach_quality_title">คุณภาพ</string>
+    <string name="verse_player_coach_quality_body">ปุ่มแสดงคุณภาพปัจจุบัน แตะเพื่อสลับ 360p, 480p, 720p, 1080p กดค้างสำหรับทุกเซิร์ฟเวอร์</string>
+    <string name="verse_player_coach_more_title">ตัวเลือกเพิ่มเติม</string>
+    <string name="verse_player_coach_more_body">บท ความเร็ว ตัวจับเวลานอน และภาพหน้าจออยู่ที่นี่ กดค้างสำหรับฟิลเตอร์วิดีโอ</string>
+    <string name="verse_player_coach_play_title">เล่นและท่าทาง</string>
+    <string name="verse_player_coach_play_body">เล่น หยุด และข้ามตอนตรงกลาง แตะสองครั้งที่ด้านข้างเพื่อเลื่อน ปัดเพื่อความสว่างและเสียง</string>
+    <string name="verse_player_coach_seek_title">แถบเลื่อน</string>
+    <string name="verse_player_coach_seek_body">ลากเพื่อเลื่อน แถบแสดงบัฟเฟอร์และบท แตะเวลาเพื่อเหลือ/ทั้งหมด</string>
+    <string name="verse_player_coach_bottom_title">ล็อก หมุน และหน้าจอ</string>
+    <string name="verse_player_coach_bottom_body">ล็อกการควบคุม หมุน ความเร็ว ภาพซ้อนภาพ และอัตราส่วนอยู่ด้านล่าง</string>
+    <string name="verse_player_episodes_finished">ไม่มีตอนถัดไป — คุณดูครบทุกตอนแล้ว</string>
+    <string name="verse_player_first_episode">นี่คือตอนแรก — ไม่มีตอนก่อนหน้า</string>
+    <string name="verse_player_loading_episode">กำลังโหลดตอน…</string>
 </resources>

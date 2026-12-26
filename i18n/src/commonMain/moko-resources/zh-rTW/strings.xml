@@ -2470,4 +2470,25 @@
     <string name="verse_tour_colorize_body">把黑白漫畫變成彩色，並清理品質差的頁面，就在你的手機上。上色使用一次約 70 MB 的下載。AI 顏色是猜測，不是官方顏色。上色的章節在這個彩色分頁裡。</string>
     <string name="verse_tour_hint_reader">打開任意章節，長按一頁：把它分享為面板卡片，或打開它的留言和反應。</string>
     <string name="verse_tour_hint_recap">你已經開始的作品，回顧卡片就在它的頁面上。在這裡，Verse AI 回答關於你所讀所看的問題。</string>
+    <string name="verse_player_quality_hint">点按切换画质 · 长按查看所有服务器</string>
+    <string name="verse_player_party_watch_together">和朋友一起看</string>
+    <string name="verse_player_coach_episode_title">你的剧集</string>
+    <string name="verse_player_coach_episode_body">返回、标题和来源在这里。点按标题打开剧集列表。</string>
+    <string name="verse_player_coach_party_title">一起看派对</string>
+    <string name="verse_player_coach_party_body">从顶部开始派对。朋友用你的代码加入并同步观看。</string>
+    <string name="verse_player_coach_tracks_title">字幕、音频与自动播放</string>
+    <string name="verse_player_coach_tracks_body">点按选择字幕或音频，长按打开设置。开关自动播放下一集。</string>
+    <string name="verse_player_coach_quality_title">画质</string>
+    <string name="verse_player_coach_quality_body">药丸显示当前画质。点按循环 360p、480p、720p、1080p。长按查看所有服务器。</string>
+    <string name="verse_player_coach_more_title">更多选项</string>
+    <string name="verse_player_coach_more_body">章节、速度、睡眠定时和截图在这里。长按打开视频滤镜。</string>
+    <string name="verse_player_coach_play_title">播放与手势</string>
+    <string name="verse_player_coach_play_body">中央播放、暂停和跳集。双击两侧快进，滑动调节亮度和音量。</string>
+    <string name="verse_player_coach_seek_title">进度条</string>
+    <string name="verse_player_coach_seek_body">拖动定位。进度条显示缓冲和章节。点按时间切换剩余/总时长。</string>
+    <string name="verse_player_coach_bottom_title">锁定、旋转与屏幕</string>
+    <string name="verse_player_coach_bottom_body">锁定控制、旋转、速度、画中画和宽高比在底部。</string>
+    <string name="verse_player_episodes_finished">沒有下一集 — 你已經看完所有劇集。</string>
+    <string name="verse_player_first_episode">這是第一集 — 沒有上一集。</string>
+    <string name="verse_player_loading_episode">正在載入劇集…</string>
 </resources>

@@ -2451,4 +2451,25 @@
     <string name="verse_tour_colorize_body">Перетворюйте чорно-білу манґу на кольорову й очищайте слабкі сторінки просто на телефоні. Розфарбування використовує разове завантаження близько 70 MB. Кольори ШІ — припущення, а не офіційні. Розфарбовані розділи живуть на цій вкладці Розфарбовані.</string>
     <string name="verse_tour_hint_reader">Відкрийте будь-який розділ і довго натисніть на сторінку: поділіться нею як карткою панелі або відкрийте коментарі й реакції.</string>
     <string name="verse_tour_hint_recap">У творі, який ви вже почали, картка переказу — на його сторінці. Тут Verse AI відповідає на запитання про те, що ви читаєте й дивитеся.</string>
+    <string name="verse_player_quality_hint">Торкніться, щоб змінити якість · Утримуйте для всіх серверів</string>
+    <string name="verse_player_party_watch_together">Дивіться разом із друзями</string>
+    <string name="verse_player_coach_episode_title">Ваш епізод</string>
+    <string name="verse_player_coach_episode_body">Назад, назва і джерело тут. Торкніться назви для списку епізодів.</string>
+    <string name="verse_player_coach_party_title">Спільний перегляд</string>
+    <string name="verse_player_coach_party_body">Створіть кімнату зверху. Друзі увійдуть за кодом і дивитимуться синхронно.</string>
+    <string name="verse_player_coach_tracks_title">Субтитри, звук і автовідтворення</string>
+    <string name="verse_player_coach_tracks_body">Торкніться для субтитрів або звуку, утримуйте для налаштувань. Перемикач вмикає наступний епізод.</string>
+    <string name="verse_player_coach_quality_title">Якість</string>
+    <string name="verse_player_coach_quality_body">Кнопка показує поточну якість. Торкніться для циклу 360p, 480p, 720p, 1080p. Утримуйте для всіх серверів.</string>
+    <string name="verse_player_coach_more_title">Більше опцій</string>
+    <string name="verse_player_coach_more_body">Розділи, швидкість, таймер сну і скріншоти тут. Утримуйте для відеофільтрів.</string>
+    <string name="verse_player_coach_play_title">Відтворення і жести</string>
+    <string name="verse_player_coach_play_body">Пуск, пауза і пропуск епізодів у центрі. Подвійний дотик з боків — перемотка, свайп — яскравість і гучність.</string>
+    <string name="verse_player_coach_seek_title">Смуга перемотки</string>
+    <string name="verse_player_coach_seek_body">Тягніть для перемотки. Смуга показує буфер і розділи. Торкніться часу: залишилось/усього.</string>
+    <string name="verse_player_coach_bottom_title">Блокування, поворот і екран</string>
+    <string name="verse_player_coach_bottom_body">Блокування, поворот, швидкість, картинка в картинці і пропорції — внизу.</string>
+    <string name="verse_player_episodes_finished">Наступної серії немає — ви переглянули всі серії.</string>
+    <string name="verse_player_first_episode">Це перша серія — попередньої серії немає.</string>
+    <string name="verse_player_loading_episode">Завантаження серії…</string>
 </resources>

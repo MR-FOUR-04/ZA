@@ -2469,4 +2469,25 @@
     <string name="verse_tour_colorize_body">Biến manga đen trắng thành màu và làm sạch các trang yếu, ngay trên điện thoại của bạn. Tô màu dùng một lần tải xuống khoảng 70 MB. Màu của AI là phỏng đoán, không phải màu chính thức. Chương đã tô màu ở trong tab Màu này.</string>
     <string name="verse_tour_hint_reader">Mở bất kỳ chương nào và nhấn giữ một trang: chia sẻ dưới dạng thẻ khung tranh, hoặc mở bình luận và phản ứng của nó.</string>
     <string name="verse_tour_hint_recap">Với tác phẩm bạn đã bắt đầu, thẻ tóm tắt nằm trên trang của nó. Tại đây, Verse AI trả lời câu hỏi về những gì bạn đọc và xem.</string>
+    <string name="verse_player_quality_hint">Chạm để đổi chất lượng · Nhấn giữ cho mọi máy chủ</string>
+    <string name="verse_player_party_watch_together">Xem cùng bạn bè</string>
+    <string name="verse_player_coach_episode_title">Tập của bạn</string>
+    <string name="verse_player_coach_episode_body">Quay lại, tiêu đề và nguồn ở đây. Chạm tiêu đề để mở danh sách tập.</string>
+    <string name="verse_player_coach_party_title">Xem chung</string>
+    <string name="verse_player_coach_party_body">Bắt đầu tiệc từ trên. Bạn bè tham gia bằng mã và xem đồng bộ.</string>
+    <string name="verse_player_coach_tracks_title">Phụ đề, âm thanh &amp; tự phát</string>
+    <string name="verse_player_coach_tracks_body">Chạm cho phụ đề hoặc âm thanh, nhấn giữ cho cài đặt. Công tắc phát tập tiếp theo.</string>
+    <string name="verse_player_coach_quality_title">Chất lượng</string>
+    <string name="verse_player_coach_quality_body">Viên thuốc hiển thị chất lượng hiện tại. Chạm để chuyển 360p, 480p, 720p, 1080p. Nhấn giữ cho mọi máy chủ.</string>
+    <string name="verse_player_coach_more_title">Tùy chọn khác</string>
+    <string name="verse_player_coach_more_body">Chương, tốc độ, hẹn giờ ngủ và ảnh chụp ở đây. Nhấn giữ cho bộ lọc video.</string>
+    <string name="verse_player_coach_play_title">Phát &amp; cử chỉ</string>
+    <string name="verse_player_coach_play_body">Phát, tạm dừng và bỏ tập ở giữa. Chạm đúp hai bên để tua, vuốt cho độ sáng và âm lượng.</string>
+    <string name="verse_player_coach_seek_title">Thanh tua</string>
+    <string name="verse_player_coach_seek_body">Kéo để tua. Thanh hiển thị đệm và chương. Chạm thời gian để còn lại/tổng.</string>
+    <string name="verse_player_coach_bottom_title">Khóa, xoay &amp; màn hình</string>
+    <string name="verse_player_coach_bottom_body">Khóa điều khiển, xoay, tốc độ, hình trong hình và tỉ lệ ở dưới.</string>
+    <string name="verse_player_episodes_finished">Không có tập tiếp theo — bạn đã xem hết tất cả các tập.</string>
+    <string name="verse_player_first_episode">Đây là tập đầu tiên — không có tập trước.</string>
+    <string name="verse_player_loading_episode">Đang tải tập…</string>
 </resources>

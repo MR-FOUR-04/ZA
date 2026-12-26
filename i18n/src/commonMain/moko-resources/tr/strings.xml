@@ -2485,4 +2485,25 @@
     <string name="verse_tour_colorize_body">Siyah-beyaz mangayı renge çevir ve zayıf sayfaları telefonunda temizle. Renklendirme yaklaşık 70 MB tek seferlik indirme kullanır. Yapay zekâ renkleri bir tahmindir, resmî renkler değildir. Renkli bölümler bu Renklendirilenler sekmesinde yaşar.</string>
     <string name="verse_tour_hint_reader">Herhangi bir bölümü aç ve bir sayfaya uzun bas: panel kartı olarak paylaş ya da yorumlarını ve tepkilerini aç.</string>
     <string name="verse_tour_hint_recap">Çoktan başladığın bir eserde özet kartı onun sayfasındadır. Burada Verse AI okudukların ve izlediklerin hakkındaki soruları yanıtlar.</string>
+    <string name="verse_player_quality_hint">Kalite için dokun · Tüm sunucular için basılı tut</string>
+    <string name="verse_player_party_watch_together">Arkadaşlarınla birlikte izle</string>
+    <string name="verse_player_coach_episode_title">Bölümün</string>
+    <string name="verse_player_coach_episode_body">Geri, başlık ve kaynak burada. Bölüm listesi için başlığa dokun.</string>
+    <string name="verse_player_coach_party_title">İzleme partisi</string>
+    <string name="verse_player_coach_party_body">Üstten parti başlat. Arkadaşlar kodunla katılır ve senkron izler.</string>
+    <string name="verse_player_coach_tracks_title">Altyazı, ses ve otomatik oynatma</string>
+    <string name="verse_player_coach_tracks_body">Altyazı veya ses için dokun, ayarları için basılı tut. Anahtar sonraki bölümü oynatır.</string>
+    <string name="verse_player_coach_quality_title">Kalite</string>
+    <string name="verse_player_coach_quality_body">Hap geçerli kaliteyi gösterir. 360p, 480p, 720p, 1080p arasında geçmek için dokun. Tüm sunucular için basılı tut.</string>
+    <string name="verse_player_coach_more_title">Diğer seçenekler</string>
+    <string name="verse_player_coach_more_body">Bölümler, hız, uyku zamanlayıcısı ve ekran görüntüleri burada. Video filtreleri için basılı tut.</string>
+    <string name="verse_player_coach_play_title">Oynatma ve hareketler</string>
+    <string name="verse_player_coach_play_body">Ortada oynat, duraklat ve bölüm atla. İleri sarmak için kenarlara çift dokun, parlaklık ve ses için kaydır.</string>
+    <string name="verse_player_coach_seek_title">Arama çubuğu</string>
+    <string name="verse_player_coach_seek_body">Aramak için sürükle. Çubuk tamponu ve bölümleri gösterir. Kalan/toplam için zamana dokun.</string>
+    <string name="verse_player_coach_bottom_title">Kilit, döndür ve ekran</string>
+    <string name="verse_player_coach_bottom_body">Kontrolleri kilitle, döndür, hız, resim içinde resim ve en-boy oranı altta.</string>
+    <string name="verse_player_episodes_finished">Sonraki bölüm yok — tüm bölümleri bitirdiniz.</string>
+    <string name="verse_player_first_episode">Bu ilk bölüm — önceki bölüm yok.</string>
+    <string name="verse_player_loading_episode">Bölüm yükleniyor…</string>
 </resources>
