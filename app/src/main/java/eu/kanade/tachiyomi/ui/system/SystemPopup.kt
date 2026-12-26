@@ -22,6 +22,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -85,8 +86,10 @@ import java.time.ZoneOffset
  * Timed System quest popup. Schedule (owner spec): first after 4
  * minutes in the app, then 10, 20, 40, 80... Each postponement shows
  * when it returns. Once the daily video is claimed it never shows
- * again that UTC day. Shown only from a safe surface (Home), never
- * over reader/player. Reduced motion: fade only, steady edge.
+ * again that UTC day. It can appear anywhere, including over the
+ * reader/player; "Later" then only dismisses it and resumes in
+ * place, while outside the reader/player "Later" opens the System
+ * dashboard (see [SystemQuestHost]).
  */
 object SystemPopupManager {
     private val thresholdsMinutes = listOf(4, 10, 20, 40, 80, 160)
@@ -110,11 +113,7 @@ object SystemPopupManager {
         _visible.value = false
     }
 
-    fun dismiss() {
-        _visible.value = false
-    }
-
-    /** Called every few seconds while Home is visible. */
+    /** Called every few seconds by each composed quest host. */
     suspend fun tick(api: VerseSystemApi) {
         val today =
             Instant
@@ -148,11 +147,15 @@ object SystemPopupManager {
  * Attach the System quest overlay to any activity (reader, player):
  * it draws above everything with the red glowing edges and animated
  * panel, without breaking reading/watching. [onVisible] lets the
- * player pause playback while the quest is up.
+ * player pause playback while the quest is up. "Later" here never
+ * navigates away: the popup is dismissed and [onLater] resumes
+ * exactly where the user was (the player unpauses if it was
+ * playing; the reader needs nothing, its page never moved).
  */
 fun attachSystemQuestOverlay(
     activity: Activity,
     onVisible: () -> Unit = {},
+    onLater: () -> Unit = {},
 ) {
     val decor = activity.window.decorView as? ViewGroup ?: return
     if (decor.findViewWithTag<ComposeView>("verse_system_quest") != null) return
@@ -166,7 +169,7 @@ fun attachSystemQuestOverlay(
         setContent {
             TachiyomiTheme {
                 SystemQuestHost(
-                    onOpenDashboard = { SystemPopupManager.dismiss() },
+                    onLater = onLater,
                     onVisible = onVisible,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -176,9 +179,17 @@ fun attachSystemQuestOverlay(
     decor.addView(view)
 }
 
+/**
+ * Hosts the quest popup. Both "Later" controls share one action:
+ * postpone (which dismisses the popup), then [onLater]. The caller
+ * decides what that means for its surface: MainActivity opens the
+ * System dashboard by pushing it, so Back returns to the exact
+ * screen the user was on; the reader/player overlay only resumes
+ * in place and never navigates.
+ */
 @Composable
 fun SystemQuestHost(
-    onOpenDashboard: () -> Unit,
+    onLater: () -> Unit,
     modifier: Modifier = Modifier,
     onVisible: () -> Unit = {},
 ) {
@@ -189,6 +200,19 @@ fun SystemQuestHost(
     var busy by remember { mutableStateOf(false) }
     var errorText by remember { mutableStateOf<String?>(null) }
     var showConsent by remember { mutableStateOf(false) }
+    // Single-shot per showing: the exit animation keeps the panel
+    // composed briefly, and a second tap there must not postpone
+    // twice or run onLater twice (e.g. stack a second dashboard,
+    // which would make Back land on it instead of where the user
+    // was).
+    var laterHandled by remember { mutableStateOf(false) }
+    val later = {
+        if (!busy && !laterHandled) {
+            laterHandled = true
+            SystemPopupManager.postpone()
+            onLater()
+        }
+    }
     val adUnavailable = stringResource(MR.strings.verse_system_ad_unavailable)
     val adNotCompleted = stringResource(MR.strings.verse_system_ad_not_completed)
 
@@ -199,7 +223,10 @@ fun SystemQuestHost(
         }
     }
     LaunchedEffect(visible) {
-        if (visible) onVisible()
+        if (visible) {
+            laterHandled = false
+            onVisible()
+        }
     }
 
     if (showConsent) {
@@ -252,6 +279,13 @@ fun SystemQuestHost(
         Box(
             Modifier
                 .fillMaxSize()
+                // Modal scrim: consume touches so nothing behind the
+                // popup moves (reader page turn, player seek/pause)
+                // and "Later" resumes exactly where the user was.
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                ) {}
                 .background(Color.Black.copy(alpha = 0.72f))
                 .border(
                     width = (2 + glow * 2).dp,
@@ -377,10 +411,8 @@ fun SystemQuestHost(
                         }
                         Spacer(Modifier.height(10.dp))
                         OutlinedButton(
-                            onClick = {
-                                SystemPopupManager.postpone()
-                                onOpenDashboard()
-                            },
+                            onClick = later,
+                            enabled = !busy,
                             modifier = Modifier.fillMaxWidth().height(50.dp),
                         ) {
                             Text(
@@ -405,7 +437,7 @@ fun SystemQuestHost(
                             fontSize = 13.sp,
                             modifier =
                             Modifier
-                                .clickable { SystemPopupManager.postpone() }
+                                .clickable(enabled = !busy) { later() }
                                 .padding(8.dp),
                         )
                     }

@@ -334,6 +334,9 @@ class ReaderActivity : BaseActivity() {
 
         binding = ReaderActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // Quest popup over the reader: nothing is paused or
+        // navigated, so "Later" (default no-op) just dismisses it
+        // and reading resumes on the exact page underneath.
         attachSystemQuestOverlay(this)
 
         // Opened from the Translated tab: enable translation up front so

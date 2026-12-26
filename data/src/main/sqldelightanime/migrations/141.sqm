@@ -1,0 +1,7 @@
+-- Remove the seeded '+85 s' skip-intro custom button: it sat in the
+-- player's bottom-right controls permanently. Chapter-based AniSkip
+-- ("Skip Opening") is unaffected. Only the untouched seed is deleted
+-- (intro-length Lua + '+N s' name); a button the user edited stays.
+DELETE FROM custom_buttons
+WHERE content LIKE '%user-data/current-anime/intro-length%'
+  AND name LIKE '+% s';

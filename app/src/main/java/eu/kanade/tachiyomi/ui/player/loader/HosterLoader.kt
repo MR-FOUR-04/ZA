@@ -13,10 +13,23 @@ import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import tachiyomi.domain.download.AnimeQualitySelector
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.cancellation.CancellationException
 
 class HosterLoader {
     companion object {
+
+        // Resolved-stream cache: auto-start races every server's
+        // resolve in parallel and quality switches / preloads then
+        // reuse the winner's (and the preloaded losers') links
+        // instead of paying the extraction round-trip again.
+        // Stream tokens expire, so entries live only a few minutes.
+        private const val RESOLVED_CACHE_TTL_MS = 5 * 60 * 1000L
+        private val resolvedCache = ConcurrentHashMap<String, Pair<Long, Video>>()
+
+        private fun resolvedCacheKey(source: AnimeSource?, video: Video): String =
+            "${source?.id}:${video.videoUrl}:${video.videoTitle}:${video.internalData.hashCode()}"
+
         /**
          * Check for the best video from the current hosterState.
          *
@@ -242,10 +255,21 @@ class HosterLoader {
             }
         }
 
-        suspend fun getResolvedVideo(source: AnimeSource?, video: Video): Video? {
+        suspend fun getResolvedVideo(
+            source: AnimeSource?,
+            video: Video,
+            timeoutMs: Long = 30_000,
+        ): Video? {
+            val cacheKey = resolvedCacheKey(source, video)
+            resolvedCache[cacheKey]?.let { (storedAt, cached) ->
+                if (System.currentTimeMillis() - storedAt < RESOLVED_CACHE_TTL_MS) {
+                    return cached
+                }
+                resolvedCache.remove(cacheKey)
+            }
             val resolvedVideo = if (source is AnimeHttpSource && !video.initialized) {
                 try {
-                    withTimeoutOrNull(30_000) { source.resolveVideo(video) }
+                    withTimeoutOrNull(timeoutMs) { source.resolveVideo(video) }
                 } catch (e: Exception) {
                     if (e is CancellationException) {
                         throw e
@@ -263,9 +287,14 @@ class HosterLoader {
             // mpv raw and failed as "loading failed". Sanitize here
             // too, and treat the "null" placeholder as no video.
             val sanitized = resolvedVideo?.let { EpisodeLoader.sanitizeVideo(it) }
-            return sanitized
+            val result = sanitized
                 ?.takeIf { it.videoUrl.isNotEmpty() && it.videoUrl != "null" }
                 ?.copy(initialized = true)
+            if (result != null) {
+                if (resolvedCache.size > 64) resolvedCache.clear()
+                resolvedCache[cacheKey] = System.currentTimeMillis() to result
+            }
+            return result
         }
     }
 }

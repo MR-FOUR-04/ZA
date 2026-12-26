@@ -13,6 +13,11 @@ import eu.kanade.tachiyomi.network.HeaderSanitizer
 import eu.kanade.tachiyomi.network.HeaderSanitizer.sanitized
 import eu.kanade.tachiyomi.ui.player.controls.components.sheets.HosterState
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.items.episode.model.Episode
@@ -20,12 +25,24 @@ import tachiyomi.source.local.entries.anime.LocalAnimeSource
 import tachiyomi.source.local.io.anime.LocalAnimeSourceFileSystem
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Loader used to retrieve the hosters for a given episode.
  */
 class EpisodeLoader {
     companion object {
+
+        // Short-lived hoster-list cache: preloading the next
+        // episode (and re-entering this one) then starts without
+        // the extraction round-trip. Hoster page URLs can carry
+        // expiring tokens, so entries live only a few minutes and
+        // the player's fallback chain covers a stale entry.
+        private const val HOSTER_CACHE_TTL_MS = 5 * 60 * 1000L
+        private val hosterCache = ConcurrentHashMap<String, Pair<Long, List<Hoster>>>()
+
+        private fun hosterCacheKey(episode: Episode, source: AnimeSource): String =
+            "${source.id}:${episode.id}"
 
         /**
          * Returns a list of hosters of an [episode] based on the type of [source] used.
@@ -36,9 +53,18 @@ class EpisodeLoader {
          */
         suspend fun getHosters(episode: Episode, anime: Anime, source: AnimeSource): List<Hoster> {
             val isDownloaded = isDownload(episode, anime)
+            val cacheKey = hosterCacheKey(episode, source)
+            if (!isDownloaded && source is AnimeHttpSource) {
+                hosterCache[cacheKey]?.let { (storedAt, hosters) ->
+                    if (System.currentTimeMillis() - storedAt < HOSTER_CACHE_TTL_MS) {
+                        return hosters
+                    }
+                    hosterCache.remove(cacheKey)
+                }
+            }
             // A hung extension/WebView solve must not leave the player
             // on a black 00:00 screen forever: bound extraction.
-            return withTimeoutOrNull(45_000) {
+            val hosters = withTimeoutOrNull(45_000) {
                 when {
                     isDownloaded -> getHostersOnDownloaded(episode, anime, source)
                     source is AnimeHttpSource -> getHostersOnHttp(episode, source)
@@ -46,6 +72,11 @@ class EpisodeLoader {
                     else -> error("source not supported")
                 }
             } ?: emptyList()
+            if (!isDownloaded && source is AnimeHttpSource && hosters.isNotEmpty()) {
+                if (hosterCache.size > 24) hosterCache.clear()
+                hosterCache[cacheKey] = System.currentTimeMillis() to hosters
+            }
+            return hosters
         }
 
         /**
@@ -247,12 +278,24 @@ class EpisodeLoader {
         }
 
         // TODO(1.6): Remove after ext lib bump
+        // Each unresolved video is a network round-trip; resolving
+        // them one by one made episode start wait for every server
+        // in sequence. Resolve in parallel (bounded, order kept).
         private suspend fun List<Video>.parseVideoUrls(source: AnimeHttpSource): List<Video> {
-            return this.map { video ->
-                if (video.videoUrl != "null") return@map video
-
-                val newVideoUrl = source.getVideoUrl(video)
-                video.copy(videoUrl = newVideoUrl)
+            if (none { it.videoUrl == "null" }) return this
+            val semaphore = Semaphore(6)
+            return coroutineScope {
+                map { video ->
+                    async {
+                        if (video.videoUrl != "null") {
+                            video
+                        } else {
+                            semaphore.withPermit {
+                                video.copy(videoUrl = source.getVideoUrl(video))
+                            }
+                        }
+                    }
+                }.awaitAll()
             }
         }
 
