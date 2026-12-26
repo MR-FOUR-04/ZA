@@ -2473,4 +2473,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Tippen zum Runterscrollen</string>
+    <string name="verse_tour_system_body">Dieses goldene Emblem öffnet das System: tägliche Quests, XP, Ränge, Titel und Belohnungen fürs Lesen und Schauen. Tippe jederzeit darauf, um deinen Fortschritt zu sehen.</string>
+    <string name="verse_tour_downloads_title">Downloads für offline</string>
+    <string name="verse_tour_downloads_body">Kapitel und Episoden, die du herunterlädst, leben hier, bereit ohne Internet. Übersetzte und kolorierte Kapitel haben oben ihre eigenen Tabs.</string>
+    <string name="verse_tour_updates_title">Neue Kapitel und Episoden</string>
+    <string name="verse_tour_updates_body">Alles Neue aus deiner Bibliothek landet zuerst hier. Der Kalender-Tab daneben zeigt, was als Nächstes kommt.</string>
+    <string name="verse_tour_finish_body">Das war die Tour. Benachrichtigungen können dich über Neuerscheinungen und deinen Wochenbericht informieren, und du kannst diese Tour jederzeit in den Einstellungen wiederholen.</string>
+    <string name="verse_tour_gate_sign_in_hint">Tippe auf die markierte Schaltfläche, um dich anzumelden. Die Tour geht direkt weiter, sobald du deinen Benutzernamen gewählt hast.</string>
+    <string name="verse_tour_gate_username_hint">Wähle deinen Benutzernamen im markierten Feld und tippe dann auf Speichern. Die Tour geht direkt danach weiter.</string>
+    <string name="verse_tour_hint_translate">Starte auf einer Werkseite: Wähle die Kapitel zum Übersetzen. Fertige Kapitel warten in diesem Tab Übersetzt auf dich.</string>
+    <string name="verse_tour_colorize_body">Verwandle Schwarz-Weiß-Manga in Farbe und säubere schwache Seiten, direkt auf deinem Handy. Kolorieren nutzt einen einmaligen Download von etwa 70 MB. KI-Farben sind eine Schätzung, nicht die offiziellen. Kolorierte Kapitel leben in diesem Tab Koloriert.</string>
+    <string name="verse_tour_hint_reader">Öffne ein Kapitel und drücke lange auf eine Seite: Teile sie als Panel-Karte oder öffne ihre Kommentare und Reaktionen.</string>
+    <string name="verse_tour_hint_recap">Bei einem Werk, das du schon begonnen hast, sitzt die Rückblick-Karte auf seiner Seite. Hier beantwortet Verse AI Fragen zu dem, was du liest und schaust.</string>
 </resources>

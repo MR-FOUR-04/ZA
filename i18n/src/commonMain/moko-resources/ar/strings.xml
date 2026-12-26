@@ -2438,4 +2438,16 @@
     <string name="verse_system_rank_up_title">ارتفاع الرتبة</string>
     <string name="verse_system_rank_up_subtitle">النظام يعترف بتطورك. اضغط للمتابعة.</string>
     <string name="verse_tap_down_nav">النقر للتمرير إلى الأسفل</string>
+    <string name="verse_tour_system_body">هذا الشعار الذهبي يفتح النظام: مهام يومية وXP ورتب وألقاب ومكافآت على القراءة والمشاهدة. اضغط عليه في أي وقت لترى تقدّمك.</string>
+    <string name="verse_tour_downloads_title">التنزيلات دون إنترنت</string>
+    <string name="verse_tour_downloads_body">الفصول والحلقات التي تنزّلها تعيش هنا، جاهزة دون إنترنت. وللفصول المترجمة والملوّنة تبويباتها الخاصة في الأعلى.</string>
+    <string name="verse_tour_updates_title">فصول وحلقات جديدة</string>
+    <string name="verse_tour_updates_body">كل جديد من مكتبتك يصل هنا أولًا. وتبويب التقويم بجانبه يعرض ما هو قادم بعد ذلك.</string>
+    <string name="verse_tour_finish_body">انتهت الجولة. يمكن للإشعارات إخبارك بالإصدارات الجديدة وتقريرك الأسبوعي، ويمكنك إعادة هذه الجولة في أي وقت من الإعدادات.</string>
+    <string name="verse_tour_gate_sign_in_hint">اضغط الزر المميّز لتسجيل الدخول. تستمر الجولة مباشرة بعد اختيار اسم المستخدم.</string>
+    <string name="verse_tour_gate_username_hint">اختر اسم المستخدم في المربّع المميّز، ثم اضغط حفظ. تستمر الجولة مباشرة بعد ذلك.</string>
+    <string name="verse_tour_hint_translate">ابدأ من صفحة العمل: اختر الفصول المراد ترجمتها. الفصول الجاهزة تنتظرك في تبويب المترجمة هذا.</string>
+    <string name="verse_tour_colorize_body">حوّل المانغا بالأبيض والأسود إلى ألوان ونظّف الصفحات الضعيفة، على هاتفك مباشرة. يستخدم التلوين تنزيلًا لمرة واحدة بحوالي 70 MB. ألوان الذكاء الاصطناعي تخمين، ليست الألوان الرسمية. الفصول الملوّنة تعيش في تبويب الملوّنة هذا.</string>
+    <string name="verse_tour_hint_reader">افتح أي فصل واضغط مطوّلًا على صفحة: شاركها كبطاقة لوحة، أو افتح تعليقاتها وتفاعلاتها.</string>
+    <string name="verse_tour_hint_recap">في عمل بدأته من قبل، بطاقة الملخّص موجودة في صفحته. وهنا يجيب Verse AI عن أسئلتك حول ما تقرأ وتشاهد.</string>
 </resources>

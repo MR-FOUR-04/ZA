@@ -2068,4 +2068,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Tap to scroll down</string>
+    <string name="verse_tour_system_body">This golden emblem opens the System: daily quests, XP, ranks, titles and rewards for reading and watching. Tap it any time to see your progress.</string>
+    <string name="verse_tour_downloads_title">Downloads for offline</string>
+    <string name="verse_tour_downloads_body">Chapters and episodes you download live here, ready without internet. Translated and colored chapters have their own tabs above.</string>
+    <string name="verse_tour_updates_title">New chapters and episodes</string>
+    <string name="verse_tour_updates_body">Everything new from your library lands here first. The Calendar tab beside it shows what is coming next.</string>
+    <string name="verse_tour_finish_body">That is the tour. Notifications can tell you about new releases and your weekly report, and you can replay this tour any time from Settings.</string>
+    <string name="verse_tour_gate_sign_in_hint">Tap the highlighted button to sign in. The tour continues right after you choose your username.</string>
+    <string name="verse_tour_gate_username_hint">Choose your username in the highlighted box, then tap Save. The tour continues right after.</string>
+    <string name="verse_tour_hint_translate">Start on a work page: choose the chapters to translate. Finished chapters wait for you in this Translated tab.</string>
+    <string name="verse_tour_colorize_body">Turn black-and-white manga into color and clean up weak pages, right on your phone. Colorize uses a one-time download of about 70 MB. AI colors are a guess, not the official ones. Colored chapters live in this Colored tab.</string>
+    <string name="verse_tour_hint_reader">Open any chapter and long-press a page: share it as a panel card, or open its comments and reactions.</string>
+    <string name="verse_tour_hint_recap">On a work you already started, the recap card sits on its page. Here, Verse AI answers questions about what you read and watch.</string>
 </resources>
