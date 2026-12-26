@@ -119,6 +119,8 @@ import eu.kanade.tachiyomi.ui.browse.verse.VerseGenres
 import eu.kanade.tachiyomi.ui.browse.vibe.VibeSearchScreen
 import eu.kanade.tachiyomi.ui.entries.anime.AnimeScreen
 import eu.kanade.tachiyomi.ui.entries.manga.MangaScreen
+import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
+import eu.kanade.tachiyomi.ui.firstrun.tourTarget
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
 import eu.kanade.tachiyomi.ui.sources.SourcesScreen
 import eu.kanade.tachiyomi.ui.work.WorkDetailsScreen
@@ -1933,7 +1935,8 @@ private fun VibeEntryCards(onVibeSearchClick: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = VerseSpacing.screen, vertical = VerseSpacing.md),
+            .padding(horizontal = VerseSpacing.screen, vertical = VerseSpacing.md)
+            .tourTarget(VerseTourController.TARGET_VIBE),
         horizontalArrangement = Arrangement.spacedBy(VerseSpacing.sm),
     ) {
         VibeEntryCard(

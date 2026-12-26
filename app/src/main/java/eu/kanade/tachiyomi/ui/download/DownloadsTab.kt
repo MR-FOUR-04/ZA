@@ -24,7 +24,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -58,6 +58,7 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.components.DropdownMenu
 import eu.kanade.presentation.components.NestedMenuItem
+import eu.kanade.presentation.theme.VerseSpacing
 import eu.kanade.presentation.util.Tab
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.download.anime.AnimeDownloadHeaderItem
@@ -66,6 +67,8 @@ import eu.kanade.tachiyomi.ui.download.anime.animeDownloadTab
 import eu.kanade.tachiyomi.ui.download.manga.MangaDownloadHeaderItem
 import eu.kanade.tachiyomi.ui.download.manga.MangaDownloadQueueScreenModel
 import eu.kanade.tachiyomi.ui.download.manga.mangaDownloadTab
+import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
+import eu.kanade.tachiyomi.ui.firstrun.tourTarget
 import eu.kanade.tachiyomi.ui.reader.enhance.EnhanceQueueManager
 import eu.kanade.tachiyomi.ui.reader.translate.TranslateQueueManager
 import kotlinx.collections.immutable.persistentListOf
@@ -278,9 +281,16 @@ data object DownloadsTab : Tab {
                     end = contentPadding.calculateEndPadding(LocalLayoutDirection.current),
                 ),
             ) {
-                PrimaryTabRow(
+                // Four tabs with long localized labels (Translated /
+                // Colored) do not fit a fixed row at 320dp or in RTL:
+                // scrollable, inset by the screen padding at both
+                // edges so the first tab aligns with the content.
+                PrimaryScrollableTabRow(
                     selectedTabIndex = state.currentPage,
-                    modifier = Modifier.zIndex(1f),
+                    edgePadding = VerseSpacing.screen,
+                    modifier = Modifier
+                        .zIndex(1f)
+                        .tourTarget(VerseTourController.TARGET_DOWNLOADS),
                 ) {
                     listOf(
                         Tab(
@@ -308,6 +318,9 @@ data object DownloadsTab : Tab {
                         Tab(
                             selected = state.currentPage == 2,
                             onClick = { scope.launch { state.animateScrollToPage(2) } },
+                            modifier = Modifier.tourTarget(
+                                VerseTourController.TARGET_TRANSLATED,
+                            ),
                             text = {
                                 TabText(
                                     text = stringResource(
@@ -321,6 +334,9 @@ data object DownloadsTab : Tab {
                         Tab(
                             selected = state.currentPage == 3,
                             onClick = { scope.launch { state.animateScrollToPage(3) } },
+                            modifier = Modifier.tourTarget(
+                                VerseTourController.TARGET_COLORED,
+                            ),
                             text = {
                                 TabText(
                                     text = stringResource(

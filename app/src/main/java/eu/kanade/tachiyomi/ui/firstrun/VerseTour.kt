@@ -1,13 +1,25 @@
 package eu.kanade.tachiyomi.ui.firstrun
 
 import android.Manifest
+import android.app.Activity
 import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Canvas
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,13 +29,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,6 +41,7 @@ import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Groups
@@ -40,64 +49,73 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.ImageSearch
 import androidx.compose.material.icons.filled.ImportExport
 import androidx.compose.material.icons.filled.Insights
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import cafe.adriel.voyager.navigator.Navigator
 import dev.icerock.moko.resources.StringResource
 import eu.kanade.domain.base.BasePreferences
+import eu.kanade.presentation.more.settings.screen.data.ImportLibraryScreen
 import eu.kanade.presentation.theme.components.VersePrimaryButton
-import eu.kanade.tachiyomi.ui.profile.VerseProfileScreen
+import eu.kanade.tachiyomi.data.backend.VerseAuthManager
+import eu.kanade.tachiyomi.data.backend.VerseAuthState
+import eu.kanade.tachiyomi.data.backend.VerseBackendConfig
+import eu.kanade.tachiyomi.data.backend.VerseSignInResult
+import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
+import eu.kanade.tachiyomi.ui.coachmark.CoachCardSlot
+import eu.kanade.tachiyomi.ui.coachmark.CoachGold
+import eu.kanade.tachiyomi.ui.coachmark.CoachSpotlight
+import eu.kanade.tachiyomi.ui.download.DownloadsTab
+import eu.kanade.tachiyomi.ui.home.HomeScreen
+import eu.kanade.tachiyomi.ui.party.PartyScreen
+import eu.kanade.tachiyomi.ui.sources.SourcesScreen
+import eu.kanade.tachiyomi.ui.stats.StatsTab
+import eu.kanade.tachiyomi.ui.updates.UpdatesTab
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.verse_generic_error
 import tachiyomi.i18n.verse_onboard_back
 import tachiyomi.i18n.verse_onboard_calendar_body
 import tachiyomi.i18n.verse_onboard_calendar_title
-import tachiyomi.i18n.verse_onboard_colorize_body
 import tachiyomi.i18n.verse_onboard_colorize_title
-import tachiyomi.i18n.verse_onboard_finish_body
 import tachiyomi.i18n.verse_onboard_finish_title
 import tachiyomi.i18n.verse_onboard_got_it
 import tachiyomi.i18n.verse_onboard_identity_body
@@ -114,7 +132,6 @@ import tachiyomi.i18n.verse_onboard_recap_body
 import tachiyomi.i18n.verse_onboard_recap_title
 import tachiyomi.i18n.verse_onboard_share_body
 import tachiyomi.i18n.verse_onboard_share_title
-import tachiyomi.i18n.verse_onboard_sign_in
 import tachiyomi.i18n.verse_onboard_skip
 import tachiyomi.i18n.verse_onboard_sources_body
 import tachiyomi.i18n.verse_onboard_sources_title
@@ -128,34 +145,51 @@ import tachiyomi.i18n.verse_onboard_vibe_title
 import tachiyomi.i18n.verse_onboard_welcome_body
 import tachiyomi.i18n.verse_onboard_welcome_title
 import tachiyomi.i18n.verse_onboard_whatsnew_title
-import tachiyomi.i18n.verse_onboard_wn1_body
-import tachiyomi.i18n.verse_onboard_wn1_title
-import tachiyomi.i18n.verse_onboard_wn2_body
-import tachiyomi.i18n.verse_onboard_wn2_title
-import tachiyomi.i18n.verse_onboard_wn3_body
-import tachiyomi.i18n.verse_onboard_wn3_title
-import tachiyomi.i18n.verse_onboard_wn4_body
-import tachiyomi.i18n.verse_onboard_wn4_title
+import tachiyomi.i18n.verse_sign_in_google
+import tachiyomi.i18n.verse_system_title
+import tachiyomi.i18n.verse_tour_colorize_body
+import tachiyomi.i18n.verse_tour_downloads_body
+import tachiyomi.i18n.verse_tour_downloads_title
+import tachiyomi.i18n.verse_tour_finish_body
+import tachiyomi.i18n.verse_tour_gate_sign_in_hint
+import tachiyomi.i18n.verse_tour_gate_username_hint
+import tachiyomi.i18n.verse_tour_hint_reader
+import tachiyomi.i18n.verse_tour_hint_recap
+import tachiyomi.i18n.verse_tour_hint_translate
+import tachiyomi.i18n.verse_tour_system_body
+import tachiyomi.i18n.verse_tour_updates_body
+import tachiyomi.i18n.verse_tour_updates_title
 import tachiyomi.presentation.core.i18n.stringResource
+import uy.kohesive.injekt.Injekt
+import uy.kohesive.injekt.api.get
 
 /**
- * Verse onboarding: a full-screen, swipeable tour that explains every
- * feature in one short idea per page. It replaces the old spotlight
- * tour; the controller keeps its old public surface (targets,
- * [tourTarget]) so Home/Sources call sites compile unchanged, but
- * nothing spotlights anymore.
+ * Verse guided tour: the app itself is the classroom. Each stop
+ * navigates to the real screen, spotlights the real control with
+ * the shared coach-mark cut-out ([CoachSpotlight], the same engine
+ * the party lobby uses), and explains it in a card that slides in
+ * beside the spotlight. No book of pages: the user sees where
+ * everything actually lives.
  *
- * Two modes share one pager:
- * - [Mode.FULL]: 11 pages for first launch (after the language
- *   picker) and for Settings replay.
- * - [Mode.WHATS_NEW]: a condensed 4-page sheet shown once to users
- *   who finished the old tour before this onboarding version.
+ * Two modes share the stop machinery:
+ * - [Mode.FULL]: first launch (after the language picker) and
+ *   Settings replay. Stop 2 is the identity gate: the tour waits
+ *   on the Profile tab, spotlighting the real sign-in button and
+ *   then the real choose-username box, and only continues once the
+ *   user is signed in with a username. There is no Skip before
+ *   that point; Skip appears for every stop after it. A user who
+ *   is already signed in with a username passes straight through
+ *   and can skip from the first stop.
+ * - [Mode.WHATS_NEW]: a short guided pass over the newest
+ *   features for users who finished an earlier tour. No gate:
+ *   existing users are never held up.
  *
- * Completion (finish, skip, or back-out on page 1) is reported once
- * through the `onFinished` callback wired in MainActivity, which
- * persists the seen onboarding version. Nothing is persisted before
- * that, so process death mid-tour simply shows the tour again,
- * resuming at the saved page.
+ * Completion (finish or skip) is reported once through the
+ * `onFinished` callback wired in MainActivity, which persists the
+ * seen onboarding version. Nothing is persisted before that, so
+ * process death mid-tour resumes at the saved stop; a resume past
+ * the gate without a signed-in username is pulled back to the
+ * gate stop.
  */
 object VerseTourController {
 
@@ -165,7 +199,25 @@ object VerseTourController {
     /** Legacy alias for the Discover tab target. */
     const val TARGET_BROWSE = TARGET_DISCOVER
     const val TARGET_LIBRARY = "tab_library"
+    const val TARGET_AI = "tab_ai"
+    const val TARGET_PROFILE = "tab_profile"
+    const val TARGET_HOME_SEARCH = "home_search"
+    const val TARGET_SYSTEM = "home_system"
+    const val TARGET_SIGN_IN = "profile_sign_in"
+    const val TARGET_USERNAME = "profile_username"
+    const val TARGET_PROFILE_HEADER = "profile_header"
+    const val TARGET_SOURCES = "sources_picker"
     const val TARGET_DOWNLOAD_ALL = "sources_download_all"
+    const val TARGET_VIBE = "search_vibe"
+    const val TARGET_IMPORT = "import_choose_file"
+    const val TARGET_DOWNLOADS = "downloads_tabs"
+    const val TARGET_TRANSLATED = "downloads_translated_tab"
+    const val TARGET_COLORED = "downloads_colored_tab"
+    const val TARGET_UPDATES = "updates_segments"
+    const val TARGET_STATS = "stats_hero"
+
+    /** Registered by the party lobby's own coachTargetHere. */
+    const val TARGET_PARTY_CREATE = "party_create"
 
     enum class Mode { FULL, WHATS_NEW }
 
@@ -178,31 +230,41 @@ object VerseTourController {
     var stepIndex by mutableIntStateOf(0)
         private set
 
-    /** Kept for source compatibility; the pager tour spotlights nothing. */
+    /** Increments on every start, so a replay never inherits the last run. */
+    var session by mutableIntStateOf(0)
+        private set
+
+    /** Root-coordinate bounds of every annotated real control. */
     val targets = mutableStateMapOf<String, Rect>()
 
-    /** Starts the full tour from page 1 (first run, Settings replay). */
+    /** Starts the full tour from the first stop (first run, replay). */
     fun start() {
+        session++
         mode = Mode.FULL
         stepIndex = 0
+        targets.clear()
         active = true
     }
 
     fun startWhatsNew() {
+        session++
         mode = Mode.WHATS_NEW
         stepIndex = 0
+        targets.clear()
         active = true
     }
 
     /**
      * Starts (or resumes after recreation/process death) at [step] in
      * [startMode]. If the tour is already running in-process, the
-     * current page wins so rotation never restarts it.
+     * current stop wins so rotation never restarts it.
      */
     fun startAt(step: Int, startMode: Mode = Mode.FULL) {
         if (!active) {
+            session++
             mode = startMode
-            stepIndex = step.coerceIn(0, VerseOnboardingLogic.pageCount(startMode) - 1)
+            stepIndex = step.coerceIn(0, VerseOnboardingLogic.stopCount(startMode) - 1)
+            targets.clear()
             active = true
         }
     }
@@ -211,6 +273,10 @@ object VerseTourController {
         if (targets[id] != rect) {
             targets[id] = rect
         }
+    }
+
+    internal fun clearTargets() {
+        targets.clear()
     }
 
     internal fun setStep(index: Int) {
@@ -222,33 +288,32 @@ object VerseTourController {
         stepIndex = 0
         targets.clear()
     }
-
-    internal fun clearTarget(id: String) {
-        targets.remove(id)
-    }
 }
 
 /** Which onboarding, if any, a launch should show. Pure and unit-tested. */
 object VerseOnboardingLogic {
 
-    /** Bump when a major feature release deserves a What's New sheet. */
+    /** Bump when a major feature release deserves a What's New pass. */
     const val CURRENT_VERSION = 2
-    const val FULL_PAGE_COUNT = 12
-    const val WHATS_NEW_PAGE_COUNT = 4
+    const val FULL_STOP_COUNT = 16
+    const val WHATS_NEW_STOP_COUNT = 4
+
+    /** Index of the identity gate inside the full tour. */
+    const val GATE_STEP = 1
 
     enum class Gate { NONE, FULL_TOUR, WHATS_NEW }
 
-    fun pageCount(mode: VerseTourController.Mode): Int = when (mode) {
-        VerseTourController.Mode.FULL -> FULL_PAGE_COUNT
-        VerseTourController.Mode.WHATS_NEW -> WHATS_NEW_PAGE_COUNT
+    fun stopCount(mode: VerseTourController.Mode): Int = when (mode) {
+        VerseTourController.Mode.FULL -> FULL_STOP_COUNT
+        VerseTourController.Mode.WHATS_NEW -> WHATS_NEW_STOP_COUNT
     }
 
     /**
      * - Already saw this onboarding version: never nag again.
      * - Language picker not done yet: it goes first and starts the
      *   full tour itself when finished.
-     * - Finished the old tour but not this version: What's New once.
-     * - Everyone else (new install, or stopped mid old tour): full tour.
+     * - Finished an earlier tour but not this version: What's New once.
+     * - Everyone else (new install, or stopped mid-tour): full tour.
      */
     fun decide(
         languageDone: Boolean,
@@ -261,6 +326,23 @@ object VerseOnboardingLogic {
         oldTourDone -> Gate.WHATS_NEW
         else -> Gate.FULL_TOUR
     }
+
+    /**
+     * The identity gate is passed only by a signed-in user who has
+     * chosen a username. The one exception is a build where sign-in
+     * is not configured at all: there is no button to tap, so the
+     * gate must not wedge the tour forever.
+     */
+    fun gatePassed(signedIn: Boolean, needsUsername: Boolean, signInConfigured: Boolean): Boolean =
+        !signInConfigured || (signedIn && !needsUsername)
+
+    /** Skip exists only after the gate (full tour) or always (What's New). */
+    fun canSkip(mode: VerseTourController.Mode, gatePassed: Boolean): Boolean =
+        mode == VerseTourController.Mode.WHATS_NEW || gatePassed
+
+    /** Next is held only on the gate stop itself, until it is passed. */
+    fun canAdvance(mode: VerseTourController.Mode, stepIndex: Int, gatePassed: Boolean): Boolean =
+        mode == VerseTourController.Mode.WHATS_NEW || stepIndex != GATE_STEP || gatePassed
 }
 
 /**
@@ -273,117 +355,173 @@ fun BasePreferences.replayVerseTour() {
 }
 
 /**
- * Legacy spotlight-target marker. The pager tour highlights no
- * control, so this is now a no-op kept for existing call sites.
+ * Marks a real control as a tour spotlight target. Bounds are in
+ * root coordinates, matching the overlay. Stale bounds are dropped
+ * by the tour on every destination change, so a disposed screen
+ * never leaves a spotlight floating over the next one.
  */
-fun Modifier.tourTarget(id: String): Modifier = this
+fun Modifier.tourTarget(id: String): Modifier =
+    this.onGloballyPositioned { VerseTourController.registerTarget(id, it.boundsInRoot()) }
 
-private data class OnboardPage(
+/** Where a stop takes the user before it explains anything. */
+private enum class Destination {
+    HOME,
+    PROFILE,
+    AI,
+    LIBRARY,
+    SOURCES,
+    SEARCH,
+    IMPORT,
+    DOWNLOADS,
+    UPDATES,
+    CALENDAR,
+    STATS,
+    PARTY,
+}
+
+private data class TourStop(
+    val destination: Destination,
+    val targetId: String,
     val icon: ImageVector,
     val titleRes: StringResource,
     val bodyRes: StringResource,
+    val hintRes: StringResource? = null,
 )
 
-private val fullPages = listOf(
-    OnboardPage(
+private val fullStops = listOf(
+    TourStop(
+        Destination.HOME,
+        VerseTourController.TARGET_HOME_SEARCH,
         Icons.AutoMirrored.Filled.MenuBook,
         MR.strings.verse_onboard_welcome_title,
         MR.strings.verse_onboard_welcome_body,
     ),
-    // Identity first: sign in and claim a username so progress, rank
-    // and rewards are saved to the user from the start.
-    OnboardPage(
+    // Identity gate: sign in and claim a username on the real
+    // Profile tab. The spotlight target follows the auth state.
+    TourStop(
+        Destination.PROFILE,
+        VerseTourController.TARGET_SIGN_IN,
         Icons.Filled.Badge,
         MR.strings.verse_onboard_identity_title,
         MR.strings.verse_onboard_identity_body,
     ),
-    OnboardPage(
+    TourStop(
+        Destination.HOME,
+        VerseTourController.TARGET_SYSTEM,
+        Icons.Filled.Insights,
+        MR.strings.verse_system_title,
+        MR.strings.verse_tour_system_body,
+    ),
+    TourStop(
+        Destination.SOURCES,
+        VerseTourController.TARGET_SOURCES,
         Icons.Filled.Extension,
         MR.strings.verse_onboard_sources_title,
         MR.strings.verse_onboard_sources_body,
     ),
-    OnboardPage(
-        Icons.Filled.Translate,
-        MR.strings.verse_onboard_translate_title,
-        MR.strings.verse_onboard_translate_body,
-    ),
-    OnboardPage(
-        Icons.Filled.ImportExport,
-        MR.strings.verse_onboard_import_title,
-        MR.strings.verse_onboard_import_body,
-    ),
-    OnboardPage(
+    TourStop(
+        Destination.SEARCH,
+        VerseTourController.TARGET_VIBE,
         Icons.Filled.ImageSearch,
         MR.strings.verse_onboard_vibe_title,
         MR.strings.verse_onboard_vibe_body,
     ),
-    OnboardPage(
+    TourStop(
+        Destination.IMPORT,
+        VerseTourController.TARGET_IMPORT,
+        Icons.Filled.ImportExport,
+        MR.strings.verse_onboard_import_title,
+        MR.strings.verse_onboard_import_body,
+    ),
+    TourStop(
+        Destination.DOWNLOADS,
+        VerseTourController.TARGET_DOWNLOADS,
+        Icons.Filled.Download,
+        MR.strings.verse_tour_downloads_title,
+        MR.strings.verse_tour_downloads_body,
+    ),
+    TourStop(
+        Destination.DOWNLOADS,
+        VerseTourController.TARGET_TRANSLATED,
+        Icons.Filled.Translate,
+        MR.strings.verse_onboard_translate_title,
+        MR.strings.verse_onboard_translate_body,
+        hintRes = MR.strings.verse_tour_hint_translate,
+    ),
+    TourStop(
+        Destination.DOWNLOADS,
+        VerseTourController.TARGET_COLORED,
+        Icons.Filled.Palette,
+        MR.strings.verse_onboard_colorize_title,
+        MR.strings.verse_tour_colorize_body,
+    ),
+    // Panel share/comments live inside the reader, which needs a
+    // chapter; the stop lands on the Library, where chapters open,
+    // and the hint says exactly where the buttons are.
+    TourStop(
+        Destination.LIBRARY,
+        VerseTourController.TARGET_LIBRARY,
         Icons.Filled.Forum,
         MR.strings.verse_onboard_share_title,
         MR.strings.verse_onboard_share_body,
+        hintRes = MR.strings.verse_tour_hint_reader,
     ),
-    OnboardPage(
+    TourStop(
+        Destination.AI,
+        VerseTourController.TARGET_AI,
         Icons.Filled.History,
         MR.strings.verse_onboard_recap_title,
         MR.strings.verse_onboard_recap_body,
+        hintRes = MR.strings.verse_tour_hint_recap,
     ),
-    OnboardPage(
+    TourStop(
+        Destination.UPDATES,
+        VerseTourController.TARGET_UPDATES,
+        Icons.Filled.SystemUpdate,
+        MR.strings.verse_tour_updates_title,
+        MR.strings.verse_tour_updates_body,
+    ),
+    TourStop(
+        Destination.CALENDAR,
+        VerseTourController.TARGET_UPDATES,
         Icons.Filled.CalendarMonth,
         MR.strings.verse_onboard_calendar_title,
         MR.strings.verse_onboard_calendar_body,
     ),
-    OnboardPage(
-        Icons.Filled.Palette,
-        MR.strings.verse_onboard_colorize_title,
-        MR.strings.verse_onboard_colorize_body,
-    ),
-    OnboardPage(
+    TourStop(
+        Destination.STATS,
+        VerseTourController.TARGET_STATS,
         Icons.Filled.Insights,
         MR.strings.verse_onboard_stats_title,
         MR.strings.verse_onboard_stats_body,
     ),
-    OnboardPage(
+    TourStop(
+        Destination.PARTY,
+        VerseTourController.TARGET_PARTY_CREATE,
         Icons.Filled.Groups,
         MR.strings.verse_onboard_party_title,
         MR.strings.verse_onboard_party_body,
     ),
-    OnboardPage(
+    TourStop(
+        Destination.HOME,
+        VerseTourController.TARGET_HOME,
         Icons.Filled.CheckCircle,
         MR.strings.verse_onboard_finish_title,
-        MR.strings.verse_onboard_finish_body,
+        MR.strings.verse_tour_finish_body,
     ),
 )
 
-private val whatsNewPages = listOf(
-    OnboardPage(
-        Icons.Filled.Translate,
-        MR.strings.verse_onboard_wn1_title,
-        MR.strings.verse_onboard_wn1_body,
-    ),
-    OnboardPage(
-        Icons.Filled.Share,
-        MR.strings.verse_onboard_wn2_title,
-        MR.strings.verse_onboard_wn2_body,
-    ),
-    OnboardPage(
-        Icons.Filled.CalendarMonth,
-        MR.strings.verse_onboard_wn3_title,
-        MR.strings.verse_onboard_wn3_body,
-    ),
-    OnboardPage(
-        Icons.Filled.Insights,
-        MR.strings.verse_onboard_wn4_title,
-        MR.strings.verse_onboard_wn4_body,
-    ),
+private val whatsNewStops = listOf(
+    fullStops[7], // Translate
+    fullStops[9], // Share panels, comments
+    fullStops[12], // Calendar
+    fullStops[13], // Stats
 )
 
-// Verse identity, fixed in both themes like the splash/share card:
-// deep navy canvas, gold accent, white text.
-private val NavyTop = Color(0xFF0A1430)
-private val NavyBottom = Color(0xFF02081A)
-private val VerseGold = Color(0xFFF2C94C)
+// Verse identity, fixed in both themes like the splash/share card.
+private val CardNavy = Color(0xFF0B1226)
 private val OnNavy = Color.White
-private val OnNavyMuted = Color(0xFFB8C0D8)
+private val OnNavyMuted = Color(0xFFC9D2E8)
 
 @Composable
 fun VerseTourOverlay(
@@ -393,13 +531,30 @@ fun VerseTourOverlay(
     if (!VerseTourController.active) return
 
     val mode = VerseTourController.mode
-    val pages = if (mode == VerseTourController.Mode.WHATS_NEW) whatsNewPages else fullPages
+    val stops = if (mode == VerseTourController.Mode.WHATS_NEW) whatsNewStops else fullStops
     val isWhatsNew = mode == VerseTourController.Mode.WHATS_NEW
-    val scope = rememberCoroutineScope()
+    val stepIndex = VerseTourController.stepIndex.coerceIn(0, stops.lastIndex)
+    val stop = stops[stepIndex]
+    val isLastStop = stepIndex == stops.lastIndex
     val context = LocalContext.current
+    val layoutDirection = LocalLayoutDirection.current
+
+    val authManager = remember { Injekt.get<VerseAuthManager>() }
+    val backendConfig = remember { Injekt.get<VerseBackendConfig>() }
+    val authState by authManager.state.collectAsState()
+    val signedIn = authState is VerseAuthState.SignedIn
+    val needsUsername = (authState as? VerseAuthState.SignedIn)?.needsUsername == true
+    val gatePassed = VerseOnboardingLogic.gatePassed(
+        signedIn = signedIn,
+        needsUsername = needsUsername,
+        signInConfigured = backendConfig.isSignInConfigured,
+    )
+    val isGateStop = !isWhatsNew && stepIndex == VerseOnboardingLogic.GATE_STEP
+    val canSkip = VerseOnboardingLogic.canSkip(mode, gatePassed)
+    val canAdvance = VerseOnboardingLogic.canAdvance(mode, stepIndex, gatePassed)
 
     // Respect the system animator-duration setting: 0 means the user
-    // asked for reduced motion, so page changes jump instead of slide.
+    // asked for reduced motion, so transitions snap instead of glide.
     val reducedMotion = remember {
         Settings.Global.getFloat(
             context.contentResolver,
@@ -408,245 +563,358 @@ fun VerseTourOverlay(
         ) == 0f
     }
 
-    val pagerState = rememberPagerState(
-        initialPage = VerseTourController.stepIndex.coerceIn(0, pages.lastIndex),
-        pageCount = { pages.size },
-    )
-    // Keep the controller (and MainActivity's saved step) in sync so
-    // recreation/process death resumes on the same page.
-    LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.currentPage }.collect { page ->
-            VerseTourController.setStep(page)
+    // A resume (process death, saved step) past the gate without a
+    // signed-in username goes back to the gate: the tour never
+    // continues past it unsigned.
+    LaunchedEffect(gatePassed, stepIndex) {
+        if (!isWhatsNew && !gatePassed && stepIndex > VerseOnboardingLogic.GATE_STEP) {
+            VerseTourController.setStep(VerseOnboardingLogic.GATE_STEP)
         }
     }
 
-    val currentPage = pagerState.currentPage.coerceIn(0, pages.lastIndex)
-    val isLastPage = currentPage == pages.lastIndex
+    // Navigate to the stop's real screen. Consecutive stops on the
+    // same destination (Downloads tabs, Updates/Calendar) keep the
+    // screen and only move the spotlight. The destination key is
+    // saveable so rotation never re-pushes the screen.
+    var shownDestination by rememberSaveable(VerseTourController.session) {
+        mutableStateOf<String?>(null)
+    }
+    LaunchedEffect(stepIndex, mode) {
+        val destination = stop.destination
+        if (shownDestination == destination.name) return@LaunchedEffect
+        // Updates and Calendar are one screen with two segments:
+        // flip the segment in place instead of re-pushing the screen.
+        val updatesPair = setOf(Destination.UPDATES.name, Destination.CALENDAR.name)
+        if (shownDestination in updatesPair && destination.name in updatesPair) {
+            shownDestination = destination.name
+            if (destination == Destination.CALENDAR) {
+                UpdatesTab.requestCalendar()
+            } else {
+                UpdatesTab.requestUpdates()
+            }
+            return@LaunchedEffect
+        }
+        shownDestination = destination.name
+        VerseTourController.clearTargets()
+        if (navigator.items.size > 1) {
+            navigator.popUntilRoot()
+        }
+        when (destination) {
+            Destination.HOME -> HomeScreen.openTab(HomeScreen.Tab.Home)
 
-    fun finish(openProfile: Boolean = false) {
+            Destination.PROFILE -> HomeScreen.openTab(HomeScreen.Tab.More(toDownloads = false))
+
+            Destination.AI -> HomeScreen.openTab(HomeScreen.Tab.Ai)
+
+            Destination.LIBRARY -> HomeScreen.openTab(HomeScreen.Tab.Library())
+
+            Destination.SOURCES -> navigator.push(SourcesScreen())
+
+            Destination.SEARCH -> navigator.push(UnifiedSearchScreen())
+
+            Destination.IMPORT -> navigator.push(ImportLibraryScreen())
+
+            Destination.DOWNLOADS -> navigator.push(DownloadsTab)
+
+            Destination.UPDATES -> navigator.push(UpdatesTab)
+
+            Destination.CALENDAR -> {
+                UpdatesTab.requestCalendar()
+                navigator.push(UpdatesTab)
+            }
+
+            Destination.STATS -> navigator.push(StatsTab)
+
+            Destination.PARTY -> navigator.push(PartyScreen())
+        }
+    }
+
+    var forward by remember { mutableStateOf(true) }
+
+    fun goTo(index: Int) {
+        forward = index > stepIndex
+        VerseTourController.setStep(index.coerceIn(0, stops.lastIndex))
+    }
+
+    fun finish() {
+        // Navigate home synchronously: stopping the tour disposes
+        // this overlay (and its coroutine scope) immediately.
+        if (navigator.items.size > 1) {
+            navigator.popUntilRoot()
+        }
+        HomeScreen.openTabNow(HomeScreen.Tab.Home)
         VerseTourController.stop()
         onFinished()
-        if (openProfile) {
-            navigator.push(VerseProfileScreen())
+    }
+
+    // Back walks the stops backwards. Before the gate is passed it
+    // never leaves the tour; after it, Back on the first stop ends
+    // the tour like Skip.
+    BackHandler {
+        when {
+            stepIndex > 0 -> goTo(stepIndex - 1)
+            canSkip -> finish()
+            else -> Unit
         }
     }
 
-    fun goTo(page: Int) {
-        scope.launch {
-            if (reducedMotion) {
-                pagerState.scrollToPage(page)
-            } else {
-                pagerState.animateScrollToPage(page)
-            }
+    // The gate spotlight follows the auth state: sign-in button,
+    // then the choose-username box, then the finished profile.
+    val targetId = if (isGateStop) {
+        when {
+            !signedIn -> VerseTourController.TARGET_SIGN_IN
+            needsUsername -> VerseTourController.TARGET_USERNAME
+            else -> VerseTourController.TARGET_PROFILE_HEADER
         }
+    } else {
+        stop.targetId
     }
+    val target = VerseTourController.targets[targetId]
 
-    // Back steps one page back; on the first page it leaves the tour
-    // (same as Skip). The tour never traps the user.
-    fun backOrSkip() {
-        if (currentPage > 0) goTo(currentPage - 1) else finish()
-    }
-
-    Dialog(
-        onDismissRequest = { backOrSkip() },
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false,
-        ),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Brush.verticalGradient(listOf(NavyTop, NavyBottom)))
-                .statusBarsPadding()
-                .navigationBarsPadding(),
-        ) {
-            // Header: golden V + progress + skip.
-            Row(
+    Box(modifier = Modifier.fillMaxSize()) {
+        CoachSpotlight(
+            target = target,
+            // Only the gate lets touches through the cut-out, so the
+            // real sign-in button and username box stay usable.
+            // Everywhere else the scrim holds the user on the tour.
+            interactiveHole = isGateStop && !gatePassed,
+            reducedMotion = reducedMotion,
+        )
+        CoachCardSlot(target = target) { maxCardHeight ->
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                    // Never taller than the free side of the
+                    // spotlight: the whole card scrolls inside the
+                    // slot instead of covering the real control.
+                    .heightIn(max = maxCardHeight)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(CardNavy)
+                    .border(1.dp, CoachGold, RoundedCornerShape(24.dp))
+                    .verticalScroll(rememberScrollState())
+                    .padding(20.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
             ) {
-                GoldenV(modifier = Modifier.size(34.dp))
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     if (isWhatsNew) {
                         Text(
                             text = stringResource(MR.strings.verse_onboard_whatsnew_title),
-                            color = VerseGold,
+                            color = CoachGold,
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                         )
+                        Spacer(Modifier.width(8.dp))
                     }
                     Text(
                         text = stringResource(
                             MR.strings.verse_onboard_progress,
-                            currentPage + 1,
-                            pages.size,
+                            stepIndex + 1,
+                            stops.size,
                         ),
                         color = OnNavyMuted,
                         style = MaterialTheme.typography.labelMedium,
                     )
                 }
-                if (!isLastPage) {
-                    TextButton(
-                        onClick = { finish() },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                        colors = ButtonDefaults.textButtonColors(contentColor = OnNavyMuted),
-                    ) {
-                        Text(text = stringResource(MR.strings.verse_onboard_skip))
-                    }
-                }
-            }
-            LinearProgressIndicator(
-                progress = { (currentPage + 1).toFloat() / pages.size },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
-                    .height(4.dp)
-                    .clearAndSetSemantics {},
-                color = VerseGold,
-                trackColor = OnNavyMuted.copy(alpha = 0.25f),
-            )
-
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                beyondViewportPageCount = 1,
-            ) { pageIndex ->
-                val page = pages[pageIndex]
-                Column(
+                Spacer(Modifier.height(8.dp))
+                LinearProgressIndicator(
+                    progress = { (stepIndex + 1).toFloat() / stops.size },
                     modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 32.dp, vertical = 24.dp)
-                        .semantics {
-                            // TalkBack announces each page as it settles.
-                            liveRegion = LiveRegionMode.Polite
-                        },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(120.dp)
-                            .background(VerseGold.copy(alpha = 0.14f), CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = page.icon,
-                            contentDescription = null,
-                            tint = VerseGold,
-                            modifier = Modifier.size(56.dp),
-                        )
-                    }
-                    Spacer(Modifier.height(28.dp))
-                    Text(
-                        text = stringResource(page.titleRes),
-                        color = OnNavy,
-                        fontSize = 28.sp,
-                        lineHeight = 34.sp,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    Spacer(Modifier.height(14.dp))
-                    Text(
-                        text = stringResource(page.bodyRes),
-                        color = OnNavyMuted,
-                        fontSize = 17.sp,
-                        lineHeight = 25.sp,
-                        textAlign = TextAlign.Center,
-                    )
-                    if (!isWhatsNew && pageIndex == 1) {
-                        Spacer(Modifier.height(28.dp))
-                        FinishActions(
-                            onSignIn = { finish(openProfile = true) },
-                        )
-                    }
-                    if (!isWhatsNew && pageIndex == pages.lastIndex) {
-                        Spacer(Modifier.height(28.dp))
-                        FinishActions(
-                            onSignIn = { finish(openProfile = true) },
-                        )
-                    }
-                }
-            }
-
-            // Dots (decorative; the progress text above carries the
-            // same information for screen readers).
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 8.dp)
-                    .clearAndSetSemantics {},
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                pages.indices.forEach { index ->
-                    Box(
-                        modifier = Modifier
-                            .padding(horizontal = 3.dp)
-                            .size(width = if (index == currentPage) 22.dp else 8.dp, height = 8.dp)
-                            .background(
-                                if (index == currentPage) {
-                                    VerseGold
-                                } else {
-                                    OnNavyMuted.copy(alpha = 0.35f)
-                                },
-                                RoundedCornerShape(4.dp),
-                            ),
-                    )
-                }
-            }
-
-            // Back / Next (last page: one clear primary action).
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                if (currentPage > 0) {
-                    TextButton(
-                        onClick = { goTo(currentPage - 1) },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                        colors = ButtonDefaults.textButtonColors(contentColor = OnNavy),
-                    ) {
-                        Text(text = stringResource(MR.strings.verse_onboard_back))
-                    }
-                } else {
-                    Spacer(Modifier.width(88.dp))
-                }
-                VersePrimaryButton(
-                    text = stringResource(
-                        when {
-                            isLastPage && isWhatsNew -> MR.strings.verse_onboard_got_it
-                            isLastPage -> MR.strings.verse_onboard_start
-                            else -> MR.strings.verse_onboard_next
-                        },
-                    ),
-                    onClick = {
-                        if (isLastPage) finish() else goTo(currentPage + 1)
-                    },
-                    modifier = Modifier.heightIn(min = 52.dp),
+                        .fillMaxWidth()
+                        .height(4.dp)
+                        .clearAndSetSemantics {},
+                    color = CoachGold,
+                    trackColor = OnNavyMuted.copy(alpha = 0.25f),
                 )
+                Spacer(Modifier.height(14.dp))
+
+                // Stop content slides in from the reading direction
+                // of travel; RTL mirrors it.
+                val slideSign = when {
+                    reducedMotion -> 0
+                    forward == (layoutDirection == LayoutDirection.Ltr) -> 1
+                    else -> -1
+                }
+                AnimatedContent(
+                    targetState = stepIndex,
+                    transitionSpec = {
+                        if (slideSign == 0) {
+                            fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                        } else {
+                            (
+                                slideInHorizontally(tween(320)) { it / 3 * slideSign } +
+                                    fadeIn(tween(320))
+                                ) togetherWith (
+                                slideOutHorizontally(tween(320)) { -it / 3 * slideSign } +
+                                    fadeOut(tween(320))
+                                )
+                        }
+                    },
+                    label = "tourStop",
+                ) { index ->
+                    val shownStop = stops[index.coerceIn(0, stops.lastIndex)]
+                    Column {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .background(CoachGold.copy(alpha = 0.14f), CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = shownStop.icon,
+                                    contentDescription = null,
+                                    tint = CoachGold,
+                                    modifier = Modifier.size(24.dp),
+                                )
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Text(
+                                text = stringResource(shownStop.titleRes),
+                                color = OnNavy,
+                                fontSize = 20.sp,
+                                lineHeight = 26.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .semantics { heading() },
+                            )
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        Text(
+                            text = stringResource(shownStop.bodyRes),
+                            color = OnNavyMuted,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        val hintRes = when {
+                            isGateStop && !signedIn -> MR.strings.verse_tour_gate_sign_in_hint
+                            isGateStop && needsUsername -> MR.strings.verse_tour_gate_username_hint
+                            else -> shownStop.hintRes
+                        }
+                        if (hintRes != null) {
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = stringResource(hintRes),
+                                color = CoachGold,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                        if (!isWhatsNew && index == stops.lastIndex) {
+                            Spacer(Modifier.height(12.dp))
+                            NotificationsAction()
+                        }
+                    }
+                }
+
+                Spacer(Modifier.height(16.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        // Skip appears only once the gate is passed
+                        // (or in What's New); before that there is
+                        // simply no way past the identity stop.
+                        AnimatedVisibility(
+                            visible = canSkip && !isLastStop,
+                            enter = fadeIn() + expandVertically(),
+                            exit = fadeOut() + shrinkVertically(),
+                        ) {
+                            TextButton(
+                                onClick = { finish() },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = OnNavyMuted,
+                                ),
+                            ) {
+                                Text(text = stringResource(MR.strings.verse_onboard_skip))
+                            }
+                        }
+                        if (stepIndex > 0) {
+                            TextButton(
+                                onClick = { goTo(stepIndex - 1) },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                colors = ButtonDefaults.textButtonColors(contentColor = OnNavy),
+                            ) {
+                                Text(text = stringResource(MR.strings.verse_onboard_back))
+                            }
+                        }
+                    }
+                    if (isGateStop && !signedIn && backendConfig.isSignInConfigured) {
+                        // Same action as the spotlighted real button,
+                        // for anyone who reaches for the card first.
+                        GateSignInButton(authManager = authManager)
+                    } else {
+                        AnimatedVisibility(
+                            visible = canAdvance,
+                            enter = fadeIn() + expandVertically(),
+                            exit = fadeOut() + shrinkVertically(),
+                        ) {
+                            VersePrimaryButton(
+                                text = stringResource(
+                                    when {
+                                        isLastStop && isWhatsNew -> MR.strings.verse_onboard_got_it
+                                        isLastStop -> MR.strings.verse_onboard_start
+                                        else -> MR.strings.verse_onboard_next
+                                    },
+                                ),
+                                onClick = {
+                                    if (isLastStop) finish() else goTo(stepIndex + 1)
+                                },
+                                modifier = Modifier.heightIn(min = 52.dp),
+                            )
+                        }
+                    }
+                }
             }
         }
     }
 }
 
-/**
- * Finish-page optional actions: sign-in (sync, comments, lists) and a
- * contextual notification-permission ask. Both are skippable; the
- * Start button below remains the way out.
- */
+/** Card-side sign-in for the gate stop; the spotlighted profile button does the same. */
 @Composable
-private fun FinishActions(onSignIn: () -> Unit) {
+private fun GateSignInButton(authManager: VerseAuthManager) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var signingIn by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+
+    Column(horizontalAlignment = Alignment.End) {
+        if (failed) {
+            Text(
+                text = stringResource(MR.strings.verse_generic_error),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Spacer(Modifier.height(6.dp))
+        }
+        VersePrimaryButton(
+            text = stringResource(MR.strings.verse_sign_in_google),
+            enabled = !signingIn,
+            onClick = {
+                val activity = context as? Activity ?: return@VersePrimaryButton
+                signingIn = true
+                failed = false
+                scope.launch {
+                    val result = try {
+                        authManager.signIn(activity)
+                    } finally {
+                        signingIn = false
+                    }
+                    if (result is VerseSignInResult.Failure) {
+                        failed = true
+                    }
+                }
+            },
+            modifier = Modifier.heightIn(min = 52.dp),
+        )
+    }
+}
+
+/** Finish-stop notification permission ask; the Start button remains the way out. */
+@Composable
+private fun NotificationsAction() {
     val context = LocalContext.current
     var notificationsOn by remember {
         mutableStateOf(
@@ -661,83 +929,35 @@ private fun FinishActions(onSignIn: () -> Unit) {
         ActivityResultContracts.RequestPermission(),
     ) { granted -> notificationsOn = granted }
 
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        OutlinedButton(
-            onClick = onSignIn,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 52.dp),
-            shape = RoundedCornerShape(50),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = VerseGold),
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        TextButton(
+            onClick = {
+                if (!notificationsOn) {
+                    permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            },
+            enabled = !notificationsOn,
+            modifier = Modifier.heightIn(min = 48.dp),
+            colors = ButtonDefaults.textButtonColors(
+                contentColor = OnNavy,
+                disabledContentColor = CoachGold,
+            ),
         ) {
-            Text(text = stringResource(MR.strings.verse_onboard_sign_in))
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            TextButton(
-                onClick = {
-                    if (!notificationsOn) {
-                        permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    }
-                },
-                enabled = !notificationsOn,
-                modifier = Modifier.heightIn(min = 48.dp),
-                colors = ButtonDefaults.textButtonColors(
-                    contentColor = OnNavy,
-                    disabledContentColor = VerseGold,
+            Icon(
+                imageVector = Icons.Filled.Notifications,
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = stringResource(
+                    if (notificationsOn) {
+                        MR.strings.verse_onboard_notifications_on
+                    } else {
+                        MR.strings.verse_onboard_notifications
+                    },
                 ),
-            ) {
-                Text(
-                    text = stringResource(
-                        if (notificationsOn) {
-                            MR.strings.verse_onboard_notifications_on
-                        } else {
-                            MR.strings.verse_onboard_notifications
-                        },
-                    ),
-                )
-            }
+            )
         }
-    }
-}
-
-/** The golden winged-V mark, drawn as vector strokes (no image asset). */
-@Composable
-private fun GoldenV(modifier: Modifier = Modifier) {
-    val description = stringResource(MR.strings.verse_onboard_welcome_title)
-    Canvas(
-        modifier = modifier.semantics { contentDescription = description },
-    ) {
-        val w = size.width
-        val h = size.height
-        val stroke = Stroke(
-            width = w * 0.11f,
-            cap = StrokeCap.Round,
-            join = StrokeJoin.Round,
-        )
-        // The V itself.
-        val v = Path().apply {
-            moveTo(w * 0.18f, h * 0.22f)
-            lineTo(w * 0.5f, h * 0.88f)
-            lineTo(w * 0.82f, h * 0.22f)
-        }
-        drawPath(v, VerseGold, style = stroke)
-        // Wing strokes sweeping up from each arm.
-        drawLine(
-            VerseGold,
-            Offset(w * 0.02f, h * 0.34f),
-            Offset(w * 0.24f, h * 0.16f),
-            strokeWidth = w * 0.07f,
-            cap = StrokeCap.Round,
-        )
-        drawLine(
-            VerseGold,
-            Offset(w * 0.98f, h * 0.34f),
-            Offset(w * 0.76f, h * 0.16f),
-            strokeWidth = w * 0.07f,
-            cap = StrokeCap.Round,
-        )
     }
 }

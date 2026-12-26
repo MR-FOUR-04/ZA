@@ -40,6 +40,9 @@ fun TabbedScreen(
     mangaSearchQuery: String? = null,
     onChangeMangaSearchQuery: (String?) -> Unit = {},
     scrollable: Boolean = false,
+    // Hide only the title text (a segment above already names the
+    // screen); back navigation and tab actions stay.
+    showTitle: Boolean = true,
     animeSearchQuery: String? = null,
     onChangeAnimeSearchQuery: (String?) -> Unit = {},
 
@@ -69,12 +72,14 @@ fun TabbedScreen(
 
                 SearchToolbar(
                     titleContent = {
-                        AppBarTitle(
-                            stringResource(titleRes),
-                            modifier = modifier,
-                            null,
-                            tab.numberTitle,
-                        )
+                        if (showTitle) {
+                            AppBarTitle(
+                                stringResource(titleRes),
+                                modifier = modifier,
+                                null,
+                                tab.numberTitle,
+                            )
+                        }
                     },
                     searchEnabled = searchEnabled,
                     searchQuery = if (searchEnabled) actualQuery else null,

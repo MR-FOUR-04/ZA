@@ -89,3 +89,10 @@
 # so keep its public/protected and native members unrenamed and unshrunk.
 -keep class ai.onnxruntime.** { public protected *; native <methods>; }
 -keepclassmembers class ai.onnxruntime.** { native <methods>; }
+
+# Start.io SDK (mandatory obfuscation rules, official 6.0.0 docs)
+-keep class com.startapp.** { *; }
+-keep class com.truenet.** { *; }
+-keepattributes Exceptions, InnerClasses, Signature, Deprecated, SourceFile, LineNumberTable, *Annotation*, EnclosingMethod
+-dontwarn com.startapp.**
+-dontwarn com.truenet.**

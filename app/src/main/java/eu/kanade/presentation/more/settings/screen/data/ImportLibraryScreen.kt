@@ -51,6 +51,8 @@ import eu.kanade.tachiyomi.data.backup.importer.ImportReport
 import eu.kanade.tachiyomi.data.backup.importer.LibraryImporter
 import eu.kanade.tachiyomi.data.backup.models.Backup
 import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
+import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
+import eu.kanade.tachiyomi.ui.firstrun.tourTarget
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -185,7 +187,9 @@ class ImportLibraryScreen : Screen() {
                                 )
                                 Button(
                                     onClick = { chooseBackup.launch(arrayOf("*/*")) },
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .tourTarget(VerseTourController.TARGET_IMPORT),
                                 ) {
                                     Text(stringResource(MR.strings.verse_import_choose_file))
                                 }
