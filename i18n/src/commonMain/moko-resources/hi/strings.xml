@@ -2316,4 +2316,25 @@
     <string name="verse_tour_colorize_body">काले-सफ़ेद मंगा को रंगीन बनाएँ और कमज़ोर पेज साफ़ करें, अपने फ़ोन पर ही। रंग भरने में लगभग 70 MB का एक बार का डाउनलोड लगता है। AI रंग अनुमान हैं, आधिकारिक नहीं। रंगीन अध्याय इस रंगीन टैब में रहते हैं।</string>
     <string name="verse_tour_hint_reader">कोई अध्याय खोलें और किसी पेज को देर तक दबाएँ: उसे पैनल कार्ड के रूप में साझा करें, या उसकी टिप्पणियाँ और प्रतिक्रियाएँ खोलें।</string>
     <string name="verse_tour_hint_recap">जो कृति आप शुरू कर चुके हैं, उसका सार कार्ड उसके पेज पर है। यहाँ Verse AI आपके पढ़े-देखे पर सवालों के जवाब देता है।</string>
+    <string name="verse_player_quality_hint">क्वालिटी बदलने के लिए टैप करें · सभी सर्वर के लिए दबाकर रखें</string>
+    <string name="verse_player_party_watch_together">दोस्तों के साथ मिलकर देखें</string>
+    <string name="verse_player_coach_episode_title">आपका एपिसोड</string>
+    <string name="verse_player_coach_episode_body">वापस, शीर्षक और स्रोत यहाँ हैं। एपिसोड सूची के लिए शीर्षक टैप करें।</string>
+    <string name="verse_player_coach_party_title">वॉच पार्टी</string>
+    <string name="verse_player_coach_party_body">ऊपर से पार्टी शुरू करें। दोस्त आपके कोड से जुड़कर सिंक में देखते हैं।</string>
+    <string name="verse_player_coach_tracks_title">सबटाइटल, ऑडियो और ऑटोप्ले</string>
+    <string name="verse_player_coach_tracks_body">सबटाइटल या ऑडियो के लिए टैप करें, सेटिंग के लिए दबाकर रखें। स्विच अगला एपिसोड चलाता है।</string>
+    <string name="verse_player_coach_quality_title">क्वालिटी</string>
+    <string name="verse_player_coach_quality_body">पिल वर्तमान क्वालिटी दिखाती है। 360p, 480p, 720p, 1080p बदलने के लिए टैप करें। सभी सर्वर के लिए दबाकर रखें।</string>
+    <string name="verse_player_coach_more_title">और विकल्प</string>
+    <string name="verse_player_coach_more_body">चैप्टर, स्पीड, स्लीप टाइमर और स्क्रीनशॉट यहाँ हैं। वीडियो फ़िल्टर के लिए दबाकर रखें।</string>
+    <string name="verse_player_coach_play_title">प्ले और जेस्चर</string>
+    <string name="verse_player_coach_play_body">बीच में प्ले, पॉज़ और एपिसोड स्किप करें। आगे बढ़ने के लिए किनारों पर डबल-टैप, ब्राइटनेस और वॉल्यूम के लिए स्वाइप करें।</string>
+    <string name="verse_player_coach_seek_title">सीक बार</string>
+    <string name="verse_player_coach_seek_body">खींचकर सीक करें। बार बफ़र और चैप्टर दिखाती है। शेष/कुल के लिए समय टैप करें।</string>
+    <string name="verse_player_coach_bottom_title">लॉक, घुमाएँ और स्क्रीन</string>
+    <string name="verse_player_coach_bottom_body">कंट्रोल लॉक, रोटेट, स्पीड, पिक्चर-इन-पिक्चर और आस्पेक्ट रेशियो नीचे हैं।</string>
+    <string name="verse_player_episodes_finished">अगला एपिसोड नहीं है — आपने सभी एपिसोड पूरे कर लिए हैं।</string>
+    <string name="verse_player_first_episode">यह पहला एपिसोड है — पिछला एपिसोड नहीं है।</string>
+    <string name="verse_player_loading_episode">एपिसोड लोड हो रहा है…</string>
 </resources>

@@ -2468,4 +2468,25 @@
     <string name="verse_tour_colorize_body">Transformez le manga noir et blanc en couleur et nettoyez les pages faibles, sur votre téléphone. La colorisation utilise un téléchargement unique d\'environ 70 MB. Les couleurs de l\'IA sont une estimation, pas les officielles. Les chapitres colorisés vivent dans cet onglet Colorisés.</string>
     <string name="verse_tour_hint_reader">Ouvrez un chapitre et appuyez longuement sur une page : partagez-la en carte de panneau, ou ouvrez ses commentaires et réactions.</string>
     <string name="verse_tour_hint_recap">Sur une œuvre déjà commencée, la carte de résumé se trouve sur sa page. Ici, Verse AI répond à vos questions sur vos lectures et visionnages.</string>
+    <string name="verse_player_quality_hint">Touchez pour changer de qualité · Appui long pour tous les serveurs</string>
+    <string name="verse_player_party_watch_together">Regardez ensemble entre amis</string>
+    <string name="verse_player_coach_episode_title">Votre épisode</string>
+    <string name="verse_player_coach_episode_body">Retour, titre et source sont ici. Touchez le titre pour la liste des épisodes.</string>
+    <string name="verse_player_coach_party_title">Soirée visionnage</string>
+    <string name="verse_player_coach_party_body">Démarrez une soirée en haut. Vos amis rejoignent avec votre code et regardent en synchro.</string>
+    <string name="verse_player_coach_tracks_title">Sous-titres, audio et lecture auto</string>
+    <string name="verse_player_coach_tracks_body">Touchez pour les sous-titres ou l'audio, appui long pour leurs réglages. L'interrupteur lit l'épisode suivant.</string>
+    <string name="verse_player_coach_quality_title">Qualité</string>
+    <string name="verse_player_coach_quality_body">La pastille affiche la qualité actuelle. Touchez pour cycler 360p, 480p, 720p, 1080p. Appui long pour tous les serveurs.</string>
+    <string name="verse_player_coach_more_title">Plus d'options</string>
+    <string name="verse_player_coach_more_body">Chapitres, vitesse, minuteur et captures sont ici. Appui long pour les filtres vidéo.</string>
+    <string name="verse_player_coach_play_title">Lecture et gestes</string>
+    <string name="verse_player_coach_play_body">Lecture, pause et saut d'épisode au centre. Double-touchez les côtés pour avancer, glissez pour luminosité et volume.</string>
+    <string name="verse_player_coach_seek_title">Barre de lecture</string>
+    <string name="verse_player_coach_seek_body">Glissez pour chercher. La barre montre le tampon et les chapitres. Touchez le temps pour restant/total.</string>
+    <string name="verse_player_coach_bottom_title">Verrou, rotation et écran</string>
+    <string name="verse_player_coach_bottom_body">Verrouiller, pivoter, vitesse, image dans l'image et format sont en bas.</string>
+    <string name="verse_player_episodes_finished">Pas d\'épisode suivant — vous avez terminé tous les épisodes.</string>
+    <string name="verse_player_first_episode">C\'est le premier épisode — pas d\'épisode précédent.</string>
+    <string name="verse_player_loading_episode">Chargement de l\'épisode…</string>
 </resources>

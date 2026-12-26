@@ -2300,4 +2300,25 @@
     <string name="verse_tour_colorize_body">مانگای سیاه‌وسفید را رنگی کنید و صفحه‌های ضعیف را روی گوشی خودتان پاک‌سازی کنید. رنگی‌سازی یک دانلود یک‌باره حدود 70 MB دارد. رنگ‌های هوش مصنوعی حدس‌اند، رسمی نیستند. فصل‌های رنگی در همین برگه رنگی هستند.</string>
     <string name="verse_tour_hint_reader">هر فصلی را باز کنید و روی یک صفحه نگه دارید: آن را به‌صورت کارت پنل به اشتراک بگذارید یا دیدگاه‌ها و واکنش‌هایش را باز کنید.</string>
     <string name="verse_tour_hint_recap">در اثری که شروع کرده‌اید، کارت خلاصه در صفحه آن است. اینجا Verse AI به پرسش‌های شما درباره خوانده‌ها و دیده‌ها پاسخ می‌دهد.</string>
+    <string name="verse_player_quality_hint">برای تغییر کیفیت بزنید · برای همه سرورها نگه دارید</string>
+    <string name="verse_player_party_watch_together">با دوستان با هم تماشا کنید</string>
+    <string name="verse_player_coach_episode_title">قسمت شما</string>
+    <string name="verse_player_coach_episode_body">بازگشت، عنوان و منبع اینجاست. برای فهرست قسمت‌ها روی عنوان بزنید.</string>
+    <string name="verse_player_coach_party_title">تماشای گروهی</string>
+    <string name="verse_player_coach_party_body">از بالا یک گروه شروع کنید. دوستان با کد شما می‌پیوندند و هم‌زمان تماشا می‌کنند.</string>
+    <string name="verse_player_coach_tracks_title">زیرنویس، صدا و پخش خودکار</string>
+    <string name="verse_player_coach_tracks_body">برای زیرنویس یا صدا بزنید، برای تنظیماتشان نگه دارید. کلید، قسمت بعدی را خودکار پخش می‌کند.</string>
+    <string name="verse_player_coach_quality_title">کیفیت</string>
+    <string name="verse_player_coach_quality_body">دکمه کیفیت فعلی را نشان می‌دهد. بزنید تا بین 360p و 480p و 720p و 1080p بچرخد. برای همه سرورها نگه دارید.</string>
+    <string name="verse_player_coach_more_title">گزینه‌های بیشتر</string>
+    <string name="verse_player_coach_more_body">فصل‌ها، سرعت، تایمر خواب و اسکرین‌شات اینجاست. برای فیلترهای ویدیو نگه دارید.</string>
+    <string name="verse_player_coach_play_title">پخش و ژست‌ها</string>
+    <string name="verse_player_coach_play_body">در مرکز پخش، توقف و رد کردن قسمت است. دو بار روی کناره‌ها بزنید تا جلو بروید، بکشید برای روشنایی و صدا.</string>
+    <string name="verse_player_coach_seek_title">نوار جستجو</string>
+    <string name="verse_player_coach_seek_body">بکشید تا جابه‌جا شوید. نوار بافر و نشانه‌های فصل را نشان می‌دهد. روی زمان بزنید تا باقی‌مانده و کل عوض شود.</string>
+    <string name="verse_player_coach_bottom_title">قفل، چرخش و صفحه</string>
+    <string name="verse_player_coach_bottom_body">قفل کنترل‌ها، چرخش، سرعت پخش، تصویر در تصویر و نسبت تصویر در پایین است.</string>
+    <string name="verse_player_episodes_finished">قسمت بعدی وجود ندارد — همه قسمت‌ها را تمام کرده‌اید.</string>
+    <string name="verse_player_first_episode">این قسمت اول است — قسمت قبلی وجود ندارد.</string>
+    <string name="verse_player_loading_episode">در حال بارگذاری قسمت…</string>
 </resources>

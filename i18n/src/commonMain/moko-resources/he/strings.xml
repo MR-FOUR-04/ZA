@@ -2357,4 +2357,25 @@
     <string name="verse_tour_colorize_body">Turn black-and-white manga into color and clean up weak pages, right on your phone. Colorize uses a one-time download of about 70 MB. AI colors are a guess, not the official ones. Colored chapters live in this Colored tab.</string>
     <string name="verse_tour_hint_reader">Open any chapter and long-press a page: share it as a panel card, or open its comments and reactions.</string>
     <string name="verse_tour_hint_recap">On a work you already started, the recap card sits on its page. Here, Verse AI answers questions about what you read and watch.</string>
+    <string name="verse_player_quality_hint">הקישו להחלפת איכות · לחצו ארוך לכל השרתים</string>
+    <string name="verse_player_party_watch_together">צפו יחד עם חברים</string>
+    <string name="verse_player_coach_episode_title">הפרק שלכם</string>
+    <string name="verse_player_coach_episode_body">חזרה, כותרת ומקור כאן. הקישו על הכותרת לרשימת הפרקים.</string>
+    <string name="verse_player_coach_party_title">צפייה משותפת</string>
+    <string name="verse_player_coach_party_body">התחילו מסיבה מלמעלה. חברים מצטרפים עם הקוד וצופים איתכם בסנכרון.</string>
+    <string name="verse_player_coach_tracks_title">כתוביות, שמע והפעלה אוטומטית</string>
+    <string name="verse_player_coach_tracks_body">הקישו לכתוביות או שמע, לחצו ארוך להגדרות. המתג מפעיל את הפרק הבא אוטומטית.</string>
+    <string name="verse_player_coach_quality_title">איכות</string>
+    <string name="verse_player_coach_quality_body">הכפתור מציג את האיכות הנוכחית. הקישו למעבר בין 360p, 480p, 720p, 1080p. לחצו ארוך לכל השרתים.</string>
+    <string name="verse_player_coach_more_title">אפשרויות נוספות</string>
+    <string name="verse_player_coach_more_body">פרקים, מהירות, טיימר שינה וצילומי מסך כאן. לחצו ארוך למסנני וידאו.</string>
+    <string name="verse_player_coach_play_title">הפעלה ומחוות</string>
+    <string name="verse_player_coach_play_body">הפעלה, השהיה ודילוג פרקים במרכז. הקישו פעמיים בצדדים לדילוג, החליקו לבהירות ועוצמה.</string>
+    <string name="verse_player_coach_seek_title">סרגל חיפוש</string>
+    <string name="verse_player_coach_seek_body">גררו לחיפוש. הסרגל מציג אחסון וסימני פרקים. הקישו על הזמן להחלפת נותר וכולל.</string>
+    <string name="verse_player_coach_bottom_title">נעילה, סיבוב ומסך</string>
+    <string name="verse_player_coach_bottom_body">נעילת בקרים, סיבוב, מהירות, תמונה בתמונה ויחס תצוגה לאורך החלק התחתון.</string>
+    <string name="verse_player_episodes_finished">אין פרק הבא — סיימת את כל הפרקים.</string>
+    <string name="verse_player_first_episode">זה הפרק הראשון — אין פרק קודם.</string>
+    <string name="verse_player_loading_episode">טוען פרק…</string>
 </resources>

@@ -2480,4 +2480,25 @@
     <string name="verse_tour_colorize_body">Ubah manga hitam-putih menjadi berwarna dan bersihkan halaman yang lemah, langsung di ponselmu. Pewarnaan memakai unduhan sekali sekitar 70 MB. Warna AI adalah tebakan, bukan warna resmi. Bab berwarna tinggal di tab Berwarna ini.</string>
     <string name="verse_tour_hint_reader">Buka bab apa pun dan tekan lama sebuah halaman: bagikan sebagai kartu panel, atau buka komentar dan reaksinya.</string>
     <string name="verse_tour_hint_recap">Pada karya yang sudah kamu mulai, kartu ringkasan ada di halamannya. Di sini, Verse AI menjawab pertanyaan tentang yang kamu baca dan tonton.</string>
+    <string name="verse_player_quality_hint">Ketuk untuk ganti kualitas · Tahan untuk semua server</string>
+    <string name="verse_player_party_watch_together">Nonton bersama teman</string>
+    <string name="verse_player_coach_episode_title">Episode kamu</string>
+    <string name="verse_player_coach_episode_body">Kembali, judul, dan sumber di sini. Ketuk judul untuk daftar episode.</string>
+    <string name="verse_player_coach_party_title">Nonton bareng</string>
+    <string name="verse_player_coach_party_body">Mulai party dari atas. Teman bergabung dengan kodemu dan nonton sinkron.</string>
+    <string name="verse_player_coach_tracks_title">Subtitle, audio &amp; putar otomatis</string>
+    <string name="verse_player_coach_tracks_body">Ketuk untuk subtitle atau audio, tahan untuk pengaturannya. Sakelar memutar episode berikutnya.</string>
+    <string name="verse_player_coach_quality_title">Kualitas</string>
+    <string name="verse_player_coach_quality_body">Pil menunjukkan kualitas saat ini. Ketuk untuk berganti 360p, 480p, 720p, 1080p. Tahan untuk semua server.</string>
+    <string name="verse_player_coach_more_title">Opsi lainnya</string>
+    <string name="verse_player_coach_more_body">Bab, kecepatan, timer tidur, dan tangkapan layar di sini. Tahan untuk filter video.</string>
+    <string name="verse_player_coach_play_title">Putar &amp; gestur</string>
+    <string name="verse_player_coach_play_body">Putar, jeda, dan lewati episode di tengah. Ketuk dua kali sisi untuk maju, geser untuk kecerahan dan volume.</string>
+    <string name="verse_player_coach_seek_title">Bilah pencarian</string>
+    <string name="verse_player_coach_seek_body">Seret untuk mencari. Bilah menunjukkan buffer dan bab. Ketuk waktu untuk sisa/total.</string>
+    <string name="verse_player_coach_bottom_title">Kunci, putar &amp; layar</string>
+    <string name="verse_player_coach_bottom_body">Kunci kontrol, putar, kecepatan, gambar-dalam-gambar, dan rasio aspek di bawah.</string>
+    <string name="verse_player_episodes_finished">Tidak ada episode berikutnya — Anda telah menyelesaikan semua episode.</string>
+    <string name="verse_player_first_episode">Ini episode pertama — tidak ada episode sebelumnya.</string>
+    <string name="verse_player_loading_episode">Memuat episode…</string>
 </resources>
