@@ -2450,4 +2450,25 @@
     <string name="verse_tour_colorize_body">حوّل المانغا بالأبيض والأسود إلى ألوان ونظّف الصفحات الضعيفة، على هاتفك مباشرة. يستخدم التلوين تنزيلًا لمرة واحدة بحوالي 70 MB. ألوان الذكاء الاصطناعي تخمين، ليست الألوان الرسمية. الفصول الملوّنة تعيش في تبويب الملوّنة هذا.</string>
     <string name="verse_tour_hint_reader">افتح أي فصل واضغط مطوّلًا على صفحة: شاركها كبطاقة لوحة، أو افتح تعليقاتها وتفاعلاتها.</string>
     <string name="verse_tour_hint_recap">في عمل بدأته من قبل، بطاقة الملخّص موجودة في صفحته. وهنا يجيب Verse AI عن أسئلتك حول ما تقرأ وتشاهد.</string>
+    <string name="verse_player_quality_hint">اضغط لتبديل الجودة · اضغط مطوّلًا لكل الخوادم</string>
+    <string name="verse_player_party_watch_together">شاهدوا معًا مع الأصدقاء</string>
+    <string name="verse_player_coach_episode_title">حلقتك</string>
+    <string name="verse_player_coach_episode_body">الرجوع والعنوان والمصدر هنا. اضغط العنوان لفتح قائمة الحلقات.</string>
+    <string name="verse_player_coach_party_title">جلسة مشاهدة</string>
+    <string name="verse_player_coach_party_body">ابدأ جلسة من الأعلى. ينضم الأصدقاء برمزك ويشاهدون معك بتزامن.</string>
+    <string name="verse_player_coach_tracks_title">الترجمة والصوت والتشغيل التلقائي</string>
+    <string name="verse_player_coach_tracks_body">اضغط لمسارات الترجمة أو الصوت، واضغط مطوّلًا لإعداداتها. المفتاح يشغّل الحلقة التالية تلقائيًا.</string>
+    <string name="verse_player_coach_quality_title">الجودة</string>
+    <string name="verse_player_coach_quality_body">الزر يُظهر الجودة الحالية. اضغط للتنقّل بين 360p و480p و720p و1080p. اضغط مطوّلًا لكل الخوادم.</string>
+    <string name="verse_player_coach_more_title">خيارات أخرى</string>
+    <string name="verse_player_coach_more_body">الفصول والسرعة ومؤقّت النوم ولقطات الشاشة هنا. اضغط مطوّلًا لفلاتر الفيديو.</string>
+    <string name="verse_player_coach_play_title">التشغيل والإيماءات</string>
+    <string name="verse_player_coach_play_body">شغّل وأوقف وتخطَّ الحلقات من الوسط. اضغط مرتين على الجوانب للتقديم، واسحبها للسطوع والصوت.</string>
+    <string name="verse_player_coach_seek_title">شريط التقديم</string>
+    <string name="verse_player_coach_seek_body">اسحب للتقديم. الشريط يُظهر التخزين المؤقت وعلامات الفصول. اضغط الوقت للتبديل بين المتبقي والكلي.</string>
+    <string name="verse_player_coach_bottom_title">القفل والتدوير والشاشة</string>
+    <string name="verse_player_coach_bottom_body">قفل التحكم والتدوير وسرعة التشغيل والصورة داخل صورة ونسبة العرض على طول الأسفل.</string>
+    <string name="verse_player_episodes_finished">ما كاش حلقة تالية — خلصت كل الحلقات.</string>
+    <string name="verse_player_first_episode">هذي أول حلقة — ما كاش حلقة قبلها.</string>
+    <string name="verse_player_loading_episode">جاري تحميل الحلقة…</string>
 </resources>

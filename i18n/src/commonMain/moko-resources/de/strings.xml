@@ -2485,4 +2485,25 @@
     <string name="verse_tour_colorize_body">Verwandle Schwarz-Weiß-Manga in Farbe und säubere schwache Seiten, direkt auf deinem Handy. Kolorieren nutzt einen einmaligen Download von etwa 70 MB. KI-Farben sind eine Schätzung, nicht die offiziellen. Kolorierte Kapitel leben in diesem Tab Koloriert.</string>
     <string name="verse_tour_hint_reader">Öffne ein Kapitel und drücke lange auf eine Seite: Teile sie als Panel-Karte oder öffne ihre Kommentare und Reaktionen.</string>
     <string name="verse_tour_hint_recap">Bei einem Werk, das du schon begonnen hast, sitzt die Rückblick-Karte auf seiner Seite. Hier beantwortet Verse AI Fragen zu dem, was du liest und schaust.</string>
+    <string name="verse_player_quality_hint">Tippen für Qualität · Lang drücken für alle Server</string>
+    <string name="verse_player_party_watch_together">Gemeinsam mit Freunden schauen</string>
+    <string name="verse_player_coach_episode_title">Deine Episode</string>
+    <string name="verse_player_coach_episode_body">Zurück, Titel und Quelle sind hier. Tippe auf den Titel für die Episodenliste.</string>
+    <string name="verse_player_coach_party_title">Watch-Party</string>
+    <string name="verse_player_coach_party_body">Starte oben eine Party. Freunde treten mit deinem Code bei und schauen synchron.</string>
+    <string name="verse_player_coach_tracks_title">Untertitel, Audio &amp; Autoplay</string>
+    <string name="verse_player_coach_tracks_body">Tippen für Untertitel oder Audio, lang drücken für Einstellungen. Der Schalter spielt die nächste Episode.</string>
+    <string name="verse_player_coach_quality_title">Qualität</string>
+    <string name="verse_player_coach_quality_body">Die Pille zeigt die aktuelle Qualität. Tippen wechselt 360p, 480p, 720p, 1080p. Lang drücken für alle Server.</string>
+    <string name="verse_player_coach_more_title">Weitere Optionen</string>
+    <string name="verse_player_coach_more_body">Kapitel, Tempo, Sleep-Timer und Screenshots sind hier. Lang drücken für Videofilter.</string>
+    <string name="verse_player_coach_play_title">Wiedergabe &amp; Gesten</string>
+    <string name="verse_player_coach_play_body">Play, Pause und Episodenwechsel in der Mitte. Doppeltippen an den Seiten zum Springen, wischen für Helligkeit und Lautstärke.</string>
+    <string name="verse_player_coach_seek_title">Suchleiste</string>
+    <string name="verse_player_coach_seek_body">Ziehen zum Suchen. Die Leiste zeigt Puffer und Kapitel. Tippe auf die Zeit für Rest/Gesamt.</string>
+    <string name="verse_player_coach_bottom_title">Sperren, Drehen &amp; Bildschirm</string>
+    <string name="verse_player_coach_bottom_body">Steuerung sperren, drehen, Tempo, Bild-in-Bild und Seitenverhältnis sind unten.</string>
+    <string name="verse_player_episodes_finished">Keine nächste Episode — du hast alle Episoden beendet.</string>
+    <string name="verse_player_first_episode">Das ist die erste Episode — keine vorherige Episode.</string>
+    <string name="verse_player_loading_episode">Episode wird geladen…</string>
 </resources>
