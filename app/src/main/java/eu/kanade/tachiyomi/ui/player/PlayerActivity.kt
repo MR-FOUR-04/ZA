@@ -92,6 +92,7 @@ import eu.kanade.tachiyomi.ui.player.settings.GesturePreferences
 import eu.kanade.tachiyomi.ui.player.settings.PlayerPreferences
 import eu.kanade.tachiyomi.ui.player.utils.ChapterUtils
 import eu.kanade.tachiyomi.ui.player.utils.ChapterUtils.Companion.getStringRes
+import eu.kanade.tachiyomi.ui.system.attachSystemQuestOverlay
 import eu.kanade.tachiyomi.util.system.powerManager
 import eu.kanade.tachiyomi.util.system.toShareIntent
 import eu.kanade.tachiyomi.util.system.toast
@@ -358,6 +359,9 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         super.onCreate(savedInstanceState)
         onBackPressedDispatcher.addCallback(this, pipBackCallback)
         setContentView(binding.root)
+        attachSystemQuestOverlay(this) {
+            runCatching { viewModel.pause() }
+        }
 
         if (!setupPlayerMPV()) return
         // Register after setupPlayerMPV: creating the ViewModel starts

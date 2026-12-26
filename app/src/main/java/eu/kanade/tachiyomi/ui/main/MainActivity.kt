@@ -125,6 +125,7 @@ import eu.kanade.tachiyomi.ui.firstrun.VerseOnboardingLogic
 import eu.kanade.tachiyomi.ui.firstrun.VerseTourController
 import eu.kanade.tachiyomi.ui.firstrun.VerseTourOverlay
 import eu.kanade.tachiyomi.ui.home.HomeScreen
+import eu.kanade.tachiyomi.ui.home.VerseDestinations
 import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
 import eu.kanade.tachiyomi.ui.more.VerseRestoreScreen
 import eu.kanade.tachiyomi.ui.party.PartyManager
@@ -133,6 +134,7 @@ import eu.kanade.tachiyomi.ui.party.PartyScreen
 import eu.kanade.tachiyomi.ui.player.ExternalIntents
 import eu.kanade.tachiyomi.ui.player.PlayerActivity
 import eu.kanade.tachiyomi.ui.stats.verse.WeeklyReportScreen
+import eu.kanade.tachiyomi.ui.system.SystemQuestHost
 import eu.kanade.tachiyomi.ui.updates.UpdatesTab
 import eu.kanade.tachiyomi.util.system.copyToClipboard
 import eu.kanade.tachiyomi.util.system.dpToPx
@@ -479,6 +481,12 @@ class MainActivity : BaseActivity() {
                     onDownloadedUpdateReadyChange = { downloadedUpdateReady = it },
                 )
                 ShowFirstRun()
+                // System quest: anywhere in the app, animated red
+                // glowing edges, claim/postpone with next time.
+                SystemQuestHost(
+                    onOpenDashboard = { VerseDestinations.openSystem(navigator) },
+                    modifier = Modifier.fillMaxSize(),
+                )
                 VerseTourOverlay(
                     navigator = navigator,
                     onFinished = {

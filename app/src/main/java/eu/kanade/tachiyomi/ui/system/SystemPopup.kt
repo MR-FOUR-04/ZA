@@ -1,6 +1,9 @@
 package eu.kanade.tachiyomi.ui.system
 
+import android.app.Activity
 import android.content.Context
+import android.view.ViewGroup
+import android.widget.FrameLayout
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -38,11 +41,14 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import eu.kanade.presentation.theme.TachiyomiTheme
 import eu.kanade.tachiyomi.data.backend.VerseSystemApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -128,10 +134,43 @@ object SystemPopupManager {
     }
 }
 
+/**
+ * Attach the System quest overlay to any activity (reader, player):
+ * it draws above everything with the red glowing edges and animated
+ * panel, without breaking reading/watching. [onVisible] lets the
+ * player pause playback while the quest is up.
+ */
+fun attachSystemQuestOverlay(
+    activity: Activity,
+    onVisible: () -> Unit = {},
+) {
+    val decor = activity.window.decorView as? ViewGroup ?: return
+    if (decor.findViewWithTag<ComposeView>("verse_system_quest") != null) return
+    val view = ComposeView(activity).apply {
+        tag = "verse_system_quest"
+        setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
+        layoutParams = FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT,
+        )
+        setContent {
+            TachiyomiTheme {
+                SystemQuestHost(
+                    onOpenDashboard = { SystemPopupManager.dismiss() },
+                    onVisible = onVisible,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+    decor.addView(view)
+}
+
 @Composable
 fun SystemQuestHost(
     onOpenDashboard: () -> Unit,
     modifier: Modifier = Modifier,
+    onVisible: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -147,6 +186,9 @@ fun SystemQuestHost(
             SystemPopupManager.tick(api)
             delay(10_000)
         }
+    }
+    LaunchedEffect(visible) {
+        if (visible) onVisible()
     }
 
     AnimatedVisibility(

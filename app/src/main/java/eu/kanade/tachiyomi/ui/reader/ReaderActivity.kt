@@ -117,6 +117,7 @@ import eu.kanade.tachiyomi.ui.reader.translate.translateChapterKey
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderProgressIndicator
 import eu.kanade.tachiyomi.ui.recap.RecapSheet
 import eu.kanade.tachiyomi.ui.recap.recapInputFromReader
+import eu.kanade.tachiyomi.ui.system.attachSystemQuestOverlay
 import eu.kanade.tachiyomi.util.system.hasDisplayCutout
 import eu.kanade.tachiyomi.util.system.isNightMode
 import eu.kanade.tachiyomi.util.system.toShareIntent
@@ -333,6 +334,7 @@ class ReaderActivity : BaseActivity() {
 
         binding = ReaderActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        attachSystemQuestOverlay(this)
 
         // Opened from the Translated tab: enable translation up front so
         // cached translated pages render immediately. A normal fresh

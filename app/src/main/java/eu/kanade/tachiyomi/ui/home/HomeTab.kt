@@ -132,7 +132,6 @@ import eu.kanade.tachiyomi.ui.player.settings.PlayerPreferences
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.sources.ContentTierDialog
 import eu.kanade.tachiyomi.ui.sources.SourcesScreen
-import eu.kanade.tachiyomi.ui.system.SystemQuestHost
 import eu.kanade.tachiyomi.ui.work.WorkDetailsScreen
 import eu.kanade.tachiyomi.util.system.animatorDurationScale
 import eu.kanade.tachiyomi.util.system.isOnline
@@ -520,11 +519,6 @@ data object HomeTab : Tab {
         if (showTierDialog) {
             ContentTierDialog(onDismiss = { showTierDialog = false })
         }
-
-        SystemQuestHost(
-            onOpenDashboard = { VerseDestinations.openSystem(navigator) },
-            modifier = Modifier.fillMaxSize(),
-        )
 
         Scaffold(
             topBar = {
