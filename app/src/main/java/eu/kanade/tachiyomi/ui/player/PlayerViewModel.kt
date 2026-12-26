@@ -2227,6 +2227,7 @@ class PlayerViewModel @JvmOverloads constructor(
         hosterIndex: Int,
         videoIndex: Int,
         generation: Int,
+        forceFresh: Boolean = false,
     ): Boolean {
         // Entry gate: an episode change between the caller's check
         // and this (IO-thread) entry makes every write below stale.
@@ -2290,8 +2291,12 @@ class PlayerViewModel @JvmOverloads constructor(
         updatePausedState(generation)
         pause(generation)
 
-        val resolvedVideo = if (entryState.videoState[videoIndex] != Video.State.READY) {
-            HosterLoader.getResolvedVideo(source, video)
+        // Fallback loads force a fresh extraction: a preloaded or
+        // previously-resolved link may carry an expired token, and
+        // retrying it verbatim is why playback worked sometimes and
+        // not others on the same server.
+        val resolvedVideo = if (forceFresh || entryState.videoState[videoIndex] != Video.State.READY) {
+            HosterLoader.getResolvedVideo(source, video, forceFresh = forceFresh)
         } else {
             video
         }
@@ -2648,7 +2653,7 @@ class PlayerViewModel @JvmOverloads constructor(
                                 ?.getChangedAt(videoIndex, video, Video.State.ERROR)
                         }
                         attempts++
-                        if (loadVideo(source, video, hosterIndex, videoIndex, generation)) {
+                        if (loadVideo(source, video, hosterIndex, videoIndex, generation, forceFresh = true)) {
                             return@launchIO
                         }
                         streamTriedVideos.add(Pair(hosterIndex, videoIndex))
@@ -2695,7 +2700,7 @@ class PlayerViewModel @JvmOverloads constructor(
                         val (nextHoster, nextVideo, next) = candidate
                         streamTriedVideos.add(Pair(nextHoster, nextVideo))
                         attempts++
-                        if (loadVideo(source, next, nextHoster, nextVideo, generation)) {
+                        if (loadVideo(source, next, nextHoster, nextVideo, generation, forceFresh = true)) {
                             return@launchIO
                         }
                         updateHosterStateAtIfCurrent(generation, nextHoster) { current ->

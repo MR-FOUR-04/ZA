@@ -209,6 +209,17 @@ class PlayerActivity : BaseActivity(), PlayerHost {
 
     @Volatile
     private var handledFailureSerial: Int = -1
+
+    @Volatile
+    private var stallWatchdogSerial: Int = -1
+
+    /** One failure handling per load, whatever the trigger was. */
+    private fun handleStreamFailureOnce(): Boolean {
+        if (handledFailureSerial == loadSerial) return false
+        handledFailureSerial = loadSerial
+        viewModel.onPlaybackStreamFailed()
+        return true
+    }
     private var pipRect: Rect? = null
     val isPipSupportedAndEnabled by lazy {
         packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE) &&
@@ -1116,6 +1127,26 @@ class PlayerActivity : BaseActivity(), PlayerHost {
 
             "paused-for-cache" -> {
                 viewModel.isLoading.update { value }
+                if (value && viewModel.paused.value != true) {
+                    // Mid-playback stall recovery: a stream that
+                    // buffers forever without an mpv error used to
+                    // spin forever. 25s of cache-pause with no
+                    // recovery hands over to server fallback.
+                    val serial = loadSerial
+                    if (stallWatchdogSerial != serial) {
+                        stallWatchdogSerial = serial
+                        lifecycleScope.launch {
+                            delay(25_000)
+                            if (!player.isExiting &&
+                                loadSerial == serial &&
+                                player.pausedForCache == true &&
+                                viewModel.paused.value != true
+                            ) {
+                                handleStreamFailureOnce()
+                            }
+                        }
+                    }
+                }
             }
 
             "seeking" -> {
@@ -1607,6 +1638,7 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         // for THIS load hands over to the view model's
         // retry-then-next-server recovery, position preserved.
         val watchdogCount = fileLoadedCount
+        val watchdogSerial = loadSerial
         val watchdogExempt = video.videoUrl.startsWith("magnet") ||
             video.videoUrl.endsWith("torrent") ||
             video.videoUrl.startsWith("content://") ||
@@ -1616,9 +1648,10 @@ class PlayerActivity : BaseActivity(), PlayerHost {
                 delay(40_000)
                 if (!player.isExiting &&
                     fileLoadedCount == watchdogCount &&
+                    loadSerial == watchdogSerial &&
                     pendingVideoGeneration == generation
                 ) {
-                    viewModel.onPlaybackStreamFailed()
+                    handleStreamFailureOnce()
                 }
             }
         }
@@ -2100,7 +2133,6 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         val posSec = viewModel.pos.value
         if (durationSec > 60f && posSec >= durationSec * 0.92f) return
         if (handledFailureSerial == loadSerial) return
-        handledFailureSerial = loadSerial
 
         val source = viewModel.currentSource.value
         val (hosterIndex, videoIndex) = viewModel.selectedHosterVideoIndex.value
@@ -2120,7 +2152,7 @@ class PlayerActivity : BaseActivity(), PlayerHost {
                 "positionSec: ${posSec.toInt()} durationSec: ${durationSec.toInt()}",
             ),
         )
-        viewModel.onPlaybackStreamFailed()
+        handleStreamFailureOnce()
     }
 
     private fun endFile(eofReached: Boolean) {
@@ -2133,7 +2165,7 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         // sitting on a black frame. Short clips keep the old
         // behaviour; their duration is too small to judge.
         if (durationSec > 60f && posSec < durationSec * 0.92f) {
-            viewModel.onPlaybackStreamFailed()
+            handleStreamFailureOnce()
             return
         }
         if (!viewModel.hasNextEpisode.value) {

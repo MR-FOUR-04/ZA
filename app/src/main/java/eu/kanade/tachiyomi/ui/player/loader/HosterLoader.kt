@@ -259,17 +259,22 @@ class HosterLoader {
             source: AnimeSource?,
             video: Video,
             timeoutMs: Long = 30_000,
+            forceFresh: Boolean = false,
         ): Video? {
             val cacheKey = resolvedCacheKey(source, video)
-            resolvedCache[cacheKey]?.let { (storedAt, cached) ->
-                if (System.currentTimeMillis() - storedAt < RESOLVED_CACHE_TTL_MS) {
-                    return cached
+            if (forceFresh) resolvedCache.remove(cacheKey)
+            if (!forceFresh) {
+                resolvedCache[cacheKey]?.let { (storedAt, cached) ->
+                    if (System.currentTimeMillis() - storedAt < RESOLVED_CACHE_TTL_MS) {
+                        return cached
+                    }
+                    resolvedCache.remove(cacheKey)
                 }
-                resolvedCache.remove(cacheKey)
             }
-            val resolvedVideo = if (source is AnimeHttpSource && !video.initialized) {
+            val toResolve = if (forceFresh) video.copy(initialized = false) else video
+            val resolvedVideo = if (source is AnimeHttpSource && !toResolve.initialized) {
                 try {
-                    withTimeoutOrNull(timeoutMs) { source.resolveVideo(video) }
+                    withTimeoutOrNull(timeoutMs) { source.resolveVideo(toResolve) }
                 } catch (e: Exception) {
                     if (e is CancellationException) {
                         throw e
