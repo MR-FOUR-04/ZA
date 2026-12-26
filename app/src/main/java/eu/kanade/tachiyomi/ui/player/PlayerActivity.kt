@@ -386,7 +386,7 @@ class PlayerActivity : BaseActivity(), PlayerHost {
             // runCatching guarantees it can never break this handler.
             runCatching { CrashReporter.reportError(applicationContext, "player", throwable) }
             runOnUiThread {
-                toast(throwable.message)
+                toast(AYMR.strings.no_available_videos)
             }
             logcat(LogPriority.ERROR, throwable)
             finish()
@@ -1656,7 +1656,7 @@ class PlayerActivity : BaseActivity(), PlayerHost {
             // char 0x627 ... in Referer value") to the user.
             HeaderSanitizer.isHeaderValueError(error) -> toast(AYMR.strings.no_available_videos)
 
-            else -> toast(error.message)
+            else -> toast(AYMR.strings.no_available_videos)
         }
         logcat(LogPriority.ERROR, error)
         finish()

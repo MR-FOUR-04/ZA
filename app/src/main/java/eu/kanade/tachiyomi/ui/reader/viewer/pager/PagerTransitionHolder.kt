@@ -123,7 +123,7 @@ class PagerTransitionHolder(
     private fun setError(error: Throwable) {
         val textView = AppCompatTextView(context).apply {
             wrapContent()
-            text = context.stringResource(MR.strings.transition_pages_error, error.message ?: "")
+            text = context.stringResource(MR.strings.transition_pages_error, "")
         }
 
         val retryBtn = ReaderButton(context).apply {

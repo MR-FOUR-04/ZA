@@ -70,7 +70,7 @@ object PartyLogic {
     }
 
     private val INVITE_LINK_REGEX =
-        Regex("""https://asgardverse\.com/party/([A-Za-z0-9]{6})/?""")
+        Regex("""https://asgardverse\.com/party/([A-Za-z0-9]{6})/?""", RegexOption.IGNORE_CASE)
 
     /**
      * Owner adult policy (2026-12-25), delegated to
