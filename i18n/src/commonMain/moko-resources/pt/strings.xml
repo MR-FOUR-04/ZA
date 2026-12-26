@@ -2464,4 +2464,25 @@
     <string name="verse_tour_colorize_body">Transforme mangá em preto e branco em cores e limpe páginas fracas, no seu celular. Colorir usa um download único de cerca de 70 MB. As cores da IA são uma estimativa, não as oficiais. Os capítulos coloridos ficam nesta aba Coloridos.</string>
     <string name="verse_tour_hint_reader">Abra qualquer capítulo e pressione e segure uma página: compartilhe como cartão de painel ou abra seus comentários e reações.</string>
     <string name="verse_tour_hint_recap">Numa obra que você já começou, o cartão de resumo fica na página dela. Aqui, o Verse AI responde perguntas sobre o que você lê e assiste.</string>
+    <string name="verse_player_quality_hint">Toque para mudar a qualidade · Pressione para todos os servidores</string>
+    <string name="verse_player_party_watch_together">Assista junto com amigos</string>
+    <string name="verse_player_coach_episode_title">Seu episódio</string>
+    <string name="verse_player_coach_episode_body">Voltar, título e fonte estão aqui. Toque no título para a lista de episódios.</string>
+    <string name="verse_player_coach_party_title">Festa de exibição</string>
+    <string name="verse_player_coach_party_body">Inicie uma festa no topo. Amigos entram com seu código e assistem em sincronia.</string>
+    <string name="verse_player_coach_tracks_title">Legendas, áudio e reprodução automática</string>
+    <string name="verse_player_coach_tracks_body">Toque para legendas ou áudio, pressione para ajustes. O interruptor reproduz o próximo episódio.</string>
+    <string name="verse_player_coach_quality_title">Qualidade</string>
+    <string name="verse_player_coach_quality_body">A pílula mostra a qualidade atual. Toque para alternar 360p, 480p, 720p, 1080p. Pressione para todos os servidores.</string>
+    <string name="verse_player_coach_more_title">Mais opções</string>
+    <string name="verse_player_coach_more_body">Capítulos, velocidade, temporizador e capturas estão aqui. Pressione para filtros de vídeo.</string>
+    <string name="verse_player_coach_play_title">Reprodução e gestos</string>
+    <string name="verse_player_coach_play_body">Reproduza, pause e pule episódios no centro. Toque duas vezes nas laterais para avançar, deslize para brilho e volume.</string>
+    <string name="verse_player_coach_seek_title">Barra de busca</string>
+    <string name="verse_player_coach_seek_body">Arraste para buscar. A barra mostra buffer e capítulos. Toque no tempo para restante/total.</string>
+    <string name="verse_player_coach_bottom_title">Bloquear, girar e tela</string>
+    <string name="verse_player_coach_bottom_body">Bloquear controles, girar, velocidade, imagem em imagem e proporção estão embaixo.</string>
+    <string name="verse_player_episodes_finished">Sem episódio seguinte — terminaste todos os episódios.</string>
+    <string name="verse_player_first_episode">Este é o primeiro episódio — sem episódio anterior.</string>
+    <string name="verse_player_loading_episode">A carregar episódio…</string>
 </resources>
