@@ -2422,4 +2422,13 @@
     <string name="verse_onboard_profile_body">Your profile holds your rank, rewards and identity.</string>
     <string name="verse_profile_title">Profile</string>
     <string name="verse_profile_body">Your profile holds your rank, rewards and identity.</string>
+    <string name="verse_system_consent_title">Avant la vidéo</string>
+    <string name="verse_system_consent_body">Cette vidéo est facultative. Notre partenaire publicitaire Start.io affichera ensuite son propre écran de confidentialité. Accepter signifie qu'il peut collecter des données avancées de l'appareil pour des publicités personnalisées. Refuser signifie aucune donnée avancée. Dans les deux cas, vous pouvez regarder et gagner des XP.</string>
+    <string name="verse_system_consent_agree">Accepter et regarder</string>
+    <string name="verse_system_consent_disagree">Refuser et regarder</string>
+    <string name="verse_system_consent_cancel">Pas maintenant</string>
+    <string name="verse_system_leaderboard">Classement</string>
+    <string name="verse_system_leaderboard_updates">Mise à jour chaque heure · prochaine dans %1$d min</string>
+    <string name="verse_system_leaderboard_you">Vous</string>
+    <string name="verse_system_leaderboard_position">Votre position : %1$d</string>
 </resources>
