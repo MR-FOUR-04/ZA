@@ -2408,4 +2408,5 @@
     <string name="verse_admin_reason">Reason (optional)</string>
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
+    <string name="verse_tap_down_nav">탭하여 아래로 스크롤</string>
 </resources>
