@@ -108,7 +108,24 @@ enum class RelationKind {
     OTHER,
     ;
 
+    // True franchise relations only. CHARACTER = shares a character
+    // (crossover, e.g. Dragon Ball Z inside One Piece), OTHER =
+    // unknown: neither belongs in watch/read order.
+    val isFranchise: Boolean
+        get() = this in franchiseKinds
+
     companion object {
+        val franchiseKinds = setOf(
+            SEQUEL,
+            PREQUEL,
+            ADAPTATION,
+            SIDE_STORY,
+            SPIN_OFF,
+            ALTERNATIVE,
+            PARENT,
+            SUMMARY,
+        )
+
         fun fromAniList(value: String?): RelationKind = when (value?.uppercase()) {
             "SEQUEL" -> SEQUEL
             "PREQUEL" -> PREQUEL

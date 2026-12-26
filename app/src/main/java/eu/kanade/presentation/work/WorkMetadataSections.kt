@@ -174,6 +174,7 @@ fun franchiseChain(
     // nothing is filtered. Tapping one lands on its work page,
     // which masks only on an explicit metadata verdict.
     val chainMembers = metadata.related
+        .filter { it.relation.isFranchise }
         .filter { related ->
             related.titleVariants.none {
                 tachiyomi.domain.work.model.TitleNormalizer.normalize(it) in excludedNormalizedTitles
