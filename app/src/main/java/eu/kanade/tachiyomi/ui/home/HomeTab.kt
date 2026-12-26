@@ -41,10 +41,12 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -75,6 +77,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -177,6 +180,7 @@ import tachiyomi.i18n.verse_home_tab_picks
 import tachiyomi.i18n.verse_home_tab_top_rated
 import tachiyomi.i18n.verse_library_tier_hidden_count
 import tachiyomi.i18n.verse_library_tier_hidden_one
+import tachiyomi.i18n.verse_support_us
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
@@ -987,9 +991,25 @@ private fun HomeTopBar(
                     }
                 }
             }
+            // Support button at the logical end of the row:
+            // left in RTL (Arabic), right in LTR, automatically.
+            val uriHandler = LocalUriHandler.current
+            IconButton(
+                onClick = {
+                    runCatching { uriHandler.openUri(VERSE_SUPPORT_URL) }
+                },
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.VolunteerActivism,
+                    contentDescription = stringResource(MR.strings.verse_support_us),
+                    tint = verseGoldTextColor(),
+                )
+            }
         }
     }
 }
+
+private const val VERSE_SUPPORT_URL = "https://asgardverse.com/support"
 
 /** Split points for unbreakable hint segments: after space, hyphen, slash. */
 private val SEARCH_HINT_SEGMENT_REGEX = Regex("(?<=[\\s\\-/])")

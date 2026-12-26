@@ -19,6 +19,7 @@ import eu.kanade.tachiyomi.util.chapter.getNextUnread
 import eu.kanade.tachiyomi.util.episode.getNextUnseen
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
@@ -1644,13 +1645,13 @@ class HomeScreenModel(
             if (fetchSucceeded) {
                 lastCompletedPopularGeneration = fetchGeneration
             }
-            rawPopularRows = popular
+            val retainedPopular = retainLateVerdicts(popular)
             mutableState.update {
                 // Re-derive at write time so a tier lowered while
                 // this fetch ran cannot be overwritten by rows
                 // fetched under the old tier.
                 val writeTier = sourcePreferences.mangaContentTier()
-                val visiblePopular = popular.mapNotNull { row ->
+                val visiblePopular = retainedPopular.mapNotNull { row ->
                     visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())
                 }
                 it.copy(
@@ -1725,10 +1726,10 @@ class HomeScreenModel(
                 if (popularFetchGeneration != null) {
                     lastCompletedPopularGeneration = popularFetchGeneration
                 }
-                rawPopularRows = freshPopular
+                val retainedFresh = retainLateVerdicts(freshPopular)
                 mutableState.update {
                     val writeTier = sourcePreferences.mangaContentTier()
-                    val writePopular = freshPopular.mapNotNull { row ->
+                    val writePopular = retainedFresh.mapNotNull { row ->
                         visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())
                     }
                     it.copy(
@@ -2141,6 +2142,53 @@ class HomeScreenModel(
     }
 
     /**
+     * Merges verdicts that finished after their row's early
+     * publish into the retained rows, atomically with the
+     * generation check so a concurrent publish/final-write
+     * can neither lose the verdicts nor be overwritten by a
+     * stale snapshot.
+     */
+    private fun mergeLateVerdicts(late: PopularRow, generation: Int) {
+        synchronized(popularPublishLock) {
+            if (generation != catalogFetchGeneration) return
+            val merged = rawPopularRows.map { current ->
+                if (current.sourceId == late.sourceId &&
+                    current.isAnime == late.isAnime &&
+                    current.feed == late.feed
+                ) {
+                    mergePopularVerdicts(current, late)
+                } else {
+                    current
+                }
+            }
+            if (merged == rawPopularRows) return
+            rawPopularRows = merged
+        }
+        refilterRowsForVisibilityChange(restartPopular = false)
+    }
+
+    /**
+     * Final-write form of a fetched row set: verdicts that
+     * landed in the retained rows while the fetch ran (early
+     * publish + background merge) survive the overwrite.
+     * Assigns and returns the retained set under the publish
+     * lock.
+     */
+    private fun retainLateVerdicts(fresh: List<PopularRow>): List<PopularRow> {
+        synchronized(popularPublishLock) {
+            val retained = fresh.map { row ->
+                rawPopularRows.firstOrNull {
+                    it.sourceId == row.sourceId &&
+                        it.isAnime == row.isAnime &&
+                        it.feed == row.feed
+                }?.let { mergePopularVerdicts(row, it) } ?: row
+            }
+            rawPopularRows = retained
+            return retained
+        }
+    }
+
+    /**
      * Fetches one catalog page from a manga source. [fill] is the
      * initial load: a duplicate-heavy first page that cannot fill
      * the row fetches page 2 once (bounded, never a paging loop).
@@ -2509,25 +2557,51 @@ class HomeScreenModel(
             // number of source requests run at once so a large
             // installed set cannot fan out unbounded.
             val fetchSemaphore = Semaphore(CATALOG_FETCH_PARALLELISM)
-            val mangaJobs = selectedMangaSources.flatMap { source ->
-                CatalogFeed.entries.map { feed ->
-                    async {
-                        val fetch = fetchSemaphore.withPermit {
-                            fetchMangaCatalogPage(source, feed, page = 1, fill = true)
+            // Job creation order is the semaphore queue order:
+            // POPULAR for every source before LATEST (the tabs
+            // paint from POPULAR; LATEST only widens the For You
+            // pool), and manga/anime interleaved so the mixed
+            // first screen never waits behind one side's whole
+            // source list.
+            val catalogJobs = mutableListOf<Deferred<PopularRow?>>()
+            CatalogFeed.entries.forEach { feed ->
+                val rounds = maxOf(selectedMangaSources.size, selectedAnimeSources.size)
+                for (i in 0 until rounds) {
+                    selectedMangaSources.getOrNull(i)?.let { source ->
+                        catalogJobs += async {
+                            try {
+                                val fetch = fetchSemaphore.withPermit {
+                                    fetchMangaCatalogPage(source, feed, page = 1, fill = true)
+                                }
+                                recordCursor(
+                                    CatalogCursorKey(source.id, false, feed),
+                                    fetch,
+                                )
+                                fetch.row
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (_: Exception) {
+                                null
+                            }
                         }
-                        recordCursor(CatalogCursorKey(source.id, false, feed), fetch)
-                        fetch.row
                     }
-                }
-            }
-            val animeJobs = selectedAnimeSources.flatMap { source ->
-                CatalogFeed.entries.map { feed ->
-                    async {
-                        val fetch = fetchSemaphore.withPermit {
-                            fetchAnimeCatalogPage(source, feed, page = 1, fill = true)
+                    selectedAnimeSources.getOrNull(i)?.let { source ->
+                        catalogJobs += async {
+                            try {
+                                val fetch = fetchSemaphore.withPermit {
+                                    fetchAnimeCatalogPage(source, feed, page = 1, fill = true)
+                                }
+                                recordCursor(
+                                    CatalogCursorKey(source.id, true, feed),
+                                    fetch,
+                                )
+                                fetch.row
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (_: Exception) {
+                                null
+                            }
                         }
-                        recordCursor(CatalogCursorKey(source.id, true, feed), fetch)
-                        fetch.row
                     }
                 }
             }
@@ -2537,7 +2611,7 @@ class HomeScreenModel(
             // whole catalog. Verdict jobs run beside the
             // remaining fetches under one shared semaphore.
             val verdictSemaphore = Semaphore(POPULAR_ADULT_PARALLELISM)
-            val pending = (mangaJobs + animeJobs).toMutableList()
+            val pending = catalogJobs.toMutableList()
             val finishJobs = mutableListOf<Deferred<PopularRow?>>()
             while (pending.isNotEmpty()) {
                 val (done, row) = select {
@@ -2548,13 +2622,48 @@ class HomeScreenModel(
                 pending.remove(done)
                 if (row != null) {
                     finishJobs += async {
-                        val resolved = if (tier == MangaContentTier.ALL) {
+                        if (tier == MangaContentTier.ALL) {
+                            onRow?.invoke(row)
                             row
                         } else {
-                            resolvePopularRowVerdicts(row, verdictSemaphore)
+                            // Adult verdicts must not gate the
+                            // first paint: AniList/Jikan lookups
+                            // can take tens of seconds per row.
+                            // Give cached/fast verdicts a short
+                            // bounded window; past it, publish
+                            // with explicit-tag + persisted
+                            // verdicts applied (the same unknown-
+                            // visible rule as library entries)
+                            // and merge the finished verdicts in
+                            // the background, dropping any proven
+                            // explicit entry without moving the
+                            // survivors (stableAppend).
+                            val verdictJob = screenModelScope.async(Dispatchers.IO) {
+                                resolvePopularRowVerdicts(row, verdictSemaphore)
+                            }
+                            val resolved = try {
+                                withTimeoutOrNull(
+                                    VERDICT_PUBLISH_WAIT_MS,
+                                ) { verdictJob.await() }
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (_: Exception) {
+                                null
+                            }
+                            if (resolved != null) {
+                                onRow?.invoke(resolved)
+                                resolved
+                            } else {
+                                val seeded = seedPersistedAdultKeys(row)
+                                onRow?.invoke(seeded)
+                                screenModelScope.launchIO {
+                                    val late = runCatching { verdictJob.await() }
+                                        .getOrNull() ?: return@launchIO
+                                    mergeLateVerdicts(late, generation)
+                                }
+                                seeded
+                            }
                         }
-                        onRow?.invoke(resolved)
-                        resolved
                     }
                 }
             }
@@ -2668,6 +2777,29 @@ class HomeScreenModel(
                     genres = anime.genre,
                 )
             }
+    }
+
+    /**
+     * Row with only the persisted proven-adult verdicts applied
+     * (no network): the early-publish form used while fresh
+     * verdicts finish in the background.
+     */
+    private fun seedPersistedAdultKeys(row: PopularRow): PopularRow {
+        val adultKeys = row.adultKeys.toMutableSet()
+        popularEntryRefs(row).forEach { ref ->
+            val persisted = try {
+                workMetadataService.persistedAdultVerdict(
+                    ref.isAnime,
+                    ref.sourceId,
+                    ref.url,
+                    ref.fingerprint,
+                )
+            } catch (_: Exception) {
+                false
+            }
+            if (persisted) adultKeys.add(ref.key)
+        }
+        return if (adultKeys == row.adultKeys) row else row.copy(adultKeys = adultKeys)
     }
 
     private suspend fun resolvePopularRowVerdicts(
@@ -2832,16 +2964,18 @@ class HomeScreenModel(
             // ran, and a verdict adopts only where the current
             // entry still carries the fingerprint it was
             // stamped under.
-            val merged = rawPopularRows.map { current ->
-                val match = resolved.firstOrNull {
-                    it.sourceId == current.sourceId &&
-                        it.isAnime == current.isAnime &&
-                        it.feed == current.feed
-                } ?: return@map current
-                mergePopularVerdicts(current, match)
+            synchronized(popularPublishLock) {
+                val merged = rawPopularRows.map { current ->
+                    val match = resolved.firstOrNull {
+                        it.sourceId == current.sourceId &&
+                            it.isAnime == current.isAnime &&
+                            it.feed == current.feed
+                    } ?: return@map current
+                    mergePopularVerdicts(current, match)
+                }
+                if (merged == rawPopularRows) return@launchIO
+                rawPopularRows = merged
             }
-            if (merged == rawPopularRows) return@launchIO
-            rawPopularRows = merged
             refilterRowsForVisibilityChange(restartPopular = false)
         }
     }
@@ -3065,10 +3199,13 @@ class HomeScreenModel(
         const val FEATURED_COUNT = 5
 
         /** Concurrent popular-entry adult lookups. */
-        const val POPULAR_ADULT_PARALLELISM = 4
+        const val POPULAR_ADULT_PARALLELISM = 8
 
         /** Concurrent catalog source page fetches (all sources asked). */
         const val CATALOG_FETCH_PARALLELISM = 8
+
+        /** Max time adult verdicts may delay a row's first publish. */
+        const val VERDICT_PUBLISH_WAIT_MS = 900L
 
         /** Bounded wait for extension managers before catalog filtering. */
         const val EXTENSION_READY_TIMEOUT_MS = 3_000L
