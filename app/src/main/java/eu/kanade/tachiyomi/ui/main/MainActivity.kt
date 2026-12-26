@@ -40,6 +40,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
@@ -67,6 +68,8 @@ import androidx.core.util.Consumer
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.interpolator.view.animation.LinearOutSlowInInterpolator
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -564,13 +567,30 @@ class MainActivity : BaseActivity() {
     private fun CheckForUpdates(firstRunDone: Boolean) {
         val context = LocalContext.current
         val navigator = LocalNavigator.currentOrThrow
-        // Saveable so a rotation after the user rejected (or accepted)
-        // the update does not push the update screen again.
-        var updatePromptShown by rememberSaveable { mutableStateOf(false) }
+        // Session static so rotation does not push the update screen
+        // again, but every new app entry does until the user updates:
+        // tapping "Later" on the update screen defers to next entry.
+        var entryCount by remember { mutableIntStateOf(0) }
+        DisposableEffect(Unit) {
+            var firstStart = true
+            val observer = LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_START) {
+                    if (firstStart) {
+                        firstStart = false
+                    } else {
+                        updateScreenShownThisEntry = false
+                        entryCount++
+                    }
+                }
+            }
+            val lifecycle = ProcessLifecycleOwner.get().lifecycle
+            lifecycle.addObserver(observer)
+            onDispose { lifecycle.removeObserver(observer) }
+        }
 
         // App updates wait until first-run is over.
-        LaunchedEffect(firstRunDone) {
-            if (!firstRunDone || updatePromptShown) return@LaunchedEffect
+        LaunchedEffect(firstRunDone, entryCount) {
+            if (!firstRunDone || updateScreenShownThisEntry) return@LaunchedEffect
             // Let Home's first catalog load win the network and
             // main thread; the prompt loses nothing by arriving
             // a couple of seconds after the first frame.
@@ -587,7 +607,7 @@ class MainActivity : BaseActivity() {
                     if (downloaded != null) return@LaunchedEffect
                     val result = AppUpdateChecker().checkForUpdate(context)
                     if (result is GetApplicationRelease.Result.NewUpdate) {
-                        updatePromptShown = true
+                        updateScreenShownThisEntry = true
                         val updateScreen = NewUpdateScreen(
                             versionName = result.release.version,
                             changelogInfo = result.release.info,
@@ -707,9 +727,14 @@ class MainActivity : BaseActivity() {
         val context = LocalContext.current
         val navigator = LocalNavigator.currentOrThrow
         var updateState by remember { mutableStateOf<VerseUpdateState?>(null) }
-        // Saveable so rotating after a dismissal cannot resurrect the
-        // prompt; every dismissal also writes the snooze below.
-        var softDismissed by rememberSaveable { mutableStateOf(false) }
+        // Session-only dismissal held in a static: survives rotation,
+        // dies with the process. "Later" hides the prompt for this
+        // entry only; it returns on every app entry until updated.
+        var softDismissed by remember { mutableStateOf(updatePromptDismissedThisEntry) }
+        // Process lifecycle, not activity: returning from the reader or
+        // player (separate activities) is not a new app entry.
+        val processLifecycle = ProcessLifecycleOwner.get().lifecycle
+        val scope = rememberCoroutineScope()
 
         LaunchedEffect(Unit) {
             try {
@@ -718,6 +743,32 @@ class MainActivity : BaseActivity() {
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e)
             }
+        }
+
+        // Re-entering the app (returning to the foreground after it was
+        // backgrounded) shows the prompt again if an update is pending,
+        // even when the process/activity was never recreated.
+        DisposableEffect(processLifecycle) {
+            var firstStart = true
+            val observer = LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_START) {
+                    if (firstStart) {
+                        firstStart = false
+                    } else {
+                        updatePromptDismissedThisEntry = false
+                        softDismissed = false
+                        scope.launch {
+                            try {
+                                updateState = Injekt.get<VerseUpdateChecker>().checkOnLaunch()
+                            } catch (e: Exception) {
+                                logcat(LogPriority.ERROR, e)
+                            }
+                        }
+                    }
+                }
+            }
+            processLifecycle.addObserver(observer)
+            onDispose { processLifecycle.removeObserver(observer) }
         }
 
         val state = updateState
@@ -800,11 +851,11 @@ class MainActivity : BaseActivity() {
 
             VerseUpdateLogic.Decision.SOFT_PROMPT -> {
                 if (softPromptVisible) {
-                    // Any dismissal (Later, Back, tap outside) snoozes
-                    // the prompt, so it stays gone across rotation and
-                    // relaunch instead of only after a "Later" tap.
+                    // Any dismissal (Later, Back, tap outside) hides the
+                    // prompt for this entry only; it returns on the next
+                    // app entry until the user updates.
                     val dismissSoftPrompt = {
-                        Injekt.get<VerseUpdateChecker>().snoozeSoftPrompt(remoteConfig.latestVersionCode)
+                        updatePromptDismissedThisEntry = true
                         softDismissed = true
                     }
                     AlertDialog(
@@ -833,6 +884,7 @@ class MainActivity : BaseActivity() {
                             TextButton(
                                 colors = ButtonDefaults.textButtonColors(contentColor = verseGoldTextColor()),
                                 onClick = {
+                                    updatePromptDismissedThisEntry = true
                                     softDismissed = true
                                     openUpdateScreen()
                                 },
@@ -1484,6 +1536,12 @@ class MainActivity : BaseActivity() {
         const val SAVED_STATE_EPISODE_KEY = "saved_state_episode_key"
 
         private var externalPlayerResult: ActivityResultLauncher<Intent>? = null
+
+        /** Update prompt dismissed for the current app entry only. */
+        private var updatePromptDismissedThisEntry = false
+
+        /** Full update screen shown for the current app entry only. */
+        private var updateScreenShownThisEntry = false
 
         suspend fun startPlayerActivity(
             context: Context,

@@ -52,6 +52,7 @@ class VerseUpdateChecker(
         if (!config.isConfigured) {
             return VerseUpdateState(VerseUpdateLogic.Decision.NONE, null)
         }
+        clearLegacySnooze()
         var remoteConfig = loadConfig()
         if (VerseUpdateLogic.shouldCheck(nowMs, prefs.getLong(KEY_LAST_CHECK, 0L))) {
             // Record the attempt first so a failing network is retried
@@ -153,15 +154,14 @@ class VerseUpdateChecker(
     }
 
     /**
-     * Snoozes the soft prompt for three days after the user taps
-     * "Later", bound to [versionCode] so a newer release published
-     * during the window still prompts.
+     * "Later" no longer snoozes: the prompt returns on every app entry
+     * until the user updates. Clear any legacy three-day snooze written
+     * by older builds so it cannot hide the prompt.
      */
-    fun snoozeSoftPrompt(versionCode: Int, nowMs: Long = System.currentTimeMillis()) {
-        prefs.edit()
-            .putLong(KEY_SNOOZED_UNTIL, VerseUpdateLogic.snoozeUntil(nowMs))
-            .putInt(KEY_SNOOZED_VERSION, versionCode)
-            .apply()
+    fun clearLegacySnooze() {
+        if (prefs.contains(KEY_SNOOZED_UNTIL) || prefs.contains(KEY_SNOOZED_VERSION)) {
+            prefs.edit().remove(KEY_SNOOZED_UNTIL).remove(KEY_SNOOZED_VERSION).apply()
+        }
     }
 
     private fun loadConfig(): VerseRemoteConfig? {

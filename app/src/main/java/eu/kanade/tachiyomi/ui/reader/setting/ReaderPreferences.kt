@@ -27,6 +27,7 @@ import tachiyomi.i18n.tapping_inverted_both
 import tachiyomi.i18n.tapping_inverted_horizontal
 import tachiyomi.i18n.tapping_inverted_none
 import tachiyomi.i18n.tapping_inverted_vertical
+import tachiyomi.i18n.verse_tap_down_nav
 import tachiyomi.i18n.zoom_start_automatic
 import tachiyomi.i18n.zoom_start_center
 import tachiyomi.i18n.zoom_start_left
@@ -197,9 +198,9 @@ class ReaderPreferences(
         false,
     )
 
-    fun navigationModePager() = preferenceStore.getInt("reader_navigation_mode_pager", 0)
+    fun navigationModePager() = preferenceStore.getInt("reader_navigation_mode_pager", 5)
 
-    fun navigationModeWebtoon() = preferenceStore.getInt("reader_navigation_mode_webtoon", 0)
+    fun navigationModeWebtoon() = preferenceStore.getInt("reader_navigation_mode_webtoon", 5)
 
     fun pagerNavInverted() = preferenceStore.getEnum(
         "reader_tapping_inverted",
@@ -264,6 +265,7 @@ class ReaderPreferences(
             MR.strings.edge_nav,
             MR.strings.right_and_left_nav,
             MR.strings.disabled_nav,
+            MR.strings.verse_tap_down_nav,
         )
 
         val ImageScaleType = listOf(

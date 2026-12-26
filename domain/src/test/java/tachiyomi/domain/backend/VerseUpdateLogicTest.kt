@@ -22,8 +22,8 @@ class VerseUpdateLogicTest {
     }
 
     @Test
-    fun `blocking wins over an active snooze`() {
-        val snoozedUntil = now + VerseUpdateLogic.SNOOZE_MS
+    fun `blocking wins over a legacy snooze`() {
+        val snoozedUntil = now + 3 * 24 * 60 * 60 * 1000L
         VerseUpdateLogic.decide(1005, config(latest = 1010, min = 1008), now, snoozedUntil) shouldBe Decision.BLOCKED
     }
 
@@ -34,10 +34,11 @@ class VerseUpdateLogicTest {
     }
 
     @Test
-    fun `snooze suppresses the soft prompt until it expires`() {
-        val snoozedUntil = VerseUpdateLogic.snoozeUntil(now)
-        VerseUpdateLogic.decide(1009, config(latest = 1010), now + 1, snoozedUntil, 1010) shouldBe Decision.NONE
-        VerseUpdateLogic.decide(1009, config(latest = 1010), snoozedUntil, snoozedUntil, 1010) shouldBe
+    fun `later never suppresses the next entry prompt`() {
+        // A legacy snooze from an older build must not hide the prompt:
+        // "Later" dismisses for the current entry only.
+        val snoozedUntil = now + 3 * 24 * 60 * 60 * 1000L
+        VerseUpdateLogic.decide(1009, config(latest = 1010), now + 1, snoozedUntil, 1010) shouldBe
             Decision.SOFT_PROMPT
     }
 
@@ -63,8 +64,8 @@ class VerseUpdateLogicTest {
     }
 
     @Test
-    fun `snooze does not hide a newer release than the deferred one`() {
-        val snoozedUntil = VerseUpdateLogic.snoozeUntil(now)
+    fun `legacy snooze does not hide any release`() {
+        val snoozedUntil = now + 3 * 24 * 60 * 60 * 1000L
         // Deferred 1010; 1011 published during the window prompts again.
         VerseUpdateLogic.decide(1009, config(latest = 1011), now + 1, snoozedUntil, 1010) shouldBe
             Decision.SOFT_PROMPT
@@ -77,10 +78,5 @@ class VerseUpdateLogicTest {
     fun `future last-check stamp does not suppress checks`() {
         VerseUpdateLogic.shouldCheck(now, now + VerseUpdateLogic.CHECK_INTERVAL_MS) shouldBe true
         VerseUpdateLogic.shouldCheck(now, now + 60_000) shouldBe false
-    }
-
-    @Test
-    fun `snooze lasts three days`() {
-        VerseUpdateLogic.snoozeUntil(now) shouldBe now + 3 * 24 * 60 * 60 * 1000L
     }
 }

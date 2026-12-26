@@ -11,11 +11,8 @@ object VerseUpdateLogic {
     /** Fetch the remote config at most once per 10 minutes. */
     const val CHECK_INTERVAL_MS = 10 * 60 * 1000L
 
-    /** "Later" on the soft prompt snoozes it for three days. */
-    const val SNOOZE_MS = 3 * 24 * 60 * 60 * 1000L
-
     enum class Decision {
-        /** Up to date, unconfigured, or snoozed: show nothing. */
+        /** Up to date or unconfigured: show nothing. */
         NONE,
 
         /** A newer build exists: dismissible prompt with Update / Later. */
@@ -36,33 +33,25 @@ object VerseUpdateLogic {
 
     /**
      * Decide what (if anything) to show for [currentVersionCode] given the
-     * last known [config] (null when never fetched) and the soft-prompt
-     * snooze deadline. Blocking always wins over snoozing; a missing or
-     * all-zero config never prompts.
+     * last known [config] (null when never fetched). "Later" only
+     * dismisses the prompt for the current app entry: it is shown again
+     * on every entry until the user updates, so the legacy snooze
+     * parameters are ignored. A missing or all-zero config never prompts.
      */
     fun decide(
         currentVersionCode: Int,
         config: VerseRemoteConfig?,
-        nowMs: Long,
-        snoozedUntilMs: Long,
-        snoozedVersionCode: Int = 0,
+        @Suppress("UNUSED_PARAMETER") nowMs: Long,
+        @Suppress("UNUSED_PARAMETER") snoozedUntilMs: Long,
+        @Suppress("UNUSED_PARAMETER") snoozedVersionCode: Int = 0,
     ): Decision {
         if (config == null) return Decision.NONE
         if (config.minSupportedVersionCode > 0 && currentVersionCode < config.minSupportedVersionCode) {
             return Decision.BLOCKED
         }
         if (config.latestVersionCode > 0 && currentVersionCode < config.latestVersionCode) {
-            // The snooze is bound to the version the user deferred:
-            // a newer release published during the snooze window
-            // prompts again instead of staying hidden for three days.
-            // A legacy snooze without a version (0) never suppresses.
-            val snoozed = nowMs < snoozedUntilMs &&
-                snoozedVersionCode >= config.latestVersionCode
-            return if (snoozed) Decision.NONE else Decision.SOFT_PROMPT
+            return Decision.SOFT_PROMPT
         }
         return Decision.NONE
     }
-
-    /** Snooze deadline after the user taps "Later". */
-    fun snoozeUntil(nowMs: Long): Long = nowMs + SNOOZE_MS
 }
