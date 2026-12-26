@@ -2322,4 +2322,24 @@
     <string name="verse_system_leaderboard_position">Your position: %1$d</string>
     <string name="verse_profile_avatar_type_invalid">That image format is not supported. Choose a JPG, PNG or WebP photo.</string>
     <string name="verse_profile_avatar_sign_in">Your session expired. Sign in again, then choose your photo.</string>
+    <string name="verse_admin_title">Admin Panel</string>
+    <string name="verse_admin_overview">Overview</string>
+    <string name="verse_admin_users">Users</string>
+    <string name="verse_admin_search_user">Search username or email</string>
+    <string name="verse_admin_grant_xp">Grant XP</string>
+    <string name="verse_admin_revoke_xp">Revoke XP</string>
+    <string name="verse_admin_unlock_all">Unlock all for user</string>
+    <string name="verse_admin_ban">Ban</string>
+    <string name="verse_admin_unban">Unban</string>
+    <string name="verse_admin_donations">Donation claims</string>
+    <string name="verse_admin_approve">Approve</string>
+    <string name="verse_admin_reject">Reject</string>
+    <string name="verse_admin_announcement">Announcement</string>
+    <string name="verse_admin_publish">Publish</string>
+    <string name="verse_admin_audit">Audit log</string>
+    <string name="verse_admin_confirm">Confirm this action?</string>
+    <string name="verse_admin_done">Done</string>
+    <string name="verse_admin_failed">Action failed</string>
+    <string name="verse_admin_amount">XP amount</string>
+    <string name="verse_admin_reason">Reason (optional)</string>
 </resources>
