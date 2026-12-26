@@ -232,7 +232,7 @@ class LanguagePickerScreen : Screen() {
                         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
                     ) {
                         Image(
-                            painter = painterResource(R.mipmap.ic_launcher),
+                            painter = painterResource(R.drawable.ic_verse_launcher_foreground),
                             contentDescription = null,
                             modifier = Modifier
                                 .size(88.dp)

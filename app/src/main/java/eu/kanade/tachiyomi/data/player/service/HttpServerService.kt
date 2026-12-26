@@ -52,7 +52,7 @@ class HttpServerService : Service() {
         )
 
         val builder = notificationBuilder(Notifications.CHANNEL_HTTP_SERVER) {
-            setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher))
+            setLargeIcon(BitmapFactory.decodeResource(resources, R.drawable.ic_verse_launcher_foreground))
             setSmallIcon(R.drawable.ic_dns_24dp)
             addAction(
                 R.drawable.ic_close_24dp,

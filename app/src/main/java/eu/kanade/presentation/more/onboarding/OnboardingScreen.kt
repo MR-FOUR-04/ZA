@@ -94,7 +94,7 @@ fun OnboardingScreen(
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
         ) {
             Image(
-                painter = painterResource(R.mipmap.ic_launcher),
+                painter = painterResource(R.drawable.ic_verse_launcher_foreground),
                 contentDescription = null,
                 modifier = Modifier
                     .padding(top = MaterialTheme.padding.large)

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inset so the full winged-V stays inside the adaptive-icon safe zone
+     instead of being cropped by circle/squircle launcher masks. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_verse_launcher_foreground"
+    android:inset="12%" />
