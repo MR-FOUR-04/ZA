@@ -551,6 +551,12 @@ private fun SystemDashboardContent(
             }
         }
 
+        if (system.isAdmin) {
+            item {
+                SystemPanel { SystemAdminPanel() }
+            }
+        }
+
         item {
             SystemPanel {
                 Column {

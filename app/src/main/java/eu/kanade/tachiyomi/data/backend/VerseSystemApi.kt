@@ -58,6 +58,7 @@ data class SystemState(
     val gradeNextXp: Long? = null,
     val progress: Double = 0.0,
     val username: String? = null,
+    val isAdmin: Boolean = false,
     val equipped: SystemEquipped = SystemEquipped(),
     val catalog: List<SystemCatalogItem> = emptyList(),
     val daily: SystemDaily = SystemDaily(),
@@ -106,6 +107,85 @@ data class SystemLeaderboard(
     val me: SystemLeaderboardEntry? = null,
     val updatedAtMs: Long = 0,
     val nextUpdateMs: Long = 0,
+)
+
+@Serializable
+data class AdminUser(
+    val id: String = "",
+    val username: String? = null,
+    val email: String? = null,
+    val xp: Long = 0,
+    val rank: String = "E",
+    val banned: Boolean = false,
+    val avatarUrl: String? = null,
+)
+
+@Serializable
+data class AdminUsers(val users: List<AdminUser> = emptyList())
+
+@Serializable
+data class AdminOverview(
+    val users: Long = 0,
+    val totalXp: Long = 0,
+    val pendingDonations: Long = 0,
+)
+
+@Serializable
+data class AdminDonation(
+    val id: String = "",
+    val username: String = "",
+    val amountUsd: Double? = null,
+    val xp: Int? = null,
+    val status: String = "pending",
+)
+
+@Serializable
+data class AdminDonations(val donations: List<AdminDonation> = emptyList())
+
+@Serializable
+data class AdminAuditEntry(
+    val action: String = "",
+    val target: String? = null,
+    val detail: String? = null,
+    val createdAt: Long = 0,
+)
+
+@Serializable
+data class AdminAudit(val entries: List<AdminAuditEntry> = emptyList())
+
+@Serializable
+private data class AdminXpRequest(
+    val username: String,
+    val delta: Int,
+    val reason: String? = null,
+    val confirm: Boolean = false,
+)
+
+@Serializable
+private data class AdminUnlockRequest(
+    val username: String,
+    val itemId: String? = null,
+    val all: Boolean = false,
+)
+
+@Serializable
+private data class AdminBanRequest(
+    val username: String,
+    val banned: Boolean,
+    val reason: String? = null,
+    val confirm: Boolean = false,
+)
+
+@Serializable
+private data class AdminDonationReviewRequest(
+    val id: String,
+    val approve: Boolean,
+)
+
+@Serializable
+private data class AdminAnnouncementRequest(
+    val title: String,
+    val body: String,
 )
 
 @Serializable
@@ -165,6 +245,74 @@ class VerseSystemApi(
 
     suspend fun leaderboard(): SystemLeaderboard =
         decode(execute("GET", "/system/leaderboard", null))
+
+    // Admin: server verifies role from the signed-in Google account;
+    // the app holds no secret and never asserts admin itself.
+    suspend fun adminOverview(): AdminOverview =
+        decode(execute("GET", "/admin/overview", null))
+
+    suspend fun adminUsers(query: String): AdminUsers =
+        decode(execute("GET", "/admin/users?q=" + java.net.URLEncoder.encode(query, "UTF-8"), null))
+
+    suspend fun adminXp(
+        username: String,
+        delta: Int,
+        reason: String?,
+    ) {
+        execute(
+            "POST",
+            "/admin/xp",
+            json.encodeToString(AdminXpRequest(username, delta, reason, confirm = true)),
+        )
+    }
+
+    suspend fun adminUnlockAll(username: String) {
+        execute(
+            "POST",
+            "/admin/unlock",
+            json.encodeToString(AdminUnlockRequest(username, all = true)),
+        )
+    }
+
+    suspend fun adminBan(
+        username: String,
+        banned: Boolean,
+        reason: String?,
+    ) {
+        execute(
+            "POST",
+            "/admin/ban",
+            json.encodeToString(AdminBanRequest(username, banned, reason, confirm = true)),
+        )
+    }
+
+    suspend fun adminDonations(): AdminDonations =
+        decode(execute("GET", "/admin/donations", null))
+
+    suspend fun adminReviewDonation(
+        id: String,
+        approve: Boolean,
+    ) {
+        execute(
+            "POST",
+            "/admin/donations/review",
+            json.encodeToString(AdminDonationReviewRequest(id, approve)),
+        )
+    }
+
+    suspend fun adminAnnouncement(
+        title: String,
+        body: String,
+    ) {
+        execute(
+            "POST",
+            "/admin/announcement",
+            json.encodeToString(AdminAnnouncementRequest(title, body)),
+        )
+    }
+
+    suspend fun adminAudit(): AdminAudit =
+        decode(execute("GET", "/admin/audit", null))
 
     suspend fun adStart(kind: String): SystemAdStart =
         decode(
