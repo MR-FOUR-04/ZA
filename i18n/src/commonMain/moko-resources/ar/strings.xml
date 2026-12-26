@@ -2437,4 +2437,5 @@
     <string name="verse_admin_reason">السبب (اختياري)</string>
     <string name="verse_system_rank_up_title">ارتفاع الرتبة</string>
     <string name="verse_system_rank_up_subtitle">النظام يعترف بتطورك. اضغط للمتابعة.</string>
+    <string name="verse_tap_down_nav">النقر للتمرير إلى الأسفل</string>
 </resources>
