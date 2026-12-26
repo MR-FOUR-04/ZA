@@ -69,7 +69,6 @@ object StartIoRewarded {
         runCatching {
             StartAppSDK
                 .initParams(context.applicationContext, "211482305")
-                .setReturnAdsEnabled(false)
                 .setCallback { }
                 .init()
         }
