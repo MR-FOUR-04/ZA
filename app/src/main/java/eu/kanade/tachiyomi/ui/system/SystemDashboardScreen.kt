@@ -489,7 +489,7 @@ private fun SystemDashboardContent(
                         SystemAvatarFrame(
                             frameVisual,
                             system.username ?: "V",
-                            Modifier.size(72.dp),
+                            modifier = Modifier.size(72.dp),
                         )
                         Spacer(Modifier.size(14.dp))
                         Column {
