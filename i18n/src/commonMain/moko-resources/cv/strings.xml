@@ -2193,4 +2193,13 @@
     <string name="verse_onboard_profile_body">Your profile holds your rank, rewards and identity.</string>
     <string name="verse_profile_title">Profile</string>
     <string name="verse_profile_body">Your profile holds your rank, rewards and identity.</string>
+    <string name="verse_system_consent_title">Before the video</string>
+    <string name="verse_system_consent_body">This video is optional. Our ad partner Start.io will show its own privacy screen next. Agree means it may collect advanced device data for personalized ads. Disagree means no advanced data. Either way you can watch and earn XP.</string>
+    <string name="verse_system_consent_agree">Agree and watch</string>
+    <string name="verse_system_consent_disagree">Disagree and watch</string>
+    <string name="verse_system_consent_cancel">Not now</string>
+    <string name="verse_system_leaderboard">Leaderboard</string>
+    <string name="verse_system_leaderboard_updates">Updates every hour · next in %1$d min</string>
+    <string name="verse_system_leaderboard_you">You</string>
+    <string name="verse_system_leaderboard_position">Your position: %1$d</string>
 </resources>

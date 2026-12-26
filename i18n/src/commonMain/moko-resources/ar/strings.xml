@@ -232,7 +232,7 @@
     <string name="label_extensions">الإضافات</string>
     <string name="label_extension_info">معلومات الإضافة</string>
     <string name="action_display_download_badge">الفصول المحملة</string>
-    <string name="ext_update">تحديث</string>
+    <string name="ext_update">حدث</string>
     <string name="ext_install">تثبيت</string>
     <string name="ext_pending">المُعلقة</string>
     <string name="ext_downloading">جارى التنزيل</string>
@@ -2404,4 +2404,13 @@
     <string name="verse_onboard_profile_body">بروفايلك فيه رتبتك ومكافآتك وهويتك.</string>
     <string name="verse_profile_title">البروفايل</string>
     <string name="verse_profile_body">بروفايلك فيه رتبتك ومكافآتك وهويتك.</string>
+    <string name="verse_system_consent_title">قبل الفيديو</string>
+    <string name="verse_system_consent_body">هذا الفيديو اختياري. شريكنا الإعلاني Start.io سيعرض شاشة الخصوصية الخاصة به بعد هذا. الموافقة تعني أنه قد يجمع بيانات متقدمة عن الجهاز لإعلانات مخصصة. الرفض يعني لا بيانات متقدمة. في الحالتين يمكنك المشاهدة وكسب XP.</string>
+    <string name="verse_system_consent_agree">أوافق وأشاهد</string>
+    <string name="verse_system_consent_disagree">أرفض وأشاهد</string>
+    <string name="verse_system_consent_cancel">ليس الآن</string>
+    <string name="verse_system_leaderboard">لوحة الشرف</string>
+    <string name="verse_system_leaderboard_updates">تتحدث كل ساعة · التحديث بعد %1$d دقيقة</string>
+    <string name="verse_system_leaderboard_you">أنت</string>
+    <string name="verse_system_leaderboard_position">ترتيبك: %1$d</string>
 </resources>
