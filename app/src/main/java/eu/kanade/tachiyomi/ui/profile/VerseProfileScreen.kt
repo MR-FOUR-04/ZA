@@ -1034,6 +1034,7 @@ private fun SignedInHeader(
                     )
                     if (user.avatarUrl != null) {
                         AvatarImage(
+                            avatarUrl = user.avatarUrl,
                             displayName = user.displayName,
                             size = 58.dp,
                         )
@@ -1569,6 +1570,7 @@ private fun FollowedUserRow(
                 ).padding(horizontal = VerseSpacing.lg, vertical = VerseSpacing.md),
         ) {
             AvatarImage(
+                avatarUrl = user.avatarUrl,
                 displayName = user.displayName,
                 size = 48.dp,
             )
