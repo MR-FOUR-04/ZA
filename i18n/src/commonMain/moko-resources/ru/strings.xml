@@ -1617,6 +1617,7 @@
     <string name="verse_ai_sign_in_body">Войдите через Google, чтобы спрашивать у Verse ИИ рекомендации по аниме, манге и манхве или общаться на любую тему.</string>
     <string name="verse_ai_ready_body">Ваш ИИ-помощник вошёл в аккаунт и готов к работе. Полный чат с учётом источников появится в следующем обновлении.</string>
     <string name="verse_about_support">Поддержка</string>
+    <string name="verse_support_us">Поддержать Verse</string>
     <string name="verse_about_partnerships">Партнёрство</string>
     <string name="verse_dl_sheet_all">Все</string>
     <string name="verse_dl_sheet_auto_quality">Авто</string>
