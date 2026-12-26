@@ -2484,4 +2484,5 @@
     <string name="verse_party_coach_ready_body">Tap Ready when you are set, so everyone starts together.</string>
     <string name="verse_party_coach_chat_title">Chat and react</string>
     <string name="verse_party_coach_chat_body">Talk, reply and send reactions without leaving the room.</string>
+    <string name="verse_work_chapter_search_hint">Chapter no.</string>
 </resources>
