@@ -2406,4 +2406,6 @@
     <string name="verse_admin_failed">Action failed</string>
     <string name="verse_admin_amount">XP amount</string>
     <string name="verse_admin_reason">Reason (optional)</string>
+    <string name="verse_system_rank_up_title">RANK UP</string>
+    <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
 </resources>
