@@ -1030,7 +1030,8 @@ private fun SignedInHeader(
                     SystemAvatarFrame(
                         SystemVisuals.of(equipped.frame),
                         user.displayName.ifBlank { user.username.orEmpty() }.ifBlank { "V" },
-                        Modifier.size(72.dp),
+                        avatarUrl = user.avatarUrl,
+                        modifier = Modifier.size(72.dp),
                     )
                     if (user.avatarUrl != null) {
                         AvatarImage(

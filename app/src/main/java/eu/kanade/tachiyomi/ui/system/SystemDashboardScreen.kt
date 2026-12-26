@@ -128,6 +128,8 @@ import tachiyomi.i18n.verse_system_leaderboard_you
 import tachiyomi.i18n.verse_system_loading_error
 import tachiyomi.i18n.verse_system_locked_xp
 import tachiyomi.i18n.verse_system_next_rank
+import tachiyomi.i18n.verse_system_rank_up_subtitle
+import tachiyomi.i18n.verse_system_rank_up_title
 import tachiyomi.i18n.verse_system_recent
 import tachiyomi.i18n.verse_system_resets_midnight
 import tachiyomi.i18n.verse_system_retry
@@ -339,8 +341,10 @@ class SystemDashboardScreen : Screen() {
                     }
                 }
             }
+        val rankUpMessage =
+            state.message as? SystemDashboardScreenModel.Message.XpGained
         LaunchedEffect(xpGainedText) {
-            if (xpGainedText != null) {
+            if (xpGainedText != null && rankUpMessage?.rankUp != true) {
                 snackbar.showSnackbar(xpGainedText)
                 screenModel.clearMessage()
             }
@@ -406,6 +410,15 @@ class SystemDashboardScreen : Screen() {
                             },
                         )
                     }
+                }
+                if (rankUpMessage?.rankUp == true && state.system != null) {
+                    SystemRankUpCeremony(
+                        rank = state.system!!.rank,
+                        grade = state.system!!.grade,
+                        title = stringResource(MR.strings.verse_system_rank_up_title),
+                        subtitle = stringResource(MR.strings.verse_system_rank_up_subtitle),
+                        onDismiss = { screenModel.clearMessage() },
+                    )
                 }
             }
         }
