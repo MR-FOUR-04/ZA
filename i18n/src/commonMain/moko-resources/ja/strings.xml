@@ -1600,6 +1600,7 @@
     <string name="verse_ai_sign_in_body">Googleでログインすると、Verse AIにアニメ・マンガ・マンファのおすすめを聞いたり、さまざまな話題でチャットしたりできます。</string>
     <string name="verse_ai_ready_body">AIアシスタントはログイン済みで準備ができています。ソース連携チャットは次のアップデートで追加されます。</string>
     <string name="verse_about_support">サポート</string>
+    <string name="verse_support_us">Verseを支援</string>
     <string name="verse_about_partnerships">パートナーシップ</string>
     <string name="verse_dl_sheet_all">すべて</string>
     <string name="verse_dl_sheet_auto_quality">自動</string>

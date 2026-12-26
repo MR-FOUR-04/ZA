@@ -1034,6 +1034,7 @@
     <string name="verse_ai_sign_in_body">အန်နီမေး၊ မန်ဂါနှင့် မန်ဟွာ အကြံပြုချက်များ မေးမြန်းရန် သို့မဟုတ် မည်သည့်အကြောင်းအရာမဆို စကားပြောရန် Google ဖြင့် ဝင်ရောက်ပါ။</string>
     <string name="verse_ai_ready_body">သင့် AI အကူအညီသည် ဝင်ရောက်ပြီး အဆင်သင့်ဖြစ်နေပါပြီ။ အရင်းအမြစ်ချိတ်ဆက် ချတ်အပြည့်အစုံသည် နောက်အပ်ဒိတ်တွင် ပါဝင်လာပါမည်။</string>
     <string name="verse_about_support">အကူအညီ</string>
+    <string name="verse_support_us">Support Verse</string>
     <string name="verse_about_partnerships">မိတ်ဖက်လုပ်ငန်း</string>
     <string name="verse_dl_sheet_all">အားလုံး</string>
     <string name="verse_dl_sheet_auto_quality">အလိုအလျောက်</string>

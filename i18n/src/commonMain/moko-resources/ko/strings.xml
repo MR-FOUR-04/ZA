@@ -1553,6 +1553,7 @@
     <string name="verse_ai_sign_in_body">Google로 로그인하여 Verse AI에게 애니메이션, 만화, 웹툰 추천을 요청하거나 어떤 주제로든 대화해 보세요.</string>
     <string name="verse_ai_ready_body">AI 어시스턴트가 로그인되어 준비되었습니다. 소스 연동 전체 채팅은 다음 업데이트에 추가됩니다.</string>
     <string name="verse_about_support">지원</string>
+    <string name="verse_support_us">Verse 후원하기</string>
     <string name="verse_about_partnerships">파트너십</string>
     <string name="verse_dl_sheet_all">전체</string>
     <string name="verse_dl_sheet_auto_quality">자동</string>

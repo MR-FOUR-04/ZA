@@ -1191,6 +1191,7 @@
     <string name="verse_ai_sign_in_body">შედით Google-ით, რომ სთხოვოთ Verse AI-ს ანიმეს, მანგასა და მანჰვას რეკომენდაციები ან ისაუბროთ ნებისმიერ თემაზე.</string>
     <string name="verse_ai_ready_body">თქვენი AI ასისტენტი შესულია და მზადაა. წყაროებთან დაკავშირებული სრული ჩატი მომდევნო განახლებაში გამოჩნდება.</string>
     <string name="verse_about_support">მხარდაჭერა</string>
+    <string name="verse_support_us">Support Verse</string>
     <string name="verse_about_partnerships">პარტნიორობა</string>
     <string name="verse_dl_sheet_all">ყველა</string>
     <string name="verse_dl_sheet_auto_quality">ავტო</string>

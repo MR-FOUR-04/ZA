@@ -972,6 +972,7 @@
     <string name="verse_ai_sign_in_body">ចូលដោយប្រើ Google ដើម្បីសួរ Verse AI អំពីការណែនាំអានីមេ ម៉ាងហ្គា និងម៉ាន់ហ្វា ឬជជែកអំពីប្រធានបទណាមួយ។</string>
     <string name="verse_ai_ready_body">ជំនួយការ AI របស់អ្នកបានចូល និងរួចរាល់ហើយ។ ការជជែកពេញលេញភ្ជាប់ជាមួយប្រភពនឹងមកដល់ក្នុងកំណែបន្ទាប់។</string>
     <string name="verse_about_support">ជំនួយ</string>
+    <string name="verse_support_us">Support Verse</string>
     <string name="verse_about_partnerships">ភាពជាដៃគូ</string>
     <string name="verse_dl_sheet_all">ទាំងអស់</string>
     <string name="verse_dl_sheet_auto_quality">ស្វ័យប្រវត្តិ</string>
