@@ -25,7 +25,9 @@ fun TabText(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        if (badgeCount != null) {
+        // A zero badge is noise, not information: only
+        // counts above zero earn the pill.
+        if (badgeCount != null && badgeCount > 0) {
             Pill(
                 text = "$badgeCount",
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = pillAlpha),
