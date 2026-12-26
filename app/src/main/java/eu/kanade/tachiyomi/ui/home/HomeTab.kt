@@ -32,6 +32,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -46,9 +47,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -76,6 +75,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -83,6 +83,7 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -142,6 +143,7 @@ import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.entries.anime.model.asAnimeCover
 import tachiyomi.domain.entries.manga.model.Manga
 import tachiyomi.domain.entries.manga.model.asMangaCover
+import tachiyomi.domain.home.HomeSectionLogic
 import tachiyomi.domain.library.unified.UnifiedLibraryLogic
 import tachiyomi.domain.work.model.TitleNormalizer
 import tachiyomi.domain.work.model.TrendingWork
@@ -260,11 +262,23 @@ data object HomeTab : Tab {
         // alternate, so the first screen always mixes
         // manhwa/manga and anime when both are installed.
         val mixSeed = state.catalogMixSeed
+        // Stable order per seed: sources publish progressively
+        // (one row every couple of seconds) and each emission
+        // recomputes the weighted shuffle with new weights, which
+        // used to reshuffle the whole grid under the user. The
+        // first computed order for a tab now sticks for the seed;
+        // later emissions only append new works and drop removed
+        // ones. A pull-refresh redraws the seed, which resets
+        // the holder and reshuffles exactly once.
+        val stableOrder = remember(mixSeed) { StableCatalogOrder() }
         val forYouItems = remember(state.popularRows, mixSeed) {
-            interleaveCatalogItems(
-                forYouCatalogItems(state.popularRows, isAnime = false, seed = mixSeed),
-                forYouCatalogItems(state.popularRows, isAnime = true, seed = mixSeed),
-                seed = mixSeed,
+            stableOrder.merge(
+                "forYou",
+                interleaveCatalogItems(
+                    forYouCatalogItems(state.popularRows, isAnime = false, seed = mixSeed),
+                    forYouCatalogItems(state.popularRows, isAnime = true, seed = mixSeed),
+                    seed = mixSeed,
+                ),
             )
         }
         val popularMangaItems = remember(popularFeedRows, mixSeed) {
@@ -274,16 +288,24 @@ data object HomeTab : Tab {
             catalogItems(popularFeedRows, isAnime = true, seed = mixSeed, shuffleItems = true)
         }
         val mostPopularItems = remember(popularMangaItems, popularAnimeItems, mixSeed) {
-            interleaveCatalogItems(popularMangaItems, popularAnimeItems, seed = mixSeed)
+            stableOrder.merge(
+                "mostPopular",
+                interleaveCatalogItems(popularMangaItems, popularAnimeItems, seed = mixSeed),
+            )
         }
         // Most viewed / Top rated fallback: re-rank each side by
         // cross-source presence, then re-interleave so the
         // ranking can never push one side off the first screen.
+        // Stabilized like the rest: sourceCount grows as sources
+        // land, and that must not re-rank works on screen.
         val mostViewedItems = remember(popularMangaItems, popularAnimeItems, mixSeed) {
-            interleaveCatalogItems(
-                popularMangaItems.sortedByDescending { it.sourceCount },
-                popularAnimeItems.sortedByDescending { it.sourceCount },
-                seed = mixSeed,
+            stableOrder.merge(
+                "mostViewed",
+                interleaveCatalogItems(
+                    popularMangaItems.sortedByDescending { it.sourceCount },
+                    popularAnimeItems.sortedByDescending { it.sourceCount },
+                    seed = mixSeed,
+                ),
             )
         }
         val topRatedWorks = remember(state.trending) {
@@ -2294,6 +2316,36 @@ private fun localizedGenreLabel(rawGenre: String?): String? {
     return if (labelRes != null) stringResource(labelRes) else rawGenre
 }
 
+/** Dedupe identity of a catalog work, mirroring the pool builders. */
+private fun catalogItemKey(item: CatalogItem): String {
+    val normalized = TitleNormalizer.normalize(item.title)
+    return if (normalized.isBlank()) {
+        "${if (item.isAnime) "a" else "m"}-id-${item.entryId}"
+    } else {
+        "${if (item.isAnime) "a" else "m"}-$normalized"
+    }
+}
+
+/**
+ * Per-seed stable ordering for the catalog tabs: remembers the
+ * key order first shown for each tab and merges every later
+ * emission through [HomeSectionLogic.stableAppend], so works
+ * already on screen never move when another source lands.
+ */
+private class StableCatalogOrder {
+    private val orders = mutableMapOf<String, List<String>>()
+
+    fun merge(tab: String, items: List<CatalogItem>): List<CatalogItem> {
+        val merged = HomeSectionLogic.stableAppend(
+            orders[tab].orEmpty(),
+            items,
+            ::catalogItemKey,
+        )
+        orders[tab] = merged.map(::catalogItemKey)
+        return merged
+    }
+}
+
 /** One work in the unified Home catalog, from any fetched source. */
 private data class CatalogItem(
     val manga: Manga?,
@@ -2548,10 +2600,15 @@ private enum class HomeCatalogTab {
 }
 
 /**
- * Scrollable catalog tab row (For You / Most viewed / Most
- * popular / Top rated / Asgard Verse picks). Only these five
- * tabs exist; there is no language toggle — English and Arabic
- * works are mixed in every tab.
+ * Fixed catalog tab row (For You / Most viewed / Most popular /
+ * Top rated / Asgard picks). Only these five tabs exist; there
+ * is no language toggle — English and Arabic works are mixed
+ * in every tab. All five are always fully visible, never
+ * hidden behind horizontal scrolling: each tab gets an equal
+ * fifth of the width with minimal padding (the Material tab's
+ * wide content padding clipped "توصيات Asgard" to a broken
+ * first word), labels wrap to two centered lines, and long
+ * locale labels auto-shrink until they fit both lines whole.
  */
 @Composable
 private fun HomeCatalogTabs(
@@ -2565,31 +2622,70 @@ private fun HomeCatalogTabs(
         stringResource(MR.strings.verse_home_tab_top_rated),
         stringResource(MR.strings.verse_home_tab_picks),
     )
-    // Fixed tab row: all five tabs always visible on screen,
-    // never hidden behind horizontal scrolling.
-    PrimaryTabRow(
-        selectedTabIndex = selectedIndex,
-        containerColor = Color.Transparent,
-        divider = {},
-    ) {
+    Row(modifier = Modifier.fillMaxWidth()) {
         labels.forEachIndexed { index, label ->
-            Tab(
-                selected = selectedIndex == index,
-                onClick = { onSelect(index) },
-                text = {
-                    Text(
-                        label,
-                        maxLines = 2,
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 14.sp,
-                            lineHeight = 17.sp,
+            val selected = selectedIndex == index
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .selectable(
+                        selected = selected,
+                        role = Role.Tab,
+                    ) { onSelect(index) }
+                    .padding(horizontal = 2.dp, vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                CatalogTabLabel(
+                    label = label,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
+                Spacer(modifier = Modifier.height(5.dp))
+                Box(
+                    modifier = Modifier
+                        .width(36.dp)
+                        .height(3.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(
+                            if (selected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                Color.Transparent
+                            },
                         ),
-                    )
-                },
-                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+                )
+            }
         }
     }
+}
+
+/**
+ * One tab label at 14sp, shrinking in half-steps (floor 9sp)
+ * until the whole label fits two lines without visual
+ * overflow, so no locale's label is ever clipped mid-word or
+ * loses its second line.
+ */
+@Composable
+private fun CatalogTabLabel(label: String, color: Color) {
+    var fontSize by remember(label) { mutableStateOf(14.sp) }
+    Text(
+        text = label,
+        color = color,
+        maxLines = 2,
+        textAlign = TextAlign.Center,
+        style = MaterialTheme.typography.labelMedium.copy(
+            fontSize = fontSize,
+            lineHeight = fontSize * 1.2f,
+        ),
+        onTextLayout = { result ->
+            if ((result.hasVisualOverflow || result.lineCount > 2) && fontSize > 9.sp) {
+                fontSize = (fontSize.value - 0.5f).coerceAtLeast(9f).sp
+            }
+        },
+    )
 }
 
 /** One catalog grid card: cover, type/genre badge line, title. */

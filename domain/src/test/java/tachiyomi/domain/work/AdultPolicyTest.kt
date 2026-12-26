@@ -22,6 +22,58 @@ class AdultPolicyTest {
     }
 
     @Test
+    fun `yuri yaoi and bl gl tags are forbidden`() {
+        for (tag in listOf(
+            "Yuri",
+            "Yaoi",
+            "Boys Love",
+            "Boys' Love",
+            "Boy's Love",
+            "Girls Love",
+            "Girl's Love",
+            "Shounen Ai",
+            "shounen-ai",
+            "Shoujo Ai",
+            "shoujo-ai",
+            "BL",
+            "bl",
+            "GL",
+            "Action, Yaoi, Romance",
+            "يوري",
+            "ياوي",
+            "حب الفتيان",
+            "حب الفتيات",
+        )) {
+            AdultPolicy.hasExplicitTag(listOf("Romance", tag)) shouldBe true
+            AdultPolicy.isExplicitHentai(entryGenres = listOf(tag)) shouldBe true
+            // Metadata arm needs the same confident identity.
+            AdultPolicy.isExplicitHentai(
+                metadataGenres = listOf(tag),
+                metadataConfidence = 3,
+            ) shouldBe true
+            AdultPolicy.isExplicitHentai(
+                metadataGenres = listOf(tag),
+                metadataConfidence = 2,
+            ) shouldBe false
+        }
+    }
+
+    @Test
+    fun `bl gl letters inside other words are allowed`() {
+        for (genres in listOf(
+            listOf("Black", "Blood"),
+            listOf("Glory", "Global"),
+            listOf("Yuriko"),
+            listOf("Shounen", "Ai"),
+            listOf("Love", "Romance"),
+            listOf("Boys", "Girls"),
+        )) {
+            AdultPolicy.hasExplicitTag(genres) shouldBe false
+            AdultPolicy.isExplicitHentai(entryGenres = genres) shouldBe false
+        }
+    }
+
+    @Test
     fun `mature ecchi violence and rating tags are allowed`() {
         for (genres in listOf(
             listOf("Ecchi", "Romance"),

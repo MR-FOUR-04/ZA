@@ -29,6 +29,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import tachiyomi.core.common.util.lang.withIOContext
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.domain.work.model.ManualMatchIdentity
 import tachiyomi.domain.work.model.RelatedWork
 import tachiyomi.domain.work.model.RelationKind
@@ -67,7 +68,10 @@ class WorkMetadataService(
     private val json: Json,
 ) {
 
-    // v4: v3 caches hold pre-policy adult flags (absent AniList
+    // v5: v4 caches predate the yuri/yaoi expansion (2026-12-26)
+    // and carry no AniList tag evidence, so a BL/GL work cached
+    // as allowed would stay visible below ALL. v4 in turn held
+    // pre-policy adult flags (absent AniList
     // isAdult stored adult, any Jikan explicit genre stored
     // adult) that hide mature/ecchi works the owner policy
     // allows; they must never be served again, so the legacy
@@ -77,8 +81,8 @@ class WorkMetadataService(
     // previously-rated work goes blank offline. The legacy
     // cacheDir location is still read (never written) so an
     // upgrade does not cold-start every details page.
-    private val cacheDir = File(context.filesDir, "work_metadata_v4")
-    private val legacyCacheDir = File(context.cacheDir, "work_metadata_v4")
+    private val cacheDir = File(context.filesDir, "work_metadata_v5")
+    private val legacyCacheDir = File(context.cacheDir, "work_metadata_v5")
 
     /**
      * User-confirmed manual matches. User data, not cache: it lives
@@ -133,10 +137,11 @@ class WorkMetadataService(
      * manual-match store this is user data in filesDir, never
      * cache.
      */
-    // v2: pre-policy settlements may mark mature/ecchi works
-    // adult; discarding the old store lets them re-settle
-    // under the explicit-hentai-only derivation.
-    private val adultVerdictFile = File(context.filesDir, "adult_verdicts_v2.json")
+    // v3: v2 settlements predate the yuri/yaoi expansion and
+    // may settle a BL/GL work non-adult; discarding the old
+    // store lets every entry re-settle under the current
+    // forbidden-set derivation.
+    private val adultVerdictFile = File(context.filesDir, "adult_verdicts_v3.json")
     private val adultVerdictLock = Any()
     private var adultVerdictStoreCache: AdultVerdictStoreState? = null
 
@@ -2366,16 +2371,21 @@ class WorkMetadataService(
                 ?: bestMedia.aired?.from?.take(4)?.toIntOrNull(),
             coverUrl = bestMedia.images?.jpg?.largeImageUrl ?: bestMedia.images?.jpg?.imageUrl,
             description = bestMedia.synopsis?.stripHtml(),
-            genres = bestMedia.genres.orEmpty().mapNotNull { it.name },
+            genres = (bestMedia.genres.orEmpty() + bestMedia.explicitGenres.orEmpty())
+                .mapNotNull { it.name }
+                .distinct(),
             bannerUrl = null,
             status = bestMedia.status,
             averageScore = bestMedia.score?.let { (it * 10).toInt() },
-            // Owner policy: only literal hentai is adult — an
-            // Rx rating or a genre actually named Hentai.
-            // Erotica/smut explicit genres and R+ ratings allow.
+            // Owner policy: literal hentai or yuri/yaoi is
+            // forbidden — an Rx rating or a forbidden genre
+            // (Hentai, Boys Love, Girls Love...). Erotica/smut
+            // explicit genres and R+ ratings allow.
             isAdult = bestMedia.rating?.startsWith("Rx") == true ||
-                (bestMedia.genres.orEmpty() + bestMedia.explicitGenres.orEmpty())
-                    .any { it.name?.trim().equals("Hentai", ignoreCase = true) },
+                AdultPolicy.hasExplicitTag(
+                    (bestMedia.genres.orEmpty() + bestMedia.explicitGenres.orEmpty())
+                        .mapNotNull { it.name },
+                ),
             matchConfidence = confidence,
             characters = characters,
             related = related.sortedBy { RelationKind.displayOrder.indexOf(it.relation) },
@@ -2617,6 +2627,7 @@ class WorkMetadataService(
             popularity
             isAdult
             genres
+            tags { name }
             characters(sort: ROLE, perPage: 12) {
               edges { role node { id name { full } image { large } } }
             }
@@ -2679,6 +2690,7 @@ class WorkMetadataService(
             coverImage { extraLarge large }
             isAdult
             genres
+            tags { name }
         """
 
         private const val CANDIDATE_SEARCH_QUERY = """
@@ -2690,7 +2702,7 @@ class WorkMetadataService(
         """
 
         private const val TRENDING_TTL_MS = 6L * 60 * 60 * 1000
-        private const val TRENDING_CACHE_KEY = "anilist-trending-v2"
+        private const val TRENDING_CACHE_KEY = "anilist-trending-v3"
 
         private const val TRENDING_FIELDS = """
             id
@@ -2705,6 +2717,7 @@ class WorkMetadataService(
             averageScore
             isAdult
             genres
+            tags { name }
             status
         """
 
@@ -2773,6 +2786,7 @@ private data class AniListMedia(
     val averageScore: Int? = null,
     val popularity: Int? = null,
     val genres: List<String>? = null,
+    val tags: List<AniListTag>? = null,
     val bannerImage: String? = null,
     val description: String? = null,
     val status: String? = null,
@@ -2786,6 +2800,20 @@ private data class AniListMedia(
         synonyms.orEmpty()
 
     fun preferredTitle(): String = title?.english ?: title?.romaji ?: title?.native ?: ""
+
+    /**
+     * Genres plus forbidden-tag evidence. AniList carries
+     * Boys' Love / Girls' Love as tags, not genres, so without
+     * this a BL/GL work reads unknown and stays visible below
+     * ALL. Only forbidden tags merge in — the full tag list
+     * would pollute every genre display.
+     */
+    fun genresWithForbiddenTags(): List<String> =
+        (
+            genres.orEmpty() + tags.orEmpty().mapNotNull { it.name }
+                .filter { AdultPolicy.hasExplicitTag(listOf(it)) }
+            )
+            .distinct()
 
     fun toMatchCandidate(): WorkMatchCandidate? {
         val mediaId = id ?: return null
@@ -2801,7 +2829,7 @@ private data class AniListMedia(
             // Absent flag is allowed (owner policy): only an
             // explicit AniList isAdult=true marks the work.
             isAdult = isAdult == true,
-            genres = genres.orEmpty(),
+            genres = genresWithForbiddenTags(),
         )
     }
 
@@ -2818,7 +2846,7 @@ private data class AniListMedia(
             coverUrl = coverImage?.best,
             bannerUrl = bannerImage,
             averageScore = averageScore,
-            genres = genres.orEmpty(),
+            genres = genresWithForbiddenTags(),
             // Absent flag is allowed (owner policy): only an
             // explicit AniList isAdult=true marks the work.
             isAdult = isAdult == true,
@@ -2855,7 +2883,7 @@ private data class AniListMedia(
             year = startDate?.year,
             coverUrl = coverImage?.best,
             description = description?.stripHtml(),
-            genres = genres.orEmpty(),
+            genres = genresWithForbiddenTags(),
             bannerUrl = bannerImage,
             status = status,
             averageScore = averageScore,
@@ -2873,6 +2901,9 @@ private data class AniListMedia(
         )
     }
 }
+
+@Serializable
+private data class AniListTag(val name: String? = null)
 
 @Serializable
 private data class AniListStartDate(val year: Int? = null)
@@ -3019,7 +3050,7 @@ private data class WorkMetadataDto(
     val status: String? = null,
     val averageScore: Int? = null,
     // Unknown/absent is allowed per owner policy (false);
-    // pre-policy caches are invalidated by the v4 cache dir.
+    // stale caches are invalidated by the v5 cache dir.
     val isAdult: Boolean = false,
     val matchConfidence: Int = 0,
     val characters: List<CharacterDto>,

@@ -3,17 +3,20 @@ package tachiyomi.domain.work
 import java.util.Locale
 
 /**
- * Owner adult policy (2026-12-25), the single predicate every
- * surface gates on: works with some adult scenes, mature themes,
- * ecchi, excess violence or a +18 rating are ALLOWED everywhere;
- * only literally hentai/pornographic works are forbidden below
- * the ALL tier. Unknown verdicts are allowed too — nothing here
- * fails closed.
+ * Owner adult policy (2026-12-25, expanded 2026-12-26), the
+ * single predicate every surface gates on: works with some
+ * adult scenes, mature themes, ecchi, excess violence or a +18
+ * rating are ALLOWED everywhere; only literally
+ * hentai/pornographic works and yuri/yaoi (BL/GL) works are
+ * forbidden below the ALL tier. Unknown verdicts are allowed
+ * too — nothing here fails closed.
  *
- * A work is explicit hentai only on:
- * - an explicit tag (hentai / pornographic / porn / xxx) in the
- *   entry's own genres, or in provider metadata genres on a
- *   confident identity match (matchConfidence >= 3);
+ * A work is forbidden only on:
+ * - an explicit tag (hentai / pornographic / porn / xxx, or a
+ *   yuri/yaoi tag: yuri, yaoi, boys love, girls love,
+ *   shounen-ai, shoujo-ai, BL, GL and Arabic equivalents) in
+ *   the entry's own genres, or in provider metadata genres on
+ *   a confident identity match (matchConfidence >= 3);
  * - the combination of a strong-but-not-explicit signal —
  *   AniList isAdult on a confident match, or an entry tag of
  *   exactly adult / smut / erotica / r18 — with an NSFW source.
@@ -21,6 +24,8 @@ import java.util.Locale
  * AniList isAdult alone, an NSFW source alone, mature/ecchi/
  * violence/adult-genre tags alone and absent data all allow.
  * "Adult Cast" (a cast tag, not a content rating) never matches.
+ * BL/GL match as whole tokens only, so titles or tags merely
+ * containing those letters never match.
  */
 object AdultPolicy {
 
@@ -32,6 +37,34 @@ object AdultPolicy {
         "هنتاي",
         "إباحي",
         "اباحي",
+    )
+
+    /**
+     * Yuri/yaoi phrases (owner expansion 2026-12-26), matched as
+     * whole normalized tokens/phrases only — never as substrings,
+     * so "BL" inside another word and lookalike tags stay allowed.
+     * Apostrophes normalize to spaces, hence "boy s love" for
+     * "Boy's Love" and "boys love" for "Boys' Love".
+     */
+    private val FORBIDDEN_PHRASES = listOf(
+        "yuri",
+        "yaoi",
+        "boys love",
+        "boy s love",
+        "boy love",
+        "girls love",
+        "girl s love",
+        "girl love",
+        "shounen ai",
+        "shonen ai",
+        "shoujo ai",
+        "shojo ai",
+        "bl",
+        "gl",
+        "يوري",
+        "ياوي",
+        "حب الفتيان",
+        "حب الفتيات",
     )
 
     /**
@@ -48,12 +81,22 @@ object AdultPolicy {
         "r 18",
     )
 
-    /** True when any genre carries an explicit hentai token. */
+    /**
+     * True when any genre carries an explicit hentai token or a
+     * forbidden yuri/yaoi phrase. Name kept for existing callers;
+     * semantics are the owner's full forbidden set.
+     */
     fun hasExplicitTag(genres: Collection<String>?): Boolean =
         genres.orEmpty().any { genre ->
             val normalized = genre.trim().lowercase(Locale.ROOT)
-            normalized != "adult cast" &&
-                EXPLICIT_TOKENS.any { token -> token in normalized }
+            if (normalized == "adult cast") {
+                false
+            } else if (EXPLICIT_TOKENS.any { token -> token in normalized }) {
+                true
+            } else {
+                val words = " " + normalizeWords(genre) + " "
+                FORBIDDEN_PHRASES.any { phrase -> " $phrase " in words }
+            }
         }
 
     fun isExplicitHentai(
@@ -80,4 +123,15 @@ object AdultPolicy {
         genre.trim().lowercase(Locale.ROOT)
             .replace(Regex("[^a-z0-9]+"), " ")
             .trim()
+
+    /**
+     * Like [normalizeTag] but keeps Arabic letters, so Arabic
+     * forbidden phrases match as whole words too:
+     * "Boys' Love" -> "boys love", "حب الفتيان" stays intact.
+     */
+    private fun normalizeWords(genre: String): String =
+        genre.trim().lowercase(Locale.ROOT)
+            .replace(Regex("[^a-z0-9\\u0600-\\u06FF]+"), " ")
+            .trim()
+            .replace(Regex(" +"), " ")
 }

@@ -25,6 +25,40 @@ object HomeSectionLogic {
     }
 
     /**
+     * Stable catalog ordering across progressive source updates.
+     * The first computed list (one shuffle per app entry, tab, or
+     * pull-refresh seed) fixes the order; every later emission
+     * keeps surviving works in exactly their previous relative
+     * order — with their freshest item values — drops works that
+     * left the pool (adult verdict, tier change), and appends
+     * newly arrived works at the end in their computed order.
+     * Nothing already on screen ever moves, so a source landing
+     * every couple of seconds cannot reshuffle the grid.
+     */
+    fun <T> stableAppend(
+        previousKeys: List<String>,
+        current: List<T>,
+        keyOf: (T) -> String,
+    ): List<T> {
+        if (previousKeys.isEmpty()) return current
+        val currentByKey = LinkedHashMap<String, T>()
+        for (item in current) {
+            val key = keyOf(item)
+            if (key !in currentByKey) currentByKey[key] = item
+        }
+        val merged = ArrayList<T>(currentByKey.size)
+        val placed = HashSet<String>()
+        for (key in previousKeys) {
+            val item = currentByKey[key] ?: continue
+            if (placed.add(key)) merged += item
+        }
+        for ((key, item) in currentByKey) {
+            if (placed.add(key)) merged += item
+        }
+        return merged
+    }
+
+    /**
      * "Because you read X" seeds: the most recently read distinct library
      * titles, at most [maxSeeds]. Explainable by construction — the row
      * label names the seed.

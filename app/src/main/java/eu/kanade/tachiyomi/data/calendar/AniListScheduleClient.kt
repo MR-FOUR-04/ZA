@@ -23,6 +23,7 @@ import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
 import okhttp3.RequestBody.Companion.toRequestBody
 import tachiyomi.domain.calendar.AiringEntry
+import tachiyomi.domain.work.AdultPolicy
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
@@ -129,12 +130,19 @@ class AniListScheduleClient(
                 continue
             }
             // AniList isAdult alone never hides a work (owner
-            // policy: mature/+18 stays visible); the genre list
-            // is what carries an explicit "Hentai" tag.
+            // policy: mature/+18 stays visible); genres plus
+            // forbidden tags (Boys' Love / Girls' Love ride as
+            // tags, not genres) carry the forbidden evidence.
             val isAdult = work["isAdult"]?.jsonPrimitive?.booleanOrNull
-            val genres = (work["genres"] as? JsonArray)
-                ?.mapNotNull { it.jsonPrimitive.contentOrNull }
+            val tagNames = (work["tags"] as? JsonArray)
+                ?.mapNotNull { it.jsonObject["name"]?.jsonPrimitive?.contentOrNull }
                 .orEmpty()
+                .filter { AdultPolicy.hasExplicitTag(listOf(it)) }
+            val genres = (
+                (work["genres"] as? JsonArray)
+                    ?.mapNotNull { it.jsonPrimitive.contentOrNull }
+                    .orEmpty() + tagNames
+                ).distinct()
             val nodes = work["airingSchedule"]?.jsonObject
                 ?.get("nodes") as? JsonArray ?: JsonArray(emptyList())
             result[id] = nodes.mapNotNull { node ->
@@ -171,6 +179,7 @@ class AniListScheduleClient(
                   status
                   isAdult
                   genres
+                  tags { name }
                   airingSchedule(notYetAired: true, perPage: 8) {
                     nodes {
                       episode
