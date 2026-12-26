@@ -839,8 +839,8 @@
 
     
     <string name="pref_manga_content_tier">コンテンツレベル</string>
-    <string name="pref_manga_content_tier_safe_only">ヘンタイのみ非表示</string>
-    <string name="pref_manga_content_tier_all">ヘンタイを含むすべて</string>
+    <string name="pref_manga_content_tier_safe_only">ヘンタイ・百合・やおいを隠す</string>
+    <string name="pref_manga_content_tier_all">すべて（ヘンタイ・百合・やおいを含む）</string>
     <string name="unified_search_title">統合検索</string>
     <string name="unified_search_hint">すべてのソースを検索…</string>
     <string name="unified_search_tab_all">すべて</string>
@@ -1076,7 +1076,7 @@
     <string name="verse_profile_group_help">ヘルプと情報</string>
     <string name="verse_profile_advanced">詳細設定</string>
     <string name="verse_profile_advanced_subtitle">リーダー、プレーヤーなど</string>
-    <string name="verse_profile_content_tier_message">ヘンタイを非表示にすると、露骨なヘンタイ作品だけが非表示になります。大人向け・エッチ・暴力的な18+作品は表示されたままです。すべて表示するにはデバイスの確認が必要です。</string>
+    <string name="verse_profile_content_tier_message">隠すのは明示的なヘンタイ・百合・やおいのタイトルだけです。成人向け・エッチ・暴力的な18+作品は表示されたままです。すべて表示するにはデバイスの確認が必要です。</string>
 
     
     <string name="verse_first_run_title">言語を選択</string>
@@ -1964,7 +1964,7 @@
     <string name="verse_onboard_welcome_title">Verseへようこそ</string>
     <string name="verse_onboard_welcome_body">マンワ、マンガ、アニメが一つのライブラリに。検索は一つで、すべてを一か所で読んで観られます。</string>
     <string name="verse_onboard_sources_title">ソースを追加</string>
-    <string name="verse_onboard_sources_body">Verseには内蔵カタログがありません。好きなソースを自分で追加します。英語とアラビア語は最初から使え、検索ではすべてのソースがまとめて表示されるので、画面がごちゃごちゃしません。コンテンツ設定で非表示になるのは露骨なヘンタイだけです。大人向け作品は表示されたままです。</string>
+    <string name="verse_onboard_sources_body">Verseに組み込みカタログはありません。好きなソースを自分で追加します。英語とアラビア語は初期設定で用意され、検索はすべてのソースを混ぜて表示します。コンテンツ設定で隠れるのは明示的なヘンタイ・百合・やおいだけです。成人向け作品は表示されたままです。</string>
     <string name="verse_onboard_translate_title">どのチャプターも翻訳</string>
     <string name="verse_onboard_translate_body">吹き出しの中の文字が置き換わり、自分の言語で読めます。最大50チャプターまでキューに入れて、オフライン保存かオンラインのみか選べます。AI翻訳にはサーバーの処理が必要なため、制限は1日1台あたり50チャプターまでです。</string>
     <string name="verse_onboard_import_title">ライブラリを持ち込む</string>
@@ -2017,8 +2017,8 @@
     <string name="verse_calendar_filter_anime">アニメ</string>
     <string name="verse_calendar_filter_manga">マンガ</string>
     <string name="verse_calendar_generic_work">ライブラリの作品</string>
-    <string name="verse_calendar_hide_adult_titles">通知でヘンタイのタイトルを非表示</string>
-    <string name="verse_calendar_hide_adult_titles_body">露骨なヘンタイ作品はタイトルではなく一般的なラベルで表示されます。大人向け作品はタイトルのままです。</string>
+    <string name="verse_calendar_hide_adult_titles">通知でヘンタイ・百合・やおいのタイトルを隠す</string>
+    <string name="verse_calendar_hide_adult_titles_body">明示的なヘンタイ・百合・やおい作品はタイトルの代わりに一般ラベルで表示されます。成人向け作品はタイトルを保持します。</string>
     <string name="verse_calendar_insufficient_hint">ライブラリのマンガ%1$d件は、まだ日付を予測できるほどの履歴がありません。</string>
     <string name="verse_calendar_irregular">不定期更新</string>
     <string name="verse_calendar_load_failed">カレンダーを読み込めませんでした。接続を確認して再試行してください。</string>
@@ -2125,7 +2125,7 @@
     <string name="verse_stats_active_days">アクティブ日数</string>
     <string name="verse_stats_active_time">アクティブ時間</string>
     <string name="verse_stats_activity_heatmap">アクティビティ</string>
-    <string name="verse_stats_adult_work_hidden">ヘンタイ作品は非表示</string>
+    <string name="verse_stats_adult_work_hidden">非表示の作品（ヘンタイ/百合/やおい）</string>
     <string name="verse_stats_avg_session">平均セッション</string>
     <string name="verse_stats_best_day">ベストデー</string>
     <string name="verse_stats_chapters_read">読んだ話数</string>
@@ -2143,7 +2143,7 @@
     <string name="verse_stats_hide_genres">ジャンルを隠す</string>
     <string name="verse_stats_hide_time">時間を隠す</string>
     <string name="verse_stats_hide_titles">タイトルを隠す</string>
-    <string name="verse_stats_include_adult_titles">ヘンタイのタイトルを含める</string>
+    <string name="verse_stats_include_adult_titles">ヘンタイ・百合・やおいのタイトルを含める</string>
     <string name="verse_stats_level">レベル %1$d</string>
     <string name="verse_stats_level_label">レベル</string>
     <string name="verse_stats_level_title_1">新米読者</string>
@@ -2210,7 +2210,7 @@
     <string name="verse_wrapped_persona_verse_reader">Verse読者</string>
     <string name="verse_wrapped_warming_up">Wrappedを準備中です。もう少し読むと解放されます。</string>
     <string name="verse_wrapped_year">年間</string>
-    <string name="verse_party_adult_blocked">このパーティーは露骨なヘンタイ作品のため、コンテンツ設定で非表示になっています。大人向け作品はブロックされません。</string>
+    <string name="verse_party_adult_blocked">このセッションはヘンタイ・百合・やおい作品用で、コンテンツ設定により非表示です。成人向け作品はブロックされません。</string>
     <string name="verse_party_bar_create">パーティーを開始</string>
     <string name="verse_party_bar_host_syncing">あなたがホストとして同期中です</string>
     <string name="verse_party_bar_members">オンライン %1$d/%2$d人</string>
