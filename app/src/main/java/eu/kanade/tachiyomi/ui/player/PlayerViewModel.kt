@@ -879,6 +879,12 @@ class PlayerViewModel @JvmOverloads constructor(
         }
     }
 
+    /** mpv speed observer: keep the restore snapshot in sync. */
+    fun updatePlaybackSpeed(value: Float) {
+        playbackSpeed.update { _ -> value }
+        if (value > 0f) desiredPlaybackSpeed = value
+    }
+
     /**
      * The new episode's file actually loaded in mpv. This is the
      * deterministic playback-start point: clear the loading state,
@@ -891,13 +897,6 @@ class PlayerViewModel @JvmOverloads constructor(
      * Generation-gated so a stale file-loaded cannot unpause or
      * clear the loading state of a newer episode change.
      */
-
-    /** mpv speed observer: keep the restore snapshot in sync. */
-    fun updatePlaybackSpeed(value: Float) {
-        playbackSpeed.update { _ -> value }
-        if (value > 0f) desiredPlaybackSpeed = value
-    }
-
     fun onPlaybackFileLoaded(generation: Int) {
         if (generation >= 0 && !isCurrentGeneration(generation)) return
         _isLoadingEpisode.update { _ -> false }
