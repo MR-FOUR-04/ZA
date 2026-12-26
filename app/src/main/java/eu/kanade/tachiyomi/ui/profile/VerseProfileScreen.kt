@@ -1764,7 +1764,7 @@ private fun ChooseUsernameContent(onSave: (String) -> Unit) {
                 // Letters, digits and underscore only.
                 onValueChange = { input ->
                     username = input.removePrefix("@")
-                        .filter { it.isLetterOrDigit() && it.code < 128 || it == '_' }
+                        .filter { (it.isLetterOrDigit() && it.code < 128) || it == '_' }
                         .take(20)
                 },
                 label = stringResource(MR.strings.verse_username_label),
