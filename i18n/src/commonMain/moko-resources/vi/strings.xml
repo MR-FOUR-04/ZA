@@ -2457,4 +2457,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Chạm để cuộn xuống</string>
+    <string name="verse_tour_system_body">Huy hiệu vàng này mở Hệ thống: nhiệm vụ hằng ngày, XP, hạng, danh hiệu và phần thưởng cho việc đọc và xem. Chạm bất cứ lúc nào để xem tiến độ của bạn.</string>
+    <string name="verse_tour_downloads_title">Tải xuống ngoại tuyến</string>
+    <string name="verse_tour_downloads_body">Các chương và tập bạn tải xuống ở đây, sẵn sàng khi không có internet. Chương đã dịch và đã tô màu có tab riêng ở trên.</string>
+    <string name="verse_tour_updates_title">Chương và tập mới</string>
+    <string name="verse_tour_updates_body">Mọi thứ mới từ thư viện của bạn đến đây trước. Tab Lịch bên cạnh cho thấy điều sắp tới.</string>
+    <string name="verse_tour_finish_body">Đó là chuyến tham quan. Thông báo có thể báo bản phát hành mới và báo cáo hằng tuần, và bạn có thể xem lại chuyến tham quan này bất cứ lúc nào trong Cài đặt.</string>
+    <string name="verse_tour_gate_sign_in_hint">Chạm nút được làm nổi bật để đăng nhập. Chuyến tham quan tiếp tục ngay sau khi bạn chọn tên người dùng.</string>
+    <string name="verse_tour_gate_username_hint">Chọn tên người dùng trong hộp được làm nổi bật, rồi chạm Lưu. Chuyến tham quan tiếp tục ngay sau đó.</string>
+    <string name="verse_tour_hint_translate">Bắt đầu ở trang tác phẩm: chọn các chương cần dịch. Chương đã xong chờ bạn trong tab Đã dịch này.</string>
+    <string name="verse_tour_colorize_body">Biến manga đen trắng thành màu và làm sạch các trang yếu, ngay trên điện thoại của bạn. Tô màu dùng một lần tải xuống khoảng 70 MB. Màu của AI là phỏng đoán, không phải màu chính thức. Chương đã tô màu ở trong tab Màu này.</string>
+    <string name="verse_tour_hint_reader">Mở bất kỳ chương nào và nhấn giữ một trang: chia sẻ dưới dạng thẻ khung tranh, hoặc mở bình luận và phản ứng của nó.</string>
+    <string name="verse_tour_hint_recap">Với tác phẩm bạn đã bắt đầu, thẻ tóm tắt nằm trên trang của nó. Tại đây, Verse AI trả lời câu hỏi về những gì bạn đọc và xem.</string>
 </resources>

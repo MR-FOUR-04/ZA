@@ -2458,4 +2458,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">點按向下捲動</string>
+    <string name="verse_tour_system_body">這個金色徽章打開系統：每日任務、XP、等級、稱號，以及閱讀和觀看的獎勵。隨時點它查看你的進度。</string>
+    <string name="verse_tour_downloads_title">離線下載</string>
+    <string name="verse_tour_downloads_body">你下載的章節和劇集都在這裡，沒有網路也能看。翻譯和上色的章節在上方有自己的分頁。</string>
+    <string name="verse_tour_updates_title">新章節和新劇集</string>
+    <string name="verse_tour_updates_body">你書庫裡的所有新內容先到這裡。旁邊的行事曆分頁顯示接下來要來的內容。</string>
+    <string name="verse_tour_finish_body">導覽到此結束。通知可以告訴你新發布和每週報告，你也可以隨時在設定裡重播這個導覽。</string>
+    <string name="verse_tour_gate_sign_in_hint">點高亮的按鈕登入。選好使用者名稱後，導覽會馬上繼續。</string>
+    <string name="verse_tour_gate_username_hint">在高亮的框裡選好使用者名稱，然後點儲存。導覽會馬上繼續。</string>
+    <string name="verse_tour_hint_translate">從作品頁面開始：選擇要翻譯的章節。完成的章節在這個已翻譯分頁等你。</string>
+    <string name="verse_tour_colorize_body">把黑白漫畫變成彩色，並清理品質差的頁面，就在你的手機上。上色使用一次約 70 MB 的下載。AI 顏色是猜測，不是官方顏色。上色的章節在這個彩色分頁裡。</string>
+    <string name="verse_tour_hint_reader">打開任意章節，長按一頁：把它分享為面板卡片，或打開它的留言和反應。</string>
+    <string name="verse_tour_hint_recap">你已經開始的作品，回顧卡片就在它的頁面上。在這裡，Verse AI 回答關於你所讀所看的問題。</string>
 </resources>

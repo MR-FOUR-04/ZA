@@ -2439,4 +2439,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Tap to scroll down</string>
+    <string name="verse_tour_system_body">Ця золота емблема відкриває Систему: щоденні завдання, XP, ранги, титули та нагороди за читання і перегляд. Торкайтеся будь-коли, щоб побачити прогрес.</string>
+    <string name="verse_tour_downloads_title">Завантаження офлайн</string>
+    <string name="verse_tour_downloads_body">Розділи й епізоди, які ви завантажуєте, живуть тут і готові без інтернету. Перекладені й розфарбовані розділи мають власні вкладки вгорі.</string>
+    <string name="verse_tour_updates_title">Нові розділи й епізоди</string>
+    <string name="verse_tour_updates_body">Усе нове з вашої бібліотеки спершу потрапляє сюди. Вкладка Календар поруч показує, що вийде далі.</string>
+    <string name="verse_tour_finish_body">Тур завершено. Сповіщення можуть повідомляти про новинки й тижневий звіт, а цей тур можна повторити будь-коли в Налаштуваннях.</string>
+    <string name="verse_tour_gate_sign_in_hint">Торкніться виділеної кнопки, щоб увійти. Тур продовжиться одразу після вибору імені користувача.</string>
+    <string name="verse_tour_gate_username_hint">Виберіть ім\'я користувача у виділеному полі й торкніться Зберегти. Тур продовжиться одразу після цього.</string>
+    <string name="verse_tour_hint_translate">Почніть на сторінці твору: виберіть розділи для перекладу. Готові розділи чекають на вас на цій вкладці Перекладені.</string>
+    <string name="verse_tour_colorize_body">Перетворюйте чорно-білу манґу на кольорову й очищайте слабкі сторінки просто на телефоні. Розфарбування використовує разове завантаження близько 70 MB. Кольори ШІ — припущення, а не офіційні. Розфарбовані розділи живуть на цій вкладці Розфарбовані.</string>
+    <string name="verse_tour_hint_reader">Відкрийте будь-який розділ і довго натисніть на сторінку: поділіться нею як карткою панелі або відкрийте коментарі й реакції.</string>
+    <string name="verse_tour_hint_recap">У творі, який ви вже почали, картка переказу — на його сторінці. Тут Verse AI відповідає на запитання про те, що ви читаєте й дивитеся.</string>
 </resources>

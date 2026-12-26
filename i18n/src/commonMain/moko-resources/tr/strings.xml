@@ -2473,4 +2473,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">Aşağı kaydırmak için dokun</string>
+    <string name="verse_tour_system_body">Bu altın amblem Sistemi açar: günlük görevler, XP, rütbeler, unvanlar ve okuma-izleme ödülleri. İlerlemeni görmek için istediğin zaman dokun.</string>
+    <string name="verse_tour_downloads_title">Çevrimdışı indirmeler</string>
+    <string name="verse_tour_downloads_body">İndirdiğin bölümler ve kısımlar burada yaşar, internetsiz hazırdır. Çevrilen ve renklendirilen bölümlerin yukarıda kendi sekmeleri vardır.</string>
+    <string name="verse_tour_updates_title">Yeni bölümler ve kısımlar</string>
+    <string name="verse_tour_updates_body">Kütüphanendeki her yenilik önce buraya gelir. Yanındaki Takvim sekmesi sırada ne olduğunu gösterir.</string>
+    <string name="verse_tour_finish_body">Tur bu kadar. Bildirimler yeni çıkanları ve haftalık raporunu haber verebilir; bu turu Ayarlardan istediğin zaman tekrarlayabilirsin.</string>
+    <string name="verse_tour_gate_sign_in_hint">Giriş yapmak için vurgulanan düğmeye dokun. Kullanıcı adını seçtikten hemen sonra tur devam eder.</string>
+    <string name="verse_tour_gate_username_hint">Vurgulanan kutuda kullanıcı adını seç, sonra Kaydet\'e dokun. Tur hemen ardından devam eder.</string>
+    <string name="verse_tour_hint_translate">Bir eser sayfasından başla: çevrilecek bölümleri seç. Biten bölümler bu Çevrilenler sekmesinde seni bekler.</string>
+    <string name="verse_tour_colorize_body">Siyah-beyaz mangayı renge çevir ve zayıf sayfaları telefonunda temizle. Renklendirme yaklaşık 70 MB tek seferlik indirme kullanır. Yapay zekâ renkleri bir tahmindir, resmî renkler değildir. Renkli bölümler bu Renklendirilenler sekmesinde yaşar.</string>
+    <string name="verse_tour_hint_reader">Herhangi bir bölümü aç ve bir sayfaya uzun bas: panel kartı olarak paylaş ya da yorumlarını ve tepkilerini aç.</string>
+    <string name="verse_tour_hint_recap">Çoktan başladığın bir eserde özet kartı onun sayfasındadır. Burada Verse AI okudukların ve izlediklerin hakkındaki soruları yanıtlar.</string>
 </resources>

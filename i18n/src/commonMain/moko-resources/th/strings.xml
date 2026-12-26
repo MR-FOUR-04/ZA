@@ -2452,4 +2452,16 @@
     <string name="verse_system_rank_up_title">RANK UP</string>
     <string name="verse_system_rank_up_subtitle">The System acknowledges your growth. Tap to continue.</string>
     <string name="verse_tap_down_nav">แตะเพื่อเลื่อนลง</string>
+    <string name="verse_tour_system_body">ตราสีทองนี้เปิดระบบ: ภารกิจรายวัน XP อันดับ ฉายา และรางวัลจากการอ่านและดู แตะเมื่อใดก็ได้เพื่อดูความคืบหน้าของคุณ</string>
+    <string name="verse_tour_downloads_title">ดาวน์โหลดแบบออฟไลน์</string>
+    <string name="verse_tour_downloads_body">ตอนและอีพีที่คุณดาวน์โหลดอยู่ที่นี่ พร้อมใช้โดยไม่มีอินเทอร์เน็ต ตอนที่แปลและลงสีแล้วมีแท็บของตัวเองด้านบน</string>
+    <string name="verse_tour_updates_title">ตอนและอีพีใหม่</string>
+    <string name="verse_tour_updates_body">ทุกอย่างใหม่จากคลังของคุณมาที่นี่ก่อน แท็บปฏิทินข้าง ๆ แสดงสิ่งที่จะมาถัดไป</string>
+    <string name="verse_tour_finish_body">ทัวร์จบแล้ว การแจ้งเตือนบอกการออกใหม่และรายงานรายสัปดาห์ได้ และคุณเล่นทัวร์นี้ซ้ำได้ทุกเมื่อจากการตั้งค่า</string>
+    <string name="verse_tour_gate_sign_in_hint">แตะปุ่มที่ไฮไลต์เพื่อเข้าสู่ระบบ ทัวร์จะดำเนินต่อทันทีหลังคุณเลือกชื่อผู้ใช้</string>
+    <string name="verse_tour_gate_username_hint">เลือกชื่อผู้ใช้ในกล่องที่ไฮไลต์ แล้วแตะบันทึก ทัวร์จะดำเนินต่อทันทีหลังจากนั้น</string>
+    <string name="verse_tour_hint_translate">เริ่มที่หน้าเรื่อง: เลือกตอนที่จะแปล ตอนที่เสร็จรอคุณอยู่ในแท็บแปลแล้วนี้</string>
+    <string name="verse_tour_colorize_body">เปลี่ยนมังงะขาวดำเป็นสีและทำความสะอาดหน้าที่คุณภาพต่ำ บนโทรศัพท์ของคุณ การลงสีใช้การดาวน์โหลดครั้งเดียวประมาณ 70 MB สีของ AI เป็นการเดา ไม่ใช่สีทางการ ตอนที่ลงสีอยู่ในแท็บสีนี้</string>
+    <string name="verse_tour_hint_reader">เปิดตอนใดก็ได้แล้วกดค้างที่หน้า: แชร์เป็นบัตรแผง หรือเปิดความคิดเห็นและปฏิกิริยาของมัน</string>
+    <string name="verse_tour_hint_recap">เรื่องที่คุณเริ่มแล้ว บัตรสรุปอยู่บนหน้าของมัน ที่นี่ Verse AI ตอบคำถามเกี่ยวกับสิ่งที่คุณอ่านและดู</string>
 </resources>
