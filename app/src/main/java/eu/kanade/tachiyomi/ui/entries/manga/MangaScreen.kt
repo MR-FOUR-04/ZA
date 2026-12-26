@@ -201,7 +201,8 @@ class MangaScreen(
                     val url = successState.manga.url
                     navigator.push(
                         WebViewScreen(
-                            url = if (url.startsWith("http")) url else httpSource.baseUrl + url,
+                            url = eu.kanade.tachiyomi.network.HeaderSanitizer
+                                .resolveSourceUrl(httpSource.baseUrl, url),
                             initialTitle = successState.manga.title,
                             sourceId = httpSource.id,
                         ),

@@ -244,7 +244,8 @@ class AnimeScreen(
                     val url = successState.anime.url
                     navigator.push(
                         WebViewScreen(
-                            url = if (url.startsWith("http")) url else httpSource.baseUrl + url,
+                            url = eu.kanade.tachiyomi.network.HeaderSanitizer
+                                .resolveSourceUrl(httpSource.baseUrl, url),
                             initialTitle = successState.anime.title,
                             sourceId = httpSource.id,
                         ),

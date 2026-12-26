@@ -45,6 +45,28 @@ object HeaderSanitizer {
      * so it can be embedded in a header or passed to mpv/ffmpeg as-is.
      * Structural characters (`:/?#[]@!$&'()*+,;=-._~%`) are preserved.
      */
+
+    /**
+     * Join a source-relative work URL to its base URL safely.
+     * Some sources store a bare numeric id as the work URL;
+     * naive concatenation produced "https://site.com31342"
+     * (ERR_NAME_NOT_RESOLVED). Bare ids open the source root,
+     * where the user can still complete verification.
+     */
+    fun resolveSourceUrl(baseUrl: String, url: String): String {
+        val trimmed = url.trim()
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+            return sanitizeUrl(trimmed)
+        }
+        val base = baseUrl.trim().trimEnd('/')
+        return when {
+            trimmed.isEmpty() -> base
+            trimmed.startsWith("/") -> sanitizeUrl(base + trimmed)
+            trimmed.contains("/") -> sanitizeUrl("$base/$trimmed")
+            else -> base
+        }
+    }
+
     fun sanitizeUrl(url: String): String {
         // Signed CDN tokens live in the query and may legitimately
         // contain | { } ^ ` characters; percent-encoding them
