@@ -1436,6 +1436,7 @@
     <string name="verse_ai_sign_in_body">Kirjaudu sisään Googlella pyytääksesi Verse AI:lta anime-, manga- ja manhwa-suosituksia tai jutellaksesi mistä tahansa aiheesta.</string>
     <string name="verse_ai_ready_body">Tekoälyavustajasi on kirjautunut sisään ja valmis. Täysi lähdepohjainen chat tulee seuraavassa päivityksessä.</string>
     <string name="verse_about_support">Tuki</string>
+    <string name="verse_support_us">Support Verse</string>
     <string name="verse_about_partnerships">Yhteistyö</string>
     <string name="verse_dl_sheet_all">Kaikki</string>
     <string name="verse_dl_sheet_auto_quality">Automaattinen</string>

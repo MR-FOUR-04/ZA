@@ -1600,6 +1600,7 @@
     <string name="verse_ai_sign_in_body">Connectez-vous avec Google pour demander à Verse IA des recommandations d\'anime, de manga et de manhwa ou discuter de n\'importe quel sujet.</string>
     <string name="verse_ai_ready_body">Votre assistant IA est connecté et prêt. La discussion complète reliée à vos sources arrive dans la prochaine mise à jour.</string>
     <string name="verse_about_support">Assistance</string>
+    <string name="verse_support_us">Soutenir Verse</string>
     <string name="verse_about_partnerships">Partenariats</string>
     <string name="verse_dl_sheet_all">Tout</string>
     <string name="verse_dl_sheet_auto_quality">Auto</string>
