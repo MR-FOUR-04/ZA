@@ -58,16 +58,16 @@ class BasePreferences(
         0,
     )
 
-    /**
-     * Dismissal of the "install all sources in your language" tip
-     * banner at the top of the Sources room. Shown until closed.
-     */
     /** First-entry coach-mark version seen per feature (FeatureCoachMarkHost). */
     fun coachMarkSeenVersion(featureId: String) = preferenceStore.getInt(
         Preference.appStateKey("verse_coach_${featureId}_version"),
         0,
     )
 
+    /**
+     * Dismissal of the "install all sources in your language" tip
+     * banner at the top of the Sources room. Shown until closed.
+     */
     fun sourcesLanguageTipDismissed() = preferenceStore.getBoolean(
         Preference.appStateKey("verse_sources_language_tip_dismissed"),
         false,

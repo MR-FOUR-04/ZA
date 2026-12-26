@@ -98,14 +98,14 @@ import tachiyomi.i18n.verse_party_chat_hint
 import tachiyomi.i18n.verse_party_chat_muted
 import tachiyomi.i18n.verse_party_chat_slow
 import tachiyomi.i18n.verse_party_chat_title
-import tachiyomi.i18n.verse_party_code_hint
-import tachiyomi.i18n.verse_party_code_label
-import tachiyomi.i18n.verse_party_coach_create_body
 import tachiyomi.i18n.verse_party_coach_code_body
 import tachiyomi.i18n.verse_party_coach_code_title
+import tachiyomi.i18n.verse_party_coach_create_body
 import tachiyomi.i18n.verse_party_coach_create_title
 import tachiyomi.i18n.verse_party_coach_join_body
 import tachiyomi.i18n.verse_party_coach_join_title
+import tachiyomi.i18n.verse_party_code_hint
+import tachiyomi.i18n.verse_party_code_label
 import tachiyomi.i18n.verse_party_create
 import tachiyomi.i18n.verse_party_create_body
 import tachiyomi.i18n.verse_party_create_from_work

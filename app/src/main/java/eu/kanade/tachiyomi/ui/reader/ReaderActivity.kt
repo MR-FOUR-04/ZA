@@ -153,8 +153,6 @@ import tachiyomi.domain.party.PartySyncState
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.i18n.MR
-import tachiyomi.i18n.unknown_error
-import tachiyomi.i18n.verse_work_source_incompatible
 import tachiyomi.i18n.action_ok
 import tachiyomi.i18n.action_share
 import tachiyomi.i18n.cover_updated
@@ -165,6 +163,7 @@ import tachiyomi.i18n.off
 import tachiyomi.i18n.on
 import tachiyomi.i18n.picture_saved
 import tachiyomi.i18n.share_page_info
+import tachiyomi.i18n.unknown_error
 import tachiyomi.i18n.verse_enhance_adult_gate
 import tachiyomi.i18n.verse_panel_adult_gate
 import tachiyomi.i18n.verse_party_adult_blocked
@@ -185,6 +184,7 @@ import tachiyomi.i18n.verse_translate_enabled
 import tachiyomi.i18n.verse_translate_rate_limited
 import tachiyomi.i18n.verse_translate_sign_in
 import tachiyomi.i18n.verse_translate_unavailable
+import tachiyomi.i18n.verse_work_source_incompatible
 import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.util.collectAsState
 import uy.kohesive.injekt.Injekt
