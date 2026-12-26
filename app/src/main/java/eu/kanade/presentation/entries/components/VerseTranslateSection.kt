@@ -94,6 +94,25 @@ import java.util.Locale
  * single item insertion in each layout.
  */
 @Composable
+fun VerseTranslateChaptersButton(
+    state: MangaScreenModel.State.Success,
+    modifier: Modifier = Modifier,
+) {
+    var showPicker by remember { mutableStateOf(false) }
+    val queueManager = remember { Injekt.get<TranslateQueueManager>() }
+    Button(onClick = { showPicker = true }, modifier = modifier.fillMaxWidth()) {
+        Text(stringResource(MR.strings.verse_translate_chapters_action))
+    }
+    if (showPicker) {
+        TranslateChapterPickerDialog(
+            state = state,
+            queueManager = queueManager,
+            onDismissRequest = { showPicker = false },
+        )
+    }
+}
+
+@Composable
 fun VerseTranslateSection(
     state: MangaScreenModel.State.Success,
     modifier: Modifier = Modifier,

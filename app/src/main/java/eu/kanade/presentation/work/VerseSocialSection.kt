@@ -141,126 +141,17 @@ fun VerseSocialSection(
         onRetryRatings()
     }
 
-    Column(modifier = modifier.fillMaxWidth()) {
-        WorkSectionHeader(title = stringResource(MR.strings.verse_ratings))
-        Surface(
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            shape = RoundedCornerShape(VerseRadius.card),
-            modifier = Modifier
+    // Ratings section removed (owner request): only the
+    // add-to-list action remains, as a clean full-width button.
+    if (isSignedIn) {
+        VerseSecondaryButton(
+            text = stringResource(MR.strings.verse_add_to_list),
+            onClick = { showListDialog = true },
+            icon = Icons.Outlined.PlaylistAdd,
+            modifier = modifier
                 .fillMaxWidth()
                 .padding(horizontal = VerseSpacing.screen),
-        ) {
-            Column(
-                modifier = Modifier.padding(VerseSpacing.screen),
-                verticalArrangement = Arrangement.spacedBy(VerseSpacing.md),
-            ) {
-                if (!ratingsAvailable) {
-                    // Transient metadata failure reads as a load
-                    // failure; only a resolved no-match (or an
-                    // identity with no AniList id) is terminal.
-                    Text(
-                        text = stringResource(
-                            if (ratingsLoadFailed) {
-                                MR.strings.verse_work_ratings_load_failed
-                            } else {
-                                MR.strings.verse_work_ratings_unavailable
-                            },
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (ratingsRetryable) {
-                        SocialRetryButton(retrying = retrying, onRetry = onRetry)
-                    }
-                    return@Column
-                }
-
-                if (ratingState == null) {
-                    // Loading: skeleton lines only, no controls at all.
-                    // The shimmer carries no text, so the container
-                    // announces the loading state to TalkBack instead
-                    // of leaving the header alone on screen.
-                    val loadingDescription = stringResource(MR.strings.loading)
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(VerseSpacing.md),
-                        modifier = Modifier.semantics {
-                            contentDescription = loadingDescription
-                        },
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth(0.55f)
-                                .height(22.dp)
-                                .clip(RoundedCornerShape(6.dp))
-                                .verseShimmer(),
-                        )
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth(0.8f)
-                                .height(14.dp)
-                                .clip(RoundedCornerShape(6.dp))
-                                .verseShimmer(),
-                        )
-                    }
-                    return@Column
-                }
-
-                if (ratingState.loadFailed) {
-                    // A failed fetch is not an empty work: say so and
-                    // offer the one recovery that can help. This is
-                    // the transient state, so it keeps temporal
-                    // load-failure copy; the unavailable copy above
-                    // is for works ratings do not exist for.
-                    Text(
-                        text = stringResource(MR.strings.verse_work_ratings_load_failed),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    SocialRetryButton(retrying = retrying, onRetry = onRetry)
-                    return@Column
-                }
-
-                // Show global ratings (AniList / MyAnimeList) instead of
-                // lonely per-user Verse self-ratings or reactions.
-                val anilistAverage = ratingState.anilistStats?.averageScore
-                val effectiveGlobalScore = globalScore ?: anilistAverage
-                val showMalLabel = globalScore != null && globalScoreIsMal
-                when {
-                    effectiveGlobalScore != null && showMalLabel -> {
-                        RatingSummary(
-                            text = formatWorkRating(effectiveGlobalScore / 10.0),
-                            suffix = stringResource(MR.strings.verse_work_rating_mal),
-                        )
-                    }
-
-                    effectiveGlobalScore != null -> {
-                        RatingSummary(
-                            text = stringResource(
-                                MR.strings.verse_rating_anilist,
-                                formatWorkRating(effectiveGlobalScore / 10.0),
-                            ),
-                        )
-                    }
-
-                    else -> {
-                        Text(
-                            text = stringResource(MR.strings.verse_work_ratings_unavailable),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-
-                if (isSignedIn) {
-                    VerseSecondaryButton(
-                        text = stringResource(MR.strings.verse_add_to_list),
-                        onClick = { showListDialog = true },
-                        icon = Icons.Outlined.PlaylistAdd,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
-        }
+        )
     }
 
     if (showListDialog) {

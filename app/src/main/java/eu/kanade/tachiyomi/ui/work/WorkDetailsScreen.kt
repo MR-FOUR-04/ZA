@@ -1989,42 +1989,6 @@ data class WorkDetailsScreen(
                         if (adultHidden) return@item
                         WorkFactsCard(
                             facts = buildList {
-                                add(
-                                    WorkFact(
-                                        label = stringResource(MR.strings.title),
-                                        value = displayTitle,
-                                    ),
-                                )
-                                add(
-                                    WorkFact(
-                                        label = stringResource(MR.strings.verse_work_type),
-                                        value = workTypeLabel(displayType),
-                                    ),
-                                )
-                                workFormatLabel(trustedMetadata?.format, displayType)?.let { format ->
-                                    add(
-                                        WorkFact(
-                                            label = stringResource(MR.strings.verse_work_format),
-                                            value = format,
-                                        ),
-                                    )
-                                }
-                                displayStatus?.let { status ->
-                                    add(
-                                        WorkFact(
-                                            label = stringResource(MR.strings.status),
-                                            value = status,
-                                        ),
-                                    )
-                                }
-                                displayYear?.let { workYear ->
-                                    add(
-                                        WorkFact(
-                                            label = stringResource(MR.strings.verse_work_year),
-                                            value = workYear.toString(),
-                                        ),
-                                    )
-                                }
                                 val otherTitles = displayVariants
                                     .filter { it.isNotBlank() && !it.equals(displayTitle, ignoreCase = true) }
                                     .take(2)

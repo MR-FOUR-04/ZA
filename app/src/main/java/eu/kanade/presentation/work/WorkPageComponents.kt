@@ -1491,7 +1491,6 @@ fun WorkFactsCard(
 ) {
     if (facts.isEmpty()) return
     Column(modifier = modifier.fillMaxWidth()) {
-        WorkSectionHeader(title = stringResource(MR.strings.verse_work_details))
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
             shape = RoundedCornerShape(VerseRadius.card),

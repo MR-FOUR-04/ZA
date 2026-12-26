@@ -214,12 +214,12 @@ class LibraryPreferences(
 
     fun sortEpisodeByAscendingOrDescending() = preferenceStore.getLong(
         "default_chapter_sort_by_ascending_or_descending",
-        Anime.EPISODE_SORT_DESC,
+        Anime.EPISODE_SORT_ASC,
     )
 
     fun sortChapterByAscendingOrDescending() = preferenceStore.getLong(
         "default_chapter_sort_by_ascending_or_descending",
-        Manga.CHAPTER_SORT_DESC,
+        Manga.CHAPTER_SORT_ASC,
     )
 
     fun showEpisodeThumbnailPreviews() = preferenceStore.getLong(
@@ -240,7 +240,7 @@ class LibraryPreferences(
         sortEpisodeBySourceOrNumber().set(anime.sorting)
         displayEpisodeByNameOrNumber().set(anime.displayMode)
         sortEpisodeByAscendingOrDescending().set(
-            if (anime.sortDescending()) Anime.EPISODE_SORT_DESC else Anime.EPISODE_SORT_ASC,
+            if (anime.sortDescending()) Anime.EPISODE_SORT_ASC else Anime.EPISODE_SORT_ASC,
         )
         showEpisodeThumbnailPreviews().set(anime.showPreviewsRaw)
         showEpisodeSummaries().set(anime.showSummariesRaw)
@@ -253,7 +253,7 @@ class LibraryPreferences(
         sortChapterBySourceOrNumber().set(manga.sorting)
         displayChapterByNameOrNumber().set(manga.displayMode)
         sortChapterByAscendingOrDescending().set(
-            if (manga.sortDescending()) Manga.CHAPTER_SORT_DESC else Manga.CHAPTER_SORT_ASC,
+            if (manga.sortDescending()) Manga.CHAPTER_SORT_ASC else Manga.CHAPTER_SORT_ASC,
         )
     }
 

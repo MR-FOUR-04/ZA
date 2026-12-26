@@ -604,12 +604,6 @@ private fun AnimeWorkHeader(
         }
         WorkFactsCard(
             facts = buildList {
-                add(
-                    WorkFact(
-                        label = stringResource(MR.strings.title),
-                        value = anime.title,
-                    ),
-                )
                 anime.author?.takeIf { it.isNotBlank() }?.let { author ->
                     add(
                         WorkFact(
@@ -625,15 +619,6 @@ private fun AnimeWorkHeader(
                             label = stringResource(MR.strings.artist),
                             value = artist,
                             onClick = { onSearch(artist, false) },
-                        ),
-                    )
-                }
-                // An "Unknown" status tells the user nothing; hide the row.
-                statusText?.let { status ->
-                    add(
-                        WorkFact(
-                            label = stringResource(MR.strings.status),
-                            value = status,
                         ),
                     )
                 }

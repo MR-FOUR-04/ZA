@@ -77,6 +77,7 @@ import eu.kanade.presentation.entries.components.EntryToolbar
 import eu.kanade.presentation.entries.components.ItemHeader
 import eu.kanade.presentation.entries.components.MissingItemCountListItem
 import eu.kanade.presentation.entries.components.VerseMangaDownloadSheetHost
+import eu.kanade.presentation.entries.components.VerseTranslateChaptersButton
 import eu.kanade.presentation.entries.components.VerseTranslateSection
 import eu.kanade.presentation.entries.components.entrySortLabel
 import eu.kanade.presentation.entries.manga.components.ChapterDownloadAction
@@ -507,6 +508,11 @@ private fun MangaWorkHeader(
             onDownloadClick = onOpenDownloadSheet,
             downloadedCount = downloadedChapters,
         )
+        Spacer(modifier = Modifier.height(VerseSpacing.md))
+        VerseTranslateChaptersButton(
+            state = state,
+            modifier = Modifier.padding(horizontal = VerseSpacing.screen),
+        )
         if (genres.isNotEmpty()) {
             Spacer(modifier = Modifier.height(VerseSpacing.screen))
             WorkGenreChips(
@@ -526,12 +532,6 @@ private fun MangaWorkHeader(
         }
         WorkFactsCard(
             facts = buildList {
-                add(
-                    WorkFact(
-                        label = stringResource(MR.strings.title),
-                        value = manga.title,
-                    ),
-                )
                 manga.author?.takeIf { it.isNotBlank() }?.let { author ->
                     add(
                         WorkFact(
@@ -547,15 +547,6 @@ private fun MangaWorkHeader(
                             label = stringResource(MR.strings.artist),
                             value = artist,
                             onClick = { onSearch(artist, false) },
-                        ),
-                    )
-                }
-                // An "Unknown" status tells the user nothing; hide the row.
-                statusText?.let { status ->
-                    add(
-                        WorkFact(
-                            label = stringResource(MR.strings.status),
-                            value = status,
                         ),
                     )
                 }
@@ -808,6 +799,18 @@ private fun MangaScreenSmallImpl(
             third = state.isAnySelected,
         )
     }
+    var chapterQuery by rememberSaveable { mutableStateOf("") }
+    val displayedListItem = remember(listItem, chapterQuery) {
+        if (chapterQuery.isBlank()) {
+            listItem
+        } else {
+            listItem.filter {
+                it is ChapterList.Item &&
+                    it.chapter.chapterNumber.toString().removeSuffix(".0")
+                        .startsWith(chapterQuery)
+            }
+        }
+    }
     val primary = rememberMangaPrimary(
         state = state,
         onContinueReading = onContinueReading,
@@ -1002,6 +1005,8 @@ private fun MangaScreenSmallImpl(
                             onSortToggle = onSortToggle,
                             onDownloadClicked = onDownloadActionClicked,
                             showSelectHint = chapters.isNotEmpty() && !isAnySelected,
+                            searchQuery = chapterQuery,
+                            onSearchQueryChange = { chapterQuery = it },
                             modifier = Modifier.padding(top = VerseSpacing.sectionGap),
                         )
                     }
@@ -1057,7 +1062,7 @@ private fun MangaScreenSmallImpl(
                                 }
                             }
                             WorkItemsBelt(
-                                itemCount = listItem.size,
+                                itemCount = displayedListItem.size,
                                 estimatedRowHeight = 62.dp,
                             ) {
                                 LazyColumn(
@@ -1067,7 +1072,7 @@ private fun MangaScreenSmallImpl(
                                 ) {
                                     sharedChapterItems(
                                         manga = state.manga,
-                                        chapters = listItem,
+                                        chapters = displayedListItem,
                                         nextUnreadId = nextUnreadId,
                                         isAnyChapterSelected = chapters.fastAny { it.selected },
                                         chapterSwipeStartAction = chapterSwipeStartAction,
@@ -1256,6 +1261,18 @@ fun MangaScreenLargeImpl(
             second = state.chapterListItems,
             third = state.isAnySelected,
         )
+    }
+    var chapterQuery by rememberSaveable { mutableStateOf("") }
+    val displayedListItem = remember(listItem, chapterQuery) {
+        if (chapterQuery.isBlank()) {
+            listItem
+        } else {
+            listItem.filter {
+                it is ChapterList.Item &&
+                    it.chapter.chapterNumber.toString().removeSuffix(".0")
+                        .startsWith(chapterQuery)
+            }
+        }
     }
     val primary = rememberMangaPrimary(
         state = state,
@@ -1460,6 +1477,8 @@ fun MangaScreenLargeImpl(
                                     onSortToggle = onSortToggle,
                                     onDownloadClicked = onDownloadActionClicked,
                                     showSelectHint = chapters.isNotEmpty() && !isAnySelected,
+                                    searchQuery = chapterQuery,
+                                    onSearchQueryChange = { chapterQuery = it },
                                 )
                             }
 
@@ -1492,7 +1511,7 @@ fun MangaScreenLargeImpl(
                             if (chapters.isNotEmpty()) {
                                 sharedChapterItems(
                                     manga = state.manga,
-                                    chapters = listItem,
+                                    chapters = displayedListItem,
                                     nextUnreadId = state.nextUnreadChapter?.id,
                                     isAnyChapterSelected = chapters.fastAny { it.selected },
                                     chapterSwipeStartAction = chapterSwipeStartAction,

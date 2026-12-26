@@ -9,13 +9,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.FilterList
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.components.EntryDownloadDropdownMenu
@@ -42,6 +46,7 @@ import tachiyomi.i18n.aniyomi.anime_num_seasons
 import tachiyomi.i18n.aniyomi.episodes
 import tachiyomi.i18n.chapters
 import tachiyomi.i18n.manga_num_chapters
+import tachiyomi.i18n.verse_work_chapter_search_hint
 import tachiyomi.i18n.verse_work_missing_items
 import tachiyomi.i18n.verse_work_select_hint
 import tachiyomi.i18n.verse_work_showing_of
@@ -76,6 +81,8 @@ fun ItemHeader(
     onSortToggle: (() -> Unit)? = null,
     onDownloadClicked: ((DownloadAction) -> Unit)? = null,
     showSelectHint: Boolean = false,
+    searchQuery: String? = null,
+    onSearchQueryChange: ((String) -> Unit)? = null,
 ) {
     Column(
         modifier = modifier
@@ -167,6 +174,28 @@ fun ItemHeader(
                 )
                 Spacer(modifier = Modifier.width(VerseSpacing.xs))
                 Text(text = stringResource(MR.strings.action_filter))
+            }
+            if (searchQuery != null && onSearchQueryChange != null) {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { onSearchQueryChange(it.filter { c -> c.isDigit() || c == '.' }) },
+                    placeholder = {
+                        Text(
+                            text = stringResource(MR.strings.verse_work_chapter_search_hint),
+                            maxLines = 1,
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Outlined.Search,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.weight(1f),
+                )
             }
             if (totalCount != null && itemCount != null && totalCount > itemCount) {
                 Text(
