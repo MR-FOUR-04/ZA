@@ -2413,4 +2413,6 @@
     <string name="verse_system_leaderboard_updates">تتحدث كل ساعة · التحديث بعد %1$d دقيقة</string>
     <string name="verse_system_leaderboard_you">أنت</string>
     <string name="verse_system_leaderboard_position">ترتيبك: %1$d</string>
+    <string name="verse_profile_avatar_type_invalid">صيغة هذه الصورة غير مدعومة. اختر صورة JPG أو PNG أو WebP.</string>
+    <string name="verse_profile_avatar_sign_in">انتهت جلستك. سجل الدخول من جديد ثم اختر صورتك.</string>
 </resources>
