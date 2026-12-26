@@ -98,7 +98,6 @@ class HomeScreenModel(
     private val network: NetworkHelper = Injekt.get(),
     private val json: Json = Injekt.get(),
 ) : StateScreenModel<HomeScreenModel.State>(State()) {
-
     /**
      * True once the stores load and none is enabled; false once they
      * load and at least one is enabled; null while still unknown.
@@ -106,16 +105,18 @@ class HomeScreenModel(
      * and the load-error state. Starting unknown (null) keeps the
      * skeleton up instead of flashing the wrong state first.
      */
-    val noStoresEnabled: StateFlow<Boolean?> = combine(
-        getAnimeExtensionStores.subscribe(),
-        getMangaExtensionStores.subscribe(),
-    ) { animeStores, mangaStores ->
-        CommunityStoreMatcher.enabledIds(
-            CommunityStoreCatalog.entries,
-            animeStores,
-            mangaStores,
-        ).isEmpty()
-    }.stateIn(screenModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val noStoresEnabled: StateFlow<Boolean?> =
+        combine(
+            getAnimeExtensionStores.subscribe(),
+            getMangaExtensionStores.subscribe(),
+        ) { animeStores, mangaStores ->
+            CommunityStoreMatcher
+                .enabledIds(
+                    CommunityStoreCatalog.entries,
+                    animeStores,
+                    mangaStores,
+                ).isEmpty()
+        }.stateIn(screenModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /**
      * True once at least one enabled source can feed the Home
@@ -126,31 +127,33 @@ class HomeScreenModel(
      * network error state: having a store enabled but no source
      * installed is not a connection failure.
      */
-    val hasCatalogSources: StateFlow<Boolean?> = combine(
-        getEnabledMangaSources.subscribe(),
-        getEnabledAnimeSources.subscribe(),
-    ) { mangaSources, animeSources ->
-        fun isCatalogLanguage(lang: String): Boolean {
-            val base = lang.trim().lowercase().substringBefore('-').substringBefore('_')
-            return base == "en" || base == "ar"
-        }
-        mangaSources.any { isCatalogLanguage(it.lang) } ||
-            animeSources.any { isCatalogLanguage(it.lang) }
-    }.stateIn(screenModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val hasCatalogSources: StateFlow<Boolean?> =
+        combine(
+            getEnabledMangaSources.subscribe(),
+            getEnabledAnimeSources.subscribe(),
+        ) { mangaSources, animeSources ->
+            fun isCatalogLanguage(lang: String): Boolean {
+                val base =
+                    lang
+                        .trim()
+                        .lowercase()
+                        .substringBefore('-')
+                        .substringBefore('_')
+                return base == "en" || base == "ar"
+            }
+            mangaSources.any { isCatalogLanguage(it.lang) } ||
+                animeSources.any { isCatalogLanguage(it.lang) }
+        }.stateIn(screenModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    suspend fun getNextUnreadChapter(
-        manga: tachiyomi.domain.entries.manga.model.Manga,
-    ): tachiyomi.domain.items.chapter.model.Chapter? {
-        return getChaptersByMangaId.await(manga.id, applyScanlatorFilter = true)
+    suspend fun getNextUnreadChapter(manga: tachiyomi.domain.entries.manga.model.Manga): tachiyomi.domain.items.chapter.model.Chapter? =
+        getChaptersByMangaId
+            .await(manga.id, applyScanlatorFilter = true)
             .getNextUnread(manga, mangaDownloadManager)
-    }
 
-    suspend fun getNextUnseenEpisode(
-        anime: tachiyomi.domain.entries.anime.model.Anime,
-    ): tachiyomi.domain.items.episode.model.Episode? {
-        return getEpisodesByAnimeId.await(anime.id)
+    suspend fun getNextUnseenEpisode(anime: tachiyomi.domain.entries.anime.model.Anime): tachiyomi.domain.items.episode.model.Episode? =
+        getEpisodesByAnimeId
+            .await(anime.id)
             .getNextUnseen(anime, animeDownloadManager)
-    }
 
     /**
      * True when the library entry [key] is still visible under
@@ -328,16 +331,19 @@ class HomeScreenModel(
     private var becauseGeneration: Int = 0
     private val becauseMutex = Mutex()
 
+    private val popularPublishLock = Any()
+
     init {
         screenModelScope.launchIO {
             combine(
                 getLibraryManga.subscribe(),
                 getLibraryAnime.subscribe(),
             ) { libraryManga, libraryAnime ->
-                val entries = libraryManga.map {
-                    UnifiedLibraryLogic.mangaEntry(it)
-                } +
-                    libraryAnime.map { UnifiedLibraryLogic.animeEntry(it) }
+                val entries =
+                    libraryManga.map {
+                        UnifiedLibraryLogic.mangaEntry(it)
+                    } +
+                        libraryAnime.map { UnifiedLibraryLogic.animeEntry(it) }
                 entries
             }.catch { e ->
                 // A derivation failure (library mapping) must
@@ -371,11 +377,11 @@ class HomeScreenModel(
         // tier restores rows the same way, refetching popular
         // rows when trending is empty at the new tier.
         screenModelScope.launchIO {
-            sourcePreferences.mangaContentTierChanges()
+            sourcePreferences
+                .mangaContentTierChanges()
                 .catch { e ->
                     logcat(LogPriority.ERROR, e) { "Home tier collector failed" }
-                }
-                .collect {
+                }.collect {
                     try {
                         refilterRowsForVisibilityChange()
                     } catch (e: CancellationException) {
@@ -418,29 +424,29 @@ class HomeScreenModel(
                 // re-filter runs when a source breaks or is
                 // fixed.
                 var mangaIdFailure = false
-                val warnings = mangaExtensions
-                    .flatMap { extension ->
-                        extension.sources.mapNotNull { source ->
-                            val id = runCatching { source.id }.getOrNull()
-                            if (id == null) {
-                                mangaIdFailure = true
+                val warnings =
+                    mangaExtensions
+                        .flatMap { extension ->
+                            extension.sources.mapNotNull { source ->
+                                val id = runCatching { source.id }.getOrNull()
+                                if (id == null) {
+                                    mangaIdFailure = true
+                                }
+                                id?.let { it to extension.contentWarning }
                             }
-                            id?.let { it to extension.contentWarning }
-                        }
-                    }
-                    .toMap()
+                        }.toMap()
                 var animeIdFailure = false
-                val animeWarnings = animeExtensions
-                    .flatMap { extension ->
-                        extension.sources.mapNotNull { source ->
-                            val id = runCatching { source.id }.getOrNull()
-                            if (id == null) {
-                                animeIdFailure = true
+                val animeWarnings =
+                    animeExtensions
+                        .flatMap { extension ->
+                            extension.sources.mapNotNull { source ->
+                                val id = runCatching { source.id }.getOrNull()
+                                if (id == null) {
+                                    animeIdFailure = true
+                                }
+                                id?.let { it to extension.contentWarning }
                             }
-                            id?.let { it to extension.contentWarning }
-                        }
-                    }
-                    .toMap()
+                        }.toMap()
                 ExtensionVisibility(
                     warnings = warnings,
                     animeWarnings = animeWarnings,
@@ -482,9 +488,10 @@ class HomeScreenModel(
      * half parses back unambiguously (see
      * [nextAdultRetryDelayMs]).
      */
-    private fun adultCooldownKey(entryKey: String, fingerprint: String): String {
-        return "$entryKey#$fingerprint"
-    }
+    private fun adultCooldownKey(
+        entryKey: String,
+        fingerprint: String,
+    ): String = "$entryKey#$fingerprint"
 
     /*
      * Re-derives every Home row from the retained raw rows at
@@ -519,26 +526,29 @@ class HomeScreenModel(
             val warnings = visibility.warnings
             val animeWarnings = visibility.animeWarnings
             val trending = emptyList<tachiyomi.domain.work.model.TrendingWork>()
-            val popular = rawPopularRows.mapNotNull { row ->
-                visiblePopularRow(row, tier, warnings, animeWarnings)
-            }
+            val popular =
+                rawPopularRows.mapNotNull { row ->
+                    visiblePopularRow(row, tier, warnings, animeWarnings)
+                }
             val fetchPopular = state.hasLoadedOnce && refreshJob?.isActive != true
             val generation = PopularVisibilityGeneration(tier, warnings, animeWarnings)
-            val willFetchPopular = fetchPopular &&
-                (
-                    restartPopular ||
-                        lastCompletedPopularGeneration == null ||
-                        lastCompletedPopularGeneration != generation
+            val willFetchPopular =
+                fetchPopular &&
+                    (
+                        restartPopular ||
+                            lastCompletedPopularGeneration == null ||
+                            lastCompletedPopularGeneration != generation
                     )
             val popularPending = willFetchPopular || popularJob?.isActive == true
             state.copy(
                 trending = trending,
                 featured = emptyList(),
                 popularRows = popular,
-                loadFailed = state.hasLoadedOnce &&
-                    popular.isEmpty() &&
-                    !popularPending &&
-                    refreshJob?.isActive != true,
+                loadFailed =
+                    state.hasLoadedOnce &&
+                        popular.isEmpty() &&
+                        !popularPending &&
+                        refreshJob?.isActive != true,
                 becauseRows = pruneBecauseRows(rawBecauseRows, visibility),
                 // Tier change re-derives picks from the full
                 // cached server list (explicit marks only).
@@ -553,14 +563,10 @@ class HomeScreenModel(
     }
 
     /** Source-id to extension content warning, mirroring Discover. */
-    private fun mangaWarnings(): Map<Long, MangaContentWarning> {
-        return mangaWarningsWithFailure().first
-    }
+    private fun mangaWarnings(): Map<Long, MangaContentWarning> = mangaWarningsWithFailure().first
 
     /** Source-id to extension content warning, mirroring Discover. */
-    private fun animeWarnings(): Map<Long, MangaContentWarning> {
-        return animeWarningsWithFailure().first
-    }
+    private fun animeWarnings(): Map<Long, MangaContentWarning> = animeWarningsWithFailure().first
 
     /**
      * Warnings plus whether any installed source's id read
@@ -572,34 +578,34 @@ class HomeScreenModel(
      */
     private fun mangaWarningsWithFailure(): Pair<Map<Long, MangaContentWarning>, Boolean> {
         var anyIdFailure = false
-        val warnings = mangaExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension ->
-                extension.sources.mapNotNull { source ->
-                    val id = runCatching { source.id }.getOrNull()
-                    if (id == null) {
-                        anyIdFailure = true
+        val warnings =
+            mangaExtensionManager.installedExtensionsFlow.value
+                .flatMap { extension ->
+                    extension.sources.mapNotNull { source ->
+                        val id = runCatching { source.id }.getOrNull()
+                        if (id == null) {
+                            anyIdFailure = true
+                        }
+                        id?.let { it to extension.contentWarning }
                     }
-                    id?.let { it to extension.contentWarning }
-                }
-            }
-            .toMap()
+                }.toMap()
         return warnings to anyIdFailure
     }
 
     /** Anime twin of [mangaWarningsWithFailure]. */
     private fun animeWarningsWithFailure(): Pair<Map<Long, MangaContentWarning>, Boolean> {
         var anyIdFailure = false
-        val warnings = animeExtensionManager.installedExtensionsFlow.value
-            .flatMap { extension ->
-                extension.sources.mapNotNull { source ->
-                    val id = runCatching { source.id }.getOrNull()
-                    if (id == null) {
-                        anyIdFailure = true
+        val warnings =
+            animeExtensionManager.installedExtensionsFlow.value
+                .flatMap { extension ->
+                    extension.sources.mapNotNull { source ->
+                        val id = runCatching { source.id }.getOrNull()
+                        if (id == null) {
+                            anyIdFailure = true
+                        }
+                        id?.let { it to extension.contentWarning }
                     }
-                    id?.let { it to extension.contentWarning }
-                }
-            }
-            .toMap()
+                }.toMap()
         return warnings to anyIdFailure
     }
 
@@ -701,22 +707,25 @@ class HomeScreenModel(
         warnings: Map<Long, MangaContentWarning>,
         animeWarnings: Map<Long, MangaContentWarning>,
     ): PopularRow? {
-        val sourceVisible = if (row.isAnime) {
-            isAnimeSourceVisible(row.sourceId, tier, animeWarnings)
-        } else {
-            isMangaSourceVisible(row.sourceId, tier, warnings)
-        }
+        val sourceVisible =
+            if (row.isAnime) {
+                isAnimeSourceVisible(row.sourceId, tier, animeWarnings)
+            } else {
+                isMangaSourceVisible(row.sourceId, tier, warnings)
+            }
         if (!sourceVisible) return null
         if (tier == MangaContentTier.ALL) return row
         // Explicit only: a settled explicit verdict key, or an
         // explicit genre tag on the entry itself (which hides
         // even while metadata resolution is unsettled).
-        val mangaEntries = row.mangaEntries.filter {
-            "manga-${it.id}" !in row.adultKeys && !AdultPolicy.hasExplicitTag(it.genre)
-        }
-        val animeEntries = row.animeEntries.filter {
-            "anime-${it.id}" !in row.adultKeys && !AdultPolicy.hasExplicitTag(it.genre)
-        }
+        val mangaEntries =
+            row.mangaEntries.filter {
+                "manga-${it.id}" !in row.adultKeys && !AdultPolicy.hasExplicitTag(it.genre)
+            }
+        val animeEntries =
+            row.animeEntries.filter {
+                "anime-${it.id}" !in row.adultKeys && !AdultPolicy.hasExplicitTag(it.genre)
+            }
         if (mangaEntries.isEmpty() && animeEntries.isEmpty()) return null
         return row.copy(mangaEntries = mangaEntries, animeEntries = animeEntries)
     }
@@ -724,9 +733,7 @@ class HomeScreenModel(
     private fun visibleEntries(
         entries: List<UnifiedLibraryLogic.Entry>,
         visibility: EntryVisibility,
-    ): List<UnifiedLibraryLogic.Entry> {
-        return entries.filter { isEntryVisible(it, visibility) }
-    }
+    ): List<UnifiedLibraryLogic.Entry> = entries.filter { isEntryVisible(it, visibility) }
 
     /**
      * Library entries the content tier currently hides,
@@ -817,9 +824,7 @@ class HomeScreenModel(
      * raises the flag. Runs on IO: fingerprints read the
      * proof key.
      */
-    private fun adultResolutionFailing(
-        entries: List<UnifiedLibraryLogic.Entry>,
-    ): Boolean {
+    private fun adultResolutionFailing(entries: List<UnifiedLibraryLogic.Entry>): Boolean {
         // A retained verdict hides only below ALL; at ALL the
         // drift arm must not raise the flag for entries the
         // tier shows anyway.
@@ -828,9 +833,10 @@ class HomeScreenModel(
             val fingerprint = adultFingerprint(entry)
             synchronized(adultLock) {
                 val unsettled = attemptedAdultFingerprints[entry.key] != fingerprint
-                val failureOutstanding = adultFailureCooldownUntilMs.containsKey(
-                    adultCooldownKey(entry.key, fingerprint),
-                )
+                val failureOutstanding =
+                    adultFailureCooldownUntilMs.containsKey(
+                        adultCooldownKey(entry.key, fingerprint),
+                    )
                 val retainedVerdictHiding = verdictHides && resolvedAdult[entry.key] == true
                 unsettled && (failureOutstanding || retainedVerdictHiding)
             }
@@ -871,30 +877,31 @@ class HomeScreenModel(
         val nowMs = System.currentTimeMillis()
         val currentKeys = rawLibraryEntries.mapTo(mutableSetOf()) { it.key }
         return synchronized(adultLock) {
-            adultFailureCooldownUntilMs.entries.mapNotNull { (key, untilMs) ->
-                val separator = key.indexOf('#')
-                if (separator < 0) return@mapNotNull null
-                val entryKey = key.substring(0, separator)
-                val fingerprint = key.substring(separator + 1)
-                // A marker whose entry's retry pass is already
-                // running must not report an expired 0: the
-                // claim would filter the in-flight entry out
-                // and no-op, and the tick would spin at its
-                // floor recomputing fingerprints each round.
-                // Excluding it leaves null when every
-                // outstanding marker is in flight, and the
-                // tick polls until a landing republishes.
-                if (entryKey in inFlightAdultFingerprints) {
-                    return@mapNotNull null
-                }
-                if (entryKey in currentKeys &&
-                    attemptedAdultFingerprints[entryKey] != fingerprint
-                ) {
-                    (untilMs - nowMs).coerceAtLeast(0L)
-                } else {
-                    null
-                }
-            }.minOrNull()
+            adultFailureCooldownUntilMs.entries
+                .mapNotNull { (key, untilMs) ->
+                    val separator = key.indexOf('#')
+                    if (separator < 0) return@mapNotNull null
+                    val entryKey = key.substring(0, separator)
+                    val fingerprint = key.substring(separator + 1)
+                    // A marker whose entry's retry pass is already
+                    // running must not report an expired 0: the
+                    // claim would filter the in-flight entry out
+                    // and no-op, and the tick would spin at its
+                    // floor recomputing fingerprints each round.
+                    // Excluding it leaves null when every
+                    // outstanding marker is in flight, and the
+                    // tick polls until a landing republishes.
+                    if (entryKey in inFlightAdultFingerprints) {
+                        return@mapNotNull null
+                    }
+                    if (entryKey in currentKeys &&
+                        attemptedAdultFingerprints[entryKey] != fingerprint
+                    ) {
+                        (untilMs - nowMs).coerceAtLeast(0L)
+                    } else {
+                        null
+                    }
+                }.minOrNull()
         }
     }
 
@@ -954,14 +961,16 @@ class HomeScreenModel(
         // the shared title string. The fingerprint half drops a
         // row whose seed was re-identified (title edit, manual
         // match) until the refetch relabels it.
-        val visibleSeedFingerprints = visibleEntries(rawLibraryEntries, visibility)
-            .associate { it.key to adultFingerprint(it) }
+        val visibleSeedFingerprints =
+            visibleEntries(rawLibraryEntries, visibility)
+                .associate { it.key to adultFingerprint(it) }
         return rows
             .filter { row -> visibleSeedFingerprints[row.seedKey] == row.seedFingerprint }
             .mapNotNull { row ->
-                val works = row.works.filter { work ->
-                    showExplicit || !AdultPolicy.hasExplicitTag(work.genres)
-                }
+                val works =
+                    row.works.filter { work ->
+                        showExplicit || !AdultPolicy.hasExplicitTag(work.genres)
+                    }
                 if (works.isEmpty()) null else row.copy(works = works)
             }
     }
@@ -1046,54 +1055,58 @@ class HomeScreenModel(
         // may load the manual-match store once, and the lock
         // must not be held across it.
         val fingerprints = distinct.associate { it.key to adultFingerprint(it) }
-        val candidates = synchronized(adultLock) {
-            distinct.filter { entry ->
-                resolvedAdult[entry.key] != true &&
-                    attemptedAdultFingerprints[entry.key] != fingerprints[entry.key]
-            }
-        }
-        if (candidates.isEmpty()) return
-        val seededKeys = candidates.filter { entry ->
-            // The verdict is scoped to the identity fingerprint
-            // in force now: a settled-adult record under this
-            // fingerprint seeds the hide, and an incomplete
-            // store hides an identity unsettled under it. The
-            // candidates above already exclude fingerprints
-            // settled this session.
-            val fingerprint = fingerprints[entry.key] ?: return@filter false
-            try {
-                if (entry.isAnime) {
-                    val anime = entry.anime!!.anime
-                    workMetadataService.persistedAdultVerdict(
-                        true,
-                        anime.source,
-                        anime.url,
-                        fingerprint,
-                    )
-                } else {
-                    val manga = entry.manga!!.manga
-                    workMetadataService.persistedAdultVerdict(
-                        false,
-                        manga.source,
-                        manga.url,
-                        fingerprint,
-                    )
+        val candidates =
+            synchronized(adultLock) {
+                distinct.filter { entry ->
+                    resolvedAdult[entry.key] != true &&
+                        attemptedAdultFingerprints[entry.key] != fingerprints[entry.key]
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                // A store failure seeds nothing; fresh
-                // resolution still converges the entry.
-                false
             }
-        }.map { it.key }
+        if (candidates.isEmpty()) return
+        val seededKeys =
+            candidates
+                .filter { entry ->
+                    // The verdict is scoped to the identity fingerprint
+                    // in force now: a settled-adult record under this
+                    // fingerprint seeds the hide, and an incomplete
+                    // store hides an identity unsettled under it. The
+                    // candidates above already exclude fingerprints
+                    // settled this session.
+                    val fingerprint = fingerprints[entry.key] ?: return@filter false
+                    try {
+                        if (entry.isAnime) {
+                            val anime = entry.anime!!.anime
+                            workMetadataService.persistedAdultVerdict(
+                                true,
+                                anime.source,
+                                anime.url,
+                                fingerprint,
+                            )
+                        } else {
+                            val manga = entry.manga!!.manga
+                            workMetadataService.persistedAdultVerdict(
+                                false,
+                                manga.source,
+                                manga.url,
+                                fingerprint,
+                            )
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        // A store failure seeds nothing; fresh
+                        // resolution still converges the entry.
+                        false
+                    }
+                }.map { it.key }
         if (seededKeys.isEmpty()) return
         // Identity may have drifted while the store was read;
         // seed only entries still unsettled for the identity in
         // force now (fingerprints computed outside the lock).
-        val currentFingerprints = rawLibraryEntries
-            .filter { it.key in seededKeys }
-            .associate { it.key to adultFingerprint(it) }
+        val currentFingerprints =
+            rawLibraryEntries
+                .filter { it.key in seededKeys }
+                .associate { it.key to adultFingerprint(it) }
         synchronized(adultLock) {
             currentFingerprints.forEach { (key, fingerprint) ->
                 if (attemptedAdultFingerprints[key] != fingerprint) {
@@ -1162,8 +1175,8 @@ class HomeScreenModel(
      * path may compute a fingerprint (resolution claims its
      * fingerprints inside its IO launch for exactly this).
      */
-    private fun adultFingerprint(entry: UnifiedLibraryLogic.Entry): String {
-        return if (entry.isAnime) {
+    private fun adultFingerprint(entry: UnifiedLibraryLogic.Entry): String =
+        if (entry.isAnime) {
             val anime = entry.anime!!.anime
             identityFingerprint(
                 anilistId = anime.anilistId,
@@ -1182,7 +1195,6 @@ class HomeScreenModel(
                 url = manga.url,
             )
         }
-    }
 
     /** Full-string identity fingerprint shared by library and popular entries. */
     private fun identityFingerprint(
@@ -1192,13 +1204,14 @@ class HomeScreenModel(
         sourceId: Long,
         url: String,
     ): String {
-        val proofKey = workMetadataService.manualMatchProofKey(
-            title,
-            isAnime,
-            anilistId,
-            sourceId,
-            url,
-        )
+        val proofKey =
+            workMetadataService.manualMatchProofKey(
+                title,
+                isAnime,
+                anilistId,
+                sourceId,
+                url,
+            )
         return "${anilistId ?: 0}|${title.length}:$title|$sourceId|${url.length}:$url|" +
             "${proofKey.length}:$proofKey"
     }
@@ -1262,64 +1275,65 @@ class HomeScreenModel(
             val distinct = entries.distinctBy { it.key }
             val nowMs = System.currentTimeMillis()
             var voidedSettledMark = false
-            val pending = synchronized(adultLock) {
-                // Reconcile settled marks against the identity
-                // evidence in force now. A changed fingerprint
-                // (manual match confirmed, title edited, stored
-                // AniList id written or cleared) voids the old
-                // attempt mark so the entry resolves afresh below —
-                // but a landed adult verdict is retained until the
-                // fresh verdict settles (fail closed): voiding it
-                // here would republish a proven-adult entry as
-                // unknown-visible in Continue, New, and the Because
-                // seeds for the whole re-resolution window, and
-                // indefinitely when re-resolution keeps failing. The
-                // verdict clears only when the fresh lookup settles
-                // as conf-3 non-adult or NoMatch. Retention changes
-                // no visibility, so no re-derivation is needed here.
-                for (entry in distinct) {
-                    val fingerprint = adultFingerprint(entry)
-                    val attempted = attemptedAdultFingerprints[entry.key]
-                    if (attempted != null && attempted != fingerprint) {
-                        attemptedAdultFingerprints.remove(entry.key)
-                        voidedSettledMark = true
-                    }
-                }
-                // Prune bookkeeping for entries that left the
-                // library, so removed titles cannot accumulate
-                // verdicts, marks, or cooldowns for the session.
-                val currentKeys = distinct.map { it.key }.toSet()
-                resolvedAdult.keys.retainAll(currentKeys)
-                attemptedAdultFingerprints.keys.retainAll(currentKeys)
-                val currentCooldownKeys = distinct
-                    .map { adultCooldownKey(it.key, adultFingerprint(it)) }
-                    .toSet()
-                // Prune only identities that left the library.
-                // Expired cooldowns stay: their keys are the
-                // outstanding-failure markers, and the claim
-                // filter below already retries an expired
-                // timestamp. Erasing them at expiry would
-                // report "not failing" while the retry is
-                // still pending or in flight.
-                adultFailureCooldownUntilMs.keys.retainAll(currentCooldownKeys)
-                distinct
-                    .filter { entry ->
+            val pending =
+                synchronized(adultLock) {
+                    // Reconcile settled marks against the identity
+                    // evidence in force now. A changed fingerprint
+                    // (manual match confirmed, title edited, stored
+                    // AniList id written or cleared) voids the old
+                    // attempt mark so the entry resolves afresh below —
+                    // but a landed adult verdict is retained until the
+                    // fresh verdict settles (fail closed): voiding it
+                    // here would republish a proven-adult entry as
+                    // unknown-visible in Continue, New, and the Because
+                    // seeds for the whole re-resolution window, and
+                    // indefinitely when re-resolution keeps failing. The
+                    // verdict clears only when the fresh lookup settles
+                    // as conf-3 non-adult or NoMatch. Retention changes
+                    // no visibility, so no re-derivation is needed here.
+                    for (entry in distinct) {
                         val fingerprint = adultFingerprint(entry)
-                        entry.key !in attemptedAdultFingerprints &&
-                            entry.key !in inFlightAdultFingerprints &&
-                            (
-                                forceRetry ||
-                                    (
-                                        adultFailureCooldownUntilMs[
-                                            adultCooldownKey(entry.key, fingerprint),
-                                        ] ?: 0L
+                        val attempted = attemptedAdultFingerprints[entry.key]
+                        if (attempted != null && attempted != fingerprint) {
+                            attemptedAdultFingerprints.remove(entry.key)
+                            voidedSettledMark = true
+                        }
+                    }
+                    // Prune bookkeeping for entries that left the
+                    // library, so removed titles cannot accumulate
+                    // verdicts, marks, or cooldowns for the session.
+                    val currentKeys = distinct.map { it.key }.toSet()
+                    resolvedAdult.keys.retainAll(currentKeys)
+                    attemptedAdultFingerprints.keys.retainAll(currentKeys)
+                    val currentCooldownKeys =
+                        distinct
+                            .map { adultCooldownKey(it.key, adultFingerprint(it)) }
+                            .toSet()
+                    // Prune only identities that left the library.
+                    // Expired cooldowns stay: their keys are the
+                    // outstanding-failure markers, and the claim
+                    // filter below already retries an expired
+                    // timestamp. Erasing them at expiry would
+                    // report "not failing" while the retry is
+                    // still pending or in flight.
+                    adultFailureCooldownUntilMs.keys.retainAll(currentCooldownKeys)
+                    distinct
+                        .filter { entry ->
+                            val fingerprint = adultFingerprint(entry)
+                            entry.key !in attemptedAdultFingerprints &&
+                                entry.key !in inFlightAdultFingerprints &&
+                                (
+                                    forceRetry ||
+                                        (
+                                            adultFailureCooldownUntilMs[
+                                                adultCooldownKey(entry.key, fingerprint),
+                                            ] ?: 0L
                                         ) <= nowMs
                                 )
-                    }
-                    .also { fresh ->
-                        fresh.forEach { inFlightAdultFingerprints[it.key] = adultFingerprint(it) }
-                    }
-            }
+                        }.also { fresh ->
+                            fresh.forEach { inFlightAdultFingerprints[it.key] = adultFingerprint(it) }
+                        }
+                }
             if (pending.isEmpty()) {
                 // A proof-only drift (manual-match proof key
                 // moved with no library emission) can void a
@@ -1347,51 +1361,53 @@ class HomeScreenModel(
             // Continue and New render first, then the Because seeds:
             // a seed's adult verdict gates its whole "Because you
             // read X" row, so seeds resolve ahead of the long tail.
-            val priorityKeys = (
-                UnifiedLibraryLogic.continueEntries(visible) +
-                    HomeSectionLogic.newChapters(visible, System.currentTimeMillis()) +
-                    HomeSectionLogic.becauseSeeds(visible)
-                )
-                .map { it.key }
-                .distinct()
+            val priorityKeys =
+                (
+                    UnifiedLibraryLogic.continueEntries(visible) +
+                        HomeSectionLogic.newChapters(visible, System.currentTimeMillis()) +
+                        HomeSectionLogic.becauseSeeds(visible)
+                ).map { it.key }
+                    .distinct()
             val priorityIndex = priorityKeys.withIndex().associate { (index, key) -> key to index }
             val ordered = pending.sortedBy { priorityIndex[it.key] ?: Int.MAX_VALUE }
             screenModelScope.launchIO {
                 var identityDrifted = false
                 try {
                     ordered.forEach { entry ->
-                        val claimedFingerprint = synchronized(adultLock) {
-                            inFlightAdultFingerprints[entry.key]
-                        } ?: adultFingerprint(entry)
+                        val claimedFingerprint =
+                            synchronized(adultLock) {
+                                inFlightAdultFingerprints[entry.key]
+                            } ?: adultFingerprint(entry)
                         try {
-                            val result = try {
-                                if (entry.isAnime) {
-                                    val anime = entry.anime!!.anime
-                                    workMetadataService.getMetadataResult(
-                                        title = anime.title,
-                                        isAnime = true,
-                                        anilistId = anime.anilistId,
-                                        entrySourceId = anime.source,
-                                        entryUrl = anime.url,
-                                    )
-                                } else {
-                                    val manga = entry.manga!!.manga
-                                    workMetadataService.getMetadataResult(
-                                        title = manga.title,
-                                        isAnime = false,
-                                        anilistId = manga.anilistId,
-                                        entrySourceId = manga.source,
-                                        entryUrl = manga.url,
-                                    )
+                            val result =
+                                try {
+                                    if (entry.isAnime) {
+                                        val anime = entry.anime!!.anime
+                                        workMetadataService.getMetadataResult(
+                                            title = anime.title,
+                                            isAnime = true,
+                                            anilistId = anime.anilistId,
+                                            entrySourceId = anime.source,
+                                            entryUrl = anime.url,
+                                        )
+                                    } else {
+                                        val manga = entry.manga!!.manga
+                                        workMetadataService.getMetadataResult(
+                                            title = manga.title,
+                                            isAnime = false,
+                                            anilistId = manga.anilistId,
+                                            entrySourceId = manga.source,
+                                            entryUrl = manga.url,
+                                        )
+                                    }
+                                } catch (e: CancellationException) {
+                                    throw e
+                                } catch (_: Exception) {
+                                    // A thrown lookup is a Failure: leave the
+                                    // fingerprint unmarked so a later pass
+                                    // retries after its cooldown.
+                                    WorkMetadataService.MetadataResult.Failure()
                                 }
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (_: Exception) {
-                                // A thrown lookup is a Failure: leave the
-                                // fingerprint unmarked so a later pass
-                                // retries after its cooldown.
-                                WorkMetadataService.MetadataResult.Failure()
-                            }
                             // Verdict-write drift check: identity
                             // evidence may have moved while the lookup
                             // ran, and a verdict describes the claimed
@@ -1432,14 +1448,17 @@ class HomeScreenModel(
                                                 // The verdict is explicit-only:
                                                 // a mature/18+ conf-3 adult
                                                 // flag alone never hides.
-                                                val explicit = explicitVerdict(
-                                                    entryGenres = entry.anime?.anime?.genre
-                                                        ?: entry.manga?.manga?.genre,
-                                                    metadata = metadata,
-                                                    sourceId = entry.anime?.anime?.source
-                                                        ?: entry.manga!!.manga.source,
-                                                    isAnime = entry.isAnime,
-                                                )
+                                                val explicit =
+                                                    explicitVerdict(
+                                                        entryGenres =
+                                                            entry.anime?.anime?.genre
+                                                                ?: entry.manga?.manga?.genre,
+                                                        metadata = metadata,
+                                                        sourceId =
+                                                            entry.anime?.anime?.source
+                                                                ?: entry.manga!!.manga.source,
+                                                        isAnime = entry.isAnime,
+                                                    )
                                                 val previous = resolvedAdult[entry.key]
                                                 resolvedAdult[entry.key] = explicit
                                                 visibilityChanged = previous == true || explicit
@@ -1458,19 +1477,24 @@ class HomeScreenModel(
                                             // seeds it before publish.
                                             recordSettledVerdict(
                                                 isAnime = entry.isAnime,
-                                                sourceId = entry.anime?.anime?.source
-                                                    ?: entry.manga!!.manga.source,
-                                                url = entry.anime?.anime?.url
-                                                    ?: entry.manga!!.manga.url,
-                                                fingerprint = claimedFingerprint,
-                                                isAdult = explicitVerdict(
-                                                    entryGenres = entry.anime?.anime?.genre
-                                                        ?: entry.manga?.manga?.genre,
-                                                    metadata = metadata,
-                                                    sourceId = entry.anime?.anime?.source
+                                                sourceId =
+                                                    entry.anime?.anime?.source
                                                         ?: entry.manga!!.manga.source,
-                                                    isAnime = entry.isAnime,
-                                                ),
+                                                url =
+                                                    entry.anime?.anime?.url
+                                                        ?: entry.manga!!.manga.url,
+                                                fingerprint = claimedFingerprint,
+                                                isAdult =
+                                                    explicitVerdict(
+                                                        entryGenres =
+                                                            entry.anime?.anime?.genre
+                                                                ?: entry.manga?.manga?.genre,
+                                                        metadata = metadata,
+                                                        sourceId =
+                                                            entry.anime?.anime?.source
+                                                                ?: entry.manga!!.manga.source,
+                                                        isAnime = entry.isAnime,
+                                                    ),
                                             )
                                         }
                                     }
@@ -1491,10 +1515,12 @@ class HomeScreenModel(
                                         // (drift check passed above).
                                         recordSettledVerdict(
                                             isAnime = entry.isAnime,
-                                            sourceId = entry.anime?.anime?.source
-                                                ?: entry.manga!!.manga.source,
-                                            url = entry.anime?.anime?.url
-                                                ?: entry.manga!!.manga.url,
+                                            sourceId =
+                                                entry.anime?.anime?.source
+                                                    ?: entry.manga!!.manga.source,
+                                            url =
+                                                entry.anime?.anime?.url
+                                                    ?: entry.manga!!.manga.url,
                                             fingerprint = claimedFingerprint,
                                             isAdult = null,
                                         )
@@ -1626,46 +1652,50 @@ class HomeScreenModel(
             if (completed != null && completed == currentPopularGeneration()) return
         }
         popularJob?.cancel()
-        popularJob = screenModelScope.launchIO {
-            val fetchGeneration = currentPopularGeneration()
-            var fetchSucceeded = false
-            val popular = try {
-                loadPopularRows(onRow = ::publishPopularRow).also { fetchSucceeded = true }
-            } catch (e: CancellationException) {
-                // A force-restart cancelled this fetch: publish
-                // nothing instead of wiping the retained rows
-                // with an empty result.
-                throw e
-            } catch (_: Exception) {
-                emptyList()
-            }
-            // Only a completed fetch stamps its generation: a
-            // failed one leaves the guard open so the next
-            // refilter or retry can ask again.
-            if (fetchSucceeded) {
-                lastCompletedPopularGeneration = fetchGeneration
-            }
-            val retainedPopular = retainLateVerdicts(popular)
-            mutableState.update {
-                // Re-derive at write time so a tier lowered while
-                // this fetch ran cannot be overwritten by rows
-                // fetched under the old tier.
-                val writeTier = sourcePreferences.mangaContentTier()
-                val visiblePopular = retainedPopular.mapNotNull { row ->
-                    visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())
+        popularJob =
+            screenModelScope.launchIO {
+                val fetchGeneration = currentPopularGeneration()
+                var fetchSucceeded = false
+                val popular =
+                    try {
+                        loadPopularRows(onRow = ::publishPopularRow).also { fetchSucceeded = true }
+                    } catch (e: CancellationException) {
+                        // A force-restart cancelled this fetch: publish
+                        // nothing instead of wiping the retained rows
+                        // with an empty result.
+                        throw e
+                    } catch (_: Exception) {
+                        emptyList()
+                    }
+                // Only a completed fetch stamps its generation: a
+                // failed one leaves the guard open so the next
+                // refilter or retry can ask again.
+                if (fetchSucceeded) {
+                    lastCompletedPopularGeneration = fetchGeneration
                 }
-                it.copy(
-                    popularRows = visiblePopular,
-                    // Never raise the error state while a
-                    // pull-refresh is in flight: its publish
-                    // decides the final load state.
-                    loadFailed = it.hasLoadedOnce &&
-                        it.trending.isEmpty() &&
-                        visiblePopular.isEmpty() &&
-                        refreshJob?.isActive != true,
-                )
+                val retainedPopular = retainLateVerdicts(popular)
+                mutableState.update {
+                    // Re-derive at write time so a tier lowered while
+                    // this fetch ran cannot be overwritten by rows
+                    // fetched under the old tier.
+                    val writeTier = sourcePreferences.mangaContentTier()
+                    val visiblePopular =
+                        retainedPopular.mapNotNull { row ->
+                            visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())
+                        }
+                    it.copy(
+                        popularRows = visiblePopular,
+                        // Never raise the error state while a
+                        // pull-refresh is in flight: its publish
+                        // decides the final load state.
+                        loadFailed =
+                            it.hasLoadedOnce &&
+                                it.trending.isEmpty() &&
+                                visiblePopular.isEmpty() &&
+                                refreshJob?.isActive != true,
+                    )
+                }
             }
-        }
     }
 
     /**
@@ -1704,72 +1734,74 @@ class HomeScreenModel(
             return
         }
         popularJob?.cancel()
-        refreshJob = screenModelScope.launchIO {
-            mutableState.update { it.copy(isLoading = true) }
-            try {
-                // Home is powered directly by the user's installed sources.
-                rawTrending = emptyList()
-                val tierAtPopularFetch = sourcePreferences.mangaContentTier()
-                var popularFetchGeneration: PopularVisibilityGeneration? = null
-                val generation = currentPopularGeneration()
-                val result = runCatching { loadPopularRows(onRow = ::publishPopularRow) }
-                if (result.isSuccess) popularFetchGeneration = generation
-                val popular = result.getOrDefault(emptyList())
-                val freshPopular = if (sourcePreferences.mangaContentTier() != tierAtPopularFetch) {
-                    val freshGen = currentPopularGeneration()
-                    val freshResult = runCatching { loadPopularRows(onRow = ::publishPopularRow) }
-                    if (freshResult.isSuccess) popularFetchGeneration = freshGen
-                    freshResult.getOrDefault(popular)
-                } else {
-                    popular
-                }
-                if (popularFetchGeneration != null) {
-                    lastCompletedPopularGeneration = popularFetchGeneration
-                }
-                val retainedFresh = retainLateVerdicts(freshPopular)
-                mutableState.update {
-                    val writeTier = sourcePreferences.mangaContentTier()
-                    val writePopular = retainedFresh.mapNotNull { row ->
-                        visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())
+        refreshJob =
+            screenModelScope.launchIO {
+                mutableState.update { it.copy(isLoading = true) }
+                try {
+                    // Home is powered directly by the user's installed sources.
+                    rawTrending = emptyList()
+                    val tierAtPopularFetch = sourcePreferences.mangaContentTier()
+                    var popularFetchGeneration: PopularVisibilityGeneration? = null
+                    val generation = currentPopularGeneration()
+                    val result = runCatching { loadPopularRows(onRow = ::publishPopularRow) }
+                    if (result.isSuccess) popularFetchGeneration = generation
+                    val popular = result.getOrDefault(emptyList())
+                    val freshPopular =
+                        if (sourcePreferences.mangaContentTier() != tierAtPopularFetch) {
+                            val freshGen = currentPopularGeneration()
+                            val freshResult = runCatching { loadPopularRows(onRow = ::publishPopularRow) }
+                            if (freshResult.isSuccess) popularFetchGeneration = freshGen
+                            freshResult.getOrDefault(popular)
+                        } else {
+                            popular
+                        }
+                    if (popularFetchGeneration != null) {
+                        lastCompletedPopularGeneration = popularFetchGeneration
                     }
-                    it.copy(
-                        loadFailed = writePopular.isEmpty(),
-                        hasLoadedOnce = true,
-                        trending = emptyList(),
-                        featured = emptyList(),
-                        popularRows = writePopular,
-                    )
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // A derivation failure mid-load (tier reads,
-                // row filtering) settles as a failed load the
-                // UI can retry, never as a crash.
-                logcat(LogPriority.ERROR, e) { "Home refresh failed" }
-                mutableState.update { it.copy(loadFailed = true, hasLoadedOnce = true) }
-            } finally {
-                mutableState.update { it.copy(isLoading = false) }
-                // Run a forced refresh queued during this load
-                // (pull-refresh during the initial load). The
-                // job handle is cleared first so the guard in
-                // refresh() sees no active load.
-                if (pendingForceRefresh) {
-                    pendingForceRefresh = false
-                    refreshJob = null
-                    refresh(forceRefresh = true)
+                    val retainedFresh = retainLateVerdicts(freshPopular)
+                    mutableState.update {
+                        val writeTier = sourcePreferences.mangaContentTier()
+                        val writePopular =
+                            retainedFresh.mapNotNull { row ->
+                                visiblePopularRow(row, writeTier, mangaWarnings(), animeWarnings())
+                            }
+                        it.copy(
+                            loadFailed = writePopular.isEmpty(),
+                            hasLoadedOnce = true,
+                            trending = emptyList(),
+                            featured = emptyList(),
+                            popularRows = writePopular,
+                        )
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // A derivation failure mid-load (tier reads,
+                    // row filtering) settles as a failed load the
+                    // UI can retry, never as a crash.
+                    logcat(LogPriority.ERROR, e) { "Home refresh failed" }
+                    mutableState.update { it.copy(loadFailed = true, hasLoadedOnce = true) }
+                } finally {
+                    mutableState.update { it.copy(isLoading = false) }
+                    // Run a forced refresh queued during this load
+                    // (pull-refresh during the initial load). The
+                    // job handle is cleared first so the guard in
+                    // refresh() sees no active load.
+                    if (pendingForceRefresh) {
+                        pendingForceRefresh = false
+                        refreshJob = null
+                        refresh(forceRefresh = true)
+                    }
                 }
             }
-        }
     }
 
     // Seed identity the Because rows were last built from, the
     // identity a fetch is currently running for, and the claim
 
     /** Because seed identity: entry key plus identity fingerprint per seed. */
-    private fun becauseSeedIdentity(seeds: List<UnifiedLibraryLogic.Entry>): List<String> {
-        return seeds.map { "${it.key}#${adultFingerprint(it)}" }
-    }
+    private fun becauseSeedIdentity(seeds: List<UnifiedLibraryLogic.Entry>): List<String> =
+        seeds.map { "${it.key}#${adultFingerprint(it)}" }
 
     private fun loadBecauseRows(forceRetry: Boolean = false) {
         screenModelScope.launchIO {
@@ -1781,51 +1813,56 @@ class HomeScreenModel(
             // (and finds them already loaded) instead of
             // overwriting the SAFE publish and dropping a
             // legitimate seed row.
-            val claim = becauseMutex.withLock {
-                val visible = visibleEntries(rawLibraryEntries, currentEntryVisibility())
-                val seeds = HomeSectionLogic.becauseSeeds(visible)
-                val seedIdentity = becauseSeedIdentity(seeds)
-                when {
-                    seedIdentity == becauseSeedIdentityLoaded -> null
+            val claim =
+                becauseMutex.withLock {
+                    val visible = visibleEntries(rawLibraryEntries, currentEntryVisibility())
+                    val seeds = HomeSectionLogic.becauseSeeds(visible)
+                    val seedIdentity = becauseSeedIdentity(seeds)
+                    when {
+                        seedIdentity == becauseSeedIdentityLoaded -> {
+                            null
+                        }
 
-                    seedIdentity == becauseInFlightIdentity -> {
-                        // A forced retry (connectivity recovery,
-                        // pull-refresh) arriving during an
-                        // in-flight fetch for the same seeds is
-                        // recorded, not swallowed: when that
-                        // fetch publishes a failure, the publish
-                        // phase requeues at once instead of
-                        // waiting out the cooldown for a second
-                        // pull.
-                        if (forceRetry) becausePendingForceRetry = true
-                        null
+                        seedIdentity == becauseInFlightIdentity -> {
+                            // A forced retry (connectivity recovery,
+                            // pull-refresh) arriving during an
+                            // in-flight fetch for the same seeds is
+                            // recorded, not swallowed: when that
+                            // fetch publishes a failure, the publish
+                            // phase requeues at once instead of
+                            // waiting out the cooldown for a second
+                            // pull.
+                            if (forceRetry) becausePendingForceRetry = true
+                            null
+                        }
+
+                        seeds.isEmpty() -> {
+                            becauseSeedIdentityLoaded = seedIdentity
+                            becauseFailedSeedIdentity = null
+                            becausePendingForceRetry = false
+                            rawBecauseRows = emptyList()
+                            mutableState.update { it.copy(becauseRows = emptyList()) }
+                            null
+                        }
+
+                        // The same seed set failed recently and this
+                        // is a passive trigger (library emission):
+                        // wait out the cooldown instead of hammering
+                        // a failing endpoint. A changed seed set, a
+                        // connectivity recovery, or a pull-refresh
+                        // (forceRetry) fetches at once.
+                        !forceRetry &&
+                            seedIdentity == becauseFailedSeedIdentity &&
+                            System.currentTimeMillis() < becauseRetryCooldownUntilMs -> {
+                            null
+                        }
+
+                        else -> {
+                            becauseInFlightIdentity = seedIdentity
+                            BecauseClaim(seeds, seedIdentity, ++becauseGeneration)
+                        }
                     }
-
-                    seeds.isEmpty() -> {
-                        becauseSeedIdentityLoaded = seedIdentity
-                        becauseFailedSeedIdentity = null
-                        becausePendingForceRetry = false
-                        rawBecauseRows = emptyList()
-                        mutableState.update { it.copy(becauseRows = emptyList()) }
-                        null
-                    }
-
-                    // The same seed set failed recently and this
-                    // is a passive trigger (library emission):
-                    // wait out the cooldown instead of hammering
-                    // a failing endpoint. A changed seed set, a
-                    // connectivity recovery, or a pull-refresh
-                    // (forceRetry) fetches at once.
-                    !forceRetry &&
-                        seedIdentity == becauseFailedSeedIdentity &&
-                        System.currentTimeMillis() < becauseRetryCooldownUntilMs -> null
-
-                    else -> {
-                        becauseInFlightIdentity = seedIdentity
-                        BecauseClaim(seeds, seedIdentity, ++becauseGeneration)
-                    }
-                }
-            } ?: return@launchIO
+                } ?: return@launchIO
             // Fetch phase, outside the lock. Recommendations key
             // on the seed entry's proven identity (stored AniList
             // id + source id + URL), never title-only lending, so
@@ -1834,38 +1871,42 @@ class HomeScreenModel(
             // transport); an empty list is a settled "no
             // recommendations" for that seed. Only a fully
             // settled fetch marks the seeds loaded.
-            val results = try {
-                supervisorScope {
-                    claim.seeds.map { seed ->
-                        async {
-                            workMetadataService.getRecommendations(
-                                title = seed.title,
-                                isAnime = seed.isAnime,
-                                seedAnilistId = seed.anime?.anime?.anilistId
-                                    ?: seed.manga?.manga?.anilistId,
-                                entrySourceId = seed.anime?.anime?.source
-                                    ?: seed.manga?.manga?.source,
-                                entryUrl = seed.anime?.anime?.url ?: seed.manga?.manga?.url,
-                            )
-                        }
-                    }.awaitAll()
-                }
-            } catch (e: CancellationException) {
-                // Cancellation is not a fetch failure and must
-                // not publish as one: release the in-flight
-                // claim so a later pass can claim these seeds
-                // again, then propagate.
-                withContext(NonCancellable) {
-                    becauseMutex.withLock {
-                        if (claim.generation == becauseGeneration) {
-                            becauseInFlightIdentity = null
+            val results =
+                try {
+                    supervisorScope {
+                        claim.seeds
+                            .map { seed ->
+                                async {
+                                    workMetadataService.getRecommendations(
+                                        title = seed.title,
+                                        isAnime = seed.isAnime,
+                                        seedAnilistId =
+                                            seed.anime?.anime?.anilistId
+                                                ?: seed.manga?.manga?.anilistId,
+                                        entrySourceId =
+                                            seed.anime?.anime?.source
+                                                ?: seed.manga?.manga?.source,
+                                        entryUrl = seed.anime?.anime?.url ?: seed.manga?.manga?.url,
+                                    )
+                                }
+                            }.awaitAll()
+                    }
+                } catch (e: CancellationException) {
+                    // Cancellation is not a fetch failure and must
+                    // not publish as one: release the in-flight
+                    // claim so a later pass can claim these seeds
+                    // again, then propagate.
+                    withContext(NonCancellable) {
+                        becauseMutex.withLock {
+                            if (claim.generation == becauseGeneration) {
+                                becauseInFlightIdentity = null
+                            }
                         }
                     }
+                    throw e
+                } catch (_: Exception) {
+                    null
                 }
-                throw e
-            } catch (_: Exception) {
-                null
-            }
             // Publish phase, under the lock: publish only if this
             // claim is still the current generation and its seeds
             // are still the seeds in force. Otherwise discard and
@@ -1885,11 +1926,12 @@ class HomeScreenModel(
                 // rows are fresh and it is spent.
                 retryNow = becausePendingForceRetry
                 becausePendingForceRetry = false
-                val currentIdentity = becauseSeedIdentity(
-                    HomeSectionLogic.becauseSeeds(
-                        visibleEntries(rawLibraryEntries, currentEntryVisibility()),
-                    ),
-                )
+                val currentIdentity =
+                    becauseSeedIdentity(
+                        HomeSectionLogic.becauseSeeds(
+                            visibleEntries(rawLibraryEntries, currentEntryVisibility()),
+                        ),
+                    )
                 if (currentIdentity != claim.seedIdentity) {
                     requeue = true
                     return@withLock
@@ -1902,28 +1944,34 @@ class HomeScreenModel(
                 // only while the seed identity still matches,
                 // so picks fetched for a previous identity
                 // never ride under a re-identified seed.
-                val mergedRows = claim.seeds.mapIndexedNotNull { index, seed ->
-                    val recommendations = results?.getOrNull(index)
-                    when {
-                        results == null || recommendations == null ->
-                            rawBecauseRows.firstOrNull {
-                                it.seedKey == seed.key &&
-                                    it.seedFingerprint == adultFingerprint(seed)
+                val mergedRows =
+                    claim.seeds.mapIndexedNotNull { index, seed ->
+                        val recommendations = results?.getOrNull(index)
+                        when {
+                            results == null || recommendations == null -> {
+                                rawBecauseRows.firstOrNull {
+                                    it.seedKey == seed.key &&
+                                        it.seedFingerprint == adultFingerprint(seed)
+                                }
                             }
 
-                        recommendations.isEmpty() -> null
+                            recommendations.isEmpty() -> {
+                                null
+                            }
 
-                        else -> BecauseRow(
-                            seedKey = seed.key,
-                            seedTitle = seed.title,
-                            seedFingerprint = adultFingerprint(seed),
-                            // Duplicate AniList ids would crash
-                            // the row's lazy keys; dedupe at
-                            // consumption regardless of provider.
-                            works = recommendations.distinctBy { it.anilistId },
-                        )
+                            else -> {
+                                BecauseRow(
+                                    seedKey = seed.key,
+                                    seedTitle = seed.title,
+                                    seedFingerprint = adultFingerprint(seed),
+                                    // Duplicate AniList ids would crash
+                                    // the row's lazy keys; dedupe at
+                                    // consumption regardless of provider.
+                                    works = recommendations.distinctBy { it.anilistId },
+                                )
+                            }
+                        }
                     }
-                }
                 val anyFailed = results == null || results.any { it == null }
                 if (anyFailed) {
                     // Fetch failure: seeds stay unloaded so
@@ -1941,10 +1989,11 @@ class HomeScreenModel(
                     rawBecauseRows = mergedRows
                     mutableState.update {
                         it.copy(
-                            becauseRows = pruneBecauseRows(
-                                mergedRows,
-                                currentEntryVisibility(),
-                            ),
+                            becauseRows =
+                                pruneBecauseRows(
+                                    mergedRows,
+                                    currentEntryVisibility(),
+                                ),
                         )
                     }
                     // A forced retry recorded during this fetch
@@ -2015,27 +2064,29 @@ class HomeScreenModel(
         // is Unicode-wide and would let "éhttp://…" pose as
         // a scheme, lowercasing a relative URL's host-like
         // prefix into a fake authority.
-        val schemeEnd = if (
-            schemeSeparator > 0 &&
-            (url[0] in 'a'..'z' || url[0] in 'A'..'Z') &&
-            url.substring(0, schemeSeparator).all {
-                it in 'a'..'z' ||
-                    it in 'A'..'Z' ||
-                    it in '0'..'9' ||
-                    it == '+' ||
-                    it == '-' ||
-                    it == '.'
+        val schemeEnd =
+            if (
+                schemeSeparator > 0 &&
+                (url[0] in 'a'..'z' || url[0] in 'A'..'Z') &&
+                url.substring(0, schemeSeparator).all {
+                    it in 'a'..'z' ||
+                        it in 'A'..'Z' ||
+                        it in '0'..'9' ||
+                        it == '+' ||
+                        it == '-' ||
+                        it == '.'
+                }
+            ) {
+                schemeSeparator
+            } else {
+                -1
             }
-        ) {
-            schemeSeparator
-        } else {
-            -1
-        }
-        val authorityStart = when {
-            schemeEnd >= 0 -> schemeEnd + 3
-            url.startsWith("//") -> 2
-            else -> -1
-        }
+        val authorityStart =
+            when {
+                schemeEnd >= 0 -> schemeEnd + 3
+                url.startsWith("//") -> 2
+                else -> -1
+            }
         if (authorityStart < 0) {
             return trimPathTrailingSlashes(url, 0)
         }
@@ -2047,11 +2098,12 @@ class HomeScreenModel(
                 break
             }
         }
-        val scheme = if (schemeEnd >= 0) {
-            url.substring(0, schemeEnd).lowercase() + "://"
-        } else {
-            "//"
-        }
+        val scheme =
+            if (schemeEnd >= 0) {
+                url.substring(0, schemeEnd).lowercase() + "://"
+            } else {
+                "//"
+            }
         val authority = url.substring(authorityStart, authorityEnd)
         // Userinfo (up to the last '@') is case-sensitive
         // and stays verbatim; only the host lowercases. The
@@ -2060,28 +2112,31 @@ class HomeScreenModel(
         // first ':' of a plain host.
         val userinfoEnd = authority.lastIndexOf('@') + 1
         val hostPort = authority.substring(userinfoEnd)
-        val hostEnd = if (hostPort.startsWith("[")) {
-            val bracketEnd = hostPort.indexOf(']')
-            if (bracketEnd >= 0) bracketEnd + 1 else hostPort.length
-        } else {
-            val portStart = hostPort.indexOf(':')
-            if (portStart >= 0) portStart else hostPort.length
-        }
+        val hostEnd =
+            if (hostPort.startsWith("[")) {
+                val bracketEnd = hostPort.indexOf(']')
+                if (bracketEnd >= 0) bracketEnd + 1 else hostPort.length
+            } else {
+                val portStart = hostPort.indexOf(':')
+                if (portStart >= 0) portStart else hostPort.length
+            }
         val host = hostPort.substring(0, hostEnd)
-        val normalizedHost = if (host.startsWith("[")) {
-            val zoneStart = host.indexOf("%25")
-            if (zoneStart >= 0) {
-                host.substring(0, zoneStart).lowercase() +
-                    host.substring(zoneStart)
+        val normalizedHost =
+            if (host.startsWith("[")) {
+                val zoneStart = host.indexOf("%25")
+                if (zoneStart >= 0) {
+                    host.substring(0, zoneStart).lowercase() +
+                        host.substring(zoneStart)
+                } else {
+                    host.lowercase()
+                }
             } else {
                 host.lowercase()
             }
-        } else {
-            host.lowercase()
-        }
-        val normalizedAuthority = authority.substring(0, userinfoEnd) +
-            normalizedHost +
-            hostPort.substring(hostEnd)
+        val normalizedAuthority =
+            authority.substring(0, userinfoEnd) +
+                normalizedHost +
+                hostPort.substring(hostEnd)
         return scheme +
             normalizedAuthority +
             trimPathTrailingSlashes(url.substring(authorityEnd), 0)
@@ -2092,7 +2147,10 @@ class HomeScreenModel(
      * portion — the part from [pathStart] up to any '?' or
      * '#' — leaving query and fragment byte-identical.
      */
-    private fun trimPathTrailingSlashes(url: String, pathStart: Int): String {
+    private fun trimPathTrailingSlashes(
+        url: String,
+        pathStart: Int,
+    ): String {
         var pathEnd = url.length
         for (i in pathStart until url.length) {
             val c = url[i]
@@ -2108,8 +2166,6 @@ class HomeScreenModel(
         return url.substring(0, trimmedEnd) + url.substring(pathEnd)
     }
 
-    private val popularPublishLock = Any()
-
     /**
      * Merges one freshly landed popular row into the retained set
      * and publishes immediately, so Home shows the first source's
@@ -2124,14 +2180,15 @@ class HomeScreenModel(
             val snapshot = rawPopularRows
             mutableState.update { state ->
                 val writeTier = sourcePreferences.mangaContentTier()
-                val visible = snapshot.mapNotNull { candidate ->
-                    // No shuffle here: the catalog tabs (For You /
-                    // Most viewed / Most popular) order rows in
-                    // the UI; publishing presents the
-                    // sources' own ranking, so entry order is
-                    // meaningful and must survive publishing.
-                    visiblePopularRow(candidate, writeTier, mangaWarnings(), animeWarnings())
-                }
+                val visible =
+                    snapshot.mapNotNull { candidate ->
+                        // No shuffle here: the catalog tabs (For You /
+                        // Most viewed / Most popular) order rows in
+                        // the UI; publishing presents the
+                        // sources' own ranking, so entry order is
+                        // meaningful and must survive publishing.
+                        visiblePopularRow(candidate, writeTier, mangaWarnings(), animeWarnings())
+                    }
                 state.copy(
                     popularRows = visible,
                     hasLoadedOnce = true,
@@ -2148,19 +2205,23 @@ class HomeScreenModel(
      * can neither lose the verdicts nor be overwritten by a
      * stale snapshot.
      */
-    private fun mergeLateVerdicts(late: PopularRow, generation: Int) {
+    private fun mergeLateVerdicts(
+        late: PopularRow,
+        generation: Int,
+    ) {
         synchronized(popularPublishLock) {
             if (generation != catalogFetchGeneration) return
-            val merged = rawPopularRows.map { current ->
-                if (current.sourceId == late.sourceId &&
-                    current.isAnime == late.isAnime &&
-                    current.feed == late.feed
-                ) {
-                    mergePopularVerdicts(current, late)
-                } else {
-                    current
+            val merged =
+                rawPopularRows.map { current ->
+                    if (current.sourceId == late.sourceId &&
+                        current.isAnime == late.isAnime &&
+                        current.feed == late.feed
+                    ) {
+                        mergePopularVerdicts(current, late)
+                    } else {
+                        current
+                    }
                 }
-            }
             if (merged == rawPopularRows) return
             rawPopularRows = merged
         }
@@ -2176,13 +2237,15 @@ class HomeScreenModel(
      */
     private fun retainLateVerdicts(fresh: List<PopularRow>): List<PopularRow> {
         synchronized(popularPublishLock) {
-            val retained = fresh.map { row ->
-                rawPopularRows.firstOrNull {
-                    it.sourceId == row.sourceId &&
-                        it.isAnime == row.isAnime &&
-                        it.feed == row.feed
-                }?.let { mergePopularVerdicts(row, it) } ?: row
-            }
+            val retained =
+                fresh.map { row ->
+                    rawPopularRows
+                        .firstOrNull {
+                            it.sourceId == row.sourceId &&
+                                it.isAnime == row.isAnime &&
+                                it.feed == row.feed
+                        }?.let { mergePopularVerdicts(row, it) } ?: row
+                }
             rawPopularRows = retained
             return retained
         }
@@ -2201,59 +2264,68 @@ class HomeScreenModel(
         page: Int,
         fill: Boolean,
     ): CatalogPageFetch {
-        val catalogue = mangaSourceManager.get(source.id) as? CatalogueSource
-            ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+        val catalogue =
+            mangaSourceManager.get(source.id) as? CatalogueSource
+                ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
         if (feed == CatalogFeed.LATEST && !catalogue.supportsLatest) {
             return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
         }
-        suspend fun fetchPage(p: Int) = withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
-            runCatching {
-                if (feed == CatalogFeed.LATEST) {
-                    catalogue.getLatestUpdates(p)
-                } else {
-                    catalogue.getPopularManga(p)
-                }
-            }.getOrNull()
-        }
-        val firstPage = fetchPage(page)
-            ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+
+        suspend fun fetchPage(p: Int) =
+            withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
+                runCatching {
+                    if (feed == CatalogFeed.LATEST) {
+                        catalogue.getLatestUpdates(p)
+                    } else {
+                        catalogue.getPopularManga(p)
+                    }
+                }.getOrNull()
+            }
+        val firstPage =
+            fetchPage(page)
+                ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
         var fetched = firstPage.mangas.distinctBy { popularUrlDedupeKey(it.url) }
         var hasNextPage = firstPage.hasNextPage
         var nextPage = page + 1
         if (fill && fetched.size < 8 && firstPage.hasNextPage) {
-            val secondPage = withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
-                runCatching {
-                    if (feed == CatalogFeed.LATEST) {
-                        catalogue.getLatestUpdates(page + 1)
-                    } else {
-                        catalogue.getPopularManga(page + 1)
-                    }
-                }.getOrNull()
-            }
+            val secondPage =
+                withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
+                    runCatching {
+                        if (feed == CatalogFeed.LATEST) {
+                            catalogue.getLatestUpdates(page + 1)
+                        } else {
+                            catalogue.getPopularManga(page + 1)
+                        }
+                    }.getOrNull()
+                }
             if (secondPage != null) {
-                fetched = (fetched + secondPage.mangas)
-                    .distinctBy { popularUrlDedupeKey(it.url) }
+                fetched =
+                    (fetched + secondPage.mangas)
+                        .distinctBy { popularUrlDedupeKey(it.url) }
                 hasNextPage = secondPage.hasNextPage
                 nextPage = page + 2
             }
         }
-        val entries = fetched.take(if (fill) POPULAR_ROW_SIZE else CATALOG_PAGE_SIZE)
-            .map { sManga -> networkToLocalManga.await(sManga.toDomainManga(source.id)) }
-            .distinctBy { it.id }
-        val row = if (entries.isEmpty()) {
-            null
-        } else {
-            PopularRow(
-                sourceId = source.id,
-                sourceName = source.name,
-                isAnime = false,
-                type = WorkType.fromSourceLanguage(source.lang),
-                sourceLang = source.lang,
-                feed = feed,
-                mangaEntries = entries,
-                animeEntries = emptyList(),
-            )
-        }
+        val entries =
+            fetched
+                .take(if (fill) POPULAR_ROW_SIZE else CATALOG_PAGE_SIZE)
+                .map { sManga -> networkToLocalManga.await(sManga.toDomainManga(source.id)) }
+                .distinctBy { it.id }
+        val row =
+            if (entries.isEmpty()) {
+                null
+            } else {
+                PopularRow(
+                    sourceId = source.id,
+                    sourceName = source.name,
+                    isAnime = false,
+                    type = WorkType.fromSourceLanguage(source.lang),
+                    sourceLang = source.lang,
+                    feed = feed,
+                    mangaEntries = entries,
+                    animeEntries = emptyList(),
+                )
+            }
         return CatalogPageFetch(row, hasNextPage, nextPage)
     }
 
@@ -2264,59 +2336,68 @@ class HomeScreenModel(
         page: Int,
         fill: Boolean,
     ): CatalogPageFetch {
-        val catalogue = animeSourceManager.get(source.id) as? AnimeCatalogueSource
-            ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+        val catalogue =
+            animeSourceManager.get(source.id) as? AnimeCatalogueSource
+                ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
         if (feed == CatalogFeed.LATEST && !catalogue.supportsLatest) {
             return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
         }
-        suspend fun fetchPage(p: Int) = withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
-            runCatching {
-                if (feed == CatalogFeed.LATEST) {
-                    catalogue.getLatestUpdates(p)
-                } else {
-                    catalogue.getPopularAnime(p)
-                }
-            }.getOrNull()
-        }
-        val firstPage = fetchPage(page)
-            ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
+
+        suspend fun fetchPage(p: Int) =
+            withTimeoutOrNull(POPULAR_TIMEOUT_MS) {
+                runCatching {
+                    if (feed == CatalogFeed.LATEST) {
+                        catalogue.getLatestUpdates(p)
+                    } else {
+                        catalogue.getPopularAnime(p)
+                    }
+                }.getOrNull()
+            }
+        val firstPage =
+            fetchPage(page)
+                ?: return CatalogPageFetch(null, hasNextPage = false, nextPage = page)
         var fetched = firstPage.animes.distinctBy { popularUrlDedupeKey(it.url) }
         var hasNextPage = firstPage.hasNextPage
         var nextPage = page + 1
         if (fill && fetched.size < 8 && firstPage.hasNextPage) {
-            val secondPage = withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
-                runCatching {
-                    if (feed == CatalogFeed.LATEST) {
-                        catalogue.getLatestUpdates(page + 1)
-                    } else {
-                        catalogue.getPopularAnime(page + 1)
-                    }
-                }.getOrNull()
-            }
+            val secondPage =
+                withTimeoutOrNull(POPULAR_PAGE2_TIMEOUT_MS) {
+                    runCatching {
+                        if (feed == CatalogFeed.LATEST) {
+                            catalogue.getLatestUpdates(page + 1)
+                        } else {
+                            catalogue.getPopularAnime(page + 1)
+                        }
+                    }.getOrNull()
+                }
             if (secondPage != null) {
-                fetched = (fetched + secondPage.animes)
-                    .distinctBy { popularUrlDedupeKey(it.url) }
+                fetched =
+                    (fetched + secondPage.animes)
+                        .distinctBy { popularUrlDedupeKey(it.url) }
                 hasNextPage = secondPage.hasNextPage
                 nextPage = page + 2
             }
         }
-        val entries = fetched.take(if (fill) POPULAR_ROW_SIZE else CATALOG_PAGE_SIZE)
-            .map { sAnime -> networkToLocalAnime.await(sAnime.toDomainAnime(source.id)) }
-            .distinctBy { it.id }
-        val row = if (entries.isEmpty()) {
-            null
-        } else {
-            PopularRow(
-                sourceId = source.id,
-                sourceName = source.name,
-                isAnime = true,
-                type = WorkType.ANIME,
-                sourceLang = source.lang,
-                feed = feed,
-                mangaEntries = emptyList(),
-                animeEntries = entries,
-            )
-        }
+        val entries =
+            fetched
+                .take(if (fill) POPULAR_ROW_SIZE else CATALOG_PAGE_SIZE)
+                .map { sAnime -> networkToLocalAnime.await(sAnime.toDomainAnime(source.id)) }
+                .distinctBy { it.id }
+        val row =
+            if (entries.isEmpty()) {
+                null
+            } else {
+                PopularRow(
+                    sourceId = source.id,
+                    sourceName = source.name,
+                    isAnime = true,
+                    type = WorkType.ANIME,
+                    sourceLang = source.lang,
+                    feed = feed,
+                    mangaEntries = emptyList(),
+                    animeEntries = entries,
+                )
+            }
         return CatalogPageFetch(row, hasNextPage, nextPage)
     }
 
@@ -2340,17 +2421,20 @@ class HomeScreenModel(
         screenModelScope.launchIO {
             try {
                 val tier = sourcePreferences.mangaContentTier()
-                val mangaSources = runCatching { getEnabledMangaSources.subscribe().first() }
-                    .getOrDefault(emptyList())
-                    .distinctBy { it.id }
-                val animeSources = runCatching { getEnabledAnimeSources.subscribe().first() }
-                    .getOrDefault(emptyList())
-                    .distinctBy { it.id }
-                val targets = synchronized(catalogCursorLock) {
-                    catalogCursors.entries
-                        .filter { it.key.feed == feed && it.value.hasNextPage }
-                        .map { it.key to it.value }
-                }
+                val mangaSources =
+                    runCatching { getEnabledMangaSources.subscribe().first() }
+                        .getOrDefault(emptyList())
+                        .distinctBy { it.id }
+                val animeSources =
+                    runCatching { getEnabledAnimeSources.subscribe().first() }
+                        .getOrDefault(emptyList())
+                        .distinctBy { it.id }
+                val targets =
+                    synchronized(catalogCursorLock) {
+                        catalogCursors.entries
+                            .filter { it.key.feed == feed && it.value.hasNextPage }
+                            .map { it.key to it.value }
+                    }
                 if (targets.isEmpty()) {
                     mutableState.update {
                         it.copy(catalogExhaustedFeeds = it.catalogExhaustedFeeds + feed)
@@ -2360,71 +2444,81 @@ class HomeScreenModel(
                 val verdictSemaphore = Semaphore(POPULAR_ADULT_PARALLELISM)
                 val fetchSemaphore = Semaphore(CATALOG_FETCH_PARALLELISM)
                 supervisorScope {
-                    targets.map { (key, cursor) ->
-                        async {
-                            val fetch = if (key.isAnime) {
-                                val source = animeSources.firstOrNull { it.id == key.sourceId }
-                                    ?: return@async
-                                fetchSemaphore.withPermit {
-                                    fetchAnimeCatalogPage(
-                                        source,
-                                        feed,
-                                        cursor.nextPage,
-                                        fill = false,
-                                    )
+                    targets
+                        .map { (key, cursor) ->
+                            async {
+                                val fetch =
+                                    if (key.isAnime) {
+                                        val source =
+                                            animeSources.firstOrNull { it.id == key.sourceId }
+                                                ?: return@async
+                                        fetchSemaphore.withPermit {
+                                            fetchAnimeCatalogPage(
+                                                source,
+                                                feed,
+                                                cursor.nextPage,
+                                                fill = false,
+                                            )
+                                        }
+                                    } else {
+                                        val source =
+                                            mangaSources.firstOrNull { it.id == key.sourceId }
+                                                ?: return@async
+                                        fetchSemaphore.withPermit {
+                                            fetchMangaCatalogPage(
+                                                source,
+                                                feed,
+                                                cursor.nextPage,
+                                                fill = false,
+                                            )
+                                        }
+                                    }
+                                synchronized(catalogCursorLock) {
+                                    if (generation == catalogFetchGeneration) {
+                                        catalogCursors[key] =
+                                            CatalogCursor(fetch.nextPage, fetch.hasNextPage)
+                                    }
                                 }
-                            } else {
-                                val source = mangaSources.firstOrNull { it.id == key.sourceId }
-                                    ?: return@async
-                                fetchSemaphore.withPermit {
-                                    fetchMangaCatalogPage(
-                                        source,
-                                        feed,
-                                        cursor.nextPage,
-                                        fill = false,
-                                    )
-                                }
+                                val newRow = fetch.row ?: return@async
+                                // Merge appended entries into the
+                                // retained row for this source/feed,
+                                // keeping source ranking order.
+                                val existing =
+                                    rawPopularRows.firstOrNull {
+                                        it.sourceId == key.sourceId &&
+                                            it.isAnime == key.isAnime &&
+                                            it.feed == feed
+                                    }
+                                val merged =
+                                    if (existing == null) {
+                                        newRow
+                                    } else {
+                                        existing.copy(
+                                            mangaEntries =
+                                                (existing.mangaEntries + newRow.mangaEntries)
+                                                    .distinctBy { it.id },
+                                            animeEntries =
+                                                (existing.animeEntries + newRow.animeEntries)
+                                                    .distinctBy { it.id },
+                                        )
+                                    }
+                                val resolved =
+                                    if (tier == MangaContentTier.ALL) {
+                                        merged
+                                    } else {
+                                        resolvePopularRowVerdicts(merged, verdictSemaphore)
+                                    }
+                                publishPopularRow(resolved)
                             }
-                            synchronized(catalogCursorLock) {
-                                if (generation == catalogFetchGeneration) {
-                                    catalogCursors[key] =
-                                        CatalogCursor(fetch.nextPage, fetch.hasNextPage)
-                                }
-                            }
-                            val newRow = fetch.row ?: return@async
-                            // Merge appended entries into the
-                            // retained row for this source/feed,
-                            // keeping source ranking order.
-                            val existing = rawPopularRows.firstOrNull {
-                                it.sourceId == key.sourceId &&
-                                    it.isAnime == key.isAnime &&
-                                    it.feed == feed
-                            }
-                            val merged = if (existing == null) {
-                                newRow
-                            } else {
-                                existing.copy(
-                                    mangaEntries = (existing.mangaEntries + newRow.mangaEntries)
-                                        .distinctBy { it.id },
-                                    animeEntries = (existing.animeEntries + newRow.animeEntries)
-                                        .distinctBy { it.id },
-                                )
-                            }
-                            val resolved = if (tier == MangaContentTier.ALL) {
-                                merged
-                            } else {
-                                resolvePopularRowVerdicts(merged, verdictSemaphore)
-                            }
-                            publishPopularRow(resolved)
-                        }
-                    }.awaitAll()
+                        }.awaitAll()
                 }
-                val exhausted = synchronized(catalogCursorLock) {
-                    generation == catalogFetchGeneration &&
-                        catalogCursors.entries.none {
-                            it.key.feed == feed && it.value.hasNextPage
-                        }
-                }
+                val exhausted =
+                    synchronized(catalogCursorLock) {
+                        generation == catalogFetchGeneration &&
+                            catalogCursors.entries.none {
+                                it.key.feed == feed && it.value.hasNextPage
+                            }
+                    }
                 if (exhausted) {
                     mutableState.update {
                         it.copy(catalogExhaustedFeeds = it.catalogExhaustedFeeds + feed)
@@ -2449,32 +2543,33 @@ class HomeScreenModel(
      */
     private fun loadRecommendations() {
         if (recommendationsJob?.isActive == true) return
-        recommendationsJob = screenModelScope.launchIO {
-            val fetched = runCatching {
-                withTimeoutOrNull(RECOMMENDATIONS_TIMEOUT_MS) {
-                    fetchHomeRecommendations(network, json)
+        recommendationsJob =
+            screenModelScope.launchIO {
+                val fetched =
+                    runCatching {
+                        withTimeoutOrNull(RECOMMENDATIONS_TIMEOUT_MS) {
+                            fetchHomeRecommendations(network, json)
+                        }
+                    }.getOrNull()
+                if (!fetched.isNullOrEmpty()) {
+                    recommendationsCache = fetched
                 }
-            }.getOrNull()
-            if (!fetched.isNullOrEmpty()) {
-                recommendationsCache = fetched
+                mutableState.update {
+                    it.copy(
+                        // Explicit-marked picks hide below ALL;
+                        // the cache keeps the full server list so
+                        // raising the tier restores them.
+                        recommendations =
+                            recommendationsCache.visibleAtTier(
+                                sourcePreferences.mangaContentTier(),
+                            ),
+                        recommendationsLoaded = true,
+                    )
+                }
             }
-            mutableState.update {
-                it.copy(
-                    // Explicit-marked picks hide below ALL;
-                    // the cache keeps the full server list so
-                    // raising the tier restores them.
-                    recommendations = recommendationsCache.visibleAtTier(
-                        sourcePreferences.mangaContentTier(),
-                    ),
-                    recommendationsLoaded = true,
-                )
-            }
-        }
     }
 
-    private suspend fun loadPopularRows(
-        onRow: ((PopularRow) -> Unit)? = null,
-    ): List<PopularRow> {
+    private suspend fun loadPopularRows(onRow: ((PopularRow) -> Unit)? = null): List<PopularRow> {
         // Every enabled source is asked, NSFW-declared and
         // unknown-warning included; only explicit items hide
         // below ALL, per item at publish. Wait (bounded) for
@@ -2485,12 +2580,14 @@ class HomeScreenModel(
         // (ready sooner) showed alone.
         withTimeoutOrNull(EXTENSION_READY_TIMEOUT_MS) {
             supervisorScope {
-                val mangaReady = async {
-                    mangaExtensionManager.isInitialized.first { it }
-                }
-                val animeReady = async {
-                    animeExtensionManager.isInitialized.first { it }
-                }
+                val mangaReady =
+                    async {
+                        mangaExtensionManager.isInitialized.first { it }
+                    }
+                val animeReady =
+                    async {
+                        animeExtensionManager.isInitialized.first { it }
+                    }
                 mangaReady.await()
                 animeReady.await()
             }
@@ -2502,14 +2599,16 @@ class HomeScreenModel(
         // (a second copy flagged isUsedLast); dedupe by id so one
         // source never builds two popular rows with the same
         // LazyColumn key.
-        val mangaSources = runCatching { getEnabledMangaSources.subscribe().first() }
-            .getOrDefault(emptyList())
-            .distinctBy { it.id }
-            .filter { isMangaSourceVisible(it.id, tier, warnings) }
-        val animeSources = runCatching { getEnabledAnimeSources.subscribe().first() }
-            .getOrDefault(emptyList())
-            .distinctBy { it.id }
-            .filter { isAnimeSourceVisible(it.id, tier, animeWarnings) }
+        val mangaSources =
+            runCatching { getEnabledMangaSources.subscribe().first() }
+                .getOrDefault(emptyList())
+                .distinctBy { it.id }
+                .filter { isMangaSourceVisible(it.id, tier, warnings) }
+        val animeSources =
+            runCatching { getEnabledAnimeSources.subscribe().first() }
+                .getOrDefault(emptyList())
+                .distinctBy { it.id }
+                .filter { isAnimeSourceVisible(it.id, tier, animeWarnings) }
 
         // Unified catalog fetch: English and Arabic sources are
         // mixed together (no language toggle on Home) and EVERY
@@ -2527,17 +2626,24 @@ class HomeScreenModel(
         // cursors are recorded per
         // source so infinite scroll can append further pages.
         fun baseLanguage(lang: String): String =
-            lang.trim().lowercase().substringBefore('-').substringBefore('_')
-        val selectedMangaSources = mangaSources.filter {
-            baseLanguage(it.lang) == "en" || baseLanguage(it.lang) == "ar"
-        }
-        val selectedAnimeSources = animeSources.filter {
-            baseLanguage(it.lang) == "en" || baseLanguage(it.lang) == "ar"
-        }
-        val generation = synchronized(catalogCursorLock) {
-            catalogCursors.clear()
-            ++catalogFetchGeneration
-        }
+            lang
+                .trim()
+                .lowercase()
+                .substringBefore('-')
+                .substringBefore('_')
+        val selectedMangaSources =
+            mangaSources.filter {
+                baseLanguage(it.lang) == "en" || baseLanguage(it.lang) == "ar"
+            }
+        val selectedAnimeSources =
+            animeSources.filter {
+                baseLanguage(it.lang) == "en" || baseLanguage(it.lang) == "ar"
+            }
+        val generation =
+            synchronized(catalogCursorLock) {
+                catalogCursors.clear()
+                ++catalogFetchGeneration
+            }
         mutableState.update {
             it.copy(
                 catalogLoadingMoreFeed = null,
@@ -2545,130 +2651,144 @@ class HomeScreenModel(
                 catalogMixSeed = catalogSeed,
             )
         }
-        fun recordCursor(key: CatalogCursorKey, fetch: CatalogPageFetch) {
+
+        fun recordCursor(
+            key: CatalogCursorKey,
+            fetch: CatalogPageFetch,
+        ) {
             synchronized(catalogCursorLock) {
                 if (generation == catalogFetchGeneration) {
                     catalogCursors[key] = CatalogCursor(fetch.nextPage, fetch.hasNextPage)
                 }
             }
         }
-        val rows = supervisorScope {
-            // Every enabled source is asked, but only a bounded
-            // number of source requests run at once so a large
-            // installed set cannot fan out unbounded.
-            val fetchSemaphore = Semaphore(CATALOG_FETCH_PARALLELISM)
-            // Job creation order is the semaphore queue order:
-            // POPULAR for every source before LATEST (the tabs
-            // paint from POPULAR; LATEST only widens the For You
-            // pool), and manga/anime interleaved so the mixed
-            // first screen never waits behind one side's whole
-            // source list.
-            val catalogJobs = mutableListOf<Deferred<PopularRow?>>()
-            CatalogFeed.entries.forEach { feed ->
-                val rounds = maxOf(selectedMangaSources.size, selectedAnimeSources.size)
-                for (i in 0 until rounds) {
-                    selectedMangaSources.getOrNull(i)?.let { source ->
-                        catalogJobs += async {
-                            try {
-                                val fetch = fetchSemaphore.withPermit {
-                                    fetchMangaCatalogPage(source, feed, page = 1, fill = true)
+        val rows =
+            supervisorScope {
+                // Every enabled source is asked, but only a bounded
+                // number of source requests run at once so a large
+                // installed set cannot fan out unbounded.
+                val fetchSemaphore = Semaphore(CATALOG_FETCH_PARALLELISM)
+                // Job creation order is the semaphore queue order:
+                // POPULAR for every source before LATEST (the tabs
+                // paint from POPULAR; LATEST only widens the For You
+                // pool), and manga/anime interleaved so the mixed
+                // first screen never waits behind one side's whole
+                // source list.
+                val catalogJobs = mutableListOf<Deferred<PopularRow?>>()
+                CatalogFeed.entries.forEach { feed ->
+                    val rounds = maxOf(selectedMangaSources.size, selectedAnimeSources.size)
+                    for (i in 0 until rounds) {
+                        selectedMangaSources.getOrNull(i)?.let { source ->
+                            catalogJobs +=
+                                async {
+                                    try {
+                                        val fetch =
+                                            fetchSemaphore.withPermit {
+                                                fetchMangaCatalogPage(source, feed, page = 1, fill = true)
+                                            }
+                                        recordCursor(
+                                            CatalogCursorKey(source.id, false, feed),
+                                            fetch,
+                                        )
+                                        fetch.row
+                                    } catch (e: CancellationException) {
+                                        throw e
+                                    } catch (_: Exception) {
+                                        null
+                                    }
                                 }
-                                recordCursor(
-                                    CatalogCursorKey(source.id, false, feed),
-                                    fetch,
-                                )
-                                fetch.row
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (_: Exception) {
-                                null
-                            }
                         }
-                    }
-                    selectedAnimeSources.getOrNull(i)?.let { source ->
-                        catalogJobs += async {
-                            try {
-                                val fetch = fetchSemaphore.withPermit {
-                                    fetchAnimeCatalogPage(source, feed, page = 1, fill = true)
+                        selectedAnimeSources.getOrNull(i)?.let { source ->
+                            catalogJobs +=
+                                async {
+                                    try {
+                                        val fetch =
+                                            fetchSemaphore.withPermit {
+                                                fetchAnimeCatalogPage(source, feed, page = 1, fill = true)
+                                            }
+                                        recordCursor(
+                                            CatalogCursorKey(source.id, true, feed),
+                                            fetch,
+                                        )
+                                        fetch.row
+                                    } catch (e: CancellationException) {
+                                        throw e
+                                    } catch (_: Exception) {
+                                        null
+                                    }
                                 }
-                                recordCursor(
-                                    CatalogCursorKey(source.id, true, feed),
-                                    fetch,
-                                )
-                                fetch.row
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (_: Exception) {
-                                null
-                            }
                         }
                     }
                 }
+                // Progressive publish: rows are handed to [onRow] as
+                // each source lands (after that row's own adult
+                // verdicts), so the slowest source never gates the
+                // whole catalog. Verdict jobs run beside the
+                // remaining fetches under one shared semaphore.
+                val verdictSemaphore = Semaphore(POPULAR_ADULT_PARALLELISM)
+                val pending = catalogJobs.toMutableList()
+                val finishJobs = mutableListOf<Deferred<PopularRow?>>()
+                while (pending.isNotEmpty()) {
+                    val (done, row) =
+                        select {
+                            pending.forEach { deferred ->
+                                deferred.onAwait { deferred to it }
+                            }
+                        }
+                    pending.remove(done)
+                    if (row != null) {
+                        finishJobs +=
+                            async {
+                                if (tier == MangaContentTier.ALL) {
+                                    onRow?.invoke(row)
+                                    row
+                                } else {
+                                    // Adult verdicts must not gate the
+                                    // first paint: AniList/Jikan lookups
+                                    // can take tens of seconds per row.
+                                    // Give cached/fast verdicts a short
+                                    // bounded window; past it, publish
+                                    // with explicit-tag + persisted
+                                    // verdicts applied (the same unknown-
+                                    // visible rule as library entries)
+                                    // and merge the finished verdicts in
+                                    // the background, dropping any proven
+                                    // explicit entry without moving the
+                                    // survivors (stableAppend).
+                                    val verdictJob =
+                                        screenModelScope.async(Dispatchers.IO) {
+                                            resolvePopularRowVerdicts(row, verdictSemaphore)
+                                        }
+                                    val resolved =
+                                        try {
+                                            withTimeoutOrNull(
+                                                VERDICT_PUBLISH_WAIT_MS,
+                                            ) { verdictJob.await() }
+                                        } catch (e: CancellationException) {
+                                            throw e
+                                        } catch (_: Exception) {
+                                            null
+                                        }
+                                    if (resolved != null) {
+                                        onRow?.invoke(resolved)
+                                        resolved
+                                    } else {
+                                        val seeded = seedPersistedAdultKeys(row)
+                                        onRow?.invoke(seeded)
+                                        screenModelScope.launchIO {
+                                            val late =
+                                                runCatching { verdictJob.await() }
+                                                    .getOrNull() ?: return@launchIO
+                                            mergeLateVerdicts(late, generation)
+                                        }
+                                        seeded
+                                    }
+                                }
+                            }
+                    }
+                }
+                finishJobs.awaitAll().filterNotNull()
             }
-            // Progressive publish: rows are handed to [onRow] as
-            // each source lands (after that row's own adult
-            // verdicts), so the slowest source never gates the
-            // whole catalog. Verdict jobs run beside the
-            // remaining fetches under one shared semaphore.
-            val verdictSemaphore = Semaphore(POPULAR_ADULT_PARALLELISM)
-            val pending = catalogJobs.toMutableList()
-            val finishJobs = mutableListOf<Deferred<PopularRow?>>()
-            while (pending.isNotEmpty()) {
-                val (done, row) = select {
-                    pending.forEach { deferred ->
-                        deferred.onAwait { deferred to it }
-                    }
-                }
-                pending.remove(done)
-                if (row != null) {
-                    finishJobs += async {
-                        if (tier == MangaContentTier.ALL) {
-                            onRow?.invoke(row)
-                            row
-                        } else {
-                            // Adult verdicts must not gate the
-                            // first paint: AniList/Jikan lookups
-                            // can take tens of seconds per row.
-                            // Give cached/fast verdicts a short
-                            // bounded window; past it, publish
-                            // with explicit-tag + persisted
-                            // verdicts applied (the same unknown-
-                            // visible rule as library entries)
-                            // and merge the finished verdicts in
-                            // the background, dropping any proven
-                            // explicit entry without moving the
-                            // survivors (stableAppend).
-                            val verdictJob = screenModelScope.async(Dispatchers.IO) {
-                                resolvePopularRowVerdicts(row, verdictSemaphore)
-                            }
-                            val resolved = try {
-                                withTimeoutOrNull(
-                                    VERDICT_PUBLISH_WAIT_MS,
-                                ) { verdictJob.await() }
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (_: Exception) {
-                                null
-                            }
-                            if (resolved != null) {
-                                onRow?.invoke(resolved)
-                                resolved
-                            } else {
-                                val seeded = seedPersistedAdultKeys(row)
-                                onRow?.invoke(seeded)
-                                screenModelScope.launchIO {
-                                    val late = runCatching { verdictJob.await() }
-                                        .getOrNull() ?: return@launchIO
-                                    mergeLateVerdicts(late, generation)
-                                }
-                                seeded
-                            }
-                        }
-                    }
-                }
-            }
-            finishJobs.awaitAll().filterNotNull()
-        }
         // Per-entry conf-3 adult resolution, the same exact
         // pass library entries get: source-level gating alone
         // would let a conf-3 adult title from a SAFE source
@@ -2716,15 +2836,14 @@ class HomeScreenModel(
      * mid-lookup changes the proof key, and the stale verdict
      * must not land.
      */
-    private suspend fun resolvePopularAdultVerdicts(
-        rows: List<PopularRow>,
-    ): List<PopularRow> {
+    private suspend fun resolvePopularAdultVerdicts(rows: List<PopularRow>): List<PopularRow> {
         if (rows.isEmpty()) return rows
         val semaphore = Semaphore(POPULAR_ADULT_PARALLELISM)
         return supervisorScope {
-            rows.map { row ->
-                async { resolvePopularRowVerdicts(row, semaphore) }
-            }.awaitAll()
+            rows
+                .map { row ->
+                    async { resolvePopularRowVerdicts(row, semaphore) }
+                }.awaitAll()
         }
     }
 
@@ -2740,17 +2859,18 @@ class HomeScreenModel(
         val genres: List<String>?,
     )
 
-    private fun popularEntryRefs(row: PopularRow): List<PopularEntryRef> {
-        return row.mangaEntries.map { manga ->
+    private fun popularEntryRefs(row: PopularRow): List<PopularEntryRef> =
+        row.mangaEntries.map { manga ->
             PopularEntryRef(
                 key = "manga-${manga.id}",
-                fingerprint = identityFingerprint(
-                    manga.anilistId,
-                    manga.title,
-                    false,
-                    manga.source,
-                    manga.url,
-                ),
+                fingerprint =
+                    identityFingerprint(
+                        manga.anilistId,
+                        manga.title,
+                        false,
+                        manga.source,
+                        manga.url,
+                    ),
                 isAnime = false,
                 title = manga.title,
                 anilistId = manga.anilistId,
@@ -2762,13 +2882,14 @@ class HomeScreenModel(
             row.animeEntries.map { anime ->
                 PopularEntryRef(
                     key = "anime-${anime.id}",
-                    fingerprint = identityFingerprint(
-                        anime.anilistId,
-                        anime.title,
-                        true,
-                        anime.source,
-                        anime.url,
-                    ),
+                    fingerprint =
+                        identityFingerprint(
+                            anime.anilistId,
+                            anime.title,
+                            true,
+                            anime.source,
+                            anime.url,
+                        ),
                     isAnime = true,
                     title = anime.title,
                     anilistId = anime.anilistId,
@@ -2777,7 +2898,6 @@ class HomeScreenModel(
                     genres = anime.genre,
                 )
             }
-    }
 
     /**
      * Row with only the persisted proven-adult verdicts applied
@@ -2787,16 +2907,17 @@ class HomeScreenModel(
     private fun seedPersistedAdultKeys(row: PopularRow): PopularRow {
         val adultKeys = row.adultKeys.toMutableSet()
         popularEntryRefs(row).forEach { ref ->
-            val persisted = try {
-                workMetadataService.persistedAdultVerdict(
-                    ref.isAnime,
-                    ref.sourceId,
-                    ref.url,
-                    ref.fingerprint,
-                )
-            } catch (_: Exception) {
-                false
-            }
+            val persisted =
+                try {
+                    workMetadataService.persistedAdultVerdict(
+                        ref.isAnime,
+                        ref.sourceId,
+                        ref.url,
+                        ref.fingerprint,
+                    )
+                } catch (_: Exception) {
+                    false
+                }
             if (persisted) adultKeys.add(ref.key)
         }
         return if (adultKeys == row.adultKeys) row else row.copy(adultKeys = adultKeys)
@@ -2807,10 +2928,11 @@ class HomeScreenModel(
         semaphore: Semaphore,
     ): PopularRow {
         val refs = popularEntryRefs(row)
-        val needing = refs.filter { ref ->
-            ref.key in row.unresolvedKeys ||
-                row.adultFingerprints[ref.key] != ref.fingerprint
-        }
+        val needing =
+            refs.filter { ref ->
+                ref.key in row.unresolvedKeys ||
+                    row.adultFingerprints[ref.key] != ref.fingerprint
+            }
         if (needing.isEmpty()) return row
         val adultKeys = row.adultKeys.toMutableSet()
         val unresolvedKeys = row.unresolvedKeys.toMutableSet()
@@ -2819,55 +2941,60 @@ class HomeScreenModel(
         // before any lookup settles, so a proven-adult entry
         // stays hidden through an offline retry window.
         needing.forEach { ref ->
-            val persisted = try {
-                workMetadataService.persistedAdultVerdict(
-                    ref.isAnime,
-                    ref.sourceId,
-                    ref.url,
-                    ref.fingerprint,
-                )
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                false
-            }
+            val persisted =
+                try {
+                    workMetadataService.persistedAdultVerdict(
+                        ref.isAnime,
+                        ref.sourceId,
+                        ref.url,
+                        ref.fingerprint,
+                    )
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    false
+                }
             if (persisted) adultKeys.add(ref.key)
         }
-        val outcomes = supervisorScope {
-            needing.map { ref ->
-                async {
-                    semaphore.withPermit {
-                        val result = try {
-                            workMetadataService.getMetadataResult(
-                                title = ref.title,
-                                isAnime = ref.isAnime,
-                                anilistId = ref.anilistId,
-                                entrySourceId = ref.sourceId,
-                                entryUrl = ref.url,
-                            )
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (_: Exception) {
-                            WorkMetadataService.MetadataResult.Failure()
+        val outcomes =
+            supervisorScope {
+                needing
+                    .map { ref ->
+                        async {
+                            semaphore.withPermit {
+                                val result =
+                                    try {
+                                        workMetadataService.getMetadataResult(
+                                            title = ref.title,
+                                            isAnime = ref.isAnime,
+                                            anilistId = ref.anilistId,
+                                            entrySourceId = ref.sourceId,
+                                            entryUrl = ref.url,
+                                        )
+                                    } catch (e: CancellationException) {
+                                        throw e
+                                    } catch (_: Exception) {
+                                        WorkMetadataService.MetadataResult.Failure()
+                                    }
+                                ref to result
+                            }
                         }
-                        ref to result
-                    }
-                }
-            }.awaitAll()
-        }
+                    }.awaitAll()
+            }
         outcomes.forEach { (ref, result) ->
             // Drift check: the proof key may have moved while
             // the lookup ran (manual match confirmed on the
             // entry page). A verdict for the old fingerprint
             // never lands; the entry stays unresolved under
             // its current fingerprint for the next pass.
-            val currentFingerprint = identityFingerprint(
-                ref.anilistId,
-                ref.title,
-                ref.isAnime,
-                ref.sourceId,
-                ref.url,
-            )
+            val currentFingerprint =
+                identityFingerprint(
+                    ref.anilistId,
+                    ref.title,
+                    ref.isAnime,
+                    ref.sourceId,
+                    ref.url,
+                )
             if (currentFingerprint != ref.fingerprint) {
                 fingerprints[ref.key] = currentFingerprint
                 unresolvedKeys.add(ref.key)
@@ -2881,12 +3008,13 @@ class HomeScreenModel(
                     if (metadata.matchConfidence == 3) {
                         // Explicit-only verdict: mature/18+ alone
                         // never stamps the entry hidden.
-                        val explicit = explicitVerdict(
-                            entryGenres = ref.genres,
-                            metadata = metadata,
-                            sourceId = ref.sourceId,
-                            isAnime = ref.isAnime,
-                        )
+                        val explicit =
+                            explicitVerdict(
+                                entryGenres = ref.genres,
+                                metadata = metadata,
+                                sourceId = ref.sourceId,
+                                isAnime = ref.isAnime,
+                            )
                         if (explicit) {
                             adultKeys.add(ref.key)
                         } else {
@@ -2965,14 +3093,16 @@ class HomeScreenModel(
             // entry still carries the fingerprint it was
             // stamped under.
             synchronized(popularPublishLock) {
-                val merged = rawPopularRows.map { current ->
-                    val match = resolved.firstOrNull {
-                        it.sourceId == current.sourceId &&
-                            it.isAnime == current.isAnime &&
-                            it.feed == current.feed
-                    } ?: return@map current
-                    mergePopularVerdicts(current, match)
-                }
+                val merged =
+                    rawPopularRows.map { current ->
+                        val match =
+                            resolved.firstOrNull {
+                                it.sourceId == current.sourceId &&
+                                    it.isAnime == current.isAnime &&
+                                    it.feed == current.feed
+                            } ?: return@map current
+                        mergePopularVerdicts(current, match)
+                    }
                 if (merged == rawPopularRows) return@launchIO
                 rawPopularRows = merged
             }
@@ -3017,13 +3147,12 @@ class HomeScreenModel(
     }
 
     /** Visibility inputs a popular fetch asks under; compared by the fetch guard. */
-    private fun currentPopularGeneration(): PopularVisibilityGeneration {
-        return PopularVisibilityGeneration(
+    private fun currentPopularGeneration(): PopularVisibilityGeneration =
+        PopularVisibilityGeneration(
             tier = sourcePreferences.mangaContentTier(),
             warnings = mangaWarnings(),
             animeWarnings = animeWarnings(),
         )
-    }
 
     @Immutable
     data class PopularRow(
@@ -3139,7 +3268,6 @@ class HomeScreenModel(
          */
         val adultResolutionFailing: Boolean = false,
     ) {
-
         /**
          * True when Home renders at least one row. Computed from the
          * exact lists the UI renders (hero needs [featured] or a
@@ -3147,11 +3275,12 @@ class HomeScreenModel(
          * empty), so it can never disagree with what is on screen.
          */
         val hasAnyContent: Boolean
-            get() = continueEntries.isNotEmpty() ||
-                trending.isNotEmpty() ||
-                newChapters.isNotEmpty() ||
-                becauseRows.isNotEmpty() ||
-                popularRows.isNotEmpty()
+            get() =
+                continueEntries.isNotEmpty() ||
+                    trending.isNotEmpty() ||
+                    newChapters.isNotEmpty() ||
+                    becauseRows.isNotEmpty() ||
+                    popularRows.isNotEmpty()
     }
 
     /** Visibility generation a popular fetch asked under (fetch guard). */
