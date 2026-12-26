@@ -182,6 +182,7 @@ internal fun LanguageSourcePickerCard(
                 val base = item.lang.trim().lowercase(Locale.ROOT).substringBefore('-')
                 val langOk = when (effectiveLang) {
                     PICKER_ALL_LANG -> base in listOf("en", "ar", "ko")
+
                     // Strict display_lang match: never mix English or "all" into Arabic or Korean!
                     else -> base == effectiveLang
                 }
