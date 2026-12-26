@@ -27,6 +27,7 @@ import tachiyomi.i18n.verse_work_items_empty_episodes
 import tachiyomi.i18n.verse_work_items_load_failed_chapters
 import tachiyomi.i18n.verse_work_items_load_failed_episodes
 import tachiyomi.i18n.verse_work_source_blocked
+import tachiyomi.i18n.verse_work_source_incompatible
 import tachiyomi.i18n.verse_work_verify_in_source
 import tachiyomi.presentation.core.i18n.stringResource
 import java.io.IOException
@@ -48,6 +49,9 @@ enum class WorkItemsFetchError {
     /** Fetch succeeded but the source returned zero chapters/episodes. */
     EMPTY,
 
+    /** Source changed its page protection; installed extension cannot read it yet. */
+    SOURCE_INCOMPATIBLE,
+
     /** Anything else the source/extension threw. */
     GENERIC,
 }
@@ -67,6 +71,12 @@ fun classifyWorkItemsFetchError(error: Throwable): WorkItemsFetchError {
         when {
             name == "NoChaptersException" || name == "NoEpisodesException" ||
                 name == "NoSeasonsException" -> return WorkItemsFetchError.EMPTY
+
+            message.contains("encryption protocol", ignoreCase = true) ||
+                message.contains("chapter encryption", ignoreCase = true) ||
+                message.contains("unsupported encryption", ignoreCase = true) -> {
+                return WorkItemsFetchError.SOURCE_INCOMPATIBLE
+            }
 
             message.contains("cloudflare", ignoreCase = true) -> {
                 return WorkItemsFetchError.SOURCE_BLOCKED
@@ -103,6 +113,9 @@ fun WorkItemsFailureState(
 ) {
     val message = when (error) {
         WorkItemsFetchError.SOURCE_BLOCKED -> stringResource(MR.strings.verse_work_source_blocked)
+
+        WorkItemsFetchError.SOURCE_INCOMPATIBLE ->
+            stringResource(MR.strings.verse_work_source_incompatible)
 
         WorkItemsFetchError.EMPTY -> stringResource(
             if (isManga) {

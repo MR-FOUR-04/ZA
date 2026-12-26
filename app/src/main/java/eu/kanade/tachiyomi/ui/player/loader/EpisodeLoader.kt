@@ -13,6 +13,7 @@ import eu.kanade.tachiyomi.network.HeaderSanitizer
 import eu.kanade.tachiyomi.network.HeaderSanitizer.sanitized
 import eu.kanade.tachiyomi.ui.player.controls.components.sheets.HosterState
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.withTimeoutOrNull
 import tachiyomi.domain.entries.anime.model.Anime
 import tachiyomi.domain.items.episode.model.Episode
 import tachiyomi.source.local.entries.anime.LocalAnimeSource
@@ -35,12 +36,16 @@ class EpisodeLoader {
          */
         suspend fun getHosters(episode: Episode, anime: Anime, source: AnimeSource): List<Hoster> {
             val isDownloaded = isDownload(episode, anime)
-            return when {
-                isDownloaded -> getHostersOnDownloaded(episode, anime, source)
-                source is AnimeHttpSource -> getHostersOnHttp(episode, source)
-                source is LocalAnimeSource -> getHostersOnLocal(episode)
-                else -> error("source not supported")
-            }
+            // A hung extension/WebView solve must not leave the player
+            // on a black 00:00 screen forever: bound extraction.
+            return withTimeoutOrNull(45_000) {
+                when {
+                    isDownloaded -> getHostersOnDownloaded(episode, anime, source)
+                    source is AnimeHttpSource -> getHostersOnHttp(episode, source)
+                    source is LocalAnimeSource -> getHostersOnLocal(episode)
+                    else -> error("source not supported")
+                }
+            } ?: emptyList()
         }
 
         /**
@@ -257,7 +262,8 @@ class EpisodeLoader {
             }
 
             return try {
-                val videos = getVideos(source, hoster)
+                val videos = withTimeoutOrNull(30_000) { getVideos(source, hoster) }
+                    ?: return HosterState.Error(hoster.hosterName)
                 HosterState.Ready(hoster.hosterName, videos, List(videos.size) { Video.State.QUEUE })
             } catch (e: CancellationException) {
                 throw e

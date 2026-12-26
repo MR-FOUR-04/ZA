@@ -69,6 +69,9 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.tachiyomi.data.backend.VersePartyException
 import eu.kanade.tachiyomi.ui.browse.unified.UnifiedSearchScreen
+import eu.kanade.tachiyomi.ui.coachmark.CoachStep
+import eu.kanade.tachiyomi.ui.coachmark.FeatureCoachMarkHost
+import eu.kanade.tachiyomi.ui.coachmark.coachTargetHere
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.launch
 import tachiyomi.domain.party.PartyLogic
@@ -97,6 +100,12 @@ import tachiyomi.i18n.verse_party_chat_slow
 import tachiyomi.i18n.verse_party_chat_title
 import tachiyomi.i18n.verse_party_code_hint
 import tachiyomi.i18n.verse_party_code_label
+import tachiyomi.i18n.verse_party_coach_create_body
+import tachiyomi.i18n.verse_party_coach_code_body
+import tachiyomi.i18n.verse_party_coach_code_title
+import tachiyomi.i18n.verse_party_coach_create_title
+import tachiyomi.i18n.verse_party_coach_join_body
+import tachiyomi.i18n.verse_party_coach_join_title
 import tachiyomi.i18n.verse_party_create
 import tachiyomi.i18n.verse_party_create_body
 import tachiyomi.i18n.verse_party_create_from_work
@@ -316,6 +325,28 @@ class PartyScreen(
             }
         }
 
+        FeatureCoachMarkHost(
+            featureId = "party_lobby",
+            version = 1,
+            enabled = manager.isSignedIn && state.room == null && !state.busy,
+            steps = listOf(
+                CoachStep(
+                    "party_create",
+                    MR.strings.verse_party_coach_create_title,
+                    MR.strings.verse_party_coach_create_body,
+                ),
+                CoachStep(
+                    "party_code",
+                    MR.strings.verse_party_coach_code_title,
+                    MR.strings.verse_party_coach_code_body,
+                ),
+                CoachStep(
+                    "party_join",
+                    MR.strings.verse_party_coach_join_title,
+                    MR.strings.verse_party_coach_join_body,
+                ),
+            ),
+        ) {
         Scaffold(
             topBar = {
                 TopAppBar(
@@ -405,10 +436,12 @@ class PartyScreen(
                         }
                         Spacer(Modifier.height(16.dp))
                     } else {
-                        PartyInfoCard(
-                            title = stringResource(MR.strings.verse_party_create_title),
-                            body = stringResource(MR.strings.verse_party_create_body),
-                        )
+                        Box(Modifier.coachTargetHere("party_create")) {
+                            PartyInfoCard(
+                                title = stringResource(MR.strings.verse_party_create_title),
+                                body = stringResource(MR.strings.verse_party_create_body),
+                            )
+                        }
                         Spacer(Modifier.height(16.dp))
                     }
 
@@ -424,7 +457,7 @@ class PartyScreen(
                         label = { Text(stringResource(MR.strings.verse_party_code_label)) },
                         placeholder = { Text(stringResource(MR.strings.verse_party_code_hint)) },
                         singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().coachTargetHere("party_code"),
                     )
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -447,7 +480,7 @@ class PartyScreen(
                         Button(
                             onClick = { doJoinFlow(codeInput) },
                             enabled = !state.busy,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).coachTargetHere("party_join"),
                         ) {
                             Text(stringResource(MR.strings.verse_party_join))
                         }
@@ -821,6 +854,7 @@ class PartyScreen(
                     )
                 }
             }
+        }
         }
 
         spoilerTarget?.let { (code, hostChapter) ->

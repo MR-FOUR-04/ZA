@@ -1958,6 +1958,32 @@ class PlayerViewModel @JvmOverloads constructor(
                                     }
                                 }
 
+                                // First ready server wins: waiting for
+                                // every hoster (awaitAll) let one hung
+                                // server block playback forever when
+                                // the source marks nothing preferred.
+                                val firstReadyIndex = hosterState.videoList.indexOfFirst {
+                                    it.videoUrl.isNotEmpty() && it.videoUrl != "null"
+                                }
+                                if (hosterIndex == -1 && firstReadyIndex != -1 &&
+                                    hosterState.videoList.none { it.preferred }
+                                ) {
+                                    if (hasFoundPreferredVideo.compareAndSet(false, true)) {
+                                        if (selectedHosterVideoIndex.value == Pair(-1, -1)) {
+                                            val success = loadVideo(
+                                                source,
+                                                hosterState.videoList[firstReadyIndex],
+                                                hosterIdx,
+                                                firstReadyIndex,
+                                                generation,
+                                            )
+                                            if (!success) {
+                                                hasFoundPreferredVideo.set(false)
+                                            }
+                                        }
+                                    }
+                                }
+
                                 val prefIndex = hosterState.videoList.indexOfFirst { it.preferred }
                                 if (prefIndex != -1 && hosterIndex == -1) {
                                     if (hasFoundPreferredVideo.compareAndSet(false, true)) {

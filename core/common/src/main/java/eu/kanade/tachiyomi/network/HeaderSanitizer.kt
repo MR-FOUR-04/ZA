@@ -45,7 +45,17 @@ object HeaderSanitizer {
      * so it can be embedded in a header or passed to mpv/ffmpeg as-is.
      * Structural characters (`:/?#[]@!$&'()*+,;=-._~%`) are preserved.
      */
-    fun sanitizeUrl(url: String): String = encode(url, urlValued = true)
+    fun sanitizeUrl(url: String): String {
+        // Signed CDN tokens live in the query and may legitimately
+        // contain | { } ^ ` characters; percent-encoding them
+        // changes the signed value and the CDN answers 403. Encode
+        // URL-unsafe ASCII only in the part before '?', and only
+        // non-ASCII/control characters inside the query/fragment.
+        val queryStart = url.indexOfFirst { it == '?' || it == '#' }
+        if (queryStart == -1) return encode(url, urlValued = true)
+        return encode(url.substring(0, queryStart), urlValued = true) +
+            encode(url.substring(queryStart), urlValued = false)
+    }
 
     private fun encode(value: String, urlValued: Boolean): String {
         // Fast path: already wire-safe.

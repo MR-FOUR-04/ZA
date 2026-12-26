@@ -153,6 +153,8 @@ import tachiyomi.domain.party.PartySyncState
 import tachiyomi.domain.source.manga.service.MangaSourceManager
 import tachiyomi.domain.work.AdultPolicy
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.unknown_error
+import tachiyomi.i18n.verse_work_source_incompatible
 import tachiyomi.i18n.action_ok
 import tachiyomi.i18n.action_share
 import tachiyomi.i18n.cover_updated
@@ -1703,7 +1705,17 @@ class ReaderActivity : BaseActivity() {
     private fun setInitialChapterError(error: Throwable) {
         logcat(LogPriority.ERROR, error)
         finish()
-        toast(error.message)
+        // Never show raw extension English (e.g. "Unsupported
+        // encryption protocol version: 17" when a source changed
+        // its page protection): explain in the app language and
+        // point to updating the source / another source.
+        val chain = generateSequence(error) { it.cause }
+            .joinToString(" ") { it.message.orEmpty() }
+        if (chain.contains("encryption", ignoreCase = true)) {
+            toast(MR.strings.verse_work_source_incompatible)
+        } else {
+            toast(MR.strings.unknown_error)
+        }
     }
 
     /**

@@ -1729,9 +1729,28 @@ class PlayerActivity : BaseActivity(), PlayerHost {
         if (viewModel.isEpisodeOnline() != true) return
         val source = viewModel.currentSource.value as? AnimeHttpSource ?: return
 
-        val headers = (video.headers ?: source.headers)
-            .toMultimap()
-            .mapValues { it.value.firstOrNull() ?: "" }
+        // Merge source + video headers (video wins): extensions often
+        // put Referer/User-Agent on the source and only a token header
+        // on the video; sending either set alone gets CDN 403s.
+        val merged = LinkedHashMap<String, String>()
+        source.headers.toMultimap().forEach { (name, values) ->
+            values.firstOrNull()?.let { merged[name] = it }
+        }
+        video.headers?.toMultimap()?.forEach { (name, values) ->
+            values.firstOrNull()?.let { merged[name] = it }
+        }
+        if (merged.keys.none { it.equals("referer", ignoreCase = true) }) {
+            merged["Referer"] = source.baseUrl + "/"
+        }
+        if (merged.keys.none { it.equals("cookie", ignoreCase = true) }) {
+            // Cookies earned during extraction (Cloudflare clearance,
+            // session) live in the WebView cookie store; mpv never
+            // saw them, so header-gated CDNs rejected every stream.
+            runCatching {
+                android.webkit.CookieManager.getInstance().getCookie(video.videoUrl)
+            }.getOrNull()?.takeIf { it.isNotBlank() }?.let { merged["Cookie"] = it }
+        }
+        val headers = merged
 
         // Sanitize before handing to mpv: a non-ASCII Referer (Arabic
         // episode slug) must reach the server percent-encoded, and
