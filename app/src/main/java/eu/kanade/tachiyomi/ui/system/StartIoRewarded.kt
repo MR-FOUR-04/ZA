@@ -13,7 +13,7 @@ import kotlin.coroutines.resume
 
 /**
  * Start.io rewarded video, the ONLY ad format Verse ever shows.
- * Splash/return/autostitial are disabled in the manifest and never
+ * Splash, return and autostitial stay disabled in the manifest and never
  * enabled in code; an ad loads and shows only after the user taps
  * Claim in the System dashboard/popup. Completion is reported by the
  * SDK callback; XP itself is granted by the backend nonce flow.
