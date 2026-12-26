@@ -73,6 +73,7 @@ import tachiyomi.i18n.verse_system_chat_preview
 import tachiyomi.i18n.verse_system_chat_preview_body
 import tachiyomi.i18n.verse_system_claimed
 import tachiyomi.i18n.verse_system_collection
+import tachiyomi.i18n.verse_system_consent_title
 import tachiyomi.i18n.verse_system_daily_quest
 import tachiyomi.i18n.verse_system_donation_body
 import tachiyomi.i18n.verse_system_donation_title
@@ -313,6 +314,10 @@ class SystemDashboardScreen : Screen() {
         LaunchedEffect(Unit) { screenModel.load(context) }
         val snackbar = remember { SnackbarHostState() }
         var pendingWatchKind by remember { mutableStateOf<String?>(null) }
+        var showConsentSettings by remember { mutableStateOf(false) }
+        if (showConsentSettings) {
+            SystemAdConsentSheet { showConsentSettings = false }
+        }
         if (pendingWatchKind != null) {
             SystemAdConsentSheet { choice ->
                 val kind = pendingWatchKind
@@ -403,6 +408,7 @@ class SystemDashboardScreen : Screen() {
                                 }
                             },
                             onEquip = { screenModel.equip(context, it) },
+                            onPrivacy = { showConsentSettings = true },
                             onSupport = {
                                 context.startActivity(
                                     Intent(Intent.ACTION_VIEW, Uri.parse("https://asgardverse.com/support")),
@@ -473,6 +479,7 @@ private fun SystemDashboardContent(
     busyKind: String?,
     onWatch: (String) -> Unit,
     onEquip: (String) -> Unit,
+    onPrivacy: () -> Unit,
     onSupport: () -> Unit,
 ) {
     var tab by remember { mutableIntStateOf(0) }
@@ -931,6 +938,20 @@ private fun SystemDashboardContent(
                         )
                     }
                 }
+            }
+        }
+
+        item {
+            Button(
+                onClick = onPrivacy,
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF101827),
+                    contentColor = SystemVisuals.textSecondary,
+                ),
+            ) {
+                Text(stringResource(MR.strings.verse_system_consent_title))
             }
         }
 
